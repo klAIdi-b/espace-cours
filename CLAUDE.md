@@ -1,0 +1,70 @@
+# Espace cours, consignes pour Claude
+
+Site de cours de Le K (enseignant en école de commerce à Genève, branches commerciales). Il n'est pas informaticien. Il veut que créer et publier reste simple. Faire le travail technique à sa place, lui demander seulement les décisions et les validations.
+
+Répondre en français, vouvoiement sur le site, jamais de tiret cadratin, deux-points seulement quand ils sont indispensables, ton sobre.
+
+## Ce que contient le dépôt
+
+```
+src/portail.html            gabarit du portail (code et style), contenu remplacé par __SITE_DATA__
+src/donnees/site.json       tout le contenu, SOURCE UNIQUE (filières, cours, chapitres, ressources)
+src/ressources/*.html       une page par ressource (entraînement, quiz, révision, mini-jeux...)
+outils/construire.py        construit docs/ et artefact/index.html
+outils/ajouter_ressource.py ajoute une page et son entrée dans le contenu
+outils/comparer_artefact.py compare l'artefact en ligne et le dépôt avant de le republier
+outils/config.json          adresse GitHub, artefact du portail, mode des liens de l'artefact
+docs/                       GÉNÉRÉ, publié par GitHub Pages, ne jamais modifier à la main
+artefact/index.html         GÉNÉRÉ, page à republier dans l'artefact « Espace cours commerce »
+.claude/                    agents spécialisés et leur contexte commun
+```
+
+Deux versions sortent du même contenu
+- **GitHub Pages** (https://klaidi-b.github.io/espace-cours/), version principale. Les ressources s'ouvrent dans le même onglet, avec une barre « ← Espace cours » en haut.
+- **Artefact claude.ai** (https://claude.ai/artifact/542eKy7LRPhmpUcr5BKpQd), gardé à jour. Avec `liens_dans_artefact` à `"claude"`, ses liens mènent aux artefacts d'origine. Avec `"github"`, ils mènent aux pages GitHub.
+
+## Règles intouchables
+
+1. Ne jamais modifier `docs/` ni `artefact/` à la main. Modifier `src/`, puis lancer `python outils/construire.py`.
+2. Ce qui est caché aux élèves le reste (chapitres `visible: false`, cours `archive: true`, quiz Kahoot réservés à l'enseignant).
+3. Ne jamais renommer une page de `src/ressources/` déjà publiée, ni changer un identifiant de cours. Des liens sont postés dans Google Classroom.
+4. Ne jamais renommer une clé localStorage sans migration. Toutes les pages partagent la même origine sur GitHub, donc une nouvelle page utilise une clé propre, préfixée par son nom.
+5. Aucune donnée d'élève ne quitte son appareil. Pas de traceur ni de mesure d'audience.
+6. Aucun corrigé ni version enseignant dans le dépôt. Il est public.
+7. Publier (push, artefact) seulement après l'accord de Le K.
+
+## Procédures
+
+### Ajouter une ressource
+1. Créer la page HTML autonome (un seul fichier, styles et scripts dans la page). Si la compétence `artefacts-pedagogiques` est disponible, la suivre pour le contenu.
+2. `python outils/ajouter_ressource.py --fichier <page.html> --cours <id> --chapitre <id> --titre "<titre>" --type <type>` (ou `--nouveau-chapitre "<titre>"`). Le script liste les cours et chapitres existants en cas d'erreur.
+3. `python outils/construire.py`, puis vérifier en local (plus bas).
+4. Après accord, publier sur GitHub, puis mettre à jour l'artefact.
+
+Une ressource créée d'abord comme artefact claude.ai se récupère avec l'outil `read_file` des artefacts (`paths: ["index.html"]`), puis s'ajoute de la même façon avec `--artefact <lien claude.ai>`.
+
+### Modifier une ressource ou le portail
+Modifier `src/ressources/<nom>.html`, `src/donnees/site.json` ou `src/portail.html`, puis construire. Pour un texte de cours ou un réglage, `site.json` suffit.
+
+### Vérifier en local
+```bash
+python outils/construire.py
+cd docs && python -m http.server 8080
+```
+Ouvrir http://localhost:8080 au format téléphone et ordinateur. Le mode édition de l'ancien artefact n'existe pas sur GitHub, c'est normal.
+
+### Publier sur GitHub
+```bash
+git add -A && git commit -m "<ce qui change>" && git push
+```
+GitHub Pages republie le dossier `docs/` en une à deux minutes.
+
+### Mettre à jour l'artefact claude.ai
+Nécessite les outils d'artefacts claude.ai (disponibles dans une conversation claude.ai, pas toujours dans Claude Code).
+1. Récupérer la version en ligne, `read_file` avec le slug de `outils/config.json` et `paths: ["index.html"]`.
+2. `python outils/comparer_artefact.py <fichier récupéré>`. S'il y a des différences, un collègue a modifié l'artefact directement. Les reporter dans `site.json` (après accord) avant d'aller plus loin.
+3. Publier `artefact/index.html` dans l'artefact (`publish_files`, slug et version lue à l'étape 1, l'artefact est public).
+
+## Agents
+
+Sept agents dans `.claude/agents/` (testeur élève, architecte de navigation, mobile d'abord, rédacteur d'interface, accessibilité, motivation, contrôleur avant publication). Leur contexte commun est `.claude/contexte-espace-cours.md`. Lancer `controleur-publication` avant toute publication importante.

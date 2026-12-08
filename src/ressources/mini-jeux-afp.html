@@ -1,0 +1,2054 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Mini-jeux AFP</title>
+<script id="suivi-ec">
+// ---------------------------------------------------------------- suivi des exercices (Espace cours)
+// Bouton « Envoyer mon résultat à l'enseignant » : ouvre le Google Form de l'enseignant (compte eduge), déjà rempli.
+// Rien n'est envoyé sans ce clic, puis le clic sur « Envoyer » dans le formulaire.
+(function(){
+  var FORM = {"url":"https://docs.google.com/forms/d/e/1FAIpQLSfslOOOdaTYM58H3aXUpuOAjlAvKFBimegRlKyQglnJKoMLvQ/viewform","champs":{"ex":"entry.1931998358","titre":"entry.1982676462","cours":"entry.1709187195","classe":"entry.1860396507","score":"entry.56671771","sur":"entry.641575250","points":"entry.1004497509","c":"entry.1943095132"}};
+  var COURS = "Mini-jeux AFP", CLASSE = "1re AFP";
+  function controle(ex, score, sur){ var s=String(ex)+"|"+score+"|"+sur+"|espace-cours-suivi-2026", x=0x811c9dc5; for(var i=0;i<s.length;i++){ x^=s.charCodeAt(i); x=Math.imul(x,0x01000193)>>>0; } return (x>>>0).toString(36); }
+  function enc(v){ return encodeURIComponent(String(v)).replace(/[!'()*]/g,function(c){ return "%"+c.charCodeAt(0).toString(16).toUpperCase(); }); }
+  function slug(t){ return String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40); }
+  function style(){
+    if(document.getElementById("suivi-ec-style")) return;
+    var s=document.createElement("style"); s.id="suivi-ec-style";
+    s.textContent=".suivi-ec{margin:16px 0 6px;display:grid;justify-items:center;gap:6px;text-align:center}"+
+      ".suivi-ec a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border-radius:12px;background:#E8601C;color:#fff;font:700 17px/1.2 Arial,Helvetica,sans-serif;text-decoration:none;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18);-webkit-tap-highlight-color:transparent;touch-action:manipulation}"+
+      "@media (hover:hover){.suivi-ec a:hover{background:#C4501A}}.suivi-ec a:focus-visible{outline:3px solid #1F4E78;outline-offset:3px}"+
+      ".suivi-ec p{margin:0;max-width:56ch;font-size:13px;line-height:1.45;opacity:.85}";
+    (document.head||document.documentElement).appendChild(s);
+  }
+  window.SuiviEC = {
+    slug: slug,
+    // o = { ex, titre, score, sur, points?, tu? } ; renvoie un élément à placer sous le résultat
+    bouton: function(o){
+      style();
+      var v={ ex:o.ex, titre:o.titre, cours:COURS, classe:CLASSE, score:o.score, sur:o.sur, points:o.points==null?"":o.points, c:controle(o.ex,o.score,o.sur) };
+      var q=["usp=pp_url"].concat(Object.keys(FORM.champs).map(function(k){ return FORM.champs[k]+"="+enc(v[k]); })).join("&");
+      var d=document.createElement("div"); d.className="suivi-ec";
+      var a=document.createElement("a"); a.href=FORM.url+"?"+q; a.target="_blank"; a.rel="noopener"; a.id="envoyer-resultat";
+      a.textContent="Envoyer mon résultat à l’enseignant";
+      var p=document.createElement("p");
+      p.textContent= o.tu
+        ? "Un formulaire s’ouvre, déjà rempli. Connecte-toi avec ton adresse eduge (pas ton adresse personnelle), coche « Enregistrer mon adresse e-mail », puis appuie sur « Envoyer »."
+        : "Un formulaire s’ouvre, déjà rempli. Connectez-vous avec votre adresse eduge (pas votre adresse personnelle), cochez « Enregistrer mon adresse e-mail », puis appuyez sur « Envoyer ».";
+      d.appendChild(a); d.appendChild(p); return d;
+    }
+  };
+})();
+</script>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Mise en page : portail en cartes, puis un jeu plein écran centré (courriel à gauche, fiche à droite, empilés sur téléphone). */
+:root{
+  --bleu:#1F4E78; --orange:#E8601C; --action:#C4501A; --clair:#D6E4F0;
+  --fond:#F4F7FB; --surface:#FFFFFF; --texte:#1A1A1A; --doux:#556270; --bord:#C9D5E3;
+  --juste:#1D6B3A; --juste-fond:#DDF0E3; --faux:#9A3A10; --faux-fond:#FCE8DD;
+  --segment:#EEF3F9; --titre:#1F4E78;
+  --police:Arial,Helvetica,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bleu:#2B5F8F; --orange:#F08A50; --action:#C4501A; --clair:#23405E;
+  --fond:#0F1A26; --surface:#172636; --texte:#E6EDF5; --doux:#A9B7C6; --bord:#2E4560;
+  --juste:#8FD6A6; --juste-fond:#1E3A28; --faux:#F2A27A; --faux-fond:#3D2418;
+  --segment:#1D3146; --titre:#9CC3E8; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bleu:#2B5F8F; --orange:#F08A50; --action:#C4501A; --clair:#23405E;
+  --fond:#0F1A26; --surface:#172636; --texte:#E6EDF5; --doux:#A9B7C6; --bord:#2E4560;
+  --juste:#8FD6A6; --juste-fond:#1E3A28; --faux:#F2A27A; --faux-fond:#3D2418;
+  --segment:#1D3146; --titre:#9CC3E8; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fond);color:var(--texte);font-family:var(--police);font-size:17px;line-height:1.5}
+.bande{background:var(--bleu);color:#fff}
+.bande .int{max-width:1100px;margin:0 auto;padding-block:14px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.bande h1{margin:0;font-size:1.2rem}
+.bande .classe{font-size:.85rem;font-weight:bold;background:var(--action);padding:4px 10px;border-radius:3px}
+.bande button.retour{font:inherit;font-weight:bold;color:#fff;background:transparent;border:2px solid #fff;padding:6px 12px;border-radius:4px;cursor:pointer}
+main{max-width:1100px;margin:0 auto;padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h2{color:var(--titre);font-size:1.15rem;margin:26px 0 10px;text-wrap:balance}
+h2:first-child{margin-top:0}
+p.intro{margin:0 0 6px;color:var(--doux);max-width:65ch}
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.carte{background:var(--surface);border:2px solid var(--bord);border-radius:6px;padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.carte h3{margin:0;font-size:1.05rem;color:var(--titre)}
+.carte p{margin:0;color:var(--doux);font-size:.95rem}
+.carte .pied{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:6px}
+.carte.prochain{border-style:dashed}
+.carte.prochain .etat{font-size:.85rem;font-weight:bold;color:var(--doux)}
+.etoiles{font-size:1.05rem;letter-spacing:2px;color:var(--orange);font-variant-numeric:tabular-nums;white-space:nowrap}
+.etoiles .vide{color:var(--bord)}
+.etoiles small{letter-spacing:0;color:var(--doux);font-size:.85rem;margin-left:4px}
+button.act,button.sec{font:inherit;font-weight:bold;border-radius:4px;cursor:pointer;padding:10px 18px}
+button.act{background:var(--action);color:#fff;border:2px solid var(--action)}
+button.act:hover{filter:brightness(.93)}
+button.sec{background:var(--surface);color:var(--titre);border:2px solid var(--titre)}
+button.sec:hover{background:var(--clair)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.note{background:var(--clair);padding:12px 16px;border-radius:4px;font-size:.93rem;margin-top:22px;max-width:75ch}
+.pied-page{color:var(--doux);font-size:.85rem;margin-top:26px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.lien{font:inherit;background:none;border:none;color:var(--titre);text-decoration:underline;cursor:pointer;padding:0}
+
+/* Accueil du jeu */
+.manches{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin:12px 0}
+.manche{font:inherit;text-align:left;background:var(--surface);border:2px solid var(--bord);border-radius:6px;padding:12px;cursor:pointer;color:var(--texte);display:flex;flex-direction:column;gap:4px}
+.manche:hover:not(:disabled){border-color:var(--titre)}
+.manche b{color:var(--titre)}
+.manche span{font-size:.88rem;color:var(--doux)}
+.manche:disabled{cursor:default;background:var(--fond)}
+.defi{background:var(--surface);border:2px solid var(--titre);border-radius:6px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}
+.defi p{margin:0}
+
+/* Jeu */
+.haut{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.haut .titre{font-weight:bold;color:var(--titre)}
+.progres{display:flex;gap:5px}
+.progres i{width:14px;height:14px;border-radius:50%;border:2px solid var(--titre);display:block}
+.progres i.fait{background:var(--titre)}
+.progres i.cours{background:var(--orange);border-color:var(--orange)}
+.chrono{font-weight:bold;font-size:1.2rem;font-variant-numeric:tabular-nums;color:var(--titre)}
+.chrono.fin{color:var(--faux)}
+.consigne{background:var(--surface);border:2px solid var(--titre);border-radius:6px;padding:14px 16px;margin-bottom:14px}
+.consigne .q{font-size:1.25rem;font-weight:bold;color:var(--titre);margin:2px 0 4px}
+.consigne .q em{font-style:normal;background:var(--clair);padding:0 8px;border-radius:3px}
+.consigne .aide{color:var(--doux);font-size:.93rem;margin:0}
+.consigne .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.zone{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:820px){.zone{grid-template-columns:1fr}}
+.courriel{background:var(--surface);border:1px solid var(--bord);border-radius:6px;overflow:hidden;min-width:0}
+.courriel .entete{background:var(--fond);border-bottom:1px solid var(--bord);padding:10px 14px;font-size:.88rem;color:var(--doux);display:grid;grid-template-columns:auto 1fr;gap:2px 10px}
+.courriel .entete b{color:var(--texte);font-weight:normal}
+.courriel .entete .obj{font-weight:bold;color:var(--texte)}
+.courriel .corps{padding:14px 16px;font-size:1.05rem;line-height:1.9}
+.courriel .corps p{margin:0 0 10px}
+.seg{background:var(--segment);border-radius:3px;padding:2px 3px;cursor:pointer;box-decoration-break:clone;-webkit-box-decoration-break:clone;border-bottom:2px solid transparent}
+.seg:hover{border-bottom-color:var(--titre)}
+.seg.faux{background:var(--faux-fond);color:var(--faux);border-bottom-color:var(--faux)}
+.seg.juste{background:var(--juste-fond);border-bottom-color:var(--juste)}
+.seg.montre{outline:3px solid var(--orange);outline-offset:1px}
+.tag{display:inline-block;font-size:.72rem;font-weight:bold;line-height:1.3;color:#fff;background:var(--juste);border-radius:3px;padding:1px 5px;margin-left:3px;vertical-align:middle}
+:root[data-theme="dark"] .tag{color:#0F1A26}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tag{color:#0F1A26}}
+.verrou .seg{cursor:default}
+.fiche{background:var(--surface);border:2px solid var(--bord);border-radius:6px;padding:12px 14px;min-width:0}
+.fiche h4{margin:0 0 8px;color:var(--titre);font-size:1rem}
+.fiche table{width:100%;border-collapse:collapse;font-size:.93rem}
+.fiche th{text-align:left;vertical-align:top;color:var(--titre);padding:6px 8px 6px 0;width:5.5em;white-space:nowrap}
+.fiche td{padding:6px 0;border-bottom:1px solid var(--bord);color:var(--texte)}
+.fiche tr.attente td{color:var(--doux)}
+.fiche tr.actuelle th,.fiche tr.actuelle td{background:var(--clair)}
+.fiche td.manque{color:var(--faux);font-weight:bold}
+.retourmsg{border-radius:4px;padding:10px 14px;margin-top:10px;font-size:.98rem}
+.retourmsg.ok{background:var(--juste-fond);color:var(--texte);border-left:5px solid var(--juste)}
+.retourmsg.ko{background:var(--faux-fond);color:var(--texte);border-left:5px solid var(--faux)}
+.choix{display:grid;gap:8px;margin-top:10px}
+.choix button{font:inherit;text-align:left;background:var(--surface);color:var(--texte);border:2px solid var(--bord);border-radius:4px;padding:10px 12px;cursor:pointer}
+.choix button:hover:not(:disabled){border-color:var(--titre)}
+.choix button.juste{border-color:var(--juste);background:var(--juste-fond)}
+.choix button.faux{border-color:var(--faux);background:var(--faux-fond)}
+.bilan{background:var(--surface);border:2px solid var(--titre);border-radius:6px;padding:22px;text-align:center;max-width:560px;margin:10px auto}
+.bilan .grandes{font-size:2.4rem;letter-spacing:6px;color:var(--orange)}
+.bilan .grandes .vide{color:var(--bord)}
+.bilan p{margin:8px 0}
+.bilan .actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.confirm{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap}
+/* Check-list du jour J */
+.cl-zone{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:16px;align-items:start}
+@media (max-width:820px){.cl-zone{grid-template-columns:1fr}}
+.cl-liste{background:var(--surface);border:2px solid var(--bord);border-radius:6px;padding:12px 14px;min-width:0}
+.cl-liste h4,.salle h4{margin:0 0 8px;color:var(--titre);font-size:1rem}
+.cl-liste ol{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.cl-liste li{display:grid;grid-template-columns:1.6em minmax(0,1fr);gap:6px;padding:6px 8px;border-radius:4px;font-size:.97rem}
+.cl-liste li .case{width:1.3em;height:1.3em;border:2px solid var(--titre);border-radius:3px;display:grid;place-items:center;font-size:.85rem;font-weight:bold;line-height:1}
+.cl-liste li.actuelle{background:var(--clair);font-weight:bold}
+.cl-liste li.pret .case{background:var(--juste);border-color:var(--juste);color:var(--surface)}
+.cl-liste li.regle .case{background:var(--orange);border-color:var(--orange);color:var(--surface)}
+.cl-liste li.attente{color:var(--doux)}
+.cl-fiche{margin-top:12px;font-size:.9rem;color:var(--doux);border-top:1px solid var(--bord);padding-top:8px}
+.cl-fiche b{color:var(--texte)}
+.salle{background:var(--surface);border:2px solid var(--bord);border-radius:6px;padding:12px 14px;min-width:0}
+.salle .plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.salle .zone-s{border:2px dashed var(--bord);border-radius:6px;padding:8px 10px;background:var(--fond);min-width:0}
+.salle .zone-s.vise{border:3px solid var(--orange);background:var(--surface)}
+.salle .zone-s b{display:block;color:var(--titre);font-size:.85rem;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.salle .zone-s ul{margin:0;padding-left:1.1em;font-size:.93rem}
+.salle .zone-s li{margin:2px 0}
+.ordre{display:grid;gap:8px;margin-top:10px}
+.ordre .item{display:grid;grid-template-columns:2em minmax(0,1fr) auto;align-items:center;gap:8px;background:var(--surface);border:2px solid var(--bord);border-radius:4px;padding:8px 10px}
+.ordre .item.juste{border-color:var(--juste);background:var(--juste-fond)}
+.ordre .item.faux{border-color:var(--faux);background:var(--faux-fond)}
+.ordre .num{font-weight:bold;color:var(--titre);text-align:center}
+.ordre .fl{display:flex;gap:6px}
+.ordre .fl button{font:inherit;font-weight:bold;width:2.4em;height:2.4em;border-radius:4px;border:2px solid var(--titre);background:var(--surface);color:var(--titre);cursor:pointer}
+.ordre .fl button:disabled{opacity:.3;cursor:default}
+.duo{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.duo button{min-width:9em}
+/* Tri des entreprises */
+.fiche-ent{background:var(--surface);border:2px solid var(--titre);border-radius:6px;padding:16px 18px;max-width:560px;margin:0 auto 14px;display:grid;gap:4px}
+.fiche-ent .nom{font-size:1.25rem;font-weight:bold;color:var(--titre)}
+.fiche-ent .desc{font-size:1.05rem}
+.fiche-ent .emp{font-variant-numeric:tabular-nums;color:var(--doux)}
+.fiche-ent .emp b{color:var(--texte);font-size:1.15rem}
+.fiche-ent .faits{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.fiche-ent .faits span{font-size:.82rem;font-weight:bold;background:var(--juste-fond);color:var(--texte);border-radius:3px;padding:2px 8px}
+.bacs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.bac{font:inherit;text-align:left;background:var(--surface);color:var(--texte);border:2px solid var(--titre);border-radius:6px;padding:10px 12px;cursor:pointer;display:grid;gap:4px;align-content:start;min-width:0}
+.bac:hover:not(:disabled){background:var(--clair)}
+.bac:disabled{cursor:default}
+.bac .t{font-weight:bold;font-size:1.05rem;color:var(--titre)}
+.bac .d{font-size:.85rem;color:var(--doux)}
+.bac .tas{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.bac .tas i{font-style:normal;font-size:.75rem;background:var(--fond);border:1px solid var(--bord);border-radius:3px;padding:1px 5px;color:var(--doux)}
+.bac.juste{border-color:var(--juste);background:var(--juste-fond)}
+.bac.faux{border-color:var(--faux);background:var(--faux-fond)}
+.bac.montre{outline:3px solid var(--orange);outline-offset:1px}
+.bac.juste:disabled,.bac.montre:disabled,.bac.faux:disabled{opacity:1}
+/* Calendrier à remonter */
+.cal-zone{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:820px){.cal-zone{grid-template-columns:1fr}}
+.cals{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;min-width:0}
+.mois{background:var(--surface);border:2px solid var(--bord);border-radius:6px;padding:10px;min-width:0}
+.mois h4{margin:0 0 6px;color:var(--titre);font-size:1rem;text-align:center}
+.mois .grille7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.mois .jsem{font-size:.75rem;font-weight:bold;color:var(--doux);text-align:center;padding:2px 0}
+.jour{font:inherit;font-size:.95rem;font-variant-numeric:tabular-nums;min-height:2.6em;border:1px solid var(--bord);border-radius:4px;background:var(--fond);color:var(--texte);cursor:pointer;padding:2px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;min-width:0}
+.jour:hover:not(:disabled){border-color:var(--titre);background:var(--clair)}
+.jour.vide{visibility:hidden}
+.jour.we{color:var(--doux)}
+.jour small{font-size:.62rem;font-weight:bold;line-height:1}
+.jour.evt{background:var(--orange);border-color:var(--orange);color:#fff;font-weight:bold}
+:root[data-theme="dark"] .jour.evt{color:#0F1A26}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .jour.evt{color:#0F1A26}}
+.jour.evt:hover:not(:disabled){background:var(--orange);border-color:var(--titre)}
+.jour.place:hover:not(:disabled){background:var(--juste-fond)}
+.jour.place{background:var(--juste-fond);border:2px solid var(--juste);font-weight:bold;color:var(--texte)}
+.jour.faux{background:var(--faux-fond);border:2px solid var(--faux)}
+.jour.montre{outline:3px solid var(--orange);outline-offset:1px}
+.retro{background:var(--surface);border:2px solid var(--bord);border-radius:6px;padding:12px 14px;min-width:0}
+.retro h4{margin:0 0 8px;color:var(--titre);font-size:1rem}
+.retro table{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:6px}
+.retro td{padding:5px 4px;border-bottom:1px solid var(--bord);vertical-align:top}
+.retro td.d{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:bold;color:var(--titre)}
+.retro tr.attente td{color:var(--doux)}
+.retro tr.attente td.d{font-weight:normal}
+.retro tr.evt td{color:var(--orange);font-weight:bold}
+.retro tr.actuelle td{background:var(--clair);color:var(--texte)}
+/* Qui s'en occupe ? */
+.boite-zone{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:16px;align-items:start}
+@media (max-width:820px){.boite-zone{grid-template-columns:1fr}.boite{order:2}}
+.boite{background:var(--surface);border:2px solid var(--bord);border-radius:6px;padding:12px 14px;min-width:0}
+.boite h4{margin:0 0 8px;color:var(--titre);font-size:1rem}
+.boite ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.boite li{padding:6px 8px;border-radius:4px;font-size:.9rem;display:grid;gap:2px;color:var(--doux);border-left:3px solid var(--bord)}
+.boite li.actuel{background:var(--clair);color:var(--texte);font-weight:bold;border-left-color:var(--orange)}
+.boite li.envoye{color:var(--texte);border-left-color:var(--juste)}
+.boite li .vers{font-size:.8rem;font-weight:bold;color:var(--juste)}
+.boite-msg{display:grid;gap:12px;min-width:0}
+.boite-msg .fiche-ent,.boite-msg .courriel{margin:0;max-width:none}
+/* Organigramme à remplir */
+.orga-zone{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:16px;align-items:start}
+@media (max-width:900px){.orga-zone{grid-template-columns:1fr}}
+.presentation{background:var(--surface);border:2px solid var(--bord);border-radius:6px;padding:12px 14px;min-width:0}
+.presentation h4{margin:0 0 6px;color:var(--titre);font-size:1rem}
+.presentation p{margin:0 0 8px;font-size:.97rem}
+.orga-defile{overflow-x:auto;background:var(--surface);border:2px solid var(--bord);border-radius:6px;padding:12px 6px}
+.orga{min-width:max-content;margin:0 auto;display:flex;justify-content:center}
+.orga ul{padding:18px 0 0;margin:0;position:relative;display:flex;justify-content:center}
+.orga > ul{padding-top:0}
+.orga li{list-style:none;position:relative;padding:18px 4px 0;display:flex;flex-direction:column;align-items:center}
+.orga > ul > li{padding-top:0}
+.orga li::before,.orga li::after{content:"";position:absolute;top:0;right:50%;width:50%;height:18px;border-top:2px solid var(--titre)}
+.orga li::after{right:auto;left:50%;border-left:2px solid var(--titre)}
+.orga li:only-child::before,.orga li:only-child::after{display:none}
+.orga li:only-child{padding-top:18px}
+.orga li:only-child > .poste{position:relative}
+.orga li:only-child > .poste::before{content:"";position:absolute;left:50%;top:-18px;height:18px;border-left:2px solid var(--titre)}
+.orga > ul > li:only-child > .tete-orga .poste::before{display:none}
+.orga li:first-child::before,.orga li:last-child::after{border:0 none}
+.orga li:last-child::before{border-right:2px solid var(--titre);border-radius:0 4px 0 0}
+.orga li:first-child::after{border-radius:4px 0 0 0}
+.orga ul ul::before{content:"";position:absolute;top:0;left:50%;height:18px;border-left:2px solid var(--titre)}
+.tete-orga{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;width:100%}
+.lien-conseil{display:flex;align-items:center}
+.lien-conseil i{display:block;width:22px;border-top:2px dashed var(--titre)}
+.poste{border:2px solid var(--titre);border-radius:6px;background:var(--surface);padding:6px 8px;min-width:104px;max-width:140px;text-align:center;display:grid;gap:2px}
+.poste .role{font-size:.72rem;color:var(--doux);line-height:1.2}
+.poste .nom{font-weight:bold;font-size:.9rem;color:var(--doux)}
+.poste.rempli{background:var(--juste-fond);border-color:var(--juste)}
+.poste.rempli .nom{color:var(--texte)}
+.poste.vise{border:3px solid var(--orange);background:var(--clair)}
+.poste.vise .nom{color:var(--orange)}
+.poste.conseil{border-style:dashed}
+.noms{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.noms button.juste{border-color:var(--juste);background:var(--juste-fond)}
+.noms button.faux{border-color:var(--faux);background:var(--faux-fond)}
+@media (prefers-reduced-motion:no-preference){.seg,.choix button{transition:background-color .15s}}
+</style>
+
+<div class="bande"><div class="int">
+  <h1 id="titreBande">Mini-jeux AFP</h1>
+  <span class="classe" id="classeBande">AFP 1re année</span>
+  <button class="retour" id="btnRetour" hidden>Tous les jeux</button>
+</div></div>
+<main id="app"></main>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------- Données ---------- */
+var QDEF = {
+  quoi:{l:"Quoi ?", d:"le type d'évènement et son programme"},
+  pourquoi:{l:"Pourquoi ?", d:"le but de l'évènement"},
+  qui:{l:"Qui ?", d:"le public, le nombre de participants, l'organisateur, les prestataires"},
+  ou:{l:"Où ?", d:"le lieu, la salle"},
+  quand:{l:"Quand ?", d:"la date et l'heure"},
+  comment:{l:"Comment ?", d:"le déroulement, le matériel, la manière d'inviter"},
+  combien:{l:"Combien ?", d:"le budget, le coût"}
+};
+var ORDRE_FICHE = ["quoi","pourquoi","qui","ou","quand","comment","combien"];
+
+/* Chaque segment : [texte, clés auxquelles il répond, notes facultatives par question] */
+var COURRIELS = [
+ { titre:"Le petit-déjeuner des apprentis", niveau:"4 questions, avec indices",
+   de:"Paul Meyer", a:"Léa Rochat", date:"11.01.2027", objet:"Petit-déjeuner d'accueil",
+   corps:[
+    [["Bonjour Léa,",[]]],
+    [["Nous organisons un petit-déjeuner d'accueil",["quoi"]],[" pour les six nouveaux apprentis.",["qui"]],[" Il aura lieu le lundi 1er février à 8 h",["quand"]],[" dans la cafétéria du 2e étage.",["ou"]]],
+    [["Merci de votre aide.",[]]],
+    [["Paul Meyer, responsable de la formation",["qui"]]]
+   ],
+   questions:[
+    {k:"quoi", indice:"Cherchez le genre d'évènement."},
+    {k:"qui", indice:"Cherchez des personnes."},
+    {k:"quand", indice:"Cherchez un jour et une heure."},
+    {k:"ou", indice:"Cherchez un endroit."}
+   ], indices:"toujours", absent:false },
+
+ { titre:"Les 20 ans du magasin", niveau:"6 questions, avec indices",
+   de:"Nadia Berset, Fleurs Lilas Sàrl", a:"Vous", date:"03.05.2027", objet:"Apéritif des 20 ans",
+   corps:[
+    [["Bonjour,",[]]],
+    [["Pour fêter nos 20 ans et remercier nos clients fidèles,",["pourquoi"]],[" nous aimerions offrir un apéritif",["quoi"]],[" le samedi 12 juin à 11 h,",["quand"]],[" dans notre magasin de la rue de Carouge.",["ou"]]],
+    [["Nous attendons une cinquantaine de personnes.",["qui"]],[" Le budget est de CHF 500.-.",["combien"]]],
+    [["Pouvez-vous m'aider à tout préparer ?",[]]],
+    [["Nadia Berset, gérante",["qui"]]]
+   ],
+   questions:[
+    {k:"pourquoi", indice:"Cherchez le but. Souvent avec « pour »."},
+    {k:"quoi", indice:"Cherchez ce que l'on va offrir aux clients."},
+    {k:"combien", indice:"Cherchez un montant en francs."},
+    {k:"quand", indice:"Cherchez un jour et une heure."},
+    {k:"qui", indice:"Cherchez le nombre de personnes."},
+    {k:"ou", indice:"Cherchez un endroit."}
+   ], indices:"toujours", absent:false },
+
+ { titre:"La soirée des lunettes", niveau:"7 questions, des informations manquent",
+   de:"Marc Dubois, Lumina Optique SA", a:"Vous", date:"08.02.2027", objet:"Présentation de la nouvelle collection",
+   corps:[
+    [["Bonjour,",[]]],
+    [["Nous voulons présenter notre nouvelle collection de lunettes à nos clients.",["pourquoi"]],[" Nous pensons à une soirée",["quoi"]],[" le jeudi 18 mars à 18 h 30.",["quand"]]],
+    [["Nous inviterons environ 40 clients.",["qui"]],[" La soirée aura lieu dans notre magasin du boulevard Carl-Vogt.",["ou"]]],
+    [["Merci de me faire une proposition.",[]]],
+    [["Marc Dubois, directeur",["qui"]]]
+   ],
+   questions:[
+    {k:"quand", indice:"Cherchez un jour et une heure."},
+    {k:"combien", indice:"Y a-t-il un montant en francs ?"},
+    {k:"pourquoi", indice:"Que veut faire le magasin avec cette soirée ?"},
+    {k:"ou", indice:"Cherchez un endroit."},
+    {k:"comment", indice:"Le courriel dit-il comment se passe la soirée ?"},
+    {k:"qui", indice:"Cherchez les invités."},
+    {k:"quoi", indice:"Cherchez le genre d'évènement."}
+   ], indices:"bouton", absent:true,
+   finale:{q:"Quelles informations devez-vous encore demander à M. Dubois ?",
+     choix:["Le budget et le déroulement de la soirée","La date et l'heure","Le nombre d'invités et le lieu","Le but de la soirée"], bonne:0,
+     expl:["Juste. Le courriel ne dit ni combien on peut dépenser, ni comment se passe la soirée.","La date et l'heure sont données, le jeudi 18 mars à 18 h 30.","Le courriel donne environ 40 clients et le magasin du boulevard Carl-Vogt.","Le but est donné, présenter la nouvelle collection."]}
+ },
+
+ { titre:"La sortie du personnel", niveau:"7 questions, attention aux pièges",
+   de:"Claire Roux, Fiduciaire Arve Conseil SA", a:"Vous", date:"14.06.2027", objet:"Sortie du personnel 2027",
+   corps:[
+    [["Bonjour,",[]]],
+    [["Comme chaque année, nous organisons la sortie du personnel",["quoi"]],[" pour remercier nos collaborateurs de leur travail.",["pourquoi"]],[" Nous serons 25 personnes.",["qui"]]],
+    [["L'an dernier, la sortie avait eu lieu le vendredi 4 septembre au Salève.",[],{_:"Ce passage parle de la sortie de l'an dernier, pas de celle de cette année."}],[" Cette année, elle aura lieu le vendredi 3 septembre.",["quand"]]],
+    [["Nous aimerions un repas",["quoi"]],[" dans un restaurant au bord du lac.",["ou"]],[" Les collaborateurs iront au restaurant en bateau, depuis le Jardin anglais.",["comment"],{ou:"Le Jardin anglais est le point de départ du bateau. L'évènement a lieu au restaurant."}]],
+    [["L'an dernier, nous avions dépensé CHF 2'000.-.",[],{_:"Ce montant est celui de l'an dernier. Cherchez le budget de cette année."}],[" Cette année, le budget est de CHF 2'500.-.",["combien"]]],
+    [["Merci de me proposer deux restaurants.",[]]],
+    [["Claire Roux, responsable des ressources humaines",["qui"]]]
+   ],
+   questions:[
+    {k:"quand"},{k:"combien"},{k:"ou"},{k:"comment"},{k:"pourquoi"},{k:"qui"},{k:"quoi"}
+   ], indices:"aucun", absent:true,
+   finale:{q:"Quelle information manque encore pour réserver le restaurant ?",
+     choix:["Le nombre de personnes","L'heure du repas","La date","Le budget"], bonne:1,
+     expl:["Le nombre est donné, 25 personnes.","Juste. On connaît le jour, mais pas l'heure du repas. Le restaurant en aura besoin.","La date est donnée, le vendredi 3 septembre.","Le budget est donné, CHF 2'500.-."]}
+ },
+
+ { titre:"Les portes ouvertes de l'atelier", niveau:"7 questions, le courriel le plus long",
+   de:"Samuel Keller, Atelier Vélo Plus", a:"Vous", date:"01.03.2027", objet:"Matinée portes ouvertes",
+   corps:[
+    [["Bonjour,",[]]],
+    [["Notre atelier de vélos vient d'ouvrir aux Pâquis.",["ou"]],[" Nous voulons le faire connaître aux habitants du quartier.",["pourquoi"]]],
+    [["Nous organisons une matinée portes ouvertes",["quoi"]],[" le samedi 15 mai, de 9 h à 12 h.",["quand"]],[" Nous attendons entre 60 et 80 visiteurs.",["qui"]]],
+    [["Les visiteurs pourront essayer des vélos électriques et boire un jus de fruits à notre stand.",["comment"]],[" Les essais se feront sur la place devant l'atelier.",["ou"]]],
+    [["Notre fournisseur, Rodano Cycles, nous prêtera dix vélos.",["qui"],{combien:"Dix vélos, c'est un nombre de vélos, pas un budget."}]],
+    [["Pour le budget, je dois encore en parler avec mon associée.",[],{combien:"Bien vu, ce passage parle du budget. Mais il dit justement que le budget n'est pas encore fixé. Le montant n'est donc pas dans le courriel."}]],
+    [["Merci d'avance,",[]],[" Samuel Keller",["qui"]]]
+   ],
+   questions:[
+    {k:"pourquoi"},{k:"combien"},{k:"quand"},{k:"ou"},{k:"qui"},{k:"comment"},{k:"quoi"}
+   ], indices:"aucun", absent:true,
+   finale:{q:"Les essais de vélos se font sur la place devant l'atelier. Que faut-il faire ?",
+     choix:["Prévenir les voisins la veille","Demander l'accord de Rodano Cycles","Demander une autorisation à la Ville et au Canton, au moins 30 jours avant","Rien, la place est juste devant l'atelier"], bonne:2,
+     expl:["C'est poli, mais cela ne suffit pas. La place fait partie du domaine public.","Le fournisseur prête les vélos. Il ne décide pas de l'usage de la place.","Juste. À Genève, un évènement sur le domaine public demande une autorisation de la Ville et du Canton, au moins 30 jours avant.","La place appartient au domaine public. Il faut une autorisation, même si elle est devant l'atelier."]}
+ }
+];
+
+var JEUX = [
+ {groupe:"D1 Organiser un évènement", liste:[
+  {id:"courriel", titre:"Le courriel surligneur", texte:"Lisez le courriel d'un client et touchez les passages qui répondent aux sept questions de la fiche évènement.", pret:true},
+  {id:"checklist", titre:"La check-list du jour J", texte:"La salle est-elle prête ? Comparez la check-list avec la salle et réglez les problèmes avant l'arrivée des invités.", pret:true},
+  {id:"calendrier", titre:"Le calendrier à remonter", texte:"Partez de la date de l'évènement et touchez la date limite de chaque tâche dans le calendrier.", pret:true}
+ ]},
+ {groupe:"C2 L'entreprise et son organisation", liste:[
+  {id:"tri", titre:"Le tri des entreprises", texte:"Primaire, secondaire ou tertiaire ? Bien ou service ? Petite ou grande entreprise ?", pret:true},
+  {id:"organigramme", titre:"L'organigramme à remplir", texte:"Lisez la présentation d'une entreprise et placez chaque personne dans sa case.", pret:true},
+  {id:"fonctions", titre:"Qui s'en occupe ?", texte:"Des tâches arrivent dans la boîte de réception. Envoyez chacune à la bonne fonction.", pret:true}
+ ]}
+];
+
+/* ---------- Progression (navigateur de l'élève seulement) ---------- */
+var CLE = "minijeux-afp:v1";
+var IDS_JEUX = ["courriel","checklist","tri","calendrier","fonctions","organigramme"];
+function progVide(){ var p={}; IDS_JEUX.forEach(function(k){ p[k]={etoiles:{}, defi:0}; }); return p; }
+var prog = progVide();
+try{ var lu = JSON.parse(localStorage.getItem(CLE)||"null"); if(lu && typeof lu==="object"){ IDS_JEUX.forEach(function(k){ if(lu[k]){ prog[k].etoiles = lu[k].etoiles||{}; prog[k].defi = lu[k].defi||0; } }); } }catch(e){}
+function sauver(){ try{ localStorage.setItem(CLE, JSON.stringify(prog)); }catch(e){} }
+
+/* ---------- Outils ---------- */
+var app = document.getElementById("app");
+function el(tag, attrs, enfants){
+  var n = document.createElement(tag);
+  if(attrs) for(var a in attrs){
+    if(a==="class") n.className = attrs[a];
+    else if(a==="text") n.textContent = attrs[a];
+    else if(a.slice(0,2)==="on") n.addEventListener(a.slice(2), attrs[a]);
+    else n.setAttribute(a, attrs[a]);
+  }
+  (enfants||[]).forEach(function(c){ if(c==null) return; n.appendChild(typeof c==="string"? document.createTextNode(c) : c); });
+  return n;
+}
+function etoiles(n, max, petit){
+  var s = el("span",{class:"etoiles","aria-label":n+" étoiles sur "+max});
+  if(max<=3){ for(var i=0;i<max;i++) s.appendChild(el("span",{class:i<n?"":"vide",text:"★"})); }
+  else { s.appendChild(el("span",{text:"★"})); s.appendChild(el("small",{text:n+" / "+max})); }
+  return s;
+}
+function melanger(t){ t=t.slice(); for(var i=t.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var x=t[i]; t[i]=t[j]; t[j]=x; } return t; }
+function totalEtoiles(jeu){ var t=0, e=prog[jeu].etoiles; for(var k in e) t+=e[k]; return t; }
+function nbManches(jeu){ return jeu==="courriel"? COURRIELS.length : (jeu==="checklist"? CHECKLISTS.length : (jeu==="calendrier"? CALS.length : (jeu==="fonctions"? BOITES.length : (jeu==="organigramme"? ORGAS.length : TRIS.length)))); }
+var minuteur = null;
+function stopMinuteur(){ if(minuteur){ clearInterval(minuteur); minuteur=null; } }
+/* Vision, phase 3 : après une erreur dans un défi, la correction reste affichée, chrono arrêté, jusqu'au bouton « Continuer » */
+function boutonSuivantDefi(suite){
+  var msgs = app.querySelectorAll(".retourmsg"), m = msgs[msgs.length-1];
+  var b = el("button",{class:"act",text:"Continuer",onclick:function(){ b.disabled = true; suite(); }});
+  var d = el("div",{class:"actions"},[b]);
+  if(m && m.parentNode) m.parentNode.insertBefore(d, m.nextSibling); else app.appendChild(d);
+  try { b.focus({preventScroll:false}); } catch(e){ b.focus(); }
+}
+
+/* ---------- Navigation ---------- */
+var btnRetour = document.getElementById("btnRetour");
+btnRetour.addEventListener("click", function(){ aller(""); });
+function aller(h){ if(location.hash.replace("#","")===h) route(); else location.hash = h; }
+window.addEventListener("hashchange", route);
+function route(){
+  stopMinuteur();
+  var h = location.hash.replace("#","");
+  window.scrollTo(0,0);
+  if(h==="courriel") accueilCourriel();
+  else if(h==="checklist") accueilChecklist();
+  else if(h==="tri") accueilTri();
+  else if(h==="calendrier") accueilCalendrier();
+  else if(h==="fonctions") accueilFonctions();
+  else if(h==="organigramme") accueilOrga();
+  else portail();
+}
+
+/* ---------- Portail ---------- */
+function portail(){
+  btnRetour.hidden = true;
+  document.getElementById("titreBande").textContent = "Mini-jeux AFP";
+  app.innerHTML = "";
+  app.appendChild(el("p",{class:"intro",text:"Des jeux courts pour s'entraîner. Une manche dure quelques minutes. Gagnez jusqu'à trois étoiles par manche."}));
+  JEUX.forEach(function(g){
+    app.appendChild(el("h2",{text:g.groupe}));
+    var grille = el("div",{class:"grille"});
+    g.liste.forEach(function(j){
+      var pied;
+      if(j.pret){
+        pied = el("div",{class:"pied"},[ etoiles(totalEtoiles(j.id), nbManches(j.id)*3), el("button",{class:"act",text:"Jouer",onclick:function(){ aller(j.id); }}) ]);
+      } else {
+        pied = el("div",{class:"pied"},[ el("span",{class:"etat",text:"En préparation"}) ]);
+      }
+      grille.appendChild(el("div",{class:"carte"+(j.pret?"":" prochain")},[ el("h3",{text:j.titre}), el("p",{text:j.texte}), pied ]));
+    });
+    app.appendChild(grille);
+  });
+  var pp = el("div",{class:"pied-page"},[ el("span",{text:"Vos étoiles restent sur cet appareil. Rien n'est envoyé, sauf par le bouton « Envoyer mon résultat »."}) ]);
+  var zone = el("span",{class:"confirm"});
+  var b = el("button",{class:"lien",text:"Effacer mes étoiles"});
+  b.addEventListener("click", function(){
+    zone.innerHTML="";
+    zone.appendChild(el("span",{text:"Tout effacer ?"}));
+    zone.appendChild(el("button",{class:"sec",text:"Oui, effacer",onclick:function(){ prog=progVide(); sauver(); portail(); }}));
+    zone.appendChild(el("button",{class:"lien",text:"Annuler",onclick:function(){ portail(); }}));
+  });
+  zone.appendChild(b); pp.appendChild(zone);
+  app.appendChild(pp);
+}
+
+/* ---------- Le courriel surligneur : accueil ---------- */
+function accueilCourriel(){
+  btnRetour.hidden = false;
+  document.getElementById("titreBande").textContent = "Le courriel surligneur";
+  app.innerHTML = "";
+  app.appendChild(el("h2",{text:"Choisissez une manche"}));
+  app.appendChild(el("p",{class:"intro",text:"Un client vous écrit pour organiser un évènement. Lisez son courriel et remplissez la fiche évènement en touchant les bons passages. Réussissez une manche pour ouvrir la suivante."}));
+  var m = el("div",{class:"manches"});
+  COURRIELS.forEach(function(c,i){
+    var ouvert = i===0 || prog.courriel.etoiles[i-1]>0;
+    var et = prog.courriel.etoiles[i]||0;
+    var b = el("button",{class:"manche"},[
+      el("b",{text:"Manche "+(i+1)}),
+      el("span",{text:ouvert? c.titre : "Réussissez la manche "+i+" d'abord"}),
+      el("span",{text:c.niveau}),
+      etoiles(et,3)
+    ]);
+    if(!ouvert) b.disabled = true; else b.addEventListener("click", function(){ jouerManche(i); });
+    m.appendChild(b);
+  });
+  app.appendChild(m);
+  var record = prog.courriel.defi;
+  app.appendChild(el("div",{class:"defi"},[
+    el("div",{},[ el("p",{},[el("b",{text:"Défi 2 minutes"})]), el("p",{class:"intro",text:"Des questions de tous les courriels, le plus vite possible. Une seule réponse par question. Le chrono s'arrête pendant la correction."+(record? " Votre record est de "+record+" bonnes réponses." : "")}) ]),
+    el("button",{class:"sec",text:"Lancer le défi",onclick:lancerDefi})
+  ]));
+  app.appendChild(el("div",{class:"note"},[ el("b",{text:"Rappel du cours. "}), "La fiche évènement répond à sept questions, quoi, pourquoi, qui, où, quand, comment et combien. Ce qui manque doit être demandé au client." ]));
+}
+
+/* ---------- Affichage commun d'un courriel ---------- */
+function dessinerCourriel(c, surSegment){
+  var segs = [];
+  var corps = el("div",{class:"corps"});
+  c.corps.forEach(function(par){
+    var p = el("p");
+    par.forEach(function(s){
+      if(!s[1].length && !s[2] && /^(Bonjour|Merci)/.test(s[0].trim())){ p.appendChild(document.createTextNode(s[0])); return; }
+      var sp = el("span",{class:"seg",role:"button",tabindex:"0",text:s[0].replace(/^ /,"")});
+      var obj = {txt:s[0].trim(), k:s[1], notes:s[2]||{}, node:sp};
+      if(/^ /.test(s[0])) p.appendChild(document.createTextNode(" "));
+      sp.addEventListener("click", function(){ surSegment(obj); });
+      sp.addEventListener("keydown", function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); surSegment(obj); } });
+      p.appendChild(sp); segs.push(obj);
+    });
+    corps.appendChild(p);
+  });
+  var boite = el("div",{class:"courriel"},[
+    el("div",{class:"entete"},[ "De", el("b",{text:c.de}), "À", el("b",{text:c.a}), "Date", el("b",{text:c.date}), "Objet", el("b",{class:"obj",text:c.objet}) ]),
+    corps
+  ]);
+  return {node:boite, segs:segs};
+}
+function expliquerFaux(seg, k){
+  if(seg.notes[k]) return seg.notes[k];
+  if(seg.notes._) return seg.notes._;
+  if(seg.k.length) return "Ce passage répond à la question « "+QDEF[seg.k[0]].l+" », pas à « "+QDEF[k].l+" ».";
+  return "Ce passage ne répond pas à la question « "+QDEF[k].l+" ».";
+}
+
+/* ---------- Une manche ---------- */
+function jouerManche(i){
+  var c = COURRIELS[i];
+  var etape = 0, erreurs = 0, essais = 0, fini = false, enFinale = false;
+  var trouve = {};
+  app.innerHTML = "";
+  var haut = el("div",{class:"haut"},[ el("span",{class:"titre",text:"Manche "+(i+1)+" · "+c.titre}) ]);
+  var pastilles = el("div",{class:"progres","aria-hidden":"true"});
+  var nbEtapes = c.questions.length + (c.finale?1:0);
+  for(var x=0;x<nbEtapes;x++) pastilles.appendChild(el("i"));
+  haut.appendChild(pastilles);
+  app.appendChild(haut);
+  var consigne = el("div",{class:"consigne","aria-live":"polite"});
+  app.appendChild(consigne);
+  var dc = dessinerCourriel(c, clicSegment);
+  var fiche = el("div",{class:"fiche"});
+  app.appendChild(el("div",{class:"zone"},[ dc.node, fiche ]));
+
+  function majPastilles(){
+    Array.prototype.forEach.call(pastilles.children, function(p,j){ p.className = j<etape? "fait" : (j===etape && !fini? "cours" : ""); });
+  }
+  function majFiche(){
+    fiche.innerHTML = "";
+    fiche.appendChild(el("h4",{text:"Fiche évènement"}));
+    var t = el("table");
+    var demandees = c.questions.map(function(q){ return q.k; });
+    ORDRE_FICHE.forEach(function(k){
+      if(demandees.indexOf(k)<0) return;
+      var v = trouve[k];
+      var actuelle = !enFinale && !fini && c.questions[etape] && c.questions[etape].k===k;
+      var td = v===undefined? el("td",{text:actuelle? "À trouver" : ""}) : (v===null? el("td",{class:"manque",text:"À demander au client"}) : el("td",{text:v}));
+      t.appendChild(el("tr",{class:(v===undefined?"attente":"")+(actuelle?" actuelle":"")},[ el("th",{text:QDEF[k].l}), td ]));
+    });
+    fiche.appendChild(t);
+  }
+  function poserQuestion(){
+    essais = 0;
+    var q = c.questions[etape];
+    consigne.innerHTML = "";
+    consigne.appendChild(el("div",{class:"aide",text:"Question "+(etape+1)+" sur "+c.questions.length}));
+    consigne.appendChild(el("div",{class:"q"},[ "Touchez le passage qui répond à ", el("em",{text:QDEF[q.k].l}) ]));
+    var aide = el("p",{class:"aide",text:"Rappel, "+QDEF[q.k].l+" = "+QDEF[q.k].d+"."});
+    if(c.indices==="toujours"){ consigne.appendChild(aide); if(q.indice) consigne.appendChild(el("p",{class:"aide"},[el("b",{text:"Indice. "}), q.indice])); }
+    var actions = el("div",{class:"actions"});
+    if(c.absent) actions.appendChild(el("button",{class:"sec",text:"Ce n'est pas dans le courriel",onclick:function(){ repondre(null); }}));
+    if(c.indices==="bouton"){
+      var bi = el("button",{class:"lien",text:"Voir un indice"});
+      bi.addEventListener("click", function(){ bi.replaceWith(el("p",{class:"aide"},[el("b",{text:"Indice. "}), aide.textContent+" "+(q.indice||"")])); });
+      actions.appendChild(bi);
+    }
+    if(actions.children.length) consigne.appendChild(actions);
+    if(etape===0 && c.absent && i===2) consigne.appendChild(el("p",{class:"aide"},[el("b",{text:"Nouveau. "}),"Certaines informations manquent. Dans ce cas, touchez « Ce n'est pas dans le courriel »."]));
+    majPastilles(); majFiche();
+  }
+  function message(ok, texte, suite){
+    var old = consigne.querySelector(".retourmsg"); if(old) old.remove();
+    var m = el("div",{class:"retourmsg "+(ok?"ok":"ko")},[ texte ]);
+    if(suite){ m.appendChild(el("div",{class:"actions"},[ el("button",{class:"act",text:"Continuer",onclick:suite}) ])); }
+    consigne.appendChild(m);
+    var b = m.querySelector("button"); if(b) b.focus();
+  }
+  function marquer(k){
+    dc.segs.forEach(function(s){
+      if(s.k.indexOf(k)>=0){ s.node.classList.remove("faux","montre"); s.node.classList.add("juste"); s.node.appendChild(el("span",{class:"tag",text:QDEF[k].l})); }
+    });
+  }
+  function nettoyerFaux(){ dc.segs.forEach(function(s){ s.node.classList.remove("faux","montre"); }); }
+  function clicSegment(seg){
+    if(fini || enFinale || app.classList.contains("verrou")) return;
+    repondre(seg);
+  }
+  function repondre(seg){
+    var q = c.questions[etape];
+    var present = dc.segs.some(function(s){ return s.k.indexOf(q.k)>=0; });
+    var juste = seg===null ? !present : seg.k.indexOf(q.k)>=0;
+    nettoyerFaux();
+    if(juste){
+      if(seg===null){ trouve[q.k]=null; }
+      else { trouve[q.k]=seg.txt.replace(/[.,]$/,""); marquer(q.k); }
+      app.classList.add("verrou");
+      message(true, seg===null? "Juste. Le courriel ne dit rien sur « "+QDEF[q.k].l+" ». Il faudra le demander au client." : "Juste. « "+QDEF[q.k].l+" » = "+QDEF[q.k].d+".", suivant);
+      majFiche();
+      return;
+    }
+    essais++; erreurs++;
+    var txt;
+    if(seg===null) txt = "L'information est dans le courriel. Relisez-le.";
+    else { seg.node.classList.add("faux"); txt = expliquerFaux(seg, q.k); }
+    if(essais>=2){
+      app.classList.add("verrou");
+      if(present){
+        dc.segs.forEach(function(s){ if(s.k.indexOf(q.k)>=0) s.node.classList.add("montre"); });
+        var bonSeg = dc.segs.filter(function(s){ return s.k.indexOf(q.k)>=0; })[0];
+        trouve[q.k] = bonSeg.txt.replace(/[.,]$/,"");
+        message(false, txt+" La bonne réponse est encadrée en orange.", function(){ marquer(q.k); suivant(); });
+      } else {
+        trouve[q.k]=null;
+        message(false, txt+" Ici, l'information n'est pas dans le courriel. Il faudra la demander au client.", suivant);
+      }
+      majFiche();
+    } else {
+      message(false, txt+" Essayez encore.");
+    }
+  }
+  function suivant(){
+    app.classList.remove("verrou");
+    nettoyerFaux();
+    etape++;
+    if(etape<c.questions.length) poserQuestion();
+    else if(c.finale) poserFinale();
+    else terminer();
+  }
+  function poserFinale(){
+    enFinale = true; majPastilles(); majFiche();
+    var f = c.finale;
+    consigne.innerHTML = "";
+    consigne.appendChild(el("div",{class:"aide",text:"Dernière question"}));
+    consigne.appendChild(el("div",{class:"q",text:f.q}));
+    var ch = el("div",{class:"choix"});
+    var essaisF = 0;
+    f.choix.forEach(function(t,j){
+      var b = el("button",{text:t});
+      b.addEventListener("click", function(){
+        var old = consigne.querySelector(".retourmsg"); if(old) old.remove();
+        if(j===f.bonne){
+          b.classList.add("juste");
+          Array.prototype.forEach.call(ch.children,function(x){ x.disabled=true; });
+          message(true, f.expl[j], function(){ etape++; terminer(); });
+        } else {
+          essaisF++; erreurs++;
+          b.classList.add("faux"); b.disabled = true;
+          if(essaisF>=2){
+            ch.children[f.bonne].classList.add("juste");
+            Array.prototype.forEach.call(ch.children,function(x){ x.disabled=true; });
+            message(false, f.expl[j]+" "+f.expl[f.bonne], function(){ etape++; terminer(); });
+          } else message(false, f.expl[j]+" Essayez encore.");
+        }
+      });
+      ch.appendChild(b);
+    });
+    consigne.appendChild(ch);
+  }
+  function terminer(){
+    fini = true; enFinale = false; majPastilles(); majFiche();
+    var n = erreurs===0? 3 : (erreurs<=2? 2 : 1);
+    if(!prog.courriel.etoiles[i] || prog.courriel.etoiles[i]<n){ prog.courriel.etoiles[i]=n; sauver(); }
+    consigne.innerHTML = "";
+    var phrase = erreurs===0? "Sans aucune erreur. Bravo." : (erreurs===1? "Une seule erreur. Très bien." : erreurs+" erreurs. La fiche est complète.");
+    var acts = el("div",{class:"actions"});
+    if(i<COURRIELS.length-1) acts.appendChild(el("button",{class:"act",text:"Manche suivante",onclick:function(){ jouerManche(i+1); }}));
+    acts.appendChild(el("button",{class:"sec",text:"Rejouer cette manche",onclick:function(){ jouerManche(i); }}));
+    acts.appendChild(el("button",{class:"sec",text:"Choisir une manche",onclick:accueilCourriel}));
+    var g = el("div",{class:"grandes"}); for(var s=0;s<3;s++) g.appendChild(el("span",{class:s<n?"":"vide",text:"★"}));
+    consigne.appendChild(el("div",{class:"bilan"},[ g, el("p",{},[el("b",{text:phrase})]), el("p",{class:"aide",text:"La fiche évènement est remplie. Relisez-la à côté du courriel."}), acts ]));
+    consigne.appendChild(SuiviEC.bouton({ ex: "mini-jeux-afp-courriel-m" + (i + 1), titre: "Le courriel surligneur · Manche " + (i + 1), score: n, sur: 3 }));
+    app.classList.add("verrou");
+  }
+  app.classList.remove("verrou");
+  poserQuestion();
+}
+
+/* ---------- Défi 2 minutes ---------- */
+function lancerDefi(){
+  var pool = [];
+  COURRIELS.forEach(function(c,ci){ c.questions.forEach(function(q){ pool.push({ci:ci,k:q.k}); }); });
+  pool = melanger(pool);
+  var pos = 0, score = 0, reste = 120, bloque = false;
+  app.classList.remove("verrou");
+  app.innerHTML = "";
+  var chrono = el("span",{class:"chrono",text:"2:00"});
+  var scoreEl = el("span",{class:"titre",text:"0 bonne réponse"});
+  app.appendChild(el("div",{class:"haut"},[ scoreEl, chrono ]));
+  var consigne = el("div",{class:"consigne","aria-live":"polite"});
+  var zone = el("div");
+  app.appendChild(consigne); app.appendChild(zone);
+  function maj(){ var m=Math.floor(reste/60), s=reste%60; chrono.textContent = m+":"+(s<10?"0":"")+s; chrono.classList.toggle("fin", reste<=15); }
+  minuteur = setInterval(function(){ if(bloque) return; reste--; maj(); if(reste<=0) fin(); }, 1000);
+  function question(){
+    if(pos>=pool.length) pool = pool.concat(melanger(pool));
+    var it = pool[pos], c = COURRIELS[it.ci];
+    bloque = false;
+    consigne.innerHTML = "";
+    consigne.appendChild(el("div",{class:"q"},[ "Touchez le passage qui répond à ", el("em",{text:QDEF[it.k].l}) ]));
+    consigne.appendChild(el("div",{class:"actions"},[ el("button",{class:"sec",text:"Ce n'est pas dans le courriel",onclick:function(){ rep(null); }}) ]));
+    var dc = dessinerCourriel(c, function(s){ rep(s); });
+    zone.innerHTML = ""; zone.appendChild(dc.node);
+    function rep(seg){
+      if(bloque) return; bloque = true;
+      var present = dc.segs.some(function(s){ return s.k.indexOf(it.k)>=0; });
+      var juste = seg===null? !present : seg.k.indexOf(it.k)>=0;
+      if(juste){ score++; scoreEl.textContent = score+(score>1?" bonnes réponses":" bonne réponse"); }
+      if(seg) seg.node.classList.add(juste?"juste":"faux");
+      if(!juste && present) dc.segs.forEach(function(s){ if(s.k.indexOf(it.k)>=0) s.node.classList.add("montre"); });
+      var m = el("div",{class:"retourmsg "+(juste?"ok":"ko"),text: juste? "Juste." : (present? "Non. La bonne réponse est encadrée." : "Non. Cette information n'est pas dans le courriel.")});
+      consigne.appendChild(m);
+      if(juste) setTimeout(function(){ if(reste>0){ pos++; question(); } }, 600); else boutonSuivantDefi(function(){ if(reste>0){ pos++; question(); } });
+    }
+  }
+  function fin(){
+    stopMinuteur(); bloque = true;
+    var record = score>prog.courriel.defi;
+    if(record){ prog.courriel.defi = score; sauver(); }
+    zone.innerHTML = ""; consigne.innerHTML = "";
+    consigne.appendChild(el("div",{class:"bilan"},[
+      el("p",{class:"aide",text:"Temps écoulé"}),
+      el("div",{class:"grandes",text:String(score)}),
+      el("p",{},[el("b",{text: score+(score>1?" bonnes réponses":" bonne réponse")+(record&&score>0? ". Nouveau record." : ".")})]),
+      el("div",{class:"actions"},[ el("button",{class:"act",text:"Rejouer le défi",onclick:lancerDefi}), el("button",{class:"sec",text:"Retour aux manches",onclick:accueilCourriel}) ])
+    ]));
+  }
+  maj(); question();
+}
+
+/* ---------- La check-list du jour J : données ---------- */
+var CHECKLISTS = [
+ { titre:"La matinée des apprentis", niveau:"4 lignes, la zone à regarder est montrée", aide:true,
+   evenement:"Garage du Lac SA, matinée d'accueil des nouveaux apprentis",
+   fiche:["Lundi 23 août, de 8 h 30 à 12 h","12 apprentis et 8 formateurs, 20 personnes","Petit-déjeuner, visite, remise du matériel et des badges"],
+   heure:"La salle à 8 h, 30 minutes avant le début",
+   zones:[
+    {id:"accueil", nom:"Accueil", obs:["20 badges avec les noms, triés par ordre alphabétique"]},
+    {id:"salle", nom:"Salle", obs:["20 chaises autour de trois tables"]},
+    {id:"buffet", nom:"Buffet", obs:["Croissants et jus d'orange pour 20 personnes","Le café et le thé ne sont pas encore là. Le traiteur a noté une livraison à 9 h 15."]},
+    {id:"materiel", nom:"Matériel", obs:["12 sacs de bienvenue pour les apprentis"]}
+   ],
+   lignes:[
+    {t:"Badges pour les 20 participants", zone:"accueil", pret:true, expl:"Il y a 20 badges pour 20 participants."},
+    {t:"20 chaises", zone:"salle", pret:true, expl:"Il y a bien 20 chaises."},
+    {t:"Café et thé chauds à 8 h 30", zone:"buffet", pret:false, expl:"Le café et le thé arrivent à 9 h 15, mais le petit-déjeuner commence à 8 h 30.",
+     action:{choix:["Attendre 9 h 15 sans rien dire","Appeler le traiteur pour une livraison avant 8 h 30","Annuler le petit-déjeuner"], bonne:1,
+       expl:["Les participants n'auront rien de chaud à boire pendant 45 minutes. Il faut agir avant.","Juste. On appelle tout de suite le prestataire pour corriger l'heure de livraison.","Le petit-déjeuner fait partie du programme. Un retard se règle, il ne faut pas tout annuler."]}},
+    {t:"Sacs de bienvenue pour les 12 apprentis", zone:"materiel", pret:true, expl:"Il y a 12 sacs pour 12 apprentis. Les formateurs n'en reçoivent pas."}
+   ]},
+
+ { titre:"La séance des locataires", niveau:"5 lignes, deux problèmes", aide:true,
+   evenement:"Régie du Rond-Point SA, séance d'information pour les locataires",
+   fiche:["Jeudi 4 mars, de 18 h à 19 h 30","30 locataires inscrits","Présentation des travaux de l'immeuble, puis verre de l'amitié sans alcool"],
+   heure:"La salle à 17 h 30",
+   zones:[
+    {id:"accueil", nom:"Accueil", obs:["La liste des 30 inscrits est posée sur la table"]},
+    {id:"salle", nom:"Salle", obs:["24 chaises en rangées face à l'écran","Le projecteur est allumé, la présentation s'affiche"]},
+    {id:"son", nom:"Son", obs:["Le micro ne s'allume pas. Aucune pile de rechange dans la salle."]},
+    {id:"buffet", nom:"Buffet", obs:["Eau, jus de pomme et sirop"]}
+   ],
+   lignes:[
+    {t:"Liste des 30 inscrits à l'accueil", zone:"accueil", pret:true, expl:"La liste est sur la table d'accueil."},
+    {t:"Projecteur branché et présentation testée", zone:"salle", pret:true, expl:"Le projecteur est allumé et la présentation s'affiche."},
+    {t:"30 chaises", zone:"salle", pret:false, expl:"Il y a 24 chaises pour 30 inscrits. Il en manque 6.",
+     action:{choix:["Ajouter 6 chaises prises dans la salle voisine","Demander à 6 personnes de rester debout","Renvoyer les 6 derniers arrivés"], bonne:0,
+       expl:["Juste. On complète avant l'arrivée des locataires.","Les locataires inscrits doivent pouvoir s'asseoir. Il reste 30 minutes pour régler le problème.","Ces personnes sont inscrites. On ne les renvoie pas, on ajoute des chaises."]}},
+    {t:"Micro avec des piles neuves", zone:"son", pret:false, expl:"Le micro ne s'allume pas et il n'y a pas de piles de rechange.",
+     action:{choix:["Faire la séance sans micro sans prévenir personne","Reporter la séance","Chercher des piles neuves au secrétariat et tester le micro"], bonne:2,
+       expl:["Le fond de la salle risque de ne rien entendre. Le problème se règle facilement.","Reporter une séance pour des piles serait exagéré.","Juste. On remplace les piles et on teste le micro avant le début."]}},
+    {t:"Boissons sans alcool", zone:"buffet", pret:true, expl:"Eau, jus de pomme et sirop, aucune boisson n'a d'alcool."}
+   ]},
+
+ { titre:"Les 20 ans du magasin", niveau:"6 lignes, il faut calculer", aide:false,
+   evenement:"Fleurs Lilas Sàrl, apéritif des 20 ans (le courriel de la manche 2 du courriel surligneur)",
+   fiche:["Samedi 12 juin, à 11 h, dans le magasin","Une cinquantaine de personnes, dont des enfants","Prévoir des boissons sans alcool"],
+   heure:"Le magasin à 10 h 15",
+   zones:[
+    {id:"entree", nom:"Entrée", obs:["Le magasin est ouvert, la gérante a la clé","Un panneau annonce l'apéritif des 20 ans, samedi 12 juin, 11 h"]},
+    {id:"buffet", nom:"Buffet", obs:["Trois cartons de 20 verres","Du vin blanc et du prosecco","Un paquet de 30 serviettes et 30 assiettes"]},
+    {id:"reserve", nom:"Réserve", obs:["Deux grands sacs-poubelle"]}
+   ],
+   lignes:[
+    {t:"Verres pour 50 personnes", zone:"buffet", pret:true, expl:"Trois cartons de 20 verres, cela fait 60 verres. C'est assez pour 50 personnes."},
+    {t:"Boissons sans alcool pour les enfants", zone:"buffet", pret:false, expl:"Le buffet n'a que du vin et du prosecco. Il n'y a rien pour les enfants ni pour ceux qui ne boivent pas d'alcool.",
+     action:{choix:["Acheter de l'eau et des jus de fruits avant 11 h","Servir du vin à tout le monde","Demander aux parents d'apporter des boissons"], bonne:0,
+       expl:["Juste. Il reste 45 minutes pour compléter le buffet.","Les enfants ne peuvent pas boire d'alcool. La fiche demande des boissons sans alcool.","Ce sont les invités. C'est à l'organisateur de prévoir les boissons."]}},
+    {t:"Clé du magasin", zone:"entree", pret:true, expl:"La gérante a la clé et le magasin est ouvert."},
+    {t:"Panneau d'accueil avec la bonne date", zone:"entree", pret:true, expl:"Le panneau indique le samedi 12 juin à 11 h, comme la fiche."},
+    {t:"Serviettes et assiettes pour 50 personnes", zone:"buffet", pret:false, expl:"Il y a 30 serviettes et 30 assiettes pour 50 personnes. Il en manque 20.",
+     action:{choix:["Limiter l'apéritif aux 30 premiers clients","Acheter 20 serviettes et 20 assiettes de plus","Servir sans assiettes"], bonne:1,
+       expl:["Tous les clients sont invités. On complète le matériel.","Juste. 50 moins 30, il en manque 20.","Les invités en auront besoin pour se servir. Il faut compléter."]}},
+    {t:"Sacs-poubelle pour le rangement", zone:"reserve", pret:true, expl:"Deux grands sacs-poubelle sont dans la réserve."}
+   ]},
+
+ { titre:"La soirée des lunettes", niveau:"6 lignes, lisez bien la fiche", aide:false,
+   evenement:"Lumina Optique SA, présentation de la nouvelle collection (le courriel de la manche 3 du courriel surligneur)",
+   fiche:["Jeudi 18 mars, à 18 h 30","40 clients invités","Deux clients ont annoncé une allergie aux noix","Une cliente vient en fauteuil roulant"],
+   heure:"Le magasin à 17 h 45",
+   zones:[
+    {id:"entree", nom:"Entrée", obs:["Trois cartons de lunettes sont posés sur la rampe d'accès","Un portant avec 40 cintres pour les manteaux"]},
+    {id:"accueil", nom:"Accueil", obs:["La liste des 40 invités"]},
+    {id:"magasin", nom:"Magasin", obs:["L'ordinateur est allumé, la présentation est ouverte"]},
+    {id:"buffet", nom:"Buffet", obs:["Deux cartons de 20 flûtes","Des mini-sandwichs du traiteur. L'étiquette indique qu'ils contiennent des noix."]}
+   ],
+   lignes:[
+    {t:"Liste des invités à l'accueil", zone:"accueil", pret:true, expl:"La liste des 40 invités est à l'accueil."},
+    {t:"Entrée accessible en fauteuil roulant", zone:"entree", pret:false, expl:"Les cartons bloquent la rampe d'accès. La cliente en fauteuil roulant ne pourra pas entrer.",
+     action:{choix:["Déplacer les cartons pour libérer la rampe","Attendre que la cliente arrive pour l'aider","Laisser les cartons, la porte est assez large"], bonne:0,
+       expl:["Juste. L'accès doit être libre avant l'arrivée des invités.","Il est plus simple et plus respectueux de libérer la rampe tout de suite.","Le problème est la rampe, pas la porte. Les cartons empêchent le fauteuil de monter."]}},
+    {t:"Présentation prête sur l'ordinateur", zone:"magasin", pret:true, expl:"L'ordinateur est allumé et la présentation est ouverte."},
+    {t:"Flûtes pour 40 invités", zone:"buffet", pret:true, expl:"Deux cartons de 20 flûtes, cela fait 40 flûtes."},
+    {t:"Apéritif sans danger pour les clients allergiques aux noix", zone:"buffet", pret:false, expl:"Les mini-sandwichs contiennent des noix et il n'y a pas d'autre plat. Les deux clients allergiques ne pourront rien manger.",
+     action:{choix:["Retirer l'étiquette des sandwichs","Dire aux deux clients de ne rien manger","Appeler le traiteur pour un plateau sans noix, bien étiqueté"], bonne:2,
+       expl:["Une allergie peut être grave. Cacher l'information met les clients en danger.","Ces clients sont invités comme les autres. Il faut leur proposer quelque chose.","Juste. On demande au prestataire une solution et on étiquette le plateau."]}},
+    {t:"Vestiaire pour les manteaux", zone:"entree", pret:true, expl:"Un portant avec 40 cintres est prêt à l'entrée."}
+   ]},
+
+ { titre:"Le jour J de l'atelier", niveau:"6 étapes à remettre dans l'ordre", type:"ordre",
+   evenement:"Atelier Vélo Plus, matinée portes ouvertes (le courriel de la manche 5 du courriel surligneur)",
+   fiche:["Samedi 15 mai, de 9 h à 12 h","Essais de vélos sur la place devant l'atelier","Rodano Cycles prête dix vélos"],
+   consigne:"Remettez les tâches du jour J dans l'ordre, de la première à la dernière.",
+   etapes:["Aller chercher les dix vélos chez Rodano Cycles","Installer le stand et les vélos sur la place","Cocher la check-list avant l'ouverture","Accueillir les premiers visiteurs à 9 h","Ranger le stand après le départ des visiteurs","Rapporter les vélos chez Rodano Cycles"],
+   expl:"On prépare (chercher les vélos, installer, vérifier avec la check-list), on accueille, puis on range et on rend ce qui a été prêté."}
+];
+
+/* ---------- La check-list du jour J : accueil ---------- */
+function accueilChecklist(){
+  btnRetour.hidden = false;
+  document.getElementById("titreBande").textContent = "La check-list du jour J";
+  app.classList.remove("verrou");
+  app.innerHTML = "";
+  app.appendChild(el("h2",{text:"Choisissez une manche"}));
+  app.appendChild(el("p",{class:"intro",text:"L'évènement commence bientôt. Pour chaque ligne de la check-list, regardez la salle et dites si c'est prêt. S'il y a un problème, choisissez quoi faire."}));
+  var m = el("div",{class:"manches"});
+  CHECKLISTS.forEach(function(c,i){
+    var ouvert = i===0 || prog.checklist.etoiles[i-1]>0;
+    var b = el("button",{class:"manche"},[
+      el("b",{text:"Manche "+(i+1)}),
+      el("span",{text:ouvert? c.titre : "Réussissez la manche "+i+" d'abord"}),
+      el("span",{text:c.niveau}),
+      etoiles(prog.checklist.etoiles[i]||0,3)
+    ]);
+    if(!ouvert) b.disabled = true; else b.addEventListener("click", function(){ (c.type==="ordre"? jouerOrdre : jouerChecklist)(i); });
+    m.appendChild(b);
+  });
+  app.appendChild(m);
+  var record = prog.checklist.defi;
+  app.appendChild(el("div",{class:"defi"},[
+    el("div",{},[ el("p",{},[el("b",{text:"Défi 2 minutes"})]), el("p",{class:"intro",text:"Prêt ou problème ? Des lignes de toutes les salles, le plus vite possible. Le chrono s'arrête pendant la correction."+(record? " Votre record est de "+record+" bonnes réponses." : "")}) ]),
+    el("button",{class:"sec",text:"Lancer le défi",onclick:lancerDefiChecklist})
+  ]));
+  app.appendChild(el("div",{class:"note"},[ el("b",{text:"Rappel du cours. "}), "La check-list sert à cocher ce qui est fait, surtout le jour même, pour ne rien oublier. Le jour J, on suit la check-list, on accueille, on assure le service, puis on range." ]));
+}
+
+function bilanManche(jeu, i, erreurs, consigne, rejouer, suivante, retour){
+  var n = erreurs===0? 3 : (erreurs<=2? 2 : 1);
+  if(!prog[jeu].etoiles[i] || prog[jeu].etoiles[i]<n){ prog[jeu].etoiles[i]=n; sauver(); }
+  consigne.innerHTML = "";
+  var phrase = erreurs===0? "Sans aucune erreur. Bravo." : (erreurs===1? "Une seule erreur. Très bien." : erreurs+" erreurs. La manche est terminée.");
+  var acts = el("div",{class:"actions"});
+  if(suivante) acts.appendChild(el("button",{class:"act",text:"Manche suivante",onclick:suivante}));
+  acts.appendChild(el("button",{class:"sec",text:"Rejouer cette manche",onclick:rejouer}));
+  acts.appendChild(el("button",{class:"sec",text:"Choisir une manche",onclick:retour}));
+  var g = el("div",{class:"grandes"}); for(var s=0;s<3;s++) g.appendChild(el("span",{class:s<n?"":"vide",text:"★"}));
+  consigne.appendChild(el("div",{class:"bilan"},[ g, el("p",{},[el("b",{text:phrase})]), acts ]));
+  var nomJeu = jeu; JEUX.forEach(function(gr){ gr.liste.forEach(function(x){ if(x.id===jeu) nomJeu = x.titre; }); });
+  consigne.appendChild(SuiviEC.bouton({ ex: "mini-jeux-afp-" + jeu + "-m" + (i + 1), titre: nomJeu + " · Manche " + (i + 1), score: n, sur: 3 }));
+  var b = consigne.querySelector("button"); if(b) b.focus();
+}
+function retourMsg(conteneur, ok, texte, suite, libelle){
+  var old = conteneur.querySelector(".retourmsg"); if(old) old.remove();
+  var m = el("div",{class:"retourmsg "+(ok?"ok":"ko")},[ texte ]);
+  if(suite) m.appendChild(el("div",{class:"actions"},[ el("button",{class:"act",text:libelle||"Continuer",onclick:suite}) ]));
+  conteneur.appendChild(m);
+  var b = m.querySelector("button"); if(b) b.focus();
+}
+function suivanteChecklist(i){ return i<CHECKLISTS.length-1? function(){ var c=CHECKLISTS[i+1]; (c.type==="ordre"? jouerOrdre : jouerChecklist)(i+1); } : null; }
+
+/* ---------- La check-list du jour J : une manche ---------- */
+function jouerChecklist(i){
+  var c = CHECKLISTS[i];
+  var etape = 0, erreurs = 0, etats = [];
+  app.classList.remove("verrou");
+  app.innerHTML = "";
+  var pastilles = el("div",{class:"progres","aria-hidden":"true"});
+  c.lignes.forEach(function(){ pastilles.appendChild(el("i")); });
+  app.appendChild(el("div",{class:"haut"},[ el("span",{class:"titre",text:"Manche "+(i+1)+" · "+c.titre}), pastilles ]));
+  var consigne = el("div",{class:"consigne","aria-live":"polite"});
+  app.appendChild(consigne);
+  var liste = el("div",{class:"cl-liste"});
+  var salle = el("div",{class:"salle"});
+  app.appendChild(el("div",{class:"cl-zone"},[ liste, salle ]));
+  var zonesEl = {};
+  salle.appendChild(el("h4",{text:c.heure}));
+  var plan = el("div",{class:"plan"});
+  c.zones.forEach(function(z){
+    var ul = el("ul"); z.obs.forEach(function(o){ ul.appendChild(el("li",{text:o})); });
+    var d = el("div",{class:"zone-s"},[ el("b",{text:z.nom}), ul ]);
+    zonesEl[z.id] = {div:d, ul:ul}; plan.appendChild(d);
+  });
+  salle.appendChild(plan);
+
+  function majListe(){
+    liste.innerHTML = "";
+    liste.appendChild(el("h4",{text:"Check-list du jour J"}));
+    var ol = el("ol");
+    c.lignes.forEach(function(l,j){
+      var e = etats[j];
+      var cls = e==="pret"? "pret" : (e==="regle"? "regle" : (j===etape? "actuelle" : "attente"));
+      ol.appendChild(el("li",{class:cls},[ el("span",{class:"case","aria-hidden":"true",text: e==="pret"? "✓" : (e==="regle"? "!" : "")}), el("span",{text:l.t+(e==="regle"? ", réglé" : "")}) ]));
+    });
+    liste.appendChild(ol);
+    var f = el("div",{class:"cl-fiche"},[ el("b",{text:c.evenement}) ]);
+    c.fiche.forEach(function(t){ f.appendChild(el("div",{text:t})); });
+    liste.appendChild(f);
+    Array.prototype.forEach.call(pastilles.children, function(p,j){ p.className = j<etape? "fait" : (j===etape? "cours" : ""); });
+    for(var k in zonesEl) zonesEl[k].div.classList.toggle("vise", !!(c.aide && c.lignes[etape] && c.lignes[etape].zone===k));
+  }
+  function poser(){
+    var l = c.lignes[etape];
+    consigne.innerHTML = "";
+    consigne.appendChild(el("div",{class:"aide",text:"Ligne "+(etape+1)+" sur "+c.lignes.length}));
+    consigne.appendChild(el("div",{class:"q",text:l.t}));
+    consigne.appendChild(el("p",{class:"aide",text: c.aide? "Regardez la zone encadrée en orange. Est-ce prêt ?" : "Cherchez dans la salle et dans la fiche. Est-ce prêt ?"}));
+    consigne.appendChild(el("div",{class:"duo"},[
+      el("button",{class:"sec",text:"Prêt",onclick:function(){ repondre(true); }}),
+      el("button",{class:"sec",text:"Problème",onclick:function(){ repondre(false); }})
+    ]));
+    majListe();
+  }
+  function repondre(ditPret){
+    var l = c.lignes[etape];
+    Array.prototype.forEach.call(consigne.querySelectorAll(".duo button"), function(b){ b.disabled = true; });
+    var juste = ditPret===l.pret;
+    if(!juste) erreurs++;
+    if(l.pret){
+      retourMsg(consigne, juste, (juste? "Juste. " : "Non, c'est prêt. ")+l.expl, function(){ etats[etape]="pret"; suivant(); });
+    } else {
+      retourMsg(consigne, juste, (juste? "Bien vu. " : "Non, il y a un problème. ")+l.expl, function(){ agir(l); }, "Que faites-vous ?");
+    }
+  }
+  function agir(l){
+    var a = l.action;
+    consigne.innerHTML = "";
+    consigne.appendChild(el("div",{class:"aide",text:"Problème, "+l.t.toLowerCase()}));
+    consigne.appendChild(el("div",{class:"q",text:"Que faites-vous ?"}));
+    var ch = el("div",{class:"choix"}); var essais = 0;
+    function finir(){
+      Array.prototype.forEach.call(ch.children,function(x){ x.disabled=true; });
+      var z = zonesEl[l.zone]; z.ul.appendChild(el("li",{},[ el("b",{text:"Réglé. "}), a.choix[a.bonne] ]));
+    }
+    a.choix.forEach(function(t,j){
+      var b = el("button",{text:t});
+      b.addEventListener("click", function(){
+        if(j===a.bonne){ b.classList.add("juste"); finir(); retourMsg(consigne, true, a.expl[j], function(){ etats[etape]="regle"; suivant(); }); }
+        else {
+          essais++; erreurs++; b.classList.add("faux"); b.disabled = true;
+          if(essais>=2){ ch.children[a.bonne].classList.add("juste"); finir(); retourMsg(consigne, false, a.expl[j]+" "+a.expl[a.bonne], function(){ etats[etape]="regle"; suivant(); }); }
+          else retourMsg(consigne, false, a.expl[j]+" Essayez encore.");
+        }
+      });
+      ch.appendChild(b);
+    });
+    consigne.appendChild(ch);
+  }
+  function suivant(){
+    etape++;
+    if(etape<c.lignes.length) poser();
+    else { majListe(); bilanManche("checklist", i, erreurs, consigne, function(){ jouerChecklist(i); }, suivanteChecklist(i), accueilChecklist); }
+  }
+  poser();
+}
+
+/* ---------- La check-list du jour J : remettre le jour J dans l'ordre ---------- */
+function jouerOrdre(i){
+  var c = CHECKLISTS[i], erreurs = 0, verifs = 0;
+  var ordre = c.etapes.map(function(t,j){ return j; });
+  do { ordre = melanger(ordre); } while(ordre.every(function(v,j){ return v===j; }));
+  app.classList.remove("verrou");
+  app.innerHTML = "";
+  app.appendChild(el("div",{class:"haut"},[ el("span",{class:"titre",text:"Manche "+(i+1)+" · "+c.titre}) ]));
+  var consigne = el("div",{class:"consigne","aria-live":"polite"});
+  app.appendChild(consigne);
+  var fiche = el("div",{class:"cl-liste"},[ el("h4",{text:c.evenement}) ]);
+  c.fiche.forEach(function(t){ fiche.appendChild(el("div",{class:"aide",text:t})); });
+  var zoneOrdre = el("div",{class:"ordre"});
+  app.appendChild(el("div",{class:"cl-zone"},[ zoneOrdre, fiche ]));
+  var marques = null, fini = false;
+  function dessiner(){
+    zoneOrdre.innerHTML = "";
+    ordre.forEach(function(v,pos){
+      var up = el("button",{"aria-label":"Monter",text:"↑",onclick:function(){ bouger(pos,-1); }});
+      var dn = el("button",{"aria-label":"Descendre",text:"↓",onclick:function(){ bouger(pos,1); }});
+      if(pos===0 || fini) up.disabled = true;
+      if(pos===ordre.length-1 || fini) dn.disabled = true;
+      zoneOrdre.appendChild(el("div",{class:"item"+(marques? (marques[pos]? " juste":" faux") : "")},[ el("span",{class:"num",text:String(pos+1)}), el("span",{text:c.etapes[v]}), el("span",{class:"fl"},[up,dn]) ]));
+    });
+  }
+  function bouger(pos,d){ var x=ordre[pos]; ordre[pos]=ordre[pos+d]; ordre[pos+d]=x; marques=null; dessiner(); var b = zoneOrdre.children[pos+d].querySelectorAll("button")[d<0?0:1]; if(b && !b.disabled) b.focus(); }
+  consigne.appendChild(el("div",{class:"q",text:c.consigne}));
+  consigne.appendChild(el("p",{class:"aide",text:"Utilisez les flèches pour monter ou descendre une tâche, puis vérifiez."}));
+  var bv = el("button",{class:"act",text:"Vérifier l'ordre"});
+  consigne.appendChild(el("div",{class:"actions"},[bv]));
+  bv.addEventListener("click", function(){
+    marques = ordre.map(function(v,j){ return v===j; });
+    var bons = marques.filter(Boolean).length;
+    if(bons===ordre.length){ fini = true; dessiner(); bv.disabled = true; retourMsg(consigne, true, "Juste. "+c.expl, fin, "Voir mes étoiles"); return; }
+    erreurs++; verifs++;
+    if(verifs>=2){
+      ordre = c.etapes.map(function(t,j){ return j; }); marques = ordre.map(function(){ return true; }); fini = true; dessiner(); bv.disabled = true;
+      retourMsg(consigne, false, bons+" tâches sur "+ordre.length+" étaient à la bonne place. Voici le bon ordre. "+c.expl, fin, "Voir mes étoiles");
+    } else { dessiner(); retourMsg(consigne, false, bons+" tâches sur "+ordre.length+" sont à la bonne place. Déplacez les tâches en rouge et vérifiez encore."); }
+  });
+  function fin(){ bilanManche("checklist", i, erreurs, consigne, function(){ jouerOrdre(i); }, suivanteChecklist(i), accueilChecklist); }
+  dessiner();
+}
+
+/* ---------- La check-list du jour J : défi 2 minutes ---------- */
+function lancerDefiChecklist(){
+  var pool = [];
+  CHECKLISTS.forEach(function(c){ if(c.lignes) c.lignes.forEach(function(l){ pool.push({c:c,l:l}); }); });
+  pool = melanger(pool);
+  var pos = 0, score = 0, reste = 120, bloque = false;
+  app.classList.remove("verrou");
+  app.innerHTML = "";
+  var chrono = el("span",{class:"chrono",text:"2:00"});
+  var scoreEl = el("span",{class:"titre",text:"0 bonne réponse"});
+  app.appendChild(el("div",{class:"haut"},[ scoreEl, chrono ]));
+  var consigne = el("div",{class:"consigne","aria-live":"polite"});
+  var zone = el("div");
+  app.appendChild(consigne); app.appendChild(zone);
+  function maj(){ var m=Math.floor(reste/60), s=reste%60; chrono.textContent = m+":"+(s<10?"0":"")+s; chrono.classList.toggle("fin", reste<=15); }
+  minuteur = setInterval(function(){ if(bloque) return; reste--; maj(); if(reste<=0) fin(); }, 1000);
+  function question(){
+    if(pos>=pool.length) pool = pool.concat(melanger(pool));
+    var it = pool[pos], z = it.c.zones.filter(function(x){ return x.id===it.l.zone; })[0];
+    bloque = false;
+    consigne.innerHTML = "";
+    consigne.appendChild(el("div",{class:"aide",text:it.c.evenement.replace(/ \(.*\)$/,"")+". "+it.c.fiche.join(". ")+"."}));
+    consigne.appendChild(el("div",{class:"q",text:it.l.t}));
+    consigne.appendChild(el("div",{class:"duo"},[ el("button",{class:"sec",text:"Prêt",onclick:function(){ rep(true); }}), el("button",{class:"sec",text:"Problème",onclick:function(){ rep(false); }}) ]));
+    var ul = el("ul"); z.obs.forEach(function(o){ ul.appendChild(el("li",{text:o})); });
+    zone.innerHTML = ""; zone.appendChild(el("div",{class:"salle"},[ el("div",{class:"plan"},[ el("div",{class:"zone-s vise"},[ el("b",{text:z.nom}), ul ]) ]) ]));
+    function rep(ditPret){
+      if(bloque) return; bloque = true;
+      var juste = ditPret===it.l.pret;
+      if(juste){ score++; scoreEl.textContent = score+(score>1?" bonnes réponses":" bonne réponse"); }
+      consigne.appendChild(el("div",{class:"retourmsg "+(juste?"ok":"ko"),text:(juste? "Juste. " : "Non. ")+it.l.expl}));
+      if(juste) setTimeout(function(){ if(reste>0){ pos++; question(); } }, 900); else boutonSuivantDefi(function(){ if(reste>0){ pos++; question(); } });
+    }
+  }
+  function fin(){
+    stopMinuteur(); bloque = true;
+    var record = score>prog.checklist.defi;
+    if(record){ prog.checklist.defi = score; sauver(); }
+    zone.innerHTML = ""; consigne.innerHTML = "";
+    consigne.appendChild(el("div",{class:"bilan"},[
+      el("p",{class:"aide",text:"Temps écoulé"}),
+      el("div",{class:"grandes",text:String(score)}),
+      el("p",{},[el("b",{text: score+(score>1?" bonnes réponses":" bonne réponse")+(record&&score>0? ". Nouveau record." : ".")})]),
+      el("div",{class:"actions"},[ el("button",{class:"act",text:"Rejouer le défi",onclick:lancerDefiChecklist}), el("button",{class:"sec",text:"Retour aux manches",onclick:accueilChecklist}) ])
+    ]));
+  }
+  maj(); question();
+}
+
+/* ---------- Le tri des entreprises : données ---------- */
+var DIMS = {
+  secteur:{q:"Dans quel secteur travaille cette entreprise ?", lib:"Secteur", cats:[
+    {id:"primaire", t:"Primaire", d:"La nature fournit les biens. Agriculture, forêt, pêche, mines."},
+    {id:"secondaire", t:"Secondaire", d:"On transforme les matières. Industrie et artisanat."},
+    {id:"tertiaire", t:"Tertiaire", d:"On distribue ou on rend un service. Commerce, banques, santé, transport."}]},
+  bien:{q:"Est-ce un bien ou un service ?", qEnt:"Ce que l'entreprise vend, est-ce un bien ou un service ?", lib:"Vend", cats:[
+    {id:"bien", t:"Bien", d:"Une chose que l'on peut toucher et utiliser."},
+    {id:"service", t:"Service", d:"Une prestation que l'on ne peut pas toucher."}]},
+  taille:{q:"Quelle est la taille de cette entreprise ?", lib:"Taille", cats:[
+    {id:"micro", t:"Micro", d:"1 à 9 employés", n:"une micro-entreprise", s:"Une micro-entreprise compte de 1 à 9 employés."},
+    {id:"petite", t:"Petite", d:"10 à 49 employés", n:"une petite entreprise", s:"Une petite entreprise compte de 10 à 49 employés."},
+    {id:"moyenne", t:"Moyenne", d:"50 à 249 employés", n:"une moyenne entreprise", s:"Une moyenne entreprise compte de 50 à 249 employés."},
+    {id:"grande", t:"Grande", d:"250 employés et plus", n:"une grande entreprise", s:"Une grande entreprise compte 250 employés et plus."}]}
+};
+function tailleDe(n){ return n<10? "micro" : (n<50? "petite" : (n<250? "moyenne" : "grande")); }
+var TRIS = [
+ { titre:"Les trois secteurs", niveau:"6 entreprises, avec les définitions", dims:["secteur"], aide:["secteur"], cartes:[
+   {nom:"Ferme des Trois-Chênes", desc:"Cultive des céréales et des légumes à Satigny.", secteur:"primaire", expl:"La ferme cultive la terre. C'est la nature qui fournit les produits."},
+   {nom:"Pêcherie du Petit-Lac", desc:"Pêche des perches et des féras dans le Léman.", secteur:"primaire", expl:"La pêche prend directement les produits dans la nature."},
+   {nom:"Atelier Bois Léman", desc:"Fabrique des tables et des chaises en bois.", secteur:"secondaire", expl:"L'atelier transforme le bois en meubles."},
+   {nom:"Chocolats de l'Arve", desc:"Transforme les fèves de cacao en tablettes de chocolat.", secteur:"secondaire", expl:"L'entreprise transforme une matière première, le cacao."},
+   {nom:"Pharmacie de la Servette", desc:"Vend des médicaments et donne des conseils aux clients.", secteur:"tertiaire", expl:"La pharmacie vend des produits fabriqués par d'autres. C'est du commerce."},
+   {nom:"Auto-école Feu Vert", desc:"Donne des leçons de conduite.", secteur:"tertiaire", expl:"Une leçon de conduite est un service."}
+ ]},
+ { titre:"Bien ou service ?", niveau:"8 produits, avec les définitions", dims:["bien"], aide:["bien"], cartes:[
+   {nom:"Un ordinateur portable", bien:"bien", expl:"On peut toucher l'ordinateur et l'utiliser."},
+   {nom:"Une coupe de cheveux", bien:"service", expl:"Le coiffeur fait une prestation. On ne repart pas avec un objet."},
+   {nom:"Une séance de cinéma", bien:"service", expl:"On regarde un film, mais on ne repart pas avec un objet."},
+   {nom:"Une paire de baskets", bien:"bien", expl:"Les baskets se touchent et se portent."},
+   {nom:"Un cours de natation", bien:"service", expl:"Le cours est une prestation du moniteur."},
+   {nom:"Une bouteille de jus de pomme", bien:"bien", expl:"La bouteille se touche et se consomme."},
+   {nom:"La réparation d'un vélo", bien:"service", expl:"Le réparateur fait un travail sur le vélo. Ce travail est un service."},
+   {nom:"Une assurance pour la voiture", bien:"service", expl:"L'assurance protège en cas de problème. On ne peut pas la toucher."}
+ ]},
+ { titre:"Micro, petite, moyenne ou grande ?", niveau:"8 entreprises, avec le tableau des tailles", dims:["taille"], aide:["taille"], cartes:[
+   {nom:"Salon Coiff'Mode", desc:"Salon de coiffure à Carouge.", emp:4},
+   {nom:"Garage des Délices", desc:"Réparation et entretien de voitures.", emp:9},
+   {nom:"Fiduciaire du Bourg Sàrl", desc:"Comptabilité pour les petites entreprises.", emp:10},
+   {nom:"Imprimerie du Rhône", desc:"Imprime des affiches et des flyers.", emp:35},
+   {nom:"Traiteur Saveurs du Lac", desc:"Prépare des repas pour des évènements.", emp:49},
+   {nom:"Hôtel Bellevue-Plage", desc:"Hôtel au bord du lac.", emp:50},
+   {nom:"Transports Rhône Express", desc:"Transporte des marchandises en camion.", emp:180},
+   {nom:"Banque Léman Privée", desc:"Banque pour les particuliers et les entreprises.", emp:1200}
+ ]},
+ { titre:"Attention aux pièges", niveau:"8 entreprises, sans les définitions", dims:["secteur"], aide:[], cartes:[
+   {nom:"Boulangerie Au Pain Doré", desc:"Fabrique son pain et ses croissants chaque matin.", secteur:"secondaire", expl:"La boulangerie transforme la farine en pain. C'est de l'artisanat, donc le secteur secondaire, même si elle vend aussi au magasin."},
+   {nom:"Supermarché Prix-Malin", desc:"Vend des aliments fabriqués par d'autres entreprises.", secteur:"tertiaire", expl:"Le supermarché ne fabrique rien. Il distribue des produits, c'est du commerce."},
+   {nom:"Carrière du Mandement", desc:"Extrait du gravier et du sable du sol.", secteur:"primaire", expl:"Extraire du gravier du sol, c'est de l'exploitation minière. C'est la nature qui fournit."},
+   {nom:"Fromagerie industrielle du Jura", desc:"Transforme le lait en fromage dans une usine.", secteur:"secondaire", expl:"Le lait vient d'une ferme, mais la fromagerie le transforme. C'est le secteur secondaire."},
+   {nom:"Infomaniak", desc:"Services informatiques, hébergement de sites et stockage de données.", secteur:"tertiaire", expl:"L'entreprise vend des services informatiques. C'est le secteur tertiaire.", src:"dossier"},
+   {nom:"CFF", desc:"Transport de personnes et de marchandises en train.", secteur:"tertiaire", expl:"Transporter des personnes est un service. C'est le secteur tertiaire, même avec beaucoup de machines.", src:"dossier"},
+   {nom:"Brasserie du Virage", desc:"Fabrication artisanale de bières.", secteur:"secondaire", expl:"La brasserie transforme l'orge et l'eau en bière. C'est de l'artisanat.", src:"dossier"},
+   {nom:"Forestiers du Salève", desc:"Coupent les arbres et vendent le bois brut.", secteur:"primaire", expl:"Couper le bois dans la forêt, c'est la sylviculture. Le bois n'est pas encore transformé."}
+ ]},
+ { titre:"La fiche complète", niveau:"4 entreprises, 3 questions chacune", dims:["secteur","bien","taille"], aide:["taille"], cartes:[
+   {nom:"Pêcherie du Petit-Lac", desc:"Pêche des poissons dans le Léman et les vend aux restaurants.", emp:3, secteur:"primaire", bien:"bien", expl:{secteur:"La pêche prend les poissons directement dans la nature.", bien:"Les poissons se touchent et se mangent."}},
+   {nom:"Atelier Bois Léman", desc:"Fabrique des tables et des chaises en bois.", emp:24, secteur:"secondaire", bien:"bien", expl:{secteur:"L'atelier transforme le bois en meubles.", bien:"Une table se touche et s'utilise."}},
+   {nom:"Clinique des Acacias", desc:"Soigne des patients et fait des opérations.", emp:320, secteur:"tertiaire", bien:"service", expl:{secteur:"La santé fait partie du secteur tertiaire.", bien:"Un soin est une prestation. On ne peut pas le toucher."}},
+   {nom:"Transports Rhône Express", desc:"Transporte des marchandises en camion pour d'autres entreprises.", emp:85, secteur:"tertiaire", bien:"service", expl:{secteur:"Le transport est un service. C'est le secteur tertiaire.", bien:"L'entreprise ne vend pas les marchandises. Elle vend le transport, qui est un service."}}
+ ]}
+];
+function bonneCat(carte, dim){ return dim==="taille"? tailleDe(carte.emp) : carte[dim]; }
+function catDe(dim, id){ return DIMS[dim].cats.filter(function(c){ return c.id===id; })[0]; }
+function explTri(carte, dim){
+  if(dim==="taille"){ var c=catDe("taille",tailleDe(carte.emp)); return carte.emp+" employés. "+c.s; }
+  var e = carte.expl; if(e && typeof e==="object") e = e[dim];
+  return e || (catDe(dim,carte[dim]).t+". "+catDe(dim,carte[dim]).d);
+}
+function dessinerCarteEnt(carte, dims, faits){
+  var f = el("div",{class:"fiche-ent"},[ el("div",{class:"nom",text:carte.nom}) ]);
+  if(carte.desc) f.appendChild(el("div",{class:"desc",text:carte.desc}));
+  if(carte.emp!==undefined && dims.indexOf("taille")>=0) f.appendChild(el("div",{class:"emp"},[ el("b",{text:String(carte.emp)}), " employés à plein temps" ]));
+  if(faits && faits.length){ var z = el("div",{class:"faits"}); faits.forEach(function(t){ z.appendChild(el("span",{text:t})); }); f.appendChild(z); }
+  return f;
+}
+
+/* ---------- Le tri des entreprises : accueil ---------- */
+function accueilTri(){
+  btnRetour.hidden = false;
+  document.getElementById("titreBande").textContent = "Le tri des entreprises";
+  app.classList.remove("verrou");
+  app.innerHTML = "";
+  app.appendChild(el("h2",{text:"Choisissez une manche"}));
+  app.appendChild(el("p",{class:"intro",text:"Une entreprise arrive. Rangez-la dans le bon bac en touchant le bouton. Réussissez une manche pour ouvrir la suivante."}));
+  var m = el("div",{class:"manches"});
+  TRIS.forEach(function(c,i){
+    var ouvert = i===0 || prog.tri.etoiles[i-1]>0;
+    var b = el("button",{class:"manche"},[ el("b",{text:"Manche "+(i+1)}), el("span",{text:ouvert? c.titre : "Réussissez la manche "+i+" d'abord"}), el("span",{text:c.niveau}), etoiles(prog.tri.etoiles[i]||0,3) ]);
+    if(!ouvert) b.disabled = true; else b.addEventListener("click", function(){ jouerTri(i); });
+    m.appendChild(b);
+  });
+  app.appendChild(m);
+  var record = prog.tri.defi;
+  app.appendChild(el("div",{class:"defi"},[
+    el("div",{},[ el("p",{},[el("b",{text:"Défi 2 minutes"})]), el("p",{class:"intro",text:"Secteurs, biens et services, tailles, tout mélangé, le plus vite possible. Le chrono s'arrête pendant la correction."+(record? " Votre record est de "+record+" bonnes réponses." : "")}) ]),
+    el("button",{class:"sec",text:"Lancer le défi",onclick:lancerDefiTri})
+  ]));
+  app.appendChild(el("div",{class:"note"},[ el("b",{text:"Rappel du cours. "}), "Primaire, la nature fournit. Secondaire, on transforme. Tertiaire, on distribue ou on rend un service. Un bien se touche, un service ne se touche pas. La taille dépend du nombre d'employés à plein temps." ]));
+}
+
+/* ---------- Le tri des entreprises : une manche ---------- */
+function jouerTri(i){
+  var c = TRIS[i], etapes = [], erreurs = 0, pos = 0, tas = {};
+  c.cartes.forEach(function(k){ c.dims.forEach(function(d){ etapes.push({carte:k, dim:d}); }); });
+  app.classList.remove("verrou");
+  app.innerHTML = "";
+  var pastilles = el("div",{class:"progres","aria-hidden":"true"});
+  c.cartes.forEach(function(){ pastilles.appendChild(el("i")); });
+  app.appendChild(el("div",{class:"haut"},[ el("span",{class:"titre",text:"Manche "+(i+1)+" · "+c.titre}), pastilles ]));
+  var consigne = el("div",{class:"consigne","aria-live":"polite"});
+  var zone = el("div");
+  app.appendChild(consigne); app.appendChild(zone);
+  function poser(){
+    var e = etapes[pos], essais = 0, dim = DIMS[e.dim];
+    var numCarte = Math.floor(pos/c.dims.length);
+    Array.prototype.forEach.call(pastilles.children, function(p,j){ p.className = j<numCarte? "fait" : (j===numCarte? "cours" : ""); });
+    var faits = [];
+    c.dims.forEach(function(d,j){ if(j < pos%c.dims.length) faits.push(DIMS[d].lib+", "+(d==="taille"? catDe(d,bonneCat(e.carte,d)).n : catDe(d,bonneCat(e.carte,d)).t.toLowerCase())); });
+    consigne.innerHTML = "";
+    consigne.appendChild(el("div",{class:"aide",text:(c.dims.length>1? "Entreprise "+(numCarte+1)+" sur "+c.cartes.length+", question "+(pos%c.dims.length+1)+" sur "+c.dims.length : (e.dim==="bien"? "Produit " : "Entreprise ")+(numCarte+1)+" sur "+c.cartes.length)}));
+    consigne.appendChild(el("div",{class:"q",text: (e.dim==="bien" && e.carte.desc)? dim.qEnt : dim.q}));
+    zone.innerHTML = "";
+    zone.appendChild(dessinerCarteEnt(e.carte, c.dims, faits));
+    var bacs = el("div",{class:"bacs"});
+    var boutons = {};
+    dim.cats.forEach(function(cat){
+      var b = el("button",{class:"bac"},[ el("span",{class:"t",text:cat.t}) ]);
+      if(c.aide.indexOf(e.dim)>=0) b.appendChild(el("span",{class:"d",text:cat.d}));
+      var t = el("span",{class:"tas"}); ((tas[e.dim]||{})[cat.id]||[]).forEach(function(n){ t.appendChild(el("i",{text:n})); }); b.appendChild(t);
+      b.addEventListener("click", function(){ choisir(cat.id, b); });
+      boutons[cat.id] = b; bacs.appendChild(b);
+    });
+    zone.appendChild(bacs);
+    function ranger(){
+      var bon = bonneCat(e.carte, e.dim);
+      tas[e.dim] = tas[e.dim]||{}; (tas[e.dim][bon] = tas[e.dim][bon]||[]).push(e.carte.nom.replace(/^(Une?|La|L') /,""));
+      for(var k in boutons) boutons[k].disabled = true;
+    }
+    function choisir(id, b){
+      var bon = bonneCat(e.carte, e.dim);
+      if(id===bon){ b.classList.add("juste"); ranger(); retourMsg(consigne, true, "Juste. "+explTri(e.carte,e.dim), suivant); return; }
+      essais++; erreurs++; b.classList.add("faux"); b.disabled = true;
+      var pasCa = "Ce n'est pas "+(e.dim==="taille"? catDe(e.dim,id).n : (e.dim==="secteur"? "le secteur "+catDe(e.dim,id).t.toLowerCase() : "un "+catDe(e.dim,id).t.toLowerCase()))+".";
+      if(essais>=2){ boutons[bon].classList.add("montre"); ranger(); retourMsg(consigne, false, pasCa+" "+explTri(e.carte,e.dim)+" La bonne réponse est encadrée.", suivant); }
+      else retourMsg(consigne, false, pasCa+" Relisez la fiche et essayez encore.");
+    }
+  }
+  function suivant(){
+    pos++;
+    if(pos<etapes.length) poser();
+    else { Array.prototype.forEach.call(pastilles.children, function(p){ p.className="fait"; }); zone.innerHTML=""; bilanManche("tri", i, erreurs, consigne, function(){ jouerTri(i); }, i<TRIS.length-1? function(){ jouerTri(i+1); } : null, accueilTri); }
+  }
+  poser();
+}
+
+/* ---------- Le tri des entreprises : défi 2 minutes ---------- */
+function lancerDefiTri(){
+  var pool = [];
+  TRIS.forEach(function(c){ c.cartes.forEach(function(k){ c.dims.forEach(function(d){ pool.push({carte:k, dim:d, dims:c.dims}); }); }); });
+  pool = melanger(pool);
+  var pos = 0, score = 0, reste = 120, bloque = false;
+  app.classList.remove("verrou");
+  app.innerHTML = "";
+  var chrono = el("span",{class:"chrono",text:"2:00"});
+  var scoreEl = el("span",{class:"titre",text:"0 bonne réponse"});
+  app.appendChild(el("div",{class:"haut"},[ scoreEl, chrono ]));
+  var consigne = el("div",{class:"consigne","aria-live":"polite"});
+  var zone = el("div");
+  app.appendChild(consigne); app.appendChild(zone);
+  function maj(){ var m=Math.floor(reste/60), s=reste%60; chrono.textContent = m+":"+(s<10?"0":"")+s; chrono.classList.toggle("fin", reste<=15); }
+  minuteur = setInterval(function(){ if(bloque) return; reste--; maj(); if(reste<=0) fin(); }, 1000);
+  function question(){
+    if(pos>=pool.length) pool = pool.concat(melanger(pool));
+    var e = pool[pos], dim = DIMS[e.dim];
+    bloque = false;
+    consigne.innerHTML = "";
+    consigne.appendChild(el("div",{class:"q",text:(e.dim==="bien" && e.carte.desc)? dim.qEnt : dim.q}));
+    zone.innerHTML = "";
+    zone.appendChild(dessinerCarteEnt(e.carte, e.dim==="taille"? ["taille"] : [], null));
+    var bacs = el("div",{class:"bacs"});
+    dim.cats.forEach(function(cat){
+      var b = el("button",{class:"bac"},[ el("span",{class:"t",text:cat.t}) ]);
+      b.addEventListener("click", function(){
+        if(bloque) return; bloque = true;
+        var juste = cat.id===bonneCat(e.carte,e.dim);
+        b.classList.add(juste?"juste":"faux");
+        if(juste){ score++; scoreEl.textContent = score+(score>1?" bonnes réponses":" bonne réponse"); }
+        consigne.appendChild(el("div",{class:"retourmsg "+(juste?"ok":"ko"),text:(juste? "Juste. " : "Non. ")+explTri(e.carte,e.dim)}));
+        if(juste) setTimeout(function(){ if(reste>0){ pos++; question(); } }, 900); else boutonSuivantDefi(function(){ if(reste>0){ pos++; question(); } });
+      });
+      bacs.appendChild(b);
+    });
+    zone.appendChild(bacs);
+  }
+  function fin(){
+    stopMinuteur(); bloque = true;
+    var record = score>prog.tri.defi;
+    if(record){ prog.tri.defi = score; sauver(); }
+    zone.innerHTML = ""; consigne.innerHTML = "";
+    consigne.appendChild(el("div",{class:"bilan"},[
+      el("p",{class:"aide",text:"Temps écoulé"}),
+      el("div",{class:"grandes",text:String(score)}),
+      el("p",{},[el("b",{text: score+(score>1?" bonnes réponses":" bonne réponse")+(record&&score>0? ". Nouveau record." : ".")})]),
+      el("div",{class:"actions"},[ el("button",{class:"act",text:"Rejouer le défi",onclick:lancerDefiTri}), el("button",{class:"sec",text:"Retour aux manches",onclick:accueilTri}) ])
+    ]));
+  }
+  maj(); question();
+}
+
+/* ---------- Le calendrier à remonter : outils de dates ---------- */
+var JOURS = ["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"];
+var JCOURT = ["Lu","Ma","Me","Je","Ve","Sa","Di"];
+var MOIS = ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+function dParse(s){ var p=s.split("-"); return new Date(+p[0], +p[1]-1, +p[2]); }
+function dCle(d){ return d.getFullYear()+"-"+(d.getMonth()<9?"0":"")+(d.getMonth()+1)+"-"+(d.getDate()<10?"0":"")+d.getDate(); }
+function dMoins(d, n){ var x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate()-n); return x; }
+function dEcart(a, b){ return Math.round((dParse(dCle(a)) - dParse(dCle(b)))/86400000); }
+function dTexte(d){ return JOURS[d.getDay()]+" "+(d.getDate()===1?"1er":d.getDate())+" "+MOIS[d.getMonth()]; }
+function dCourt(d){ return (d.getDate()<10?"0":"")+d.getDate()+"."+(d.getMonth()<9?"0":"")+(d.getMonth()+1); }
+function joursDe(t){ return t.u==="s"? t.n*7 : t.n; }
+function cibleDe(evt, t){ return dMoins(evt, joursDe(t)); }
+
+/* ---------- Le calendrier à remonter : données ---------- */
+var CALS = [
+ { titre:"Une ligne par semaine", niveau:"4 tâches, un seul mois, avec aide", aide:true,
+   evenement:"Imprimerie du Rhône, apéritif pour les 10 ans de l'entreprise", date:"2027-03-26", mois:["2027-03"],
+   taches:[
+    {t:"Préparer la salle", n:0, u:"j", lib:"le jour même"},
+    {t:"Commander les boissons", n:1, u:"s", lib:"1 semaine avant"},
+    {t:"Clôturer les inscriptions", n:2, u:"s", lib:"2 semaines avant"},
+    {t:"Envoyer les invitations", n:3, u:"s", lib:"3 semaines avant"}
+   ]},
+ { titre:"Remonter au mois d'avant", niveau:"4 tâches sur deux mois, avec aide", aide:true,
+   evenement:"Garage du Lac SA, matinée d'accueil des nouveaux apprentis", date:"2027-08-23", mois:["2027-07","2027-08"],
+   taches:[
+    {t:"Confirmer le petit-déjeuner au traiteur", n:1, u:"s", lib:"1 semaine avant"},
+    {t:"Envoyer le programme aux formateurs", n:2, u:"s", lib:"2 semaines avant"},
+    {t:"Commander les badges", n:3, u:"s", lib:"3 semaines avant"},
+    {t:"Réserver la salle de formation", n:5, u:"s", lib:"5 semaines avant"}
+   ]},
+ { titre:"Compter les jours", niveau:"4 tâches, des jours et des semaines", aide:true,
+   evenement:"Lumina Optique SA, soirée de présentation de la collection", date:"2027-03-18", mois:["2027-03"],
+   taches:[
+    {t:"Imprimer la liste des invités", n:1, u:"j", lib:"la veille"},
+    {t:"Relancer les invités qui n'ont pas répondu", n:3, u:"j", lib:"3 jours avant"},
+    {t:"Commander l'apéritif au traiteur", n:10, u:"j", lib:"10 jours avant"},
+    {t:"Envoyer un rappel par courriel", n:2, u:"s", lib:"2 semaines avant"}
+   ]},
+ { titre:"Le délai de 30 jours", niveau:"4 tâches sur deux mois, sans aide", aide:false,
+   evenement:"Atelier Vélo Plus, matinée portes ouvertes sur la place devant l'atelier", date:"2027-05-15", mois:["2027-04","2027-05"],
+   taches:[
+    {t:"Envoyer la demande d'autorisation pour la place", n:30, u:"j", lib:"au plus tard 30 jours avant", expl:"30 jours, c'est 4 semaines (28 jours) et encore 2 jours."},
+    {t:"Imprimer les flyers", n:3, u:"s", lib:"3 semaines avant"},
+    {t:"Confirmer le prêt des vélos avec Rodano Cycles", n:2, u:"s", lib:"2 semaines avant"},
+    {t:"Commander les jus de fruits", n:1, u:"s", lib:"1 semaine avant"}
+   ]},
+ { titre:"Le rétroplanning complet", niveau:"6 tâches, puis le jalon", aide:false,
+   evenement:"Fleurs Lilas Sàrl, apéritif des 20 ans", date:"2027-06-12", mois:["2027-05","2027-06"],
+   taches:[
+    {t:"Envoyer les invitations", n:4, u:"s", lib:"4 semaines avant"},
+    {t:"Acheter les serviettes et les assiettes", n:1, u:"j", lib:"la veille"},
+    {t:"Fixer le budget avec la gérante", n:6, u:"s", lib:"6 semaines avant"},
+    {t:"Clôturer les inscriptions", n:2, u:"s", lib:"2 semaines avant"},
+    {t:"Commander les flyers", n:5, u:"s", lib:"5 semaines avant"},
+    {t:"Confirmer le nombre de personnes au traiteur", n:5, u:"j", lib:"5 jours avant"}
+   ],
+   finale:{q:"Quelle tâche choisiriez-vous comme jalon ?", choix:["Acheter les serviettes et les assiettes","Clôturer les inscriptions","Commander les flyers"], bonne:1,
+     expl:["Cette tâche peut se faire au dernier moment. Elle ne bloque pas la suite.","Juste. Sans le nombre exact de participants, on ne peut pas confirmer au traiteur. C'est une étape importante, avec une date fixe à ne pas dépasser.","Un retard des flyers est gênant, mais il ne bloque pas les autres tâches."]}}
+];
+
+/* ---------- Le calendrier à remonter : affichage ---------- */
+function dessinerMois(cleMois, evt, surJour){
+  var p = cleMois.split("-"), an = +p[0], m = +p[1]-1;
+  var boite = el("div",{class:"mois"},[ el("h4",{text:MOIS[m].charAt(0).toUpperCase()+MOIS[m].slice(1)+" "+an}) ]);
+  var g = el("div",{class:"grille7"});
+  JCOURT.forEach(function(j){ g.appendChild(el("span",{class:"jsem",text:j})); });
+  var premier = new Date(an, m, 1), decal = (premier.getDay()+6)%7, cellules = {};
+  for(var v=0; v<decal; v++) g.appendChild(el("span",{class:"jour vide","aria-hidden":"true"}));
+  var nb = new Date(an, m+1, 0).getDate();
+  for(var d=1; d<=nb; d++){
+    (function(date){
+      var cle = dCle(date), estEvt = cle===dCle(evt);
+      var b = el("button",{class:"jour"+(date.getDay()===0||date.getDay()===6?" we":"")+(estEvt?" evt":""),"aria-label":dTexte(date)},[ el("span",{text:String(date.getDate())}) ]);
+      if(estEvt) b.appendChild(el("small",{text:"Jour J"}));
+      b.addEventListener("click", function(){ surJour(date, b); });
+      cellules[cle] = b; g.appendChild(b);
+    })(new Date(an, m, d));
+  }
+  boite.appendChild(g);
+  return {node:boite, cellules:cellules};
+}
+function dessinerCalendrier(mois, evt, surJour){
+  var zone = el("div",{class:"cals"}), cellules = {};
+  mois.forEach(function(cm){ var r = dessinerMois(cm, evt, surJour); zone.appendChild(r.node); for(var k in r.cellules) cellules[k]=r.cellules[k]; });
+  return {node:zone, cellules:cellules};
+}
+function expliquerDate(choisie, evt, cible, t){
+  var e = dEcart(evt, choisie), txt;
+  if(e<0) txt = "Cette date est après l'évènement.";
+  else if(e===0) txt = "C'est le jour de l'évènement.";
+  else if(e%7===0) txt = "Vous avez choisi "+(e/7)+(e===7?" semaine":" semaines")+" avant.";
+  else txt = "Vous avez choisi "+e+(e===1?" jour":" jours")+" avant.";
+  txt += " Il faut "+t.lib+".";
+  if(t.u==="s" && e>0 && choisie.getDay()!==evt.getDay()) txt += " En semaines, le jour reste le même, un "+JOURS[evt.getDay()]+".";
+  return txt;
+}
+
+/* ---------- Le calendrier à remonter : accueil ---------- */
+function accueilCalendrier(){
+  btnRetour.hidden = false;
+  document.getElementById("titreBande").textContent = "Le calendrier à remonter";
+  app.classList.remove("verrou");
+  app.innerHTML = "";
+  app.appendChild(el("h2",{text:"Choisissez une manche"}));
+  app.appendChild(el("p",{class:"intro",text:"Le jour de l'évènement est en orange. Partez de cette date et remontez dans le temps pour trouver la date limite de chaque tâche. Touchez la bonne case."}));
+  var m = el("div",{class:"manches"});
+  CALS.forEach(function(c,i){
+    var ouvert = i===0 || prog.calendrier.etoiles[i-1]>0;
+    var b = el("button",{class:"manche"},[ el("b",{text:"Manche "+(i+1)}), el("span",{text:ouvert? c.titre : "Réussissez la manche "+i+" d'abord"}), el("span",{text:c.niveau}), etoiles(prog.calendrier.etoiles[i]||0,3) ]);
+    if(!ouvert) b.disabled = true; else b.addEventListener("click", function(){ jouerCalendrier(i); });
+    m.appendChild(b);
+  });
+  app.appendChild(m);
+  var record = prog.calendrier.defi;
+  app.appendChild(el("div",{class:"defi"},[
+    el("div",{},[ el("p",{},[el("b",{text:"Défi 2 minutes"})]), el("p",{class:"intro",text:"Une date d'évènement, un délai, une case à toucher. Le plus de bonnes dates possible. Le chrono s'arrête pendant la correction."+(record? " Votre record est de "+record+" bonnes réponses." : "")}) ]),
+    el("button",{class:"sec",text:"Lancer le défi",onclick:lancerDefiCalendrier})
+  ]));
+  app.appendChild(el("div",{class:"note"},[ el("b",{text:"Rappel du cours. "}), "Le rétroplanning part de la date de l'évènement et remonte dans le temps pour fixer la date de chaque tâche. Un jalon est une étape importante avec une date fixe, qu'il ne faut pas dépasser." ]));
+}
+
+/* ---------- Le calendrier à remonter : une manche ---------- */
+function jouerCalendrier(i){
+  var c = CALS[i], evt = dParse(c.date), etape = 0, erreurs = 0, essais = 0, places = {}, bloque = false;
+  app.classList.remove("verrou");
+  app.innerHTML = "";
+  var pastilles = el("div",{class:"progres","aria-hidden":"true"});
+  c.taches.forEach(function(){ pastilles.appendChild(el("i")); });
+  if(c.finale) pastilles.appendChild(el("i"));
+  app.appendChild(el("div",{class:"haut"},[ el("span",{class:"titre",text:"Manche "+(i+1)+" · "+c.titre}), pastilles ]));
+  var consigne = el("div",{class:"consigne","aria-live":"polite"});
+  app.appendChild(consigne);
+  var cal = dessinerCalendrier(c.mois, evt, clic);
+  var retro = el("div",{class:"retro"});
+  app.appendChild(el("div",{class:"cal-zone"},[ cal.node, retro ]));
+  function majRetro(){
+    retro.innerHTML = "";
+    retro.appendChild(el("h4",{text:"Rétroplanning"}));
+    retro.appendChild(el("div",{class:"aide",text:c.evenement+", "+dTexte(evt)+"."}));
+    var lignes = c.taches.map(function(t,j){ return {t:t, j:j, d:cibleDe(evt,t)}; });
+    lignes.sort(function(a,b){ return a.d-b.d; });
+    var tb = el("table");
+    lignes.forEach(function(l){
+      var fait = places[l.j];
+      tb.appendChild(el("tr",{class:(fait?"":"attente")+(l.j===etape && !fait?" actuelle":"")},[ el("td",{class:"d",text: fait? dCourt(l.d) : "?"}), el("td",{text:l.t.t+", "+l.t.lib}) ]));
+    });
+    tb.appendChild(el("tr",{class:"evt"},[ el("td",{class:"d",text:dCourt(evt)}), el("td",{text:"Jour J"}) ]));
+    retro.appendChild(tb);
+    Array.prototype.forEach.call(pastilles.children, function(p,j){ p.className = j<etape? "fait" : (j===etape? "cours" : ""); });
+  }
+  function nettoyer(){ for(var k in cal.cellules) cal.cellules[k].classList.remove("faux","montre"); }
+  function poser(){
+    essais = 0; bloque = false;
+    var t = c.taches[etape];
+    consigne.innerHTML = "";
+    consigne.appendChild(el("div",{class:"aide",text:"Tâche "+(etape+1)+" sur "+c.taches.length}));
+    consigne.appendChild(el("div",{class:"q"},[ t.t+", ", el("em",{text:t.lib}) ]));
+    var aide = t.u==="s"? "Remontez d'une ligne par semaine. Le jour de la semaine reste le même." : (t.n===0? "Le jour même, c'est le jour de l'évènement." : "Comptez les cases une à une en remontant depuis le jour J.");
+    consigne.appendChild(el("p",{class:"aide",text: c.aide? "Touchez la date limite. "+aide : "Touchez la date limite dans le calendrier."}));
+    majRetro();
+  }
+  function placer(t, j){
+    var d = cibleDe(evt, t), b = cal.cellules[dCle(d)];
+    b.classList.remove("faux","montre");
+    if(!b.classList.contains("evt")) b.classList.add("place");
+    if(!b.classList.contains("evt")){ var old = b.querySelector("small"); if(old) old.remove(); b.appendChild(el("small",{text:"T"+(j+1)})); }
+    places[j] = true;
+  }
+  function clic(date, b){
+    if(bloque || etape>=c.taches.length) return;
+    var t = c.taches[etape], cible = cibleDe(evt, t);
+    nettoyer();
+    if(dCle(date)===dCle(cible)){
+      bloque = true; placer(t, etape);
+      retourMsg(consigne, true, "Juste. "+dTexte(cible)+", "+t.lib+"."+(t.expl? " "+t.expl : ""), suivant);
+      majRetro(); return;
+    }
+    essais++; erreurs++;
+    if(!b.classList.contains("evt") && !b.classList.contains("place")) b.classList.add("faux");
+    var txt = expliquerDate(date, evt, cible, t);
+    if(essais>=2){
+      bloque = true; cal.cellules[dCle(cible)].classList.add("montre");
+      retourMsg(consigne, false, txt+" La bonne date, encadrée en orange, est le "+dTexte(cible)+"."+(t.expl? " "+t.expl : ""), function(){ placer(t, etape); suivant(); });
+    } else retourMsg(consigne, false, txt+" Essayez encore.");
+  }
+  function suivant(){
+    nettoyer(); etape++;
+    if(etape<c.taches.length) poser();
+    else if(c.finale) finale();
+    else fin();
+  }
+  function finale(){
+    majRetro();
+    var f = c.finale, essaisF = 0;
+    consigne.innerHTML = "";
+    consigne.appendChild(el("div",{class:"aide",text:"Dernière question"}));
+    consigne.appendChild(el("div",{class:"q",text:f.q}));
+    var ch = el("div",{class:"choix"});
+    f.choix.forEach(function(tx,j){
+      var b = el("button",{text:tx});
+      b.addEventListener("click", function(){
+        if(j===f.bonne){ b.classList.add("juste"); Array.prototype.forEach.call(ch.children,function(x){ x.disabled=true; }); retourMsg(consigne, true, f.expl[j], function(){ etape++; fin(); }); }
+        else {
+          essaisF++; erreurs++; b.classList.add("faux"); b.disabled = true;
+          if(essaisF>=2){ ch.children[f.bonne].classList.add("juste"); Array.prototype.forEach.call(ch.children,function(x){ x.disabled=true; }); retourMsg(consigne, false, f.expl[j]+" "+f.expl[f.bonne], function(){ etape++; fin(); }); }
+          else retourMsg(consigne, false, f.expl[j]+" Essayez encore.");
+        }
+      });
+      ch.appendChild(b);
+    });
+    consigne.appendChild(ch);
+  }
+  function fin(){ majRetro(); Array.prototype.forEach.call(pastilles.children, function(p){ p.className="fait"; }); bilanManche("calendrier", i, erreurs, consigne, function(){ jouerCalendrier(i); }, i<CALS.length-1? function(){ jouerCalendrier(i+1); } : null, accueilCalendrier); }
+  poser();
+}
+
+/* ---------- Le calendrier à remonter : défi 2 minutes ---------- */
+function lancerDefiCalendrier(){
+  var DELAIS = [{n:1,u:"s",lib:"1 semaine avant"},{n:2,u:"s",lib:"2 semaines avant"},{n:3,u:"s",lib:"3 semaines avant"},{n:4,u:"s",lib:"4 semaines avant"},{n:1,u:"j",lib:"la veille"},{n:2,u:"j",lib:"2 jours avant"},{n:3,u:"j",lib:"3 jours avant"},{n:5,u:"j",lib:"5 jours avant"},{n:10,u:"j",lib:"10 jours avant"}];
+  var TACHES = ["Envoyer les invitations","Réserver la salle","Commander le traiteur","Clôturer les inscriptions","Imprimer les badges","Confirmer le nombre de personnes","Relancer les retardataires","Préparer la check-list"];
+  var score = 0, reste = 120, bloque = false;
+  app.classList.remove("verrou");
+  app.innerHTML = "";
+  var chrono = el("span",{class:"chrono",text:"2:00"});
+  var scoreEl = el("span",{class:"titre",text:"0 bonne réponse"});
+  app.appendChild(el("div",{class:"haut"},[ scoreEl, chrono ]));
+  var consigne = el("div",{class:"consigne","aria-live":"polite"});
+  var zone = el("div");
+  app.appendChild(consigne); app.appendChild(zone);
+  function maj(){ var m=Math.floor(reste/60), s=reste%60; chrono.textContent = m+":"+(s<10?"0":"")+s; chrono.classList.toggle("fin", reste<=15); }
+  minuteur = setInterval(function(){ if(bloque) return; reste--; maj(); if(reste<=0) fin(); }, 1000);
+  function question(){
+    bloque = false;
+    var evt = new Date(2027, 2 + Math.floor(Math.random()*9), 8 + Math.floor(Math.random()*20));
+    var t = DELAIS[Math.floor(Math.random()*DELAIS.length)], tache = TACHES[Math.floor(Math.random()*TACHES.length)];
+    var cible = cibleDe(evt, t);
+    var avant = new Date(evt.getFullYear(), evt.getMonth()-1, 1);
+    var lesMois = [dCle(avant).slice(0,7), dCle(evt).slice(0,7)];
+    consigne.innerHTML = "";
+    consigne.appendChild(el("div",{class:"aide",text:"Évènement le "+dTexte(evt)+"."}));
+    consigne.appendChild(el("div",{class:"q"},[ tache+", ", el("em",{text:t.lib}) ]));
+    var cal = dessinerCalendrier(lesMois, evt, function(date, b){
+      if(bloque) return; bloque = true;
+      var juste = dCle(date)===dCle(cible);
+      if(juste){ score++; scoreEl.textContent = score+(score>1?" bonnes réponses":" bonne réponse"); b.classList.add("place"); }
+      else { if(!b.classList.contains("evt")) b.classList.add("faux"); cal.cellules[dCle(cible)].classList.add("montre"); }
+      consigne.appendChild(el("div",{class:"retourmsg "+(juste?"ok":"ko"),text: juste? "Juste. "+dTexte(cible)+"." : expliquerDate(date, evt, cible, t)+" C'était le "+dTexte(cible)+"."}));
+      if(juste) setTimeout(function(){ if(reste>0) question(); }, 900); else boutonSuivantDefi(function(){ if(reste>0) question(); });
+    });
+    zone.innerHTML = ""; zone.appendChild(cal.node);
+  }
+  function fin(){
+    stopMinuteur(); bloque = true;
+    var record = score>prog.calendrier.defi;
+    if(record){ prog.calendrier.defi = score; sauver(); }
+    zone.innerHTML = ""; consigne.innerHTML = "";
+    consigne.appendChild(el("div",{class:"bilan"},[
+      el("p",{class:"aide",text:"Temps écoulé"}),
+      el("div",{class:"grandes",text:String(score)}),
+      el("p",{},[el("b",{text: score+(score>1?" bonnes réponses":" bonne réponse")+(record&&score>0? ". Nouveau record." : ".")})]),
+      el("div",{class:"actions"},[ el("button",{class:"act",text:"Rejouer le défi",onclick:lancerDefiCalendrier}), el("button",{class:"sec",text:"Retour aux manches",onclick:accueilCalendrier}) ])
+    ]));
+  }
+  maj(); question();
+}
+
+/* ---------- Qui s'en occupe ? : données ---------- */
+var FONCTIONS = [
+ {id:"direction", t:"Direction", d:"Fixe les objectifs, la stratégie et les budgets, contrôle le travail."},
+ {id:"finance", t:"Finance", d:"Comptabilité, factures et paiements des clients, salaires, impôts, prêts."},
+ {id:"achat", t:"Achat", d:"Cherche les fournisseurs, négocie et commande ce dont l'entreprise a besoin."},
+ {id:"production", t:"Production", d:"Conçoit et fabrique le produit, contrôle la qualité."},
+ {id:"rh", t:"Ressources humaines", d:"Recrute, accueille et forme les employés, fixe les cahiers des charges."},
+ {id:"logistique", t:"Logistique", d:"Transports, livraisons, stocks, maintenance et informatique."},
+ {id:"communication", t:"Communication", d:"Informe les employés et le public, journal interne, conférences de presse."},
+ {id:"vente", t:"Vente / Marketing", d:"Publicité, promotions, recherche de clients, service après-vente et réclamations."},
+ {id:"administration", t:"Administration", d:"Secrétariat, accueil et réception, agendas, réunions, archivage."}
+];
+function fonctionDe(id){ return FONCTIONS.filter(function(f){ return f.id===id; })[0]; }
+var BOITES = [
+ { titre:"Quatre fonctions pour commencer", niveau:"7 tâches, 4 fonctions, avec les définitions", aide:true, fonctions:["finance","rh","achat","vente"], messages:[
+   {texte:"Envoyer la facture au client Dupont", ok:["finance"], expl:"La facturation fait partie de la fonction Finance."},
+   {texte:"Publier une annonce pour engager un nouvel apprenti", ok:["rh"], expl:"Recruter du personnel, c'est le travail des ressources humaines."},
+   {texte:"Commander 20 cartons de papier chez le fournisseur", ok:["achat"], expl:"L'achat approvisionne l'entreprise en tout ce dont elle a besoin."},
+   {texte:"Répondre à la réclamation d'un client mécontent", ok:["vente"], expl:"Les réclamations font partie du service après-vente, donc de la vente."},
+   {texte:"Payer les impôts de l'entreprise", ok:["finance"], expl:"Les impôts sont gérés par la fonction Finance."},
+   {texte:"Comparer les prix de trois fournisseurs", ok:["achat"], expl:"Chercher et comparer les fournisseurs, c'est la fonction Achat."},
+   {texte:"Organiser un cours d'Excel pour les employés", ok:["rh"], expl:"La formation continue des employés relève des ressources humaines."}
+ ]},
+ { titre:"Quatre autres fonctions", niveau:"7 tâches, 4 fonctions, avec les définitions", aide:true, fonctions:["direction","production","logistique","administration"], messages:[
+   {texte:"Fixer les objectifs de vente pour l'année prochaine", ok:["direction"], expl:"Fixer les objectifs, c'est piloter l'entreprise. C'est la direction."},
+   {texte:"Fabriquer les 200 tables commandées", ok:["production"], expl:"La fabrication est le cœur de la fonction Production."},
+   {texte:"Organiser la livraison des meubles chez les clients", ok:["logistique"], expl:"Les transports et les livraisons font partie de la logistique."},
+   {texte:"Réserver la salle et préparer l'ordre du jour de la réunion", ok:["administration"], expl:"L'organisation des réunions est une tâche de l'administration."},
+   {texte:"Contrôler la qualité des pièces fabriquées", ok:["production"], expl:"Le contrôle de la qualité fait partie de la production."},
+   {texte:"Archiver les contrats de l'année passée", ok:["administration"], expl:"L'archivage est une tâche de l'administration."},
+   {texte:"Décider d'ouvrir un nouveau magasin à Lausanne", ok:["direction"], expl:"Choisir la stratégie de l'entreprise, c'est le rôle de la direction."}
+ ]},
+ { titre:"Les neuf fonctions", niveau:"9 tâches, toutes les fonctions, sans définitions", aide:false, fonctions:null, messages:[
+   {texte:"Rédiger le journal interne pour informer les employés", ok:["communication"], expl:"Informer les employés sur la vie de l'entreprise, c'est la communication interne."},
+   {texte:"Verser les salaires du mois", ok:["finance","rh"], expl:"Le versement des salaires est rangé dans la finance. Le dossier accepte aussi les ressources humaines."},
+   {texte:"Recruter un nouveau comptable", ok:["rh"], expl:"Même pour un comptable, recruter est le travail des ressources humaines."},
+   {texte:"Livrer les colis aux clients", ok:["logistique"], expl:"Les livraisons font partie de la logistique."},
+   {texte:"Négocier le prix du tissu avec le fournisseur", ok:["achat"], expl:"Négocier les contrats d'achat, c'est la fonction Achat."},
+   {texte:"Lancer une publicité sur les réseaux sociaux", ok:["vente"], expl:"La publicité fait partie de la vente et du marketing."},
+   {texte:"Accueillir les visiteurs à la réception", ok:["administration"], expl:"L'accueil et la réception sont des tâches de l'administration."},
+   {texte:"Définir la stratégie pour les cinq prochaines années", ok:["direction"], expl:"La stratégie est fixée par la direction."},
+   {texte:"Planifier la fabrication de la semaine", ok:["production"], expl:"Planifier la fabrication fait partie de la production."}
+ ]},
+ { titre:"Attention aux pièges", niveau:"8 tâches qui se ressemblent", aide:false, fonctions:null, messages:[
+   {texte:"Chercher de nouveaux clients pour nos chaussures", ok:["vente"], expl:"Chercher des clients, c'est la vente. Chercher des fournisseurs, ce serait l'achat."},
+   {texte:"Chercher un nouveau fournisseur de cartons", ok:["achat"], expl:"Chercher des fournisseurs, c'est l'achat. Chercher des clients, ce serait la vente."},
+   {texte:"Accueillir une nouvelle collaboratrice et lui présenter l'entreprise", ok:["rh"], expl:"L'accueil des nouveaux collaborateurs relève des ressources humaines. L'accueil des visiteurs à la réception, c'est l'administration."},
+   {texte:"Accueillir un client à la réception et l'annoncer à son conseiller", ok:["administration"], expl:"L'accueil à la réception est une tâche de l'administration. L'accueil des nouveaux employés, ce serait les ressources humaines."},
+   {texte:"Organiser une conférence de presse pour le nouveau produit", ok:["communication"], expl:"Les conférences de presse font partie de la communication externe."},
+   {texte:"Préparer une promotion de 20 % pour les soldes", ok:["vente"], expl:"La promotion des ventes fait partie de la vente et du marketing."},
+   {texte:"Écrire au client qui n'a pas encore payé sa facture", ok:["finance"], expl:"Le suivi des factures non payées (les créances) est une tâche de la finance."},
+   {texte:"Réparer l'ordinateur de la réception", ok:["logistique"], expl:"La maintenance informatique fait partie de la logistique."}
+ ]},
+ { titre:"Lundi matin chez Auto Léman", niveau:"8 courriels à transférer", aide:false, fonctions:null, courriels:true, messages:[
+   {de:"Un client, M. Favre", objet:"Bruit bizarre", texte:"Ma voiture fait un bruit bizarre depuis votre réparation de la semaine passée. Je ne suis pas content du tout.", ok:["vente"], expl:"Une réclamation après une réparation, c'est le service après-vente, donc la vente."},
+   {de:"Pneus Rhône SA, fournisseur", objet:"Nouveaux prix", texte:"Nos prix des pneus d'hiver changent au 1er décembre. Souhaitez-vous commander avant ?", ok:["achat"], expl:"Un fournisseur propose de commander. C'est la fonction Achat qui décide et commande."},
+   {de:"Votre banque", objet:"Demande de crédit", texte:"Votre demande de crédit pour agrandir l'atelier est acceptée. Merci de signer le contrat.", ok:["finance"], expl:"La recherche de financement et les prêts sont des tâches de la finance."},
+   {de:"Sara Lopes", objet:"Candidature", texte:"Je vous envoie ma candidature pour la place d'apprentie employée de commerce.", ok:["rh"], expl:"Une candidature va aux ressources humaines, qui s'occupent du recrutement."},
+   {de:"Transports Rhône Express", objet:"Arrivée des voitures neuves", texte:"Le camion avec les six voitures neuves arrivera mardi à 7 h. Où faut-il les déposer ?", ok:["logistique"], expl:"Les transports et les livraisons font partie de la logistique."},
+   {de:"Une cliente, Mme Rey", objet:"Essai", texte:"Pouvez-vous me proposer un rendez-vous pour essayer la nouvelle voiture électrique ?", ok:["vente"], expl:"Une cliente veut essayer une voiture avant de l'acheter. C'est la vente."},
+   {de:"Un collègue de l'atelier", objet:"Salle de réunion", texte:"La salle de réunion est réservée deux fois jeudi à 10 h. Pouvez-vous corriger l'agenda ?", ok:["administration"], expl:"La tenue des agendas et l'organisation des réunions relèvent de l'administration."},
+   {de:"Le conseil d'administration", objet:"Année prochaine", texte:"Merci de nous présenter les objectifs et le budget de l'année prochaine.", ok:["direction"], expl:"Les objectifs et les budgets de l'entreprise sont préparés par la direction."}
+ ]}
+];
+
+/* ---------- Qui s'en occupe ? : accueil ---------- */
+function accueilFonctions(){
+  btnRetour.hidden = false;
+  document.getElementById("titreBande").textContent = "Qui s'en occupe ?";
+  app.classList.remove("verrou");
+  app.innerHTML = "";
+  app.appendChild(el("h2",{text:"Choisissez une manche"}));
+  app.appendChild(el("p",{class:"intro",text:"Vous travaillez à la réception. Des tâches arrivent dans la boîte de réception. Envoyez chacune à la fonction qui doit s'en occuper."}));
+  var m = el("div",{class:"manches"});
+  BOITES.forEach(function(c,i){
+    var ouvert = i===0 || prog.fonctions.etoiles[i-1]>0;
+    var b = el("button",{class:"manche"},[ el("b",{text:"Manche "+(i+1)}), el("span",{text:ouvert? c.titre : "Réussissez la manche "+i+" d'abord"}), el("span",{text:c.niveau}), etoiles(prog.fonctions.etoiles[i]||0,3) ]);
+    if(!ouvert) b.disabled = true; else b.addEventListener("click", function(){ jouerFonctions(i); });
+    m.appendChild(b);
+  });
+  app.appendChild(m);
+  var record = prog.fonctions.defi;
+  app.appendChild(el("div",{class:"defi"},[
+    el("div",{},[ el("p",{},[el("b",{text:"Défi 2 minutes"})]), el("p",{class:"intro",text:"Toutes les tâches mélangées, les neuf fonctions, le plus vite possible. Le chrono s'arrête pendant la correction."+(record? " Votre record est de "+record+" bonnes réponses." : "")}) ]),
+    el("button",{class:"sec",text:"Lancer le défi",onclick:lancerDefiFonctions})
+  ]));
+  app.appendChild(el("div",{class:"note"},[ el("b",{text:"Rappel du cours. "}), "Une fonction, ou département, regroupe les tâches qui ont le même but. La liste peut changer d'une entreprise à l'autre, selon sa taille et son activité." ]));
+}
+
+function dessinerMessage(msg){
+  if(msg.de) return el("div",{class:"courriel"},[
+    el("div",{class:"entete"},[ "De", el("b",{text:msg.de}), "Objet", el("b",{class:"obj",text:msg.objet}) ]),
+    el("div",{class:"corps"},[ el("p",{text:msg.texte}) ]) ]);
+  return el("div",{class:"fiche-ent"},[ el("div",{class:"aide",text:"Tâche à transférer"}), el("div",{class:"nom",text:msg.texte}) ]);
+}
+function boutonsFonctions(ids, aide, surChoix){
+  var bacs = el("div",{class:"bacs"}), boutons = {};
+  ids.forEach(function(id){
+    var f = fonctionDe(id);
+    var b = el("button",{class:"bac"},[ el("span",{class:"t",text:f.t}) ]);
+    if(aide) b.appendChild(el("span",{class:"d",text:f.d}));
+    b.addEventListener("click", function(){ surChoix(id, b); });
+    boutons[id] = b; bacs.appendChild(b);
+  });
+  return {node:bacs, boutons:boutons};
+}
+
+/* ---------- Qui s'en occupe ? : une manche ---------- */
+function jouerFonctions(i){
+  var c = BOITES[i], ids = c.fonctions || FONCTIONS.map(function(f){ return f.id; });
+  var pos = 0, erreurs = 0, envoyes = [];
+  app.classList.remove("verrou");
+  app.innerHTML = "";
+  var pastilles = el("div",{class:"progres","aria-hidden":"true"});
+  c.messages.forEach(function(){ pastilles.appendChild(el("i")); });
+  app.appendChild(el("div",{class:"haut"},[ el("span",{class:"titre",text:"Manche "+(i+1)+" · "+c.titre}), pastilles ]));
+  var consigne = el("div",{class:"consigne","aria-live":"polite"});
+  var boite = el("div",{class:"boite"});
+  var zone = el("div",{class:"boite-msg"});
+  app.appendChild(consigne);
+  app.appendChild(el("div",{class:"boite-zone"},[ boite, zone ]));
+  function majBoite(){
+    boite.innerHTML = "";
+    boite.appendChild(el("h4",{text:"Boîte de réception"}));
+    var ul = el("ul");
+    c.messages.forEach(function(msg,j){
+      var cls = j<pos? "envoye" : (j===pos? "actuel" : "");
+      ul.appendChild(el("li",{class:cls},[ el("span",{class:"sujet",text: msg.objet || msg.texte}), j<pos? el("span",{class:"vers",text:"→ "+fonctionDe(envoyes[j]).t}) : null ]));
+    });
+    boite.appendChild(ul);
+    Array.prototype.forEach.call(pastilles.children, function(p,j){ p.className = j<pos? "fait" : (j===pos? "cours" : ""); });
+  }
+  function poser(){
+    var msg = c.messages[pos], essais = 0;
+    consigne.innerHTML = "";
+    consigne.appendChild(el("div",{class:"aide",text:(c.courriels? "Courriel " : "Tâche ")+(pos+1)+" sur "+c.messages.length}));
+    consigne.appendChild(el("div",{class:"q",text: c.courriels? "À quelle fonction transférez-vous ce courriel ?" : "Qui s'en occupe ?"}));
+    zone.innerHTML = "";
+    zone.appendChild(dessinerMessage(msg));
+    var bf = boutonsFonctions(ids, c.aide, function(id, b){
+      if(msg.ok.indexOf(id)>=0){ b.classList.add("juste"); fin(id); retourMsg(consigne, true, "Juste. "+msg.expl, suivant); return; }
+      essais++; erreurs++; b.classList.add("faux"); b.disabled = true;
+      var pasCa = "Ce n'est pas la fonction "+fonctionDe(id).t+".";
+      if(essais>=2){ bf.boutons[msg.ok[0]].classList.add("montre"); fin(msg.ok[0]); retourMsg(consigne, false, pasCa+" "+msg.expl+" La bonne fonction est encadrée.", suivant); }
+      else retourMsg(consigne, false, pasCa+" Relisez et essayez encore.");
+    });
+    function fin(id){ envoyes[pos] = id; for(var k in bf.boutons) bf.boutons[k].disabled = true; }
+    zone.appendChild(bf.node);
+    majBoite();
+  }
+  function suivant(){
+    pos++;
+    if(pos<c.messages.length) poser();
+    else { majBoite(); zone.innerHTML = ""; bilanManche("fonctions", i, erreurs, consigne, function(){ jouerFonctions(i); }, i<BOITES.length-1? function(){ jouerFonctions(i+1); } : null, accueilFonctions); }
+  }
+  poser();
+}
+
+/* ---------- Qui s'en occupe ? : défi 2 minutes ---------- */
+function lancerDefiFonctions(){
+  var pool = [];
+  BOITES.forEach(function(c){ c.messages.forEach(function(m){ pool.push(m); }); });
+  pool = melanger(pool);
+  var pos = 0, score = 0, reste = 120, bloque = false, ids = FONCTIONS.map(function(f){ return f.id; });
+  app.classList.remove("verrou");
+  app.innerHTML = "";
+  var chrono = el("span",{class:"chrono",text:"2:00"});
+  var scoreEl = el("span",{class:"titre",text:"0 bonne réponse"});
+  app.appendChild(el("div",{class:"haut"},[ scoreEl, chrono ]));
+  var consigne = el("div",{class:"consigne","aria-live":"polite"});
+  var zone = el("div");
+  app.appendChild(consigne); app.appendChild(zone);
+  function maj(){ var m=Math.floor(reste/60), s=reste%60; chrono.textContent = m+":"+(s<10?"0":"")+s; chrono.classList.toggle("fin", reste<=15); }
+  minuteur = setInterval(function(){ if(bloque) return; reste--; maj(); if(reste<=0) fin(); }, 1000);
+  function question(){
+    if(pos>=pool.length) pool = pool.concat(melanger(pool));
+    var msg = pool[pos];
+    bloque = false;
+    consigne.innerHTML = "";
+    consigne.appendChild(el("div",{class:"q",text:"Qui s'en occupe ?"}));
+    zone.innerHTML = "";
+    zone.appendChild(dessinerMessage(msg));
+    var bf = boutonsFonctions(ids, false, function(id, b){
+      if(bloque) return; bloque = true;
+      var juste = msg.ok.indexOf(id)>=0;
+      b.classList.add(juste?"juste":"faux");
+      if(!juste) bf.boutons[msg.ok[0]].classList.add("montre");
+      if(juste){ score++; scoreEl.textContent = score+(score>1?" bonnes réponses":" bonne réponse"); }
+      consigne.appendChild(el("div",{class:"retourmsg "+(juste?"ok":"ko"),text:(juste? "Juste. " : "Non. ")+msg.expl}));
+      if(juste) setTimeout(function(){ if(reste>0){ pos++; question(); } }, 900); else boutonSuivantDefi(function(){ if(reste>0){ pos++; question(); } });
+    });
+    zone.appendChild(bf.node);
+  }
+  function fin(){
+    stopMinuteur(); bloque = true;
+    var record = score>prog.fonctions.defi;
+    if(record){ prog.fonctions.defi = score; sauver(); }
+    zone.innerHTML = ""; consigne.innerHTML = "";
+    consigne.appendChild(el("div",{class:"bilan"},[
+      el("p",{class:"aide",text:"Temps écoulé"}),
+      el("div",{class:"grandes",text:String(score)}),
+      el("p",{},[el("b",{text: score+(score>1?" bonnes réponses":" bonne réponse")+(record&&score>0? ". Nouveau record." : ".")})]),
+      el("div",{class:"actions"},[ el("button",{class:"act",text:"Rejouer le défi",onclick:lancerDefiFonctions}), el("button",{class:"sec",text:"Retour aux manches",onclick:accueilFonctions}) ])
+    ]));
+  }
+  maj(); question();
+}
+
+/* ---------- L'organigramme à remplir : données ---------- */
+/* Chaque nœud : role, nom, enfants ; conseil = poste d'état-major relié en pointillé à la direction. */
+var ORGAS = [
+ { titre:"La boulangerie", niveau:"4 personnes, les postes sont indiqués", roles:true,
+   entreprise:"Boulangerie des Tilleuls",
+   texte:["Anne Morel dirige la boulangerie.","Trois personnes travaillent sous sa responsabilité. Luc Perrin est boulanger. Sofia Costa est vendeuse au magasin. Marc Weber s'occupe de l'administration, des commandes et des factures."],
+   arbre:{role:"Directrice", nom:"Anne Morel", enfants:[
+     {role:"Boulanger", nom:"Luc Perrin"},
+     {role:"Vendeuse", nom:"Sofia Costa"},
+     {role:"Administration", nom:"Marc Weber"}]}},
+ { titre:"Deux départements", niveau:"6 personnes sur trois niveaux", roles:true,
+   entreprise:"Fleurs Lilas Sàrl",
+   texte:["Nadia Berset est la gérante de Fleurs Lilas Sàrl.","Le département Vente est dirigé par Paul Girard. Deux vendeuses travaillent sous ses ordres, Léa Martin et Inès Rossi.","Le département Administration est dirigé par Hugo Blanc. Noah Schmid, apprenti employé de commerce AFP, travaille sous sa responsabilité."],
+   arbre:{role:"Gérante", nom:"Nadia Berset", enfants:[
+     {role:"Responsable Vente", nom:"Paul Girard", enfants:[ {role:"Vendeuse", nom:"Léa Martin"}, {role:"Vendeuse", nom:"Inès Rossi"} ]},
+     {role:"Responsable Administration", nom:"Hugo Blanc", enfants:[ {role:"Apprenti AFP", nom:"Noah Schmid"} ]}]}},
+ { titre:"L'assistante de direction", niveau:"6 personnes, un poste de conseil", roles:true,
+   entreprise:"Lumina Optique SA",
+   texte:["Marc Dubois dirige Lumina Optique SA. Clara Nguyen est son assistante de direction. Elle le conseille et suit les affaires courantes, mais elle ne dirige aucun département.","Julie Favre est responsable de la vente. L'opticien Samuel Roth travaille sous ses ordres.","Ali Benali est responsable des finances. Eva Kunz, assistante comptable, travaille sous sa responsabilité."],
+   arbre:{role:"Directeur", nom:"Marc Dubois", conseil:{role:"Assistante de direction", nom:"Clara Nguyen"}, enfants:[
+     {role:"Responsable Vente", nom:"Julie Favre", enfants:[ {role:"Opticien", nom:"Samuel Roth"} ]},
+     {role:"Responsable Finance", nom:"Ali Benali", enfants:[ {role:"Assistante comptable", nom:"Eva Kunz"} ]}]},
+   finale:{q:"Quel lien relie Clara Nguyen à Marc Dubois ?", choix:["Un lien de subordination, Clara Nguyen dirige Marc Dubois","Un lien de conseil","Un lien de collaboration, ils sont au même niveau"], bonne:1,
+     expl:["C'est l'inverse. Marc Dubois dirige l'entreprise. Clara Nguyen ne dirige personne.","Juste. L'assistante de direction est placée sur le côté, reliée en pointillé. Elle aide la direction sans diriger de département.","La collaboration relie des personnes du même niveau, par exemple Julie Favre et Ali Benali."]}},
+ { titre:"Lisez bien le texte", niveau:"8 personnes sur quatre niveaux, postes cachés", roles:false,
+   entreprise:"Atelier Graphique Arve SA",
+   texte:["Laura Meier dirige Atelier Graphique Arve SA.","Pierre Dumont est le chef de la production. Kevin Moser travaille sous ses ordres comme chef d'équipe. Deux imprimeurs, Lina Alves et Tom Keller, sont placés sous la responsabilité de Kevin Moser.","Rita Santos est responsable de l'administration. David Roux, employé de commerce, travaille sous ses ordres. Maya Fontana, apprentie AFP, est sous la responsabilité directe de David Roux."],
+   arbre:{role:"Directrice", nom:"Laura Meier", enfants:[
+     {role:"Chef de la production", nom:"Pierre Dumont", enfants:[ {role:"Chef d'équipe", nom:"Kevin Moser", enfants:[ {role:"Imprimeuse", nom:"Lina Alves"}, {role:"Imprimeur", nom:"Tom Keller"} ]} ]},
+     {role:"Responsable administrative", nom:"Rita Santos", enfants:[ {role:"Employé de commerce", nom:"David Roux", enfants:[ {role:"Apprentie AFP", nom:"Maya Fontana"} ]} ]}]}},
+ { titre:"L'organigramme complet", niveau:"9 personnes, postes cachés, puis deux questions", roles:false,
+   entreprise:"Auto Léman SA, concessionnaire automobile",
+   texte:["Olivier Muller dirige Auto Léman SA. Yasmine Kaci, assistante de direction, le conseille.","Le département Vente est dirigé par Sonia Pereira. Le vendeur Julien Marti travaille sous ses ordres.","L'atelier est dirigé par Bruno Wenger. Deux mécaniciens, Léo Brunner et Ana Silva, sont sous sa responsabilité.","Claire Dupuis est responsable de l'administration. L'apprenti Ethan Roulet travaille sous ses ordres."],
+   arbre:{role:"Directeur", nom:"Olivier Muller", conseil:{role:"Assistante de direction", nom:"Yasmine Kaci"}, enfants:[
+     {role:"Responsable Vente", nom:"Sonia Pereira", enfants:[ {role:"Vendeur", nom:"Julien Marti"} ]},
+     {role:"Chef d'atelier", nom:"Bruno Wenger", enfants:[ {role:"Mécanicien", nom:"Léo Brunner"}, {role:"Mécanicienne", nom:"Ana Silva"} ]},
+     {role:"Responsable administrative", nom:"Claire Dupuis", enfants:[ {role:"Apprenti", nom:"Ethan Roulet"} ]}]},
+   finales:[
+    {q:"Combien de niveaux hiérarchiques compte l'atelier, direction comprise ?", choix:["2 niveaux","3 niveaux","4 niveaux"], bonne:1,
+     expl:["Il y a plus que la direction et le chef d'atelier. Comptez aussi les mécaniciens.","Juste. Le directeur, le chef d'atelier, puis les deux mécaniciens.","L'assistante de direction est sur le côté. Elle ne forme pas un niveau hiérarchique."]},
+    {q:"Quel lien relie Sonia Pereira et Claire Dupuis ?", choix:["Un lien de subordination","Un lien de collaboration","Un lien de conseil"], bonne:1,
+     expl:["Aucune des deux n'est la supérieure de l'autre. Elles sont au même niveau.","Juste. Elles dirigent chacune un département, au même niveau sous la direction. Elles collaborent.","Le lien de conseil relie l'assistante de direction à la direction."]}
+   ]}
+];
+function noeuds(arbre){ var r=[]; (function parcours(n, parent, niv){ r.push({n:n, parent:parent, niv:niv}); (n.enfants||[]).forEach(function(e){ parcours(e, n, niv+1); }); })(arbre, null, 0); if(arbre.conseil) r.push({n:arbre.conseil, parent:arbre, niv:0, conseil:true}); return r; }
+function ordreRemplissage(arbre){ var t = noeuds(arbre); return t.slice().sort(function(a,b){ return (a.conseil?0.5:a.niv)-(b.conseil?0.5:b.niv); }); }
+
+/* ---------- L'organigramme à remplir : affichage ---------- */
+function dessinerOrga(arbre, avecRoles, etat){
+  var boites = [];
+  function boite(info){
+    var n = info.n, rempli = etat.places.indexOf(n)>=0, vise = etat.vise===n;
+    var b = el("div",{class:"poste"+(rempli?" rempli":"")+(vise?" vise":"")+(info.conseil?" conseil":"")});
+    if(avecRoles || rempli) b.appendChild(el("span",{class:"role",text:n.role}));
+    else b.appendChild(el("span",{class:"role",text: info.conseil? "Conseil" : (info.parent? "Sous "+(etat.places.indexOf(info.parent)>=0? info.parent.nom : "?") : "Direction")}));
+    b.appendChild(el("span",{class:"nom",text: rempli? n.nom : "?"}));
+    boites.push({n:n, node:b});
+    return b;
+  }
+  var infos = noeuds(arbre);
+  function info(n){ return infos.filter(function(x){ return x.n===n; })[0]; }
+  function li(n){
+    var l = el("li");
+    if(n===arbre){
+      var tete = el("div",{class:"tete-orga"},[ el("span"), boite(info(n)) ]);
+      if(arbre.conseil) tete.appendChild(el("span",{class:"lien-conseil"},[ el("i"), boite(info(arbre.conseil)) ]));
+      else tete.appendChild(el("span"));
+      l.appendChild(tete);
+    } else l.appendChild(boite(info(n)));
+    if(n.enfants && n.enfants.length){ var ul = el("ul"); n.enfants.forEach(function(e){ ul.appendChild(li(e)); }); l.appendChild(ul); }
+    return l;
+  }
+  var racine = el("ul"); racine.appendChild(li(arbre));
+  return el("div",{class:"orga-defile"},[ el("div",{class:"orga"},[ racine ]) ]);
+}
+
+/* ---------- L'organigramme à remplir : accueil ---------- */
+function accueilOrga(){
+  btnRetour.hidden = false;
+  document.getElementById("titreBande").textContent = "L'organigramme à remplir";
+  app.classList.remove("verrou");
+  app.innerHTML = "";
+  app.appendChild(el("h2",{text:"Choisissez une manche"}));
+  app.appendChild(el("p",{class:"intro",text:"Lisez la présentation de l'entreprise. Une case de l'organigramme est encadrée en orange. Touchez le nom de la personne qui va dans cette case."}));
+  var m = el("div",{class:"manches"});
+  ORGAS.forEach(function(c,i){
+    var ouvert = i===0 || prog.organigramme.etoiles[i-1]>0;
+    var b = el("button",{class:"manche"},[ el("b",{text:"Manche "+(i+1)}), el("span",{text:ouvert? c.titre : "Réussissez la manche "+i+" d'abord"}), el("span",{text:c.niveau}), etoiles(prog.organigramme.etoiles[i]||0,3) ]);
+    if(!ouvert) b.disabled = true; else b.addEventListener("click", function(){ jouerOrga(i); });
+    m.appendChild(b);
+  });
+  app.appendChild(m);
+  var record = prog.organigramme.defi;
+  app.appendChild(el("div",{class:"defi"},[
+    el("div",{},[ el("p",{},[el("b",{text:"Défi 2 minutes"})]), el("p",{class:"intro",text:"Qui est le supérieur direct ? Des questions sur tous les organigrammes, le plus vite possible. Le chrono s'arrête pendant la correction."+(record? " Votre record est de "+record+" bonnes réponses." : "")}) ]),
+    el("button",{class:"sec",text:"Lancer le défi",onclick:lancerDefiOrga})
+  ]));
+  app.appendChild(el("div",{class:"note"},[ el("b",{text:"Rappel du cours. "}), "Un organigramme montre comment l'entreprise est hiérarchisée. Il indique sous la responsabilité de qui se trouve chaque personne. Liens de subordination entre niveaux, de collaboration au même niveau, de conseil pour l'assistant de direction." ]));
+}
+
+/* ---------- L'organigramme à remplir : une manche ---------- */
+function jouerOrga(i){
+  var c = ORGAS[i], ordre = ordreRemplissage(c.arbre), pos = 0, erreurs = 0, etat = {places:[], vise:null};
+  var noms = melanger(ordre.map(function(x){ return x.n; }));
+  app.classList.remove("verrou");
+  app.innerHTML = "";
+  var pastilles = el("div",{class:"progres","aria-hidden":"true"});
+  ordre.forEach(function(){ pastilles.appendChild(el("i")); });
+  app.appendChild(el("div",{class:"haut"},[ el("span",{class:"titre",text:"Manche "+(i+1)+" · "+c.titre}), pastilles ]));
+  var consigne = el("div",{class:"consigne","aria-live":"polite"});
+  app.appendChild(consigne);
+  var texte = el("div",{class:"presentation"},[ el("h4",{text:c.entreprise}) ]);
+  c.texte.forEach(function(t){ texte.appendChild(el("p",{text:t})); });
+  var zoneOrga = el("div");
+  app.appendChild(el("div",{class:"orga-zone"},[ texte, zoneOrga ]));
+  function dessiner(){ zoneOrga.innerHTML = ""; zoneOrga.appendChild(dessinerOrga(c.arbre, c.roles, etat)); Array.prototype.forEach.call(pastilles.children, function(p,j){ p.className = j<pos? "fait" : (j===pos? "cours" : ""); }); }
+  function decrire(info){
+    if(info.conseil) return "la case de conseil, à côté de la direction";
+    if(!info.parent) return "la case tout en haut, la direction";
+    return "la case placée sous "+info.parent.nom;
+  }
+  function poser(){
+    var info = ordre[pos], essais = 0;
+    etat.vise = info.n; dessiner();
+    consigne.innerHTML = "";
+    consigne.appendChild(el("div",{class:"aide",text:"Case "+(pos+1)+" sur "+ordre.length}));
+    consigne.appendChild(el("div",{class:"q",text: c.roles? "Qui est « "+info.n.role+" » ?" : "Qui va dans "+decrire(info)+" ?"}));
+    var choix = el("div",{class:"noms"}), boutons = {};
+    noms.forEach(function(n){
+      if(etat.places.indexOf(n)>=0) return;
+      var b = el("button",{class:"sec",text:n.nom});
+      b.addEventListener("click", function(){
+        var autre = ordre.filter(function(x){ return x.n===n; })[0];
+        if(n!==info.n && autre.parent===info.parent && info.parent && !autre.conseil && !info.conseil && (!c.roles || n.role===info.n.role)){
+          /* Même supérieur : les deux réponses sont justes, la personne choisie prend cette case. */
+          var fr = info.parent.enfants, a1 = fr.indexOf(info.n), a2 = fr.indexOf(n);
+          fr[a1] = n; fr[a2] = info.n;
+          var j = ordre.indexOf(autre); ordre[j] = info; ordre[pos] = autre; info = autre;
+          etat.vise = n;
+        }
+        if(n===info.n){ b.classList.add("juste"); placer(); retourMsg(consigne, true, "Juste. "+n.nom+", "+n.role.toLowerCase()+(info.parent && !info.conseil? ", sous "+info.parent.nom : "")+".", suivant); return; }
+        essais++; erreurs++; b.disabled = true;
+        var qui = ordre.filter(function(x){ return x.n===n; })[0];
+        var msg = n.nom+" est "+n.role.toLowerCase()+(qui.conseil? ", à côté de la direction." : (qui.parent? ", sous "+qui.parent.nom+"." : ", à la tête de l'entreprise."));
+        if(essais>=2){ placer(); retourMsg(consigne, false, msg+" Ici, c'est "+info.n.nom+", "+info.n.role.toLowerCase()+".", suivant); }
+        else retourMsg(consigne, false, msg+" Relisez le texte et essayez encore.");
+      });
+      boutons[n.nom] = b; choix.appendChild(b);
+    });
+    function placer(){ etat.places.push(info.n); etat.vise = null; dessiner(); Array.prototype.forEach.call(choix.children, function(x){ x.disabled = true; }); }
+    consigne.appendChild(choix);
+  }
+  var finales = c.finales || (c.finale? [c.finale] : []), fpos = 0;
+  function suivant(){
+    pos++;
+    if(pos<ordre.length) poser();
+    else if(fpos<finales.length) finale();
+    else fin();
+  }
+  function finale(){
+    var f = finales[fpos], essaisF = 0;
+    consigne.innerHTML = "";
+    consigne.appendChild(el("div",{class:"aide",text:"Question "+(fpos+1)+" sur "+finales.length+" sur l'organigramme"}));
+    consigne.appendChild(el("div",{class:"q",text:f.q}));
+    var ch = el("div",{class:"choix"});
+    function apres(){ fpos++; if(fpos<finales.length) finale(); else fin(); }
+    f.choix.forEach(function(tx,j){
+      var b = el("button",{text:tx});
+      b.addEventListener("click", function(){
+        if(j===f.bonne){ b.classList.add("juste"); Array.prototype.forEach.call(ch.children,function(x){ x.disabled=true; }); retourMsg(consigne, true, f.expl[j], apres); }
+        else {
+          essaisF++; erreurs++; b.classList.add("faux"); b.disabled = true;
+          if(essaisF>=2){ ch.children[f.bonne].classList.add("juste"); Array.prototype.forEach.call(ch.children,function(x){ x.disabled=true; }); retourMsg(consigne, false, f.expl[j]+" "+f.expl[f.bonne], apres); }
+          else retourMsg(consigne, false, f.expl[j]+" Essayez encore.");
+        }
+      });
+      ch.appendChild(b);
+    });
+    consigne.appendChild(ch);
+  }
+  function fin(){ dessiner(); Array.prototype.forEach.call(pastilles.children, function(p){ p.className="fait"; }); bilanManche("organigramme", i, erreurs, consigne, function(){ jouerOrga(i); }, i<ORGAS.length-1? function(){ jouerOrga(i+1); } : null, accueilOrga); }
+  poser();
+}
+
+/* ---------- L'organigramme à remplir : défi 2 minutes ---------- */
+function lancerDefiOrga(){
+  var pool = [];
+  ORGAS.forEach(function(c){ var t = noeuds(c.arbre); t.forEach(function(x){ if(x.parent) pool.push({c:c, x:x, tous:t}); }); });
+  pool = melanger(pool);
+  var pos = 0, score = 0, reste = 120, bloque = false;
+  app.classList.remove("verrou");
+  app.innerHTML = "";
+  var chrono = el("span",{class:"chrono",text:"2:00"});
+  var scoreEl = el("span",{class:"titre",text:"0 bonne réponse"});
+  app.appendChild(el("div",{class:"haut"},[ scoreEl, chrono ]));
+  var consigne = el("div",{class:"consigne","aria-live":"polite"});
+  var zone = el("div");
+  app.appendChild(consigne); app.appendChild(zone);
+  function maj(){ var m=Math.floor(reste/60), s=reste%60; chrono.textContent = m+":"+(s<10?"0":"")+s; chrono.classList.toggle("fin", reste<=15); }
+  minuteur = setInterval(function(){ if(bloque) return; reste--; maj(); if(reste<=0) fin(); }, 1000);
+  function question(){
+    if(pos>=pool.length) pool = pool.concat(melanger(pool));
+    var it = pool[pos], bon = it.x.parent, conseil = !!it.x.conseil;
+    bloque = false;
+    consigne.innerHTML = "";
+    consigne.appendChild(el("div",{class:"aide",text:it.c.entreprise}));
+    consigne.appendChild(el("div",{class:"q",text: conseil? "Qui "+it.x.n.nom+" conseille-t-elle ?" : "Qui est le ou la supérieur·e direct·e de "+it.x.n.nom+" ?"}));
+    var autres = melanger(it.tous.filter(function(y){ return y.n!==bon && y.n!==it.x.n; })).slice(0,3).map(function(y){ return y.n; });
+    var ch = el("div",{class:"noms"});
+    melanger(autres.concat([bon])).forEach(function(n){
+      var b = el("button",{class:"sec",text:n.nom});
+      b.addEventListener("click", function(){
+        if(bloque) return; bloque = true;
+        var juste = n===bon;
+        b.classList.add(juste?"juste":"faux");
+        if(juste){ score++; scoreEl.textContent = score+(score>1?" bonnes réponses":" bonne réponse"); }
+        consigne.appendChild(el("div",{class:"retourmsg "+(juste?"ok":"ko"),text:(juste? "Juste. " : "Non. ")+it.x.n.nom+" ("+it.x.n.role.toLowerCase()+") "+(conseil? "conseille " : "est sous ")+bon.nom+" ("+bon.role.toLowerCase()+")."}));
+        if(juste) setTimeout(function(){ if(reste>0){ pos++; question(); } }, 900); else boutonSuivantDefi(function(){ if(reste>0){ pos++; question(); } });
+      });
+      ch.appendChild(b);
+    });
+    consigne.appendChild(ch);
+    zone.innerHTML = "";
+    var p = el("div",{class:"presentation"},[ el("h4",{text:it.c.entreprise}) ]);
+    it.c.texte.forEach(function(t){ p.appendChild(el("p",{text:t})); });
+    zone.appendChild(p);
+  }
+  function fin(){
+    stopMinuteur(); bloque = true;
+    var record = score>prog.organigramme.defi;
+    if(record){ prog.organigramme.defi = score; sauver(); }
+    zone.innerHTML = ""; consigne.innerHTML = "";
+    consigne.appendChild(el("div",{class:"bilan"},[
+      el("p",{class:"aide",text:"Temps écoulé"}),
+      el("div",{class:"grandes",text:String(score)}),
+      el("p",{},[el("b",{text: score+(score>1?" bonnes réponses":" bonne réponse")+(record&&score>0? ". Nouveau record." : ".")})]),
+      el("div",{class:"actions"},[ el("button",{class:"act",text:"Rejouer le défi",onclick:lancerDefiOrga}), el("button",{class:"sec",text:"Retour aux manches",onclick:accueilOrga}) ])
+    ]));
+  }
+  maj(); question();
+}
+
+route();
+})();
+</script>
+
+</body></html>

@@ -1,0 +1,419 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Révisions, analyste de tableau de bord</title>
+<script id="suivi-ec">
+// ---------------------------------------------------------------- suivi des exercices (Espace cours)
+// Bouton « Envoyer mon résultat à l'enseignant » : ouvre le Google Form de l'enseignant (compte eduge), déjà rempli.
+// Rien n'est envoyé sans ce clic, puis le clic sur « Envoyer » dans le formulaire.
+(function(){
+  var FORM = {"url":"https://docs.google.com/forms/d/e/1FAIpQLSfslOOOdaTYM58H3aXUpuOAjlAvKFBimegRlKyQglnJKoMLvQ/viewform","champs":{"ex":"entry.1931998358","titre":"entry.1982676462","cours":"entry.1709187195","classe":"entry.1860396507","score":"entry.56671771","sur":"entry.641575250","points":"entry.1004497509","c":"entry.1943095132"}};
+  var COURS = "C6 Marketing", CLASSE = "3e CFC";
+  function controle(ex, score, sur){ var s=String(ex)+"|"+score+"|"+sur+"|espace-cours-suivi-2026", x=0x811c9dc5; for(var i=0;i<s.length;i++){ x^=s.charCodeAt(i); x=Math.imul(x,0x01000193)>>>0; } return (x>>>0).toString(36); }
+  function enc(v){ return encodeURIComponent(String(v)).replace(/[!'()*]/g,function(c){ return "%"+c.charCodeAt(0).toString(16).toUpperCase(); }); }
+  function slug(t){ return String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40); }
+  function style(){
+    if(document.getElementById("suivi-ec-style")) return;
+    var s=document.createElement("style"); s.id="suivi-ec-style";
+    s.textContent=".suivi-ec{margin:16px 0 6px;display:grid;justify-items:center;gap:6px;text-align:center}"+
+      ".suivi-ec a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border-radius:12px;background:#E8601C;color:#fff;font:700 17px/1.2 Arial,Helvetica,sans-serif;text-decoration:none;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18);-webkit-tap-highlight-color:transparent;touch-action:manipulation}"+
+      "@media (hover:hover){.suivi-ec a:hover{background:#C4501A}}.suivi-ec a:focus-visible{outline:3px solid #1F4E78;outline-offset:3px}"+
+      ".suivi-ec p{margin:0;max-width:56ch;font-size:13px;line-height:1.45;opacity:.85}"+
+      ".suivi-ec-aide{margin:14px auto 6px;max-width:56ch;font-size:14px;line-height:1.45;text-align:center;opacity:.85}";
+    (document.head||document.documentElement).appendChild(s);
+  }
+  window.SuiviEC = {
+    slug: slug,
+    // o = { ex, titre, score, sur, points?, tu? } ; renvoie un élément à placer sous le résultat
+    bouton: function(o){
+      style();
+      var v={ ex:o.ex, titre:o.titre, cours:COURS, classe:CLASSE, score:o.score, sur:o.sur, points:o.points==null?"":o.points, c:controle(o.ex,o.score,o.sur) };
+      var q=["usp=pp_url"].concat(Object.keys(FORM.champs).map(function(k){ return FORM.champs[k]+"="+enc(v[k]); })).join("&");
+      var d=document.createElement("div"); d.className="suivi-ec";
+      var a=document.createElement("a"); a.href=FORM.url+"?"+q; a.target="_blank"; a.rel="noopener"; a.id="envoyer-resultat";
+      a.textContent="Envoyer mon résultat à l’enseignant";
+      var p=document.createElement("p");
+      p.textContent= o.tu
+        ? "Un formulaire s’ouvre, déjà rempli. Connecte-toi avec ton adresse eduge (pas ton adresse personnelle), coche « Enregistrer mon adresse e-mail », puis appuie sur « Envoyer »."
+        : "Un formulaire s’ouvre, déjà rempli. Connectez-vous avec votre adresse eduge (pas votre adresse personnelle), cochez « Enregistrer mon adresse e-mail », puis appuyez sur « Envoyer ».";
+      d.appendChild(a); d.appendChild(p); return d;
+    },
+    // phrase affichée à la place du bouton quand l'envoi n'est pas proposé
+    aide: function(texte){ style(); var p=document.createElement("p"); p.className="suivi-ec-aide"; p.textContent=texte; return p; }
+  };
+})();
+</script>
+<style>
+:root{--bg:#F3F6FA;--sf:#FFFFFF;--ink:#14263B;--mu:#526579;--li:#CFDDEA;--he:#1F4E78;--pr:#1F4E78;--pi:#FFFFFF;--so:#D6E4F0;--ac:#E8601C;--ok:#1D7447;--oks:#E3F2E9;--ko:#B3261E;--kos:#FBE8E6;color-scheme:light}
+:root[data-theme=dark]{--bg:#0D1824;--sf:#152538;--ink:#E6EDF5;--mu:#9DB0C4;--li:#2A4059;--he:#9CC3E8;--pr:#3A77AD;--pi:#FFFFFF;--so:#1B3149;--ac:#F0793C;--ok:#5CC18C;--oks:#16362A;--ko:#F07A72;--kos:#3B1D1D;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+header{background:var(--pr);color:var(--pi);padding:14px 18px;display:flex;align-items:center;gap:12px}
+header .t{flex:1;min-width:0}header h1{font-size:19px;margin:0;line-height:1.25}header .s{font-size:13px;opacity:.85}
+header button{background:transparent;border:1px solid rgba(255,255,255,.5);color:var(--pi);border-radius:8px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer}
+main{max-width:760px;margin:0 auto;padding:18px 14px 60px}
+h2{color:var(--he);font-size:21px;margin:8px 0 12px}h3{color:var(--he);font-size:17px;margin:0 0 6px}
+.card{background:var(--sf);border:1px solid var(--li);border-radius:12px;padding:16px;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.btn{display:inline-block;background:var(--pr);color:var(--pi);border:0;border-radius:10px;padding:11px 16px;font:inherit;font-weight:600;cursor:pointer;margin:4px 6px 4px 0}
+.btn.ac{background:var(--ac)}.btn.gh{background:transparent;color:var(--he);border:1px solid var(--li)}.btn:disabled{opacity:.45;cursor:default}
+.bar{height:8px;background:var(--so);border-radius:6px;overflow:hidden;margin:8px 0 4px}.bar i{display:block;height:100%;background:var(--ac)}
+.mu{color:var(--mu);font-size:14px}.tag{display:inline-block;font-size:12px;font-weight:700;color:var(--ac);text-transform:uppercase;letter-spacing:.06em}
+.opt{display:block;width:100%;text-align:left;background:var(--sf);color:var(--ink);border:2px solid var(--li);border-radius:10px;padding:12px 14px;margin:8px 0;font:inherit;cursor:pointer}
+.opt.sel{border-color:var(--pr);background:var(--so)}.opt.ok{border-color:var(--ok);background:var(--oks)}.opt.ko{border-color:var(--ko);background:var(--kos)}
+.ctx{background:var(--so);border-left:4px solid var(--pr);padding:10px 14px;border-radius:0 8px 8px 0;margin:0 0 12px}
+.q{font-size:18px;font-weight:600;margin:0 0 10px}
+.fb{margin-top:12px;padding:12px 14px;border-radius:10px}.fb.ok{background:var(--oks);border:1px solid var(--ok)}.fb.ko{background:var(--kos);border:1px solid var(--ko)}.fb.ne{background:var(--so);border:1px solid var(--li)}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--li)}.row:last-child{border-bottom:0}.row .l{flex:1 1 220px}
+.chip{border:2px solid var(--li);background:var(--sf);color:var(--ink);border-radius:20px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}.chip.sel{border-color:var(--pr);background:var(--so);font-weight:600}
+.chip.ok{border-color:var(--ok);background:var(--oks)}.chip.ko{border-color:var(--ko);background:var(--kos)}
+select{font:inherit;padding:6px 8px;border-radius:8px;border:2px solid var(--li);background:var(--sf);color:var(--ink);max-width:100%}
+select.ok{border-color:var(--ok)}select.ko{border-color:var(--ko)}
+textarea{width:100%;min-height:110px;font:inherit;padding:10px;border-radius:10px;border:2px solid var(--li);background:var(--sf);color:var(--ink)}
+.top .btn{white-space:nowrap;margin:0}.sure{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.flash{min-height:200px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:21px;font-weight:600;cursor:pointer;background:var(--sf);border:2px solid var(--li);border-radius:14px;padding:24px}
+.flash.back{background:var(--so);font-weight:400;font-size:18px}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{border:1px solid var(--li);padding:6px 8px;text-align:left}th{background:var(--pr);color:var(--pi)}
+ul{padding-left:20px;margin:6px 0}.plus{border-left:4px solid var(--ac)}
+.mem{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.mem button{min-height:92px;border:2px solid var(--li);border-radius:10px;background:var(--pr);color:var(--pi);font:inherit;font-size:14px;line-height:1.3;padding:6px;cursor:pointer}
+.mem button.up{background:var(--sf);color:var(--ink);border-color:var(--he)}
+.mem button.done{background:var(--oks);color:var(--ink);border-color:var(--ok);cursor:default}
+.mem button.bad{background:var(--kos);color:var(--ink);border-color:var(--ko)}
+@media(min-width:700px){.mem{grid-template-columns:repeat(4,1fr)}}
+.post{border:1px solid var(--li);border-radius:14px;overflow:hidden;background:var(--sf);max-width:420px;margin:10px auto}
+.post .ph{display:flex;align-items:center;gap:8px;padding:8px 10px;font-weight:700;font-size:14px}
+.post .av{width:30px;height:30px;border-radius:50%;background:var(--ac);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px}
+.post .vis{aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;text-align:center;padding:18px;font-size:19px;font-weight:700;line-height:1.3}
+.post .vis.st{aspect-ratio:9/12}
+.post .cap{padding:8px 10px 12px;font-size:14px;line-height:1.4}
+.post .fmt{font-size:12px;color:var(--mu);padding:0 10px 8px}
+.fbtn{display:flex;gap:10px;justify-content:center;margin:10px 0}
+.dash{margin-bottom:14px}.dash td:not(:first-child){text-align:right;font-weight:600;white-space:nowrap}.dash th:not(:first-child){text-align:right}
+.trend{display:flex;align-items:flex-end;gap:6px;height:130px;margin:10px 0 4px;padding:0 4px;border-bottom:2px solid var(--li)}
+.trend .b{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.trend .b i{display:block;width:100%;background:var(--pr);border-radius:4px 4px 0 0}
+.trend .b span{font-size:11px;color:var(--mu)}
+.trl{display:flex;gap:6px;padding:0 4px;font-size:12px;color:var(--mu)}.trl span{flex:1;text-align:center}
+.stars{font-size:20px;color:var(--ac);letter-spacing:2px}
+</style></head><body>
+<header><div class="t"><h1>Révisions, analyste de tableau de bord</h1><div class="s">C6 Marketing · Chapitre 33 · Employé·e de commerce CFC, 3e année</div></div><button id="th" type="button">Thème</button></header>
+<main id="m"></main>
+<script>
+(function(){
+var D={"code": "C6_Ch33", "title": "Révisions, analyste de tableau de bord", "sub": "C6 Marketing · Chapitre 33 · Employé·e de commerce CFC, 3e année", "welcome": {"title": "Réviser le chapitre 33", "text": "Commencez par l’analyste de tableau de bord, quatre clients vous confient leurs chiffres. Travaillez ensuite les quatre thèmes, puis la série des notions à ne pas confondre. Gardez une calculatrice à portée de main."}, "special": {"kind": "dash", "tag": "Méthode du chapitre", "title": "Analyste de tableau de bord", "text": "Quatre clients tirés au hasard vous confient leur tableau de bord. Pour chacun, trois questions, calculer, diagnostiquer, décider. Un point par bonne réponse, un point de bonus pour un diagnostic parfait.", "n": 4, "dash": [{"name": "Glacier du Parc", "ctx": "Campagne d’été, objectif 80 ventes avec le code GLACE.", "rows": [["Personnes touchées", "24 000"], ["Vues", "48 000"], ["Interactions", "1 200"], ["Clics", "960"], ["Visites", "800"], ["Ventes avec le code", "40"]], "qs": [{"q": "Taux d’engagement par portée ?", "opts": ["5 %", "2,5 %", "20 %", "0,5 %"], "a": 0, "why": "1 200 ÷ 24 000 × 100 = 5 %."}, {"q": "Taux de conversion ?", "opts": ["5 %", "4,2 %", "0,08 %", "50 %"], "a": 0, "why": "40 ÷ 800 × 100 = 5 %."}, {"q": "Objectif 80 ventes. Que faire en priorité ?", "opts": ["Améliorer la page de vente et l’offre", "Gagner des abonnés", "Publier moins souvent", "Rien, la portée est très bonne"], "a": 0, "why": "La portée et l’engagement sont bons, c’est la vente sur la page qui reste à 50 % de l’objectif."}]}, {"name": "Friperie Seconde Vie", "ctx": "Dépenses publicitaires 400.–. Marge brute 50 %.", "rows": [["Clics", "500"], ["Ventes", "25"], ["Chiffre d’affaires", "1 000.–"]], "qs": [{"q": "Coût par clic ?", "opts": ["0.80", "1.25", "2.–", "16.–"], "a": 0, "why": "400 ÷ 500 = 0.80."}, {"q": "ROAS ?", "opts": ["2,5", "0,4", "2", "25"], "a": 0, "why": "1 000 ÷ 400 = 2,5."}, {"q": "ROI ?", "opts": ["25 %", "150 %", "−25 %", "60 %"], "a": 0, "why": "Marge 500.–. (500 − 400) ÷ 400 × 100 = 25 %."}]}, {"name": "Escape Room Carouge", "ctx": "Portée hebdomadaire de la campagne.", "trend": {"labels": ["S1", "S2", "S3", "S4", "S5", "S6"], "vals": [2100, 2250, 2300, 500, 2200, 2350]}, "rows": [["Budget hebdomadaire", "50.–"], ["Publications par semaine", "3"]], "qs": [{"q": "Quelle semaine présente une anomalie ?", "opts": ["S4", "S1", "S6", "Aucune"], "a": 0, "why": "La portée chute brutalement en S4, puis revient."}, {"q": "Que fait-on d’abord ?", "opts": ["Chercher la cause (publications, budget, signalement)", "Doubler le budget", "Fermer le compte", "Changer de logo"], "a": 0, "why": "On cherche la cause avant de corriger."}, {"q": "En S4, le gestionnaire de publicités indique « budget épuisé ». Correction ?", "opts": ["Répartir le budget sur toute la période", "Publier à 3 h du matin", "Supprimer les stories", "Acheter des abonnés"], "a": 0, "why": "La sponsorisation s’est arrêtée, il faut un budget réparti."}]}, {"name": "Studio Lotus", "ctx": "Publicité pour un cours d’essai.", "rows": [["Vues", "30 000"], ["Personnes touchées", "5 000"], ["Clics", "150"]], "qs": [{"q": "Fréquence moyenne ?", "opts": ["6", "0,17", "25 000", "150"], "a": 0, "why": "30 000 ÷ 5 000 = 6."}, {"q": "CTR ?", "opts": ["0,5 %", "3 %", "5 %", "0,05 %"], "a": 0, "why": "150 ÷ 30 000 × 100 = 0,5 %."}, {"q": "Que conseillez-vous ?", "opts": ["Changer de visuel ou élargir la cible, la cible se lasse", "Montrer la même publicité plus souvent", "Réduire la portée", "Supprimer le lien"], "a": 0, "why": "Six affichages par personne et peu de clics, signe de lassitude."}]}, {"name": "Atelier Vélo", "ctx": "Tableau de bord, objectif et résultat.", "head": ["Indicateur", "Objectif", "Résultat"], "rows": [["Portée par mois", "5 000", "6 500"], ["Taux d’engagement", "4 %", "4,8 %"], ["CTR", "1,5 %", "0,5 %"], ["Taux de conversion", "6 %", "6,6 %"]], "qs": [{"q": "Réalisation de l’objectif de CTR ?", "opts": ["33 %", "300 %", "1 %", "67 %"], "a": 0, "why": "0,5 ÷ 1,5 × 100 = 33 %."}, {"q": "Maillon faible ?", "opts": ["Le clic", "La portée", "L’engagement", "La page de réservation"], "a": 0, "why": "Seul le CTR est loin de l’objectif."}, {"q": "Action prioritaire ?", "opts": ["Appel à l’action clair et lien visible", "Simplifier la page de réservation", "Toucher plus de monde", "Changer de réseau"], "a": 0, "why": "On agit sur l’étape qui bloque, le clic."}]}, {"name": "Bijoux Lune", "ctx": "Dépenses publicitaires 600.–. Marge brute 25 %.", "rows": [["Chiffre d’affaires", "1 800.–"], ["Ventes", "30"]], "qs": [{"q": "ROAS ?", "opts": ["3", "0,33", "1 200", "30"], "a": 0, "why": "1 800 ÷ 600 = 3."}, {"q": "ROI ?", "opts": ["−25 %", "200 %", "25 %", "75 %"], "a": 0, "why": "Marge 450.–. (450 − 600) ÷ 600 × 100 = −25 %."}, {"q": "Conclusion ?", "opts": ["La campagne vend mais perd de l’argent", "La campagne est rentable car le ROAS dépasse 1", "Il faut doubler le budget", "Le panier moyen est trop élevé"], "a": 0, "why": "Avec 25 % de marge, un ROAS de 3 ne suffit pas."}]}, {"name": "Boulangerie du Lac", "ctx": "Trois publications de la semaine.", "head": ["Contenu", "Portée", "Interactions"], "rows": [["Reel pétrissage", "4 000", "200"], ["Photo croissant et prix", "1 000", "15"], ["Sondage en story", "1 500", "120"]], "qs": [{"q": "Quel contenu a le meilleur taux d’engagement par portée ?", "opts": ["Sondage en story", "Reel pétrissage", "Photo croissant et prix", "Ils sont égaux"], "a": 0, "why": "Sondage 8 %, Reel 5 %, photo 1,5 %."}, {"q": "Taux du Reel ?", "opts": ["5 %", "20 %", "0,5 %", "2 %"], "a": 0, "why": "200 ÷ 4 000 × 100 = 5 %."}, {"q": "Que publier davantage ?", "opts": ["Des contenus qui font participer et des coulisses", "Seulement des photos avec le prix", "Rien, l’engagement ne compte pas", "Des publicités pour d’autres marques"], "a": 0, "why": "Les contenus utiles ou divertissants engagent mieux que la promotion seule."}]}, {"name": "Ferme des Pousses", "ctx": "Boutique en ligne, données de Google Analytics 4.", "rows": [["Sessions", "1 000"], ["Sessions engagées", "350"], ["Commandes", "15"], ["Chiffre d’affaires", "450.–"]], "qs": [{"q": "Taux de rebond ?", "opts": ["65 %", "35 %", "1,5 %", "15 %"], "a": 0, "why": "(1 000 − 350) ÷ 1 000 × 100 = 65 %."}, {"q": "Panier moyen ?", "opts": ["30.–", "0.45", "15.–", "450.–"], "a": 0, "why": "450 ÷ 15 = 30.–."}, {"q": "Test A/B bien construit ?", "opts": ["Deux textes de bouton, même page, en même temps, décision sur la conversion", "Nouvelle page complète en mars, ancienne en février", "Trois changements à la fois", "Décision sur le nombre de mentions j’aime"], "a": 0, "why": "Une seule variable, en même temps, indicateur lié à l’objectif."}]}]}, "themes": [{"id": "t1", "name": "Controlling, modèle de mesure, outils", "rappel": "<ul><li><b>Controlling</b>, mesurer, comparer aux objectifs, corriger.</li><li><b>Modèle de mesure</b>, objectif SMART, indicateur (KPI), valeur cible, source, fréquence. Un ou deux indicateurs par étape du parcours.</li><li><b>Outils</b>, statistiques natives, Google Analytics 4, Hootsuite ou Sprout Social, code promo, caisse.</li><li><b>Cookies</b>, informer, laisser refuser, anonymiser (guide du PFPDT, 2025).</li></ul>", "qs": [{"id": "a1", "t": "qcm", "q": "Une agence annonce 25 000 vues. L’objectif était 50 inscriptions. Que manque-t-il ?", "opts": ["La comparaison avec l’objectif", "Le nombre de mentions j’aime", "Une capture d’écran", "Rien"], "a": 0, "why": "Le controlling compare toujours le résultat à l’objectif.", "src": "d"}, {"id": "a2", "t": "cls", "q": "Mesurer, comparer ou corriger ?", "cats": ["Mesurer", "Comparer", "Corriger"], "items": [["1 450 clics en mars", 0], ["31 réservations sur 40 prévues", 1], ["Déplacer le budget vers les stories", 2], ["Simplifier la page de commande", 2]], "why": "Les trois actions du controlling.", "src": "d"}, {"id": "a3", "t": "qcm", "q": "Que signifie KPI ?", "opts": ["Indicateur clé de performance", "Indice des prix", "Code promo interne", "Clé de partage publicitaire"], "a": 0, "why": "Key performance indicator.", "src": "d"}, {"id": "a4", "t": "match", "q": "Associez le chiffre à sa source.", "pairs": [["Portée d’un Reel", "Statistiques Instagram"], ["Visites du site venues d’Instagram", "Google Analytics 4"], ["Ventes avec le code", "Caisse ou boutique en ligne"], ["Plusieurs réseaux dans un tableau", "Hootsuite"]], "why": "Chaque chiffre a sa source.", "src": "d"}, {"id": "a5", "t": "qcm", "q": "Objectif « 60 commandes avec le code PRINTEMPS ». Quel indicateur ?", "opts": ["Commandes avec le code PRINTEMPS", "Abonnés gagnés", "Vues des stories", "Commentaires"], "a": 0, "why": "L’indicateur suit directement l’objectif.", "src": "d"}, {"id": "a6", "t": "vf", "q": "En Suisse, un site doit permettre de refuser les cookies de statistiques en quelques clics.", "a": true, "why": "Vrai, selon le guide du PFPDT (2025), qui exige aussi d’informer sur les cookies.", "src": "e"}, {"id": "a7", "t": "gap", "q": "Complétez.", "text": "Le modèle de mesure relie un objectif à un [0], une valeur [1], une source et une fréquence.", "gaps": [{"opts": ["indicateur", "logo", "slogan"], "a": "indicateur"}, {"opts": ["cible", "moyenne", "nette"], "a": "cible"}], "why": "Cinq colonnes.", "src": "d"}, {"id": "a8", "t": "free", "q": "Réécrivez en controlling le message « Super campagne, 300 nouveaux abonnés ! », sachant que l’objectif était 40 réservations et qu’il y en a eu 31.", "model": "« Objectif 40 réservations, résultat 31, soit 78 %. Le contenu attire, mais une partie des visiteurs ne réserve pas. Nous proposons de simplifier la page et de mesurer à nouveau dans un mois. »", "crit": ["objectif rappelé", "résultat comparé", "action proposée"], "src": "d"}]}, {"id": "t2", "name": "Visibilité et engagement", "rappel": "<ul><li><b>Portée</b>, personnes différentes. <b>Vues</b>, affichages (sur Instagram depuis avril 2025, à la place des impressions).</li><li><b>Fréquence</b> = vues ÷ portée.</li><li><b>Taux d’engagement</b> par portée = interactions ÷ personnes touchées × 100 (cours). Par abonnés = interactions ÷ abonnés × 100 (manuel). Toujours préciser la formule.</li></ul>", "qs": [{"id": "b1", "t": "qcm", "q": "2 400 vues, portée 1 600. Fréquence ?", "opts": ["1,5", "0,67", "800", "3 840"], "a": 0, "why": "2 400 ÷ 1 600 = 1,5.", "src": "d"}, {"id": "b2", "t": "vf", "q": "52 500 vues signifient que 52 500 personnes ont vu la marque.", "a": false, "why": "Faux. Une personne peut compter plusieurs fois. C’est la portée qui compte les personnes.", "src": "d"}, {"id": "b3", "t": "qcm", "q": "90 interactions, portée 4 500, 900 abonnés. Taux par portée ?", "opts": ["2 %", "10 %", "50 %", "0,2 %"], "a": 0, "why": "90 ÷ 4 500 × 100 = 2 %. 10 % serait le taux par abonnés.", "src": "d"}, {"id": "b4", "t": "qcm", "q": "Pourquoi préciser la formule du taux d’engagement ?", "opts": ["Le résultat change selon la base utilisée", "C’est une obligation légale", "Pour avoir un chiffre plus élevé", "Ce n’est pas utile"], "a": 0, "why": "Par portée ou par abonnés, le résultat n’est pas le même.", "src": "d"}, {"id": "b5", "t": "cls", "q": "Interaction ou visibilité ?", "cats": ["Interaction", "Visibilité"], "items": [["Partage", 0], ["Portée", 1], ["Enregistrement", 0], ["Vues", 1], ["Commentaire", 0]], "why": "Les interactions mesurent l’engagement.", "src": "d"}, {"id": "b6", "t": "qcm", "q": "Fréquence de 7 sur une publicité. Que conseiller ?", "opts": ["Changer de visuel ou élargir la cible", "La montrer encore plus", "Supprimer le compte", "Rien"], "a": 0, "why": "La cible risque de se lasser.", "src": "d"}, {"id": "b7", "t": "gap", "q": "Complétez.", "text": "180 interactions pour 3 000 personnes touchées donnent [0]. Pour 1 500 abonnés, le taux par abonnés est de [1].", "gaps": [{"opts": ["6 %", "60 %", "0,6 %"], "a": "6 %"}, {"opts": ["12 %", "1,2 %", "8 %"], "a": "12 %"}], "why": "180 ÷ 3 000 et 180 ÷ 1 500.", "src": "d"}, {"id": "b8", "t": "free", "q": "Deux publications ont 2 000 de portée. La première, 150 mentions j’aime. La seconde, 70 mentions j’aime, 40 enregistrements et 25 partages. Laquelle sponsoriser ? Pourquoi ?", "model": "La seconde. Enregistrements et partages montrent un intérêt plus fort et prolongent la portée.", "crit": ["la seconde", "qualité des interactions"], "src": "d"}]}, {"id": "t3", "name": "Trafic, conversion, coûts, rentabilité", "rappel": "<ul><li><b>CTR</b> = clics ÷ vues × 100. <b>Taux de conversion</b> = conversions ÷ visites × 100. <b>Panier moyen</b> = chiffre d’affaires ÷ commandes.</li><li><b>Taux de rebond</b> (GA4), sessions non engagées ÷ sessions. Engagée, plus de 10 s, deux pages ou un événement clé.</li><li><b>CPM</b> = dépenses ÷ vues × 1 000. <b>CPC</b> = dépenses ÷ clics.</li><li><b>ROAS</b> = chiffre d’affaires ÷ dépenses. <b>ROI</b> = (marge − coût) ÷ coût × 100.</li></ul>", "qs": [{"id": "c1", "t": "qcm", "q": "400 visites, 12 commandes, 600.–. Taux de conversion ?", "opts": ["3 %", "50.–", "33 %", "1,5 %"], "a": 0, "why": "12 ÷ 400 × 100 = 3 %.", "src": "d"}, {"id": "c2", "t": "qcm", "q": "300 clics pour 20 000 vues. CTR ?", "opts": ["1,5 %", "15 %", "0,15 %", "66,7 %"], "a": 0, "why": "300 ÷ 20 000 × 100 = 1,5 %.", "src": "d"}, {"id": "c3", "t": "cls", "q": "Session engagée selon GA4 ?", "cats": ["Engagée", "Non engagée"], "items": [["3 minutes sur une page", 0], ["5 secondes, une page", 1], ["8 secondes, deux pages", 0], ["6 secondes, achat réalisé", 0]], "why": "Plus de 10 s, deux pages ou un événement clé.", "src": "d"}, {"id": "c4", "t": "qcm", "q": "Dépenses 360.–, 24 000 vues. CPM ?", "opts": ["15.–", "0.015", "66.70", "360.–"], "a": 0, "why": "360 ÷ 24 000 × 1 000 = 15.–.", "src": "d"}, {"id": "c5", "t": "qcm", "q": "Dépenses 500.–, chiffre d’affaires 1 000.–, marge 30 %. Conclusion ?", "opts": ["ROAS 2, mais ROI −40 %", "ROAS 2, donc rentable", "ROI 100 %", "ROAS 0,5"], "a": 0, "why": "Marge 300.–, moins que les 500.– dépensés.", "src": "d"}, {"id": "c6", "t": "match", "q": "Associez la formule.", "pairs": [["CTR", "Clics ÷ vues × 100"], ["Taux de conversion", "Conversions ÷ visites × 100"], ["Panier moyen", "Chiffre d’affaires ÷ commandes"], ["ROAS", "Chiffre d’affaires ÷ dépenses"]], "why": "Quatre formules à connaître.", "src": "d"}, {"id": "c7", "t": "vf", "q": "Dans Google Analytics 4, les conversions s’appellent désormais des événements clés.", "a": true, "why": "Vrai, depuis mars 2024. Le mot « conversion » est réservé à Google Ads.", "src": "e"}, {"id": "c8", "t": "free", "q": "Campagne vélos, dépenses 400.–, chiffre d’affaires 1 200.–, marge 60 %. Calculez le ROAS et le ROI et concluez.", "model": "ROAS = 3. Marge = 720.–. ROI = (720 − 400) ÷ 400 × 100 = 80 %. Rentable.", "crit": ["ROAS 3", "ROI 80 %", "conclusion"], "src": "d"}]}, {"id": "t4", "name": "Analyser, optimiser, tester, rendre compte", "rappel": "<ul><li><b>Taux de réalisation</b> = résultat ÷ objectif × 100. Écart entre deux pourcentages, en points.</li><li>Lire le parcours dans l’ordre pour trouver le <b>maillon faible</b>. Chercher la cause d’une <b>anomalie</b> avant de corriger.</li><li><b>Test A/B</b>, une seule variable, en même temps, groupes comparables, indicateur fixé avant.</li><li><b>Rapport</b> d’une page, rappel, résultats clés, ce qui a marché, ce qui a bloqué, recommandations, prochaine mesure.</li></ul>", "qs": [{"id": "d1", "t": "qcm", "q": "Objectif 40 ventes, résultat 30. Taux de réalisation ?", "opts": ["75 %", "133 %", "10 %", "30 %"], "a": 0, "why": "30 ÷ 40 × 100 = 75 %.", "src": "d"}, {"id": "d2", "t": "qcm", "q": "Portée 140 %, engagement 120 %, CTR 35 %, conversion 100 %. Priorité ?", "opts": ["L’incitation à cliquer", "La portée", "La page", "Rien"], "a": 0, "why": "Le CTR est le maillon faible.", "src": "d"}, {"id": "d3", "t": "match", "q": "Associez le problème à l’action.", "pairs": [["Portée faible", "Publier quand la cible est active"], ["Engagement faible", "Poser une question, sondage"], ["CTR faible", "Appel à l’action clair"], ["Conversion faible", "Page plus simple"]], "why": "Une action par écart.", "src": "d"}, {"id": "d4", "t": "cls", "q": "Test A/B bien construit ?", "cats": ["Oui", "Non"], "items": [["Deux textes de bouton, en même temps, décision sur le CTR", 0], ["Version A en janvier, B en février", 1], ["Photo, prix et texte changés à la fois", 1], ["Deux visuels, groupes tirés au hasard, décision sur la conversion", 0]], "why": "Une variable, même période, indicateur fixé.", "src": "d"}, {"id": "d5", "t": "qcm", "q": "La portée chute de 1 900 à 450 en une semaine. Première chose à faire ?", "opts": ["Chercher la cause", "Doubler le budget", "Changer de logo", "Supprimer les anciens posts"], "a": 0, "why": "Avant de corriger, on comprend.", "src": "d"}, {"id": "d6", "t": "qcm", "q": "« Remplacer le formulaire de 9 champs par 3 et viser 5 % de conversion en mars. » Quel bloc du rapport ?", "opts": ["Recommandations", "Résultats clés", "Rappel", "Ce qui a marché"], "a": 0, "why": "Une action chiffrée.", "src": "d"}, {"id": "d7", "t": "qcm", "q": "Engagement de 4 % à 4,4 %. L’écart est de…", "opts": ["0,4 point", "10 %", "4,4 %", "0,4 %"], "a": 0, "why": "Entre deux pourcentages, l’écart se dit en points. La hausse relative serait de 10 %.", "src": "d"}, {"id": "d8", "t": "free", "q": "Décrivez un test A/B pour améliorer un taux de conversion faible sur une page d’abonnement.", "model": "Variable, le formulaire. Version A, onze champs. Version B, trois champs. En même temps, visiteurs répartis au hasard, décision sur le taux de conversion.", "crit": ["une seule variable", "en même temps", "indicateur de décision"], "src": "d"}]}], "mix": [{"id": "m1", "t": "qcm", "q": "Portée ou vues ? « Nombre de personnes différentes. »", "opts": ["Portée", "Vues", "Fréquence", "Interactions"], "a": 0, "why": "Les vues comptent les affichages.", "src": "d"}, {"id": "m2", "t": "qcm", "q": "ROAS ou ROI ? « Utilise la marge. »", "opts": ["ROI", "ROAS", "CPC", "CTR"], "a": 0, "why": "Le ROAS utilise le chiffre d’affaires.", "src": "d"}, {"id": "m3", "t": "qcm", "q": "CTR ou taux de conversion ? « Les visiteurs de la page achètent-ils ? »", "opts": ["Taux de conversion", "CTR", "Portée", "CPM"], "a": 0, "why": "Le CTR mesure le clic, avant la page.", "src": "d"}, {"id": "m4", "t": "qcm", "q": "Par portée ou par abonnés ? « Formule du manuel CREME. »", "opts": ["Par abonnés", "Par portée", "Par vues", "Par clics"], "a": 0, "why": "Le cours utilise la portée, le manuel les abonnés.", "src": "d"}, {"id": "m5", "t": "qcm", "q": "CPM ou CPC ? « Dépenses ÷ clics. »", "opts": ["CPC", "CPM", "ROAS", "Panier moyen"], "a": 0, "why": "Le CPM se calcule sur mille vues.", "src": "d"}, {"id": "m6", "t": "qcm", "q": "Écart en points ou en pour cent ? « De 4 % à 4,4 %. »", "opts": ["0,4 point", "0,4 %", "4,4 points", "40 %"], "a": 0, "why": "Différence entre deux pourcentages.", "src": "d"}, {"id": "m7", "t": "qcm", "q": "Statistiques Instagram ou Google Analytics ? « Ce que font les visiteurs sur le site. »", "opts": ["Google Analytics 4", "Statistiques Instagram", "Hootsuite", "Code promo"], "a": 0, "why": "Instagram ne voit pas ce qui se passe sur le site.", "src": "d"}], "repriseTitle": "Questions de reprise des chapitres 31 et 32", "reprise": [{"id": "r1", "t": "qcm", "q": "Que doit contenir chaque newsletter publicitaire ?", "opts": ["Un lien de désinscription gratuit", "Un concours", "Trois hashtags", "Une vidéo"], "a": 0, "why": "Chapitre 32, règles de l’e-mail publicitaire.", "src": "d"}, {"id": "r2", "t": "qcm", "q": "Pourquoi tester un prototype avant le lancement ?", "opts": ["Corriger coûte moins cher avant", "C’est obligatoire", "Pour déposer la marque", "Pour fixer le logo"], "a": 0, "why": "Chapitre 31.", "src": "d"}], "plus": [{"id": "p1", "t": "qcm", "ctx": "En décembre 2007, l’équipe de campagne de Barack Obama a testé quatre textes de bouton et six visuels sur sa page d’inscription. La meilleure combinaison a augmenté le taux d’inscription de 40,6 % (Dan Siroker, Optimizely, 2010).", "q": "Quel indicateur servait à décider ?", "opts": ["Le taux d’inscription", "Le nombre de vues", "Le nombre de mentions j’aime", "Le budget"], "a": 0, "why": "Inscriptions ÷ visiteurs de chaque version.", "src": "e"}, {"id": "p2", "t": "qcm", "ctx": "Depuis le 21 avril 2025, Meta a remplacé les « impressions » et les « lectures » d’Instagram par une métrique unique, les « vues ».", "q": "Quel effet sur un taux d’engagement calculé par vues ?", "opts": ["Il peut baisser, car les vues comptent plus d’affichages", "Il double toujours", "Il ne peut plus être calculé", "Il devient égal au CTR"], "a": 0, "why": "Une base plus large donne un taux plus faible. D’où l’intérêt du taux par portée.", "src": "e"}, {"id": "p3", "t": "vf", "ctx": "Le guide du PFPDT sur les cookies (version du 6 octobre 2025) admet les cookies de statistiques sans consentement si les données sont anonymisées dès que possible, mais exige d’informer et de permettre de refuser.", "q": "En Suisse, un bandeau « Ce site utilise des cookies. OK » suffit.", "a": false, "why": "Faux. Il faut aussi la finalité, les destinataires et la possibilité de refuser.", "src": "e"}]};
+var KEY='rev_'+D.code, st={q:{},f:{}};
+try{var raw=localStorage.getItem(KEY); if(raw) st=JSON.parse(raw); if(!st.f) st.f={}; if(!st.q) st.q={};}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
+try{var tm=localStorage.getItem('rev_theme'); if(tm) document.documentElement.setAttribute('data-theme',tm); else if(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.setAttribute('data-theme','dark');}catch(e){}
+document.getElementById('th').onclick=function(){var r=document.documentElement,n=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('rev_theme',n);}catch(e){}};
+var M=document.getElementById('m');
+var today=function(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();};
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function h(s){return String(s);}
+var ALL=[];D.themes.forEach(function(t){t.qs.forEach(function(q){q.th=t.id;ALL.push(q);});});
+(D.mix||[]).forEach(function(q){q.th='mix';ALL.push(q);});(D.reprise||[]).forEach(function(q){q.th='rep';ALL.push(q);});(D.plus||[]).forEach(function(q){q.th='plus';ALL.push(q);});
+function rec(id){return st.q[id]||(st.q[id]={d:[],n:0,last:0,err:false});}
+function acquired(id){return rec(id).d.length>=3;}
+function core(){return ALL.filter(function(q){return q.th!=='plus';});}
+function pct(list){if(!list.length)return 0;return Math.round(100*list.filter(function(q){return acquired(q.id);}).length/list.length);}
+function bar(p){return '<div class="bar"><i style="width:'+p+'%"></i></div>';}
+
+function home(){
+  var c=core(), errs=ALL.filter(function(q){return st.q[q.id]&&st.q[q.id].err;});
+  var s='<div class="card"><h2>'+D.welcome.title+'</h2><p>'+D.welcome.text+'</p>'+bar(pct(c))+'<div class="mu">'+pct(c)+' % des questions acquises. Une question est acquise après trois réussites, lors de trois jours différents.</div>'
+   +'<p><button class="btn ac" id="day">Révision du jour</button><button class="btn gh" id="err"'+(errs.length?'':' disabled')+'>Refaire mes erreurs ('+errs.length+')</button></p></div>';
+  if(D.special) s+='<div class="card"><span class="tag">'+D.special.tag+'</span><h3>'+D.special.title+'</h3><p class="mu">'+D.special.text+'</p><button class="btn" id="sp">Commencer</button></div>';
+  s+='<h2>Les thèmes</h2><div class="grid">';
+  D.themes.forEach(function(t,i){s+='<div class="card"><span class="tag">Thème '+(i+1)+'</span><h3>'+t.name+'</h3>'+bar(pct(t.qs))+'<div class="mu">'+pct(t.qs)+' % acquis, '+t.qs.length+' questions</div><button class="btn" data-t="'+t.id+'">Rappel et série</button></div>';});
+  s+='</div>';
+  if(D.mix&&D.mix.length) s+='<div class="card"><span class="tag">Série finale</span><h3>Les notions à ne pas confondre</h3><p class="mu">Uniquement des questions qui mélangent des notions proches. À faire en dernier.</p><button class="btn" id="mix">Commencer</button></div>';
+  if(D.reprise&&D.reprise.length) s+='<div class="card"><span class="tag">Reprise</span><h3>'+D.repriseTitle+'</h3><button class="btn gh" id="rep">Commencer</button></div>';
+  if(D.plus&&D.plus.length) s+='<div class="card plus"><span class="tag">Pour aller plus loin</span><h3>Au-delà du dossier</h3><p class="mu">Ces questions élargissent le cours avec l’actualité. Elles ne font pas partie de l’évaluation.</p><button class="btn gh" id="plus">Commencer</button></div>';
+  s+='<div class="card"><h3>Plan conseillé avant l’évaluation</h3><table><tr><th>Quand</th><th>Quoi</th></tr><tr><td>J-7</td><td>Chaque thème, rappel puis série complète.</td></tr><tr><td>J-4</td><td>Révision du jour, puis vos erreurs.</td></tr><tr><td>J-2</td><td>Révision du jour, puis les notions à ne pas confondre.</td></tr><tr><td>J-1</td><td>Révision du jour seulement. Relisez les rappels des thèmes les moins acquis.</td></tr></table>'
+   +'<p><button class="btn gh" id="rs">Effacer ma progression</button></p></div>';
+  M.innerHTML=s; scrollTo(0,0);
+  document.getElementById('day').onclick=function(){var c2=core();var na=shuf(c2.filter(function(q){return !acquired(q.id);}));var ac=c2.filter(function(q){return acquired(q.id);}).sort(function(a,b){return rec(a.id).last-rec(b.id).last;});run(na.concat(ac).slice(0,10),'Révision du jour',false);};
+  document.getElementById('err').onclick=function(){run(shuf(errs),'Mes erreurs',false);};
+  [].forEach.call(document.querySelectorAll('[data-t]'),function(b){b.onclick=function(){theme(b.getAttribute('data-t'));};});
+  var x;
+  if(x=document.getElementById('mix')) x.onclick=function(){run(shuf(D.mix),'Notions à ne pas confondre',false);};
+  if(x=document.getElementById('rep')) x.onclick=function(){run(shuf(D.reprise),'Reprise',false);};
+  if(x=document.getElementById('plus')) x.onclick=function(){run(shuf(D.plus),'Pour aller plus loin',false);};
+  if(x=document.getElementById('sp')) x.onclick=function(){SPECIAL[D.special.kind]();};
+  document.getElementById('rs').onclick=function(){if(confirmBox()){st={q:{},f:{}};save();home();}};
+}
+var askReset=false;
+function confirmBox(){ if(askReset){askReset=false;return true;} askReset=true; var b=document.getElementById('rs'); b.textContent='Cliquez encore pour confirmer'; return false; }
+
+function theme(id){
+  var t=D.themes.filter(function(x){return x.id===id;})[0];
+  M.innerHTML='<div class="top"><button class="btn gh" id="bk">← Accueil</button></div><div class="card"><span class="tag">Rappel</span><h2>'+t.name+'</h2>'+t.rappel+'</div><button class="btn ac" id="go">Lancer la série ('+t.qs.length+' questions)</button>';
+  scrollTo(0,0);
+  document.getElementById('bk').onclick=home;
+  document.getElementById('go').onclick=function(){run(shuf(t.qs),t.name,true);};
+}
+
+function run(list,title,full){
+  var i=0, res=[];
+  function next(){ if(i>=list.length) return end(); show(list[i]); }
+  function show(q){
+    var s='<div class="top"><button class="btn gh" id="bk">← Accueil</button><span class="mu">'+title+', '+(i+1)+' / '+list.length+'</span></div><div class="card">';
+    if(q.ctx) s+='<div class="ctx">'+q.ctx+'</div>';
+    s+='<p class="q">'+q.q+'</p><div id="zone"></div><div class="sure" id="sure"><button class="btn" data-s="1">Valider, je suis sûr</button><button class="btn gh" data-s="0">Valider, pas sûr</button></div><div id="fb"></div></div>';
+    M.innerHTML=s; scrollTo(0,0);
+    document.getElementById('bk').onclick=home;
+    var Z=document.getElementById('zone'), get=RENDER[q.t](q,Z);
+    [].forEach.call(document.querySelectorAll('[data-s]'),function(b){b.onclick=function(){
+      var r=get(); if(r===null) return;
+      document.getElementById('sure').style.display='none';
+      var sure=b.getAttribute('data-s')==='1';
+      if(q.t==='free'){ selfEval(q,function(ok){finish(q,ok,sure);}); return; }
+      feedback(q,r.ok,r.msg,sure); finish(q,r.ok,sure,true);
+    };});
+  }
+  function feedback(q,ok,msg,sure){
+    var t=ok?(sure?'Juste.':'Juste, même si vous n’étiez pas sûr. Relisez l’explication pour consolider.'):(sure?'Pas juste, alors que vous étiez sûr. Lisez bien l’explication, c’est une confusion à corriger.':'Pas juste.');
+    document.getElementById('fb').innerHTML='<div class="fb '+(ok?'ok':'ko')+'"><b>'+t+'</b>'+(msg?'<br>'+msg:'')+'<br>'+q.why+(q.src==='e'?'<div class="mu">Enrichissement, au-delà du dossier.</div>':'')+'</div>';
+  }
+  function finish(q,ok,sure,showNext){
+    var r=rec(q.id); r.n++; r.last=Date.now(); r.err=!ok;
+    if(ok&&r.d.indexOf(today())<0) r.d.push(today());
+    if(!ok) r.d=r.d.slice(0, Math.max(0, r.d.length-1));
+    save(); res.push({q:q,ok:ok});
+    var fb=document.getElementById('fb'); var b=document.createElement('button'); b.className='btn ac'; b.textContent=i+1<list.length?'Question suivante':'Voir le bilan'; b.onclick=function(){i++;next();}; fb.appendChild(b);
+  }
+  function selfEval(q,cb){
+    var fb=document.getElementById('fb');
+    fb.innerHTML='<div class="fb ne"><b>Réponse modèle</b><br>'+q.model+'<br><b>Vérifiez votre réponse</b><ul>'+q.crit.map(function(c){return '<li>'+c+'</li>';}).join('')+'</ul><button class="btn" data-e="1">J’ai tous les éléments</button><button class="btn gh" data-e="0">Il me manque des éléments</button></div>';
+    [].forEach.call(fb.querySelectorAll('[data-e]'),function(b){b.onclick=function(){var ok=b.getAttribute('data-e')==='1';fb.innerHTML='<div class="fb ne">'+q.model+'</div>';cb(ok);};});
+  }
+  function end(){
+    var ok=res.filter(function(r){return r.ok;}).length, ko=res.filter(function(r){return !r.ok;});
+    var s='<div class="card"><h2>Bilan, '+title+'</h2><p class="q">'+ok+' réponses justes sur '+res.length+'</p>'+bar(Math.round(100*ok/Math.max(1,res.length)));
+    if(ko.length) s+='<p>À revoir</p><ul>'+ko.map(function(r){return '<li>'+r.q.q+'</li>';}).join('')+'</ul><button class="btn ac" id="redo">Refaire seulement ces erreurs</button>';
+    else s+='<p>Toutes les réponses sont justes. Revenez un autre jour, une question n’est acquise qu’après trois réussites lors de jours différents.</p>';
+    s+='<button class="btn gh" id="bk">Retour à l’accueil</button></div>';
+    M.innerHTML=s; scrollTo(0,0);
+    if(full||/^(Notions à ne pas confondre|Reprise|Pour aller plus loin)$/.test(title)){ var bq=M.querySelector('.card .bar'); if(bq) bq.parentNode.insertBefore(SuiviEC.bouton({ ex: "c6-ch33-" + SuiviEC.slug(title), titre: "Révisions, analyste de tableau de bord · " + title, score: ok, sur: res.length }), bq.nextSibling); } else { var bq2=M.querySelector('.card .bar'); if(bq2) bq2.parentNode.insertBefore(SuiviEC.aide("Pour envoyer votre résultat à votre enseignant, faites une série ou un thème complet. Le bouton n’apparaît pas en révision du jour ni quand vous refaites vos erreurs."), bq2.nextSibling); }
+    document.getElementById('bk').onclick=home;
+    var r=document.getElementById('redo'); if(r) r.onclick=function(){run(shuf(ko.map(function(x){return x.q;})),'Mes erreurs',false);};
+  }
+  next();
+}
+
+var RENDER={
+  qcm:function(q,Z){var order=shuf(q.opts.map(function(o,k){return k;})),sel=null;
+    Z.innerHTML=order.map(function(k){return '<button class="opt" data-k="'+k+'">'+q.opts[k]+'</button>';}).join('');
+    var bs=Z.querySelectorAll('.opt');[].forEach.call(bs,function(b){b.onclick=function(){if(Z.dataset.done)return;[].forEach.call(bs,function(x){x.classList.remove('sel');});b.classList.add('sel');sel=+b.getAttribute('data-k');};});
+    return function(){if(sel===null)return null;Z.dataset.done=1;[].forEach.call(bs,function(b){var k=+b.getAttribute('data-k');if(k===q.a)b.classList.add('ok');else if(k===sel)b.classList.add('ko');});
+      return {ok:sel===q.a,msg:sel!==q.a&&q.no&&q.no[sel]?q.no[sel]:''};};},
+  vf:function(q,Z){var sel=null;Z.innerHTML='<button class="opt" data-v="1">Vrai</button><button class="opt" data-v="0">Faux</button>';var bs=Z.querySelectorAll('.opt');
+    [].forEach.call(bs,function(b){b.onclick=function(){if(Z.dataset.done)return;[].forEach.call(bs,function(x){x.classList.remove('sel');});b.classList.add('sel');sel=b.getAttribute('data-v')==='1';};});
+    return function(){if(sel===null)return null;Z.dataset.done=1;[].forEach.call(bs,function(b){var v=b.getAttribute('data-v')==='1';if(v===q.a)b.classList.add('ok');else if(v===sel)b.classList.add('ko');});return {ok:sel===q.a,msg:''};};},
+  cls:function(q,Z){var items=shuf(q.items.map(function(it,k){return k;})),ch={};
+    Z.innerHTML=items.map(function(k){return '<div class="row"><div class="l">'+q.items[k][0]+'</div><div>'+q.cats.map(function(c,ci){return '<button class="chip" data-i="'+k+'" data-c="'+ci+'">'+c+'</button>';}).join(' ')+'</div></div>';}).join('');
+    var bs=Z.querySelectorAll('.chip');[].forEach.call(bs,function(b){b.onclick=function(){if(Z.dataset.done)return;var k=b.getAttribute('data-i');[].forEach.call(Z.querySelectorAll('[data-i="'+k+'"]'),function(x){x.classList.remove('sel');});b.classList.add('sel');ch[k]=+b.getAttribute('data-c');};});
+    return function(){if(Object.keys(ch).length<q.items.length)return null;Z.dataset.done=1;var bad=[];
+      [].forEach.call(bs,function(b){var k=+b.getAttribute('data-i'),c=+b.getAttribute('data-c');if(c===q.items[k][1])b.classList.add('ok');else if(ch[k]===c)b.classList.add('ko');});
+      q.items.forEach(function(it,k){if(ch[k]!==it[1])bad.push(it[0]+', '+q.cats[it[1]]);});
+      return {ok:!bad.length,msg:bad.length?'À corriger, '+bad.join(' ; ')+'.':''};};},
+  match:function(q,Z){var rights=shuf(q.pairs.map(function(p){return p[1];}).filter(function(v,i,a){return a.indexOf(v)===i;}));
+    Z.innerHTML=q.pairs.map(function(p,k){return '<div class="row"><div class="l">'+p[0]+'</div><select data-k="'+k+'"><option value="">Choisir</option>'+rights.map(function(r){return '<option>'+r+'</option>';}).join('')+'</select></div>';}).join('');
+    var ss=Z.querySelectorAll('select');
+    return function(){var miss=[].some.call(ss,function(s){return !s.value;});if(miss)return null;Z.dataset.done=1;var bad=0;
+      [].forEach.call(ss,function(s){var k=+s.getAttribute('data-k'),ok=s.value===q.pairs[k][1];s.classList.add(ok?'ok':'ko');s.disabled=true;if(!ok){bad++;s.insertAdjacentHTML('afterend','<span class="mu"> → '+q.pairs[k][1]+'</span>');}});
+      return {ok:!bad,msg:''};};},
+  gap:function(q,Z){var html=q.text.replace(/\[(\d+)\]/g,function(m,k){var g=q.gaps[+k];return '<select data-k="'+k+'"><option value="">...</option>'+shuf(g.opts).map(function(o){return '<option>'+o+'</option>';}).join('')+'</select>';});
+    Z.innerHTML='<p style="line-height:2.2">'+html+'</p>';var ss=Z.querySelectorAll('select');
+    return function(){if([].some.call(ss,function(s){return !s.value;}))return null;Z.dataset.done=1;var bad=0;
+      [].forEach.call(ss,function(s){var g=q.gaps[+s.getAttribute('data-k')],ok=s.value===g.a;s.classList.add(ok?'ok':'ko');s.disabled=true;if(!ok){bad++;s.insertAdjacentHTML('afterend','<span class="mu"> → '+g.a+'</span>');}});
+      return {ok:!bad,msg:''};};},
+  free:function(q,Z){Z.innerHTML='<textarea placeholder="Écrivez votre réponse avant de comparer"></textarea>';var ta=Z.querySelector('textarea');
+    return function(){if(ta.value.trim().length<10)return null;ta.disabled=true;return {ok:null};};}
+};
+
+// Activités signatures, une par chapitre
+var SPECIAL={
+  flash:function(){
+    var cards=D.special.cards; if(!st.f) st.f={};
+    var box=function(id){return st.f[id]||1;};
+    var queue=shuf(cards.filter(function(c){return box(c.id)<3;})).concat(shuf(cards.filter(function(c){return box(c.id)>=3;}))).slice(0,15), i=0;
+    function draw(){
+      if(i>=queue.length){ var b3=cards.filter(function(c){return box(c.id)>=3;}).length;
+        M.innerHTML='<div class="card"><h2>Bilan des cartes</h2><p>'+b3+' cartes sur '+cards.length+' sont dans la boîte 3 (bien sues).</p>'+bar(Math.round(100*b3/cards.length))+'<p class="mu">Boîte 1, à revoir à chaque fois. Boîte 2, presque su. Boîte 3, su. Une erreur renvoie la carte en boîte 1.</p><button class="btn ac" id="again">Nouvelle série</button><button class="btn gh" id="bk">Accueil</button></div>';
+        document.getElementById('again').onclick=SPECIAL.flash;document.getElementById('bk').onclick=home;return;}
+      var c=queue[i];
+      M.innerHTML='<div class="top"><button class="btn gh" id="bk">← Accueil</button><span class="mu">Carte '+(i+1)+' / '+queue.length+', boîte '+box(c.id)+'</span></div><div class="flash" id="fc">'+c.f+'</div><p class="mu" style="text-align:center">Dites la réponse à voix haute ou dans votre tête, puis touchez la carte.</p><div id="ev"></div>';
+      document.getElementById('bk').onclick=home;
+      document.getElementById('fc').onclick=function(){var fc=this;if(fc.classList.contains('back'))return;fc.classList.add('back');fc.innerHTML=c.b;
+        document.getElementById('ev').innerHTML='<button class="btn" data-k="1">Je savais</button><button class="btn gh" data-k="0">Je ne savais pas</button>';
+        [].forEach.call(document.querySelectorAll('[data-k]'),function(b){b.onclick=function(){st.f[c.id]=b.getAttribute('data-k')==='1'?Math.min(3,box(c.id)+1):1;save();i++;draw();};});};
+    }
+    draw();
+  }
+  ,sim:function(){
+    var sc=shuf(D.special.scenarios).slice(0,8), i=0, ok=0;
+    function line(x1,y1,x2,y2,c,dash){return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" stroke-width="3"'+(dash?' stroke-dasharray="8 6"':'')+'/>';}
+    function svg(c,s){ // espace 0..100, D p=80-0.6q, O p=10+0.6q
+      var X=function(q){return 40+q*3.2;}, Y=function(p){return 300-p*2.8;};
+      var dq=c==='D'?(s==='+'?20:-20):0, oq=c==='O'?(s==='+'?20:-20):0;
+      var g='<svg viewBox="0 0 380 330" style="width:100%;max-width:440px;display:block;margin:0 auto" role="img" aria-label="Graphique offre et demande">';
+      g+=line(40,20,40,300,'var(--mu)')+line(40,300,370,300,'var(--mu)')+'<text x="44" y="16" font-size="13" fill="var(--mu)">Prix</text><text x="300" y="320" font-size="13" fill="var(--mu)">Quantité</text>';
+      g+=line(X(0),Y(80),X(100),Y(20),'#1F4E78')+line(X(0),Y(10),X(100),Y(70),'#E8601C');
+      var q0=70/1.2,p0=10+0.6*q0; g+='<circle cx="'+X(q0)+'" cy="'+Y(p0)+'" r="6" fill="var(--mu)"/>';
+      if(c){ if(c==='D') g+=line(X(0+dq<0?0:dq),Y(80-0.6*(Math.max(0,dq)-dq)),X(100),Y(80-0.6*(100-dq)),'#1F4E78',1);
+        else g+=line(X(Math.max(0,oq)),Y(10+0.6*(Math.max(0,oq)-oq)),X(100),Y(10+0.6*(100-oq)),'#E8601C',1);
+        var q1=c==='D'?(70+0.6*dq)/1.2:(70+0.6*oq)/1.2, p1=c==='D'?80-0.6*(q1-dq):10+0.6*(q1-oq);
+        g+='<line x1="40" y1="'+Y(p1)+'" x2="'+X(q1)+'" y2="'+Y(p1)+'" stroke="#1D7447" stroke-dasharray="3 4"/><line x1="'+X(q1)+'" y1="'+Y(p1)+'" x2="'+X(q1)+'" y2="300" stroke="#1D7447" stroke-dasharray="3 4"/><circle cx="'+X(q1)+'" cy="'+Y(p1)+'" r="7" fill="#1D7447"/>';}
+      g+='<text x="330" y="'+(Y(20)-8)+'" font-size="14" fill="#1F4E78" font-weight="700">D</text><text x="330" y="'+(Y(70)-8)+'" font-size="14" fill="#E8601C" font-weight="700">O</text></svg>';
+      return g;}
+    function draw(){
+      if(i>=sc.length){M.innerHTML='<div class="card"><h2>Bilan du simulateur</h2><p class="q">'+ok+' analyses complètes justes sur '+sc.length+'</p>'+bar(Math.round(100*ok/sc.length))+'<p class="mu">Une analyse est juste si les quatre étapes sont justes.</p><button class="btn ac" id="again">Nouvelle série</button><button class="btn gh" id="bk">Accueil</button></div>';document.getElementById('again').onclick=SPECIAL.sim;document.getElementById('bk').onclick=home;return;}
+      var s=sc[i], ch={};
+      var Q=[['c','1. Quelle courbe ?',['Demande','Offre']],['s','2. Dans quel sens ?',['À droite','À gauche']],['p','3. Prix d’équilibre ?',['Hausse','Baisse']],['q','4. Quantité d’équilibre ?',['Hausse','Baisse']]];
+      M.innerHTML='<div class="top"><button class="btn gh" id="bk">← Accueil</button><span class="mu">Situation '+(i+1)+' / '+sc.length+'</span></div><div class="card"><div class="ctx">'+s.t+'</div><div id="g">'+svg(null)+'</div>'+Q.map(function(x){return '<div class="row"><div class="l"><b>'+x[1]+'</b></div><div>'+x[2].map(function(o,k){return '<button class="chip" data-g="'+x[0]+'" data-v="'+k+'">'+o+'</button>';}).join(' ')+'</div></div>';}).join('')+'<p><button class="btn" id="val">Valider et voir le graphique</button></p><div id="fb"></div></div>';
+      document.getElementById('bk').onclick=home;
+      [].forEach.call(M.querySelectorAll('.chip'),function(b){b.onclick=function(){if(M.dataset.done==='1')return;var g=b.getAttribute('data-g');[].forEach.call(M.querySelectorAll('[data-g="'+g+'"]'),function(x){x.classList.remove('sel');});b.classList.add('sel');ch[g]=+b.getAttribute('data-v');};});
+      M.dataset.done='0';
+      document.getElementById('val').onclick=function(){ if(Object.keys(ch).length<4) return; M.dataset.done='1';
+        var good={c:s.c==='D'?0:1,s:s.s==='+'?0:1}; good.p=(s.c==='D')===(s.s==='+')?0:1; good.q=s.s==='+'?0:1;
+        var all=true; Object.keys(good).forEach(function(k){[].forEach.call(M.querySelectorAll('[data-g="'+k+'"]'),function(x){var v=+x.getAttribute('data-v');if(v===good[k])x.classList.add('ok');else if(v===ch[k])x.classList.add('ko');});if(ch[k]!==good[k])all=false;});
+        if(all)ok++;
+        document.getElementById('g').innerHTML=svg(s.c,s.s);
+        document.getElementById('fb').innerHTML='<div class="fb '+(all?'ok':'ko')+'"><b>'+(all?'Analyse complète juste.':'Analyse à corriger.')+'</b><br>'+s.why+'</div><button class="btn ac" id="nx">Situation suivante</button>';
+        document.getElementById('nx').onclick=function(){i++;draw();};
+        this.style.display='none';};
+    }
+    draw();
+  }
+
+  ,path:function(){
+    var st2=D.special.steps, i=0, ok=0, log=[];
+    function draw(){
+      if(i>=st2.length){M.innerHTML='<div class="card"><h2>Fin du parcours</h2><p class="q">'+ok+' bonnes réponses sur '+st2.length+'</p>'+bar(Math.round(100*ok/st2.length))+'<table><tr><th>Âge</th><th>Ce qui protège</th></tr>'+log.map(function(l){return '<tr><td>'+l[0]+'</td><td>'+l[1]+'</td></tr>';}).join('')+'</table><p><button class="btn ac" id="again">Recommencer</button><button class="btn gh" id="bk">Accueil</button></p></div>';document.getElementById('again').onclick=SPECIAL.path;document.getElementById('bk').onclick=home;return;}
+      var s=st2[i], order=shuf(s.opts.map(function(o,k){return k;})), sel=null;
+      M.innerHTML='<div class="top"><button class="btn gh" id="bk">← Accueil</button><span class="mu">Étape '+(i+1)+' / '+st2.length+'</span></div>'+bar(Math.round(100*i/st2.length))+'<div class="card"><span class="tag">'+s.age+'</span><div class="ctx">'+s.t+'</div><p class="q">'+s.q+'</p><div id="z">'+order.map(function(k){return '<button class="opt" data-k="'+k+'">'+s.opts[k]+'</button>';}).join('')+'</div><button class="btn" id="val">Valider</button><div id="fb"></div></div>';
+      document.getElementById('bk').onclick=home;
+      var bs=M.querySelectorAll('.opt');[].forEach.call(bs,function(b){b.onclick=function(){if(M.dataset.d==='1')return;[].forEach.call(bs,function(x){x.classList.remove('sel');});b.classList.add('sel');sel=+b.getAttribute('data-k');};});
+      M.dataset.d='0';
+      document.getElementById('val').onclick=function(){if(sel===null)return;M.dataset.d='1';this.style.display='none';var good=sel===s.a;if(good)ok++;log.push([s.age,s.opts[s.a]]);
+        [].forEach.call(bs,function(b){var k=+b.getAttribute('data-k');if(k===s.a)b.classList.add('ok');else if(k===sel)b.classList.add('ko');});
+        document.getElementById('fb').innerHTML='<div class="fb '+(good?'ok':'ko')+'"><b>'+(good?'Juste.':'Pas juste.')+'</b><br>'+s.why+'</div><button class="btn ac" id="nx">Étape suivante</button>';
+        document.getElementById('nx').onclick=function(){i++;draw();};};
+    }
+    draw();
+  }
+  ,agence:function(){
+    var C=D.special.clients, ci=0, si=0, pts=0, max=0, log=[];
+    function stars(p,m){var r=m?p/m:0;return r>=.85?3:r>=.6?2:r>=.35?1:0;}
+    function draw(){
+      if(ci>=C.length){var s=stars(pts,max);try{var best=+localStorage.getItem(KEY+'_agence')||0;if(pts>best)localStorage.setItem(KEY+'_agence',pts);}catch(e){}
+        M.innerHTML='<div class="card"><span class="tag">Bilan de l’agence</span><h2>'+['Mandats perdus','Clients mitigés','Clients satisfaits','Clients enthousiastes'][s]+'</h2><p class="q">'+pts+' points sur '+max+'</p>'+bar(Math.round(100*pts/max))+'<p style="font-size:30px;margin:6px 0">'+'★'.repeat(s)+'☆'.repeat(3-s)+'</p><table><tr><th>Décision</th><th>Meilleur choix</th></tr>'+log.map(function(l){return '<tr><td>'+l[0]+'</td><td>'+l[1]+'</td></tr>';}).join('')+'</table><p><button class="btn ac" id="again">Nouvelle partie</button><button class="btn gh" id="bk">Accueil</button></p></div>';
+        document.getElementById('again').onclick=SPECIAL.agence;document.getElementById('bk').onclick=home;return;}
+      var c=C[ci], st=c.steps[si], order=shuf(st.opts.map(function(o,k){return k;})), sel=null;
+      M.innerHTML='<div class="top"><button class="btn gh" id="bk">← Accueil</button><span class="mu">Client '+(ci+1)+' / '+C.length+' · décision '+(si+1)+' / '+c.steps.length+' · '+pts+' pts</span></div>'+bar(Math.round(100*(ci+si/c.steps.length)/C.length))+'<div class="card"><span class="tag">'+c.nom+'</span>'+(si===0?'<div class="ctx">'+c.brief+'</div>':'')+'<h3>'+st.label+'</h3><p class="q">'+st.q+'</p><div id="z">'+order.map(function(k){return '<button class="opt" data-k="'+k+'">'+st.opts[k].t+'</button>';}).join('')+'</div><button class="btn" id="val">Proposer au client</button><div id="fb"></div></div>';
+      document.getElementById('bk').onclick=home;
+      var bs=M.querySelectorAll('.opt');[].forEach.call(bs,function(b){b.onclick=function(){if(M.dataset.d==='1')return;[].forEach.call(bs,function(x){x.classList.remove('sel');});b.classList.add('sel');sel=+b.getAttribute('data-k');};});
+      M.dataset.d='0';
+      document.getElementById('val').onclick=function(){if(sel===null)return;M.dataset.d='1';this.style.display='none';
+        var o=st.opts[sel], best=0;st.opts.forEach(function(x,k){if(x.pts>st.opts[best].pts)best=k;});pts+=o.pts;max+=st.opts[best].pts;log.push([c.nom+', '+st.label,st.opts[best].t]);
+        [].forEach.call(bs,function(b){var k=+b.getAttribute('data-k');if(k===best)b.classList.add('ok');else if(k===sel)b.classList.add('ko');});
+        var lab=o.pts===st.opts[best].pts?'Le client est convaincu.':o.pts>0?'Le client hésite.':'Le client refuse.';
+        document.getElementById('fb').innerHTML='<div class="fb '+(o.pts===st.opts[best].pts?'ok':'ko')+'"><b>'+lab+' +'+o.pts+' pt</b><br>'+o.fb+(sel!==best?'<br><span class="mu">Meilleur choix, '+st.opts[best].t+'</span>':'')+'</div><button class="btn ac" id="nx">Continuer</button>';
+        document.getElementById('nx').onclick=function(){si++;if(si>=c.steps.length){si=0;ci++;}draw();};};
+    }
+    draw();
+  }
+  ,defi:function(){
+    var pool=shuf(D.special.qs), i=0, score=0, streak=0, bestStreak=0, errs=[], T=D.special.seconds||75, left=T, timer=null, done=false;
+    function end(){done=true;clearInterval(timer);var best=0;try{best=+localStorage.getItem(KEY+'_defi')||0;if(score>best)localStorage.setItem(KEY+'_defi',score);}catch(e){}
+      M.innerHTML='<div class="card"><span class="tag">Fin du défi</span><h2>'+score+' points</h2><p class="mu">Meilleure série, '+bestStreak+' bonnes réponses d’affilée. Record personnel, '+Math.max(best,score)+' points.</p>'+(errs.length?'<h3>À revoir</h3><table><tr><th>Question</th><th>Bonne réponse</th></tr>'+errs.map(function(e){return '<tr><td>'+e.q+'</td><td>'+e.opts[e.a]+'<br><span class="mu">'+e.why+'</span></td></tr>';}).join('')+'</table>':'<p>Aucune erreur, bravo.</p>')+'<p><button class="btn ac" id="again">Rejouer</button><button class="btn gh" id="bk">Accueil</button></p></div>';
+      document.getElementById('again').onclick=SPECIAL.defi;document.getElementById('bk').onclick=home;}
+    function draw(){
+      if(done)return; if(i>=pool.length){pool=pool.concat(shuf(D.special.qs));}
+      var q=pool[i], order=shuf(q.opts.map(function(o,k){return k;}));
+      M.innerHTML='<div class="top"><button class="btn gh" id="bk">← Accueil</button><span class="mu" id="tm">'+left+' s · '+score+' pts'+(streak>1?' · série x'+streak:'')+'</span></div>'+bar(Math.round(100*left/T))+'<div class="card"><p class="q">'+q.q+'</p>'+order.map(function(k){return '<button class="opt" data-k="'+k+'">'+q.opts[k]+'</button>';}).join('')+'</div>';
+      document.getElementById('bk').onclick=function(){done=true;clearInterval(timer);home();};
+      [].forEach.call(M.querySelectorAll('.opt'),function(b){b.onclick=function(){if(done)return;var k=+b.getAttribute('data-k');if(k===q.a){streak++;bestStreak=Math.max(bestStreak,streak);score+=10+Math.min(streak-1,4)*2;b.classList.add('ok');}else{streak=0;errs.push(q);b.classList.add('ko');left=Math.max(0,left-3);}
+        i++;setTimeout(draw,k===q.a?250:700);};});
+    }
+    M.innerHTML='<div class="card"><span class="tag">Défi chronométré</span><h2>'+D.special.title+'</h2><p>'+T+' secondes pour répondre juste au plus grand nombre de questions. Une série de bonnes réponses rapporte des points bonus. Une erreur coûte 3 secondes.</p><button class="btn ac" id="go">Démarrer</button> <button class="btn gh" id="bk">Accueil</button></div>';
+    document.getElementById('bk').onclick=home;
+    document.getElementById('go').onclick=function(){draw();timer=setInterval(function(){left--;var t=document.getElementById('tm');if(t)t.textContent=left+' s · '+score+' pts'+(streak>1?' · série x'+streak:'');var b=M.querySelector('.bar i');if(b)b.style.width=Math.round(100*left/T)+'%';if(left<=0)end();},1000);};
+  }
+
+  ,memory:function(){
+    var P=shuf(D.special.pairs).slice(0,D.special.n||6), cards=[], moves=0, found=0, open=[], lock=false, t0=Date.now();
+    P.forEach(function(p,k){cards.push({k:k,t:p[0],side:0});cards.push({k:k,t:p[1],side:1});});
+    cards=shuf(cards);
+    function end(){var sec=Math.round((Date.now()-t0)/1000),best=0;try{best=+localStorage.getItem(KEY+'_memory')||0;if(!best||moves<best)localStorage.setItem(KEY+'_memory',moves);}catch(e){}
+      M.innerHTML='<div class="card"><span class="tag">Memory terminé</span><h2>'+moves+' coups</h2><p class="mu">'+sec+' secondes. Meilleur score personnel, '+(best&&best<moves?best:moves)+' coups (moins, c’est mieux).</p><table><tr><th>Notion</th><th>Correspond à</th></tr>'+P.map(function(p){return '<tr><td><b>'+p[0]+'</b></td><td>'+p[1]+'</td></tr>';}).join('')+'</table><p><button class="btn ac" id="again">Nouvelle partie</button><button class="btn gh" id="bk">Accueil</button></p></div>';
+      document.getElementById('again').onclick=SPECIAL.memory;document.getElementById('bk').onclick=home;}
+    function draw(){
+      M.innerHTML='<div class="top"><button class="btn gh" id="bk">← Accueil</button><span class="mu">'+found+' / '+P.length+' paires · '+moves+(moves>1?' coups':' coup')+'</span></div>'+bar(Math.round(100*found/P.length))+'<div class="card"><p class="q">Retournez deux cartes. Trouvez chaque notion et ce qui lui correspond.</p><div class="mem">'+cards.map(function(c,i){var cl=c.done?'done':(open.indexOf(i)>=0?(c.bad?'up bad':'up'):'');return '<button data-i="'+i+'" class="'+cl+'" aria-label="Carte '+(i+1)+'">'+(c.done||open.indexOf(i)>=0?c.t:'?')+'</button>';}).join('')+'</div></div>';
+      document.getElementById('bk').onclick=home;
+      [].forEach.call(M.querySelectorAll('.mem button'),function(b){b.onclick=function(){var i=+b.getAttribute('data-i');if(lock||cards[i].done||open.indexOf(i)>=0)return;open.push(i);
+        if(open.length===2){moves++;var a=cards[open[0]],c=cards[open[1]];
+          if(a.k===c.k&&a.side!==c.side){a.done=c.done=true;found++;open=[];draw();if(found===P.length)setTimeout(end,500);}
+          else{a.bad=c.bad=true;lock=true;draw();setTimeout(function(){a.bad=c.bad=false;open=[];lock=false;draw();},1100);}
+        }else draw();};});
+    }
+    M.innerHTML='<div class="card"><span class="tag">Memory</span><h2>'+D.special.title+'</h2><p>'+D.special.text+'</p><button class="btn ac" id="go">Commencer</button> <button class="btn gh" id="bk">Accueil</button></div>';
+    document.getElementById('bk').onclick=home;document.getElementById('go').onclick=function(){t0=Date.now();draw();};
+  }
+
+  ,feed:function(){
+    var Q=shuf(D.special.posts).slice(0,D.special.n||10), k=0, pts=0, log=[];
+    function vis(p){return '<div class="post"><div class="ph"><span class="av">'+p.acct.charAt(1).toUpperCase()+'</span>'+p.acct+'</div><div class="vis'+(p.story?' st':'')+'" style="background:'+(p.bg||'#1F4E78')+';color:'+(p.fg||'#fff')+'">'+p.visual+'</div><div class="cap">'+p.caption+'</div><div class="fmt">'+p.fmt+'</div></div>';}
+    function end(){var best=0;try{best=+localStorage.getItem(KEY+'_feed')||0;if(pts>best)localStorage.setItem(KEY+'_feed',pts);}catch(e){}
+      M.innerHTML='<div class="card"><span class="tag">Fin de la modération</span><h2>'+pts+' / '+(Q.length*2)+' points</h2><p class="mu">Record personnel, '+Math.max(best,pts)+' points.</p><table><tr><th>Compte</th><th>Verdict</th></tr>'+log.map(function(l){return '<tr><td>'+l[0]+'</td><td>'+l[1]+'</td></tr>';}).join('')+'</table><p><button class="btn ac" id="again">Nouvelle partie</button><button class="btn gh" id="bk">Accueil</button></p></div>';
+      document.getElementById('again').onclick=SPECIAL.feed;document.getElementById('bk').onclick=home;}
+    function next(){k++;if(k>=Q.length)end();else show();}
+    function fb(ok,txt,p){var z=document.getElementById('fbz');z.innerHTML='<div class="fb '+(ok?'ok':'ko')+'">'+txt+' '+p.why+'</div><p><button class="btn ac" id="nx">'+(k+1<Q.length?'Publication suivante':'Voir le bilan')+'</button></p>';document.getElementById('nx').onclick=next;}
+    function show(){var p=Q[k];
+      M.innerHTML='<div class="top"><button class="btn gh" id="bk">← Accueil</button><span class="mu">Publication '+(k+1)+' / '+Q.length+' · '+pts+' points</span></div>'+bar(Math.round(100*k/Q.length))+'<div class="card"><p class="q">Ce contenu peut-il être publié tel quel ?</p>'+vis(p)+'<div class="fbtn" id="dec"><button class="btn ac" id="pub">Publier</button><button class="btn" id="cor">À corriger</button></div><div id="why"></div><div id="fbz"></div></div>';
+      document.getElementById('bk').onclick=home;
+      document.getElementById('pub').onclick=function(){document.getElementById('dec').style.display='none';
+        if(p.ok){pts+=2;log.push([p.acct,'publié, juste']);fb(true,'Juste, cette publication respecte les règles.',p);}
+        else{log.push([p.acct,'publié à tort']);fb(false,'Non, il fallait la corriger. Problème, '+p.reasons[p.a].toLowerCase()+'.',p);}};
+      document.getElementById('cor').onclick=function(){document.getElementById('dec').style.display='none';
+        if(p.ok){log.push([p.acct,'bloqué à tort']);fb(false,'Non, cette publication pouvait partir.',p);return;}
+        var w=document.getElementById('why');w.innerHTML='<p class="q">Quel est le problème principal ?</p>'+shuf(p.reasons.map(function(r,i){return [r,i];})).map(function(r){return '<button class="opt" data-i="'+r[1]+'">'+r[0]+'</button>';}).join('');
+        [].forEach.call(w.querySelectorAll('.opt'),function(b){b.onclick=function(){var i=+b.getAttribute('data-i');[].forEach.call(w.querySelectorAll('.opt'),function(x){x.disabled=true;if(+x.getAttribute('data-i')===p.a)x.classList.add('ok');});
+          if(i===p.a){pts+=2;log.push([p.acct,'corrigé, bon motif']);fb(true,'Bien vu.',p);}else{pts+=1;b.classList.add('ko');log.push([p.acct,'corrigé, motif inexact']);fb(false,'Bonne décision, mais le problème principal est ailleurs.',p);}};});};
+    }
+    M.innerHTML='<div class="card"><span class="tag">Modérateur de feed</span><h2>'+D.special.title+'</h2><p>'+D.special.text+'</p><button class="btn ac" id="go">Commencer</button> <button class="btn gh" id="bk">Accueil</button></div>';
+    document.getElementById('bk').onclick=home;document.getElementById('go').onclick=show;
+  }
+
+  ,dash:function(){
+    var Q=shuf(D.special.dash).slice(0,D.special.n||4), k=0, j=0, pts=0, okc=0, log=[], max=Q.length*4;
+    function board(d){var s='<div class="ctx"><b>'+d.name+'</b><br>'+d.ctx+'</div>';
+      if(d.trend){var mx=Math.max.apply(null,d.trend.vals);s+='<div class="trend">'+d.trend.vals.map(function(v){return '<div class="b"><span>'+v.toLocaleString('fr-CH').replace(/ | /g,' ')+'</span><i style="height:'+Math.round(85*v/mx)+'%"></i></div>';}).join('')+'</div><div class="trl">'+d.trend.labels.map(function(l){return '<span>'+l+'</span>';}).join('')+'</div>';}
+      if(d.rows&&d.rows.length) s+='<table class="dash">'+(d.head?'<tr>'+d.head.map(function(c){return '<th>'+c+'</th>';}).join('')+'</tr>':'')+d.rows.map(function(r){return '<tr>'+r.map(function(c){return '<td>'+c+'</td>';}).join('')+'</tr>';}).join('')+'</table>';
+      return s;}
+    function end(){var best=0;try{best=+localStorage.getItem(KEY+'_dash')||0;if(pts>best)localStorage.setItem(KEY+'_dash',pts);}catch(e){}
+      M.innerHTML='<div class="card"><span class="tag">Fin de mission</span><h2>'+pts+' / '+max+' points</h2><p class="mu">Record personnel, '+Math.max(best,pts)+' points.</p><table><tr><th>Client</th><th>Bonnes réponses</th></tr>'+log.map(function(l){return '<tr><td>'+l[0]+'</td><td>'+l[1]+' / 3'+(l[1]===3?' ★':'')+'</td></tr>';}).join('')+'</table><p><button class="btn ac" id="again">Nouvelle mission</button><button class="btn gh" id="bk">Accueil</button></p></div>';
+      document.getElementById('again').onclick=SPECIAL.dash;document.getElementById('bk').onclick=home;}
+    function show(){var d=Q[k],q=d.qs[j];
+      var o=shuf(q.opts.map(function(t,i){return [t,i];}));
+      M.innerHTML='<div class="top"><button class="btn gh" id="bk">← Accueil</button><span class="mu">Client '+(k+1)+' / '+Q.length+' · question '+(j+1)+' / 3 · '+pts+' points</span></div>'+bar(Math.round(100*(k*3+j)/(Q.length*3)))+'<div class="card">'+board(d)+'<p class="q">'+q.q+'</p><div id="op">'+o.map(function(x){return '<button class="opt" data-i="'+x[1]+'">'+x[0]+'</button>';}).join('')+'</div><div id="fbz"></div></div>';
+      document.getElementById('bk').onclick=home;
+      [].forEach.call(M.querySelectorAll('#op .opt'),function(b){b.onclick=function(){var i=+b.getAttribute('data-i'),ok=i===q.a;
+        [].forEach.call(M.querySelectorAll('#op .opt'),function(x){x.disabled=true;if(+x.getAttribute('data-i')===q.a)x.classList.add('ok');});
+        if(ok){pts++;okc++;}else b.classList.add('ko');
+        var last=j===2, bonus=last&&okc===3; if(bonus)pts++;
+        document.getElementById('fbz').innerHTML='<div class="fb '+(ok?'ok':'ko')+'"><b>'+(ok?'Juste.':'Pas juste.')+'</b> '+q.why+(bonus?'<br><span class="stars">★</span> Diagnostic parfait, un point de bonus.':'')+'</div><p><button class="btn ac" id="nx">'+(last?(k+1<Q.length?'Client suivant':'Voir le bilan'):'Question suivante')+'</button></p>';
+        document.getElementById('nx').onclick=function(){if(last){log.push([d.name,okc]);k++;j=0;okc=0;if(k>=Q.length)end();else show();}else{j++;show();}};};});
+    }
+    M.innerHTML='<div class="card"><span class="tag">Analyste de tableau de bord</span><h2>'+D.special.title+'</h2><p>'+D.special.text+'</p><button class="btn ac" id="go">Commencer</button> <button class="btn gh" id="bk">Accueil</button></div>';
+    document.getElementById('bk').onclick=home;document.getElementById('go').onclick=show;
+  }
+
+};
+home();
+})();
+</script></body></html>
+</body></html>

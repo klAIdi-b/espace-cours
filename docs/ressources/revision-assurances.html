@@ -1,0 +1,1842 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<nav id="ec-retour" aria-label="Espace cours"><a href="../#afp2-a">&larr; Espace cours</a></nav>
+<style>
+#ec-retour{all:initial;display:block;box-sizing:border-box;background:#1F4E78;padding:6px 16px;padding-left:max(16px,env(safe-area-inset-left,0px));font:600 15px/1.3 "Source Sans 3","Segoe UI",Roboto,system-ui,sans-serif}
+#ec-retour a{all:initial;display:inline-flex;align-items:center;min-height:32px;color:#FFFFFF;font:inherit;cursor:pointer}
+#ec-retour a:hover{text-decoration:underline}
+#ec-retour a:focus-visible{outline:2px solid #FFFFFF;outline-offset:2px;border-radius:4px}
+@media (pointer:coarse){#ec-retour a{min-height:44px}}
+@media print{#ec-retour{display:none}}
+</style>
+<script>
+(function(){
+  var nav = document.getElementById("ec-retour"), a = nav.querySelector("a");
+  /* Barre sur toute la largeur, quelle que soit la marge de la page */
+  /* Calcul après chargement des styles de la page, qui peuvent venir après la barre */
+  function ajuster(){
+    try {
+      var b = getComputedStyle(document.body), px = function(v){ return parseFloat(v) || 0; };
+      var haut = px(b.paddingTop) + px(b.marginTop), g = px(b.paddingLeft) + px(b.marginLeft), d = px(b.paddingRight) + px(b.marginRight);
+      if (g > 64 || d > 64) g = d = 0; /* page centrée par ses marges : on laisse la barre dans la colonne */
+      nav.style.margin = (-haut) + "px " + (-d) + "px " + haut + "px " + (-g) + "px";
+    } catch(x){}
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ajuster); else ajuster();
+  addEventListener("load", ajuster); addEventListener("resize", ajuster);
+  a.addEventListener("click", function(e){
+    try {
+      var r = document.referrer;
+      if (r && new URL(r).origin === location.origin && history.length > 1){ e.preventDefault(); history.back(); }
+    } catch(x){}
+  });
+})();
+</script>
+
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Révision Assurances</title>
+<script id="suivi-ec">
+// ---------------------------------------------------------------- suivi des exercices (Espace cours)
+// Bouton « Envoyer mon résultat à l'enseignant » : ouvre le Google Form de l'enseignant (compte eduge), déjà rempli.
+// Rien n'est envoyé sans ce clic, puis le clic sur « Envoyer » dans le formulaire.
+(function(){
+  var FORM = {"url":"https://docs.google.com/forms/d/e/1FAIpQLSfslOOOdaTYM58H3aXUpuOAjlAvKFBimegRlKyQglnJKoMLvQ/viewform","champs":{"ex":"entry.1931998358","titre":"entry.1982676462","cours":"entry.1709187195","classe":"entry.1860396507","score":"entry.56671771","sur":"entry.641575250","points":"entry.1004497509","c":"entry.1943095132"}};
+  var COURS = "A, CA2b Finances personnelles", CLASSE = "2e AFP";
+  function controle(ex, score, sur){ var s=String(ex)+"|"+score+"|"+sur+"|espace-cours-suivi-2026", x=0x811c9dc5; for(var i=0;i<s.length;i++){ x^=s.charCodeAt(i); x=Math.imul(x,0x01000193)>>>0; } return (x>>>0).toString(36); }
+  function enc(v){ return encodeURIComponent(String(v)).replace(/[!'()*]/g,function(c){ return "%"+c.charCodeAt(0).toString(16).toUpperCase(); }); }
+  function slug(t){ return String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40); }
+  function style(){
+    if(document.getElementById("suivi-ec-style")) return;
+    var s=document.createElement("style"); s.id="suivi-ec-style";
+    s.textContent=".suivi-ec{margin:16px 0 6px;display:grid;justify-items:center;gap:6px;text-align:center}"+
+      ".suivi-ec a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border-radius:12px;background:#E8601C;color:#fff;font:700 17px/1.2 Arial,Helvetica,sans-serif;text-decoration:none;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18);-webkit-tap-highlight-color:transparent;touch-action:manipulation}"+
+      "@media (hover:hover){.suivi-ec a:hover{background:#C4501A}}.suivi-ec a:focus-visible{outline:3px solid #1F4E78;outline-offset:3px}"+
+      ".suivi-ec p{margin:0;max-width:56ch;font-size:13px;line-height:1.45;opacity:.85}"+
+      ".suivi-ec-aide{margin:14px auto 6px;max-width:56ch;font-size:14px;line-height:1.45;text-align:center;opacity:.85}";
+    (document.head||document.documentElement).appendChild(s);
+  }
+  window.SuiviEC = {
+    slug: slug,
+    // o = { ex, titre, score, sur, points?, tu? } ; renvoie un élément à placer sous le résultat
+    bouton: function(o){
+      style();
+      var v={ ex:o.ex, titre:o.titre, cours:COURS, classe:CLASSE, score:o.score, sur:o.sur, points:o.points==null?"":o.points, c:controle(o.ex,o.score,o.sur) };
+      var q=["usp=pp_url"].concat(Object.keys(FORM.champs).map(function(k){ return FORM.champs[k]+"="+enc(v[k]); })).join("&");
+      var d=document.createElement("div"); d.className="suivi-ec";
+      var a=document.createElement("a"); a.href=FORM.url+"?"+q; a.target="_blank"; a.rel="noopener"; a.id="envoyer-resultat";
+      a.textContent="Envoyer mon résultat à l’enseignant";
+      var p=document.createElement("p");
+      p.textContent= o.tu
+        ? "Un formulaire s’ouvre, déjà rempli. Connecte-toi avec ton adresse eduge (pas ton adresse personnelle), coche « Enregistrer mon adresse e-mail », puis appuie sur « Envoyer »."
+        : "Un formulaire s’ouvre, déjà rempli. Connectez-vous avec votre adresse eduge (pas votre adresse personnelle), cochez « Enregistrer mon adresse e-mail », puis appuyez sur « Envoyer ».";
+      d.appendChild(a); d.appendChild(p); return d;
+    },
+    // phrase affichée à la place du bouton quand l'envoi n'est pas proposé
+    aide: function(texte){ style(); var p=document.createElement("p"); p.className="suivi-ec-aide"; p.textContent=texte; return p; }
+  };
+})();
+</script>
+<style>
+:root {
+  --bg: #F3F6FA;
+  --surface: #FFFFFF;
+  --ink: #14263B;
+  --muted: #526579;
+  --line: #CFDDEA;
+  --heading: #1F4E78;
+  --primary: #1F4E78;
+  --primary-ink: #FFFFFF;
+  --soft: #D6E4F0;
+  --accent: #E8601C;
+  --ok: #1D7447;
+  --ok-soft: #E3F2E9;
+  --ko: #B3261E;
+  --ko-soft: #FBE8E6;
+  --track: #D6E4F0;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0D1824;
+    --surface: #152538;
+    --ink: #E6EDF5;
+    --muted: #9DB0C4;
+    --line: #2A4059;
+    --heading: #9CC3E8;
+    --primary: #3A77AD;
+    --primary-ink: #FFFFFF;
+    --soft: #1B3149;
+    --accent: #F0793C;
+    --ok: #5CC18C;
+    --ok-soft: #16362A;
+    --ko: #F07A72;
+    --ko-soft: #3B1D1D;
+    --track: #24405C;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0D1824;
+  --surface: #152538;
+  --ink: #E6EDF5;
+  --muted: #9DB0C4;
+  --line: #2A4059;
+  --heading: #9CC3E8;
+  --primary: #3A77AD;
+  --primary-ink: #FFFFFF;
+  --soft: #1B3149;
+  --accent: #F0793C;
+  --ok: #5CC18C;
+  --ok-soft: #16362A;
+  --ko: #F07A72;
+  --ko-soft: #3B1D1D;
+  --track: #24405C;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.wrap {
+  max-width: 800px;
+  margin: 0 auto;
+  padding-inline: 16px;
+  padding-block: 28px 40px;
+}
+
+/* ---------- en-tête ---------- */
+.site-head { display: grid; gap: 4px; margin-bottom: 24px; }
+.kicker {
+  font-size: 12px;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.site-head h1 {
+  margin: 0;
+  font-size: 1.9rem;
+  line-height: 1.15;
+  color: var(--heading);
+  text-wrap: balance;
+}
+.site-head .sub { margin: 0; color: var(--muted); }
+.rule { height: 3px; width: 56px; background: var(--accent); border-radius: 2px; margin-top: 10px; }
+
+/* ---------- accueil ---------- */
+.intro { margin: 0 0 18px; max-width: 62ch; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.tile {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.tile .num {
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.tile h2 { margin: 0; font-size: 1.15rem; color: var(--heading); text-wrap: balance; }
+.tile p { margin: 0; color: var(--muted); font-size: .94rem; }
+.tile .meta {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  margin-top: auto; padding-top: 8px; font-size: .88rem; color: var(--muted);
+}
+.chip {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: .8rem;
+  font-weight: bold;
+  background: var(--soft);
+  color: var(--heading);
+  font-variant-numeric: tabular-nums;
+}
+.chip.ok { background: var(--ok-soft); color: var(--ok); }
+.tile .btn { align-self: flex-start; margin-top: 6px; }
+
+/* ---------- boutons ---------- */
+.btn {
+  font: inherit;
+  font-weight: bold;
+  font-size: .95rem;
+  border-radius: 8px;
+  padding: 10px 18px;
+  cursor: pointer;
+  border: 2px solid var(--primary);
+  background: var(--primary);
+  color: var(--primary-ink);
+}
+.btn:hover { filter: brightness(1.08); }
+.btn.ghost { background: transparent; color: var(--heading); border-color: var(--line); }
+.btn.ghost:hover { border-color: var(--heading); filter: none; }
+.btn.accent { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn:disabled { opacity: .45; cursor: not-allowed; filter: none; }
+.linkbtn {
+  font: inherit; font-size: .92rem; background: none; border: 0; padding: 4px 0;
+  color: var(--heading); text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+}
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+[tabindex="-1"]:focus { outline: none; }
+
+/* ---------- scène ---------- */
+.topbar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 8px 16px; margin-bottom: 12px;
+}
+.crumb { font-size: .9rem; color: var(--muted); }
+.crumb strong { color: var(--heading); }
+.stage {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.progress { height: 5px; background: var(--track); }
+.progress > div { height: 100%; width: 0; background: var(--accent); transition: width .25s ease; }
+.stage-body { padding: 22px 20px 20px; display: grid; gap: 16px; }
+.step { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: bold; }
+.stage h2 { margin: 0; font-size: 1.35rem; color: var(--heading); text-wrap: balance; }
+.stage h3 { margin: 0; font-size: 1.08rem; line-height: 1.4; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.actions .spacer { flex: 1 1 auto; }
+
+/* rappel */
+.recall { display: grid; gap: 12px; margin: 0; }
+.recall div { display: grid; grid-template-columns: minmax(140px, 190px) 1fr; gap: 4px 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.recall div:last-child { border-bottom: 0; padding-bottom: 0; }
+.recall dt { font-weight: bold; color: var(--heading); }
+.recall dd { margin: 0; }
+@media (max-width: 560px) { .recall div { grid-template-columns: 1fr; } }
+.tablewrap { overflow-x: auto; }
+table.recap { border-collapse: collapse; width: 100%; min-width: 520px; font-size: .93rem; }
+table.recap th, table.recap td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+table.recap thead th { background: var(--primary); color: var(--primary-ink); }
+table.recap tbody th { background: var(--soft); color: var(--heading); }
+
+/* exercices */
+.type { font-size: .82rem; color: var(--accent); font-weight: bold; }
+.scenario { background: var(--soft); border-radius: 8px; padding: 14px 16px; margin: 0; }
+.opts { display: grid; gap: 8px; }
+.opt {
+  font: inherit; text-align: left; width: 100%;
+  background: var(--surface); color: var(--ink);
+  border: 1.5px solid var(--line); border-radius: 8px;
+  padding: 11px 14px; cursor: pointer;
+  display: flex; gap: 10px; align-items: flex-start;
+}
+.opt .mark {
+  flex: 0 0 auto; width: 20px; height: 20px; margin-top: 1px;
+  border: 2px solid var(--line); border-radius: 50%;
+}
+.opt:hover:not(:disabled) { border-color: var(--heading); }
+.opt[aria-pressed="true"] { border-color: var(--primary); background: var(--soft); }
+.opt[aria-pressed="true"] .mark { border-color: var(--primary); background: var(--primary); box-shadow: inset 0 0 0 3px var(--surface); }
+.opt:disabled { cursor: default; }
+.opt.is-ok { border-color: var(--ok); background: var(--ok-soft); }
+.opt.is-ko { border-color: var(--ko); background: var(--ko-soft); }
+.vf { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.part { display: grid; gap: 8px; }
+.part + .part { margin-top: 6px; }
+.part > p { margin: 0; font-weight: bold; }
+
+.rows { display: grid; gap: 10px; }
+.row {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px;
+  padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px;
+}
+.row .lbl { flex: 1 1 220px; }
+.row.is-ok { border-color: var(--ok); background: var(--ok-soft); }
+.row.is-ko { border-color: var(--ko); background: var(--ko-soft); }
+.seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.seg button {
+  font: inherit; font-size: .88rem; cursor: pointer;
+  padding: 6px 12px; border-radius: 999px;
+  border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
+}
+.seg button[aria-pressed="true"] { border-color: var(--primary); background: var(--primary); color: var(--primary-ink); }
+.seg button:disabled { cursor: default; }
+.fix { flex: 1 1 100%; font-size: .88rem; color: var(--ko); font-weight: bold; }
+
+select {
+  font: inherit; font-size: .95rem; max-width: 100%;
+  padding: 6px 8px; border-radius: 6px;
+  border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
+}
+select.is-ok { border-color: var(--ok); background: var(--ok-soft); }
+select.is-ko { border-color: var(--ko); background: var(--ko-soft); }
+.gaps { line-height: 2.5; margin: 0; }
+.gaps select { margin-inline: 2px; }
+
+.feedback {
+  border-left: 4px solid var(--ok);
+  background: var(--ok-soft);
+  border-radius: 6px;
+  padding: 12px 14px;
+}
+.feedback.ko { border-left-color: var(--ko); background: var(--ko-soft); }
+.feedback strong { display: block; margin-bottom: 2px; }
+.feedback.ok strong { color: var(--ok); }
+.feedback.ko strong { color: var(--ko); }
+.feedback p { margin: 0; }
+
+/* résultat */
+.score { font-size: 2.6rem; font-weight: bold; color: var(--heading); font-variant-numeric: tabular-nums; line-height: 1; }
+.misses { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+
+.site-foot { margin-top: 28px; font-size: .8rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 12px; }
+
+@media (prefers-reduced-motion: reduce) { .progress > div { transition: none; } }
+@media (max-width: 480px) {
+  .site-head h1 { font-size: 1.55rem; }
+  .stage-body { padding: 18px 14px 16px; }
+  .vf { grid-template-columns: 1fr; }
+}
+
+
+/* vision phase 3 AFP : accueil allégé */
+.demarrer { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 6px 0 16px; }
+.demarrer p { flex-basis: 100%; margin: 0; font-size: .9rem; color: var(--muted); }
+details.replie { border: 1px solid var(--line); border-radius: 10px; padding: 0 14px; margin: 0 0 16px; background: var(--surface); }
+details.replie > summary { min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; font-weight: 700; color: var(--heading); list-style: none; }
+details.replie > summary::-webkit-details-marker { display: none; }
+details.replie > summary::after { content: "Afficher"; flex: none; font-weight: 400; font-size: .85rem; color: var(--muted); text-decoration: underline; }
+details.replie[open] > summary::after { content: "Masquer"; }
+details.replie > summary:focus-visible { outline: 3px solid var(--heading); outline-offset: 2px; border-radius: 6px; }
+details.replie[open] { padding-bottom: 14px; }
+.exos-t { scroll-margin-top: 12px; margin: 8px 0 12px; }
+.maitrise { color: var(--muted); font-size: .9rem; margin: 8px 0 0; }
+</style><style>
+.today{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:18px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.today>div{flex:1 1 300px}
+.today h2,.plan h2{margin:0 0 4px;font-size:1.15rem;color:var(--heading)}
+.today p{margin:0;color:var(--muted);font-size:.94rem}
+.meter{height:8px;background:var(--track);border-radius:4px;overflow:hidden;margin-top:10px}
+.meter>div{height:100%;background:var(--ok)}
+.meter-txt{margin-top:4px!important;font-size:.85rem!important}
+.plan{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:18px}
+.plan-intro{margin:6px 0 10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.plan input{font:inherit;padding:5px 8px;border:1.5px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink)}
+.plan-list{margin:0;padding-left:0;list-style:none;display:grid;gap:6px}
+.plan-list li{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;padding:8px 10px;border-radius:6px;background:var(--bg)}
+.plan-list li strong{color:var(--heading);min-width:120px}
+.plan-list li.now{background:var(--soft);outline:2px solid var(--accent)}
+.plan-list li.past{opacity:.6}
+.tile.final{border-color:var(--accent)}
+.tile.plus{border-style:dashed}
+.note{margin:0;padding:10px 12px;border-radius:6px;background:var(--soft);color:var(--heading);font-size:.92rem}
+.sit{display:grid;gap:14px}
+.from{color:var(--muted);font-weight:normal;text-transform:none;letter-spacing:0}
+.chip.small{margin-left:8px;font-size:.72rem;padding:1px 7px;text-transform:none;letter-spacing:0}
+textarea{font:inherit;width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);resize:vertical}
+.feedback.neutral{border-left-color:var(--primary);background:var(--soft)}
+.feedback.neutral strong{color:var(--heading)}
+.feedback.neutral.ok{border-left-color:var(--ok)}
+.feedback.neutral.ko{border-left-color:var(--ko)}
+.feedback p+p{margin-top:8px}
+.crit-title{font-weight:bold}
+.crit{margin:4px 0 8px;padding-left:20px}
+.reset{margin-top:18px;text-align:right}
+.source{margin-top:6px}
+</style></head><body>
+<div class="wrap">
+  <header class="site-head">
+    <div class="kicker">ECCG Aimée-Stitelmann · Employé·e de commerce AFP, 2e année · DCO A</div>
+    <h1>Les assurances</h1>
+    <p class="sub">Révision des finances personnelles (CA2b)</p>
+    <div class="rule"></div>
+  </header>
+  <main id="app"></main>
+  <footer class="site-foot">Révision Assurances · D’après le dossier Les assurances et le chapitre 27 du moyen Économie &amp; Société (CREME CIIP, 2019) · Autocorrection, les résultats restent sur cet appareil et ne sont transmis que par le bouton « Envoyer mon résultat »</footer>
+</div>
+<script>
+const THEMES = [
+  {
+    id: "voc",
+    label: "Thème 1",
+    titre: "Le rôle de l’assurance et son vocabulaire",
+    resume: "À quoi sert une assurance, les personnes concernées et les mots du contrat",
+    rappel: [
+      {
+        titre: "Le rôle de l’assurance",
+        items: [
+          ["Le but", "L’assurance protège l’assuré contre les conséquences financières d’un risque, par exemple un vol, un accident ou une maladie."],
+          ["Le principe", "Beaucoup de personnes paient une prime. Avec cet argent, l’assureur paie les sinistres des quelques personnes touchées."],
+          ["Assureur", "La personne ou l’entreprise qui fournit les prestations d’assurance."],
+          ["Assuré", "La personne dont les biens, les actes ou la vie sont couverts par le contrat."],
+          ["Bénéficiaire", "La personne qui reçoit la prestation. Ce n’est pas toujours l’assuré, par exemple dans une assurance vie."],
+        ],
+      },
+      {
+        titre: "Les mots du contrat",
+        items: [
+          ["Police d’assurance", "Le document qui présente les modalités du contrat."],
+          ["Conditions générales (CGA)", "Les documents qui présentent les droits et les devoirs de l’assureur et de l’assuré."],
+          ["Prime d’assurance", "Le montant payé régulièrement par l’assuré pour être couvert."],
+          ["Franchise", "La part que l’assuré paie lui-même lors de chaque sinistre."],
+          ["Somme assurée", "Le montant maximal que l’assureur versera en cas de sinistre."],
+          ["Prestation d’assurance", "La somme d’argent versée au bénéficiaire en cas de sinistre."],
+        ],
+      },
+      {
+        titre: "Les mots du sinistre",
+        items: [
+          ["Dommage", "Une atteinte subie par une personne, corporelle, matérielle ou immatérielle."],
+          ["Sinistre", "Un dommage causé par un évènement soudain, involontaire ou imprévu."],
+          ["Réticence", "Une fausse déclaration ou une déclaration inexacte de l’assuré lors de la conclusion du contrat."],
+          ["Faute grave", "Un dommage causé par l’assuré qui n’a pas pris les précautions essentielles."],
+        ],
+      },
+    ],
+    exercices: [
+      {
+        id: "v1", src: "d", type: "assoc",
+        q: "Associez chaque terme à sa définition.",
+        pairs: [
+          ["Assureur", "Fournit les prestations d’assurance"],
+          ["Assuré", "Ses biens, ses actes ou sa vie sont couverts"],
+          ["Prime", "Montant payé régulièrement pour être couvert"],
+          ["Franchise", "Part payée par l’assuré à chaque sinistre"],
+          ["Sinistre", "Dommage dû à un évènement soudain et imprévu"],
+          ["Police d’assurance", "Document qui présente les modalités du contrat"],
+        ],
+        expl: "Ces six mots reviennent dans tous les contrats d’assurance. La prime se paie toujours, la franchise seulement quand un sinistre arrive.",
+      },
+      {
+        id: "v2", src: "d", type: "assoc",
+        q: "Associez ces six autres termes à leur définition.",
+        pairs: [
+          ["Conditions générales (CGA)", "Droits et devoirs de l’assureur et de l’assuré"],
+          ["Dommage", "Atteinte corporelle, matérielle ou immatérielle"],
+          ["Faute grave", "Précautions essentielles non prises par l’assuré"],
+          ["Prestation d’assurance", "Somme versée au bénéficiaire après un sinistre"],
+          ["Réticence", "Fausse déclaration lors de la conclusion du contrat"],
+          ["Somme assurée", "Montant maximal versé par l’assureur"],
+        ],
+        expl: "La réticence a lieu au moment de signer le contrat. La faute grave a lieu au moment du sinistre.",
+      },
+      {
+        id: "v3", src: "d", type: "qcm",
+        q: "Lina paie CHF 25 chaque mois à sa compagnie d’assurance pour être couverte. Comment s’appelle ce montant ?",
+        options: ["La prime d’assurance", "La franchise", "La prestation d’assurance", "La somme assurée"],
+        answer: 0,
+        expl: "La prime est le montant payé régulièrement pour être couvert. La franchise se paie seulement en cas de sinistre.",
+      },
+      {
+        id: "v4", src: "d", type: "situation",
+        q: "Lisez la situation, puis répondez aux trois questions.",
+        scenario: "Marco a une assurance ménage chez Léman Assurances SA. On lui vole son vélo d’une valeur de CHF 900. Sa franchise est de CHF 200.",
+        parts: [
+          { q: "Qui est l’assureur ?", options: ["Léman Assurances SA", "Marco", "Le voleur"], answer: 0 },
+          { q: "Le vol du vélo est…", options: ["un sinistre", "une prime", "une réticence"], answer: 0 },
+          { q: "Combien l’assureur verse-t-il à Marco ?", options: ["CHF 700", "CHF 900", "CHF 200", "CHF 1’100"], answer: 0 },
+        ],
+        expl: "L’assureur est la compagnie. Marco paie lui-même la franchise de CHF 200, l’assureur verse donc CHF 900 moins CHF 200, soit CHF 700.",
+      },
+      {
+        id: "v5", src: "d", type: "vf",
+        q: "La franchise est le montant maximal que l’assureur verse en cas de sinistre.",
+        answer: false,
+        expl: "Faux. Le montant maximal versé est la somme assurée. La franchise est la part que l’assuré paie lui-même.",
+      },
+      {
+        id: "v6", src: "d", type: "qcm",
+        q: "En signant son contrat d’assurance voiture, Sara cache qu’elle a déjà eu trois accidents. Comment s’appelle cette fausse déclaration ?",
+        options: ["Une réticence", "Une faute grave", "Un sinistre", "Une franchise"],
+        answer: 0,
+        expl: "Une fausse déclaration au moment de conclure le contrat est une réticence. La faute grave concerne le comportement au moment du sinistre.",
+      },
+      {
+        id: "v7", src: "d", type: "qcm",
+        q: "Yan part deux semaines en vacances et laisse une fenêtre grande ouverte. Un voleur entre par cette fenêtre. L’assureur peut réduire sa prestation. Pourquoi ?",
+        options: ["Yan a commis une faute grave", "Yan a fait une réticence", "Yan n’a pas payé sa prime", "Un vol n’est pas un sinistre"],
+        answer: 0,
+        expl: "Yan n’a pas pris une précaution essentielle, fermer la fenêtre. C’est une faute grave. Une réticence est une fausse déclaration à la signature du contrat.",
+      },
+      {
+        id: "v8", src: "d", type: "trous",
+        q: "Complétez le texte avec les mots proposés.",
+        texte: "Le document qui présente les modalités du contrat est la {}. Les droits et les devoirs de l’assureur et de l’assuré figurent dans les {}.",
+        answers: ["police d’assurance", "conditions générales"],
+        bank: ["franchise", "prestations"],
+        expl: "La police est le contrat personnel de l’assuré. Les conditions générales (CGA) fixent les règles communes à tous les assurés.",
+      },
+      {
+        id: "v9", src: "d", type: "qcm",
+        q: "Paul a une assurance vie. À son décès, l’argent est versé à sa fille. Quel est le rôle de sa fille dans le contrat ?",
+        options: ["Elle est la bénéficiaire", "Elle est l’assurée", "Elle est l’assureur", "Elle paie la franchise"],
+        answer: 0,
+        expl: "Paul est l’assuré, car c’est sa vie qui est couverte. Sa fille reçoit la prestation, elle est donc la bénéficiaire.",
+      },
+      {
+        id: "v10", src: "d", type: "libre",
+        q: "Expliquez avec vos mots à quoi sert une assurance.",
+        modele: "Une assurance protège contre les conséquences financières d’un risque. L’assuré paie une prime. Si un sinistre arrive, l’assureur paie tout ou une partie des frais.",
+        criteres: ["Je parle de protection contre un risque ou un dommage", "Je cite la prime payée par l’assuré", "Je dis que l’assureur paie les frais en cas de sinistre"],
+        expl: "Une bonne réponse contient ces trois éléments, avec vos propres mots.",
+      },
+    ],
+  },
+  {
+    id: "dom",
+    label: "Thème 2",
+    titre: "Sociales ou privées, obligatoires ou facultatives",
+    resume: "Qui gère l’assurance et doit-on la conclure",
+    rappel: [
+      {
+        titre: "Les deux domaines de l’assurance",
+        items: [
+          ["Assurances sociales", "Elles sont gérées par l’État. Par exemple l’AVS, l’AI, l’assurance chômage (AC) et les allocations pour perte de gain (APG)."],
+          ["Assurances privées", "Elles sont gérées par des compagnies d’assurance privées. Par exemple la RC privée, l’assurance ménage, la casco ou l’assurance vie."],
+        ],
+      },
+      {
+        titre: "Obligatoires ou facultatives",
+        items: [
+          ["Obligatoires", "La loi impose de les avoir. Par exemple l’AVS et l’AI, l’assurance chômage, la LPP pour les salariés, l’assurance maladie (LAMal), l’assurance accidents (LAA) pour les salariés et la RC véhicule."],
+          ["Facultatives", "Chacun décide de les conclure ou non, mais la plupart sont utiles. Par exemple la RC privée, l’assurance ménage dans la plupart des cantons, la casco, la protection juridique et le 3e pilier."],
+          ["Attention", "Ce sont deux questions différentes. Une assurance privée peut être obligatoire, comme la RC véhicule."],
+        ],
+      },
+    ],
+    exercices: [
+      {
+        id: "d1", src: "d", type: "classer",
+        q: "Ces assurances sont-elles obligatoires ou facultatives en Suisse ?",
+        categories: ["Obligatoire", "Facultative"],
+        items: [["AVS", 0], ["Assurance maladie (LAMal)", 0], ["RC véhicule", 0], ["Assurance chômage", 0], ["RC privée", 1], ["Casco véhicule", 1], ["Protection juridique", 1], ["3e pilier", 1]],
+        expl: "Les assurances sociales, la LAMal et la RC véhicule sont obligatoires. La RC privée est fortement recommandée, mais pas obligatoire.",
+      },
+      {
+        id: "d2", src: "d", type: "classer",
+        q: "Ces assurances sont-elles sociales ou privées ?",
+        categories: ["Sociale", "Privée"],
+        items: [["AVS", 0], ["AI", 0], ["Assurance chômage (AC)", 0], ["APG", 0], ["RC privée", 1], ["Assurance ménage", 1], ["Casco véhicule", 1], ["Assurance vie", 1]],
+        expl: "Les assurances sociales sont gérées par l’État. Les autres sont proposées par des compagnies d’assurance privées.",
+      },
+      {
+        id: "d3", src: "d", type: "vf",
+        q: "En Suisse, l’assurance responsabilité civile privée est obligatoire.",
+        answer: false,
+        expl: "Faux. La RC privée n’est pas obligatoire, mais elle est fortement recommandée. La RC véhicule, elle, est obligatoire.",
+      },
+      {
+        id: "d4", src: "d", type: "qcm",
+        q: "Léo s’achète un scooter. Quelle assurance est obligatoire ?",
+        options: ["La RC véhicule", "La casco complète", "La casco partielle", "La protection juridique"],
+        answer: 0,
+        expl: "La RC véhicule est obligatoire pour tous les propriétaires de véhicules à moteur. La casco est facultative.",
+      },
+      {
+        id: "d5", src: "d", type: "qcm",
+        q: "Qui gère les assurances privées ?",
+        options: ["Des compagnies d’assurance privées", "L’État", "L’employeur de l’assuré", "La commune de domicile"],
+        answer: 0,
+        expl: "Les assurances privées sont proposées par des compagnies privées. Les assurances sociales sont gérées par l’État.",
+      },
+      {
+        id: "d6", src: "d", type: "situation",
+        q: "Lisez la situation, puis répondez aux deux questions.",
+        scenario: "Aïcha a 19 ans. Elle vit à Genève et commence son premier emploi d’employée de commerce.",
+        parts: [
+          { q: "L’assurance maladie (LAMal) est-elle obligatoire pour elle ?", options: ["Oui, car elle réside en Suisse", "Non, elle est facultative", "Seulement si son employeur le demande"], answer: 0 },
+          { q: "Doit-elle cotiser à l’AVS ?", options: ["Oui, car elle travaille", "Non, seulement à partir de 25 ans", "Seulement si elle le souhaite"], answer: 0 },
+        ],
+        expl: "La LAMal est obligatoire pour toute personne qui réside en Suisse. L’AVS est obligatoire pour toute personne qui travaille ou réside en Suisse.",
+      },
+      {
+        id: "d7", src: "d", type: "trous",
+        q: "Complétez le texte avec les mots proposés.",
+        texte: "Les assurances {} sont gérées par l’État. Les assurances {} sont gérées par des compagnies d’assurance.",
+        answers: ["sociales", "privées"],
+        bank: ["obligatoires", "facultatives"],
+        expl: "Sociale ou privée dit qui gère l’assurance. Obligatoire ou facultative dit si on doit la conclure.",
+      },
+      {
+        id: "d8", src: "d", type: "vf",
+        q: "Une assurance facultative peut quand même être très utile.",
+        answer: true,
+        expl: "Vrai. La RC privée ou l’assurance ménage ne sont pas obligatoires, mais elles évitent de payer seul des frais parfois très élevés.",
+      },
+      {
+        id: "d9", src: "d", type: "libre",
+        q: "Citez deux assurances obligatoires et deux assurances facultatives.",
+        modele: "Obligatoires, par exemple l’AVS, l’AI, la LAMal, l’assurance chômage ou la RC véhicule. Facultatives, par exemple la RC privée, l’assurance ménage, la casco ou la protection juridique.",
+        criteres: ["Mes deux assurances obligatoires sont justes", "Mes deux assurances facultatives sont justes"],
+        expl: "Vérifiez chaque nom dans le rappel si vous avez un doute.",
+      },
+    ],
+  },
+  {
+    id: "types",
+    label: "Thème 3",
+    titre: "Les trois types d’assurances",
+    resume: "Assurances de personnes, de patrimoine et de choses",
+    rappel: [
+      {
+        titre: "Que protège l’assurance ?",
+        items: [
+          ["Assurances de personnes", "Elles couvrent les personnes en cas de vieillesse, d’invalidité, de décès, d’accident ou de maladie. Par exemple l’AVS, la LPP, la LAMal ou l’assurance vie."],
+          ["Assurances de patrimoine", "Elles paient les dommages que l’assuré cause à d’autres personnes. Elles protègent ainsi sa fortune. Par exemple la RC privée, la RC véhicule ou la protection juridique."],
+          ["Assurances de choses", "Elles couvrent les objets de l’assuré en cas de casse, d’usure ou de vol. Par exemple l’assurance ménage ou la casco."],
+          ["Pour décider", "Ma santé ou mon revenu, c’est une assurance de personnes. Mes objets, c’est une assurance de choses. Un dommage que je cause à quelqu’un, c’est une assurance de patrimoine."],
+        ],
+      },
+    ],
+    exercices: [
+      {
+        id: "t1", src: "d", type: "classer",
+        q: "À quelle catégorie appartient chaque assurance ?",
+        categories: ["Personnes", "Patrimoine", "Choses"],
+        items: [["RC véhicule", 1], ["Maladie", 0], ["AVS", 0], ["Vie", 0], ["Chômage", 0], ["Ménage", 2], ["Casco véhicule", 2], ["RC entreprise", 1], ["Protection juridique", 1], ["Caisse de retraite", 0]],
+        expl: "Les assurances sociales et l’assurance vie couvrent des personnes. Les RC et la protection juridique protègent le patrimoine. Le ménage et la casco protègent des objets.",
+      },
+      {
+        id: "t2", src: "d", type: "qcm",
+        q: "Votre chien mord un voisin, qui doit aller chez le médecin. Quel type d’assurance paie les frais du voisin ?",
+        options: ["Une assurance de patrimoine", "Une assurance de choses", "Une assurance de personnes", "Aucune, c’est toujours au voisin de payer"],
+        answer: 0,
+        expl: "Vous causez un dommage à quelqu’un d’autre. C’est la RC privée, une assurance de patrimoine, qui paie.",
+      },
+      {
+        id: "t3", src: "d", type: "qcm",
+        q: "Nina veut faire réparer sa propre voiture abîmée par la grêle. Quel type d’assurance la couvre ?",
+        options: ["Une assurance de choses", "Une assurance de patrimoine", "Une assurance de personnes", "Une assurance sociale"],
+        answer: 0,
+        expl: "Il s’agit d’un objet qui appartient à Nina. La casco est une assurance de choses.",
+      },
+      {
+        id: "t4", src: "d", type: "vf",
+        q: "L’AVS est une assurance de choses.",
+        answer: false,
+        expl: "Faux. L’AVS couvre les personnes en cas de vieillesse ou de décès. C’est une assurance de personnes.",
+      },
+      {
+        id: "t5", src: "d", type: "classer",
+        q: "Quel type d’assurance intervient dans chaque situation ?",
+        categories: ["Personnes", "Patrimoine", "Choses"],
+        items: [["Vous cassez le téléphone d’un ami", 1], ["On vous vole votre ordinateur", 2], ["Vous êtes malade et allez chez le médecin", 0], ["Vous prenez votre retraite", 0], ["Un dégât d’eau abîme votre canapé", 2], ["Votre fils raye une voiture garée", 1]],
+        expl: "Posez-vous toujours la même question. Qui ou quoi est touché, moi, mes objets, ou quelqu’un d’autre à cause de moi ?",
+      },
+      {
+        id: "t6", src: "d", type: "vf",
+        q: "L’assurance ménage RC combine une assurance de choses et une assurance de patrimoine.",
+        answer: true,
+        expl: "Vrai. La partie ménage protège vos objets, la partie RC privée paie les dommages que vous causez à d’autres.",
+      },
+      {
+        id: "t7", src: "d", type: "assoc",
+        q: "Associez chaque type d’assurance à ce qu’il protège.",
+        pairs: [
+          ["Assurance de personnes", "La santé et le revenu de l’assuré"],
+          ["Assurance de patrimoine", "La fortune de l’assuré qui cause un dommage"],
+          ["Assurance de choses", "Les objets de l’assuré"],
+        ],
+        expl: "Ce classement dépend de ce qui est protégé, pas de qui gère l’assurance.",
+      },
+      {
+        id: "t8", src: "d", type: "qcm",
+        q: "Quelle assurance est une assurance de patrimoine ?",
+        options: ["La RC privée", "L’assurance ménage", "L’assurance maladie", "La casco véhicule"],
+        answer: 0,
+        expl: "La RC privée paie les dommages causés à d’autres. Le ménage et la casco protègent vos objets, la LAMal votre santé.",
+      },
+      {
+        id: "t9", src: "d", type: "libre",
+        q: "Expliquez la différence entre une assurance de choses et une assurance de patrimoine. Donnez un exemple pour chacune.",
+        modele: "L’assurance de choses protège les objets de l’assuré, par exemple l’assurance ménage en cas de vol. L’assurance de patrimoine paie les dommages que l’assuré cause à d’autres, par exemple la RC privée quand je casse le téléphone d’un ami.",
+        criteres: ["Choses, je parle des objets de l’assuré", "Patrimoine, je parle des dommages causés à d’autres", "Mes deux exemples sont justes"],
+        expl: "Le mot clé de l’assurance de patrimoine est autrui, c’est-à-dire les autres personnes.",
+      },
+    ],
+  },
+  {
+    id: "piliers",
+    label: "Thème 4",
+    titre: "Le système des trois piliers",
+    resume: "AVS, AI, LPP et 3e pilier, qui est assuré, qui cotise, que reçoit-on",
+    rappel: [
+      {
+        titre: "Les trois piliers en un tableau",
+        table: {
+          head: ["", "1er pilier", "2e pilier", "3e pilier"],
+          rows: [
+            ["Prévoyance", "Étatique", "Professionnelle", "Individuelle"],
+            ["Obligatoire ?", "Oui", "Oui pour les salariés", "Non, facultative"],
+            ["Assurances", "AVS, AI, PC", "LPP (caisse de pension)", "3a et 3b"],
+            ["But", "Couvrir les besoins vitaux", "Avec le 1er, maintenir le niveau de vie habituel", "Compléter les deux premiers piliers"],
+          ],
+        },
+      },
+      {
+        titre: "Le 1er pilier",
+        items: [
+          ["AVS", "Assurance vieillesse et survivants. Elle couvre les personnes en cas de vieillesse ou de décès. Elle verse des rentes vieillesse et des rentes de survivants, par exemple aux orphelins."],
+          ["AI", "Assurance invalidité. Elle verse des rentes invalidité et finance des mesures de réadaptation."],
+          ["Qui est assuré ?", "Toute personne qui travaille ou réside en Suisse."],
+          ["Cotisations", "Un pourcentage du salaire brut, chaque mois. Le montant est réparti entre l’employé et l’employeur."],
+          ["PC", "Les prestations complémentaires aident les personnes dont les rentes ne suffisent pas pour vivre."],
+        ],
+      },
+      {
+        titre: "Le 2e et le 3e pilier",
+        items: [
+          ["LPP", "Loi sur la prévoyance professionnelle. Elle couvre en cas de vieillesse, de décès ou d’invalidité et verse des rentes."],
+          ["Qui est assuré ?", "Les salariés qui gagnent plus qu’un salaire minimum fixé par la loi. En 2026, ce seuil est de CHF 22’680 par an (OFAS). Ce chiffre change, il n’est pas à apprendre."],
+          ["Cotisations LPP", "Un pourcentage du salaire, réparti entre l’employé et l’employeur."],
+          ["3e pilier", "Prévoyance individuelle et entièrement facultative, souvent par versements mensuels. Le 3a est la prévoyance liée, le 3b la prévoyance libre."],
+        ],
+      },
+    ],
+    exercices: [
+      {
+        id: "p1", src: "d", type: "assoc",
+        q: "Que signifient ces abréviations ?",
+        pairs: [
+          ["AVS", "Assurance vieillesse et survivants"],
+          ["AI", "Assurance invalidité"],
+          ["LPP", "Loi sur la prévoyance professionnelle"],
+          ["APG", "Allocations pour perte de gain"],
+          ["AC", "Assurance chômage"],
+        ],
+        expl: "Connaître le nom complet aide à retrouver le risque couvert, la vieillesse pour l’AVS, l’invalidité pour l’AI.",
+      },
+      {
+        id: "p2", src: "d", type: "classer",
+        q: "À quel pilier appartient chaque élément ?",
+        categories: ["1er pilier", "2e pilier", "3e pilier"],
+        items: [["AVS", 0], ["AI", 0], ["Prestations complémentaires (PC)", 0], ["LPP", 1], ["Caisse de pension", 1], ["Prévoyance liée 3a", 2], ["Prévoyance libre 3b", 2]],
+        expl: "Le 1er pilier est étatique, le 2e professionnel et le 3e individuel.",
+      },
+      {
+        id: "p3", src: "d", type: "qcm",
+        q: "Quel pilier a pour but, avec le 1er pilier, de maintenir le niveau de vie habituel à la retraite ?",
+        options: ["Le 2e pilier", "Le 1er pilier seul", "Le 3e pilier", "Aucun pilier"],
+        answer: 0,
+        expl: "Le 1er pilier couvre les besoins vitaux. Avec le 2e pilier, il doit permettre de garder son niveau de vie. Le 3e pilier complète.",
+      },
+      {
+        id: "p4", src: "d", type: "vf",
+        q: "Le 3e pilier est obligatoire pour tous les salariés.",
+        answer: false,
+        expl: "Faux. Le 3e pilier est une prévoyance individuelle et entièrement facultative.",
+      },
+      {
+        id: "p5", src: "d", type: "qcm",
+        q: "Qui paie les cotisations AVS d’un employé ?",
+        options: ["L’employé et l’employeur ensemble", "L’employé seul", "L’employeur seul", "L’État seul"],
+        answer: 0,
+        expl: "Les cotisations AVS sont un pourcentage du salaire, réparti entre l’employé et l’employeur.",
+      },
+      {
+        id: "p6", src: "d", type: "situation",
+        q: "Lisez la situation, puis répondez aux trois questions.",
+        scenario: "Kevin a 27 ans. Il travaille à plein temps comme assistant de bureau et gagne CHF 4’800 par mois.",
+        parts: [
+          { q: "Est-il assuré à l’AVS ?", options: ["Oui", "Non"], answer: 0 },
+          { q: "Est-il assuré à la LPP ?", options: ["Oui, il est salarié et gagne plus que le salaire minimum LPP", "Non, la LPP est facultative", "Non, seulement à partir de 50 ans"], answer: 0 },
+          { q: "Doit-il avoir un 3e pilier ?", options: ["Non, c’est facultatif", "Oui, c’est obligatoire dès 25 ans", "Oui, si son employeur le demande"], answer: 0 },
+        ],
+        expl: "Kevin travaille en Suisse, il est donc à l’AVS. Son salaire annuel dépasse largement le minimum LPP. Le 3e pilier reste son choix.",
+      },
+      {
+        id: "p7", src: "d", type: "qcm",
+        q: "L’AVS verse chaque mois de l’argent aux retraités. Comment appelle-t-on ces montants ?",
+        options: ["Des rentes", "Des primes", "Des franchises", "Des cotisations"],
+        answer: 0,
+        expl: "Les retraités reçoivent des rentes. Les cotisations et les primes sont payées par les assurés.",
+      },
+      {
+        id: "p8", src: "d", type: "qcm",
+        q: "Après un grave accident, Inès ne pourra plus jamais travailler. Quelle assurance du 1er pilier lui verse une rente ?",
+        options: ["L’AI", "L’AVS", "L’assurance chômage", "Les APG"],
+        answer: 0,
+        expl: "L’AI couvre l’invalidité. L’AVS couvre la vieillesse et le décès, l’AC le chômage.",
+      },
+      {
+        id: "p9", src: "d", type: "qcm",
+        q: "Le père de Tom, 12 ans, est décédé. Tom reçoit une rente d’orphelin. Quelle assurance la verse ?",
+        options: ["L’AVS", "L’AI", "L’assurance maladie", "L’assurance chômage"],
+        answer: 0,
+        expl: "Le S de AVS signifie survivants. L’AVS verse des rentes aux veuves, aux veufs et aux orphelins.",
+      },
+      {
+        id: "p10", src: "d", type: "libre",
+        q: "Votre amie vit en France. Expliquez-lui en trois phrases le système suisse des trois piliers.",
+        modele: "Le 1er pilier, l’AVS et l’AI, est géré par l’État et obligatoire pour tous. Le 2e pilier, la LPP, est la prévoyance professionnelle obligatoire pour les salariés. Le 3e pilier est une épargne individuelle et facultative qui complète les deux autres.",
+        criteres: ["Je cite l’AVS ou l’AI pour le 1er pilier", "Je cite la LPP ou la caisse de pension pour le 2e pilier", "Je dis que le 3e pilier est facultatif"],
+        expl: "Le tableau du rappel résume ces trois phrases.",
+      },
+    ],
+  },
+  {
+    id: "autres",
+    label: "Thème 5",
+    titre: "Les autres assurances de personnes",
+    resume: "Assurance maladie, chômage, perte de gain et accidents",
+    rappel: [
+      {
+        titre: "Quatre assurances à connaître",
+        items: [
+          ["LAMal", "Loi sur l’assurance maladie. Obligatoire pour toute personne qui réside en Suisse. Elle participe aux frais de maladie, par exemple les médicaments, l’hôpital ou les soins à domicile."],
+          ["Primes LAMal", "L’assuré paie des primes chaque mois. Elles dépendent de la franchise choisie. Plus la franchise est élevée, plus la prime est basse."],
+          ["AC", "Assurance chômage. Elle verse des indemnités en cas de chômage ou de réduction du temps de travail."],
+          ["APG", "Allocations pour perte de gain. Elles compensent la perte de salaire pendant le service militaire et pendant le congé maternité."],
+          ["LAA", "Loi sur l’assurance accidents. Elle couvre les accidents professionnels (AAP), au travail, et les accidents non professionnels (ANP), pendant les loisirs."],
+          ["Sur la fiche de salaire", "L’AVS, l’AI, les APG, l’AC et la LPP sont déduites du salaire. Les primes LAMal ne sont pas sur la fiche de salaire, l’assuré les paie lui-même."],
+        ],
+      },
+    ],
+    exercices: [
+      {
+        id: "a1", src: "d", type: "qcm",
+        q: "Quelle assurance compense la perte de salaire pendant le service militaire ?",
+        options: ["Les APG", "L’assurance chômage", "L’AI", "La LAA"],
+        answer: 0,
+        expl: "Les allocations pour perte de gain remplacent une partie du salaire pendant le service. L’AC intervient en cas de chômage.",
+      },
+      {
+        id: "a2", src: "d", type: "qcm",
+        q: "Lucie perd son emploi. Quelle assurance lui verse des indemnités ?",
+        options: ["L’assurance chômage", "Les APG", "L’AI", "L’AVS"],
+        answer: 0,
+        expl: "L’AC verse des indemnités en cas de chômage. Les APG concernent le service militaire et la maternité.",
+      },
+      {
+        id: "a3", src: "d", type: "qcm",
+        q: "Pendant son congé maternité, Jana reçoit une allocation qui remplace une partie de son salaire. Quelle assurance la verse ?",
+        options: ["Les APG", "L’assurance chômage", "L’assurance maladie", "L’AVS"],
+        answer: 0,
+        expl: "Les APG interviennent aussi pendant le congé maternité, pas seulement pour le service militaire.",
+      },
+      {
+        id: "a4", src: "d", type: "vf",
+        q: "Si je choisis une franchise LAMal plus élevée, ma prime mensuelle baisse.",
+        answer: true,
+        expl: "Vrai. Je paie une prime plus basse, mais je paierai moi-même une plus grande part des frais si je suis malade.",
+      },
+      {
+        id: "a5", src: "d", type: "classer",
+        q: "S’agit-il d’un accident professionnel (AAP) ou non professionnel (ANP) ?",
+        categories: ["Professionnel", "Non professionnel"],
+        items: [["Un employé se coupe avec un cutter au bureau", 0], ["Une employée se casse la jambe au ski le samedi", 1], ["Un apprenti glisse dans l’escalier de l’entreprise", 0], ["Une employée se blesse en jouant au foot avec des amis", 1]],
+        expl: "Au travail, c’est un accident professionnel. Pendant les loisirs, c’est un accident non professionnel. La LAA couvre les deux.",
+      },
+      {
+        id: "a6", src: "d", type: "qcm",
+        q: "Ahmed a la grippe et achète des médicaments sur ordonnance. Quelle assurance participe aux frais ?",
+        options: ["L’assurance maladie (LAMal)", "L’assurance accidents (LAA)", "L’AI", "Les APG"],
+        answer: 0,
+        expl: "La grippe est une maladie, pas un accident. C’est donc la LAMal qui participe aux frais.",
+      },
+      {
+        id: "a7", src: "d", type: "vf",
+        q: "L’assurance maladie (LAMal) est obligatoire pour toute personne qui réside en Suisse.",
+        answer: true,
+        expl: "Vrai. Chaque personne qui réside en Suisse doit avoir une assurance maladie de base.",
+      },
+      {
+        id: "a8", src: "d", type: "classer",
+        q: "Ces assurances apparaissent-elles obligatoirement sur la fiche de salaire d’un assistant de bureau de 27 ans ?",
+        categories: ["Sur la fiche de salaire", "Pas sur la fiche de salaire"],
+        items: [["Assurance chômage", 0], ["LPP", 0], ["AVS", 0], ["Assurance vie", 1], ["Assurance maladie", 1]],
+        expl: "L’AC, la LPP et l’AVS sont déduites du salaire, et l’employeur cotise aussi. L’assurance vie est facultative et la LAMal est payée par l’assuré lui-même.",
+      },
+      {
+        id: "a9", src: "d", type: "classer",
+        q: "À quel pilier se rattache chaque assurance ?",
+        categories: ["1er pilier", "2e pilier", "3e pilier", "Autre"],
+        items: [["Assurance chômage", 3], ["Assurance vie", 2], ["LPP", 1], ["AVS", 0], ["Assurance maladie", 3]],
+        expl: "L’AC et la LAMal sont des assurances sociales, mais elles ne font pas partie des trois piliers de la prévoyance.",
+      },
+      {
+        id: "a10", src: "d", type: "qcm",
+        q: "Une entreprise manque de commandes et réduit le temps de travail de ses employés pendant trois mois. Quelle assurance intervient ?",
+        options: ["L’assurance chômage", "Les APG", "L’AI", "La LAA"],
+        answer: 0,
+        expl: "L’AC verse des indemnités en cas de chômage, mais aussi en cas de réduction du temps de travail.",
+      },
+    ],
+  },
+  {
+    id: "patri",
+    label: "Thème 6",
+    titre: "Les assurances de patrimoine",
+    resume: "RC privée, RC véhicule, RC entreprise et protection juridique",
+    rappel: [
+      {
+        titre: "Le principe",
+        items: [
+          ["Patrimoine", "La fortune de l’assuré."],
+          ["But", "Payer les frais des dommages que l’assuré cause à d’autres, pour protéger sa fortune."],
+          ["Base légale, CO art. 41", "« Celui qui cause, d’une manière illicite, un dommage à autrui, soit intentionnellement, soit par négligence ou imprudence, est tenu de le réparer. »"],
+        ],
+      },
+      {
+        titre: "Les quatre assurances",
+        items: [
+          ["RC privée", "Dommages causés à d’autres dans la vie privée, en dehors du travail. Pas obligatoire, mais fortement recommandée. Prime annuelle."],
+          ["Rôles couverts par la RC privée", "Privé, pour toutes les activités privées. Chef de famille, pour les dommages causés par les enfants. Détenteur d’animaux. Locataire, pour les dommages à l’appartement loué."],
+          ["RC véhicule", "Dommages causés à d’autres avec un véhicule. Obligatoire pour tous les propriétaires de véhicules à moteur."],
+          ["RC entreprise", "Dommages causés à des tiers dans le cadre professionnel, par l’entreprise ou ses collaborateurs. Obligatoire pour certaines professions, comme les médecins ou les architectes."],
+          ["Protection juridique", "Aide en cas de problème juridique, avec des renseignements, un avocat et la prise en charge des frais de justice. Pas obligatoire."],
+        ],
+      },
+    ],
+    exercices: [
+      {
+        id: "pa1", src: "d", type: "classer",
+        q: "Quelle assurance de patrimoine est utile dans chaque situation ?",
+        categories: ["RC privée", "RC véhicule", "RC entreprise", "Protection juridique"],
+        items: [
+          ["Une entreprise de produits chimiques pollue le Rhône", 2],
+          ["En jouant, vous cassez le smartphone neuf d’un camarade", 0],
+          ["Un serveur brûle un client en lui servant son café", 2],
+          ["Alban est en procès et doit payer CHF 4’500 de frais", 3],
+          ["Thomas, l’enfant de Joana, fait tomber une dame dans le bus", 0],
+          ["En scooter, Martina renverse un piéton", 1],
+          ["Un mécanicien abîme le moteur de la voiture d’un client", 2],
+        ],
+        expl: "Au travail, c’est la RC entreprise. Avec un véhicule, la RC véhicule. Dans la vie privée, la RC privée. Pour un procès, la protection juridique.",
+      },
+      {
+        id: "pa2", src: "d", type: "qcm",
+        q: "Pour un assuré, que signifie le mot « patrimoine » ?",
+        options: ["Sa fortune", "Ses objets", "Sa santé", "Son salaire du mois"],
+        answer: 0,
+        expl: "Le patrimoine est la fortune de l’assuré. Les objets sont couverts par les assurances de choses.",
+      },
+      {
+        id: "pa3", src: "d", type: "qcm",
+        q: "Le fils de Joana, 8 ans, casse la vitre du voisin avec son ballon. Quelle assurance de Joana paie la vitre ?",
+        options: ["La RC privée", "L’assurance ménage", "La RC entreprise", "La protection juridique"],
+        answer: 0,
+        expl: "La RC privée couvre Joana comme cheffe de famille, pour les dommages causés par ses enfants. L’assurance ménage protège seulement ses propres objets.",
+      },
+      {
+        id: "pa4", src: "d", type: "qcm",
+        q: "En quittant son appartement loué, Mehdi a abîmé le parquet. Pour quel rôle la RC privée le couvre-t-elle ?",
+        options: ["Locataire", "Chef de famille", "Détenteur d’animaux", "Propriétaire de véhicule"],
+        answer: 0,
+        expl: "La RC privée couvre l’assuré comme locataire pour les dommages causés à l’appartement loué.",
+      },
+      {
+        id: "pa5", src: "d", type: "vf",
+        q: "La RC véhicule paie la réparation de ma propre voiture après un accident que j’ai causé.",
+        answer: false,
+        expl: "Faux. La RC véhicule paie les dommages causés aux autres. Pour sa propre voiture, il faut une casco complète.",
+      },
+      {
+        id: "pa6", src: "d", type: "vf",
+        q: "La RC entreprise est obligatoire pour certaines professions, comme les médecins.",
+        answer: true,
+        expl: "Vrai. Elle est obligatoire pour certaines professions et vivement recommandée pour toutes les entreprises.",
+      },
+      {
+        id: "pa7", src: "d", type: "qcm",
+        q: "Sofia conteste son licenciement devant le tribunal et doit payer un avocat. Quelle assurance l’aide ?",
+        options: ["La protection juridique", "La RC privée", "La RC entreprise", "L’assurance chômage"],
+        answer: 0,
+        expl: "La protection juridique prend en charge les renseignements, l’avocat et les frais de justice.",
+      },
+      {
+        id: "pa8", src: "d", type: "trous",
+        q: "Complétez l’article 41 du Code des obligations.",
+        texte: "Celui qui cause, d’une manière illicite, un {} à autrui, soit intentionnellement, soit par négligence ou imprudence, est tenu de le {}.",
+        answers: ["dommage", "réparer"],
+        bank: ["sinistre", "déclarer"],
+        expl: "Celui qui cause un dommage doit le réparer. L’assurance de patrimoine paie à sa place.",
+      },
+      {
+        id: "pa9", src: "d", type: "qcm",
+        q: "Le chat de Lisa griffe gravement l’enfant d’une voisine. Pour quel rôle la RC privée de Lisa la couvre-t-elle ?",
+        options: ["Détentrice d’animaux", "Cheffe de famille", "Locataire", "Personne privée au travail"],
+        answer: 0,
+        expl: "Les dommages causés par un animal sont couverts au titre de détenteur d’animaux.",
+      },
+      {
+        id: "pa10", src: "d", type: "libre",
+        q: "Décrivez une situation où la RC privée paie. Expliquez pourquoi c’est elle qui intervient.",
+        modele: "Chez un ami, je renverse mon verre sur son ordinateur portable, qui ne fonctionne plus. Ma RC privée paie, car j’ai causé un dommage à une autre personne dans ma vie privée.",
+        criteres: ["Dans ma situation, quelqu’un d’autre subit le dommage", "Le dommage a lieu dans la vie privée, pas au travail ni avec un véhicule", "J’explique pourquoi c’est la RC privée"],
+        expl: "La RC privée ne paie jamais vos propres objets. Elle paie ce que vous abîmez chez les autres.",
+      },
+    ],
+  },
+  {
+    id: "choses",
+    label: "Thème 7",
+    titre: "Les assurances de choses",
+    resume: "L’assurance ménage et la casco véhicule",
+    rappel: [
+      {
+        titre: "L’assurance ménage",
+        items: [
+          ["But des assurances de choses", "Couvrir les pertes financières dues à la casse, à l’usure ou au vol des objets de l’assuré."],
+          ["Assurance ménage", "Elle protège les biens du ménage, par exemple les meubles, les habits ou les appareils. Non obligatoire dans la plupart des cantons, mais vivement recommandée."],
+          ["Prime", "Elle dépend de la valeur des biens assurés."],
+          ["Remboursement", "À la valeur à neuf, c’est-à-dire le prix du bien neuf."],
+          ["Cinq risques couverts", "Incendie, dégâts d’eau, évènements naturels, vol et bris de glace."],
+          ["Ménage RC", "L’assurance ménage est souvent combinée avec la RC privée. On parle alors d’assurance ménage RC."],
+        ],
+      },
+      {
+        titre: "La casco véhicule",
+        items: [
+          ["But", "Protéger son propre véhicule contre les dommages. Non obligatoire, mais vivement recommandée."],
+          ["Prime", "Elle dépend de la valeur du véhicule."],
+          ["Casco partielle", "Elle couvre les dommages au véhicule dont l’assuré n’est pas responsable, par exemple la grêle, le vol ou un bris de glace."],
+          ["Casco complète", "Elle couvre aussi les dommages causés par un accident provoqué par l’assuré lui-même."],
+          ["Ne pas confondre", "La RC véhicule paie les dommages causés aux autres. La casco paie les dommages à son propre véhicule."],
+        ],
+      },
+    ],
+    exercices: [
+      {
+        id: "c1", src: "d", type: "classer",
+        q: "L’assurance ménage couvre-t-elle ces dommages ?",
+        categories: ["Couvert par le ménage", "Pas couvert par le ménage"],
+        items: [["Un incendie détruit vos meubles", 0], ["Un tuyau qui fuit abîme votre tapis", 0], ["La grêle casse votre fenêtre", 0], ["On vous vole votre vélo dans la cave", 0], ["Vous cassez le téléphone d’un ami", 1], ["Vous rayez votre propre voiture", 1]],
+        expl: "Le ménage protège vos propres objets contre cinq risques. Le téléphone d’un ami relève de la RC privée, votre voiture de la casco.",
+      },
+      {
+        id: "c2", src: "d", type: "situation",
+        q: "Lisez la situation, puis répondez aux deux questions.",
+        scenario: "À l’achat de votre scooter, vous avez pris une casco partielle. Lundi, vous faites une mauvaise manœuvre et rayez votre scooter contre un mur.",
+        parts: [
+          { q: "Êtes-vous couvert par votre casco partielle ?", options: ["Non, car vous êtes seul responsable", "Oui, la casco couvre tous les dommages", "Oui, car c’est un accident"], answer: 0 },
+          { q: "Quelle assurance aurait été nécessaire ?", options: ["Une casco complète", "Une RC véhicule", "Une assurance ménage", "Une RC privée"], answer: 0 },
+        ],
+        expl: "La casco partielle couvre seulement les dommages dont l’assuré n’est pas responsable. Pour un dommage qu’on cause soi-même, il faut une casco complète.",
+      },
+      {
+        id: "c3", src: "d", type: "qcm",
+        q: "Léo achète un scooter et veut être le mieux couvert possible. Que doit-il conclure ?",
+        options: ["Une RC véhicule et une casco complète", "Une casco complète seule", "Une RC privée et une assurance ménage", "Une RC véhicule seule"],
+        answer: 0,
+        expl: "La RC véhicule est obligatoire et paie les dommages aux autres. La casco complète protège en plus son propre scooter.",
+      },
+      {
+        id: "c4", src: "d", type: "qcm",
+        q: "La grêle abîme la voiture garée de Nina. Elle a une casco partielle. Est-elle couverte ?",
+        options: ["Oui, car elle n’est pas responsable du dommage", "Non, il faut une casco complète", "Non, c’est sa RC véhicule qui paie", "Non, la grêle n’est jamais couverte"],
+        answer: 0,
+        expl: "Nina n’a pas causé le dommage. La casco partielle la couvre.",
+      },
+      {
+        id: "c5", src: "d", type: "vf",
+        q: "L’assurance ménage rembourse les objets endommagés à leur valeur à neuf.",
+        answer: true,
+        expl: "Vrai. Elle rembourse le prix d’un bien neuf, pas le prix d’occasion.",
+      },
+      {
+        id: "c6", src: "d", type: "qcm",
+        q: "De quoi dépend la prime de l’assurance ménage ?",
+        options: ["De la valeur des biens assurés", "Du salaire de l’assuré", "De l’âge de l’assuré", "De la franchise LAMal"],
+        answer: 0,
+        expl: "Plus les biens assurés ont de valeur, plus la prime est élevée.",
+      },
+      {
+        id: "c7", src: "d", type: "situation",
+        q: "Lisez la situation, puis répondez aux deux questions.",
+        scenario: "Martina recule avec sa voiture et heurte la voiture de son voisin. Les deux voitures sont abîmées. Martina a une RC véhicule et une casco complète.",
+        parts: [
+          { q: "Quelle assurance paie la voiture du voisin ?", options: ["La RC véhicule de Martina", "La casco complète de Martina", "L’assurance ménage du voisin"], answer: 0 },
+          { q: "Quelle assurance paie la voiture de Martina ?", options: ["Sa casco complète", "Sa RC véhicule", "Sa RC privée"], answer: 0 },
+        ],
+        expl: "La RC véhicule paie les dommages aux autres, c’est une assurance de patrimoine. La casco paie son propre véhicule, c’est une assurance de choses.",
+      },
+      {
+        id: "c8", src: "d", type: "trous",
+        q: "Complétez le texte avec les mots proposés.",
+        texte: "L’assurance ménage est souvent combinée avec l’assurance {}. On parle alors d’assurance {}.",
+        answers: ["RC privée", "ménage RC"],
+        bank: ["casco", "protection juridique"],
+        expl: "La combinaison ménage RC protège à la fois vos objets et votre fortune quand vous causez un dommage.",
+      },
+      {
+        id: "c9", src: "d", type: "qcm",
+        q: "Un tuyau éclate et inonde l’appartement de Paul. Son canapé est fichu. Quelle assurance de Paul paie le canapé ?",
+        options: ["L’assurance ménage", "La RC privée", "La casco", "La protection juridique"],
+        answer: 0,
+        expl: "Les dégâts d’eau font partie des cinq risques couverts par l’assurance ménage.",
+      },
+      {
+        id: "c10", src: "d", type: "libre",
+        q: "Expliquez la différence entre une RC véhicule et une casco véhicule.",
+        modele: "La RC véhicule paie les dommages causés aux autres lors d’un accident, c’est une assurance de patrimoine. La casco paie les dommages à son propre véhicule, c’est une assurance de choses.",
+        criteres: ["RC véhicule, je parle des dommages causés aux autres", "Casco, je parle des dommages à son propre véhicule", "Je cite le type d’assurance de chacune"],
+        expl: "Cette question tombe souvent en évaluation. Retenez la paire autres et propre véhicule.",
+      },
+    ],
+  },
+  {
+    id: "confusions",
+    label: "Série finale",
+    titre: "Les notions faciles à confondre",
+    resume: "Une série mélangée sur les paires qui posent le plus de problèmes",
+    final: true,
+    rappel: [
+      {
+        titre: "Les paires à distinguer",
+        items: [
+          ["Prime ou franchise", "La prime se paie toujours, régulièrement. La franchise se paie seulement en cas de sinistre."],
+          ["Assureur ou assuré", "L’assureur est la compagnie. L’assuré est la personne couverte."],
+          ["Réticence ou faute grave", "La réticence, c’est mentir à la signature. La faute grave, c’est être imprudent au moment du sinistre."],
+          ["Sociale ou obligatoire", "Sociale dit qui gère l’assurance. Obligatoire dit si on doit la conclure."],
+          ["AC, APG ou AI", "Chômage, l’AC. Service militaire ou maternité, les APG. Invalidité, l’AI."],
+          ["RC véhicule ou casco", "Les autres, la RC véhicule. Mon propre véhicule, la casco."],
+          ["Ménage ou RC privée", "Mes objets, le ménage. Les objets des autres, la RC privée."],
+          ["Casco partielle ou complète", "Pas ma faute, la partielle suffit. Ma faute, il faut la complète."],
+        ],
+      },
+    ],
+    exercices: [
+      {
+        id: "x1", src: "d", type: "qcm",
+        q: "À chaque sinistre, Emma paie elle-même les premiers CHF 300 des frais. Comment s’appelle ce montant ?",
+        options: ["La franchise", "La prime", "La somme assurée", "La prestation"],
+        answer: 0,
+        expl: "La part payée par l’assuré à chaque sinistre est la franchise. La prime se paie chaque mois ou chaque année, même sans sinistre.",
+      },
+      {
+        id: "x2", src: "d", type: "classer",
+        q: "Quelle assurance paie dans chaque situation ?",
+        categories: ["RC véhicule", "Casco"],
+        items: [["Vous abîmez la voiture d’un autre conducteur", 0], ["On vole votre voiture", 1], ["Vous blessez un cycliste en voiture", 0], ["La grêle abîme votre voiture", 1]],
+        expl: "Les dommages aux autres, c’est la RC véhicule. Les dommages à votre véhicule, c’est la casco.",
+      },
+      {
+        id: "x3", src: "d", type: "qcm",
+        q: "Dans le contrat d’assurance ménage de Marco, qui est l’assuré ?",
+        options: ["Marco, dont les biens sont couverts", "La compagnie qui verse les prestations", "Le vendeur de ses meubles", "La personne qui lui loue l’appartement"],
+        answer: 0,
+        expl: "L’assuré est la personne couverte. La compagnie est l’assureur.",
+      },
+      {
+        id: "x4", src: "d", type: "classer",
+        q: "Quelle assurance verse de l’argent dans chaque situation ?",
+        categories: ["AC", "APG", "AI"],
+        items: [["Luca fait son école de recrues", 1], ["Sara est licenciée et cherche un emploi", 0], ["Après une maladie grave, Jo ne peut plus travailler", 2], ["Mila est en congé maternité", 1]],
+        expl: "Chômage, l’AC. Service militaire et maternité, les APG. Invalidité, l’AI.",
+      },
+      {
+        id: "x5", src: "d", type: "qcm",
+        q: "Mia verse chaque mois CHF 200 sur un compte de prévoyance 3a à sa banque. De quel pilier s’agit-il ?",
+        options: ["Du 3e pilier", "Du 2e pilier", "Du 1er pilier", "D’aucun pilier"],
+        answer: 0,
+        expl: "La prévoyance 3a est individuelle et facultative, c’est le 3e pilier.",
+      },
+      {
+        id: "x6", src: "d", type: "classer",
+        q: "L’assurance ménage ou la RC privée ?",
+        categories: ["Assurance ménage", "RC privée"],
+        items: [["On vous vole votre vélo dans la cave", 0], ["Vous renversez du vin sur le canapé d’un ami", 1], ["Un incendie détruit vos meubles", 0], ["Votre chien mord un passant", 1]],
+        expl: "Vos propres objets, c’est le ménage. Ce que vous causez aux autres, c’est la RC privée.",
+      },
+      {
+        id: "x7", src: "d", type: "vf",
+        q: "La casco partielle couvre les dommages que l’assuré cause lui-même à son véhicule.",
+        answer: false,
+        expl: "Faux. Pour les dommages causés par l’assuré lui-même, il faut une casco complète.",
+      },
+      {
+        id: "x8", src: "d", type: "qcm",
+        q: "Comment décrire la RC véhicule ?",
+        options: ["Privée et obligatoire", "Sociale et obligatoire", "Privée et facultative", "Sociale et facultative"],
+        answer: 0,
+        expl: "La RC véhicule est proposée par des compagnies privées, mais la loi l’impose à tous les propriétaires de véhicules à moteur.",
+      },
+      {
+        id: "x9", src: "d", type: "qcm",
+        q: "Ana travaille à plein temps. Elle se casse le bras au ski un dimanche. Quelle assurance paie ses frais médicaux ?",
+        options: ["L’assurance accidents (LAA)", "L’assurance maladie (LAMal)", "L’AI", "Les APG"],
+        answer: 0,
+        expl: "C’est un accident, pas une maladie. La LAA couvre aussi les accidents non professionnels, pendant les loisirs.",
+      },
+      {
+        id: "x10", src: "d", type: "qcm",
+        q: "Noé laisse les clés sur sa voiture ouverte et on la lui vole. Qu’est-ce que l’assureur peut lui reprocher ?",
+        options: ["Une faute grave", "Une réticence", "Une franchise", "Un sinistre"],
+        answer: 0,
+        expl: "Noé n’a pas pris une précaution essentielle au moment du sinistre, c’est une faute grave. La réticence concerne une fausse déclaration à la signature.",
+      },
+    ],
+  },
+  {
+    id: "plus",
+    label: "Pour aller plus loin",
+    titre: "Pour aller plus loin",
+    resume: "Quelques précisions utiles dans la vie professionnelle. Ces questions ne font pas partie de l’évaluation.",
+    plus: true,
+    rappel: [
+      {
+        titre: "Quelques précisions",
+        items: [
+          ["Accidents de loisirs", "L’employeur assure contre les accidents non professionnels les personnes qui travaillent au moins 8 heures par semaine chez lui. En dessous, seuls les accidents professionnels sont couverts (OFSP, Suva)."],
+          ["APG", "En plus du service et de la maternité, les APG versent une allocation à l’autre parent, une allocation d’adoption et une allocation de prise en charge d’un enfant gravement malade (OFAS)."],
+          ["Début des cotisations AVS", "Si on travaille, dès le 1er janvier qui suit le 17e anniversaire. Sans activité lucrative, dès le 1er janvier qui suit le 20e anniversaire (OFAS)."],
+          ["Casco partielle", "Elle couvre par exemple le vol, l’incendie, les évènements naturels, la grêle, le bris de glace et les collisions avec des animaux. La casco complète ajoute la collision dont on est responsable (AXA, Allianz)."],
+          ["Seuil LPP", "En 2026, la LPP est obligatoire dès un salaire annuel de CHF 22’680 chez le même employeur. Le montant était de CHF 21’510 jusqu’en 2022 (OFAS)."],
+        ],
+      },
+    ],
+    exercices: [
+      {
+        id: "e1", src: "e", type: "vf",
+        q: "Une employée qui travaille 5 heures par semaine chez le même employeur est assurée par lui contre les accidents de loisirs.",
+        answer: false,
+        expl: "Faux. Il faut travailler au moins 8 heures par semaine chez le même employeur pour être assuré contre les accidents non professionnels.",
+      },
+      {
+        id: "e2", src: "e", type: "qcm",
+        q: "Jonas travaille 10 heures par semaine dans une boulangerie. Il se blesse à vélo un dimanche. Quelle assurance paie ?",
+        options: ["L’assurance accidents (LAA) de son employeur", "Seulement son assurance maladie", "L’AI", "Les APG"],
+        answer: 0,
+        expl: "Jonas travaille plus de 8 heures par semaine chez le même employeur. Il est donc assuré contre les accidents non professionnels.",
+      },
+      {
+        id: "e3", src: "e", type: "qcm",
+        q: "En plus du service militaire et de la maternité, dans quelle situation les APG versent-elles aussi une allocation ?",
+        options: ["Le congé de l’autre parent à la naissance", "Les vacances annuelles", "Le chômage", "La retraite"],
+        answer: 0,
+        expl: "Les APG couvrent aussi le congé de l’autre parent, souvent appelé congé paternité, ainsi que l’adoption.",
+      },
+      {
+        id: "e4", src: "e", type: "qcm",
+        q: "Une apprentie fête ses 17 ans en mai 2026. Quand commence-t-elle à cotiser à l’AVS ?",
+        options: ["Le 1er janvier 2027", "En mai 2026", "À ses 20 ans", "À ses 25 ans"],
+        answer: 0,
+        expl: "Une personne qui travaille cotise dès le 1er janvier qui suit son 17e anniversaire.",
+      },
+      {
+        id: "e5", src: "e", type: "classer",
+        q: "Faut-il une casco partielle ou une casco complète pour être couvert ?",
+        categories: ["La partielle suffit", "Il faut la complète"],
+        items: [["La grêle abîme la carrosserie", 0], ["On vole la voiture", 0], ["Vous reculez dans un poteau", 1], ["Un caillou casse le pare-brise", 0], ["Vous percutez un mur en glissant", 1], ["Un chevreuil heurte la voiture", 0]],
+        expl: "Quand le conducteur n’a pas causé le dommage, la casco partielle suffit. Pour une collision dont il est responsable, il faut la casco complète.",
+      },
+      {
+        id: "e6", src: "e", type: "qcm",
+        q: "Un étudiant de 21 ans ne travaille pas. Doit-il cotiser à l’AVS ?",
+        options: ["Oui, depuis le 1er janvier qui suit ses 20 ans", "Non, seulement s’il travaille", "Non, seulement à partir de 25 ans", "Non, les étudiants ne cotisent jamais"],
+        answer: 0,
+        expl: "Les personnes sans activité lucrative cotisent aussi, dès le 1er janvier qui suit leur 20e anniversaire.",
+      },
+    ],
+  },
+];
+
+</script>
+<script>
+(function () {
+  "use strict";
+
+  var STORE_KEY = "2afp-assurances-revision-v1";
+  var NEED = 3;
+  function loadStore() {
+    try { var s = JSON.parse(localStorage.getItem(STORE_KEY)); return s && typeof s === "object" ? s : {}; } catch (e) { return {}; }
+  }
+  function saveStore() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (e) { /* stockage indisponible */ }
+  }
+  var store = loadStore();
+  if (!store.q) store.q = {};
+  if (!store.best) store.best = {};
+
+  function today() {
+    var d = new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+  function qrec(id) { return store.q[id] || { days: [], seen: 0 }; }
+  function acquired(id) { return qrec(id).days.length >= NEED; }
+  function record(id, ok) {
+    var r = qrec(id);
+    r.seen = Date.now();
+    r.last = ok;
+    if (ok) { var d = today(); if (r.days.indexOf(d) < 0) r.days.push(d); }
+    else r.days = r.days.slice(0, Math.max(0, Math.min(r.days.length, NEED) - 1)); /* vision, point 4 : on retire un jour, pas de remise à zéro */
+    store.q[id] = r;
+    saveStore();
+  }
+
+  var app = document.getElementById("app");
+
+  function el(tag, attrs) {
+    var n = document.createElement(tag);
+    if (attrs) {
+      Object.keys(attrs).forEach(function (k) {
+        var v = attrs[k];
+        if (v === null || v === undefined || v === false) return;
+        if (k === "class") n.className = v;
+        else if (k === "text") n.textContent = v;
+        else if (k.indexOf("on") === 0) n.addEventListener(k.slice(2), v);
+        else n.setAttribute(k, v === true ? "" : v);
+      });
+    }
+    for (var i = 2; i < arguments.length; i++) {
+      var c = arguments[i];
+      if (c === null || c === undefined || c === false) continue;
+      if (Array.isArray(c)) c.forEach(function (x) { if (x) n.append(x.nodeType ? x : document.createTextNode(x)); });
+      else n.append(c.nodeType ? c : document.createTextNode(c));
+    }
+    return n;
+  }
+
+  function shuffle(a) {
+    var b = a.slice();
+    for (var i = b.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = b[i]; b[i] = b[j]; b[j] = t;
+    }
+    return b;
+  }
+  function range(n) { var r = []; for (var i = 0; i < n; i++) r.push(i); return r; }
+  function unique(a) { return a.filter(function (x, i) { return a.indexOf(x) === i; }); }
+
+  var TYPE_LABEL = {
+    qcm: "Choix multiple", vf: "Vrai ou faux", assoc: "Associer",
+    classer: "Classer", trous: "Texte à trous", situation: "Situation à analyser", libre: "Réponse libre",
+  };
+
+  var EVAL_THEMES = THEMES.map(function (t, i) { return i; }).filter(function (i) { return !THEMES[i].plus; });
+
+  function countAcquired(ti) {
+    return THEMES[ti].exercices.filter(function (ex) { return acquired(ex.id); }).length;
+  }
+
+  var S = { view: "home" };
+
+  function go(state) { S = state; render(); }
+  function render() {
+    app.textContent = "";
+    ({ home: viewHome, rappel: viewRappel, serie: viewSerie, resultat: viewResultat })[S.view]();
+    window.scrollTo(0, 0);
+    var h = app.querySelector("[data-focus]");
+    if (h) h.focus({ preventScroll: true });
+  }
+
+  function topbar(label, titre, extra) {
+    return el("div", { class: "topbar" },
+      el("div", { class: "crumb" }, el("strong", { text: label }), " · " + titre),
+      el("div", { class: "actions" },
+        extra || null,
+        el("button", { class: "linkbtn", type: "button", onclick: function () { go({ view: "home" }); } }, "Retour à l’accueil")
+      )
+    );
+  }
+
+  // ---------------------------------------------------------------- plan
+  function addDays(iso, n) {
+    var p = iso.split("-").map(Number);
+    var d = new Date(p[0], p[1] - 1, p[2] + n);
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+  function fmt(iso) {
+    var p = iso.split("-");
+    return p[2] + "." + p[1] + "." + p[0];
+  }
+  var PLAN = [
+    [7, "J-7", "Faites chaque thème, rappel puis série."],
+    [4, "J-4", "Révision du jour, puis refaites vos erreurs."],
+    [2, "J-2", "Série finale, les notions faciles à confondre."],
+    [1, "J-1", "Révision du jour, une dernière fois."],
+  ];
+  function planBox() {
+    var box = el("section", { class: "plan", "aria-labelledby": "plan-title" });
+    var input = el("input", { type: "date", id: "evaldate", value: store.evalDate || "" });
+    var list = el("ol", { class: "plan-list" });
+    function fill() {
+      list.textContent = "";
+      var t = today();
+      PLAN.forEach(function (p) {
+        var date = store.evalDate ? addDays(store.evalDate, -p[0]) : null;
+        var cls = date === t ? "now" : (date && date < t ? "past" : "");
+        list.append(el("li", { class: cls },
+          el("strong", { text: p[1] + (date ? ", " + fmt(date) : "") }),
+          el("span", { text: p[2] }),
+          date === t ? el("span", { class: "chip ok", text: "Aujourd’hui" }) : null
+        ));
+      });
+    }
+    input.addEventListener("change", function () { store.evalDate = input.value || null; saveStore(); fill(); });
+    fill();
+    box.append(
+      el("h2", { id: "plan-title", text: "Plan de révision conseillé" }),
+      el("p", { class: "plan-intro" }, el("label", { for: "evaldate", text: "Date de l’évaluation " }), input),
+      list
+    );
+    return box;
+  }
+
+  // ---------------------------------------------------------------- accueil
+  function viewHome() {
+    var total = 0, acq = 0;
+    EVAL_THEMES.forEach(function (ti) { total += THEMES[ti].exercices.length; acq += countAcquired(ti); });
+
+    var allerExos = function () { var c = document.getElementById("exos"); if (c) { var doux = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches; c.scrollIntoView({ behavior: doux ? "auto" : "smooth", block: "start" }); c.focus({ preventScroll: true }); } };
+    app.append(el("div", { class: "demarrer" },
+      el("button", { class: "btn accent", type: "button", "data-focus": true, onclick: allerExos }, "Passer aux exercices"),
+      el("button", { class: "btn ghost", type: "button", onclick: startToday }, "Révision du jour"),
+      el("p", { text: "Dix questions choisies pour vous, d’abord celles qui ne sont pas encore acquises, puis les plus anciennes." })
+    ));
+    app.append(el("details", { class: "replie" }, el("summary", null, "Ma progression · " + acq + " / " + total + " questions acquises"),
+      el("p", { class: "intro", text: "Chaque thème commence par un court rappel, puis une série d’exercices corrigés. Une question est acquise quand vous la réussissez trois jours différents. Après une erreur, une réussite déjà comptée est retirée." }),
+      el("div", { class: "meter", role: "img", "aria-label": acq + " questions acquises sur " + total },
+        el("div", { style: "width:" + (total ? acq / total * 100 : 0) + "%" })),
+      el("p", { class: "meter-txt", text: acq + " questions acquises sur " + total })
+    ));
+    app.append(el("details", { class: "replie" }, el("summary", null, "Plan avant l’évaluation"), planBox()));
+
+    app.append(el("h2", { id: "exos", class: "exos-t", tabindex: "-1", text: "Exercices" }));
+    var tiles = el("div", { class: "tiles" });
+    THEMES.forEach(function (t, i) {
+      var n = t.exercices.length, a = countAcquired(i);
+      var best = store.best[t.id];
+      tiles.append(el("article", { class: "tile" + (t.plus ? " plus" : "") + (t.final ? " final" : "") },
+        el("span", { class: "num", text: t.label }),
+        el("h2", { text: t.titre }),
+        el("p", { text: t.resume }),
+        el("div", { class: "meta" },
+          el("span", { text: n + " questions" }),
+          el("span", { class: "chip" + (a === n ? " ok" : ""), text: a + " / " + n + " acquises" }),
+          best !== undefined ? el("span", { text: "Meilleure série " + best + " / " + n }) : null
+        ),
+        el("button", {
+          class: "btn", type: "button",
+          onclick: function () { go({ view: "rappel", theme: i, slide: 0 }); },
+        }, best !== undefined ? "Reprendre" : "Commencer")
+      ));
+    });
+    app.append(tiles);
+
+    app.append(el("div", { class: "reset" },
+      el("button", {
+        class: "linkbtn", type: "button",
+        onclick: function () {
+          if (resetArmed) { store = { q: {}, best: {} }; saveStore(); resetArmed = false; render(); }
+          else { resetArmed = true; this.textContent = "Cliquez encore pour tout effacer"; }
+        },
+      }, "Effacer ma progression sur cet appareil")
+    ));
+  }
+  var resetArmed = false;
+
+  // ---------------------------------------------------------------- rappel
+  function viewRappel() {
+    var t = THEMES[S.theme];
+    var n = t.rappel.length;
+    var s = t.rappel[S.slide];
+    var last = S.slide === n - 1;
+
+    var content;
+    if (s.table) {
+      var thead = el("thead", null, el("tr", null, s.table.head.map(function (h) { return el("th", { scope: "col", text: h }); })));
+      var tbody = el("tbody", null, s.table.rows.map(function (r) {
+        return el("tr", null, r.map(function (c, j) { return j === 0 ? el("th", { scope: "row", text: c }) : el("td", { text: c }); }));
+      }));
+      content = el("div", { class: "tablewrap" }, el("table", { class: "recap" }, thead, tbody));
+    } else {
+      content = el("dl", { class: "recall" }, s.items.map(function (it) {
+        return el("div", null, el("dt", { text: it[0] }), el("dd", { text: it[1] }));
+      }));
+    }
+    var themeIdx = S.theme;
+    app.append(
+      topbar(t.label, t.titre),
+      el("section", { class: "stage", "aria-labelledby": "slide-title" },
+        el("div", { class: "progress" }, el("div", { style: "width:" + ((S.slide + 1) / n * 100) + "%" })),
+        el("div", { class: "stage-body" },
+          el("div", { class: "step", text: "Rappel " + (S.slide + 1) + " sur " + n }),
+          t.plus && S.slide === 0 ? el("p", { class: "note", text: "Cette partie va au-delà du cours. Elle ne fait pas partie de l’évaluation." }) : null,
+          el("h2", { id: "slide-title", tabindex: "-1", "data-focus": true, text: s.titre }),
+          content,
+          el("div", { class: "actions" },
+            el("button", { class: "btn ghost", type: "button", disabled: S.slide === 0, onclick: function () { S.slide--; render(); } }, "Précédent"),
+            el("span", { class: "spacer" }),
+            last ? null : el("button", { class: "linkbtn", type: "button", onclick: function () { startTheme(themeIdx); } }, "Passer aux exercices"),
+            last
+              ? el("button", { class: "btn accent", type: "button", onclick: function () { startTheme(themeIdx); } }, "Commencer les exercices")
+              : el("button", { class: "btn", type: "button", onclick: function () { S.slide++; render(); } }, "Suivant")
+          )
+        )
+      )
+    );
+  }
+
+  // ---------------------------------------------------------------- séries
+  function startTheme(ti, only) {
+    var items = (only || range(THEMES[ti].exercices.length)).map(function (i) { return { t: ti, i: i }; });
+    go({ view: "serie", kind: only ? "errors" : "theme", theme: ti, queue: shuffle(items), pos: 0, results: [] });
+  }
+  function startToday() {
+    var pool = [];
+    EVAL_THEMES.forEach(function (ti) {
+      THEMES[ti].exercices.forEach(function (ex, i) { pool.push({ t: ti, i: i, r: qrec(ex.id), a: acquired(ex.id) }); });
+    });
+    pool = shuffle(pool);
+    pool.sort(function (x, y) {
+      if (x.a !== y.a) return x.a ? 1 : -1;
+      return (x.r.seen || 0) - (y.r.seen || 0);
+    });
+    var pick = pool.slice(0, 10).map(function (x) { return { t: x.t, i: x.i }; });
+    go({ view: "serie", kind: "today", theme: null, queue: shuffle(pick), pos: 0, results: [] });
+  }
+  function startList(list) {
+    go({ view: "serie", kind: "errors", theme: S.theme, queue: shuffle(list), pos: 0, results: [] });
+  }
+
+  function optionButtons(labels, order, onPick, extraClass) {
+    var state = { selected: null, buttons: [] };
+    var box = el("div", { class: "opts" + (extraClass ? " " + extraClass : ""), role: "group" });
+    order.forEach(function (oi) {
+      var b = el("button", {
+        class: "opt", type: "button", "aria-pressed": "false",
+        onclick: function () {
+          state.selected = oi;
+          state.buttons.forEach(function (x) { x.btn.setAttribute("aria-pressed", x.idx === oi ? "true" : "false"); });
+          onPick();
+        },
+      }, el("span", { class: "mark", "aria-hidden": "true" }), el("span", { text: labels[oi] }));
+      state.buttons.push({ idx: oi, btn: b });
+      box.append(b);
+    });
+    state.node = box;
+    state.mark = function (answer) {
+      state.buttons.forEach(function (x) {
+        x.btn.disabled = true;
+        if (x.idx === answer) x.btn.classList.add("is-ok");
+        else if (x.idx === state.selected) x.btn.classList.add("is-ko");
+      });
+      return state.selected === answer;
+    };
+    return state;
+  }
+
+  function widget(ex, onChange) {
+    var w;
+    if (ex.type === "qcm") {
+      var q = optionButtons(ex.options, shuffle(range(ex.options.length)), onChange);
+      w = { node: q.node, complete: function () { return q.selected !== null; }, check: function () { return q.mark(ex.answer); } };
+    } else if (ex.type === "vf") {
+      var v = optionButtons(["Vrai", "Faux"], [0, 1], onChange, "vf");
+      w = { node: v.node, complete: function () { return v.selected !== null; }, check: function () { return v.mark(ex.answer ? 0 : 1); } };
+    } else if (ex.type === "situation") {
+      var parts = ex.parts.map(function (p) {
+        var ord = p.options.length > 2 ? shuffle(range(p.options.length)) : range(p.options.length);
+        return { p: p, g: optionButtons(p.options, ord, onChange) };
+      });
+      var box = el("div", { class: "sit" },
+        el("p", { class: "scenario", text: ex.scenario }),
+        parts.map(function (x) { return el("div", { class: "part" }, el("p", { text: x.p.q }), x.g.node); })
+      );
+      w = {
+        node: box,
+        complete: function () { return parts.every(function (x) { return x.g.selected !== null; }); },
+        check: function () {
+          var ok = true;
+          parts.forEach(function (x) { if (!x.g.mark(x.p.answer)) ok = false; });
+          return ok;
+        },
+      };
+    } else if (ex.type === "assoc") {
+      var rights = shuffle(ex.pairs.map(function (p) { return p[1]; }));
+      var rows = shuffle(ex.pairs).map(function (p) {
+        var sel = el("select", { "aria-label": p[0], onchange: onChange },
+          el("option", { value: "", text: "Choisir…" }),
+          rights.map(function (r) { return el("option", { value: r, text: r }); })
+        );
+        var row = el("div", { class: "row" }, el("span", { class: "lbl" }, el("strong", { text: p[0] })), sel);
+        return { p: p, sel: sel, row: row };
+      });
+      w = {
+        node: el("div", { class: "rows" }, rows.map(function (r) { return r.row; })),
+        complete: function () { return rows.every(function (r) { return r.sel.value !== ""; }); },
+        check: function () {
+          var ok = true;
+          rows.forEach(function (r) {
+            r.sel.disabled = true;
+            var good = r.sel.value === r.p[1];
+            r.row.classList.add(good ? "is-ok" : "is-ko");
+            if (!good) { ok = false; r.row.append(el("div", { class: "fix", text: "Bonne réponse, " + r.p[1] })); }
+          });
+          return ok;
+        },
+      };
+    } else if (ex.type === "classer") {
+      var items = shuffle(ex.items).map(function (it) {
+        var st = { it: it, selected: null, btns: [] };
+        var seg = el("div", { class: "seg", role: "group", "aria-label": it[0] });
+        ex.categories.forEach(function (c, ci) {
+          var b = el("button", {
+            type: "button", "aria-pressed": "false",
+            onclick: function () {
+              st.selected = ci;
+              st.btns.forEach(function (x, xi) { x.setAttribute("aria-pressed", xi === ci ? "true" : "false"); });
+              onChange();
+            },
+          }, c);
+          st.btns.push(b);
+          seg.append(b);
+        });
+        st.row = el("div", { class: "row" }, el("span", { class: "lbl", text: it[0] }), seg);
+        return st;
+      });
+      w = {
+        node: el("div", { class: "rows" }, items.map(function (s) { return s.row; })),
+        complete: function () { return items.every(function (s) { return s.selected !== null; }); },
+        check: function () {
+          var ok = true;
+          items.forEach(function (s) {
+            s.btns.forEach(function (b) { b.disabled = true; });
+            var good = s.selected === s.it[1];
+            s.row.classList.add(good ? "is-ok" : "is-ko");
+            if (!good) { ok = false; s.row.append(el("div", { class: "fix", text: "Bonne réponse, " + ex.categories[s.it[1]] })); }
+          });
+          return ok;
+        },
+      };
+    } else if (ex.type === "trous") {
+      var bank = shuffle(unique(ex.answers.concat(ex.bank)));
+      var segs = ex.texte.split("{}");
+      var sels = [];
+      var p = el("p", { class: "gaps" });
+      segs.forEach(function (sg, i) {
+        p.append(document.createTextNode(sg));
+        if (i < segs.length - 1) {
+          var s = el("select", { "aria-label": "Mot manquant " + (i + 1), onchange: onChange },
+            el("option", { value: "", text: "…" }),
+            bank.map(function (b) { return el("option", { value: b, text: b }); })
+          );
+          sels.push(s);
+          p.append(s);
+        }
+      });
+      w = {
+        node: p,
+        complete: function () { return sels.every(function (s) { return s.value !== ""; }); },
+        check: function () {
+          var ok = true;
+          sels.forEach(function (s, i) {
+            s.disabled = true;
+            var good = s.value === ex.answers[i];
+            s.classList.add(good ? "is-ok" : "is-ko");
+            if (!good) ok = false;
+          });
+          return ok;
+        },
+        solution: function () {
+          var out = el("p");
+          segs.forEach(function (sg, i) {
+            out.append(document.createTextNode(sg));
+            if (i < segs.length - 1) out.append(el("strong", { text: ex.answers[i] }));
+          });
+          return out;
+        },
+      };
+    } else if (ex.type === "libre") {
+      var ta = el("textarea", { rows: "5", "aria-label": "Votre réponse", placeholder: "Écrivez votre réponse ici", oninput: onChange });
+      w = {
+        node: ta, libre: true,
+        complete: function () { return ta.value.trim().length >= 10; },
+        lock: function () { ta.readOnly = true; },
+      };
+    }
+    return w;
+  }
+
+  function viewSerie() {
+    var len = S.queue.length;
+    var item = S.queue[S.pos];
+    var t = THEMES[item.t];
+    var ex = t.exercices[item.i];
+
+    var fill = el("div", { style: "width:" + (S.pos / len * 100) + "%" });
+    var validate = el("button", { class: "btn", type: "button", disabled: true }, ex.type === "libre" ? "Voir la réponse attendue" : "Valider");
+    var w = widget(ex, function () { validate.disabled = !w.complete(); });
+    var fb = el("div", { "aria-live": "polite" });
+    var actions = el("div", { class: "actions" }, validate);
+    var lastQ = S.pos === len - 1;
+
+    function conclude(ok, box) {
+      S.results.push({ t: item.t, i: item.i, ok: ok });
+      record(ex.id, ok);
+      if (!ok) { var reste = NEED - qrec(ex.id).days.length; box.append(el("p", { class: "maitrise", text: reste > 1 ? "Encore " + reste + " réussites, à des jours différents, pour acquérir cette question." : "Encore 1 réussite pour acquérir cette question." })); }
+      fill.style.width = ((S.pos + 1) / len * 100) + "%";
+      actions.textContent = "";
+      var next = el("button", {
+        class: "btn " + (lastQ ? "accent" : ""), type: "button",
+        onclick: function () { if (lastQ) finish(); else { S.pos++; render(); } },
+      }, lastQ ? "Voir le résultat" : "Question suivante");
+      actions.append(next);
+      next.focus({ preventScroll: true });
+      box.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    }
+
+    validate.addEventListener("click", function () {
+      if (!w.complete()) return;
+      if (w.libre) {
+        w.lock();
+        var checks = ex.criteres.map(function (c) { return el("li", { text: c }); });
+        var box = el("div", { class: "feedback neutral", tabindex: "-1" },
+          el("strong", { text: "Réponse attendue" }),
+          el("p", { text: ex.modele }),
+          el("p", { class: "crit-title", text: "Comparez avec votre réponse" }),
+          el("ul", { class: "crit" }, checks),
+          el("p", { text: ex.expl })
+        );
+        fb.append(box);
+        actions.textContent = "";
+        var yes = el("button", { class: "btn", type: "button" }, "J’avais l’essentiel");
+        var no = el("button", { class: "btn ghost", type: "button" }, "Il me manquait des éléments");
+        yes.addEventListener("click", function () { box.classList.add("ok"); conclude(true, box); });
+        no.addEventListener("click", function () { box.classList.add("ko"); conclude(false, box); });
+        actions.append(yes, no);
+        box.scrollIntoView({ block: "nearest", behavior: "smooth" });
+        return;
+      }
+      var ok = w.check();
+      var box2 = el("div", { class: "feedback " + (ok ? "ok" : "ko"), tabindex: "-1" },
+        el("strong", { text: ok ? "Bonne réponse" : "À revoir" }),
+        !ok && w.solution ? w.solution() : null,
+        el("p", { text: ex.expl })
+      );
+      fb.append(box2);
+      conclude(ok, box2);
+    });
+
+    var label = S.kind === "today" ? "Révision du jour" : t.label;
+    var titre = S.kind === "today" ? "Questions de tous les thèmes" : t.titre;
+    var themeIdx = item.t;
+    app.append(
+      topbar(label, titre, S.kind === "today" ? null : el("button", { class: "linkbtn", type: "button", onclick: function () { go({ view: "rappel", theme: themeIdx, slide: 0 }); } }, "Revoir le rappel")),
+      el("section", { class: "stage", "aria-labelledby": "q-title" },
+        el("div", { class: "progress" }, fill),
+        el("div", { class: "stage-body" },
+          el("div", { class: "step" },
+            (S.kind === "errors" ? "Reprise des erreurs · " : "") + "Question " + (S.pos + 1) + " sur " + len,
+            "  ", el("span", { class: "type", text: TYPE_LABEL[ex.type] }),
+            S.kind === "today" ? el("span", { class: "from", text: "  " + t.label }) : null,
+            acquired(ex.id) ? el("span", { class: "chip ok small", text: "Acquise" }) : null
+          ),
+          el("h3", { id: "q-title", tabindex: "-1", "data-focus": true, text: ex.type === "vf" ? "« " + ex.q + " »" : ex.q }),
+          w.node,
+          fb,
+          actions
+        )
+      )
+    );
+  }
+
+  function missLabel(ex) {
+    if (ex.scenario) return ex.scenario;
+    if (ex.type === "trous") return ex.texte.split("{}").join("…");
+    return ex.q;
+  }
+
+  function finish() {
+    var ok = S.results.filter(function (r) { return r.ok; }).length;
+    var misses = S.results.filter(function (r) { return !r.ok; }).map(function (r) { return { t: r.t, i: r.i }; });
+    if (S.kind === "theme") {
+      var id = THEMES[S.theme].id;
+      store.best[id] = Math.max(store.best[id] || 0, ok);
+      saveStore();
+    }
+    go({ view: "resultat", kind: S.kind, theme: S.theme, ok: ok, total: S.results.length, misses: misses });
+  }
+
+  // ---------------------------------------------------------------- résultat
+  function viewResultat() {
+    var today_ = S.kind === "today";
+    var t = today_ ? null : THEMES[S.theme];
+    var ratio = S.ok / S.total;
+    var msg = S.ok === S.total
+      ? "Série réussie sans erreur."
+      : ratio >= 0.7
+        ? "Bonne série. Reprenez les questions manquées pour consolider."
+        : "Relisez le rappel, puis refaites la série.";
+    var misses = S.misses, themeIdx = S.theme;
+    var nextTheme = !today_ && S.theme < THEMES.length - 1 ? S.theme + 1 : null;
+
+    app.append(
+      topbar(today_ ? "Révision du jour" : t.label, today_ ? "Questions de tous les thèmes" : t.titre),
+      el("section", { class: "stage", "aria-labelledby": "r-title" },
+        el("div", { class: "progress" }, el("div", { style: "width:100%" })),
+        el("div", { class: "stage-body" },
+          el("div", { class: "step", text: S.kind === "errors" ? "Résultat de la reprise" : "Résultat de la série" }),
+          el("h2", { id: "r-title", tabindex: "-1", "data-focus": true, text: today_ ? "Révision du jour" : t.titre }),
+          el("div", { class: "score", text: S.ok + " / " + S.total }),
+          el("p", { style: "margin:0", text: msg }),
+          S.kind === "theme" ? SuiviEC.bouton({ ex: "afp2-assurances-" + t.id, titre: "Révision Assurances · " + t.titre, score: S.ok, sur: S.total }) : SuiviEC.aide("Pour envoyer votre résultat à votre enseignant, faites une série ou un thème complet. Le bouton n’apparaît pas en révision du jour ni quand vous refaites vos erreurs."),
+          misses.length ? el("div", null,
+            el("h3", { style: "margin:0 0 6px", text: "Questions à revoir" }),
+            el("ol", { class: "misses" }, misses.map(function (m) { return el("li", { text: missLabel(THEMES[m.t].exercices[m.i]) }); }))
+          ) : null,
+          el("div", { class: "actions" },
+            misses.length ? el("button", { class: "btn accent", type: "button", onclick: function () { startList(misses); } }, "Refaire mes erreurs (" + misses.length + ")") : null,
+            today_
+              ? el("button", { class: "btn", type: "button", onclick: startToday }, "Nouvelle révision du jour")
+              : el("button", { class: "btn", type: "button", onclick: function () { startTheme(themeIdx); } }, "Refaire toute la série"),
+            today_ ? null : el("button", { class: "btn ghost", type: "button", onclick: function () { go({ view: "rappel", theme: themeIdx, slide: 0 }); } }, "Revoir le rappel"),
+            nextTheme !== null ? el("button", { class: "btn ghost", type: "button", onclick: function () { go({ view: "rappel", theme: nextTheme, slide: 0 }); } }, "Thème suivant") : null
+          )
+        )
+      )
+    );
+  }
+
+  render();
+})();
+
+</script>
+</body></html>
+
+</body></html>

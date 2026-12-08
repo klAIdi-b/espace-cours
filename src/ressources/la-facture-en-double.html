@@ -1,0 +1,581 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>La facture en double</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Mise en page : une colonne étroite, une étape par écran, la situation en haut, les choix en dessous */
+:root{
+  --bleu:#1F4E78; --orange:#E8601C; --orange-fonce:#C4501A; --bleu-clair:#D6E4F0;
+  --fond:#F5F8FB; --surface:#FFFFFF; --texte:#14222F; --doux:#4A5B6B; --ligne:#C9D6E3;
+  --vert:#1D6B3A; --vert-fond:#E3F1E8; --jaune:#7A5300; --jaune-fond:#FBF0D9; --rouge:#A3321C; --rouge-fond:#F8E3DD;
+  --bulle:#EAF1F8; --police:Arial, Helvetica, sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bleu:#8DB8E0; --orange:#F08A50; --orange-fonce:#E0743A; --bleu-clair:#1E3A55;
+  --fond:#0F1A24; --surface:#172634; --texte:#E6EEF5; --doux:#A8B8C8; --ligne:#2E4459;
+  --vert:#7FD19C; --vert-fond:#16352A; --jaune:#F0C870; --jaune-fond:#3A2F14; --rouge:#F29A85; --rouge-fond:#3E2019;
+  --bulle:#1E3346; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bleu:#8DB8E0; --orange:#F08A50; --orange-fonce:#E0743A; --bleu-clair:#1E3A55;
+  --fond:#0F1A24; --surface:#172634; --texte:#E6EEF5; --doux:#A8B8C8; --ligne:#2E4459;
+  --vert:#7FD19C; --vert-fond:#16352A; --jaune:#F0C870; --jaune-fond:#3A2F14; --rouge:#F29A85; --rouge-fond:#3E2019;
+  --bulle:#1E3346; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--fond);color:var(--texte);font-family:var(--police);font-size:17px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+.page{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+header.tete{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;border-bottom:3px solid var(--orange);padding-bottom:10px}
+.marque{color:var(--bleu);font-weight:bold;font-size:15px;letter-spacing:.02em}
+.marque span{color:var(--doux);font-weight:normal}
+.pastilles{display:flex;gap:8px;flex-wrap:wrap}
+.pastille{font-size:13px;padding:3px 10px;border-radius:999px;border:1px solid var(--ligne);background:var(--surface);color:var(--doux)}
+.pastille.niveau{background:var(--bleu);color:var(--surface);border-color:var(--bleu)}
+h1{font-size:28px;line-height:1.2;color:var(--bleu);margin:0;text-wrap:balance}
+h2{font-size:21px;line-height:1.25;color:var(--bleu);margin:0;text-wrap:balance}
+p{margin:0}
+.carte{background:var(--surface);border:1px solid var(--ligne);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.etiquette{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--doux);font-weight:bold}
+.suivi{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.barre{display:flex;gap:4px;flex:1;min-width:160px;max-width:300px}
+.barre i{flex:1;height:6px;border-radius:3px;background:var(--ligne)}
+.barre i.fait{background:var(--bleu)}
+.barre i.encours{background:var(--orange)}
+.humeur{font-size:14px;padding:4px 10px;border-radius:999px;font-weight:bold}
+.humeur.h0{background:var(--rouge-fond);color:var(--rouge)}
+.humeur.h1{background:var(--jaune-fond);color:var(--jaune)}
+.humeur.h2{background:var(--vert-fond);color:var(--vert)}
+.bulle{background:var(--bulle);border-radius:4px 14px 14px 14px;padding:12px 14px;border-left:4px solid var(--bleu)}
+.bulle .qui{font-size:13px;color:var(--doux);font-weight:bold;margin-bottom:4px}
+.ecran{border:2px solid var(--bleu);border-radius:8px;overflow:hidden}
+.ecran .barre-ecran{background:var(--bleu);color:var(--surface);font-size:13px;padding:6px 12px;font-weight:bold}
+.ecran .corps{padding:12px;display:flex;flex-direction:column;gap:8px;font-size:15px}
+.ecran dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0}
+.ecran dt{color:var(--doux)}
+.ecran dd{margin:0;font-weight:bold}
+.table-defile{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--ligne);vertical-align:top}
+th{background:var(--bleu-clair);color:var(--texte);font-size:13px}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+.statut-rupture{color:var(--rouge);font-weight:bold}
+.statut-stock{color:var(--vert);font-weight:bold}
+.note-interne{background:var(--jaune-fond);color:var(--jaune);padding:6px 10px;border-radius:6px;font-size:14px}
+.question{font-weight:bold;font-size:18px}
+.choix{display:flex;flex-direction:column;gap:10px}
+.choix button{display:flex;gap:12px;align-items:flex-start;text-align:left;font:inherit;color:var(--texte);background:var(--surface);
+  border:2px solid var(--ligne);border-radius:10px;padding:12px 14px;cursor:pointer;width:100%}
+.choix button:hover{border-color:var(--bleu)}
+.choix button .lettre{flex:none;width:28px;height:28px;border-radius:50%;background:var(--bleu-clair);color:var(--bleu);font-weight:bold;display:grid;place-items:center;font-size:15px}
+.choix button[disabled]{cursor:default;opacity:.55}
+.choix button.choisi{opacity:1;border-color:var(--orange)}
+.consequence{border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.consequence.n2{background:var(--vert-fond)}
+.consequence.n1{background:var(--jaune-fond)}
+.consequence.n0{background:var(--rouge-fond)}
+.consequence .verdict{font-weight:bold}
+.n2 .verdict{color:var(--vert)} .n1 .verdict{color:var(--jaune)} .n0 .verdict{color:var(--rouge)}
+.reflexe{border-top:1px solid var(--ligne);padding-top:8px}
+.reflexe b{color:var(--bleu)}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.btn{font:inherit;font-weight:bold;border-radius:8px;padding:11px 18px;cursor:pointer;border:2px solid var(--bleu);background:var(--surface);color:var(--bleu)}
+.btn.principal{background:var(--orange-fonce);border-color:var(--orange-fonce);color:#FFFFFF}
+.btn:disabled{opacity:.5;cursor:default}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.fin{border-left:6px solid var(--bleu)}
+.fin.f2{border-left-color:var(--vert)} .fin.f1{border-left-color:var(--jaune)} .fin.f0{border-left-color:var(--rouge)}
+label{font-weight:bold;font-size:15px;display:block;margin-bottom:4px}
+input[type=text],textarea{width:100%;font:inherit;color:var(--texte);background:var(--surface);border:2px solid var(--ligne);border-radius:8px;padding:10px 12px}
+textarea{min-height:260px;resize:vertical}
+.champs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.infos{background:var(--bleu-clair);border-radius:8px;padding:12px 14px;font-size:15px}
+.infos ul,.criteres ul{margin:6px 0 0;padding-left:20px}
+.criteres{display:grid;gap:10px}
+.critere{border:1px solid var(--ligne);border-radius:8px;padding:10px 12px}
+.critere b{color:var(--bleu)}
+.critere .trois{font-size:14px;color:var(--doux);margin-top:4px}
+.coche{display:flex;gap:10px;align-items:flex-start;font-weight:normal;font-size:15px;margin:0}
+.coche input{width:20px;height:20px;margin-top:2px;flex:none}
+.recap{white-space:pre-wrap;font-family:var(--police);font-size:14px;width:100%;min-height:220px;background:var(--fond)}
+.message{font-size:14px;color:var(--doux);min-height:1.2em}
+.petit{font-size:14px;color:var(--doux)}
+.mail-entete{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:15px}
+.mail-entete span:nth-child(odd){color:var(--doux)}
+@media (max-width:480px){h1{font-size:24px} body{font-size:16px}}
+@media (prefers-reduced-motion:no-preference){.apparait{animation:apparait .25s ease-out}@keyframes apparait{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}}
+</style>
+
+<div class="page">
+  <header class="tete">
+    <div class="marque">Au bureau <span>· situations de travail</span></div>
+    <div class="pastilles"><span class="pastille niveau">AFP</span><span class="pastille">Scénario 4 · exemple guidé</span><span class="pastille">15 à 20 min</span></div>
+  </header>
+  <main id="app" aria-live="polite"></main>
+</div>
+
+<script>
+"use strict";
+const CLE = "au-bureau-04-guide-v1";
+
+const S = {
+  nn: "04", numero: 4, niveau: "AFP", duree: "15 à 20 min",
+  fichier: "Au_bureau_04_Facture_en_double_AFP",
+  titre: "La facture en double",
+  titreExercice: "Facture en double, exercice",
+  entreprise: "Menuiserie des Acacias Sàrl",
+  interlocuteur: "M. Keller",
+  humeurs: ["Risque de payer deux fois", "Situation incertaine", "Situation sous contrôle"],
+  aRetenir: "Vérifier avant de payer (numéro, montant, date). Comparer avec ce qui est déjà payé. Informer son responsable. Répondre au fournisseur poliment, preuve à l'appui. Annoter et classer le document.",
+  contexte: [
+    "Vous travaillez au secrétariat de Menuiserie des Acacias Sàrl, une petite entreprise genevoise de 12 personnes.",
+    "Nous sommes le mardi 17 novembre 2026. Il est 9 h. Votre responsable, M. Keller, s'occupe de la comptabilité.",
+    "Votre tâche ce matin, ouvrir le courrier et les e-mails, puis préparer les factures fournisseurs à payer cette semaine."
+  ],
+  documents: {
+    nouvelle: {
+      barre: "E-mail reçu le 16.11.2026 · Bois & Panneaux Léman SA",
+      champs: [["Objet", "Facture n° 2318"], ["Pièce jointe", "Facture n° 2318 du 30.10.2026"], ["Montant", "CHF 1'846.50"], ["Échéance", "29.11.2026"]],
+      note: "Texte de l'e-mail · « Madame, Monsieur, veuillez trouver ci-joint notre facture. Avec nos salutations. Service comptable »"
+    },
+    liste: {
+      barre: "Logiciel de comptabilité · Factures du fournisseur Bois & Panneaux Léman SA",
+      colonnes: ["N° facture", "Date", "Montant CHF", "Statut"], nombres: [2],
+      lignes: [
+        { cellules: ["2291", "05.10.2026", "932.40", "Payée le 03.11.2026"], statut: { col: 3, classe: "statut-stock" } },
+        { cellules: ["2318", "30.10.2026", "1'846.50", "Payée le 12.11.2026"], statut: { col: 3, classe: "statut-stock" } }
+      ],
+      note: "Banque · avis de débit du 12.11.2026, CHF 1'846.50, bénéficiaire Bois & Panneaux Léman SA, référence facture 2318."
+    }
+  },
+  etapes: [
+    {
+      titre: "Une facture arrive",
+      situation: "Dans la boîte e-mail, vous trouvez une facture de Bois & Panneaux Léman SA, le fournisseur de bois de l'entreprise. Le numéro vous semble familier.",
+      ecran: "nouvelle",
+      question: "Que faites-vous ?",
+      choix: [
+        { texte: "Vous la payez tout de suite dans l'e-banking, pour ne pas dépasser l'échéance.", points: 0,
+          suite: "Au moment de valider, l'e-banking affiche « Un paiement avec cette référence a déjà été effectué ». Vous vous arrêtez juste à temps et vous ouvrez le logiciel.",
+          reflexe: "On ne paie jamais une facture sans l'avoir contrôlée. Une échéance à 12 jours laisse largement le temps de vérifier." },
+        { texte: "Avant de l'enregistrer, vous cherchez dans le logiciel si ce numéro de facture existe déjà.", points: 2,
+          suite: "Vous ouvrez la liste des factures de ce fournisseur dans le logiciel de comptabilité.",
+          reflexe: "Contrôler d'abord, payer ensuite. Le numéro de facture permet de repérer un doublon en quelques secondes." },
+        { texte: "Vous l'imprimez et la posez sur la pile « à voir plus tard ».", points: 1,
+          suite: "La facture attend deux jours sous d'autres papiers. Vous la retrouvez jeudi et vous ouvrez enfin le logiciel.",
+          reflexe: "Mettre de côté n'est pas contrôler. Une facture se vérifie le jour où elle arrive, sinon elle risque d'être oubliée ou payée par erreur." }
+      ]
+    },
+    {
+      titre: "Comparer avec le logiciel",
+      situation: "Vous comparez la facture reçue par e-mail avec ce qui est enregistré.",
+      ecran: "liste",
+      question: "Que concluez-vous ?",
+      choix: [
+        { texte: "« C'est sûrement un rappel. Nous n'avons pas dû payer. »", points: 0,
+          suite: "Pourtant, le logiciel indique bien « Payée le 12.11.2026 ». Vous risquez de payer une deuxième fois.",
+          reflexe: "Lisez toutes les colonnes. Le statut « Payée » et l'avis de débit de la banque prouvent que la facture est réglée." },
+        { texte: "Vous demandez à l'atelier si une deuxième livraison de bois est arrivée.", points: 1,
+          suite: "Le chef d'atelier répond qu'il n'y a eu qu'une livraison fin octobre. Vous avez perdu du temps, alors que la réponse était dans le logiciel.",
+          reflexe: "Les documents répondent souvent à la question. Comparez d'abord numéro, date et montant." },
+        { texte: "Même numéro, même date, même montant, et déjà payée le 12 novembre. C'est un doublon.", points: 2,
+          suite: "Vous êtes sûr·e. La facture reçue hier est la copie de celle que l'entreprise a déjà payée.",
+          reflexe: "Trois éléments identiques (numéro, date, montant) et un paiement prouvé par la banque, c'est un doublon." }
+      ]
+    },
+    {
+      titre: "Qui informer ?",
+      situation: "Vous avez trouvé un doublon. Il faut maintenant décider quoi faire de cette facture.",
+      question: "Que faites-vous ?",
+      choix: [
+        { texte: "Vous montrez à M. Keller les deux documents et l'avis de débit, et vous lui expliquez ce que vous avez trouvé.", points: 2,
+          suite: "M. Keller vous remercie. « Bien vu. Appelez leur comptabilité, puis confirmez-leur par e-mail. »",
+          reflexe: "Une anomalie sur un paiement se signale à son responsable, avec les preuves." },
+        { texte: "Vous classez la facture avec les autres, sans rien noter.", points: 1,
+          suite: "Personne ne sait qu'il y a un doublon. Le fournisseur risque d'envoyer un rappel avec des frais, et quelqu'un pourrait payer la copie.",
+          reflexe: "Un problème réglé en silence n'est pas réglé. Laissez une trace et informez la personne responsable." },
+        { texte: "Vous appelez le fournisseur et vous lui dites qu'il fait n'importe quoi.", points: 0,
+          suite: "La comptable du fournisseur se vexe. M. Keller apprend l'appel plus tard et n'est pas content d'avoir été mis de côté.",
+          reflexe: "Restez courtois avec les fournisseurs. Une erreur arrive à tout le monde, et votre responsable doit être au courant." }
+      ]
+    },
+    {
+      titre: "L'appel au fournisseur",
+      situation: "Vous appelez la comptabilité de Bois & Panneaux Léman SA. Mme Da Costa répond. Elle consulte son écran.",
+      qui: "Mme Da Costa",
+      parole: "Chez nous, la facture 2318 apparaît comme non payée. C'est pour ça qu'elle vous a été renvoyée.",
+      question: "Que répondez-vous ?",
+      choix: [
+        { texte: "« Nous avons payé. Vérifiez votre comptabilité. »", points: 1,
+          suite: "Mme Da Costa répond sèchement qu'elle a besoin d'une preuve. L'appel se termine sans solution.",
+          reflexe: "Affirmer ne suffit pas. Donnez la date du paiement et proposez une preuve." },
+        { texte: "Vous raccrochez poliment et vous attendez qu'ils trouvent l'erreur eux-mêmes.", points: 0,
+          suite: "Dix jours plus tard arrive un rappel avec CHF 20 de frais.",
+          reflexe: "Celui qui a l'information doit la transmettre. Ne laissez pas un malentendu durer." },
+        { texte: "« Nous l'avons payée le 12 novembre, CHF 1'846.50. Je vous envoie aujourd'hui la preuve de paiement par e-mail. »", points: 2,
+          suite: "Mme Da Costa vous remercie. « Le paiement a peut-être été mal attribué chez nous. Envoyez-moi l'avis de débit, je corrige. »",
+          reflexe: "Des faits précis (date, montant) et une preuve écrite règlent le problème rapidement et sans conflit." }
+      ]
+    },
+    {
+      titre: "Ranger la facture",
+      situation: "L'appel est terminé. La copie de la facture est encore devant vous.",
+      question: "Que faites-vous de cette copie ?",
+      choix: [
+        { texte: "Vous la saisissez dans le logiciel, pour ne pas l'oublier.", points: 0,
+          suite: "La facture apparaît maintenant deux fois dans la liste « à payer ». Au prochain paiement groupé, elle risque d'être payée.",
+          reflexe: "On ne saisit jamais un doublon comme une nouvelle facture." },
+        { texte: "Vous écrivez dessus « Doublon, déjà payée le 12.11.2026, ne pas payer » et vous la classez avec l'original.", points: 2,
+          suite: "Tout est clair pour la personne qui consultera le dossier plus tard.",
+          reflexe: "Annoter et classer avec l'original laisse une trace que tout le monde comprend." },
+        { texte: "Vous la gardez sur votre bureau en attendant la réponse.", points: 1,
+          suite: "Votre collègue, qui vous remplace vendredi, trouve la facture sur le bureau et se demande s'il faut la payer.",
+          reflexe: "Un document en attente doit dire clairement ce qu'il est, sinon un collègue peut se tromper." }
+      ]
+    }
+  ],
+  fins: [
+    { min: 8, niveau: 2, titre: "Le doublon est réglé proprement",
+      texte: "Mme Da Costa confirme le lendemain que le paiement était mal attribué chez eux. La copie est annulée. M. Keller vous demande d'expliquer votre méthode à l'apprenti." },
+    { min: 5, niveau: 1, titre: "Le doublon est réglé, mais avec du retard",
+      texte: "L'erreur est corrigée, mais le fournisseur a eu le temps d'envoyer un rappel. M. Keller doit l'appeler pour faire annuler les frais." },
+    { min: 0, niveau: 0, titre: "La facture est payée deux fois",
+      texte: "La copie finit par être payée lors du paiement groupé de fin de mois. L'entreprise a versé CHF 1'846.50 de trop et M. Keller doit demander un remboursement, ce qui prend trois semaines." }
+  ],
+  production: {
+    nom: "l'e-mail au fournisseur", libelle: "E-mail au fournisseur",
+    annonce: "À la fin, vous écrivez un e-mail au fournisseur.",
+    bouton: "Écrire l'e-mail au fournisseur",
+    consigne: "Vous avez promis à Mme Da Costa de lui envoyer aujourd'hui la preuve de paiement. Rédigez l'e-mail qui accompagne l'avis de débit.",
+    de: "secretariat@menuiserie-acacias (adresse fictive)", a: "Mme Da Costa, comptabilité, Bois & Panneaux Léman SA",
+    debut: "Madame Da Costa,\n\n...",
+    coches: ["J'ai salué Mme Da Costa et rappelé notre appel", "J'ai donné le numéro de facture, le montant et la date du paiement", "J'ai signalé que la preuve de paiement est jointe", "J'ai demandé d'annuler la copie et de ne pas envoyer de rappel", "J'ai terminé par une formule de politesse et ma signature"]
+  },
+  infosMail: [
+    "Facture n° 2318 du 30 octobre 2026, CHF 1'846.50",
+    "Payée le 12 novembre 2026 (avis de débit de la banque joint)",
+    "La même facture a été reçue une deuxième fois par e-mail le 16 novembre",
+    "Demande, confirmer la réception du paiement, annuler la copie, ne pas envoyer de rappel",
+    "Votre signature, prénom, nom, Menuiserie des Acacias Sàrl"
+  ],
+  criteres: [
+    { nom: "Faits précis", trois: "Numéro de facture, montant et date de paiement exacts, preuve de paiement mentionnée." },
+    { nom: "Demande claire", trois: "Ce que vous attendez du fournisseur est dit clairement (confirmer, annuler la copie, pas de rappel)." },
+    { nom: "Forme du message", trois: "Objet clair, paragraphes courts, signature complète." },
+    { nom: "Ton et politesse", trois: "Salutation adaptée (Madame + nom), rappel courtois de l'appel, formule de politesse à la fin. Aucun reproche." }
+  ]
+};
+const MAX = S.etapes.length * 2;
+
+/* ---------- état ---------- */
+function etatVide(){ return { ecran: "intro", etape: 0, reponses: [], jokerUtilise: false, prenom: "", nom: "", classe: "", objet: "", message: "", coches: [] }; }
+let E = etatVide();
+try { const t = localStorage.getItem(CLE); if (t) E = Object.assign(etatVide(), JSON.parse(t)); } catch (e) {}
+function sauver(){ try { localStorage.setItem(CLE, JSON.stringify(E)); } catch (e) {} }
+
+const app = document.getElementById("app");
+function h(tag, attrs, ...enfants){
+  const el = document.createElement(tag);
+  if (attrs) for (const k in attrs){
+    if (k === "class") el.className = attrs[k];
+    else if (k.startsWith("on")) el.addEventListener(k.slice(2), attrs[k]);
+    else if (attrs[k] !== false && attrs[k] != null) el.setAttribute(k, attrs[k] === true ? "" : attrs[k]);
+  }
+  for (const c of enfants.flat()){ if (c == null || c === false) continue; el.append(c.nodeType ? c : document.createTextNode(c)); }
+  return el;
+}
+function repondu(r){ return r && !r.attente; }
+function points(){ return E.reponses.reduce((s, r) => s + (repondu(r) ? S.etapes[r.etape].choix[r.final].points : 0), 0); }
+function humeur(){
+  const faits = E.reponses.filter(repondu).length;
+  if (!faits) return 0;
+  const taux = points() / (faits * 2);
+  return taux >= 0.8 ? 2 : taux >= 0.5 ? 1 : 0;
+}
+const HUMEURS = S.humeurs;
+const VERDICTS = ["Réaction à éviter", "Réaction acceptable, mais incomplète", "Réaction professionnelle"];
+function fin(){ const p = points(); return S.fins.find(f => p >= f.min); }
+function lettre(i){ return "ABCD"[i]; }
+
+function aller(ecran){ E.ecran = ecran; sauver(); rendre(); window.scrollTo({ top: 0 }); const t = app.querySelector("h1,h2"); if (t){ t.setAttribute("tabindex","-1"); t.focus({ preventScroll: true }); } }
+
+/* ---------- écrans ---------- */
+function ecranIntro(){
+  const enCours = E.reponses.length > 0;
+  return h("div", { class: "page apparait", style: "padding:0" },
+    h("h1", null, S.titre),
+    h("div", { class: "carte" },
+      h("div", { class: "etiquette" }, "Votre situation"),
+      ...S.contexte.map(t => h("p", null, t))
+    ),
+    h("div", { class: "carte" },
+      h("div", { class: "etiquette" }, "Comment ça marche"),
+      h("p", null, "Cinq moments de la journée. À chaque fois, vous choisissez votre réaction et vous voyez ce qui se passe."),
+      h("p", null, "Une seule fois dans le scénario, vous pourrez essayer une autre réponse."),
+      h("p", null, S.production.annonce + " Votre enseignant l'évaluera avec une grille.")
+    ),
+    h("div", { class: "actions" },
+      h("button", { class: "btn principal", onclick: () => { if (!enCours){ E.etape = 0; } aller(enCours && E.ecran !== "intro" ? E.ecran : (E.etape < S.etapes.length ? "etape" : "fin")); } }, enCours ? "Reprendre" : "Commencer"),
+      enCours ? h("button", { class: "btn", onclick: recommencer }, "Tout recommencer") : null
+    )
+  );
+}
+
+function suivi(){
+  const barre = h("div", { class: "barre", "aria-hidden": "true" },
+    S.etapes.map((_, i) => h("i", { class: i < E.etape || (i === E.etape && repondu(E.reponses[i])) ? "fait" : i === E.etape ? "encours" : "" })));
+  const hm = humeur();
+  return h("div", { class: "suivi" },
+    h("div", { class: "petit" }, `Étape ${E.etape + 1} sur ${S.etapes.length}`), barre,
+    E.reponses.length ? h("span", { class: "humeur h" + hm }, HUMEURS[hm]) : (S.humeurDepart ? h("span", { class: "humeur h0" }, S.humeurDepart) : null));
+}
+
+function ecranLogiciel(cle){
+  const d = S.documents[cle];
+  const corps = h("div", { class: "corps" });
+  if (d.champs) corps.append(h("dl", null, d.champs.flatMap(([a, b]) => [h("dt", null, a), h("dd", null, b)])));
+  if (d.colonnes) corps.append(h("div", { class: "table-defile" }, h("table", null,
+    h("thead", null, h("tr", null, d.colonnes.map(c => h("th", null, c)))),
+    h("tbody", null, d.lignes.map(l => h("tr", { class: l.classe || null }, l.cellules.map((c, k) => {
+      const cl = [(d.nombres || []).includes(k) ? "num" : "", (l.statut && k === l.statut.col) ? l.statut.classe : ""].join(" ").trim();
+      return h("td", cl ? { class: cl } : null, c);
+    }))))
+  )));
+  if (d.note) corps.append(h("div", { class: "note-interne" }, d.note));
+  return h("div", { class: "ecran" }, h("div", { class: "barre-ecran" }, d.barre), corps);
+}
+
+function ecranEtape(){
+  const i = E.etape, et = S.etapes[i], rep = E.reponses[i];
+  const bloc = h("div", { class: "page apparait", style: "padding:0" }, suivi(), h("h2", null, et.titre));
+  const carte = h("div", { class: "carte" }, h("p", null, et.situation));
+  if (et.parole) carte.append(h("div", { class: "bulle" }, h("div", { class: "qui" }, et.qui || S.interlocuteur), h("p", null, et.parole)));
+  if (et.ecran) carte.append(ecranLogiciel(et.ecran));
+  bloc.append(carte);
+  bloc.append(h("p", { class: "question" }, et.question));
+  const liste = h("div", { class: "choix" });
+  et.choix.forEach((c, j) => {
+    const choisi = rep && (rep.final === j || rep.premier === j);
+    const bloque = rep && (!rep.attente || rep.premier === j);
+    liste.append(h("button", { class: choisi ? "choisi" : "", disabled: !!bloque, onclick: () => choisir(j), "aria-pressed": choisi ? "true" : "false" },
+      h("span", { class: "lettre" }, lettre(j)), h("span", null, c.texte)));
+  });
+  bloc.append(liste);
+  if (rep && rep.attente) bloc.append(h("p", { class: "petit" }, "Choisissez une autre réponse."));
+  if (repondu(rep)){
+    const c = et.choix[rep.final];
+    bloc.append(h("div", { class: "consequence n" + c.points },
+      h("div", { class: "verdict" }, VERDICTS[c.points]),
+      h("p", null, c.suite),
+      h("p", { class: "reflexe" }, h("b", null, "Le bon réflexe. "), c.reflexe)));
+    const act = h("div", { class: "actions" });
+    if (c.points < 2 && !E.jokerUtilise && rep.premier === undefined){
+      act.append(h("button", { class: "btn", onclick: reessayer }, "Essayer une autre réponse (une seule fois)"));
+    }
+    act.append(h("button", { class: "btn principal", onclick: suivant }, i < S.etapes.length - 1 ? "Étape suivante" : "Voir la fin"));
+    bloc.append(act);
+  }
+  return bloc;
+}
+
+function choisir(j){
+  const i = E.etape, rep = E.reponses[i];
+  if (rep && rep.attente){ E.reponses[i] = { etape: i, premier: rep.premier, final: j }; }
+  else if (!rep){ E.reponses[i] = { etape: i, final: j }; }
+  sauver(); rendre();
+  const cons = app.querySelector(".consequence"); if (cons) cons.scrollIntoView({ block: "nearest", behavior: "smooth" });
+}
+function reessayer(){
+  const i = E.etape, rep = E.reponses[i];
+  E.jokerUtilise = true;
+  E.reponses[i] = { etape: i, premier: rep.final, attente: true };
+  sauver(); rendre();
+}
+function suivant(){
+  if (E.etape < S.etapes.length - 1){ E.etape++; aller("etape"); }
+  else aller("fin");
+}
+
+function ecranFin(){
+  const f = fin();
+  return h("div", { class: "page apparait", style: "padding:0" },
+    h("h2", null, "Fin du scénario"),
+    h("div", { class: "carte fin f" + f.niveau },
+      h("div", { class: "etiquette" }, "Ce qui s'est passé ensuite"),
+      h("p", { style: "font-weight:bold;font-size:19px" }, f.titre),
+      h("p", null, f.texte)),
+    h("div", { class: "carte" },
+      h("div", { class: "etiquette" }, "Votre parcours"),
+      h("div", { class: "table-defile" }, h("table", null,
+        h("thead", null, h("tr", null, h("th", null, "Étape"), h("th", null, "Votre réaction"))),
+        h("tbody", null, S.etapes.map((et, i) => {
+          const r = repondu(E.reponses[i]) ? E.reponses[i] : null; const c = r ? et.choix[r.final] : null;
+          return h("tr", null, h("td", null, et.titre), h("td", null, c ? VERDICTS[c.points] + (r.premier !== undefined ? " (2e essai)" : "") : "Pas de réponse"));
+        }))
+      ))),
+    h("div", { class: "carte" },
+      h("div", { class: "etiquette" }, "À retenir"),
+      h("p", null, S.aRetenir)
+    ),
+    h("div", { class: "actions" },
+      h("button", { class: "btn principal", onclick: () => aller("production") }, S.production.bouton),
+      h("button", { class: "btn", onclick: recommencer }, "Rejouer le scénario"))
+  );
+}
+
+function champ(id, etiquette, cle, attrs){
+  const el = h(attrs && attrs.multi ? "textarea" : "input", Object.assign({ id, type: attrs && attrs.multi ? null : "text", autocomplete: "off" }, attrs && attrs.placeholder ? { placeholder: attrs.placeholder } : {}));
+  el.value = E[cle] || "";
+  el.addEventListener("input", () => { E[cle] = el.value; sauver(); });
+  return h("div", { style: "min-width:0" }, h("label", { for: id }, etiquette), el);
+}
+
+function ecranProduction(){
+  const coches = S.production.coches;
+  return h("div", { class: "page apparait", style: "padding:0" },
+    h("h2", null, "Votre production · " + S.production.nom),
+    h("div", { class: "carte" },
+      h("p", null, S.production.consigne),
+      h("div", { class: "infos" }, h("b", null, "Les informations à utiliser"), h("ul", null, S.infosMail.map(t => h("li", null, t))))
+    ),
+    h("div", { class: "carte" },
+      h("div", { class: "etiquette" }, "Ce qui sera évalué (chaque critère de 0 à 3)"),
+      h("div", { class: "criteres" }, S.criteres.map((c, i) => h("div", { class: "critere" }, h("b", null, `${i + 1}. ${c.nom}`), h("div", { class: "trois" }, "Pour obtenir 3 · " + c.trois))))
+    ),
+    h("div", { class: "carte" },
+      h("div", { class: "champs" }, champ("prenom", "Prénom", "prenom"), champ("nom", "Nom", "nom"), champ("classe", "Classe", "classe")),
+      S.production.de ? h("div", { class: "mail-entete" }, h("span", null, "De"), h("span", null, S.production.de), h("span", null, "À"), h("span", null, S.production.a)) : null,
+      champ("objet", S.production.champObjet || "Objet", "objet"),
+      champ("message", "Message", "message", { multi: true, placeholder: S.production.debut }),
+    ),
+    h("div", { class: "carte" },
+      h("div", { class: "etiquette" }, "Avant d'envoyer, vérifiez"),
+      ...coches.map((t, i) => {
+        const cb = h("input", { type: "checkbox", id: "coche" + i });
+        cb.checked = !!E.coches[i];
+        cb.addEventListener("change", () => { E.coches[i] = cb.checked; sauver(); });
+        return h("label", { class: "coche", for: "coche" + i }, cb, h("span", null, t));
+      })
+    ),
+    h("div", { class: "actions" },
+      h("button", { class: "btn principal", onclick: () => {
+        const manque = [];
+        if (!E.prenom.trim() || !E.nom.trim()) manque.push("votre prénom et votre nom");
+        if (!E.classe.trim()) manque.push("votre classe");
+        if (E.message.trim().length < 40) manque.push("le texte de l'e-mail");
+        const m = document.getElementById("msg-prod");
+        if (manque.length){ m.textContent = "Il manque encore " + manque.join(", ") + "."; return; }
+        aller("recap");
+      } }, "Terminer et voir mon récapitulatif"),
+      h("button", { class: "btn", onclick: () => aller("fin") }, "Retour")),
+    h("p", { class: "message", id: "msg-prod", role: "status" })
+  );
+}
+
+function texteRecap(){
+  const f = fin(), l = [];
+  l.push(`AU BUREAU · Scénario ${S.numero} · ${S.titre}, exemple guidé (${S.niveau})`);
+  l.push(`Élève · ${E.prenom} ${E.nom} · Classe ${E.classe}`);
+  l.push("Date · " + new Date().toLocaleDateString("fr-CH"));
+  l.push("");
+  l.push("PARCOURS");
+  S.etapes.forEach((et, i) => {
+    const r = repondu(E.reponses[i]) ? E.reponses[i] : null; if (!r) { l.push(`${i + 1}. ${et.titre} · pas de réponse`); return; }
+    const c = et.choix[r.final];
+    let t = `${i + 1}. ${et.titre} · choix ${lettre(r.final)} · ${VERDICTS[c.points]}`;
+    if (r.premier !== undefined) t += ` (2e essai, 1er choix ${lettre(r.premier)} · ${VERDICTS[et.choix[r.premier].points]})`;
+    l.push(t);
+  });
+  l.push(`Fin obtenue · ${f.titre}`);
+  l.push("");
+  l.push("PRODUCTION · " + S.production.libelle);
+  l.push((S.production.champObjet || "Objet") + " · " + (E.objet || "(vide)"));
+  l.push("");
+  l.push(E.message);
+  l.push("");
+  l.push("Grille OCO (à remplir par l'enseignant, 0 à 3)");
+  S.criteres.forEach((c, i) => l.push(`${i + 1}. ${c.nom} · ...`));
+  return l.join("\n");
+}
+function echapper(s){ return s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+function htmlRecap(){
+  const f = fin();
+  const lignes = S.etapes.map((et, i) => {
+    const r = repondu(E.reponses[i]) ? E.reponses[i] : null; if (!r) return `<tr><td>${i + 1}. ${echapper(et.titre)}</td><td>Pas de réponse</td></tr>`;
+    const c = et.choix[r.final];
+    let t = `Choix ${lettre(r.final)} · ${VERDICTS[c.points]}`;
+    if (r.premier !== undefined) t += `<br><small>2e essai, 1er choix ${lettre(r.premier)} · ${VERDICTS[et.choix[r.premier].points]}</small>`;
+    return `<tr><td>${i + 1}. ${echapper(et.titre)}</td><td>${t}</td></tr>`;
+  }).join("");
+  const grille = S.criteres.map((c, i) => `<tr><td>${i + 1}. ${echapper(c.nom)}<br><small>${echapper(c.trois)}</small></td><td>0 · 1 · 2 · 3</td></tr>`).join("");
+  return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Récapitulatif ${echapper(E.prenom + " " + E.nom)}</title>
+<style>body{font-family:Arial,Helvetica,sans-serif;color:#14222F;max-width:720px;margin:24px auto;padding:0 16px;line-height:1.45}
+h1{color:#1F4E78;font-size:22px;border-bottom:3px solid #E8601C;padding-bottom:6px}h2{color:#1F4E78;font-size:17px;margin-top:22px}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #C9D6E3;padding:6px 8px;text-align:left;vertical-align:top}th{background:#D6E4F0}
+.mail{border:1px solid #C9D6E3;padding:12px;white-space:pre-wrap}small{color:#4A5B6B}</style></head><body>
+<h1>Au bureau · ${echapper(S.titre)}, exemple guidé (${S.niveau})</h1>
+<p><b>${echapper(E.prenom)} ${echapper(E.nom)}</b> · classe ${echapper(E.classe)} · ${new Date().toLocaleDateString("fr-CH")}</p>
+<h2>Parcours</h2><table><tr><th>Étape</th><th>Réaction</th></tr>${lignes}</table>
+<p>Fin obtenue · <b>${echapper(f.titre)}</b></p>
+<h2>${echapper(S.production.libelle)}</h2><p><b>${echapper(S.production.champObjet || "Objet")}</b> · ${echapper(E.objet || "(vide)")}</p><div class="mail">${echapper(E.message)}</div>
+<h2>Grille OCO (enseignant)</h2><table><tr><th>Critère</th><th>Niveau</th></tr>${grille}</table>
+</body></html>`;
+}
+
+function ecranRecap(){
+  const texte = texteRecap();
+  const zone = h("textarea", { class: "recap", id: "recap", readonly: true, "aria-label": "Texte du récapitulatif" }); zone.value = texte;
+  const msg = h("p", { class: "message", id: "msg-recap", role: "status" });
+  const btnTel = h("button", { class: "btn principal", hidden: true, onclick: async () => {
+    const dl = await outilTelechargement;
+    if (!dl) return;
+    try {
+      const nomFichier = `Au_bureau_${S.nn}_${(E.nom || "eleve").replace(/[^\p{L}\p{N}-]+/gu, "_")}_${(E.prenom || "").replace(/[^\p{L}\p{N}-]+/gu, "_")}.html`;
+      await dl.save({ filename: nomFichier, data: htmlRecap() });
+      msg.textContent = "Fichier enregistré. Joignez-le au devoir dans Google Classroom.";
+    } catch (e) {
+      msg.textContent = e && e.code === "declined" ? "Téléchargement annulé." : "Le téléchargement n'est pas possible ici. Utilisez le bouton Copier.";
+    }
+  } }, "Télécharger le récapitulatif");
+  outilTelechargement.then(dl => { if (dl) btnTel.hidden = false; });
+  return h("div", { class: "page apparait", style: "padding:0" },
+    h("h2", null, "Votre récapitulatif"),
+    h("div", { class: "carte" },
+      h("p", null, "Rendez ce récapitulatif dans Google Classroom. Téléchargez-le et joignez le fichier au devoir, ou copiez le texte et collez-le dans le devoir."),
+      zone,
+      h("div", { class: "actions" }, btnTel,
+        h("button", { class: "btn", onclick: () => {
+          const fallback = () => { zone.focus(); zone.select(); msg.textContent = "Le texte est sélectionné. Copiez-le avec Ctrl + C (ou un appui long sur téléphone)."; };
+          try { navigator.clipboard.writeText(texte).then(() => { msg.textContent = "Récapitulatif copié. Collez-le dans le devoir Google Classroom."; }, fallback); } catch (e) { fallback(); }
+        } }, "Copier le texte")),
+      msg),
+    h("div", { class: "actions" },
+      h("button", { class: "btn", onclick: () => aller("production") }, "Modifier mon e-mail"),
+      h("button", { class: "btn", onclick: recommencer }, "Rejouer le scénario"))
+  );
+}
+
+let confirmeRaz = 0;
+function recommencer(ev){
+  const b = ev && ev.currentTarget;
+  if (b && confirmeRaz < Date.now() - 5000){
+    confirmeRaz = Date.now(); const t = b.textContent; b.textContent = "Confirmer, tout effacer";
+    setTimeout(() => { if (b.isConnected) b.textContent = t; confirmeRaz = 0; }, 5000); return;
+  }
+  confirmeRaz = 0;
+  const garde = { prenom: E.prenom, nom: E.nom, classe: E.classe };
+  E = Object.assign(etatVide(), garde); sauver(); aller("intro");
+}
+
+const outilTelechargement = (async () => {
+  try { return (window.claude && window.claude.use) ? await window.claude.use("downloads") : null; } catch (e) { return null; }
+})();
+
+function rendre(){
+  app.replaceChildren();
+  const vue = { intro: ecranIntro, etape: ecranEtape, fin: ecranFin, production: ecranProduction, recap: ecranRecap }[E.ecran] || ecranIntro;
+  app.append(vue());
+}
+rendre();
+</script>
+
+</body></html>

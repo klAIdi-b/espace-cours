@@ -1,0 +1,291 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Révisions, travail et politique sociale</title>
+<script id="suivi-ec">
+// ---------------------------------------------------------------- suivi des exercices (Espace cours)
+// Bouton « Envoyer mon résultat à l'enseignant » : ouvre le Google Form de l'enseignant (compte eduge), déjà rempli.
+// Rien n'est envoyé sans ce clic, puis le clic sur « Envoyer » dans le formulaire.
+(function(){
+  var FORM = {"url":"https://docs.google.com/forms/d/e/1FAIpQLSfslOOOdaTYM58H3aXUpuOAjlAvKFBimegRlKyQglnJKoMLvQ/viewform","champs":{"ex":"entry.1931998358","titre":"entry.1982676462","cours":"entry.1709187195","classe":"entry.1860396507","score":"entry.56671771","sur":"entry.641575250","points":"entry.1004497509","c":"entry.1943095132"}};
+  var COURS = "B4 Économie", CLASSE = "3e CFC";
+  function controle(ex, score, sur){ var s=String(ex)+"|"+score+"|"+sur+"|espace-cours-suivi-2026", x=0x811c9dc5; for(var i=0;i<s.length;i++){ x^=s.charCodeAt(i); x=Math.imul(x,0x01000193)>>>0; } return (x>>>0).toString(36); }
+  function enc(v){ return encodeURIComponent(String(v)).replace(/[!'()*]/g,function(c){ return "%"+c.charCodeAt(0).toString(16).toUpperCase(); }); }
+  function slug(t){ return String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40); }
+  function style(){
+    if(document.getElementById("suivi-ec-style")) return;
+    var s=document.createElement("style"); s.id="suivi-ec-style";
+    s.textContent=".suivi-ec{margin:16px 0 6px;display:grid;justify-items:center;gap:6px;text-align:center}"+
+      ".suivi-ec a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border-radius:12px;background:#E8601C;color:#fff;font:700 17px/1.2 Arial,Helvetica,sans-serif;text-decoration:none;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18);-webkit-tap-highlight-color:transparent;touch-action:manipulation}"+
+      "@media (hover:hover){.suivi-ec a:hover{background:#C4501A}}.suivi-ec a:focus-visible{outline:3px solid #1F4E78;outline-offset:3px}"+
+      ".suivi-ec p{margin:0;max-width:56ch;font-size:13px;line-height:1.45;opacity:.85}"+
+      ".suivi-ec-aide{margin:14px auto 6px;max-width:56ch;font-size:14px;line-height:1.45;text-align:center;opacity:.85}";
+    (document.head||document.documentElement).appendChild(s);
+  }
+  window.SuiviEC = {
+    slug: slug,
+    // o = { ex, titre, score, sur, points?, tu? } ; renvoie un élément à placer sous le résultat
+    bouton: function(o){
+      style();
+      var v={ ex:o.ex, titre:o.titre, cours:COURS, classe:CLASSE, score:o.score, sur:o.sur, points:o.points==null?"":o.points, c:controle(o.ex,o.score,o.sur) };
+      var q=["usp=pp_url"].concat(Object.keys(FORM.champs).map(function(k){ return FORM.champs[k]+"="+enc(v[k]); })).join("&");
+      var d=document.createElement("div"); d.className="suivi-ec";
+      var a=document.createElement("a"); a.href=FORM.url+"?"+q; a.target="_blank"; a.rel="noopener"; a.id="envoyer-resultat";
+      a.textContent="Envoyer mon résultat à l’enseignant";
+      var p=document.createElement("p");
+      p.textContent= o.tu
+        ? "Un formulaire s’ouvre, déjà rempli. Connecte-toi avec ton adresse eduge (pas ton adresse personnelle), coche « Enregistrer mon adresse e-mail », puis appuie sur « Envoyer »."
+        : "Un formulaire s’ouvre, déjà rempli. Connectez-vous avec votre adresse eduge (pas votre adresse personnelle), cochez « Enregistrer mon adresse e-mail », puis appuyez sur « Envoyer ».";
+      d.appendChild(a); d.appendChild(p); return d;
+    },
+    // phrase affichée à la place du bouton quand l'envoi n'est pas proposé
+    aide: function(texte){ style(); var p=document.createElement("p"); p.className="suivi-ec-aide"; p.textContent=texte; return p; }
+  };
+})();
+</script>
+<style>
+:root{--bg:#F3F6FA;--sf:#FFFFFF;--ink:#14263B;--mu:#526579;--li:#CFDDEA;--he:#1F4E78;--pr:#1F4E78;--pi:#FFFFFF;--so:#D6E4F0;--ac:#E8601C;--ok:#1D7447;--oks:#E3F2E9;--ko:#B3261E;--kos:#FBE8E6;color-scheme:light}
+:root[data-theme=dark]{--bg:#0D1824;--sf:#152538;--ink:#E6EDF5;--mu:#9DB0C4;--li:#2A4059;--he:#9CC3E8;--pr:#3A77AD;--pi:#FFFFFF;--so:#1B3149;--ac:#F0793C;--ok:#5CC18C;--oks:#16362A;--ko:#F07A72;--kos:#3B1D1D;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+header{background:var(--pr);color:var(--pi);padding:14px 18px;display:flex;align-items:center;gap:12px}
+header .t{flex:1;min-width:0}header h1{font-size:19px;margin:0;line-height:1.25}header .s{font-size:13px;opacity:.85}
+header button{background:transparent;border:1px solid rgba(255,255,255,.5);color:var(--pi);border-radius:8px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer}
+main{max-width:760px;margin:0 auto;padding:18px 14px 60px}
+h2{color:var(--he);font-size:21px;margin:8px 0 12px}h3{color:var(--he);font-size:17px;margin:0 0 6px}
+.card{background:var(--sf);border:1px solid var(--li);border-radius:12px;padding:16px;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.btn{display:inline-block;background:var(--pr);color:var(--pi);border:0;border-radius:10px;padding:11px 16px;font:inherit;font-weight:600;cursor:pointer;margin:4px 6px 4px 0}
+.btn.ac{background:var(--ac)}.btn.gh{background:transparent;color:var(--he);border:1px solid var(--li)}.btn:disabled{opacity:.45;cursor:default}
+.bar{height:8px;background:var(--so);border-radius:6px;overflow:hidden;margin:8px 0 4px}.bar i{display:block;height:100%;background:var(--ac)}
+.mu{color:var(--mu);font-size:14px}.tag{display:inline-block;font-size:12px;font-weight:700;color:var(--ac);text-transform:uppercase;letter-spacing:.06em}
+.opt{display:block;width:100%;text-align:left;background:var(--sf);color:var(--ink);border:2px solid var(--li);border-radius:10px;padding:12px 14px;margin:8px 0;font:inherit;cursor:pointer}
+.opt.sel{border-color:var(--pr);background:var(--so)}.opt.ok{border-color:var(--ok);background:var(--oks)}.opt.ko{border-color:var(--ko);background:var(--kos)}
+.ctx{background:var(--so);border-left:4px solid var(--pr);padding:10px 14px;border-radius:0 8px 8px 0;margin:0 0 12px}
+.q{font-size:18px;font-weight:600;margin:0 0 10px}
+.fb{margin-top:12px;padding:12px 14px;border-radius:10px}.fb.ok{background:var(--oks);border:1px solid var(--ok)}.fb.ko{background:var(--kos);border:1px solid var(--ko)}.fb.ne{background:var(--so);border:1px solid var(--li)}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--li)}.row:last-child{border-bottom:0}.row .l{flex:1 1 220px}
+.chip{border:2px solid var(--li);background:var(--sf);color:var(--ink);border-radius:20px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}.chip.sel{border-color:var(--pr);background:var(--so);font-weight:600}
+.chip.ok{border-color:var(--ok);background:var(--oks)}.chip.ko{border-color:var(--ko);background:var(--kos)}
+select{font:inherit;padding:6px 8px;border-radius:8px;border:2px solid var(--li);background:var(--sf);color:var(--ink);max-width:100%}
+select.ok{border-color:var(--ok)}select.ko{border-color:var(--ko)}
+textarea{width:100%;min-height:110px;font:inherit;padding:10px;border-radius:10px;border:2px solid var(--li);background:var(--sf);color:var(--ink)}
+.top .btn{white-space:nowrap;margin:0}.sure{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.flash{min-height:200px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:21px;font-weight:600;cursor:pointer;background:var(--sf);border:2px solid var(--li);border-radius:14px;padding:24px}
+.flash.back{background:var(--so);font-weight:400;font-size:18px}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{border:1px solid var(--li);padding:6px 8px;text-align:left}th{background:var(--pr);color:var(--pi)}
+ul{padding-left:20px;margin:6px 0}.plus{border-left:4px solid var(--ac)}
+</style></head><body>
+<header><div class="t"><h1>Révisions, travail et politique sociale</h1><div class="s">B4 Économie · Chapitre 18 · Employé·e de commerce CFC, 3e année</div></div><button id="th" type="button">Thème</button></header>
+<main id="m"></main>
+<script>
+(function(){
+var D={"code":"B4_Ch18","title":"Révisions, travail et politique sociale","sub":"B4 Économie · Chapitre 18 · Employé·e de commerce CFC, 3e année","welcome":{"title":"Réviser le chapitre 18","text":"Commencez par le parcours de vie, qui vous fait suivre Noah de son apprentissage à sa retraite. Travaillez ensuite les quatre thèmes et la série des notions à ne pas confondre."},"special":{"kind":"path","tag":"Méthode du chapitre","title":"Parcours de vie de Noah","text":"Suivez Noah à travers dix étapes de sa vie. À chaque étape, choisissez ce qui le protège ou ce qui se passe sur le marché du travail.","steps":[{"age":"16 ans","t":"Noah commence un apprentissage d’employé de commerce dans une PME genevoise.","q":"Sur le marché du travail, Noah forme","opts":["l’offre de travail","la demande de travail","le patronat","une CCT"],"a":0,"why":"Il propose son travail, il fait partie de l’offre. L’entreprise forme la demande."},{"age":"17 ans","t":"En descendant l’escalier du bureau, Noah se tord la cheville.","q":"Quelle assurance paie ses soins ?","opts":["L’assurance accidents","L’AVS","L’assurance chômage","Les APG"],"a":0,"why":"Un accident professionnel d’un salarié est couvert par l’assurance accidents."},{"age":"19 ans","t":"Noah obtient son CFC. L’entreprise ne peut pas l’engager. Il cherche pendant deux mois.","q":"Quelle forme de chômage ?","opts":["Frictionnel","Structurel","Conjoncturel","Saisonnier"],"a":0,"why":"C’est un passage court entre la formation et un emploi."},{"age":"20 ans","t":"Noah trouve un emploi dans une banque. Son salaire suit la convention de la branche.","q":"Comment s’appelle cet accord entre syndicats et employeurs ?","opts":["Une convention collective de travail","Un contrat de bail","Une rente AVS","Un salaire minimum cantonal"],"a":0,"why":"La CCT fixe salaires et conditions de travail d’une branche."},{"age":"22 ans","t":"Noah effectue trois semaines de cours de répétition à l’armée.","q":"Qui compense sa perte de salaire ?","opts":["Les APG","L’AI","L’aide sociale","La LAMal"],"a":0,"why":"Les allocations pour perte de gain couvrent le service militaire et civil."},{"age":"31 ans","t":"Noah devient père et prend son congé paternité.","q":"Qui lui verse une allocation pendant ce congé ?","opts":["Les APG","L’AVS","L’assurance chômage","L’assurance accidents"],"a":0,"why":"Les APG couvrent aussi la maternité et la paternité. Il reçoit en plus des allocations familiales."},{"age":"44 ans","t":"La banque automatise le traitement des paiements. Le poste de Noah est supprimé.","q":"Quelle forme de chômage et que doit-il faire en premier ?","opts":["Structurel, s’inscrire à l’ORP","Saisonnier, attendre l’été","Frictionnel, ne rien faire","Conjoncturel, demander une rente AVS"],"a":0,"why":"La technologie supprime durablement son poste. Il s’inscrit à l’ORP pour toucher des indemnités et être accompagné."},{"age":"44 ans","t":"Son gain assuré est de CHF 7’000.-. Il a deux enfants à charge.","q":"Quelle indemnité mensuelle peut-il recevoir ?","opts":["CHF 5’600.-, soit 80 %","CHF 7’000.-, soit 100 %","CHF 4’900.-, soit 70 %","Aucune"],"a":0,"why":"Avec des enfants à charge, le taux est de 80 %, soit 0,8 × 7’000."},{"age":"45 ans","t":"Noah suit une formation en analyse de données financée par l’assurance chômage et retrouve un emploi.","q":"Comment s’appelle cette aide ?","opts":["Une mesure de réinsertion","L’aide sociale","Un subside","Une rente AI"],"a":0,"why":"L’assurance chômage finance des mesures pour retrouver un emploi."},{"age":"65 ans","t":"Noah prend sa retraite. En décembre, il reçoit un montant supplémentaire.","q":"De quoi s’agit-il ?","opts":["La 13e rente AVS","Une indemnité de chômage","Une allocation familiale","Une APG"],"a":0,"why":"La 13e rente AVS, acceptée en mars 2024, est versée chaque décembre depuis 2026."}]},"themes":[{"id":"t1","name":"Le marché du travail et les salaires","rappel":"\u003cul>\u003cli>\u003cb>Offre de travail\u003c/b>, les personnes. \u003cb>Demande\u003c/b>, les employeurs. Le \u003cb>salaire\u003c/b> est le prix.\u003c/li>\u003cli>Marchés primaire ou secondaire, formel ou informel, interne ou externe, permanent ou temporaire.\u003c/li>\u003cli>\u003cb>CCT\u003c/b> négociées par syndicats et patronat, \u003cb>paix du travail\u003c/b>.\u003c/li>\u003cli>Salaire minimum genevois, \u003cb>CHF 24.59\u003c/b> de l’heure en 2026, indexé.\u003c/li>\u003c/ul>","qs":[{"id":"a1","t":"qcm","q":"Une entreprise publie une offre d’emploi. Sur le marché du travail, elle forme","opts":["la demande de travail","l’offre de travail","le marché informel","le chômage frictionnel"],"a":0,"no":{"1":"Attention, l’offre de travail vient des personnes qui cherchent un emploi."},"why":"L’employeur demande du travail.","src":"d"},{"id":"a2","t":"cls","q":"Quel type de marché ?","cats":["Primaire","Secondaire","Informel"],"items":[["CDI dans une assurance avec formation continue",0],["Travail au noir dans un restaurant",2],["Emploi sur appel, quelques heures, sans perspective",1],["Poste de cadre dans l’administration cantonale",0]],"why":"Primaire, stable et protégé. Secondaire, précaire. Informel, non déclaré.","src":"d"},{"id":"a3","t":"qcm","q":"Que garantit la paix du travail ?","opts":["Pas de grève ni de lock-out pendant la CCT","Aucun licenciement","Des salaires fixés par l’État","L’interdiction des syndicats"],"a":0,"why":"Les partenaires sociaux s’engagent à négocier plutôt qu’à faire grève.","src":"d"},{"id":"a4","t":"match","q":"Associez chaque acteur à son rôle.","pairs":[["Syndicats","Défendent les salariés"],["Patronat","Défend les employeurs"],["SECO et ORP","Organisent la politique de l’emploi"],["Employés","Offrent leur travail"]],"why":"Les acteurs du marché du travail.","src":"d"},{"id":"a5","t":"qcm","q":"Pourquoi le salaire minimum genevois change-t-il chaque année ?","opts":["Il est indexé au coût de la vie","Il est négocié par la BNS","Il dépend du chômage de l’année","Il suit le prix du pétrole"],"a":0,"why":"Il suit l’indice genevois des prix à la consommation.","src":"d"},{"id":"a6","t":"vf","q":"La Suisse a un salaire minimum national fixé par la Confédération.","a":false,"why":"Faux. Seuls quelques cantons, dont Genève, ont un salaire minimum légal.","src":"d"},{"id":"a7","t":"qcm","q":"Les hôpitaux manquent d’infirmières. Que devrait-il arriver à leurs salaires ?","opts":["Ils tendent à augmenter","Ils tendent à baisser","Ils ne changent jamais","Ils sont fixés par l’AVS"],"a":0,"why":"La demande de travail dépasse l’offre, pression à la hausse.","src":"d"},{"id":"a8","t":"free","q":"Expliquez les trois mécanismes qui déterminent un salaire en Suisse, avec un exemple pour chacun.","model":"Le marché, des compétences rares sont mieux payées (spécialiste informatique). La CCT, les partenaires sociaux fixent des salaires minimaux par branche (hôtellerie). La loi, un salaire minimum cantonal s’applique à tous (Genève, CHF 24.59 de l’heure en 2026).","crit":["le marché","la CCT","la loi","un exemple pour chacun"],"src":"d"}]},{"id":"t2","name":"Le chômage","rappel":"\u003cul>\u003cli>Taux = chômeurs / population active × 100.\u003c/li>\u003cli>\u003cb>SECO\u003c/b>, inscrits à l’ORP. \u003cb>BIT\u003c/b>, toutes les personnes qui cherchent, chiffre plus élevé.\u003c/li>\u003cli>Formes, \u003cb>frictionnel\u003c/b>, \u003cb>saisonnier\u003c/b>, \u003cb>conjoncturel\u003c/b>, \u003cb>structurel\u003c/b>.\u003c/li>\u003c/ul>","qs":[{"id":"b1","t":"qcm","q":"90 000 actifs, 2 700 chômeurs. Taux de chômage ?","opts":["3 %","2,7 %","30 %","0,3 %"],"a":0,"why":"2 700 / 90 000 × 100 = 3 %.","src":"d"},{"id":"b2","t":"qcm","q":"Pourquoi le taux BIT est-il plus élevé que le taux SECO ?","opts":["Il compte aussi les personnes non inscrites à l’ORP","Il compte les retraités","Il ne compte que les jeunes","Il est calculé seulement dans les villes"],"a":0,"why":"Le SECO compte les inscrits, le BIT toutes les personnes qui cherchent.","src":"d"},{"id":"b3","t":"cls","q":"Quelle forme de chômage ?","cats":["Frictionnel","Saisonnier","Conjoncturel","Structurel"],"items":[["Un apprenti cherche pendant un mois après son CFC",0],["Un moniteur de ski au printemps",1],["Des licenciements pendant une récession",2],["Un employé remplacé par un logiciel",3]],"why":"On regarde la cause du chômage.","src":"d"},{"id":"b4","t":"qcm","q":"Quelle forme de chômage est en général la plus longue ?","opts":["Structurel","Frictionnel","Saisonnier","Aucune"],"a":0,"why":"Il faut souvent se reconvertir, ce qui prend du temps.","src":"d"},{"id":"b5","t":"gap","q":"Complétez.","text":"Le taux de chômage se calcule en divisant le nombre de [0] par la [1] et en multipliant par [2].","gaps":[{"opts":["chômeurs","habitants"],"a":"chômeurs"},{"opts":["population active","population totale"],"a":"population active"},{"opts":["100","12"],"a":"100"}],"why":"La population active regroupe les personnes en emploi et les chômeurs.","src":"d"},{"id":"b6","t":"vf","q":"Une personne qui cherche un emploi sans être inscrite à l’ORP est comptée par le SECO.","a":false,"why":"Faux. Elle est comptée seulement par le BIT.","src":"d"},{"id":"b7","t":"qcm","q":"Un maçon sans travail pendant les semaines de gel. Quelle forme ?","opts":["Saisonnier","Structurel","Frictionnel","Conjoncturel"],"a":0,"why":"La construction ralentit en hiver.","src":"d"},{"id":"b8","t":"free","q":"Expliquez la différence entre chômage conjoncturel et chômage structurel, avec un exemple pour chacun.","model":"Le chômage conjoncturel vient d’un ralentissement temporaire de l’économie, par exemple pendant une récession. Le chômage structurel vient d’une transformation durable, les compétences ne correspondent plus aux besoins, par exemple des métiers de l’imprimerie face au numérique.","crit":["cause temporaire pour le conjoncturel","transformation durable pour le structurel","un exemple juste pour chacun"],"src":"d"}]},{"id":"t3","name":"L’évolution du marché du travail","rappel":"\u003cul>\u003cli>Secteurs \u003cb>primaire\u003c/b>, \u003cb>secondaire\u003c/b>, \u003cb>tertiaire\u003c/b>. Environ trois actifs sur quatre dans le tertiaire.\u003c/li>\u003cli>\u003cb>Changement structurel\u003c/b>, transformation durable de la structure de l’économie.\u003c/li>\u003cli>Facteurs, \u003cb>technologie\u003c/b>, \u003cb>démographie\u003c/b>, \u003cb>mondialisation\u003c/b>.\u003c/li>\u003c/ul>","qs":[{"id":"c1","t":"cls","q":"Quel secteur ?","cats":["Primaire","Secondaire","Tertiaire"],"items":[["Une exploitation maraîchère",0],["Une entreprise pharmaceutique",1],["Une compagnie d’assurance",2],["Une manufacture horlogère",1],["Une école",2]],"why":"Nature, transformation, services.","src":"d"},{"id":"c2","t":"qcm","q":"Pourquoi la part du secteur primaire a-t-elle fortement baissé ?","opts":["La mécanisation permet de produire plus avec moins de personnes","Les Suisses mangent moins","L’agriculture est interdite","Les paysans sont tous partis à l’étranger"],"a":0,"why":"La productivité agricole a fortement augmenté.","src":"d"},{"id":"c3","t":"match","q":"Associez chaque situation au facteur d’évolution.","pairs":[["Un logiciel trie les factures","Technologie"],["Moins de jeunes arrivent sur le marché","Démographie"],["Une production est déplacée en Asie","Mondialisation"]],"why":"Trois forces transforment le marché du travail.","src":"d"},{"id":"c4","t":"qcm","q":"Quelle conséquence le vieillissement de la population a-t-il sur le marché du travail ?","opts":["Des pénuries de main-d’œuvre dans certains métiers","Plus de jeunes chômeurs","La disparition du secteur tertiaire","Une baisse des salaires dans la santé"],"a":0,"why":"Les départs à la retraite dépassent les arrivées.","src":"d"},{"id":"c5","t":"vf","q":"Les nouvelles technologies ne font que supprimer des emplois.","a":false,"why":"Faux. Elles en suppriment certains et en créent d’autres, avec de nouvelles compétences.","src":"d"},{"id":"c6","t":"qcm","q":"Une viticultrice vend son vin dans sa propre cave. Son activité relève","opts":["du primaire et du tertiaire","du primaire seulement","du secondaire seulement","du tertiaire seulement"],"a":0,"why":"Elle produit (primaire) et vend directement (tertiaire).","src":"d"},{"id":"c7","t":"qcm","q":"Que doit faire un employé pour rester employable face aux changements ?","opts":["Se former tout au long de sa vie","Refuser les nouvelles technologies","Changer de canton","Attendre la retraite"],"a":0,"why":"La formation continue permet de s’adapter aux nouveaux besoins.","src":"d"},{"id":"c8","t":"free","q":"Choisissez un métier du commerce. Expliquez comment l’intelligence artificielle peut le transformer et quelles compétences deviendront importantes.","model":"Exemple, un employé de comptabilité. La saisie des factures peut être automatisée. Les compétences de contrôle, d’analyse, de conseil au client et de maîtrise des outils numériques deviennent plus importantes.","crit":["une tâche automatisable","une compétence qui gagne en importance","un lien avec le changement structurel"],"src":"d"}]},{"id":"t4","name":"La politique sociale","rappel":"\u003cul>\u003cli>Objectifs, \u003cb>justice sociale\u003c/b> et \u003cb>sécurité sociale\u003c/b> (Constitution).\u003c/li>\u003cli>AVS, AI, AC, LAMal, assurance accidents, APG.\u003c/li>\u003cli>Aide sociale (dernier recours), allocations, subsides, réinsertion.\u003c/li>\u003cli>AC, inscription à l’ORP, \u003cb>70 %\u003c/b> ou \u003cb>80 %\u003c/b> du gain assuré.\u003c/li>\u003cli>Défis et \u003cb>conflits d’objectifs\u003c/b>.\u003c/li>\u003c/ul>","qs":[{"id":"d1","t":"match","q":"Associez chaque assurance à son risque.","pairs":[["AVS","Vieillesse"],["AI","Invalidité"],["AC","Chômage"],["APG","Service militaire, maternité, paternité"]],"why":"Chaque assurance couvre un risque précis.","src":"d"},{"id":"d2","t":"qcm","q":"Quand intervient l’aide sociale ?","opts":["Quand une personne n’a plus de moyens suffisants, en dernier recours","Avant toutes les assurances","Seulement à la retraite","Seulement pour les apprentis"],"a":0,"why":"C’est le dernier filet de sécurité.","src":"d"},{"id":"d3","t":"qcm","q":"Gain assuré de CHF 5’000.-, sans enfant. Indemnité de chômage ?","opts":["Environ CHF 3’500.-","CHF 5’000.-","CHF 4’000.-","CHF 2’500.-"],"a":0,"why":"70 % de 5’000.","src":"d"},{"id":"d4","t":"cls","q":"Justice sociale ou sécurité sociale ?","cats":["Justice sociale","Sécurité sociale"],"items":[["Subsides d’assurance maladie pour les ménages modestes",0],["Rente AVS",1],["Bourses d’études",0],["Indemnités de chômage",1]],"why":"La justice sociale aide les plus défavorisés, la sécurité sociale protège contre les risques.","src":"d"},{"id":"d5","t":"qcm","q":"Pourquoi le vieillissement pèse-t-il sur l’AVS ?","opts":["Moins de cotisants par rentier","L’AVS est payée par la BNS","Les retraités paient plus de cotisations","Les primes maladie baissent"],"a":0,"why":"L’AVS est financée surtout par les cotisations des actifs.","src":"d"},{"id":"d6","t":"qcm","q":"Un canton baisse fortement l’impôt des entreprises. Quel conflit d’objectifs ?","opts":["Attirer des entreprises contre financer les prestations sociales","Inflation contre déflation","Offre contre demande de pain","AVS contre AI"],"a":0,"why":"Moins de recettes fiscales pour financer le social.","src":"d"},{"id":"d7","t":"vf","q":"Les objectifs de la politique sociale sont inscrits dans la Constitution fédérale.","a":true,"why":"Vrai, notamment aux articles 12 et 41.","src":"d"},{"id":"d8","t":"free","q":"Expliquez un conflit entre un objectif économique et un objectif social, puis dites comment le développement durable cherche à le dépasser.","model":"Faciliter les licenciements rend le marché du travail plus flexible et peut encourager l’embauche, mais réduit la sécurité de l’emploi. Le développement durable cherche des solutions qui tiennent compte en même temps de l’économie, de la société et de l’environnement, par exemple la flexibilité accompagnée de formation et de protection.","crit":["un objectif économique","un objectif social opposé","le mécanisme du conflit","le lien avec le développement durable"],"src":"d"}]}],"mix":[{"id":"m1","t":"qcm","q":"Assurance sociale ou aide sociale ? « Prestation financée par l’impôt pour une personne sans moyens. »","opts":["Aide sociale","Assurance sociale","APG","CCT"],"a":0,"why":"Les assurances reposent sur des cotisations, l’aide sociale sur l’impôt.","src":"d"},{"id":"m2","t":"qcm","q":"Conjoncturel ou structurel ? « Les commandes reculent pendant six mois de crise mondiale. »","opts":["Conjoncturel","Structurel","Frictionnel","Saisonnier"],"a":0,"why":"Baisse temporaire liée à la conjoncture.","src":"d"},{"id":"m3","t":"qcm","q":"APG ou AC ? « Une salariée licenciée cherche un emploi. »","opts":["AC","APG","AVS","AI"],"a":0,"why":"Le chômage relève de l’assurance chômage.","src":"d"},{"id":"m4","t":"qcm","q":"SECO ou BIT ? « Enquête trimestrielle de l’OFS, comparable avec l’Europe. »","opts":["BIT","SECO","ORP","CCT"],"a":0,"why":"L’OFS publie le chômage au sens du BIT.","src":"d"},{"id":"m5","t":"qcm","q":"CCT ou salaire minimum cantonal ? « Négocié par les syndicats et le patronat d’une branche. »","opts":["CCT","Salaire minimum cantonal","Indemnité de chômage","Subside"],"a":0,"why":"Le salaire minimum cantonal est fixé par la loi.","src":"d"},{"id":"m6","t":"qcm","q":"Offre ou demande de travail ? « Un étudiant cherche un job d’été. »","opts":["Offre de travail","Demande de travail","Patronat","Marché interne"],"a":0,"why":"Il propose son travail.","src":"d"}],"repriseTitle":"Questions de reprise des chapitres 16 et 17","reprise":[{"id":"r1","t":"qcm","q":"Les salaires augmentent dans les restaurants. Que devient l’offre de repas ?","opts":["Elle se déplace à gauche","Elle se déplace à droite","La demande se déplace à droite","Rien ne change"],"a":0,"why":"Un coût de production augmente.","src":"d"},{"id":"r2","t":"qcm","q":"Quel agent économique verse les rentes AVS ?","opts":["L’État (assurances sociales)","Les banques","Le reste du monde","Les entreprises"],"a":0,"why":"Les assurances sociales relèvent de l’État dans le circuit économique.","src":"d"}],"plus":[{"id":"p1","t":"qcm","ctx":"En octobre 2026, le taux de chômage SECO était de 3,0 % en Suisse et de 5,3 % à Genève. Au 3e trimestre 2026, le taux BIT atteignait 5,6 % (OFS).","q":"Pourquoi le taux BIT dépasse-t-il nettement le taux SECO ?","opts":["Il compte aussi les personnes non inscrites qui cherchent un emploi","Il ne compte que Genève","Il inclut les retraités","Il est calculé par la BNS"],"a":0,"why":"Sources, SECO (octobre 2026) et OFS, communiqué du 12.11.2026.","src":"e"},{"id":"p2","t":"qcm","ctx":"Les primes d’assurance maladie augmentent de 5,0 % en moyenne en 2027, à 412 francs par mois (OFSP, 29.09.2026).","q":"Quel instrument de politique sociale aide les ménages modestes à payer ces primes ?","opts":["Les subsides d’assurance maladie","Les APG","L’assurance chômage","Le salaire minimum"],"a":0,"why":"Les cantons versent des subsides aux ménages aux revenus modestes.","src":"e"},{"id":"p3","t":"qcm","ctx":"La 13e rente AVS est versée pour la première fois en décembre 2026. Elle coûte plus de 4 milliards de francs par an (OFAS).","q":"Quelle est la principale source de financement de l’AVS ?","opts":["Les cotisations des assurés et des employeurs","Les primes maladie","Les bénéfices de la BNS uniquement","Les amendes"],"a":0,"why":"La majeure partie des dépenses de l’AVS est couverte par les cotisations. Source, OFAS.","src":"e"},{"id":"p4","t":"free","ctx":"Depuis le 1er janvier 2026, le salaire minimum genevois est de CHF 24.59 brut de l’heure (Canton de Genève).","q":"Calculez le salaire brut d’un mois de 182 heures au salaire minimum, puis donnez un argument pour et un argument contre le salaire minimum.","model":"182 × 24.59 = CHF 4’475.38 brut. Pour, il protège contre la pauvreté au travail. Contre, il peut renchérir certains emplois peu qualifiés.","crit":["CHF 4’475.38","un argument pour","un argument contre"],"src":"e"}]};
+var KEY='rev_'+D.code, st={q:{},f:{}};
+try{var raw=localStorage.getItem(KEY); if(raw) st=JSON.parse(raw); if(!st.f) st.f={}; if(!st.q) st.q={};}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
+try{var tm=localStorage.getItem('rev_theme'); if(tm) document.documentElement.setAttribute('data-theme',tm); else if(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.setAttribute('data-theme','dark');}catch(e){}
+document.getElementById('th').onclick=function(){var r=document.documentElement,n=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('rev_theme',n);}catch(e){}};
+var M=document.getElementById('m');
+var today=function(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();};
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function h(s){return String(s);}
+var ALL=[];D.themes.forEach(function(t){t.qs.forEach(function(q){q.th=t.id;ALL.push(q);});});
+(D.mix||[]).forEach(function(q){q.th='mix';ALL.push(q);});(D.reprise||[]).forEach(function(q){q.th='rep';ALL.push(q);});(D.plus||[]).forEach(function(q){q.th='plus';ALL.push(q);});
+function rec(id){return st.q[id]||(st.q[id]={d:[],n:0,last:0,err:false});}
+function acquired(id){return rec(id).d.length>=3;}
+function core(){return ALL.filter(function(q){return q.th!=='plus';});}
+function pct(list){if(!list.length)return 0;return Math.round(100*list.filter(function(q){return acquired(q.id);}).length/list.length);}
+function bar(p){return '<div class="bar"><i style="width:'+p+'%"></i></div>';}
+
+function home(){
+  var c=core(), errs=ALL.filter(function(q){return st.q[q.id]&&st.q[q.id].err;});
+  var s='<div class="card"><h2>'+D.welcome.title+'</h2><p>'+D.welcome.text+'</p>'+bar(pct(c))+'<div class="mu">'+pct(c)+' % des questions acquises. Une question est acquise après trois réussites, lors de trois jours différents.</div>'
+   +'<p><button class="btn ac" id="day">Révision du jour</button><button class="btn gh" id="err"'+(errs.length?'':' disabled')+'>Refaire mes erreurs ('+errs.length+')</button></p></div>';
+  if(D.special) s+='<div class="card"><span class="tag">'+D.special.tag+'</span><h3>'+D.special.title+'</h3><p class="mu">'+D.special.text+'</p><button class="btn" id="sp">Commencer</button></div>';
+  s+='<h2>Les thèmes</h2><div class="grid">';
+  D.themes.forEach(function(t,i){s+='<div class="card"><span class="tag">Thème '+(i+1)+'</span><h3>'+t.name+'</h3>'+bar(pct(t.qs))+'<div class="mu">'+pct(t.qs)+' % acquis, '+t.qs.length+' questions</div><button class="btn" data-t="'+t.id+'">Rappel et série</button></div>';});
+  s+='</div>';
+  if(D.mix&&D.mix.length) s+='<div class="card"><span class="tag">Série finale</span><h3>Les notions à ne pas confondre</h3><p class="mu">Uniquement des questions qui mélangent des notions proches. À faire en dernier.</p><button class="btn" id="mix">Commencer</button></div>';
+  if(D.reprise&&D.reprise.length) s+='<div class="card"><span class="tag">Reprise</span><h3>'+D.repriseTitle+'</h3><button class="btn gh" id="rep">Commencer</button></div>';
+  if(D.plus&&D.plus.length) s+='<div class="card plus"><span class="tag">Pour aller plus loin</span><h3>Au-delà du dossier</h3><p class="mu">Ces questions élargissent le cours avec l’actualité. Elles ne font pas partie de l’évaluation.</p><button class="btn gh" id="plus">Commencer</button></div>';
+  s+='<div class="card"><h3>Plan conseillé avant l’évaluation</h3><table><tr><th>Quand</th><th>Quoi</th></tr><tr><td>J-7</td><td>Chaque thème, rappel puis série complète.</td></tr><tr><td>J-4</td><td>Révision du jour, puis vos erreurs.</td></tr><tr><td>J-2</td><td>Révision du jour, puis les notions à ne pas confondre.</td></tr><tr><td>J-1</td><td>Révision du jour seulement. Relisez les rappels des thèmes les moins acquis.</td></tr></table>'
+   +'<p><button class="btn gh" id="rs">Effacer ma progression</button></p></div>';
+  M.innerHTML=s; scrollTo(0,0);
+  document.getElementById('day').onclick=function(){var c2=core();var na=shuf(c2.filter(function(q){return !acquired(q.id);}));var ac=c2.filter(function(q){return acquired(q.id);}).sort(function(a,b){return rec(a.id).last-rec(b.id).last;});run(na.concat(ac).slice(0,10),'Révision du jour',false);};
+  document.getElementById('err').onclick=function(){run(shuf(errs),'Mes erreurs',false);};
+  [].forEach.call(document.querySelectorAll('[data-t]'),function(b){b.onclick=function(){theme(b.getAttribute('data-t'));};});
+  var x;
+  if(x=document.getElementById('mix')) x.onclick=function(){run(shuf(D.mix),'Notions à ne pas confondre',false);};
+  if(x=document.getElementById('rep')) x.onclick=function(){run(shuf(D.reprise),'Reprise',false);};
+  if(x=document.getElementById('plus')) x.onclick=function(){run(shuf(D.plus),'Pour aller plus loin',false);};
+  if(x=document.getElementById('sp')) x.onclick=function(){SPECIAL[D.special.kind]();};
+  document.getElementById('rs').onclick=function(){if(confirmBox()){st={q:{},f:{}};save();home();}};
+}
+var askReset=false;
+function confirmBox(){ if(askReset){askReset=false;return true;} askReset=true; var b=document.getElementById('rs'); b.textContent='Cliquez encore pour confirmer'; return false; }
+
+function theme(id){
+  var t=D.themes.filter(function(x){return x.id===id;})[0];
+  M.innerHTML='<div class="top"><button class="btn gh" id="bk">← Accueil</button></div><div class="card"><span class="tag">Rappel</span><h2>'+t.name+'</h2>'+t.rappel+'</div><button class="btn ac" id="go">Lancer la série ('+t.qs.length+' questions)</button>';
+  scrollTo(0,0);
+  document.getElementById('bk').onclick=home;
+  document.getElementById('go').onclick=function(){run(shuf(t.qs),t.name,true);};
+}
+
+function run(list,title,full){
+  var i=0, res=[];
+  function next(){ if(i>=list.length) return end(); show(list[i]); }
+  function show(q){
+    var s='<div class="top"><button class="btn gh" id="bk">← Accueil</button><span class="mu">'+title+', '+(i+1)+' / '+list.length+'</span></div><div class="card">';
+    if(q.ctx) s+='<div class="ctx">'+q.ctx+'</div>';
+    s+='<p class="q">'+q.q+'</p><div id="zone"></div><div class="sure" id="sure"><button class="btn" data-s="1">Valider, je suis sûr</button><button class="btn gh" data-s="0">Valider, pas sûr</button></div><div id="fb"></div></div>';
+    M.innerHTML=s; scrollTo(0,0);
+    document.getElementById('bk').onclick=home;
+    var Z=document.getElementById('zone'), get=RENDER[q.t](q,Z);
+    [].forEach.call(document.querySelectorAll('[data-s]'),function(b){b.onclick=function(){
+      var r=get(); if(r===null) return;
+      document.getElementById('sure').style.display='none';
+      var sure=b.getAttribute('data-s')==='1';
+      if(q.t==='free'){ selfEval(q,function(ok){finish(q,ok,sure);}); return; }
+      feedback(q,r.ok,r.msg,sure); finish(q,r.ok,sure,true);
+    };});
+  }
+  function feedback(q,ok,msg,sure){
+    var t=ok?(sure?'Juste.':'Juste, même si vous n’étiez pas sûr. Relisez l’explication pour consolider.'):(sure?'Pas juste, alors que vous étiez sûr. Lisez bien l’explication, c’est une confusion à corriger.':'Pas juste.');
+    document.getElementById('fb').innerHTML='<div class="fb '+(ok?'ok':'ko')+'"><b>'+t+'</b>'+(msg?'<br>'+msg:'')+'<br>'+q.why+(q.src==='e'?'<div class="mu">Enrichissement, au-delà du dossier.</div>':'')+'</div>';
+  }
+  function finish(q,ok,sure,showNext){
+    var r=rec(q.id); r.n++; r.last=Date.now(); r.err=!ok;
+    if(ok&&r.d.indexOf(today())<0) r.d.push(today());
+    if(!ok) r.d=r.d.slice(0, Math.max(0, r.d.length-1));
+    save(); res.push({q:q,ok:ok});
+    var fb=document.getElementById('fb'); var b=document.createElement('button'); b.className='btn ac'; b.textContent=i+1<list.length?'Question suivante':'Voir le bilan'; b.onclick=function(){i++;next();}; fb.appendChild(b);
+  }
+  function selfEval(q,cb){
+    var fb=document.getElementById('fb');
+    fb.innerHTML='<div class="fb ne"><b>Réponse modèle</b><br>'+q.model+'<br><b>Vérifiez votre réponse</b><ul>'+q.crit.map(function(c){return '<li>'+c+'</li>';}).join('')+'</ul><button class="btn" data-e="1">J’ai tous les éléments</button><button class="btn gh" data-e="0">Il me manque des éléments</button></div>';
+    [].forEach.call(fb.querySelectorAll('[data-e]'),function(b){b.onclick=function(){var ok=b.getAttribute('data-e')==='1';fb.innerHTML='<div class="fb ne">'+q.model+'</div>';cb(ok);};});
+  }
+  function end(){
+    var ok=res.filter(function(r){return r.ok;}).length, ko=res.filter(function(r){return !r.ok;});
+    var s='<div class="card"><h2>Bilan, '+title+'</h2><p class="q">'+ok+' réponses justes sur '+res.length+'</p>'+bar(Math.round(100*ok/Math.max(1,res.length)));
+    if(ko.length) s+='<p>À revoir</p><ul>'+ko.map(function(r){return '<li>'+r.q.q+'</li>';}).join('')+'</ul><button class="btn ac" id="redo">Refaire seulement ces erreurs</button>';
+    else s+='<p>Toutes les réponses sont justes. Revenez un autre jour, une question n’est acquise qu’après trois réussites lors de jours différents.</p>';
+    s+='<button class="btn gh" id="bk">Retour à l’accueil</button></div>';
+    M.innerHTML=s; scrollTo(0,0);
+    if(full||/^(Notions à ne pas confondre|Reprise|Pour aller plus loin)$/.test(title)){ var bq=M.querySelector('.card .bar'); if(bq) bq.parentNode.insertBefore(SuiviEC.bouton({ ex: "b4-ch18-" + SuiviEC.slug(title), titre: "Révisions, travail et politique sociale · " + title, score: ok, sur: res.length }), bq.nextSibling); } else { var bq2=M.querySelector('.card .bar'); if(bq2) bq2.parentNode.insertBefore(SuiviEC.aide("Pour envoyer votre résultat à votre enseignant, faites une série ou un thème complet. Le bouton n’apparaît pas en révision du jour ni quand vous refaites vos erreurs."), bq2.nextSibling); }
+    document.getElementById('bk').onclick=home;
+    var r=document.getElementById('redo'); if(r) r.onclick=function(){run(shuf(ko.map(function(x){return x.q;})),'Mes erreurs',false);};
+  }
+  next();
+}
+
+var RENDER={
+  qcm:function(q,Z){var order=shuf(q.opts.map(function(o,k){return k;})),sel=null;
+    Z.innerHTML=order.map(function(k){return '<button class="opt" data-k="'+k+'">'+q.opts[k]+'</button>';}).join('');
+    var bs=Z.querySelectorAll('.opt');[].forEach.call(bs,function(b){b.onclick=function(){if(Z.dataset.done)return;[].forEach.call(bs,function(x){x.classList.remove('sel');});b.classList.add('sel');sel=+b.getAttribute('data-k');};});
+    return function(){if(sel===null)return null;Z.dataset.done=1;[].forEach.call(bs,function(b){var k=+b.getAttribute('data-k');if(k===q.a)b.classList.add('ok');else if(k===sel)b.classList.add('ko');});
+      return {ok:sel===q.a,msg:sel!==q.a&&q.no&&q.no[sel]?q.no[sel]:''};};},
+  vf:function(q,Z){var sel=null;Z.innerHTML='<button class="opt" data-v="1">Vrai</button><button class="opt" data-v="0">Faux</button>';var bs=Z.querySelectorAll('.opt');
+    [].forEach.call(bs,function(b){b.onclick=function(){if(Z.dataset.done)return;[].forEach.call(bs,function(x){x.classList.remove('sel');});b.classList.add('sel');sel=b.getAttribute('data-v')==='1';};});
+    return function(){if(sel===null)return null;Z.dataset.done=1;[].forEach.call(bs,function(b){var v=b.getAttribute('data-v')==='1';if(v===q.a)b.classList.add('ok');else if(v===sel)b.classList.add('ko');});return {ok:sel===q.a,msg:''};};},
+  cls:function(q,Z){var items=shuf(q.items.map(function(it,k){return k;})),ch={};
+    Z.innerHTML=items.map(function(k){return '<div class="row"><div class="l">'+q.items[k][0]+'</div><div>'+q.cats.map(function(c,ci){return '<button class="chip" data-i="'+k+'" data-c="'+ci+'">'+c+'</button>';}).join(' ')+'</div></div>';}).join('');
+    var bs=Z.querySelectorAll('.chip');[].forEach.call(bs,function(b){b.onclick=function(){if(Z.dataset.done)return;var k=b.getAttribute('data-i');[].forEach.call(Z.querySelectorAll('[data-i="'+k+'"]'),function(x){x.classList.remove('sel');});b.classList.add('sel');ch[k]=+b.getAttribute('data-c');};});
+    return function(){if(Object.keys(ch).length<q.items.length)return null;Z.dataset.done=1;var bad=[];
+      [].forEach.call(bs,function(b){var k=+b.getAttribute('data-i'),c=+b.getAttribute('data-c');if(c===q.items[k][1])b.classList.add('ok');else if(ch[k]===c)b.classList.add('ko');});
+      q.items.forEach(function(it,k){if(ch[k]!==it[1])bad.push(it[0]+', '+q.cats[it[1]]);});
+      return {ok:!bad.length,msg:bad.length?'À corriger, '+bad.join(' ; ')+'.':''};};},
+  match:function(q,Z){var rights=shuf(q.pairs.map(function(p){return p[1];}).filter(function(v,i,a){return a.indexOf(v)===i;}));
+    Z.innerHTML=q.pairs.map(function(p,k){return '<div class="row"><div class="l">'+p[0]+'</div><select data-k="'+k+'"><option value="">Choisir</option>'+rights.map(function(r){return '<option>'+r+'</option>';}).join('')+'</select></div>';}).join('');
+    var ss=Z.querySelectorAll('select');
+    return function(){var miss=[].some.call(ss,function(s){return !s.value;});if(miss)return null;Z.dataset.done=1;var bad=0;
+      [].forEach.call(ss,function(s){var k=+s.getAttribute('data-k'),ok=s.value===q.pairs[k][1];s.classList.add(ok?'ok':'ko');s.disabled=true;if(!ok){bad++;s.insertAdjacentHTML('afterend','<span class="mu"> → '+q.pairs[k][1]+'</span>');}});
+      return {ok:!bad,msg:''};};},
+  gap:function(q,Z){var html=q.text.replace(/\[(\d+)\]/g,function(m,k){var g=q.gaps[+k];return '<select data-k="'+k+'"><option value="">...</option>'+shuf(g.opts).map(function(o){return '<option>'+o+'</option>';}).join('')+'</select>';});
+    Z.innerHTML='<p style="line-height:2.2">'+html+'</p>';var ss=Z.querySelectorAll('select');
+    return function(){if([].some.call(ss,function(s){return !s.value;}))return null;Z.dataset.done=1;var bad=0;
+      [].forEach.call(ss,function(s){var g=q.gaps[+s.getAttribute('data-k')],ok=s.value===g.a;s.classList.add(ok?'ok':'ko');s.disabled=true;if(!ok){bad++;s.insertAdjacentHTML('afterend','<span class="mu"> → '+g.a+'</span>');}});
+      return {ok:!bad,msg:''};};},
+  free:function(q,Z){Z.innerHTML='<textarea placeholder="Écrivez votre réponse avant de comparer"></textarea>';var ta=Z.querySelector('textarea');
+    return function(){if(ta.value.trim().length<10)return null;ta.disabled=true;return {ok:null};};}
+};
+
+// Activités signatures, une par chapitre
+var SPECIAL={
+  flash:function(){
+    var cards=D.special.cards; if(!st.f) st.f={};
+    var box=function(id){return st.f[id]||1;};
+    var queue=shuf(cards.filter(function(c){return box(c.id)<3;})).concat(shuf(cards.filter(function(c){return box(c.id)>=3;}))).slice(0,15), i=0;
+    function draw(){
+      if(i>=queue.length){ var b3=cards.filter(function(c){return box(c.id)>=3;}).length;
+        M.innerHTML='<div class="card"><h2>Bilan des cartes</h2><p>'+b3+' cartes sur '+cards.length+' sont dans la boîte 3 (bien sues).</p>'+bar(Math.round(100*b3/cards.length))+'<p class="mu">Boîte 1, à revoir à chaque fois. Boîte 2, presque su. Boîte 3, su. Une erreur renvoie la carte en boîte 1.</p><button class="btn ac" id="again">Nouvelle série</button><button class="btn gh" id="bk">Accueil</button></div>';
+        document.getElementById('again').onclick=SPECIAL.flash;document.getElementById('bk').onclick=home;return;}
+      var c=queue[i];
+      M.innerHTML='<div class="top"><button class="btn gh" id="bk">← Accueil</button><span class="mu">Carte '+(i+1)+' / '+queue.length+', boîte '+box(c.id)+'</span></div><div class="flash" id="fc">'+c.f+'</div><p class="mu" style="text-align:center">Dites la réponse à voix haute ou dans votre tête, puis touchez la carte.</p><div id="ev"></div>';
+      document.getElementById('bk').onclick=home;
+      document.getElementById('fc').onclick=function(){var fc=this;if(fc.classList.contains('back'))return;fc.classList.add('back');fc.innerHTML=c.b;
+        document.getElementById('ev').innerHTML='<button class="btn" data-k="1">Je savais</button><button class="btn gh" data-k="0">Je ne savais pas</button>';
+        [].forEach.call(document.querySelectorAll('[data-k]'),function(b){b.onclick=function(){st.f[c.id]=b.getAttribute('data-k')==='1'?Math.min(3,box(c.id)+1):1;save();i++;draw();};});};
+    }
+    draw();
+  }
+  ,sim:function(){
+    var sc=shuf(D.special.scenarios).slice(0,8), i=0, ok=0;
+    function line(x1,y1,x2,y2,c,dash){return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" stroke-width="3"'+(dash?' stroke-dasharray="8 6"':'')+'/>';}
+    function svg(c,s){ // espace 0..100, D p=80-0.6q, O p=10+0.6q
+      var X=function(q){return 40+q*3.2;}, Y=function(p){return 300-p*2.8;};
+      var dq=c==='D'?(s==='+'?20:-20):0, oq=c==='O'?(s==='+'?20:-20):0;
+      var g='<svg viewBox="0 0 380 330" style="width:100%;max-width:440px;display:block;margin:0 auto" role="img" aria-label="Graphique offre et demande">';
+      g+=line(40,20,40,300,'var(--mu)')+line(40,300,370,300,'var(--mu)')+'<text x="44" y="16" font-size="13" fill="var(--mu)">Prix</text><text x="300" y="320" font-size="13" fill="var(--mu)">Quantité</text>';
+      g+=line(X(0),Y(80),X(100),Y(20),'#1F4E78')+line(X(0),Y(10),X(100),Y(70),'#E8601C');
+      var q0=70/1.2,p0=10+0.6*q0; g+='<circle cx="'+X(q0)+'" cy="'+Y(p0)+'" r="6" fill="var(--mu)"/>';
+      if(c){ if(c==='D') g+=line(X(0+dq<0?0:dq),Y(80-0.6*(Math.max(0,dq)-dq)),X(100),Y(80-0.6*(100-dq)),'#1F4E78',1);
+        else g+=line(X(Math.max(0,oq)),Y(10+0.6*(Math.max(0,oq)-oq)),X(100),Y(10+0.6*(100-oq)),'#E8601C',1);
+        var q1=c==='D'?(70+0.6*dq)/1.2:(70+0.6*oq)/1.2, p1=c==='D'?80-0.6*(q1-dq):10+0.6*(q1-oq);
+        g+='<line x1="40" y1="'+Y(p1)+'" x2="'+X(q1)+'" y2="'+Y(p1)+'" stroke="#1D7447" stroke-dasharray="3 4"/><line x1="'+X(q1)+'" y1="'+Y(p1)+'" x2="'+X(q1)+'" y2="300" stroke="#1D7447" stroke-dasharray="3 4"/><circle cx="'+X(q1)+'" cy="'+Y(p1)+'" r="7" fill="#1D7447"/>';}
+      g+='<text x="330" y="'+(Y(20)-8)+'" font-size="14" fill="#1F4E78" font-weight="700">D</text><text x="330" y="'+(Y(70)-8)+'" font-size="14" fill="#E8601C" font-weight="700">O</text></svg>';
+      return g;}
+    function draw(){
+      if(i>=sc.length){M.innerHTML='<div class="card"><h2>Bilan du simulateur</h2><p class="q">'+ok+' analyses complètes justes sur '+sc.length+'</p>'+bar(Math.round(100*ok/sc.length))+'<p class="mu">Une analyse est juste si les quatre étapes sont justes.</p><button class="btn ac" id="again">Nouvelle série</button><button class="btn gh" id="bk">Accueil</button></div>';document.getElementById('again').onclick=SPECIAL.sim;document.getElementById('bk').onclick=home;return;}
+      var s=sc[i], ch={};
+      var Q=[['c','1. Quelle courbe ?',['Demande','Offre']],['s','2. Dans quel sens ?',['À droite','À gauche']],['p','3. Prix d’équilibre ?',['Hausse','Baisse']],['q','4. Quantité d’équilibre ?',['Hausse','Baisse']]];
+      M.innerHTML='<div class="top"><button class="btn gh" id="bk">← Accueil</button><span class="mu">Situation '+(i+1)+' / '+sc.length+'</span></div><div class="card"><div class="ctx">'+s.t+'</div><div id="g">'+svg(null)+'</div>'+Q.map(function(x){return '<div class="row"><div class="l"><b>'+x[1]+'</b></div><div>'+x[2].map(function(o,k){return '<button class="chip" data-g="'+x[0]+'" data-v="'+k+'">'+o+'</button>';}).join(' ')+'</div></div>';}).join('')+'<p><button class="btn" id="val">Valider et voir le graphique</button></p><div id="fb"></div></div>';
+      document.getElementById('bk').onclick=home;
+      [].forEach.call(M.querySelectorAll('.chip'),function(b){b.onclick=function(){if(M.dataset.done==='1')return;var g=b.getAttribute('data-g');[].forEach.call(M.querySelectorAll('[data-g="'+g+'"]'),function(x){x.classList.remove('sel');});b.classList.add('sel');ch[g]=+b.getAttribute('data-v');};});
+      M.dataset.done='0';
+      document.getElementById('val').onclick=function(){ if(Object.keys(ch).length<4) return; M.dataset.done='1';
+        var good={c:s.c==='D'?0:1,s:s.s==='+'?0:1}; good.p=(s.c==='D')===(s.s==='+')?0:1; good.q=s.s==='+'?0:1;
+        var all=true; Object.keys(good).forEach(function(k){[].forEach.call(M.querySelectorAll('[data-g="'+k+'"]'),function(x){var v=+x.getAttribute('data-v');if(v===good[k])x.classList.add('ok');else if(v===ch[k])x.classList.add('ko');});if(ch[k]!==good[k])all=false;});
+        if(all)ok++;
+        document.getElementById('g').innerHTML=svg(s.c,s.s);
+        document.getElementById('fb').innerHTML='<div class="fb '+(all?'ok':'ko')+'"><b>'+(all?'Analyse complète juste.':'Analyse à corriger.')+'</b><br>'+s.why+'</div><button class="btn ac" id="nx">Situation suivante</button>';
+        document.getElementById('nx').onclick=function(){i++;draw();};
+        this.style.display='none';};
+    }
+    draw();
+  }
+
+  ,path:function(){
+    var st2=D.special.steps, i=0, ok=0, log=[];
+    function draw(){
+      if(i>=st2.length){M.innerHTML='<div class="card"><h2>Fin du parcours</h2><p class="q">'+ok+' bonnes réponses sur '+st2.length+'</p>'+bar(Math.round(100*ok/st2.length))+'<table><tr><th>Âge</th><th>Ce qui protège</th></tr>'+log.map(function(l){return '<tr><td>'+l[0]+'</td><td>'+l[1]+'</td></tr>';}).join('')+'</table><p><button class="btn ac" id="again">Recommencer</button><button class="btn gh" id="bk">Accueil</button></p></div>';document.getElementById('again').onclick=SPECIAL.path;document.getElementById('bk').onclick=home;return;}
+      var s=st2[i], order=shuf(s.opts.map(function(o,k){return k;})), sel=null;
+      M.innerHTML='<div class="top"><button class="btn gh" id="bk">← Accueil</button><span class="mu">Étape '+(i+1)+' / '+st2.length+'</span></div>'+bar(Math.round(100*i/st2.length))+'<div class="card"><span class="tag">'+s.age+'</span><div class="ctx">'+s.t+'</div><p class="q">'+s.q+'</p><div id="z">'+order.map(function(k){return '<button class="opt" data-k="'+k+'">'+s.opts[k]+'</button>';}).join('')+'</div><button class="btn" id="val">Valider</button><div id="fb"></div></div>';
+      document.getElementById('bk').onclick=home;
+      var bs=M.querySelectorAll('.opt');[].forEach.call(bs,function(b){b.onclick=function(){if(M.dataset.d==='1')return;[].forEach.call(bs,function(x){x.classList.remove('sel');});b.classList.add('sel');sel=+b.getAttribute('data-k');};});
+      M.dataset.d='0';
+      document.getElementById('val').onclick=function(){if(sel===null)return;M.dataset.d='1';this.style.display='none';var good=sel===s.a;if(good)ok++;log.push([s.age,s.opts[s.a]]);
+        [].forEach.call(bs,function(b){var k=+b.getAttribute('data-k');if(k===s.a)b.classList.add('ok');else if(k===sel)b.classList.add('ko');});
+        document.getElementById('fb').innerHTML='<div class="fb '+(good?'ok':'ko')+'"><b>'+(good?'Juste.':'Pas juste.')+'</b><br>'+s.why+'</div><button class="btn ac" id="nx">Étape suivante</button>';
+        document.getElementById('nx').onclick=function(){i++;draw();};};
+    }
+    draw();
+  }
+};
+home();
+})();
+</script></body></html>
+</body></html>

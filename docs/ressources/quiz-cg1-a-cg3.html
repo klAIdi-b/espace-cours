@@ -1,0 +1,436 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<nav id="ec-retour" aria-label="Espace cours"><a href="../#prequalifiant-revisions">&larr; Espace cours</a></nav>
+<style>
+#ec-retour{all:initial;display:block;box-sizing:border-box;background:#1F4E78;padding:6px 16px;padding-left:max(16px,env(safe-area-inset-left,0px));font:600 15px/1.3 "Source Sans 3","Segoe UI",Roboto,system-ui,sans-serif}
+#ec-retour a{all:initial;display:inline-flex;align-items:center;min-height:32px;color:#FFFFFF;font:inherit;cursor:pointer}
+#ec-retour a:hover{text-decoration:underline}
+#ec-retour a:focus-visible{outline:2px solid #FFFFFF;outline-offset:2px;border-radius:4px}
+@media (pointer:coarse){#ec-retour a{min-height:44px}}
+@media print{#ec-retour{display:none}}
+</style>
+<script>
+(function(){
+  var nav = document.getElementById("ec-retour"), a = nav.querySelector("a");
+  /* Barre sur toute la largeur, quelle que soit la marge de la page */
+  /* Calcul après chargement des styles de la page, qui peuvent venir après la barre */
+  function ajuster(){
+    try {
+      var b = getComputedStyle(document.body), px = function(v){ return parseFloat(v) || 0; };
+      var haut = px(b.paddingTop) + px(b.marginTop), g = px(b.paddingLeft) + px(b.marginLeft), d = px(b.paddingRight) + px(b.marginRight);
+      if (g > 64 || d > 64) g = d = 0; /* page centrée par ses marges : on laisse la barre dans la colonne */
+      nav.style.margin = (-haut) + "px " + (-d) + "px " + haut + "px " + (-g) + "px";
+    } catch(x){}
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ajuster); else ajuster();
+  addEventListener("load", ajuster); addEventListener("resize", ajuster);
+  a.addEventListener("click", function(e){
+    try {
+      var r = document.referrer;
+      if (r && new URL(r).origin === location.origin && history.length > 1){ e.preventDefault(); history.back(); }
+    } catch(x){}
+  });
+})();
+</script>
+
+<title>Quiz CG1 à CG3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@48,500,1,0&display=block">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0F2236; --bg2:#15304B; --panel:#1B3A5A; --line:#2B4E73; --ink:#FFFFFF; --soft:#C9D8E8; --muted:#8FA8C2;
+  --orange:#E8601C; --navy:#1F4E78; --light:#D6E4F0;
+  --c0:#E8601C; --c1:#2F7FC1; --c2:#2A9D8F; --c3:#8E5BB5;
+  --ok:#3FB872; --ko:#E5484D; --gold:#F2B233; --silver:#C9D3DD; --bronze:#C98A5B;
+}
+*{box-sizing:border-box}
+html,body{min-height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.45}
+.wrap{max-width:980px;margin:0 auto;padding-inline:16px;padding-block:18px 28px}
+.ms{font-family:"Material Symbols Rounded";font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;direction:ltr;-webkit-font-smoothing:antialiased;font-feature-settings:"liga"}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.kick{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+h1{font-size:clamp(34px,7vw,56px);line-height:1.02;margin:.15em 0 .25em;letter-spacing:-.01em}
+h1 em{font-style:normal;color:var(--orange)}
+.lead{color:var(--soft);margin:0 0 22px;max-width:48ch}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
+.field{display:grid;gap:6px;margin-bottom:14px}
+.field label{font-weight:700;font-size:15px}
+.field input{font:inherit;font-size:20px;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg2);color:var(--ink);width:100%}
+.field input.code{letter-spacing:.3em;font-variant-numeric:tabular-nums;font-weight:700}
+.hint{font-size:13px;color:var(--muted)}
+.btn{border:0;border-radius:14px;padding:14px 22px;font-weight:700;font-size:18px;background:var(--orange);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.sec{background:transparent;border:2px solid var(--line);color:var(--soft)}
+.btn.small{font-size:15px;padding:9px 14px;border-radius:10px}
+.link{background:none;border:0;color:var(--soft);text-decoration:underline;padding:6px 0;font-size:15px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.home{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center}
+@media (max-width:760px){.home{grid-template-columns:1fr}}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.badge{display:inline-flex;align-items:center;gap:6px;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px;color:var(--soft)}
+.badge .ms{font-size:20px;width:20px;overflow:hidden;color:var(--orange)}
+/* jeu */
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;font-variant-numeric:tabular-nums}
+.chip{background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;color:var(--soft)}
+.score{font-weight:700;font-size:18px}
+.score b{color:var(--gold)}
+.timer{height:10px;background:var(--bg2);border-radius:999px;overflow:hidden;margin-bottom:14px}
+.timer i{display:block;height:100%;width:100%;background:var(--orange);border-radius:999px;transform-origin:left center}
+.timer.low i{background:var(--ko)}
+.clock{font-weight:700;font-size:22px;min-width:2.2em;text-align:right;font-variant-numeric:tabular-nums}
+.qbox{background:#fff;color:#0F2236;border-radius:18px;padding:18px 20px;text-align:center;margin-bottom:14px}
+.qbox h2{margin:0;font-size:clamp(20px,3.6vw,30px);line-height:1.25;text-wrap:balance}
+.pic{display:flex;flex-direction:column;align-items:center;gap:4px;margin-bottom:10px}
+.pic .ms{font-size:84px;width:124px;height:108px;display:grid;place-items:center;overflow:hidden;color:var(--navy);background:var(--light);border-radius:24px}
+.pic small{color:#56687B;font-size:14px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tiles.n3 .tile:last-child{grid-column:1 / -1}
+@media (max-width:520px){.tiles{grid-template-columns:1fr}}
+.tile{display:flex;align-items:center;gap:14px;text-align:left;border:0;border-radius:16px;padding:16px 18px;min-height:78px;color:#fff;font-size:clamp(16px,2.6vw,21px);font-weight:700;box-shadow:inset 0 -5px 0 rgba(0,0,0,.18);transition:transform .08s ease,opacity .2s ease,filter .2s}
+.tile:active{transform:translateY(2px)}
+.tile .sh{flex:0 0 auto;width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.22);display:grid;place-items:center;font-size:18px}
+.t0{background:var(--c0)}.t1{background:var(--c1)}.t2{background:var(--c2)}.t3{background:var(--c3)}
+.tile.dim{opacity:.28;filter:saturate(.4)}
+.tile.good{outline:4px solid #fff;outline-offset:-4px}
+.tile .mark{margin-left:auto;font-size:30px;width:32px;overflow:hidden;flex:0 0 32px}
+.fb{margin-top:14px;border-radius:16px;padding:16px 18px;display:grid;gap:8px}
+.fb.ok{background:rgba(63,184,114,.16);border:2px solid var(--ok)}
+.fb.ko{background:rgba(229,72,77,.14);border:2px solid var(--ko)}
+.fb .big{font-size:24px;font-weight:700;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.fb .pts{color:var(--gold);font-variant-numeric:tabular-nums}
+.fb p{margin:0;color:var(--soft)}
+.streak{display:inline-flex;align-items:center;gap:4px;background:var(--gold);color:#3A2A00;border-radius:999px;padding:3px 10px;font-size:14px;font-weight:700}
+/* fin */
+.suivi{margin:16px 0 6px;display:grid;justify-items:center;gap:6px}
+.suivi .btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;min-height:48px}
+.final{text-align:center}
+.final .sc{font-size:clamp(54px,12vw,96px);font-weight:700;color:var(--gold);line-height:1;font-variant-numeric:tabular-nums}
+.codebox{display:inline-block;margin:14px auto 6px;background:#fff;color:#0F2236;border-radius:16px;padding:12px 26px;font-size:44px;font-weight:700;letter-spacing:.25em;font-variant-numeric:tabular-nums}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+.stats div{background:var(--bg2);border-radius:14px;padding:10px}
+.stats b{display:block;font-size:26px}
+.stats small{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.themes{display:grid;gap:8px;text-align:left;margin:10px 0 18px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:14px}
+.bar .tr{height:12px;background:var(--bg2);border-radius:999px;overflow:hidden;grid-column:1/-1}
+.bar .tr i{display:block;height:100%;background:var(--c2);border-radius:999px}
+.errs{text-align:left;display:grid;gap:8px}
+.errs div{background:var(--bg2);border-radius:12px;padding:10px 14px;font-size:15px}
+.errs b{color:var(--ok)}
+/* prof */
+.gamecode{font-size:clamp(48px,11vw,88px);font-weight:700;letter-spacing:.2em;color:var(--gold);font-variant-numeric:tabular-nums;line-height:1}
+.entry{display:grid;grid-template-columns:1.4fr 1fr 1fr auto;gap:10px;align-items:end}
+@media (max-width:640px){.entry{grid-template-columns:1fr 1fr}}
+.entry .field{margin:0}
+table.list{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin-top:12px}
+table.list td,table.list th{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+table.list th{color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+.msg{min-height:1.4em;font-weight:700}
+.msg.ok{color:var(--ok)}.msg.ko{color:var(--ko)}
+.podium{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;align-items:end;margin:26px 0 18px}
+.pod{text-align:center}
+.pod .nm{font-size:clamp(18px,3vw,28px);font-weight:700;margin-bottom:6px;word-break:break-word}
+.pod .pt{color:var(--soft);font-variant-numeric:tabular-nums;margin-bottom:8px}
+.pod .blk{border-radius:14px 14px 0 0;display:grid;place-items:center;font-size:40px;font-weight:700;color:#1b1b1b;transform-origin:bottom;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+.p1 .blk{background:var(--gold);height:210px;animation-delay:.9s}
+.p2 .blk{background:var(--silver);height:150px;animation-delay:.45s}
+.p3 .blk{background:var(--bronze);height:110px}
+@keyframes rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.rank{display:grid;gap:6px}
+.rank div{display:grid;grid-template-columns:2.4em 1fr auto;gap:10px;background:var(--bg2);border-radius:10px;padding:8px 12px;font-variant-numeric:tabular-nums}
+.confirm{background:var(--bg2);border:2px solid var(--ko);border-radius:12px;padding:12px;margin-top:10px}
+.foot{margin-top:26px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+body.noicons .ms{display:none}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="wrap">
+  <main id="app"></main>
+  <div class="foot"><span>Quiz CG1 à CG3 · Dynamiques commerciales · ECCG Aimée-Stitelmann</span><span>Rien n’est transmis, sauf si tu appuies sur « Envoyer mon résultat »</span></div>
+</div>
+
+<script>
+// Banque de questions du quiz CG1 à CG3. type "qcm", "classe" (situation à classer) ou "image" (pictogramme).
+// La première option est toujours la bonne réponse, l'ordre est mélangé à l'affichage.
+// Version du 29 septembre 2026, alignée sur les deux kahoots. Questions d'application, sans coût d'opportunité.
+const BANK = [
+  // ================================================================ CG1
+  { g: 1, t: "qcm", q: "Marc doit se déplacer pour aller au travail. Laquelle de ces réponses est une envie ?", o: ["Une voiture de sport d’une marque précise", "Un vélo d’occasion", "Un abonnement de bus", "Y aller à pied"], e: "Son besoin est de se déplacer. Les trois autres y répondent simplement, la voiture de sport de marque est une forme précise dont il peut se passer." },
+  { g: 1, t: "qcm", q: "Lequel de ces besoins est un besoin collectif ?", o: ["La sécurité assurée par la police", "Se soigner quand on est malade", "Se nourrir", "S’habiller"], e: "La police sert à tous et elle est financée par la collectivité. Les trois autres besoins sont ressentis et satisfaits par chacun." },
+  { g: 1, t: "image", i: "lightbulb", cap: "L’éclairage des rues", q: "L’éclairage des rues répond à un besoin…", o: ["collectif", "individuel", "d’estime", "d’accomplissement"], e: "Il sert à tout le monde et il est financé par la collectivité, grâce aux impôts." },
+  { g: 1, t: "qcm", q: "Sami achète un téléphone pour pouvoir appeler les secours en cas d’urgence. À quel niveau répond-il pour lui ?", o: ["La sécurité", "L’appartenance", "Les besoins physiologiques", "L’estime"], e: "Le même objet peut répondre à des besoins différents. Ici, Sami veut être protégé, c’est la sécurité." },
+  { g: 1, t: "qcm", q: "Nora achète un téléphone pour rester en contact avec son groupe d’amis. À quel niveau répond-il pour elle ?", o: ["L’appartenance", "La sécurité", "L’estime", "Les besoins physiologiques"], e: "Rester liée à un groupe, c’est le besoin d’appartenance." },
+  { g: 1, t: "classe", q: "Lina signe le bail de son premier appartement. Quel niveau de Maslow satisfait-elle ?", o: ["Sécurité", "Physiologiques", "Appartenance", "Estime"], e: "Avoir un logement stable, c’est être protégé. C’est le besoin de sécurité." },
+  { g: 1, t: "qcm", q: "Une musicienne vit avec très peu de confort pour se consacrer à sa passion. Que montre cet exemple ?", o: ["L’ordre de la pyramide n’est pas toujours respecté", "La pyramide ne concerne que les artistes", "Elle n’a pas de besoins physiologiques", "L’accomplissement se trouve à la base"], e: "Elle place l’accomplissement avant le confort. La pyramide est un repère, pas une règle absolue." },
+  { g: 1, t: "qcm", q: "Au restaurant, tu manges le plat du jour servi à table. Qu’achètes-tu ?", o: ["Un produit et un service", "Uniquement un service", "Uniquement un produit", "Un bien libre"], e: "Le plat est un produit, le service à table est un service. Beaucoup d’achats combinent les deux." },
+  { g: 1, t: "qcm", q: "Pourquoi un concert est-il un service ?", o: ["Il se consomme au moment où il a lieu", "Il faut acheter un billet", "Il a lieu dans une salle", "Il coûte cher"], e: "On ne peut ni le toucher ni le stocker. Le billet est une preuve d’achat, pas le produit." },
+  { g: 1, t: "qcm", q: "Lequel de ces biens est un bien libre ?", o: ["La lumière du soleil", "L’eau du robinet", "Une place de parking", "Le bois de chauffage"], e: "La lumière du soleil est disponible pour tous, sans travail et sans prix. Les trois autres doivent être produits ou gérés." },
+  { g: 1, t: "qcm", q: "Pourquoi l’eau du robinet à Genève n’est-elle pas un bien libre ?", o: ["Il faut la capter, la traiter et l’acheminer, et elle a un prix", "Elle est rare en Suisse", "Elle est vendue en bouteille", "Elle n’est pas potable"], e: "L’eau est abondante, mais elle demande du travail pour arriver au robinet. Elle est facturée, c’est un bien économique." },
+  { g: 1, t: "qcm", q: "Le sable du désert est un bien libre. Une entreprise l’emballe et le vend pour les aquariums. Il devient…", o: ["un bien économique", "un service", "un bien collectif", "toujours un bien libre"], e: "Il a fallu le récolter, l’emballer et le transporter. Il a désormais un prix, c’est un bien économique." },
+
+  // ================================================================ CG2
+  { g: 2, t: "qcm", q: "Une entreprise, une association et un service public emploient tous du personnel. Qu’est-ce qui distingue l’entreprise ?", o: ["Elle vend ce qu’elle produit ou propose", "Elle emploie des salariés", "Elle achète du matériel", "Elle a des locaux"], e: "Les associations et les services publics emploient et achètent aussi. C’est la vente qui caractérise l’entreprise." },
+  { g: 2, t: "qcm", q: "Un crédit bancaire, un four, une apprentie. Quelles ressources, dans cet ordre ?", o: ["Financière, matérielle, humaine", "Matérielle, financière, humaine", "Humaine, matérielle, financière", "Financière, humaine, matérielle"], e: "Le crédit apporte de l’argent, le four est un équipement, l’apprentie est une personne." },
+  { g: 2, t: "image", i: "local_cafe", cap: "Un tea-room", q: "Il vend du pain, mais les tables occupent l’espace et la plupart des employés servent. Activité principale ?", o: ["La restauration", "La vente de pain", "La fabrication de pain", "La livraison"], e: "L’espace occupé et ce que font la plupart des employés sont deux indices de l’activité principale. Ici, ils désignent la restauration." },
+  { g: 2, t: "qcm", q: "Une exploitation forestière abat des arbres pour vendre le bois. Quel secteur ?", o: ["Primaire", "Secondaire", "Tertiaire"], e: "Elle prélève une ressource de la nature, c’est le secteur primaire." },
+  { g: 2, t: "qcm", q: "Une scierie transforme les troncs en planches. Quel secteur ?", o: ["Secondaire", "Primaire", "Tertiaire"], e: "Elle transforme une matière première, c’est le secteur secondaire." },
+  { g: 2, t: "qcm", q: "Les mines de sel de Bex extraient le sel de la roche. Quel secteur ?", o: ["Primaire", "Secondaire", "Tertiaire"], e: "Extraire une ressource du sous-sol, c’est le secteur primaire, comme l’agriculture ou la pêche." },
+  { g: 2, t: "classe", q: "Un boulanger fabrique son pain et le vend au comptoir. Quel secteur ?", o: ["Secondaire", "Tertiaire", "Primaire"], e: "On classe selon l’activité principale. Il fabrique le pain, c’est le secondaire." },
+  { g: 2, t: "qcm", q: "Caran d’Ache fabrique ses crayons à Genève et les vend aussi en boutique. Quel secteur, selon son activité principale ?", o: ["Secondaire", "Tertiaire", "Primaire", "Aucun des trois"], e: "La vente existe, mais l’activité principale est la fabrication de crayons, c’est le secteur secondaire." },
+  { g: 2, t: "image", i: "cleaning_services", cap: "Une entreprise de nettoyage", q: "Elle entretient des bureaux avec des machines professionnelles. Quel secteur ?", o: ["Tertiaire", "Secondaire", "Primaire"], e: "Les machines ne changent rien, elle ne fabrique rien. Elle rend un service, c’est le tertiaire." },
+  { g: 2, t: "qcm", q: "Le stock est vide, mais le site affiche le produit disponible. Entre quelles fonctions l’information ne passe pas ?", o: ["La logistique et la vente", "La production et l’achat", "L’achat et la finance", "La finance et les ressources humaines"], e: "La logistique connaît le stock, la vente présente l’offre au client. Si elles ne se parlent pas, le client commande un produit absent." },
+  { g: 2, t: "image", i: "local_shipping", cap: "Un camion de livraison", q: "Stocker les marchandises et livrer les commandes, c’est la fonction…", o: ["logistique", "production", "achat", "vente"], e: "Stocker, transporter et livrer relèvent de la logistique." },
+  { g: 2, t: "qcm", q: "Un restaurant commande chaque lundi ses légumes au maraîcher. Quelle fonction ?", o: ["L’achat", "La logistique", "La production", "La vente"], e: "Choisir le fournisseur et passer la commande, c’est l’achat. Ranger les légumes à leur arrivée serait la logistique." },
+  { g: 2, t: "qcm", q: "Organiser la formation des apprentis de l’entreprise relève de la fonction…", o: ["ressources humaines", "production", "administration", "vente"], e: "Recruter, former et suivre le personnel, ce sont les ressources humaines." },
+  { g: 2, t: "qcm", q: "Une entreprise passe de 2 à 40 personnes. Que se passe-t-il pour ses fonctions ?", o: ["Les mêmes fonctions, mais des services apparaissent", "Elle gagne de nouvelles fonctions", "Elle perd des fonctions", "Les fonctions deviennent des personnes"], e: "Les fonctions existent dès le départ. En grandissant, on regroupe les personnes qui les exercent dans des services." },
+  { g: 2, t: "qcm", q: "Dans une grande entreprise, les cinq personnes qui s’occupent des salaires forment…", o: ["un service", "une fonction", "une ressource financière", "un secteur"], e: "La fonction est un ensemble de tâches. Le groupe de personnes qui les exerce, c’est un service." },
+  { g: 2, t: "qcm", q: "Madame Rey, la comptable de l’entreprise, c’est…", o: ["Une personne qui exerce la fonction finance", "Une ressource financière", "Le service financier", "La fonction finance"], e: "Une personne n’est ni une fonction ni un service. Elle exerce une fonction et fait partie d’un service." },
+
+  // ================================================================ CG3
+  { g: 3, t: "classe", q: "Pour une entreprise, un syndicat est une partie prenante…", o: ["Externe", "Interne"], e: "Il défend les salariés, mais il ne fait pas partie de l’entreprise." },
+  { g: 3, t: "qcm", q: "Le propriétaire des locaux loués par un magasin est une partie prenante…", o: ["Externe", "Interne", "Interne, car il possède les murs", "Ce n’est pas une partie prenante"], e: "Il a un intérêt dans le magasin, le loyer, mais il n’en fait pas partie. Il est externe." },
+  { g: 3, t: "qcm", q: "Pour un café, la banque qui lui a prêté de l’argent est une partie prenante…", o: ["Externe, qui aide l’entreprise", "Externe, qui encadre par ses règles", "Interne, qui participe aux décisions", "Externe, qui met sous pression"], e: "Elle ne fait pas partie du café, mais son prêt lui permet de fonctionner. C’est un acteur externe qui aide." },
+  { g: 3, t: "qcm", q: "Qu’attend une banque qui a prêté de l’argent à une entreprise ?", o: ["Le remboursement du prêt avec les intérêts", "Le respect des lois et le paiement des impôts", "Des produits à prix réduit", "Une place dans l’équipe de direction"], e: "Elle apporte de l’argent et attend d’être remboursée, avec les intérêts. Les impôts et les lois, c’est l’État." },
+  { g: 3, t: "qcm", q: "Une entreprise augmente les salaires, puis ses prix pour garder son bénéfice. Qui risque d’être mécontent ?", o: ["Les clients", "Les employés", "Les fournisseurs", "L’État"], e: "Les employés y gagnent, les clients paient plus cher. Les attentes des parties prenantes peuvent s’opposer." },
+  { g: 3, t: "qcm", q: "Un snack propose des menus à 8 francs servis en 5 minutes, près d’une école professionnelle. Quelle cible vise-t-il ?", o: ["Des apprentis pressés au petit budget", "Des familles le dimanche", "Des cadres pour des repas d’affaires", "Des touristes"], e: "Le prix bas, la rapidité et le lieu sont trois indices qui révèlent la clientèle visée." },
+  { g: 3, t: "qcm", q: "Une chaîne de petits magasins s’installe dans les gares et près des autoroutes. Quelle attente vise-t-elle ?", o: ["La proximité et les horaires", "Le choix", "La qualité", "L’accueil et le conseil"], e: "Elle se place là où passent les clients pressés, avec de larges horaires." },
+  { g: 3, t: "qcm", q: "« J’aimerais qu’on m’explique, je n’y connais rien. » Quelle attente exprime ce client ?", o: ["L’accueil et le conseil", "Le choix", "La qualité", "La proximité et les horaires"], e: "Il a besoin d’aide pour choisir, il attend du conseil." },
+  { g: 3, t: "qcm", q: "« Je veux pouvoir comparer plusieurs modèles avant de décider. » Quelle attente exprime ce client ?", o: ["Le choix", "L’accueil et le conseil", "La qualité", "Le prix"], e: "Il veut comparer lui-même plusieurs modèles, il attend du choix. Il ne demande pas qu’on lui explique." },
+  { g: 3, t: "qcm", q: "Pour Caran d’Ache, le papetier qui revend ses crayons se situe…", o: ["en aval", "en amont", "à l’intérieur", "c’est un fournisseur"], e: "Il achète les crayons à Caran d’Ache, il est son client, donc en aval. Le fournisseur de bois est en amont." },
+  { g: 3, t: "qcm", q: "Traiteur A, 30 × 18 fr. + 40 fr. de livraison. Traiteur B, 30 × 15 fr. + 90 fr. Lequel coûte le moins ?", o: ["B, 540 francs", "B, 450 francs", "A, 540 francs", "A, 580 francs"], e: "A coûte 540 + 40 = 580 francs, B coûte 450 + 90 = 540 francs. On compare le coût total, pas le prix affiché." },
+  { g: 3, t: "qcm", q: "100 pièces. Fournisseur A, 2 fr. pièce, livraison offerte. B, 1.80 fr. pièce + 25 fr. de livraison. Le moins cher ?", o: ["A, 200 francs", "B, 180 francs", "B, 205 francs", "A, 225 francs"], e: "A coûte 200 francs. B coûte 180 + 25 = 205 francs. Le prix unitaire le plus bas ne suffit pas." },
+  { g: 3, t: "qcm", q: "Un chantier doit recevoir ses matériaux à une date fixe. Quel critère est prioritaire ?", o: ["Le délai", "Le prix", "La proximité", "Les conditions de paiement"], e: "Un retard bloquerait tout le chantier. Le délai passe avant le prix." },
+  { g: 3, t: "qcm", q: "Un magasin discount veut vendre moins cher que ses concurrents. Quel critère prioritaire pour ses fournisseurs ?", o: ["Le prix", "Le délai", "Le service après-vente", "La proximité"], e: "Pour vendre bon marché, il doit acheter bon marché. Le prix d’achat passe en premier." },
+  { g: 3, t: "qcm", q: "Une boulangerie achète toute sa farine à un seul moulin. Comment réduire son risque ?", o: ["Avoir un deuxième fournisseur ou un stock de sécurité", "Payer le moulin plus tard", "Augmenter ses prix de vente", "Engager un apprenti"], e: "Si le moulin s’arrête, la boulangerie s’arrête. Un second fournisseur ou un stock réduisent cette dépendance." },
+];
+const GROUPES = { 1: "CG1 · Besoins et réponses", 2: "CG2 · L’entreprise", 3: "CG3 · Environnement proche" };
+
+</script>
+<script>
+(function(){
+"use strict";
+var N_Q = 20, PAR_GROUPE = {1:7, 2:7, 3:6}, DUREE = 30, BASE = 1000;
+var ALPH = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+var SHAPES = ["A","B","C","D"];
+
+function h(tag, attrs, html){ var e=document.createElement(tag); if(attrs) for(var k in attrs){ if(k==="class") e.className=attrs[k]; else e.setAttribute(k,attrs[k]); } if(html!=null) e.innerHTML=html; return e; }
+function txt(tag, attrs, t){ var e=h(tag,attrs); e.textContent=t; return e; }
+function norm(s){ return String(s||"").trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g," ").trim(); }
+function fnv(str){ var x=0x811c9dc5; for(var i=0;i<str.length;i++){ x^=str.charCodeAt(i); x=Math.imul(x,0x01000193)>>>0; } return x>>>0; }
+function mulberry(a){ return function(){ a|=0; a=a+0x6D2B79F5|0; var t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+function shuffle(arr, rnd){ var a=arr.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(rnd()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+function controle(prenom, score, partie){ var x=fnv("cg13|"+norm(prenom)+"|"+score+"|"+partie+"|eccg"), s=""; for(var i=0;i<4;i++){ s+=ALPH[x%ALPH.length]; x=Math.floor(x/ALPH.length)+fnv(s+x); } return s; }
+function fmt(n){ return n.toLocaleString("fr-CH").replace(/ | |’/g," "); }
+function store(k,v){ try{ if(v===undefined){ var r=localStorage.getItem(k); return r?JSON.parse(r):null; } localStorage.setItem(k,JSON.stringify(v)); }catch(e){ return null; } }
+
+// ---------------------------------------------------------------- tirage
+function tirage(partie){
+  var rnd = mulberry(partie ? fnv("partie|"+partie) : Math.floor(Math.random()*1e9));
+  var qs=[];
+  [1,2,3].forEach(function(g){ var pool=BANK.filter(function(q){ return q.g===g; }); qs=qs.concat(shuffle(pool,rnd).slice(0,PAR_GROUPE[g])); });
+  qs=shuffle(qs,rnd);
+  return qs.map(function(q){ var idx=shuffle(q.o.map(function(_,i){return i;}),rnd); return { q:q, order:idx }; });
+}
+
+// ---------------------------------------------------------------- état
+var S = null, timerId = null;
+var app = document.getElementById("app");
+
+function accueil(){
+  stopTimer(); app.innerHTML="";
+  var grid=h("section",{class:"home"});
+  var left=h("div");
+  left.appendChild(txt("div",{class:"kick"},"Dynamiques commerciales · Classe préqualifiante"));
+  left.appendChild(h("h1",null,"Le quiz <em>CG1 à CG3</em>"));
+  left.appendChild(txt("p",{class:"lead"},"Vingt questions sur les besoins, l’entreprise et son environnement proche. Trente secondes par question. Plus tu réponds vite, plus tu gagnes de points, et les séries de bonnes réponses rapportent des bonus."));
+  var b=h("div",{class:"badges"});
+  [["timer","Rapidité récompensée"],["bolt","Bonus de série"],["emoji_events","Classement en classe"]].forEach(function(x){ b.appendChild(h("span",{class:"badge"},'<span class="ms" aria-hidden="true">'+x[0]+'</span>'+x[1])); });
+  left.appendChild(b);
+  var card=h("div",{class:"card"});
+  var f1=h("div",{class:"field"}); f1.appendChild(txt("label",{for:"prenom"},"Ton prénom")); var ip=h("input",{id:"prenom",autocomplete:"off",maxlength:"24",placeholder:"Prénom"}); f1.appendChild(ip);
+  var f2=h("div",{class:"field"}); f2.appendChild(txt("label",{for:"partie"},"Code de la partie")); var ic=h("input",{id:"partie",class:"code",inputmode:"numeric",maxlength:"4",placeholder:"0000",autocomplete:"off"}); f2.appendChild(ic);
+  f2.appendChild(txt("span",{class:"hint"},"Le code est affiché au tableau par ton enseignant. Toute la classe a les mêmes questions."));
+  var go=txt("button",{class:"btn",id:"jouer"},"Jouer"); go.disabled=true;
+  function maj(){ go.disabled=!(ip.value.trim().length>=2 && /^\d{4}$/.test(ic.value.trim())); }
+  ip.addEventListener("input",maj); ic.addEventListener("input",function(){ ic.value=ic.value.replace(/\D/g,""); maj(); });
+  go.addEventListener("click",function(){ demarrer(ip.value.trim(), ic.value.trim()); });
+  [ip,ic].forEach(function(x){ x.addEventListener("keydown",function(e){ if(e.key==="Enter" && !go.disabled) go.click(); }); });
+  var libre=txt("button",{class:"link",id:"libre"},"S’entraîner sans code, sans classement");
+  libre.addEventListener("click",function(){ demarrer(ip.value.trim()||"Joueur", ""); });
+  card.appendChild(f1); card.appendChild(f2); card.appendChild(go); card.appendChild(h("br")); card.appendChild(libre);
+  grid.appendChild(left); grid.appendChild(card); app.appendChild(grid);
+  var pr=txt("button",{class:"link",id:"prof",style:"margin-top:18px"},"Espace enseignant, code de partie et classement");
+  pr.addEventListener("click",prof); app.appendChild(pr);
+}
+
+function demarrer(prenom, partie){
+  S={ prenom:prenom, partie:partie, qs:tirage(partie), i:0, score:0, serie:0, best:0, justes:0, parG:{1:[0,0],2:[0,0],3:[0,0]}, erreurs:[] };
+  question();
+}
+
+function stopTimer(){ if(timerId){ clearInterval(timerId); timerId=null; } }
+
+function question(){
+  stopTimer(); app.innerHTML="";
+  var it=S.qs[S.i], q=it.q;
+  var top=h("div",{class:"top"});
+  top.appendChild(txt("span",{class:"chip"},"Question "+(S.i+1)+" sur "+S.qs.length+" · "+GROUPES[q.g]));
+  var right=h("div",{class:"row"});
+  right.appendChild(h("span",{class:"score"},"<b>"+fmt(S.score)+"</b> pts"));
+  var clock=txt("span",{class:"clock",id:"clock","aria-live":"off"},String(DUREE));
+  right.appendChild(clock); top.appendChild(right); app.appendChild(top);
+  var tb=h("div",{class:"timer"}), bar=h("i"); tb.appendChild(bar); app.appendChild(tb);
+  var qb=h("div",{class:"qbox"});
+  if(q.t==="image"){ var pic=h("div",{class:"pic"}); pic.appendChild(txt("span",{class:"ms","aria-hidden":"true"},q.i)); pic.appendChild(txt("small",null,q.cap)); qb.appendChild(pic); }
+  qb.appendChild(txt("h2",{id:"q-title",tabindex:"-1"},q.q)); app.appendChild(qb);
+  var tiles=h("div",{class:"tiles n"+it.order.length});
+  var btns=it.order.map(function(oi,k){
+    var b=h("button",{class:"tile t"+k,id:"opt"+k,"data-k":String(k)});
+    b.appendChild(txt("span",{class:"sh","aria-hidden":"true"},SHAPES[k]));
+    b.appendChild(txt("span",null,q.o[oi]));
+    b.addEventListener("click",function(){ repondre(k); });
+    tiles.appendChild(b); return b; });
+  app.appendChild(tiles);
+  var t0=Date.now(), fini=false;
+  function repondre(k){
+    if(fini) return; fini=true; stopTimer();
+    var juste = k!==null && it.order[k]===0;
+    S.parG[q.g][1]++;
+    var gain=0, bonus=0, base=0;
+    if(juste){ S.serie++; S.best=Math.max(S.best,S.serie); S.justes++; S.parG[q.g][0]++; bonus=Math.min(500,100*(S.serie-1)); var el=Math.min(DUREE,(Date.now()-t0)/1000); base=Math.round(BASE*(1-el/DUREE/2)); gain=base+bonus; S.score+=gain; }
+    else { S.serie=0; S.erreurs.push({ q:q.q, r:q.o[0] }); }
+    btns.forEach(function(b,j){ b.disabled=true; if(it.order[j]===0){ b.classList.add("good"); b.appendChild(txt("span",{class:"mark ms","aria-hidden":"true"},"check_circle")); } else if(j===k){ b.appendChild(txt("span",{class:"mark ms","aria-hidden":"true"},"cancel")); } else b.classList.add("dim"); });
+    if(k!==null && it.order[k]!==0) btns[k].classList.remove("dim");
+    var fb=h("div",{class:"fb "+(juste?"ok":"ko"),role:"status"});
+    var big=h("div",{class:"big"});
+    if(juste){ big.innerHTML='<span class="ms" aria-hidden="true">celebration</span> Juste <span class="pts">+'+fmt(gain)+'</span>'; if(S.serie>=2) big.appendChild(h("span",{class:"streak"},'<span class="ms" aria-hidden="true" style="font-size:16px">bolt</span>Série de '+S.serie+(bonus?' · bonus +'+bonus:''))); }
+    else big.innerHTML='<span class="ms" aria-hidden="true">'+(k===null?"hourglass_empty":"sentiment_dissatisfied")+'</span> '+(k===null?"Temps écoulé":"Raté");
+    fb.appendChild(big);
+    if(juste) fb.appendChild(txt("p",{style:"font-size:14px"},"Rapidité, "+fmt(base)+" points sur 1000"+(bonus?", plus le bonus de série.":".")));
+    fb.appendChild(txt("p",null,q.e));
+    var nx=txt("button",{class:"btn",id:"suivant"},S.i<S.qs.length-1?"Question suivante":"Voir mon résultat");
+    nx.addEventListener("click",function(){ S.i++; if(S.i<S.qs.length) question(); else fin(); });
+    fb.appendChild(nx); app.appendChild(fb); nx.focus();
+    app.querySelector(".score").innerHTML="<b>"+fmt(S.score)+"</b> pts";
+  }
+  bar.style.transition="transform "+DUREE+"s linear"; requestAnimationFrame(function(){ requestAnimationFrame(function(){ bar.style.transform="scaleX(0)"; }); });
+  timerId=setInterval(function(){ var r=Math.max(0,DUREE-Math.floor((Date.now()-t0)/1000)); clock.textContent=String(r); if(r<=5) tb.classList.add("low"); if(r<=0){ repondre(null); } },250);
+  var onKey=function(e){ if(fini){ document.removeEventListener("keydown",onKey); return; } var n=parseInt(e.key,10); if(n>=1&&n<=btns.length){ document.removeEventListener("keydown",onKey); repondre(n-1); } };
+  document.addEventListener("keydown",onKey);
+  document.getElementById("q-title").focus({preventScroll:true});
+}
+
+// ---------------------------------------------------------------- suivi des exercices (Espace cours)
+// Le bouton ouvre le Google Form de l'enseignant (compte eduge), déjà rempli ; l'élève appuie sur « Envoyer ».
+var FORM_SUIVI = {"url":"https://docs.google.com/forms/d/e/1FAIpQLSfslOOOdaTYM58H3aXUpuOAjlAvKFBimegRlKyQglnJKoMLvQ/viewform","champs":{"ex":"entry.1931998358","titre":"entry.1982676462","cours":"entry.1709187195","classe":"entry.1860396507","score":"entry.56671771","sur":"entry.641575250","points":"entry.1004497509","c":"entry.1943095132"}};
+var SUIVI = {"ex":"quiz-cg1-cg3","titre":"Quiz CG1 à CG3","cours":"Révisions et évaluations","classe":"Préqualifiant (DC)"};
+function controleSuivi(ex, score, sur){ var s=String(ex)+"|"+score+"|"+sur+"|espace-cours-suivi-2026", x=0x811c9dc5; for(var i=0;i<s.length;i++){ x^=s.charCodeAt(i); x=Math.imul(x,0x01000193)>>>0; } return (x>>>0).toString(36); }
+function blocSuivi(score, sur, points){
+  if(!FORM_SUIVI.url) return null;
+  var v={ex:SUIVI.ex,titre:SUIVI.titre,cours:SUIVI.cours,classe:SUIVI.classe,score:score,sur:sur,points:points,c:controleSuivi(SUIVI.ex,score,sur)};
+  var q=["usp=pp_url"].concat(Object.keys(FORM_SUIVI.champs).map(function(k){
+    return FORM_SUIVI.champs[k]+"="+encodeURIComponent(String(v[k])).replace(/[!'()*]/g,function(c){ return "%"+c.charCodeAt(0).toString(16).toUpperCase(); });
+  })).join("&");
+  var d=h("div",{class:"suivi"});
+  d.appendChild(txt("a",{class:"btn",href:FORM_SUIVI.url+"?"+q,target:"_blank",rel:"noopener",id:"envoyer-resultat"},"Envoyer mon résultat à l’enseignant"));
+  d.appendChild(txt("p",{class:"hint"},"Un formulaire s’ouvre, déjà rempli. Connecte-toi avec ton adresse eduge (pas ton adresse personnelle), coche « Enregistrer mon adresse e-mail », puis appuie sur « Envoyer » en bas du formulaire."));
+  return d;
+}
+
+function fin(){
+  stopTimer(); app.innerHTML="";
+  var c=h("section",{class:"final"});
+  c.appendChild(txt("div",{class:"kick"},S.prenom));
+  c.appendChild(txt("div",{class:"sc"},fmt(S.score)));
+  c.appendChild(txt("div",{style:"color:var(--soft)"},"points"));
+  var st=h("div",{class:"stats"});
+  [[S.justes+" / "+S.qs.length,"bonnes réponses"],[String(S.best),"meilleure série"],[Math.round(S.justes/S.qs.length*100)+" %","de réussite"]].forEach(function(x){ var d=h("div"); d.appendChild(txt("b",null,x[0])); d.appendChild(txt("small",null,x[1])); st.appendChild(d); });
+  c.appendChild(st);
+  var bs=blocSuivi(S.justes,S.qs.length,S.score); if(bs) c.appendChild(bs);
+  if(S.partie){
+    c.appendChild(txt("div",{style:"font-weight:700;margin-top:6px"},"Ton code de contrôle"));
+    c.appendChild(txt("div",{class:"codebox",id:"code-controle"},controle(S.prenom,S.score,S.partie)));
+    c.appendChild(txt("p",{class:"hint"},"Montre ton prénom, ton score et ce code à ton enseignant pour entrer dans le classement."));
+  } else c.appendChild(txt("p",{class:"hint"},"Partie d’entraînement, sans code de contrôle."));
+  var th=h("div",{class:"themes"});
+  [1,2,3].forEach(function(g){ var v=S.parG[g], p=v[1]?Math.round(v[0]/v[1]*100):0; var b=h("div",{class:"bar"}); b.appendChild(txt("span",null,GROUPES[g])); b.appendChild(txt("span",{style:"text-align:right"},v[0]+" / "+v[1])); var tr=h("div",{class:"tr"}); var i=h("i"); i.style.width=p+"%"; tr.appendChild(i); b.appendChild(tr); th.appendChild(b); });
+  c.appendChild(th);
+  if(S.erreurs.length){ c.appendChild(txt("h3",{style:"text-align:left;margin:18px 0 8px"},"À revoir")); var er=h("div",{class:"errs"}); S.erreurs.forEach(function(x){ var d=h("div"); d.appendChild(txt("div",null,x.q)); var r=h("div"); r.appendChild(txt("b",null,x.r)); d.appendChild(r); er.appendChild(d); }); c.appendChild(er); }
+  var again=txt("button",{class:"btn sec",id:"rejouer",style:"margin-top:18px"},"Retour à l’accueil"); again.addEventListener("click",accueil); c.appendChild(again);
+  app.appendChild(c);
+}
+
+// ---------------------------------------------------------------- enseignant
+var KEY="quiz-cg1-cg3-prof";
+function profState(){ var s=store(KEY); if(!s||!s.partie) s={ partie:String(1000+Math.floor(Math.random()*9000)), liste:[] }; return s; }
+function prof(){
+  stopTimer(); app.innerHTML="";
+  var P=profState(); store(KEY,P);
+  app.appendChild(txt("div",{class:"kick"},"Espace enseignant"));
+  app.appendChild(txt("h1",{style:"font-size:clamp(28px,5vw,40px)"},"Code de la partie"));
+  var gc=h("div",{class:"card",style:"text-align:center;margin-bottom:18px"});
+  var code=txt("div",{class:"gamecode",id:"gamecode"},P.partie); gc.appendChild(code);
+  gc.appendChild(txt("p",{class:"hint"},"Affiche ce code au tableau. Les élèves le saisissent au départ, ils reçoivent tous les mêmes vingt questions."));
+  var nv=txt("button",{class:"btn sec small",id:"nouveau"},"Nouvelle partie, nouveau code");
+  var conf=h("div",{class:"confirm"}); conf.hidden=true;
+  conf.appendChild(txt("p",{style:"margin:0 0 10px"},"Le classement actuel sera effacé. Continuer ?"));
+  var oui=txt("button",{class:"btn small",id:"confirmer"},"Oui, nouvelle partie"), non=txt("button",{class:"btn sec small",id:"annuler",style:"margin-left:8px"},"Annuler");
+  conf.appendChild(oui); conf.appendChild(non);
+  nv.addEventListener("click",function(){ conf.hidden=false; });
+  non.addEventListener("click",function(){ conf.hidden=true; });
+  oui.addEventListener("click",function(){ P={ partie:String(1000+Math.floor(Math.random()*9000)), liste:[] }; store(KEY,P); prof(); });
+  gc.appendChild(nv); gc.appendChild(conf); app.appendChild(gc);
+
+  var card=h("div",{class:"card"});
+  card.appendChild(txt("h2",{style:"margin:0 0 12px;font-size:22px"},"Saisir les résultats"));
+  var en=h("div",{class:"entry"});
+  function fld(id,lab,attrs){ var f=h("div",{class:"field"}); f.appendChild(txt("label",{for:id},lab)); var i=h("input",Object.assign({id:id,autocomplete:"off"},attrs||{})); f.appendChild(i); en.appendChild(f); return i; }
+  var ip=fld("p-prenom","Prénom",{maxlength:"24"}), is=fld("p-score","Score",{inputmode:"numeric",maxlength:"6"}), ic=fld("p-code","Code",{class:"code",maxlength:"4"});
+  var add=txt("button",{class:"btn",id:"ajouter"},"Ajouter"); en.appendChild(add);
+  card.appendChild(en);
+  var msg=txt("div",{class:"msg",id:"msg","aria-live":"polite"},""); card.appendChild(msg);
+  is.addEventListener("input",function(){ is.value=is.value.replace(/\D/g,""); });
+  ic.addEventListener("input",function(){ ic.value=ic.value.toUpperCase().replace(/[^A-Z0-9]/g,""); });
+  var tbl=h("table",{class:"list"}); card.appendChild(tbl);
+  function rendu(){
+    tbl.innerHTML="<thead><tr><th>Rang</th><th>Prénom</th><th>Score</th><th></th></tr></thead>";
+    var tb=h("tbody"); var l=P.liste.slice().sort(function(a,b){ return b.score-a.score; });
+    l.forEach(function(x,i){ var tr=h("tr"); tr.appendChild(txt("td",null,String(i+1))); tr.appendChild(txt("td",null,x.prenom)); tr.appendChild(txt("td",null,fmt(x.score))); var td=h("td"); var del=txt("button",{class:"link","aria-label":"Retirer "+x.prenom},"Retirer"); del.addEventListener("click",function(){ P.liste=P.liste.filter(function(y){ return y!==x; }); store(KEY,P); rendu(); }); td.appendChild(del); tr.appendChild(td); tb.appendChild(tr); });
+    tbl.appendChild(tb); pod.disabled=!P.liste.length;
+  }
+  add.addEventListener("click",function(){
+    var pr=ip.value.trim(), sc=parseInt(is.value,10), cd=ic.value.trim();
+    if(pr.length<2||isNaN(sc)||cd.length!==4){ msg.className="msg ko"; msg.textContent="Complète le prénom, le score et le code à quatre caractères."; return; }
+    if(controle(pr,sc,P.partie)!==cd){ msg.className="msg ko"; msg.textContent="Code incorrect. Vérifie le prénom, le score et le code de la partie."; return; }
+    var ex=P.liste.filter(function(y){ return norm(y.prenom)===norm(pr); })[0];
+    if(ex){ ex.score=Math.max(ex.score,sc); } else P.liste.push({ prenom:pr, score:sc });
+    store(KEY,P); msg.className="msg ok"; msg.textContent="Résultat de "+pr+" validé."; ip.value=""; is.value=""; ic.value=""; ip.focus(); rendu();
+  });
+  ic.addEventListener("keydown",function(e){ if(e.key==="Enter") add.click(); });
+  var pod=txt("button",{class:"btn",id:"podium",style:"margin-top:16px"},"Afficher le podium");
+  pod.addEventListener("click",function(){ podium(P); });
+  card.appendChild(pod); app.appendChild(card);
+  var back=txt("button",{class:"link",style:"margin-top:14px"},"Retour à l’accueil"); back.addEventListener("click",accueil); app.appendChild(back);
+  rendu();
+}
+function podium(P){
+  app.innerHTML="";
+  var l=P.liste.slice().sort(function(a,b){ return b.score-a.score; });
+  app.appendChild(txt("div",{class:"kick",style:"text-align:center"},"Partie "+P.partie));
+  app.appendChild(txt("h1",{style:"text-align:center"},"Le podium"));
+  var pd=h("div",{class:"podium"});
+  [[1,"p2"],[0,"p1"],[2,"p3"]].forEach(function(x){ var e=l[x[0]]; var d=h("div",{class:"pod "+x[1]}); d.appendChild(txt("div",{class:"nm"},e?e.prenom:"")); d.appendChild(txt("div",{class:"pt"},e?fmt(e.score)+" pts":"")); d.appendChild(txt("div",{class:"blk"},String(x[0]+1))); pd.appendChild(d); });
+  app.appendChild(pd);
+  if(l.length>3){ var r=h("div",{class:"rank"}); l.slice(3).forEach(function(e,i){ var d=h("div"); d.appendChild(txt("span",null,(i+4)+".")); d.appendChild(txt("span",null,e.prenom)); d.appendChild(txt("span",null,fmt(e.score)+" pts")); r.appendChild(d); }); app.appendChild(r); }
+  var back=txt("button",{class:"btn sec",style:"margin-top:18px",id:"retour-prof"},"Retour à la saisie"); back.addEventListener("click",prof); app.appendChild(back);
+}
+
+function verifIcones(){ try{ var t=document.createElement("span"); t.textContent="agriculture"; t.style.cssText="position:absolute;visibility:hidden;font-size:40px;font-family:'Material Symbols Rounded';font-feature-settings:'liga';white-space:nowrap"; document.body.appendChild(t); var test=function(){ document.body.classList.toggle("noicons", t.getBoundingClientRect().width>80); }; test(); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ setTimeout(test,200); setTimeout(test,1500); }); }catch(e){} }
+verifIcones();
+accueil();
+})();
+</script>
+
+</body></html>

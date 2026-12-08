@@ -1,0 +1,1138 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<nav id="ec-retour" aria-label="Espace cours"><a href="../#prequalifiant-cg5">&larr; Espace cours</a></nav>
+<style>
+#ec-retour{all:initial;display:block;box-sizing:border-box;background:#1F4E78;padding:6px 16px;padding-left:max(16px,env(safe-area-inset-left,0px));font:600 15px/1.3 "Source Sans 3","Segoe UI",Roboto,system-ui,sans-serif}
+#ec-retour a{all:initial;display:inline-flex;align-items:center;min-height:32px;color:#FFFFFF;font:inherit;cursor:pointer}
+#ec-retour a:hover{text-decoration:underline}
+#ec-retour a:focus-visible{outline:2px solid #FFFFFF;outline-offset:2px;border-radius:4px}
+@media (pointer:coarse){#ec-retour a{min-height:44px}}
+@media print{#ec-retour{display:none}}
+</style>
+<script>
+(function(){
+  var nav = document.getElementById("ec-retour"), a = nav.querySelector("a");
+  /* Barre sur toute la largeur, quelle que soit la marge de la page */
+  /* Calcul après chargement des styles de la page, qui peuvent venir après la barre */
+  function ajuster(){
+    try {
+      var b = getComputedStyle(document.body), px = function(v){ return parseFloat(v) || 0; };
+      var haut = px(b.paddingTop) + px(b.marginTop), g = px(b.paddingLeft) + px(b.marginLeft), d = px(b.paddingRight) + px(b.marginRight);
+      if (g > 64 || d > 64) g = d = 0; /* page centrée par ses marges : on laisse la barre dans la colonne */
+      nav.style.margin = (-haut) + "px " + (-d) + "px " + haut + "px " + (-g) + "px";
+    } catch(x){}
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ajuster); else ajuster();
+  addEventListener("load", ajuster); addEventListener("resize", ajuster);
+  a.addEventListener("click", function(e){
+    try {
+      var r = document.referrer;
+      if (r && new URL(r).origin === location.origin && history.length > 1){ e.preventDefault(); history.back(); }
+    } catch(x){}
+  });
+})();
+</script>
+
+<title>Atelier Flux CG5</title>
+<script id="suivi-ec">
+// ---------------------------------------------------------------- suivi des exercices (Espace cours)
+// Bouton « Envoyer mon résultat à l'enseignant » : ouvre le Google Form de l'enseignant (compte eduge), déjà rempli.
+// Rien n'est envoyé sans ce clic, puis le clic sur « Envoyer » dans le formulaire.
+(function(){
+  var FORM = {"url":"https://docs.google.com/forms/d/e/1FAIpQLSfslOOOdaTYM58H3aXUpuOAjlAvKFBimegRlKyQglnJKoMLvQ/viewform","champs":{"ex":"entry.1931998358","titre":"entry.1982676462","cours":"entry.1709187195","classe":"entry.1860396507","score":"entry.56671771","sur":"entry.641575250","points":"entry.1004497509","c":"entry.1943095132"}};
+  var COURS = "CG5, les flux financiers", CLASSE = "Préqualifiant (DC)";
+  function controle(ex, score, sur){ var s=String(ex)+"|"+score+"|"+sur+"|espace-cours-suivi-2026", x=0x811c9dc5; for(var i=0;i<s.length;i++){ x^=s.charCodeAt(i); x=Math.imul(x,0x01000193)>>>0; } return (x>>>0).toString(36); }
+  function enc(v){ return encodeURIComponent(String(v)).replace(/[!'()*]/g,function(c){ return "%"+c.charCodeAt(0).toString(16).toUpperCase(); }); }
+  function slug(t){ return String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40); }
+  function style(){
+    if(document.getElementById("suivi-ec-style")) return;
+    var s=document.createElement("style"); s.id="suivi-ec-style";
+    s.textContent=".suivi-ec{margin:16px 0 6px;display:grid;justify-items:center;gap:6px;text-align:center}"+
+      ".suivi-ec a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border-radius:12px;background:#E8601C;color:#fff;font:700 17px/1.2 Arial,Helvetica,sans-serif;text-decoration:none;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18);-webkit-tap-highlight-color:transparent;touch-action:manipulation}"+
+      "@media (hover:hover){.suivi-ec a:hover{background:#C4501A}}.suivi-ec a:focus-visible{outline:3px solid #1F4E78;outline-offset:3px}"+
+      ".suivi-ec p{margin:0;max-width:56ch;font-size:13px;line-height:1.45;opacity:.85}"+
+      ".suivi-ec-aide{margin:14px auto 6px;max-width:56ch;font-size:14px;line-height:1.45;text-align:center;opacity:.85}";
+    (document.head||document.documentElement).appendChild(s);
+  }
+  window.SuiviEC = {
+    slug: slug,
+    // o = { ex, titre, score, sur, points?, tu? } ; renvoie un élément à placer sous le résultat
+    bouton: function(o){
+      style();
+      var v={ ex:o.ex, titre:o.titre, cours:COURS, classe:CLASSE, score:o.score, sur:o.sur, points:o.points==null?"":o.points, c:controle(o.ex,o.score,o.sur) };
+      var q=["usp=pp_url"].concat(Object.keys(FORM.champs).map(function(k){ return FORM.champs[k]+"="+enc(v[k]); })).join("&");
+      var d=document.createElement("div"); d.className="suivi-ec";
+      var a=document.createElement("a"); a.href=FORM.url+"?"+q; a.target="_blank"; a.rel="noopener"; a.id="envoyer-resultat";
+      a.textContent="Envoyer mon résultat à l’enseignant";
+      var p=document.createElement("p");
+      p.textContent= o.tu
+        ? "Un formulaire s’ouvre, déjà rempli. Connecte-toi avec ton adresse eduge (pas ton adresse personnelle), coche « Enregistrer mon adresse e-mail », puis appuie sur « Envoyer »."
+        : "Un formulaire s’ouvre, déjà rempli. Connectez-vous avec votre adresse eduge (pas votre adresse personnelle), cochez « Enregistrer mon adresse e-mail », puis appuyez sur « Envoyer ».";
+      d.appendChild(a); d.appendChild(p); return d;
+    },
+    // phrase affichée à la place du bouton quand l'envoi n'est pas proposé
+    aide: function(texte){ style(); var p=document.createElement("p"); p.className="suivi-ec-aide"; p.textContent=texte; return p; }
+  };
+})();
+</script>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Mise en page, une colonne de lecture de 820 px, barre d’onglets collante, cartes réservées aux objets interactifs */
+:root {
+  --bg: #F2F6FA;
+  --surface: #FFFFFF;
+  --ink: #14263B;
+  --muted: #536679;
+  --line: #CFDDEA;
+  --heading: #1F4E78;
+  --primary: #1F4E78;
+  --primary-ink: #FFFFFF;
+  --soft: #D6E4F0;
+  --accent: #E8601C;
+  --accent-soft: #FCE8DD;
+  --ok: #1D7447;
+  --ok-soft: #E3F2E9;
+  --ko: #B3261E;
+  --ko-soft: #FBE8E6;
+  --track: #D6E4F0;
+  --font: Arial, Helvetica, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0D1824; --surface: #152538; --ink: #E6EDF5; --muted: #9DB0C4; --line: #2A4059;
+    --heading: #9CC3E8; --primary: #3A77AD; --primary-ink: #FFFFFF; --soft: #1B3149;
+    --accent: #F0793C; --accent-soft: #3A2316; --ok: #5CC18C; --ok-soft: #16362A; --ko: #F07A72; --ko-soft: #3B1D1D; --track: #24405C;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0D1824; --surface: #152538; --ink: #E6EDF5; --muted: #9DB0C4; --line: #2A4059;
+  --heading: #9CC3E8; --primary: #3A77AD; --primary-ink: #FFFFFF; --soft: #1B3149;
+  --accent: #F0793C; --accent-soft: #3A2316; --ok: #5CC18C; --ok-soft: #16362A; --ko: #F07A72; --ko-soft: #3B1D1D; --track: #24405C;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.5; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface); }
+.wrap { max-width: 820px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 22px 40px; }
+.site-head { display: grid; gap: 4px; margin-bottom: 16px; }
+.kicker { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.site-head h1 { margin: 0; font-size: 1.85rem; line-height: 1.15; color: var(--heading); text-wrap: balance; }
+.site-head .sub { margin: 0; color: var(--muted); }
+.rule { height: 3px; width: 56px; background: var(--accent); border-radius: 2px; margin-top: 8px; }
+nav.tabs { scroll-behavior: auto; position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); display: flex; gap: 4px; overflow-x: auto; padding: 8px 0; margin-bottom: 14px; border-bottom: 1px solid var(--line); scrollbar-width: thin; }
+nav.tabs a { flex: 0 0 auto; text-decoration: none; font-weight: bold; font-size: .92rem; color: var(--heading); padding: 8px 12px; border-radius: 8px; border: 1.5px solid transparent; }
+nav.tabs a:hover { border-color: var(--line); }
+nav.tabs a[aria-current="page"] { background: var(--primary); color: var(--primary-ink); }
+h2.view { margin: 0 0 6px; font-size: 1.35rem; color: var(--heading); text-wrap: balance; }
+p.lead { margin: 0 0 16px; color: var(--muted); max-width: 64ch; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+.tile { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.tile .num { font-size: 12px; font-weight: bold; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+.tile h3 { margin: 0; font-size: 1.08rem; color: var(--heading); text-wrap: balance; }
+.tile p { margin: 0; color: var(--muted); font-size: .93rem; }
+.tile .meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: auto; padding-top: 6px; font-size: .86rem; color: var(--muted); }
+.tile .btn { align-self: flex-start; margin-top: 4px; }
+.chip { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: .8rem; font-weight: bold; background: var(--soft); color: var(--heading); font-variant-numeric: tabular-nums; }
+.chip.ok { background: var(--ok-soft); color: var(--ok); }
+.chip.acc { background: var(--accent-soft); color: var(--accent); }
+.btn { font: inherit; font-weight: bold; font-size: .95rem; border-radius: 8px; padding: 10px 16px; cursor: pointer; border: 2px solid var(--primary); background: var(--primary); color: var(--primary-ink); }
+.btn:hover { filter: brightness(1.08); }
+.btn.ghost { background: transparent; color: var(--heading); border-color: var(--line); }
+.btn.ghost:hover { border-color: var(--heading); filter: none; }
+.btn.accent { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn:disabled { opacity: .45; cursor: not-allowed; filter: none; }
+.linkbtn { font: inherit; font-size: .92rem; background: none; border: 0; padding: 4px 0; color: var(--heading); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+[tabindex="-1"]:focus { outline: none; }
+.topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-bottom: 10px; }
+.crumb { font-size: .9rem; color: var(--muted); }
+.crumb strong { color: var(--heading); }
+.stage { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.progress { height: 5px; background: var(--track); }
+.progress > div { height: 100%; width: 0; background: var(--accent); transition: width .25s ease; }
+.stage-body { padding: 20px 18px 18px; display: grid; gap: 14px; min-width: 0; }
+.step { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: bold; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.stage h3 { margin: 0; font-size: 1.25rem; color: var(--heading); text-wrap: balance; }
+.stage h4 { margin: 0; font-size: 1.05rem; line-height: 1.4; }
+.stage p { margin: 0; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.actions .spacer { flex: 1 1 auto; }
+dl.recall { display: grid; gap: 10px; margin: 0; }
+dl.recall div { display: grid; grid-template-columns: minmax(130px, 200px) 1fr; gap: 2px 14px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+dl.recall div:last-child { border-bottom: 0; padding-bottom: 0; }
+dl.recall dt { font-weight: bold; color: var(--heading); }
+dl.recall dd { margin: 0; }
+@media (max-width: 560px) { dl.recall div { grid-template-columns: 1fr; } }
+.example { background: var(--soft); border-radius: 8px; padding: 12px 14px; display: grid; gap: 4px; }
+.example strong { color: var(--heading); }
+.check { border-top: 1px dashed var(--line); padding-top: 12px; display: grid; gap: 10px; }
+.type { font-size: .82rem; color: var(--accent); font-weight: bold; }
+.scenario { background: var(--soft); border-radius: 8px; padding: 12px 14px; margin: 0; }
+.hint { background: var(--accent-soft); border-radius: 8px; padding: 10px 12px; font-size: .93rem; }
+.opts { display: grid; gap: 8px; }
+.opt { font: inherit; text-align: left; width: 100%; background: var(--surface); color: var(--ink); border: 1.5px solid var(--line); border-radius: 8px; padding: 10px 12px; cursor: pointer; display: flex; gap: 10px; align-items: flex-start; }
+.opt .mark { flex: 0 0 auto; width: 20px; height: 20px; margin-top: 1px; border: 2px solid var(--line); border-radius: 50%; }
+.opt:hover:not(:disabled) { border-color: var(--heading); }
+.opt[aria-pressed="true"] { border-color: var(--primary); background: var(--soft); }
+.opt[aria-pressed="true"] .mark { border-color: var(--primary); background: var(--primary); box-shadow: inset 0 0 0 3px var(--surface); }
+.opt:disabled { cursor: default; }
+.opt.is-ok { border-color: var(--ok); background: var(--ok-soft); }
+.opt.is-ko { border-color: var(--ko); background: var(--ko-soft); }
+.vf { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.part { display: grid; gap: 8px; }
+.part > p { font-weight: bold; }
+.rows { display: grid; gap: 8px; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; min-width: 0; }
+.row .lbl { flex: 1 1 200px; min-width: 0; }
+.row.is-ok { border-color: var(--ok); background: var(--ok-soft); }
+.row.is-ko { border-color: var(--ko); background: var(--ko-soft); }
+.seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.seg button { font: inherit; font-size: .86rem; cursor: pointer; padding: 6px 11px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); }
+.seg button[aria-pressed="true"] { border-color: var(--primary); background: var(--primary); color: var(--primary-ink); }
+.seg button:disabled { cursor: default; }
+.fix { flex: 1 1 100%; font-size: .88rem; color: var(--ko); font-weight: bold; }
+select, textarea { font: inherit; font-size: .95rem; max-width: 100%; padding: 6px 8px; border-radius: 6px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); }
+textarea { width: 100%; min-height: 110px; padding: 10px; }
+select.is-ok { border-color: var(--ok); background: var(--ok-soft); }
+select.is-ko { border-color: var(--ko); background: var(--ko-soft); }
+.gaps { line-height: 2.6; margin: 0; }
+.gaps select { margin-inline: 2px; }
+.sure { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: .9rem; color: var(--muted); }
+.feedback { border-left: 4px solid var(--ok); background: var(--ok-soft); border-radius: 6px; padding: 10px 12px; }
+.feedback.ko { border-left-color: var(--ko); background: var(--ko-soft); }
+.feedback strong { display: block; margin-bottom: 2px; }
+.feedback.ok strong { color: var(--ok); }
+.feedback.ko strong { color: var(--ko); }
+.feedback p { margin: 0; }
+.model { background: var(--soft); border-radius: 8px; padding: 10px 12px; }
+.checks { display: grid; gap: 6px; }
+.checks label { display: flex; gap: 8px; align-items: flex-start; }
+.score { font-size: 2.5rem; font-weight: bold; color: var(--heading); font-variant-numeric: tabular-nums; line-height: 1; }
+.misses { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.bars { display: grid; gap: 10px; }
+.bar { display: grid; grid-template-columns: minmax(120px, 210px) 1fr auto; gap: 10px; align-items: center; font-size: .93rem; }
+.bar .track { height: 10px; background: var(--track); border-radius: 999px; overflow: hidden; }
+.bar .track > div { height: 100%; background: var(--ok); }
+@media (max-width: 480px) { .bar { grid-template-columns: 1fr auto; } .bar .track { grid-column: 1 / -1; grid-row: 2; } }
+.badges { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.badge { border: 1.5px dashed var(--line); border-radius: 10px; padding: 10px; display: grid; gap: 2px; text-align: center; color: var(--muted); font-size: .85rem; }
+.badge b { font-size: .95rem; color: var(--muted); }
+.badge .seal { width: 40px; height: 40px; margin: 0 auto 4px; border-radius: 50%; border: 2px solid var(--line); display: grid; place-items: center; font-weight: bold; font-size: .8rem; }
+.badge.on { border-style: solid; border-color: var(--accent); color: var(--ink); background: var(--surface); }
+.badge.on b { color: var(--heading); }
+.badge.on .seal { background: var(--accent); border-color: var(--accent); color: #fff; }
+.section { margin-top: 26px; display: grid; gap: 10px; }
+.section > h3 { margin: 0; font-size: 1.1rem; color: var(--heading); }
+.plan { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.plan div { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 10px; font-size: .88rem; }
+.plan b { display: block; color: var(--accent); }
+@media (max-width: 560px) { .plan { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.card3d { background: var(--surface); border: 2px solid var(--primary); border-radius: 14px; min-height: 200px; display: grid; place-items: center; padding: 22px; text-align: center; cursor: pointer; font-size: 1.15rem; }
+.card3d.back { border-color: var(--accent); background: var(--accent-soft); font-size: 1.02rem; }
+.card3d small { display: block; color: var(--muted); font-size: .8rem; margin-top: 8px; }
+.timer { font-size: 1.6rem; font-weight: bold; font-variant-numeric: tabular-nums; color: var(--accent); }
+.bigitem { font-size: 1.25rem; font-weight: bold; text-align: center; padding: 22px 10px; border-radius: 10px; background: var(--soft); color: var(--ink); transition: background .15s; }
+.bigitem.flash-ok { background: var(--ok-soft); }
+.bigitem.flash-ko { background: var(--ko-soft); }
+.catbtns { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; }
+.catbtns .btn { padding: 14px 10px; }
+.memo { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+@media (min-width: 640px) { .memo { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.mcard { hyphens: auto; -webkit-hyphens: auto; font: inherit; min-height: 92px; border-radius: 10px; border: 2px solid var(--line); background: var(--primary); color: var(--primary-ink); cursor: pointer; padding: 8px; font-size: .82rem; line-height: 1.3; word-break: break-word; }
+.mcard.up { background: var(--surface); color: var(--ink); border-color: var(--primary); }
+.mcard.term.up { font-weight: bold; font-size: .92rem; }
+.mcard.done { background: var(--ok-soft); color: var(--ink); border-color: var(--ok); cursor: default; }
+.clue { padding: 8px 12px; border-left: 4px solid var(--accent); background: var(--accent-soft); border-radius: 6px; }
+.stars { font-size: 1.6rem; letter-spacing: .1em; color: var(--accent); }
+.verdict { display: grid; gap: 8px; }
+.verdict .row { align-items: flex-start; }
+table.fiche { border-collapse: collapse; width: 100%; font-size: .93rem; }
+table.fiche th, table.fiche td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+table.fiche th { background: var(--soft); color: var(--heading); width: 32%; }
+.tablewrap { overflow-x: auto; }
+.filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.site-foot { margin-top: 28px; font-size: .8rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 12px; }
+@media (prefers-reduced-motion: reduce) { .progress > div, .bigitem { transition: none; } }
+@media (max-width: 480px) { .site-head h1 { font-size: 1.5rem; } .stage-body { padding: 16px 13px; } .vf { grid-template-columns: 1fr; } }
+
+.source { font-size: .82rem; color: var(--muted); margin: 0; }
+.feedback.warn { border-color: var(--accent); background: var(--accent-soft); }
+.form { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px 14px; }
+.field { display: flex; flex-direction: column; gap: 4px; font-size: .86rem; color: var(--muted); min-width: 0; }
+.field.wide { grid-column: 1 / -1; }
+.field input, .field select { font: inherit; font-size: .95rem; color: var(--ink); background: var(--surface); border: 1.5px solid var(--line); border-radius: 6px; padding: 8px 10px; min-width: 0; width: 100%; box-sizing: border-box; }
+.field input:focus-visible, .field select:focus-visible { outline: 3px solid var(--accent, #E8601C); outline-offset: 1px; }
+.brow { border: 1px solid var(--line); border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.brow-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.kpis > div { background: var(--soft); border-radius: 8px; padding: 10px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.kpis span { font-size: .78rem; color: var(--muted); }
+.kpis b { font-size: 1.02rem; color: var(--heading); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.sumbox { display: flex; flex-direction: column; gap: 8px; }
+table.list { border-collapse: collapse; width: 100%; font-size: .9rem; }
+table.list th, table.list td { border-bottom: 1px solid var(--line); padding: 7px 8px; text-align: left; vertical-align: top; }
+table.list th { color: var(--heading); font-size: .8rem; }
+table.list small.sub { display: block; color: var(--muted); font-size: .78rem; }
+textarea.copy { min-height: 90px; font-family: Arial, sans-serif; font-size: .82rem; }
+@media (max-width: 480px) { .kpis { grid-template-columns: 1fr; } }
+</style>
+<div class="wrap" lang="fr">
+  <header class="site-head">
+    <div class="kicker">ECCG Aimée-Stitelmann · Classe préqualifiante, option C · Dynamiques commerciales</div>
+    <h1>Atelier Flux CG5</h1>
+    <p class="sub">Suivre l’argent d’une activité, recettes, dépenses et chiffre d’affaires</p>
+    <div class="rule"></div>
+  </header>
+  <nav class="tabs" id="tabs" aria-label="Sections">
+    <a href="#accueil">Accueil</a>
+    <a href="#theorie">Théorie</a>
+    <a href="#exercices">Exercices</a>
+    <a href="#quiz">Quiz</a>
+    <a href="#defis">Défis</a>
+    <a href="#flashcards">Flashcards</a>
+    <a href="#tresorier">Trésorier</a>
+  </nav>
+  <main id="app"></main>
+  <footer class="site-foot">Atelier Flux CG5 · Autocorrection, vos résultats restent sur cet appareil et ne sont transmis que par le bouton « Envoyer mon résultat » · Entreprises et montants fictifs, sauf l’exemple Migros, chiffres vérifiés le 13 novembre 2026</footer>
+</div>
+<script>
+// Atelier Flux CG5 CS1. src D = cours de Le K, E = exemple réel vérifié
+var THEORIE = [
+{
+  id: "m1", label: "Module 1", titre: "L’argent qui entre, l’argent qui sort", cs: "CG5 CS1",
+  resume: "Reconnaître un flux d’argent et son sens, entrée ou sortie",
+  etapes: [
+    { titre: "Un flux d’argent", src: "D",
+      texte: ["Un flux d’argent est un mouvement d’argent entre une activité et quelqu’un d’autre, un client, un fournisseur, une employée, une banque.",
+              "Chaque flux a un sens. L’argent arrive dans l’activité, ou il en part."],
+      liste: [["Une entrée", "L’argent arrive dans l’activité, dans la caisse ou sur le compte"], ["Une sortie", "L’argent quitte l’activité, il est payé à quelqu’un"]],
+      exemple: { titre: "Exemple, le food truck fictif Le Petit Rösti", texte: "45 röstis vendus à 12 francs, c’est une entrée de 540 francs. Le plein d’essence du camion, payé 80 francs, c’est une sortie." },
+      check: { q: "Le food truck paie 60 francs de pommes de terre au maraîcher. C’est…", options: ["Une sortie", "Une entrée", "Ni l’un ni l’autre", "Une entrée, puis une sortie"], answer: 0, expl: "L’argent quitte le food truck et va chez le maraîcher. C’est une sortie." } },
+    { titre: "Qui reçoit l’argent ?", src: "D",
+      texte: ["Pour trouver le sens d’un flux, posez une seule question. Qui reçoit l’argent ?",
+              "Si c’est l’activité, c’est une entrée. Si c’est quelqu’un d’autre, c’est une sortie."],
+      exemple: { titre: "Exemple, la boulangerie fictive Au Pain Doré", texte: "30 croissants vendus, la boulangerie reçoit l’argent, entrée. Le salaire de l’apprentie versé, c’est l’apprentie qui reçoit, sortie. Le loyer payé, c’est le propriétaire du local qui reçoit, sortie." },
+      check: { q: "La boulangerie paie sa facture d’électricité. Qui reçoit l’argent ?", options: ["Le fournisseur d’énergie, c’est une sortie", "La boulangerie, c’est une entrée", "Personne, ce n’est pas un flux", "Le client, c’est une entrée"], answer: 0, expl: "L’argent va au fournisseur d’énergie. Pour la boulangerie, c’est une sortie." } },
+    { titre: "Espèces, carte ou TWINT, même sens", src: "D",
+      texte: ["L’argent peut être en espèces dans une caisse, ou sur un compte. Il peut passer par une carte ou par TWINT.",
+              "Le moyen de paiement ne change pas le sens du flux. Seul compte le sens du mouvement."],
+      exemple: { titre: "Exemple", texte: "Une cliente paie son rösti par TWINT. Rien n’entre dans la caisse, mais l’argent arrive sur le compte du food truck. C’est quand même une entrée." },
+      check: { q: "Un client paie 45 francs par carte. Pour le commerce, c’est…", options: ["Une entrée", "Une sortie", "Rien, la caisse ne change pas", "Une entrée seulement si le client paie en espèces"], answer: 0, expl: "L’argent arrive sur le compte du commerce. Le moyen de paiement ne change pas le sens." } }
+  ],
+  synthese: ["Un flux d’argent est un mouvement d’argent entre l’activité et quelqu’un d’autre.", "Entrée, l’argent arrive dans l’activité. Sortie, il en part.", "Pour trouver le sens, demandez qui reçoit l’argent.", "Espèces, carte ou TWINT, le sens du flux reste le même."]
+},
+{
+  id: "m2", label: "Module 2", titre: "Recettes et dépenses", cs: "CG5 CS1",
+  resume: "Différencier une recette, une dépense, et ce qui n’est ni l’un ni l’autre",
+  etapes: [
+    { titre: "La recette et la dépense", src: "D",
+      texte: ["Une recette est l’argent que l’activité reçoit en échange de ce qu’elle vend, un produit ou un service.",
+              "Une dépense est l’argent que l’activité paie pour ce qu’elle achète ou utilise pour fonctionner."],
+      liste: [["Recettes", "Ventes de produits, ventes de services"], ["Dépenses", "Marchandises, loyer, salaires, énergie, assurances"]],
+      exemple: { titre: "Exemple, le food truck en un mois", texte: "Recettes, les ventes de röstis et un service traiteur pour un mariage. Dépenses, les pommes de terre, l’emplacement, l’essence, le salaire de l’aide." },
+      check: { q: "Le food truck fait un service traiteur pour un anniversaire. L’argent reçu est…", options: ["Une recette, c’est une vente de service", "Une dépense", "Ni l’un ni l’autre, ce n’est pas un produit", "Un apport"], answer: 0, expl: "Une recette vient d’une vente, d’un produit ou d’un service." } },
+    { titre: "Attention, toute entrée n’est pas une recette", src: "D",
+      texte: ["Certaines entrées d’argent ne viennent pas d’une vente. Ce ne sont pas des recettes.",
+              "Le test est simple. Une recette vient toujours d’une vente."],
+      liste: [["Un prêt", "La banque prête de l’argent, il faudra le rendre"], ["Un apport", "Le propriétaire met son propre argent dans l’activité"], ["Un retrait", "L’argent retiré du compte et mis dans la caisse change seulement de place"]],
+      exemple: { titre: "Exemple", texte: "La banque prête 5 000 francs à la boulangerie. L’argent entre, mais ce n’est pas une vente. Ce n’est donc pas une recette." },
+      check: { q: "La gérante met 1 000 francs de sa poche dans la caisse. C’est…", options: ["Une entrée, mais ni une recette ni une dépense", "Une recette", "Une dépense", "Une sortie"], answer: 0, expl: "L’argent entre, mais il ne vient pas d’une vente. C’est un apport." } },
+    { titre: "Toute sortie n’est pas une dépense", src: "D",
+      texte: ["La même logique vaut pour les sorties. Certaines sorties ne paient rien de ce que l’activité achète ou utilise.",
+              "Ce sont des sorties, mais pas des dépenses."],
+      liste: [["Rembourser un prêt", "L’activité rend ce qu’on lui a prêté"], ["Un dépôt", "L’argent de la caisse est déposé sur le compte, il change seulement de place"]],
+      exemple: { titre: "Exemple, l’association fictive des apprentis", texte: "Le soir du marché, le trésorier dépose l’argent de la caisse sur le compte de l’association. L’argent sort de la caisse, mais il reste à l’association. Ni recette, ni dépense." },
+      check: { q: "Un atelier rembourse 500 francs à la banque qui lui avait prêté de l’argent. C’est…", options: ["Une sortie, mais pas une dépense", "Une dépense", "Une recette", "Une entrée"], answer: 0, expl: "L’atelier rend l’argent prêté. Il ne paie rien qu’il achète ou utilise." } }
+  ],
+  synthese: ["Une recette est l’argent reçu en échange de ce que l’activité vend.", "Une dépense est l’argent payé pour ce que l’activité achète ou utilise.", "Toute entrée n’est pas une recette. Un prêt, un apport ou un retrait ne viennent pas d’une vente.", "Toute sortie n’est pas une dépense. Rembourser un prêt ou déposer l’argent sur le compte ne sont pas des dépenses."]
+},
+{
+  id: "m3", label: "Module 3", titre: "Le chiffre d’affaires", cs: "CG5 CS1",
+  resume: "Calculer le chiffre d’affaires et le distinguer du bénéfice et de l’argent en caisse",
+  etapes: [
+    { titre: "Le total des ventes", src: "D",
+      texte: ["Le chiffre d’affaires est le total des ventes d’une période, avant de retirer les dépenses.",
+              "Pour le calculer, on fait prix de vente fois quantité vendue pour chaque produit, puis on additionne. On le calcule toujours pour une période, un jour, un mois, une année."],
+      exemple: { titre: "Exemple, un stand de crêpes un samedi", texte: "80 crêpes au sucre à 5 francs, 400 francs. 50 crêpes au chocolat à 6 francs, 300 francs. 10 crêpes complètes à 7 francs, 70 francs. Chiffre d’affaires, 770 francs." },
+      check: { q: "Une crêperie vend 120 crêpes à 6 francs. Son chiffre d’affaires est de…", options: ["720 francs", "126 francs", "600 francs", "840 francs"], answer: 0, expl: "120 × 6 = 720 francs." } },
+    { titre: "Chiffre d’affaires, bénéfice, caisse", src: "D",
+      texte: ["Trois montants se ressemblent, mais ils ne disent pas la même chose.",
+              "Le bénéfice est le chiffre d’affaires moins les dépenses. L’argent en caisse dépend du fonds de caisse et des paiements reçus en espèces."],
+      liste: [["Chiffre d’affaires", "Le total des ventes, 770 francs"], ["Bénéfice", "770 moins 310 francs de dépenses, 460 francs"], ["Argent en caisse", "100 francs de fonds de caisse plus 520 francs de ventes en espèces, 620 francs"]],
+      exemple: { titre: "Pourquoi la caisse est différente", texte: "Sur les 770 francs de ventes, 250 francs ont été payés par TWINT. Ils sont arrivés sur le compte, pas dans la caisse." },
+      check: { q: "Un vendeur du stand dit « On a gagné 770 francs ». A-t-il raison ?", options: ["Non, 770 francs est le chiffre d’affaires, le gain est le bénéfice", "Oui, c’est ce qu’il y a dans la caisse", "Oui, c’est le bénéfice", "Non, il faut ajouter le fonds de caisse"], answer: 0, expl: "Ce qui est gagné, c’est le bénéfice, une fois les dépenses retirées, ici 460 francs." } },
+    { titre: "Un grand chiffre d’affaires", src: "E",
+      texte: ["En 2025, le groupe Migros a réalisé un chiffre d’affaires d’environ 31.9 milliards de francs, pour un bénéfice d’environ 1.13 milliard.",
+              "Sur 100 francs de ventes, il reste donc environ 3.50 francs de bénéfice. Les chiffres ne sont pas à apprendre, seule l’idée compte."],
+      exemple: { titre: "L’idée à retenir", texte: "Un grand chiffre d’affaires ne veut pas dire un grand bénéfice." },
+      source: "Migros, « 2025 en bref », report.migros.ch, consulté le 13 novembre 2026.",
+      check: { q: "Une entreprise a un très grand chiffre d’affaires. Que peut-on en conclure ?", options: ["Elle vend beaucoup, mais on ne connaît pas encore son bénéfice", "Elle gagne forcément beaucoup d’argent", "Sa caisse est pleine", "Elle n’a pas de dépenses"], answer: 0, expl: "Pour connaître le bénéfice, il faut retirer les dépenses du chiffre d’affaires." } }
+  ],
+  synthese: ["Le chiffre d’affaires est le total des ventes d’une période, avant les dépenses.", "Chiffre d’affaires = prix de vente × quantité vendue, pour chaque produit, puis on additionne.", "Bénéfice = chiffre d’affaires moins dépenses.", "L’argent en caisse n’est ni le chiffre d’affaires, ni le bénéfice."]
+},
+{
+  id: "m4", label: "Module 4", titre: "Relever les entrées et les sorties", cs: "CG5 CS1",
+  resume: "Utiliser les pièces justificatives et relever les opérations d’une période",
+  etapes: [
+    { titre: "Les pièces justificatives", src: "D",
+      texte: ["Une pièce justificative est un document qui prouve une opération, avec sa date et son montant.",
+              "Chaque opération relevée doit pouvoir être prouvée par une pièce."],
+      liste: [["Le ticket de caisse", "Il prouve une vente au comptant"], ["La facture", "Elle demande un paiement pour un achat"], ["La quittance", "Elle prouve qu’un paiement a été fait"], ["Le relevé de compte", "Il montre les mouvements du compte bancaire"]],
+      check: { q: "Quel document prouve que la buvette a payé la location du frigo ?", options: ["La quittance du loueur", "Le ticket remis à un client", "Le prix affiché", "La liste des élèves"], answer: 0, expl: "La quittance prouve qu’un paiement a été fait." } },
+    { titre: "La méthode en quatre étapes", src: "D",
+      texte: ["Pour relever les opérations d’une période, on suit toujours la même méthode."],
+      liste: [["1. Trier", "Classer les pièces par date"], ["2. Relever", "Une ligne par opération, avec la date, un libellé qui dit qui et quoi, et le montant"], ["3. Placer", "Le montant dans la colonne entrée ou sortie"], ["4. Additionner", "Le total des entrées et le total des sorties, séparément"]],
+      exemple: { titre: "Exemple, l’atelier vélo fictif du quartier", texte: "11.01, M. Ndiaye, achat d’un vélo d’occasion, entrée 180 francs. Le libellé dit qui et quoi." },
+      check: { q: "Quel libellé est le plus clair ?", options: ["Mme Silva, retouche d’un pantalon", "Vente", "Argent", "Mardi"], answer: 0, expl: "Le libellé dit qui et quoi." } },
+    { titre: "Ce que la caisse devrait contenir", src: "D",
+      texte: ["Si tout passe par la caisse, on peut calculer ce qu’elle devrait contenir à la fin de la période.",
+              "C’est le principe du journal de caisse, que vous verrez dans le chapitre suivant."],
+      liste: [["La formule", "Caisse à la fin = caisse au début + entrées − sorties"]],
+      exemple: { titre: "Exemple, l’atelier vélo", texte: "Caisse au début 40 francs, entrées 245 francs, sorties 48 francs. La caisse devrait contenir 40 + 245 − 48 = 237 francs." },
+      check: { q: "Caisse au début 50 francs, entrées 230 francs, sorties 60 francs. Que devrait contenir la caisse ?", options: ["220 francs", "280 francs", "170 francs", "340 francs"], answer: 0, expl: "50 + 230 − 60 = 220 francs." } }
+  ],
+  synthese: ["Une pièce justificative prouve une opération, avec sa date et son montant.", "Une pièce, une ligne, date, libellé qui dit qui et quoi, montant.", "On additionne les entrées et les sorties séparément.", "Caisse à la fin = caisse au début + entrées − sorties."]
+}
+];
+
+var SERIES = [
+{
+  id: "s1", titre: "Entrée ou sortie ?", module: "m1",
+  ex: [
+    { type: "classer", src: "D", indice: "Demandez à chaque fois qui reçoit l’argent.", q: "Salon de coiffure fictif Coupe & Style. Entrée ou sortie ?", categories: ["Entrée", "Sortie"], items: [["Une cliente paie sa coupe", 0], ["Le loyer du salon est payé", 1], ["Un client achète un shampoing", 0], ["Le salaire de la coiffeuse est versé", 1], ["La facture des produits colorants est payée", 1]], expl: "Si le salon reçoit l’argent, c’est une entrée. Sinon, c’est une sortie." },
+    { type: "vf", src: "D", indice: "Pensez à l’endroit où arrive l’argent.", q: "Un paiement par TWINT n’est pas une entrée, puisque la caisse ne change pas.", answer: false, expl: "Faux. L’argent arrive sur le compte. Le moyen de paiement ne change pas le sens du flux." },
+    { type: "qcm", src: "D", indice: "Qui reçoit l’argent ?", q: "Le fleuriste paie 320 francs de roses à son fournisseur. Pour le fleuriste, c’est…", options: ["Une sortie", "Une entrée", "Ni l’un ni l’autre", "Une entrée pour les deux"], answer: 0, expl: "L’argent va au fournisseur. Pour le fleuriste, c’est une sortie." },
+    { type: "trous", src: "D", q: "Complétez.", texte: "Un flux d’argent est un {} d’argent. Quand l’argent arrive dans l’activité, c’est une {}. Quand il est payé à quelqu’un, c’est une {}.", answers: ["mouvement", "entrée", "sortie"], bank: ["recette", "bénéfice"], expl: "Un flux est un mouvement d’argent, entrée ou sortie." },
+    { type: "qcm", src: "D", q: "Pour la boulangerie, laquelle de ces opérations est une entrée ?", options: ["Un client paie un gâteau commandé", "Le loyer du magasin est payé", "La farine est payée au moulin", "Le salaire de l’apprentie est versé"], answer: 0, expl: "C’est la boulangerie qui reçoit l’argent du client." },
+    { type: "libre", src: "D", q: "Citez deux entrées et deux sorties d’argent pour une pizzeria.", modele: "Entrées, la vente des pizzas sur place, la vente des pizzas à l’emporter. Sorties, l’achat de la farine et du fromage, le loyer du local.", criteres: ["J’ai cité deux entrées où la pizzeria reçoit l’argent", "J’ai cité deux sorties où la pizzeria paie quelqu’un"] }
+  ]
+},
+{
+  id: "s2", titre: "Recette ou dépense ?", module: "m2",
+  ex: [
+    { type: "classer", src: "D", indice: "Une recette vient d’une vente.", q: "Magasin fictif Fleurs de Lili. Recette ou dépense ?", categories: ["Recette", "Dépense"], items: [["La vente d’un bouquet", 0], ["L’achat de vases au grossiste", 1], ["La livraison d’un bouquet facturée à un client", 0], ["La prime d’assurance du magasin", 1], ["La facture d’eau", 1]], expl: "La recette vient d’une vente. La dépense paie ce que le magasin achète ou utilise." },
+    { type: "assoc", src: "D", indice: "Lisez la définition jusqu’au bout.", q: "Associez chaque mot à sa définition.", pairs: [["Recette", "Argent reçu en échange d’une vente"], ["Dépense", "Argent payé pour ce que l’activité achète ou utilise"], ["Entrée", "Argent qui arrive dans l’activité"], ["Sortie", "Argent qui quitte l’activité"]], expl: "Entrée et sortie disent le sens. Recette et dépense disent la cause." },
+    { type: "qcm", src: "D", indice: "Le service est aussi une vente.", q: "Un garage facture 150 francs pour un service de vélo. Pour le garage, c’est…", options: ["Une recette", "Une dépense", "Ni l’un ni l’autre", "Un apport"], answer: 0, expl: "Le garage vend un service. C’est une recette." },
+    { type: "vf", src: "D", q: "Le salaire versé à l’employé d’un magasin est une dépense pour le magasin.", answer: true, expl: "Vrai. Le magasin paie le travail qu’il utilise pour fonctionner." },
+    { type: "qcm", src: "D", q: "Quelle opération est une dépense pour un food truck ?", options: ["Le plein d’essence du camion", "La vente d’un rösti", "Un prêt reçu d’un ami", "Un retrait de 200 francs au bancomat"], answer: 0, expl: "L’essence est utilisée pour faire fonctionner le camion. Le retrait ne fait que déplacer l’argent." },
+    { type: "trous", src: "D", q: "Complétez.", texte: "Une recette est l’argent reçu en échange de ce que l’activité {}. Une dépense est l’argent payé pour ce que l’activité {} ou utilise.", answers: ["vend", "achète"], bank: ["prête", "dépose"], expl: "Recette, ce qu’on vend. Dépense, ce qu’on achète ou utilise." }
+  ]
+},
+{
+  id: "s3", titre: "Les pièges, ni l’un ni l’autre", module: "m2",
+  ex: [
+    { type: "classer", src: "D", indice: "Recette, une vente. Dépense, un achat ou un usage. Sinon, ni l’un ni l’autre.", q: "Association fictive des apprentis au marché. Classez chaque opération.", categories: ["Recette", "Dépense", "Ni l’un ni l’autre"], items: [["La vente des pâtisseries", 0], ["L’achat de farine et de sucre", 1], ["Le président apporte 50 francs pour le fonds de caisse", 2], ["La location de la table du marché", 1], ["Le dépôt de l’argent de la caisse sur le compte", 2]], expl: "L’apport et le dépôt ne sont ni des ventes, ni des achats. L’argent change de place ou devra être rendu." },
+    { type: "qcm", src: "D", indice: "Faudra-t-il rendre cet argent ?", q: "Une boulangerie reçoit un prêt bancaire de 5 000 francs. Est-ce une recette ?", options: ["Non, il faudra le rembourser", "Oui, c’est une entrée d’argent", "Oui, si l’argent est en caisse", "Non, c’est une dépense"], answer: 0, expl: "C’est une entrée, mais pas une vente. Ce n’est pas une recette." },
+    { type: "vf", src: "D", indice: "L’argent change-t-il de propriétaire ?", q: "Retirer 300 francs du compte pour les mettre dans la caisse est une recette.", answer: false, expl: "Faux. L’argent change seulement de place, il reste à l’activité." },
+    { type: "qcm", src: "D", q: "Une épicerie utilise 2 000 francs de son épargne pour acheter un frigo. L’argent qui sort du compte d’épargne vers le compte courant est…", options: ["Ni une recette ni une dépense, il change de place", "Une recette", "Une dépense", "Un chiffre d’affaires"], answer: 0, expl: "L’argent passe d’un compte à l’autre de l’épicerie. L’achat du frigo, lui, est une dépense." },
+    { type: "situation", src: "D", q: "La buvette de la classe", scenario: "Le lundi, le secrétariat de l’école prête 100 francs de fonds de caisse à la buvette. Le vendredi, la classe les rend.", parts: [
+      { q: "Les 100 francs reçus le lundi sont…", options: ["Une entrée, ni recette ni dépense", "Une recette", "Une dépense", "Du chiffre d’affaires"], answer: 0 },
+      { q: "Les 100 francs rendus le vendredi sont…", options: ["Une sortie, ni recette ni dépense", "Une dépense", "Une recette", "Une perte"], answer: 0 }],
+      expl: "L’argent est prêté puis rendu. Ce ne sont ni des ventes, ni des achats." },
+    { type: "libre", src: "D", q: "Expliquez la différence entre une entrée et une recette, avec un exemple.", modele: "Une entrée est tout argent qui arrive dans l’activité. Une recette est une entrée qui vient d’une vente. Par exemple, un prêt de la banque est une entrée, mais pas une recette.", criteres: ["J’ai défini l’entrée", "J’ai dit qu’une recette vient d’une vente", "J’ai donné un exemple d’entrée qui n’est pas une recette"] }
+  ]
+},
+{
+  id: "s4", titre: "Chiffre d’affaires et bénéfice", module: "m3",
+  ex: [
+    { type: "qcm", src: "D", indice: "Prix fois quantité, pour chaque produit, puis additionnez.", q: "Un kiosque vend 60 journaux à 3.50 francs et 20 magazines à 8 francs. Son chiffre d’affaires est de…", options: ["370 francs", "210 francs", "11.50 francs", "160 francs"], answer: 0, expl: "60 × 3.50 = 210 et 20 × 8 = 160. 210 + 160 = 370 francs." },
+    { type: "qcm", src: "D", indice: "Bénéfice = chiffre d’affaires moins dépenses.", q: "Un stand de jus vend pour 880 francs. Ses dépenses sont de 340 francs. Son bénéfice est de…", options: ["540 francs", "1 220 francs", "880 francs", "340 francs"], answer: 0, expl: "880 − 340 = 540 francs." },
+    { type: "assoc", src: "D", indice: "Lequel retire les dépenses ? Lequel compte le fonds de caisse ?", q: "Stand de crêpes, ventes 770 francs, dépenses 310 francs, fonds de caisse 100 francs, ventes en espèces 520 francs. Associez.", pairs: [["Chiffre d’affaires", "770 francs"], ["Bénéfice", "460 francs"], ["Argent en caisse", "620 francs"]], expl: "770 − 310 = 460. Caisse, 100 + 520 = 620." },
+    { type: "vf", src: "D", q: "Une entreprise qui a un gros chiffre d’affaires gagne forcément beaucoup d’argent.", answer: false, expl: "Faux. Il faut retirer les dépenses. Migros garde environ 3.50 francs de bénéfice sur 100 francs de ventes en 2025." },
+    { type: "qcm", src: "D", q: "Au Pain Doré vend 320 croissants à 1.20 francs, 45 tartes à 3.40 francs et 120 pains à 2.50 francs. Son chiffre d’affaires est de…", options: ["837 francs", "485 francs", "7.10 francs", "684 francs"], answer: 0, expl: "384 + 153 + 300 = 837 francs." },
+    { type: "libre", src: "D", q: "Un vendeur affirme « On a fait 900 francs de chiffre d’affaires, donc on a gagné 900 francs ». Corrigez-le.", modele: "Non. 900 francs est le total des ventes. Pour savoir ce qui est gagné, il faut retirer les dépenses. Le gain, c’est le bénéfice.", criteres: ["J’ai dit que 900 francs est le total des ventes", "J’ai dit qu’il faut retirer les dépenses", "J’ai utilisé le mot bénéfice"] }
+  ]
+},
+{
+  id: "s5", titre: "Relever une période", module: "m4",
+  ex: [
+    { type: "assoc", src: "D", indice: "Vente, demande de paiement, preuve de paiement, mouvements du compte.", q: "Associez chaque pièce à son rôle.", pairs: [["Ticket de caisse", "Prouve une vente au comptant"], ["Facture", "Demande un paiement pour un achat"], ["Quittance", "Prouve qu’un paiement a été fait"], ["Relevé de compte", "Montre les mouvements du compte"]], expl: "Chaque opération relevée doit pouvoir être prouvée par une pièce." },
+    { type: "classer", src: "D", indice: "Trier, relever, placer, additionner.", q: "Remettez la méthode dans l’ordre. Quelle étape ?", categories: ["1re", "2e", "3e", "4e"], items: [["Classer les pièces par date", 0], ["Écrire une ligne par opération, date, libellé, montant", 1], ["Placer le montant en entrée ou en sortie", 2], ["Additionner les entrées et les sorties séparément", 3]], expl: "Trier, relever, placer, additionner." },
+    { type: "qcm", src: "D", indice: "Caisse au début + entrées − sorties.", q: "L’atelier vélo a 40 francs en caisse. Entrées 245 francs, sorties 48 francs. Que devrait contenir la caisse ?", options: ["237 francs", "333 francs", "285 francs", "197 francs"], answer: 0, expl: "40 + 245 − 48 = 237 francs." },
+    { type: "qcm", src: "D", q: "Le stand de jus a quatre pièces. Ventes du matin 230 francs, facture de fruits 95 francs, ventes de l’après-midi 310 francs, quittance d’emplacement 40 francs. Total des sorties ?", options: ["135 francs", "540 francs", "405 francs", "95 francs"], answer: 0, expl: "La facture et la quittance, 95 + 40 = 135 francs." },
+    { type: "vf", src: "D", q: "Le libellé « Vente » suffit dans un relevé.", answer: false, expl: "Faux. Le libellé dit qui et quoi, par exemple « Mme Silva, retouche d’un pantalon »." },
+    { type: "situation", src: "D", q: "L’atelier couture de Mme Silva", scenario: "Lundi, ticket des retouches 186 francs. Mardi, facture de fil et de tissu 72.40 francs. Mercredi, ticket des retouches 267 francs. Jeudi, quittance du loyer de la machine 45 francs.", parts: [
+      { q: "Total des entrées ?", options: ["453 francs", "117.40 francs", "570.40 francs", "335.60 francs"], answer: 0 },
+      { q: "Total des sorties ?", options: ["117.40 francs", "453 francs", "72.40 francs", "45 francs"], answer: 0 }],
+      expl: "Entrées, 186 + 267 = 453 francs. Sorties, 72.40 + 45 = 117.40 francs." }
+  ]
+}
+];
+
+var QUIZ = [
+  { m: "m1", src: "D", q: "Un client paie un café 4.50 francs. Pour le café, c’est…", options: ["Une entrée", "Une sortie", "Ni l’un ni l’autre", "Une dépense"], answer: 0, expl: "Le café reçoit l’argent." },
+  { m: "m1", src: "D", q: "Le magasin paie son loyer. C’est…", options: ["Une sortie", "Une entrée", "Une recette", "Un apport"], answer: 0, expl: "L’argent va au propriétaire du local." },
+  { m: "m1", src: "D", q: "Une cliente paie par TWINT. Le sens du flux est…", options: ["Une entrée, comme en espèces", "Aucun, la caisse ne change pas", "Une sortie", "Une entrée seulement le lendemain"], answer: 0, expl: "Le moyen de paiement ne change pas le sens du flux." },
+  { m: "m1", src: "D", q: "Quelle question permet de trouver le sens d’un flux ?", options: ["Qui reçoit l’argent ?", "Combien ça coûte ?", "Quel jour ?", "Qui est le client ?"], answer: 0, expl: "Si c’est l’activité qui reçoit, c’est une entrée." },
+  { m: "m1", src: "D", q: "Le salaire versé à l’apprentie est, pour l’entreprise,", options: ["une sortie", "une entrée", "une recette", "ni l’un ni l’autre"], answer: 0, expl: "C’est l’apprentie qui reçoit l’argent." },
+  { m: "m2", src: "D", q: "Une recette vient toujours", options: ["d’une vente", "d’une entrée", "d’un prêt", "de la caisse"], answer: 0, expl: "C’est le test de la recette." },
+  { m: "m2", src: "D", q: "La facture d’électricité payée est", options: ["une dépense", "une recette", "ni l’un ni l’autre", "un retrait"], answer: 0, expl: "L’activité paie l’énergie qu’elle utilise." },
+  { m: "m2", src: "D", q: "Un prêt de la banque est", options: ["une entrée, mais pas une recette", "une recette", "une dépense", "du chiffre d’affaires"], answer: 0, expl: "Il faudra le rendre, ce n’est pas une vente." },
+  { m: "m2", src: "D", q: "Déposer l’argent de la caisse sur le compte, c’est", options: ["ni une recette ni une dépense", "une dépense", "une recette", "un bénéfice"], answer: 0, expl: "L’argent change seulement de place." },
+  { m: "m2", src: "D", q: "Le propriétaire apporte 2 000 francs de son argent. C’est", options: ["un apport, ni recette ni dépense", "une recette", "une dépense", "un prêt de la banque"], answer: 0, expl: "C’est son propre argent, pas une vente." },
+  { m: "m2", src: "D", q: "Rembourser 500 francs d’un prêt est", options: ["une sortie, mais pas une dépense", "une dépense", "une recette", "une entrée"], answer: 0, expl: "L’activité rend ce qu’on lui a prêté." },
+  { m: "m2", src: "D", q: "Un service traiteur facturé à un client est", options: ["une recette", "une dépense", "un apport", "ni l’un ni l’autre"], answer: 0, expl: "Vendre un service, c’est aussi une vente." },
+  { m: "m3", src: "D", q: "Le chiffre d’affaires est", options: ["le total des ventes d’une période", "ce que l’entreprise a gagné", "l’argent dans la caisse", "le total des entrées"], answer: 0, expl: "Il se calcule avant de retirer les dépenses." },
+  { m: "m3", src: "D", q: "Le bénéfice est", options: ["le chiffre d’affaires moins les dépenses", "le total des ventes", "l’argent en caisse", "le total des entrées"], answer: 0, expl: "Ce qui reste une fois les dépenses retirées." },
+  { m: "m3", src: "D", q: "40 smoothies à 7 francs et 120 jus à 5 francs. Chiffre d’affaires ?", options: ["880 francs", "600 francs", "280 francs", "960 francs"], answer: 0, expl: "280 + 600 = 880 francs." },
+  { m: "m3", src: "D", q: "Ventes 900 francs, dépenses 350 francs. Bénéfice ?", options: ["550 francs", "1 250 francs", "900 francs", "350 francs"], answer: 0, expl: "900 − 350 = 550 francs." },
+  { m: "m3", src: "D", q: "Buvette, ventes 300 francs, fonds prêté 100 francs, achats 120 francs. Chiffre d’affaires ?", options: ["300 francs", "400 francs", "180 francs", "280 francs"], answer: 0, expl: "Seules les ventes comptent. Le fonds prêté n’est pas une vente." },
+  { m: "m3", src: "D", q: "Même buvette. Bénéfice ?", options: ["180 francs", "280 francs", "300 francs", "400 francs"], answer: 0, expl: "300 − 120 = 180 francs." },
+  { m: "m3", src: "E", q: "Migros en 2025, sur 100 francs de ventes, il reste environ", options: ["3.50 francs de bénéfice", "50 francs de bénéfice", "100 francs de bénéfice", "31.90 francs de bénéfice"], answer: 0, expl: "Environ 1.13 milliard de bénéfice pour 31.9 milliards de ventes, selon Migros, « 2025 en bref »." },
+  { m: "m4", src: "D", q: "Une pièce justificative prouve", options: ["une opération, avec sa date et son montant", "le bénéfice de l’année", "le nom du client", "le prix affiché"], answer: 0, expl: "Chaque opération relevée doit pouvoir être prouvée." },
+  { m: "m4", src: "D", q: "Dans un relevé, chaque ligne contient", options: ["la date, le libellé et le montant", "seulement le montant", "le montant et le moyen de paiement", "le libellé et l’heure"], answer: 0, expl: "Une pièce, une ligne." },
+  { m: "m4", src: "D", q: "La quittance prouve", options: ["qu’un paiement a été fait", "qu’une vente va avoir lieu", "le chiffre d’affaires", "un prêt"], answer: 0, expl: "On la reçoit quand on a payé." },
+  { m: "m4", src: "D", q: "Caisse au début 100, entrées 400, sorties 150. Caisse à la fin ?", options: ["350 francs", "250 francs", "650 francs", "450 francs"], answer: 0, expl: "100 + 400 − 150 = 350 francs." },
+  { m: "m4", src: "D", q: "Le libellé d’une opération dit", options: ["qui et quoi", "seulement le jour", "seulement le prix", "le nom du trésorier"], answer: 0, expl: "Par exemple, « M. Ndiaye, achat d’un vélo d’occasion »." }
+];
+
+var CARTES = [
+  { m: "m1", r: "Flux d’argent", v: "Un mouvement d’argent entre l’activité et quelqu’un d’autre." },
+  { m: "m1", r: "Entrée", v: "L’argent arrive dans l’activité, dans la caisse ou sur le compte." },
+  { m: "m1", r: "Sortie", v: "L’argent quitte l’activité, il est payé à quelqu’un." },
+  { m: "m1", r: "Trouver le sens d’un flux", v: "Se demander qui reçoit l’argent." },
+  { m: "m1", r: "TWINT ou carte", v: "Le moyen de paiement ne change pas le sens du flux." },
+  { m: "m2", r: "Recette", v: "L’argent reçu en échange de ce que l’activité vend." },
+  { m: "m2", r: "Dépense", v: "L’argent payé pour ce que l’activité achète ou utilise." },
+  { m: "m2", r: "Le test de la recette", v: "Une recette vient toujours d’une vente." },
+  { m: "m2", r: "Prêt reçu", v: "Une entrée, mais pas une recette, il faudra le rendre." },
+  { m: "m2", r: "Apport", v: "Le propriétaire met son propre argent. Ni recette, ni dépense." },
+  { m: "m2", r: "Retrait ou dépôt", v: "L’argent change seulement de place. Ni recette, ni dépense." },
+  { m: "m2", r: "Rembourser un prêt", v: "Une sortie, mais pas une dépense." },
+  { m: "m3", r: "Chiffre d’affaires", v: "Le total des ventes d’une période, avant les dépenses." },
+  { m: "m3", r: "Calcul du chiffre d’affaires", v: "Prix de vente × quantité, pour chaque produit, puis on additionne." },
+  { m: "m3", r: "Bénéfice", v: "Le chiffre d’affaires moins les dépenses." },
+  { m: "m3", r: "Argent en caisse", v: "Ni le chiffre d’affaires, ni le bénéfice." },
+  { m: "m4", r: "Pièce justificative", v: "Un document qui prouve une opération, avec sa date et son montant." },
+  { m: "m4", r: "Facture", v: "Elle demande un paiement pour un achat." },
+  { m: "m4", r: "Quittance", v: "Elle prouve qu’un paiement a été fait." },
+  { m: "m4", r: "Une ligne du relevé", v: "La date, un libellé qui dit qui et quoi, et le montant." },
+  { m: "m4", r: "Caisse à la fin", v: "Caisse au début + entrées − sorties." }
+];
+
+var CHRONO = [
+  { id: "c1", titre: "Entrée ou sortie ?", consigne: "Pour l’activité, est-ce une entrée ou une sortie ?", cats: ["Entrée", "Sortie"], items: [
+    ["Un client paie son repas", 0], ["Une cliente paie par TWINT", 0], ["Un prêt arrive sur le compte", 0], ["Le propriétaire apporte 500 francs", 0], ["Un client paie une réparation", 0], ["La vente d’un bouquet", 0],
+    ["Le loyer est payé", 1], ["Le salaire de l’employée est versé", 1], ["La facture d’électricité est payée", 1], ["L’achat de marchandises", 1], ["Le remboursement d’un prêt", 1], ["La prime d’assurance est payée", 1]] },
+  { id: "c2", titre: "Recette, dépense ou ni l’un ni l’autre ?", consigne: "Classez chaque opération.", cats: ["Recette", "Dépense", "Ni l’un ni l’autre"], items: [
+    ["La vente de 30 croissants", 0], ["Un service traiteur facturé", 0], ["La vente d’un vélo d’occasion", 0], ["Une coupe payée par une cliente", 0],
+    ["Le loyer du local", 1], ["L’achat de farine", 1], ["Le salaire de l’apprenti", 1], ["La location d’un frigo", 1], ["Le plein d’essence du camion", 1],
+    ["Un prêt de la banque", 2], ["Un apport du propriétaire", 2], ["Un retrait au bancomat pour la caisse", 2], ["Le dépôt de la caisse sur le compte", 2], ["Le remboursement d’un prêt", 2], ["Le fonds de caisse prêté par l’école", 2]] },
+  { id: "c3", titre: "Quelle pièce ?", consigne: "Quelle pièce justificative correspond ?", cats: ["Ticket de caisse", "Facture", "Quittance", "Relevé de compte"], items: [
+    ["Remis au client après un achat au comptant", 0], ["Il prouve une vente en espèces", 0], ["Le récapitulatif des ventes du jour", 0],
+    ["Le fournisseur demande d’être payé", 1], ["Elle indique un délai de paiement", 1], ["Le grossiste l’envoie avec la marchandise", 1],
+    ["Elle prouve que le loyer est payé", 2], ["Le loueur la remet contre paiement", 2],
+    ["Il montre les mouvements du compte", 3], ["La banque l’envoie chaque mois", 3]] }
+];
+
+var QUISUIS = [
+  { m: "m1", indices: ["Je suis un mouvement d’argent.", "J’arrive dans l’activité.", "Une vente me crée."], answer: "Une entrée", leurres: ["Une sortie", "Une dépense", "Le bénéfice"] },
+  { m: "m2", indices: ["Je suis une entrée.", "Je viens toujours d’une vente.", "Un prêt ne peut pas être moi."], answer: "Une recette", leurres: ["Un apport", "Le bénéfice", "Une dépense"] },
+  { m: "m2", indices: ["Je suis une sortie.", "Je paie ce que l’activité utilise.", "Le loyer en est une."], answer: "Une dépense", leurres: ["Un dépôt", "Une recette", "Un remboursement"] },
+  { m: "m2", indices: ["Je suis une entrée d’argent.", "Je ne suis pas une recette.", "Il faudra me rendre."], answer: "Un prêt", leurres: ["Une vente", "Un apport", "Le chiffre d’affaires"] },
+  { m: "m2", indices: ["J’arrive dans l’activité.", "Je ne viens pas d’une vente.", "Je viens de la poche du propriétaire."], answer: "Un apport", leurres: ["Un prêt", "Une recette", "Un retrait"] },
+  { m: "m3", indices: ["Je compte pour une période.", "Je suis le total des ventes.", "On ne m’a pas encore retiré les dépenses."], answer: "Le chiffre d’affaires", leurres: ["Le bénéfice", "La caisse", "Une recette"] },
+  { m: "m3", indices: ["Je suis plus petit que le chiffre d’affaires.", "Je suis ce qui est gagné.", "On m’obtient en retirant les dépenses."], answer: "Le bénéfice", leurres: ["Le chiffre d’affaires", "La caisse", "Une entrée"] },
+  { m: "m4", indices: ["Je suis un document.", "Je prouve une opération.", "J’ai une date et un montant."], answer: "Une pièce justificative", leurres: ["Un libellé", "Un relevé", "Le bénéfice"] },
+  { m: "m4", indices: ["Je suis un papier.", "On me reçoit après avoir payé.", "Je prouve le paiement."], answer: "La quittance", leurres: ["La facture", "Le ticket de caisse", "Le relevé de compte"] },
+  { m: "m4", indices: ["Je suis dans chaque ligne du relevé.", "Je dis qui et quoi.", "« Vente » ne suffit pas pour moi."], answer: "Le libellé", leurres: ["Le montant", "La date", "La quittance"] }
+];
+
+// Défi trésorier, une semaine tirée au hasard. [libellé, sens E ou S, nature R, D ou N, min, max, pas]
+var OPS = [
+  ["Ventes de la récréation, ticket récapitulatif", "E", "R", 80, 220, 0.5],
+  ["Ventes de la pause de midi, ticket récapitulatif", "E", "R", 60, 180, 0.5],
+  ["Commande de sandwichs pour une réunion de l’école, payée en espèces", "E", "R", 40, 90, 1],
+  ["Grossiste du Léman, boissons et en-cas, facture payée", "S", "D", 90, 200, 0.1],
+  ["Boulangerie du quartier, petits pains, facture payée", "S", "D", 30, 80, 0.1],
+  ["Frigo-Service, location du réfrigérateur, quittance", "S", "D", 20, 35, 1],
+  ["Papeterie, serviettes et gobelets réutilisables, ticket", "S", "D", 8, 30, 0.1],
+  ["Imprimerie, affiches pour annoncer la buvette, facture payée", "S", "D", 15, 40, 1],
+  ["Secrétariat de l’école, fonds de caisse prêté, reçu", "E", "N", 50, 100, 50],
+  ["Un parent apporte de l’argent pour la monnaie, à rendre", "E", "N", 20, 50, 10],
+  ["Dépôt d’une partie de la caisse sur le compte de la classe", "S", "N", 100, 200, 50],
+  ["Retrait au bancomat du compte de la classe pour la caisse", "E", "N", 50, 100, 50]
+];
+
+</script>
+<script>
+
+(function () {
+  "use strict";
+  var KEY = "atelier-flux-cg5-cs1-v1";
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(ST)); } catch (e) { /* stockage indisponible */ } }
+  var ST = load();
+  ["ex", "theo", "best", "cards", "projet"].forEach(function (k) { if (!ST[k] || typeof ST[k] !== "object") ST[k] = {}; });
+  if (!Array.isArray(ST.days)) ST.days = [];
+  function today() { var d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
+  function markDay() { var t = today(); if (ST.days.indexOf(t) < 0) { ST.days.push(t); save(); } }
+
+  var app = document.getElementById("app");
+  function el(tag, attrs) {
+    var n = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) {
+      var v = attrs[k];
+      if (v === null || v === undefined || v === false) return;
+      if (k === "class") n.className = v;
+      else if (k === "text") n.textContent = v;
+      else if (k.indexOf("on") === 0) n.addEventListener(k.slice(2), v);
+      else n.setAttribute(k, v === true ? "" : v);
+    });
+    for (var i = 2; i < arguments.length; i++) add(n, arguments[i]);
+    return n;
+  }
+  function add(n, c) {
+    if (c === null || c === undefined || c === false) return;
+    if (Array.isArray(c)) c.forEach(function (x) { add(n, x); });
+    else n.append(c.nodeType ? c : document.createTextNode(c));
+  }
+  function shuffle(a) { var b = a.slice(); for (var i = b.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = b[i]; b[i] = b[j]; b[j] = t; } return b; }
+  function range(n) { var r = []; for (var i = 0; i < n; i++) r.push(i); return r; }
+  function unique(a) { return a.filter(function (x, i) { return a.indexOf(x) === i; }); }
+  function moduleById(id) { return THEORIE.filter(function (m) { return m.id === id; })[0]; }
+  function noteSuisse(p, max) { return Math.max(1, Math.round((1 + p / max * 5) * 2) / 2); }
+
+  var TYPE_LABEL = { qcm: "Choix multiple", vf: "Vrai ou faux", assoc: "Associer", classer: "Classer", trous: "Texte à trous", situation: "Situation à analyser", libre: "Réponse rédigée, auto-évaluée" };
+
+  // identifiants et maîtrise des exercices
+  var ALL = [];
+  SERIES.forEach(function (s, si) { s.ex.forEach(function (e, i) { e.id = s.id + "-" + i; e.serie = si; ALL.push(e); }); });
+  function rec(id) { return ST.ex[id] || (ST.ex[id] = { ok: [], last: "", n: 0 }); }
+  function acquis(id) { var r = ST.ex[id]; return !!r && r.ok.length >= 3; }
+  function maitrise(s) { var a = s.ex.filter(function (e) { return acquis(e.id); }).length; return { a: a, t: s.ex.length }; }
+  function record(e, good) {
+    var r = rec(e.id); r.n++; r.last = today();
+    if (good && r.ok.indexOf(today()) < 0) r.ok.push(today());
+    if (!good) r.ok = r.ok.slice(0, Math.max(0, r.ok.length - 1));
+    markDay(); save();
+  }
+
+  // ------------------------------------------------------------ routage
+  var VIEWS = { accueil: vAccueil, theorie: vTheorie, exercices: vExercices, quiz: vQuiz, defis: vDefis, flashcards: vCartes, tresorier: vTres };
+  var S = {};
+  var timers = [];
+  function clearTimers() { timers.forEach(function (t) { clearInterval(t); clearTimeout(t); }); timers = []; }
+  function route() {
+    var h = (location.hash || "").replace("#", "");
+    if (!VIEWS[h]) h = "accueil";
+    if (S.tab !== h) S = { tab: h };
+    document.querySelectorAll("#tabs a").forEach(function (a) { if (a.getAttribute("href") === "#" + h) { a.setAttribute("aria-current", "page"); try { var nv = a.parentNode; nv.scrollLeft = a.offsetLeft - (nv.clientWidth - a.offsetWidth) / 2; } catch (e) {} } else a.removeAttribute("aria-current"); });
+    render();
+  }
+  function go(tab, state) { S = Object.assign({ tab: tab }, state || {}); if (location.hash !== "#" + tab) location.hash = tab; else render(); }
+  function render() {
+    clearTimers();
+    app.textContent = "";
+    VIEWS[S.tab]();
+    var f = app.querySelector("[data-focus]"); if (f) f.focus({ preventScroll: true });
+  }
+  window.addEventListener("hashchange", route);
+  document.querySelectorAll("#tabs a").forEach(function (a) {
+    a.addEventListener("click", function () { var h = a.getAttribute("href").slice(1); S = { tab: h }; if (location.hash === "#" + h) route(); });
+  });
+  document.addEventListener("keydown", function (ev) {
+    if (S.tab === "theorie" && S.mod !== undefined && !ev.target.closest("select,textarea,input")) {
+      if (ev.key === "ArrowRight" && S.step < moduleById(S.mod).etapes.length) { S.step++; render(); }
+      if (ev.key === "ArrowLeft" && S.step > 0) { S.step--; render(); }
+    }
+  });
+  function head(title, lead) { return [el("h2", { class: "view", tabindex: "-1", "data-focus": true, text: title }), lead ? el("p", { class: "lead", text: lead }) : null]; }
+  function topbar(label, back) { return el("div", { class: "topbar" }, el("div", { class: "crumb" }, el("strong", { text: label })), el("button", { class: "linkbtn", type: "button", onclick: back }, "Retour")); }
+  function stage(pct, kids) { return el("section", { class: "stage" }, el("div", { class: "progress" }, el("div", { style: "width:" + Math.round(pct * 100) + "%" })), el("div", { class: "stage-body" }, kids)); }
+
+  // ------------------------------------------------------------ accueil
+  function badges() {
+    var b = [];
+    var mods = THEORIE.filter(function (m) { return ST.theo[m.id]; }).length;
+    b.push(["Premiers pas", "Un module de théorie lu", mods >= 1]);
+    b.push(["Théorie complète", "Tous les modules lus", mods === THEORIE.length]);
+    SERIES.forEach(function (s) { var m = maitrise(s); b.push([s.titre, "80 % des exercices acquis", m.a / m.t >= .8]); });
+    b.push(["Quiz parfait", "10 sur 10 au quiz express", (ST.best.quiz || 0) >= 10]);
+    b.push(["Rapide", "15 bonnes réponses dans un défi chrono", CHRONO.some(function (c) { return (ST.best[c.id] || 0) >= 15; })]);
+    b.push(["Détective", "15 points au Qui suis-je ?", (ST.best.qs || 0) >= 15]);
+    b.push(["Mémoire", "20 flashcards maîtrisées", Object.keys(ST.cards).filter(function (k) { return ST.cards[k] >= 3; }).length >= 20]);
+    b.push(["Trésorier", "Une semaine parfaite au défi trésorier", (ST.best.tres || 0) >= 9]);
+    b.push(["Régularité", "Actif trois jours différents", ST.days.length >= 3]);
+    return b;
+  }
+  function revisionQueue() {
+    var pend = ALL.filter(function (e) { return !acquis(e.id); });
+    pend.sort(function (a, b) { var ra = ST.ex[a.id], rb = ST.ex[b.id]; return (ra ? ra.n : 0) - (rb ? rb.n : 0) || (ra && rb ? (ra.last < rb.last ? -1 : 1) : 0); });
+    var q = pend.slice(0, 10);
+    if (q.length < 10) q = q.concat(shuffle(ALL.filter(function (e) { return acquis(e.id); })).slice(0, 10 - q.length));
+    return q;
+  }
+  function vAccueil() {
+    add(app, head("Votre atelier", "Lisez la théorie, entraînez-vous, puis testez-vous par le jeu. Le défi trésorier vous fait relever une semaine complète, comme dans le dossier de la buvette. Un exercice est acquis quand vous l’avez réussi lors de trois journées différentes. Vos résultats restent sur cet appareil."));
+    add(app, el("div", { class: "actions" },
+      el("button", { class: "btn accent", type: "button", onclick: function () { startSerie(revisionQueue(), "Révision du jour"); } }, "Révision du jour, 10 exercices"),
+      el("button", { class: "btn ghost", type: "button", onclick: function () { go("theorie"); } }, "Commencer par la théorie")));
+    var acq = ALL.filter(function (e) { return acquis(e.id); }).length;
+    add(app, el("div", { class: "section" }, el("h3", { text: "Ma progression, " + acq + " exercices acquis sur " + ALL.length }),
+      el("div", { class: "bars" }, SERIES.map(function (s) {
+        var m = maitrise(s);
+        return el("div", { class: "bar" }, el("span", { text: s.titre }), el("div", { class: "track" }, el("div", { style: "width:" + Math.round(m.a / m.t * 100) + "%" })), el("span", { class: "chip" + (m.a === m.t ? " ok" : ""), text: m.a + " / " + m.t }));
+      }))));
+    add(app, el("div", { class: "section" }, el("h3", { text: "Mes badges" }),
+      el("div", { class: "badges" }, badges().map(function (b) {
+        return el("div", { class: "badge" + (b[2] ? " on" : "") }, el("div", { class: "seal", text: b[2] ? "OK" : "…" }), el("b", { text: b[0] }), el("span", { text: b[1] }));
+      }))));
+    add(app, el("div", { class: "section" }, el("h3", { text: "Remettre à zéro" }),
+      el("p", { class: "lead", text: "Efface votre progression sur cet appareil." }),
+      S.reset ? el("div", { class: "actions" }, el("span", { text: "Tout effacer vraiment ?" }),
+        el("button", { class: "btn accent", type: "button", onclick: function () { ST = { ex: {}, theo: {}, best: {}, cards: {}, days: [] }; save(); S.reset = false; render(); } }, "Oui, effacer"),
+        el("button", { class: "btn ghost", type: "button", onclick: function () { S.reset = false; render(); } }, "Annuler"))
+        : el("div", null, el("button", { class: "btn ghost", type: "button", onclick: function () { S.reset = true; render(); } }, "Effacer ma progression"))));
+  }
+
+  // ------------------------------------------------------------ théorie
+  function vTheorie() {
+    if (S.mod === undefined) {
+      add(app, head("Théorie", "Quatre modules, une idée par écran. Chaque étape se termine par une question de vérification. Au clavier, les flèches gauche et droite font défiler les étapes."));
+      add(app, el("div", { class: "grid" }, THEORIE.map(function (m) {
+        return el("article", { class: "tile" }, el("span", { class: "num", text: m.label + " · " + m.cs }), el("h3", { text: m.titre }), el("p", { text: m.resume }),
+          el("div", { class: "meta" }, el("span", { text: m.etapes.length + " étapes" }), el("span", { class: "chip" + (ST.theo[m.id] ? " ok" : ""), text: ST.theo[m.id] ? "Lu" : "À lire" })),
+          el("button", { class: "btn", type: "button", onclick: function () { S.mod = m.id; S.step = 0; render(); } }, ST.theo[m.id] ? "Relire" : "Commencer"));
+      })));
+      return;
+    }
+    var m = moduleById(S.mod), n = m.etapes.length;
+    var back = function () { S.mod = undefined; render(); };
+    add(app, topbar(m.label + " · " + m.titre, back));
+    if (S.step >= n) {
+      ST.theo[m.id] = true; markDay(); save();
+      var si = SERIES.map(function (s, i) { return s.module === m.id ? i : -1; }).filter(function (i) { return i >= 0; });
+      add(app, stage(1, [el("div", { class: "step", text: "Synthèse" }), el("h3", { tabindex: "-1", "data-focus": true, text: "À retenir" }),
+        el("ul", { class: "misses" }, m.synthese.map(function (t) { return el("li", { text: t }); })),
+        el("div", { class: "actions" }, el("button", { class: "btn ghost", type: "button", onclick: function () { S.step = n - 1; render(); } }, "Précédent"), el("span", { class: "spacer" }),
+          si.map(function (i) { return el("button", { class: "btn accent", type: "button", onclick: function () { startSerieIdx(i); } }, "S’entraîner, " + SERIES[i].titre); }))]));
+      return;
+    }
+    var e = m.etapes[S.step];
+    var kids = [el("div", { class: "step" }, "Étape " + (S.step + 1) + " sur " + n, e.src === "E" ? el("span", { class: "chip acc", text: "Règle réelle, source indiquée" }) : null),
+      el("h3", { tabindex: "-1", "data-focus": true, text: e.titre })];
+    e.texte.forEach(function (t) { kids.push(el("p", { text: t })); });
+    if (e.liste) kids.push(el("dl", { class: "recall" }, e.liste.map(function (it) { return el("div", null, el("dt", { text: it[0] }), el("dd", { text: it[1] })); })));
+    if (e.exemple) kids.push(el("div", { class: "example" }, el("strong", { text: e.exemple.titre }), el("span", { text: e.exemple.texte })));
+    if (e.source) kids.push(el("p", { class: "source", text: "Source. " + e.source }));
+    var c = e.check, box = el("div", { class: "check" }, el("div", { class: "type", text: "Vérifiez" }), el("h4", { text: c.q }));
+    var g = optionButtons(c.options, shuffle(range(c.options.length)), function () {
+      var good = g.mark(c.answer);
+      box.append(el("div", { class: "feedback " + (good ? "ok" : "ko") }, el("strong", { text: good ? "Juste" : "Pas tout à fait" }), el("p", { text: c.expl })));
+    });
+    box.append(g.node); kids.push(box);
+    kids.push(el("div", { class: "actions" }, el("button", { class: "btn ghost", type: "button", disabled: S.step === 0, onclick: function () { S.step--; render(); } }, "Précédent"), el("span", { class: "spacer" }),
+      el("button", { class: "btn", type: "button", onclick: function () { S.step++; render(); } }, S.step === n - 1 ? "Voir la synthèse" : "Suivant")));
+    add(app, stage((S.step + 1) / n, kids));
+  }
+
+  // ------------------------------------------------------------ widgets d’exercice
+  function optionButtons(labels, order, onPick, extra) {
+    var st = { selected: null, buttons: [], done: false };
+    var box = el("div", { class: "opts" + (extra ? " " + extra : ""), role: "group" });
+    order.forEach(function (oi) {
+      var b = el("button", { class: "opt", type: "button", "aria-pressed": "false", onclick: function () {
+        if (st.done) return;
+        st.selected = oi; st.buttons.forEach(function (x) { x.b.setAttribute("aria-pressed", x.i === oi ? "true" : "false"); }); onPick();
+      } }, el("span", { class: "mark", "aria-hidden": "true" }), el("span", { text: labels[oi] }));
+      st.buttons.push({ i: oi, b: b }); box.append(b);
+    });
+    st.node = box;
+    st.mark = function (ans) { st.done = true; st.buttons.forEach(function (x) { x.b.disabled = true; if (x.i === ans) x.b.classList.add("is-ok"); else if (x.i === st.selected) x.b.classList.add("is-ko"); }); return st.selected === ans; };
+    return st;
+  }
+  function widget(ex, onChange) {
+    if (ex.type === "qcm") { var q = optionButtons(ex.options, shuffle(range(ex.options.length)), onChange); return { node: q.node, complete: function () { return q.selected !== null; }, check: function () { return q.mark(ex.answer); } }; }
+    if (ex.type === "vf") { var v = optionButtons(["Vrai", "Faux"], [0, 1], onChange, "vf"); return { node: v.node, complete: function () { return v.selected !== null; }, check: function () { return v.mark(ex.answer ? 0 : 1); } }; }
+    if (ex.type === "situation") {
+      var parts = ex.parts.map(function (p) { return { p: p, g: optionButtons(p.options, shuffle(range(p.options.length)), onChange) }; });
+      var box = el("div", { class: "rows" }, el("p", { class: "scenario", text: ex.scenario }), parts.map(function (x) { return el("div", { class: "part" }, el("p", { text: x.p.q }), x.g.node); }));
+      return { node: box, complete: function () { return parts.every(function (x) { return x.g.selected !== null; }); }, check: function () { var ok = true; parts.forEach(function (x) { if (!x.g.mark(x.p.answer)) ok = false; }); return ok; } };
+    }
+    if (ex.type === "assoc") {
+      var rights = shuffle(ex.pairs.map(function (p) { return p[1]; }));
+      var rows = shuffle(ex.pairs).map(function (p) {
+        var sel = el("select", { "aria-label": p[0], onchange: onChange }, el("option", { value: "", text: "Choisir…" }), rights.map(function (r) { return el("option", { value: r, text: r }); }));
+        return { p: p, sel: sel, row: el("div", { class: "row" }, el("span", { class: "lbl" }, el("strong", { text: p[0] })), sel) };
+      });
+      return { node: el("div", { class: "rows" }, rows.map(function (r) { return r.row; })), complete: function () { return rows.every(function (r) { return r.sel.value !== ""; }); },
+        check: function () { var ok = true; rows.forEach(function (r) { r.sel.disabled = true; var g = r.sel.value === r.p[1]; r.row.classList.add(g ? "is-ok" : "is-ko"); if (!g) { ok = false; r.row.append(el("div", { class: "fix", text: "Bonne réponse, " + r.p[1] })); } }); return ok; } };
+    }
+    if (ex.type === "classer") {
+      var its = shuffle(ex.items).map(function (it) {
+        var st = { it: it, sel: null, btns: [] };
+        var seg = el("div", { class: "seg", role: "group" });
+        ex.categories.forEach(function (c, ci) {
+          var b = el("button", { type: "button", "aria-pressed": "false", onclick: function () { st.sel = ci; st.btns.forEach(function (x, xi) { x.setAttribute("aria-pressed", xi === ci ? "true" : "false"); }); onChange(); } }, c);
+          st.btns.push(b); seg.append(b);
+        });
+        st.row = el("div", { class: "row" }, el("span", { class: "lbl", text: it[0] }), seg);
+        return st;
+      });
+      return { node: el("div", { class: "rows" }, its.map(function (s) { return s.row; })), complete: function () { return its.every(function (s) { return s.sel !== null; }); },
+        check: function () { var ok = true; its.forEach(function (s) { s.btns.forEach(function (b) { b.disabled = true; }); var g = s.sel === s.it[1]; s.row.classList.add(g ? "is-ok" : "is-ko"); if (!g) { ok = false; s.row.append(el("div", { class: "fix", text: "Bonne réponse, " + ex.categories[s.it[1]] })); } }); return ok; } };
+    }
+    if (ex.type === "trous") {
+      var bank = shuffle(unique(ex.answers.concat(ex.bank || []))), sels = [], parts2 = ex.texte.split("{}");
+      var p = el("p", { class: "gaps" });
+      parts2.forEach(function (t, i) { p.append(t); if (i < ex.answers.length) { var s = el("select", { "aria-label": "Trou " + (i + 1), onchange: onChange }, el("option", { value: "", text: "…" }), bank.map(function (w) { return el("option", { value: w, text: w }); })); sels.push(s); p.append(s); } });
+      var fixes = el("div");
+      return { node: el("div", null, p, fixes), complete: function () { return sels.every(function (s) { return s.value !== ""; }); },
+        check: function () { var ok = true, miss = []; sels.forEach(function (s, i) { s.disabled = true; var g = s.value === ex.answers[i]; s.classList.add(g ? "is-ok" : "is-ko"); if (!g) { ok = false; miss.push(ex.answers[i]); } }); if (!ok) fixes.append(el("div", { class: "fix", text: "Mots attendus, " + ex.answers.join(", ") })); return ok; } };
+    }
+    if (ex.type === "libre") {
+      var ta = el("textarea", { "aria-label": "Votre réponse", placeholder: "Écrivez votre réponse ici", oninput: onChange });
+      return { node: ta, libre: true, complete: function () { return ta.value.trim().length >= 15; }, check: function () { ta.readOnly = true; return null; } };
+    }
+  }
+
+  // ------------------------------------------------------------ séries
+  function startSerieIdx(i) { startSerie(shuffle(SERIES[i].ex), SERIES[i].titre, i); }
+  function startSerie(list, titre, serie) { go("exercices", { run: { list: list, pos: 0, res: {}, titre: titre, serie: serie, streak: 0 } }); }
+  function vExercices() {
+    if (S.run) return vRun();
+    add(app, head("Exercices", "Cinq séries corrigées au fur et à mesure. Les trois premiers exercices d’une série proposent un indice. Avant de valider, dites si vous êtes sûr de vous."));
+    add(app, el("div", { class: "grid" }, SERIES.map(function (s, i) {
+      var m = maitrise(s), mod = moduleById(s.module);
+      return el("article", { class: "tile" }, el("span", { class: "num", text: mod.cs }), el("h3", { text: s.titre }),
+        el("div", { class: "meta" }, el("span", { text: s.ex.length + " exercices" }), el("span", { class: "chip" + (m.a === m.t ? " ok" : ""), text: m.a + " acquis" })),
+        el("button", { class: "btn", type: "button", onclick: function () { startSerieIdx(i); } }, "Commencer"));
+    })));
+  }
+  function vRun() {
+    var R = S.run;
+    var back = function () { S.run = null; render(); };
+    if (R.pos >= R.list.length) return vResult();
+    var ex = R.list[R.pos];
+    add(app, topbar(R.titre, back));
+    var kids = [el("div", { class: "step" }, "Exercice " + (R.pos + 1) + " sur " + R.list.length, el("span", { class: "type", text: TYPE_LABEL[ex.type] }), ex.src === "E" ? el("span", { class: "chip acc", text: "Pour aller plus loin" }) : null),
+      el("h3", { tabindex: "-1", "data-focus": true, text: ex.q })];
+    var sure = null, validated = false;
+    var bValid = el("button", { class: "btn", type: "button", disabled: true }, ex.type === "libre" ? "Voir le corrigé" : "Valider");
+    var w = widget(ex, function () { refresh(); });
+    function refresh() { bValid.disabled = validated || !w.complete() || (ex.type !== "libre" && sure === null); }
+    if (ex.indice) {
+      var hintZone = el("div");
+      hintZone.append(el("button", { class: "linkbtn", type: "button", onclick: function () { hintZone.textContent = ""; hintZone.append(el("div", { class: "hint", text: "Indice. " + ex.indice })); } }, "Voir l’indice"));
+      kids.push(hintZone);
+    }
+    kids.push(w.node);
+    var sureBox = null;
+    if (ex.type !== "libre") {
+      var sb = [];
+      sureBox = el("div", { class: "sure" }, el("span", { text: "Avant de valider, je suis" }), el("div", { class: "seg" }, ["sûr", "pas sûr"].map(function (t, i) {
+        var b = el("button", { type: "button", "aria-pressed": "false", onclick: function () { sure = i === 0; sb.forEach(function (x, xi) { x.setAttribute("aria-pressed", xi === i ? "true" : "false"); }); refresh(); } }, t); sb.push(b); return b;
+      })));
+      kids.push(sureBox);
+    }
+    var fbZone = el("div", { class: "rows" });
+    var nav = el("div", { class: "actions" }, el("span", { class: "spacer" }), bValid);
+    kids.push(fbZone, nav);
+    bValid.addEventListener("click", function () {
+      validated = true; refresh();
+      if (sureBox) sureBox.querySelectorAll("button").forEach(function (b) { b.disabled = true; });
+      var good = w.check();
+      if (w.libre) {
+        var checks = ex.criteres.map(function (c) { return el("input", { type: "checkbox" }); });
+        fbZone.append(el("div", { class: "model" }, el("strong", { text: "Réponse attendue" }), el("p", { text: ex.modele })),
+          el("div", { class: "checks" }, el("strong", { text: "Comparez votre réponse et cochez ce qui est présent" }), ex.criteres.map(function (c, i) { return el("label", null, checks[i], el("span", { text: c })); })));
+        nav.textContent = ""; nav.append(el("span", { class: "spacer" }), el("button", { class: "btn accent", type: "button", onclick: function () {
+          var ok = checks.every(function (c) { return c.checked; }); finish(ok);
+        } }, "Continuer"));
+        return;
+      }
+      var msg = good ? "Juste" : "Pas tout à fait";
+      if (!good && sure) msg = "Vous étiez sûr, mais la réponse est fausse. Lisez bien l’explication";
+      if (good && sure === false) msg = "Juste, et c’est mieux que vous ne pensiez";
+      fbZone.append(el("div", { class: "feedback " + (good ? "ok" : "ko") }, el("strong", { text: msg }), el("p", { text: ex.expl })));
+      finish(good, true);
+    });
+    function finish(good, show) {
+      R.res[ex.id] = good; record(ex, good);
+      R.streak = good ? 0 : R.streak + 1;
+      nav.textContent = "";
+      if (R.streak >= 2) {
+        var mod = moduleById(SERIES[ex.serie].module);
+        fbZone.append(el("div", { class: "hint", text: "Deux erreurs de suite. Revoyez l’étape de théorie liée, puis revenez à la série." }));
+        nav.append(el("button", { class: "btn ghost", type: "button", onclick: function () { go("theorie", { mod: mod.id, step: 0 }); } }, "Revoir la théorie"));
+        R.streak = 0;
+      }
+      nav.append(el("span", { class: "spacer" }), el("button", { class: "btn accent", type: "button", onclick: function () { R.pos++; render(); } }, R.pos === R.list.length - 1 ? "Voir le résultat" : "Exercice suivant"));
+      if (!show) { R.pos++; render(); }
+    }
+    add(app, stage(R.pos / R.list.length, kids));
+  }
+  function vResult() {
+    var R = S.run;
+    var ids = Object.keys(R.res), ok = ids.filter(function (k) { return R.res[k]; }).length, wrong = R.list.filter(function (e) { return R.res[e.id] === false; });
+    add(app, topbar(R.titre, function () { S.run = null; render(); }));
+    add(app, stage(1, [el("div", { class: "step", text: "Résultat" }), el("div", { class: "score", tabindex: "-1", "data-focus": true, text: ok + " / " + R.list.length }),
+      el("p", { text: wrong.length ? "À retravailler" : "Toute la série est juste. Revenez un autre jour pour la consolider." }),
+      R.serie !== undefined ? SuiviEC.bouton({ ex: "atelier-cg5-" + SERIES[R.serie].id, titre: "Atelier Flux CG5 · " + SERIES[R.serie].titre, score: ok, sur: R.list.length }) : SuiviEC.aide("Pour envoyer votre résultat à votre enseignant, faites une série ou un thème complet. Le bouton n’apparaît pas en révision du jour ni quand vous refaites vos erreurs."),
+      wrong.length ? el("ul", { class: "misses" }, wrong.map(function (e) { return el("li", { text: e.q }); })) : null,
+      el("div", { class: "actions" }, wrong.length ? el("button", { class: "btn accent", type: "button", onclick: function () { startSerie(shuffle(wrong), "Mes erreurs, " + R.titre); } }, "Refaire seulement mes erreurs") : null,
+        R.serie !== undefined ? el("button", { class: "btn ghost", type: "button", onclick: function () { startSerieIdx(R.serie); } }, "Refaire la série") : null,
+        el("button", { class: "btn ghost", type: "button", onclick: function () { S.run = null; render(); } }, "Toutes les séries"))]));
+  }
+
+  // ------------------------------------------------------------ quiz
+  function vQuiz() {
+    if (!S.q) {
+      add(app, head("Quiz express", "Dix questions tirées au hasard, une note indicative sur 6 à la fin, calculée avec 1 plus les points divisés par 10, fois 5, arrondie au demi-point."));
+      add(app, el("div", { class: "filters" }, [["all", "Tout le CS1"]].concat(THEORIE.map(function (m) { return [m.id, m.titre]; })).map(function (f) {
+        return el("button", { class: "btn" + (f[0] === "all" ? "" : " ghost"), type: "button", onclick: function () {
+          var pool = QUIZ.filter(function (x) { return f[0] === "all" || x.m === f[0]; });
+          S.q = { list: shuffle(pool).slice(0, 10), pos: 0, pts: 0, full: f[0] === "all" }; render();
+        } }, f[1]);
+      })));
+      add(app, el("p", { class: "lead", text: "Meilleur score au quiz complet, " + (ST.best.quiz || 0) + " sur 10." }));
+      return;
+    }
+    var Q = S.q, back = function () { S.q = null; render(); };
+    add(app, topbar("Quiz express", back));
+    if (Q.pos >= Q.list.length) {
+      if (Q.full && Q.pts > (ST.best.quiz || 0)) { ST.best.quiz = Q.pts; save(); }
+      markDay();
+      add(app, stage(1, [el("div", { class: "step", text: "Résultat" }), el("div", { class: "score", tabindex: "-1", "data-focus": true, text: Q.pts + " / " + Q.list.length }),
+        el("p", { text: "Note indicative, " + String(noteSuisse(Q.pts, Q.list.length)).replace(".", ",") }),
+        Q.full ? SuiviEC.bouton({ ex: "atelier-cg5-quiz", titre: "Atelier Flux CG5 · Quiz express", score: Q.pts, sur: Q.list.length }) : SuiviEC.aide("Pour envoyer votre résultat à votre enseignant, faites le quiz complet (premier choix de la liste). Le bouton n’apparaît pas pour le quiz d’un seul module."),
+        el("div", { class: "actions" }, el("button", { class: "btn accent", type: "button", onclick: function () { S.q = null; render(); } }, "Nouveau quiz"))]));
+      return;
+    }
+    var x = Q.list[Q.pos];
+    var kids = [el("div", { class: "step", text: "Question " + (Q.pos + 1) + " sur " + Q.list.length + " · " + Q.pts + " point" + (Q.pts > 1 ? "s" : "") }), el("h3", { tabindex: "-1", "data-focus": true, text: x.q })];
+    var nav = el("div", { class: "actions" });
+    var g = optionButtons(x.options, shuffle(range(x.options.length)), function () {
+      var good = g.mark(x.answer); if (good) Q.pts++;
+      nav.before(el("div", { class: "feedback " + (good ? "ok" : "ko") }, el("strong", { text: good ? "Juste" : "Pas tout à fait" }), el("p", { text: x.expl })));
+      nav.append(el("span", { class: "spacer" }), el("button", { class: "btn accent", type: "button", onclick: function () { Q.pos++; render(); } }, "Suivante"));
+    });
+    kids.push(g.node, nav);
+    add(app, stage(Q.pos / Q.list.length, kids));
+  }
+
+  // ------------------------------------------------------------ défis
+  function vDefis() {
+    if (S.game === "chrono") return vChrono();
+    if (S.game === "qs") return vQS();
+    if (S.game === "memo") return vMemo();
+    add(app, head("Défis", "Des jeux courts pour s’entraîner autrement. Battez votre meilleur score."));
+    var tiles = CHRONO.map(function (c) {
+      return el("article", { class: "tile" }, el("span", { class: "num", text: "Chrono, 60 secondes" }), el("h3", { text: c.titre }), el("p", { text: c.consigne }),
+        el("div", { class: "meta" }, el("span", { class: "chip", text: "Record " + (ST.best[c.id] || 0) })),
+        el("button", { class: "btn", type: "button", onclick: function () { S.game = "chrono"; S.c = { set: c, phase: "ready" }; render(); } }, "Jouer"));
+    });
+    tiles.push(el("article", { class: "tile" }, el("span", { class: "num", text: "Énigmes" }), el("h3", { text: "Qui suis-je ?" }), el("p", { text: "Trouvez la notion avec le moins d’indices possible. Trois points au premier indice." }),
+      el("div", { class: "meta" }, el("span", { class: "chip", text: "Record " + (ST.best.qs || 0) + " sur 18" })),
+      el("button", { class: "btn", type: "button", onclick: function () { S.game = "qs"; S.z = { list: shuffle(QUISUIS).slice(0, 6), pos: 0, pts: 0, clue: 1, done: false }; render(); } }, "Jouer")));
+    tiles.push(el("article", { class: "tile" }, el("span", { class: "num", text: "Mémoire" }), el("h3", { text: "Mémory des notions" }), el("p", { text: "Retournez les cartes et associez chaque notion à sa définition, en un minimum de coups." }),
+      el("div", { class: "meta" }, el("span", { class: "chip", text: ST.best.memo ? "Record " + ST.best.memo + " coups" : "Pas encore joué" })),
+      el("button", { class: "btn", type: "button", onclick: function () { newMemo(); } }, "Jouer")));
+    add(app, el("div", { class: "grid" }, tiles));
+  }
+  function vChrono() {
+    var C = S.c, set = C.set, back = function () { S.game = null; render(); };
+    add(app, topbar("Défi chrono · " + set.titre, back));
+    if (C.phase === "ready") {
+      add(app, stage(0, [el("h3", { tabindex: "-1", "data-focus": true, text: set.consigne }), el("p", { text: "Vous avez 60 secondes. Chaque bonne réponse rapporte un point. Les erreurs sont corrigées à la fin." }),
+        el("div", { class: "actions" }, el("button", { class: "btn accent", type: "button", onclick: function () { C.phase = "play"; C.deck = shuffle(set.items); C.i = 0; C.pts = 0; C.err = []; C.end = Date.now() + 60000; render(); } }, "Lancer le chrono"))]));
+      return;
+    }
+    if (C.phase === "end") {
+      var rec2 = C.pts > (ST.best[set.id] || 0); if (rec2) { ST.best[set.id] = C.pts; save(); } markDay();
+      add(app, stage(1, [el("div", { class: "step", text: "Temps écoulé" }), el("div", { class: "score", tabindex: "-1", "data-focus": true, text: C.pts + " point" + (C.pts > 1 ? "s" : "") }), rec2 ? el("p", { class: "chip acc", text: "Nouveau record" }) : null,
+        C.err.length ? el("div", { class: "rows" }, el("strong", { text: "Vos erreurs" }), C.err.map(function (it) { return el("div", { class: "row is-ko" }, el("span", { class: "lbl", text: it[0] }), el("strong", { text: set.cats[it[1]] })); })) : el("p", { text: "Aucune erreur." }),
+        el("div", { class: "actions" }, el("button", { class: "btn accent", type: "button", onclick: function () { C.phase = "ready"; render(); } }, "Rejouer"))]));
+      return;
+    }
+    var timer = el("div", { class: "timer" }), item = el("div", { class: "bigitem", "aria-live": "polite" }), pts = el("span", { class: "chip" });
+    function show() { if (C.i >= C.deck.length) { C.deck = C.deck.concat(shuffle(set.items)); } item.textContent = C.deck[C.i][0]; pts.textContent = C.pts + " point" + (C.pts > 1 ? "s" : ""); }
+    var btns = el("div", { class: "catbtns" }, set.cats.map(function (c, ci) {
+      return el("button", { class: "btn", type: "button", onclick: function () {
+        var it = C.deck[C.i], good = it[1] === ci;
+        if (good) C.pts++; else if (C.err.indexOf(it) < 0) C.err.push(it);
+        item.classList.remove("flash-ok", "flash-ko"); void item.offsetWidth; item.classList.add(good ? "flash-ok" : "flash-ko");
+        C.i++; show();
+      } }, c);
+    }));
+    function tick() { var left = Math.max(0, Math.ceil((C.end - Date.now()) / 1000)); timer.textContent = left + " s"; if (left <= 0) { C.phase = "end"; render(); } }
+    add(app, stage(0, [el("div", { class: "actions" }, timer, el("span", { class: "spacer" }), pts), item, btns]));
+    show(); tick(); timers.push(setInterval(tick, 250));
+  }
+  function vQS() {
+    var Z = S.z, back = function () { S.game = null; render(); };
+    add(app, topbar("Qui suis-je ?", back));
+    if (Z.pos >= Z.list.length) {
+      var rec3 = Z.pts > (ST.best.qs || 0); if (rec3) { ST.best.qs = Z.pts; save(); } markDay();
+      add(app, stage(1, [el("div", { class: "step", text: "Résultat" }), el("div", { class: "score", tabindex: "-1", "data-focus": true, text: Z.pts + " / 18" }), rec3 ? el("p", { class: "chip acc", text: "Nouveau record" }) : null,
+        el("div", { class: "actions" }, el("button", { class: "btn accent", type: "button", onclick: function () { S.z = { list: shuffle(QUISUIS).slice(0, 6), pos: 0, pts: 0, clue: 1, done: false }; render(); } }, "Rejouer"))]));
+      return;
+    }
+    var x = Z.list[Z.pos];
+    if (!Z.order) Z.order = shuffle([x.answer].concat(x.leurres));
+    var kids = [el("div", { class: "step", text: "Énigme " + (Z.pos + 1) + " sur " + Z.list.length + " · " + Z.pts + " points" }), el("h3", { tabindex: "-1", "data-focus": true, text: "Qui suis-je ?" })];
+    for (var i = 0; i < Z.clue; i++) kids.push(el("div", { class: "clue", text: x.indices[i] }));
+    var nav = el("div", { class: "actions" });
+    var g = optionButtons(Z.order, range(Z.order.length), function () {
+      var good = g.mark(0 + Z.order.indexOf(x.answer)), gain = good ? 4 - Z.clue : 0;
+      Z.pts += gain; Z.done = true;
+      nav.textContent = "";
+      nav.before(el("div", { class: "feedback " + (good ? "ok" : "ko") }, el("strong", { text: good ? "Juste, " + gain + " point" + (gain > 1 ? "s" : "") : "La réponse était, " + x.answer.charAt(0).toLowerCase() + x.answer.slice(1) }), el("p", { text: "Les indices. " + x.indices.join(" ") })));
+      nav.append(el("span", { class: "spacer" }), el("button", { class: "btn accent", type: "button", onclick: function () { Z.pos++; Z.clue = 1; Z.done = false; Z.order = null; render(); } }, "Énigme suivante"));
+    });
+    kids.push(g.node);
+    if (Z.clue < 3) nav.append(el("button", { class: "btn ghost", type: "button", onclick: function () { Z.clue++; render(); } }, "Indice suivant, un point de moins"));
+    kids.push(nav);
+    add(app, stage(Z.pos / Z.list.length, kids));
+  }
+  function newMemo() {
+    var pool = shuffle(CARTES.filter(function (c) { return c.v.length <= 95 && c.r.length <= 40; })).slice(0, 6);
+    var tiles = [];
+    pool.forEach(function (c, i) { tiles.push({ k: i, t: c.r, term: true }); tiles.push({ k: i, t: c.v, term: false }); });
+    S.game = "memo"; S.mm = { tiles: shuffle(tiles), open: [], found: {}, moves: 0, lock: false }; go("defis", { game: "memo", mm: S.mm });
+  }
+  function vMemo() {
+    var M = S.mm, back = function () { S.game = null; render(); };
+    add(app, topbar("Mémory des notions", back));
+    var done = Object.keys(M.found).length === M.tiles.length / 2;
+    if (done) {
+      var rec4 = !ST.best.memo || M.moves < ST.best.memo; if (rec4) { ST.best.memo = M.moves; save(); } markDay();
+      add(app, stage(1, [el("div", { class: "step", text: "Toutes les paires trouvées" }), el("div", { class: "score", tabindex: "-1", "data-focus": true, text: M.moves + " coups" }), rec4 ? el("p", { class: "chip acc", text: "Nouveau record" }) : null,
+        el("div", { class: "actions" }, el("button", { class: "btn accent", type: "button", onclick: newMemo }, "Rejouer"))]));
+      return;
+    }
+    var grid = el("div", { class: "memo" }, M.tiles.map(function (t, i) {
+      var up = M.open.indexOf(i) >= 0, f = M.found[t.k];
+      return el("button", { class: "mcard" + (t.term ? " term" : "") + (up || f ? " up" : "") + (f ? " done" : ""), type: "button", "aria-label": up || f ? t.t : "Carte cachée", onclick: function () {
+        if (M.lock || f || up) return;
+        M.open.push(i);
+        if (M.open.length === 2) {
+          M.moves++;
+          var a = M.tiles[M.open[0]], b = M.tiles[M.open[1]];
+          if (a.k === b.k && a.term !== b.term) { M.found[a.k] = true; M.open = []; render(); }
+          else { M.lock = true; render(); timers.push(setTimeout(function () { M.open = []; M.lock = false; render(); }, 1100)); }
+        } else render();
+      } }, up || f ? t.t : "?");
+    }));
+    add(app, stage(Object.keys(M.found).length / (M.tiles.length / 2), [el("div", { class: "step", text: M.moves + " coups · " + Object.keys(M.found).length + " paires sur " + M.tiles.length / 2 }), el("p", { tabindex: "-1", "data-focus": true, text: "Associez chaque notion, en gras, à sa définition." }), grid]));
+  }
+
+  // ------------------------------------------------------------ flashcards
+  function vCartes() {
+    if (!S.fc) {
+      var mast = Object.keys(ST.cards).filter(function (k) { return ST.cards[k] >= 3; }).length;
+      add(app, head("Flashcards", "Lisez la question, répondez dans votre tête, puis retournez la carte. Une carte réussie trois fois est maîtrisée. Les cartes à revoir reviennent en premier."));
+      add(app, el("p", { class: "lead", text: mast + " cartes maîtrisées sur " + CARTES.length + "." }));
+      var decks = [["all", "Tout le paquet"]].concat(THEORIE.map(function (m) { return [m.id, m.titre]; })).concat([["rev", "Mes cartes à revoir"]]);
+      add(app, el("div", { class: "grid" }, decks.map(function (d) {
+        var list = CARTES.map(function (c, i) { return i; }).filter(function (i) { return d[0] === "all" || CARTES[i].m === d[0] || (d[0] === "rev" && (ST.cards[i] || 0) < 3); });
+        return el("article", { class: "tile" }, el("h3", { text: d[1] }), el("div", { class: "meta" }, el("span", { text: list.length + " cartes" })),
+          el("button", { class: "btn", type: "button", disabled: !list.length, onclick: function () {
+            list = shuffle(list).sort(function (a, b) { return (ST.cards[a] || 0) - (ST.cards[b] || 0); });
+            S.fc = { list: list.slice(0, 15), pos: 0, flip: false, know: 0 }; render();
+          } }, "Réviser"));
+      })));
+      return;
+    }
+    var F = S.fc, back = function () { S.fc = null; render(); };
+    add(app, topbar("Flashcards", back));
+    if (F.pos >= F.list.length) {
+      markDay();
+      add(app, stage(1, [el("div", { class: "step", text: "Paquet terminé" }), el("div", { class: "score", tabindex: "-1", "data-focus": true, text: F.know + " / " + F.list.length }), el("p", { text: "cartes que vous saviez" }),
+        el("div", { class: "actions" }, el("button", { class: "btn accent", type: "button", onclick: function () { S.fc = null; render(); } }, "Choisir un autre paquet"))]));
+      return;
+    }
+    var idx = F.list[F.pos], c = CARTES[idx], box = ST.cards[idx] || 0;
+    var card = el("button", { class: "card3d" + (F.flip ? " back" : ""), type: "button", "data-focus": true, onclick: function () { F.flip = !F.flip; render(); } },
+      el("span", null, F.flip ? c.v : c.r, el("small", { text: F.flip ? "Réponse" : "Touchez pour retourner · niveau " + box + " sur 3" })));
+    var nav = el("div", { class: "actions" });
+    if (F.flip) {
+      nav.append(el("button", { class: "btn ghost", type: "button", onclick: function () { ST.cards[idx] = 0; save(); F.pos++; F.flip = false; render(); } }, "À revoir"), el("span", { class: "spacer" }),
+        el("button", { class: "btn accent", type: "button", onclick: function () { ST.cards[idx] = Math.min(3, box + 1); F.know++; save(); F.pos++; F.flip = false; render(); } }, "Je savais"));
+    }
+    add(app, stage(F.pos / F.list.length, [el("div", { class: "step", text: "Carte " + (F.pos + 1) + " sur " + F.list.length + " · " + moduleById(c.m).titre }), card, nav]));
+  }
+
+  // ------------------------------------------------------------ dates
+  var JOURS = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"];
+  var MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
+  function fmtD(d) { return JOURS[d.getDay()] + " " + (d.getDate() === 1 ? "1er" : d.getDate()) + " " + MOIS[d.getMonth()] + " " + d.getFullYear(); }
+  function addDays(d, n) { var x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() + n); return x; }
+  function parseISO(v) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || ""); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; }
+  function cap1(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
+
+  // ------------------------------------------------------------ défi trésorier
+  var JOURS_T = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi"];
+  var NAT_T = { R: "Recette", D: "Dépense", N: "Ni l’un ni l’autre" };
+  function f2(n) { return (Math.round(n * 100) / 100).toFixed(2); }
+  function numT(v) { var n = parseFloat(String(v || "").replace(/['’\s]/g, "").replace(",", ".")); return isNaN(n) ? null : n; }
+  function tirer(o) { var k = Math.round((o[4] - o[3]) / o[5]); return Math.round((o[3] + Math.floor(Math.random() * (k + 1)) * o[5]) * 100) / 100; }
+  function newWeek() {
+    var R = shuffle(OPS.filter(function (o) { return o[2] === "R"; })), D = shuffle(OPS.filter(function (o) { return o[2] === "D"; })), N = shuffle(OPS.filter(function (o) { return o[2] === "N"; }));
+    var pick = [R[0], R[1], D[0], D[1], N[0]].concat(shuffle([R[2], D[2], D[3]]).slice(0, 2));
+    var ops = shuffle(pick).map(function (o, i) { return { lib: o[0], sens: o[1], nat: o[2], mt: tirer(o), jour: JOURS_T[Math.min(4, Math.floor(i * 5 / 7))], sel: null }; });
+    return { ops: ops, done: false };
+  }
+  function vTres() {
+    if (!S.tr) {
+      add(app, head("Défi trésorier", "Vous tenez la caisse de la buvette pendant une semaine. Sept opérations, tirées au hasard à chaque partie. Classez chacune, puis calculez le chiffre d’affaires, le total des dépenses et le bénéfice. Neuf points au maximum."));
+      add(app, el("p", { class: "lead", text: "Meilleur score, " + (ST.best.tres || 0) + " sur 9." }));
+      add(app, el("div", { class: "actions" }, el("button", { class: "btn accent", type: "button", onclick: function () { S.tr = newWeek(); render(); } }, "Commencer une semaine")));
+      return;
+    }
+    var T = S.tr, back = function () { S.tr = null; render(); };
+    add(app, topbar("Défi trésorier", back));
+    var bV = el("button", { class: "btn", type: "button", disabled: true }, "Valider ma semaine");
+    var rows = T.ops.map(function (o) {
+      var btns = [];
+      var seg = el("div", { class: "seg", role: "group" }, ["R", "D", "N"].map(function (k) {
+        var b = el("button", { type: "button", "aria-pressed": o.sel === k ? "true" : "false", onclick: function () { if (T.done) return; o.sel = k; btns.forEach(function (x) { x.b.setAttribute("aria-pressed", x.k === k ? "true" : "false"); }); refresh(); } }, NAT_T[k]);
+        btns.push({ k: k, b: b }); return b;
+      }));
+      var row = el("div", { class: "row" }, el("span", { class: "lbl" }, el("strong", { text: o.jour + " · " + (o.sens === "E" ? "Entrée " : "Sortie ") + f2(o.mt) + " francs" }), el("br"), o.lib), seg);
+      return { o: o, row: row, btns: btns };
+    });
+    function inp(id) { return el("input", { type: "text", inputmode: "decimal", id: id, placeholder: "0.00", oninput: refresh }); }
+    var iCA = inp("t-ca"), iDep = inp("t-dep"), iBen = inp("t-ben");
+    function field(l, i) { return el("label", { class: "field" }, el("span", { text: l }), i); }
+    function refresh() { bV.disabled = T.done || !T.ops.every(function (o) { return o.sel; }) || [iCA, iDep, iBen].some(function (i) { return numT(i.value) === null; }); }
+    var fb = el("div", { class: "rows" }), nav = el("div", { class: "actions" }, el("span", { class: "spacer" }), bV);
+    bV.addEventListener("click", function () {
+      T.done = true; refresh();
+      var pts = 0;
+      rows.forEach(function (r) {
+        r.btns.forEach(function (x) { x.b.disabled = true; });
+        var g = r.o.sel === r.o.nat; if (g) pts++;
+        r.row.classList.add(g ? "is-ok" : "is-ko");
+        if (!g) r.row.append(el("div", { class: "fix", text: "Bonne réponse, " + NAT_T[r.o.nat].toLowerCase() }));
+      });
+      var ca = 0, dep = 0, lc = [], ld = [];
+      T.ops.forEach(function (o) { if (o.nat === "R") { ca += o.mt; lc.push(f2(o.mt)); } if (o.nat === "D") { dep += o.mt; ld.push(f2(o.mt)); } });
+      var ben = ca - dep;
+      [[iCA, ca, "Chiffre d’affaires", lc.join(" + ")], [iDep, dep, "Total des dépenses", ld.join(" + ")], [iBen, ben, "Bénéfice", f2(ca) + " − " + f2(dep)]].forEach(function (x) {
+        x[0].readOnly = true;
+        var g = Math.abs(numT(x[0].value) - x[1]) < 0.005; if (g) pts++;
+        fb.append(el("div", { class: "feedback " + (g ? "ok" : "ko") }, el("strong", { text: x[2] + (g ? ", juste" : ", à corriger") }), el("p", { text: x[3] + " = " + f2(x[1]) + " francs" })));
+      });
+      var rec = pts > (ST.best.tres || 0); if (rec) { ST.best.tres = pts; save(); } markDay();
+      fb.prepend(el("div", { class: "score", tabindex: "-1", text: pts + " / 9" }));
+      if (T.ops.some(function (o) { return o.nat === "N" && o.sel !== "N"; })) fb.append(el("div", { class: "hint", text: "Rappel. Un prêt, un apport, un retrait ou un dépôt ne viennent pas d’une vente et ne paient rien. Ils ne comptent ni dans le chiffre d’affaires, ni dans les dépenses." }));
+      if (rec) fb.append(el("p", { class: "chip acc", text: "Nouveau record" }));
+      nav.textContent = ""; nav.append(el("span", { class: "spacer" }), el("button", { class: "btn accent", type: "button", onclick: function () { S.tr = newWeek(); render(); } }, "Nouvelle semaine"));
+      fb.querySelector(".score").focus();
+    });
+    add(app, stage(0, [el("div", { class: "step", text: "La semaine de la buvette" }), el("h3", { tabindex: "-1", "data-focus": true, text: "Recette, dépense ou ni l’un ni l’autre ?" }),
+      el("div", { class: "rows" }, rows.map(function (r) { return r.row; })),
+      el("h4", { text: "Les résultats de la semaine, en francs" }),
+      el("div", { class: "form" }, field("Chiffre d’affaires", iCA), field("Total des dépenses", iDep), field("Bénéfice", iBen)),
+      fb, nav]));
+  }
+
+  route();
+})();
+
+
+</script>
+
+</body></html>

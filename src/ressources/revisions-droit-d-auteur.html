@@ -1,0 +1,1756 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Révisions Droit d’auteur</title>
+<script id="suivi-ec">
+// ---------------------------------------------------------------- suivi des exercices (Espace cours)
+// Bouton « Envoyer mon résultat à l'enseignant » : ouvre le Google Form de l'enseignant (compte eduge), déjà rempli.
+// Rien n'est envoyé sans ce clic, puis le clic sur « Envoyer » dans le formulaire.
+(function(){
+  var FORM = {"url":"https://docs.google.com/forms/d/e/1FAIpQLSfslOOOdaTYM58H3aXUpuOAjlAvKFBimegRlKyQglnJKoMLvQ/viewform","champs":{"ex":"entry.1931998358","titre":"entry.1982676462","cours":"entry.1709187195","classe":"entry.1860396507","score":"entry.56671771","sur":"entry.641575250","points":"entry.1004497509","c":"entry.1943095132"}};
+  var COURS = "DCO E1-E2", CLASSE = "2e CFC";
+  function controle(ex, score, sur){ var s=String(ex)+"|"+score+"|"+sur+"|espace-cours-suivi-2026", x=0x811c9dc5; for(var i=0;i<s.length;i++){ x^=s.charCodeAt(i); x=Math.imul(x,0x01000193)>>>0; } return (x>>>0).toString(36); }
+  function enc(v){ return encodeURIComponent(String(v)).replace(/[!'()*]/g,function(c){ return "%"+c.charCodeAt(0).toString(16).toUpperCase(); }); }
+  function slug(t){ return String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40); }
+  function style(){
+    if(document.getElementById("suivi-ec-style")) return;
+    var s=document.createElement("style"); s.id="suivi-ec-style";
+    s.textContent=".suivi-ec{margin:16px 0 6px;display:grid;justify-items:center;gap:6px;text-align:center}"+
+      ".suivi-ec a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border-radius:12px;background:#E8601C;color:#fff;font:700 17px/1.2 Arial,Helvetica,sans-serif;text-decoration:none;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18);-webkit-tap-highlight-color:transparent;touch-action:manipulation}"+
+      "@media (hover:hover){.suivi-ec a:hover{background:#C4501A}}.suivi-ec a:focus-visible{outline:3px solid #1F4E78;outline-offset:3px}"+
+      ".suivi-ec p{margin:0;max-width:56ch;font-size:13px;line-height:1.45;opacity:.85}";
+    (document.head||document.documentElement).appendChild(s);
+  }
+  window.SuiviEC = {
+    slug: slug,
+    // o = { ex, titre, score, sur, points?, tu? } ; renvoie un élément à placer sous le résultat
+    bouton: function(o){
+      style();
+      var v={ ex:o.ex, titre:o.titre, cours:COURS, classe:CLASSE, score:o.score, sur:o.sur, points:o.points==null?"":o.points, c:controle(o.ex,o.score,o.sur) };
+      var q=["usp=pp_url"].concat(Object.keys(FORM.champs).map(function(k){ return FORM.champs[k]+"="+enc(v[k]); })).join("&");
+      var d=document.createElement("div"); d.className="suivi-ec";
+      var a=document.createElement("a"); a.href=FORM.url+"?"+q; a.target="_blank"; a.rel="noopener"; a.id="envoyer-resultat";
+      a.textContent="Envoyer mon résultat à l’enseignant";
+      var p=document.createElement("p");
+      p.textContent= o.tu
+        ? "Un formulaire s’ouvre, déjà rempli. Connecte-toi avec ton adresse eduge (pas ton adresse personnelle), coche « Enregistrer mon adresse e-mail », puis appuie sur « Envoyer »."
+        : "Un formulaire s’ouvre, déjà rempli. Connectez-vous avec votre adresse eduge (pas votre adresse personnelle), cochez « Enregistrer mon adresse e-mail », puis appuyez sur « Envoyer ».";
+      d.appendChild(a); d.appendChild(p); return d;
+    }
+  };
+})();
+</script>
+<style>
+:root {
+  --bg: #F3F6FA;
+  --surface: #FFFFFF;
+  --ink: #14263B;
+  --muted: #526579;
+  --line: #CFDDEA;
+  --heading: #1F4E78;
+  --primary: #1F4E78;
+  --primary-ink: #FFFFFF;
+  --soft: #D6E4F0;
+  --accent: #E8601C;
+  --ok: #1D7447;
+  --ok-soft: #E3F2E9;
+  --ko: #B3261E;
+  --ko-soft: #FBE8E6;
+  --track: #D6E4F0;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0D1824;
+    --surface: #152538;
+    --ink: #E6EDF5;
+    --muted: #9DB0C4;
+    --line: #2A4059;
+    --heading: #9CC3E8;
+    --primary: #3A77AD;
+    --primary-ink: #FFFFFF;
+    --soft: #1B3149;
+    --accent: #F0793C;
+    --ok: #5CC18C;
+    --ok-soft: #16362A;
+    --ko: #F07A72;
+    --ko-soft: #3B1D1D;
+    --track: #24405C;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0D1824;
+  --surface: #152538;
+  --ink: #E6EDF5;
+  --muted: #9DB0C4;
+  --line: #2A4059;
+  --heading: #9CC3E8;
+  --primary: #3A77AD;
+  --primary-ink: #FFFFFF;
+  --soft: #1B3149;
+  --accent: #F0793C;
+  --ok: #5CC18C;
+  --ok-soft: #16362A;
+  --ko: #F07A72;
+  --ko-soft: #3B1D1D;
+  --track: #24405C;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.wrap {
+  max-width: 800px;
+  margin: 0 auto;
+  padding-inline: 16px;
+  padding-block: 28px 40px;
+}
+
+/* ---------- en-tête ---------- */
+.site-head { display: grid; gap: 4px; margin-bottom: 24px; }
+.kicker {
+  font-size: 12px;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.site-head h1 {
+  margin: 0;
+  font-size: 1.9rem;
+  line-height: 1.15;
+  color: var(--heading);
+  text-wrap: balance;
+}
+.site-head .sub { margin: 0; color: var(--muted); }
+.rule { height: 3px; width: 56px; background: var(--accent); border-radius: 2px; margin-top: 10px; }
+
+/* ---------- accueil ---------- */
+.intro { margin: 0 0 18px; max-width: 62ch; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.tile {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.tile .num {
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.tile h2 { margin: 0; font-size: 1.15rem; color: var(--heading); text-wrap: balance; }
+.tile p { margin: 0; color: var(--muted); font-size: .94rem; }
+.tile .meta {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  margin-top: auto; padding-top: 8px; font-size: .88rem; color: var(--muted);
+}
+.chip {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: .8rem;
+  font-weight: bold;
+  background: var(--soft);
+  color: var(--heading);
+  font-variant-numeric: tabular-nums;
+}
+.chip.ok { background: var(--ok-soft); color: var(--ok); }
+.tile .btn { align-self: flex-start; margin-top: 6px; }
+
+/* ---------- boutons ---------- */
+.btn {
+  font: inherit;
+  font-weight: bold;
+  font-size: .95rem;
+  border-radius: 8px;
+  padding: 10px 18px;
+  cursor: pointer;
+  border: 2px solid var(--primary);
+  background: var(--primary);
+  color: var(--primary-ink);
+}
+.btn:hover { filter: brightness(1.08); }
+.btn.ghost { background: transparent; color: var(--heading); border-color: var(--line); }
+.btn.ghost:hover { border-color: var(--heading); filter: none; }
+.btn.accent { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn:disabled { opacity: .45; cursor: not-allowed; filter: none; }
+.linkbtn {
+  font: inherit; font-size: .92rem; background: none; border: 0; padding: 4px 0;
+  color: var(--heading); text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+}
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+[tabindex="-1"]:focus { outline: none; }
+
+/* ---------- scène ---------- */
+.topbar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 8px 16px; margin-bottom: 12px;
+}
+.crumb { font-size: .9rem; color: var(--muted); }
+.crumb strong { color: var(--heading); }
+.stage {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.progress { height: 5px; background: var(--track); }
+.progress > div { height: 100%; width: 0; background: var(--accent); transition: width .25s ease; }
+.stage-body { padding: 22px 20px 20px; display: grid; gap: 16px; }
+.step { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: bold; }
+.stage h2 { margin: 0; font-size: 1.35rem; color: var(--heading); text-wrap: balance; }
+.stage h3 { margin: 0; font-size: 1.08rem; line-height: 1.4; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.actions .spacer { flex: 1 1 auto; }
+
+/* rappel */
+.recall { display: grid; gap: 12px; margin: 0; }
+.recall div { display: grid; grid-template-columns: minmax(140px, 190px) 1fr; gap: 4px 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.recall div:last-child { border-bottom: 0; padding-bottom: 0; }
+.recall dt { font-weight: bold; color: var(--heading); }
+.recall dd { margin: 0; }
+@media (max-width: 560px) { .recall div { grid-template-columns: 1fr; } }
+.tablewrap { overflow-x: auto; }
+table.recap { border-collapse: collapse; width: 100%; min-width: 520px; font-size: .93rem; }
+table.recap th, table.recap td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+table.recap thead th { background: var(--primary); color: var(--primary-ink); }
+table.recap tbody th { background: var(--soft); color: var(--heading); }
+
+/* exercices */
+.type { font-size: .82rem; color: var(--accent); font-weight: bold; }
+.scenario { background: var(--soft); border-radius: 8px; padding: 14px 16px; margin: 0; }
+.opts { display: grid; gap: 8px; }
+.opt {
+  font: inherit; text-align: left; width: 100%;
+  background: var(--surface); color: var(--ink);
+  border: 1.5px solid var(--line); border-radius: 8px;
+  padding: 11px 14px; cursor: pointer;
+  display: flex; gap: 10px; align-items: flex-start;
+}
+.opt .mark {
+  flex: 0 0 auto; width: 20px; height: 20px; margin-top: 1px;
+  border: 2px solid var(--line); border-radius: 50%;
+}
+.opt:hover:not(:disabled) { border-color: var(--heading); }
+.opt[aria-pressed="true"] { border-color: var(--primary); background: var(--soft); }
+.opt[aria-pressed="true"] .mark { border-color: var(--primary); background: var(--primary); box-shadow: inset 0 0 0 3px var(--surface); }
+.opt:disabled { cursor: default; }
+.opt.is-ok { border-color: var(--ok); background: var(--ok-soft); }
+.opt.is-ko { border-color: var(--ko); background: var(--ko-soft); }
+.vf { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.part { display: grid; gap: 8px; }
+.part + .part { margin-top: 6px; }
+.part > p { margin: 0; font-weight: bold; }
+
+.rows { display: grid; gap: 10px; }
+.row {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px;
+  padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px;
+}
+.row .lbl { flex: 1 1 220px; }
+.row.is-ok { border-color: var(--ok); background: var(--ok-soft); }
+.row.is-ko { border-color: var(--ko); background: var(--ko-soft); }
+.seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.seg button {
+  font: inherit; font-size: .88rem; cursor: pointer;
+  padding: 6px 12px; border-radius: 999px;
+  border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
+}
+.seg button[aria-pressed="true"] { border-color: var(--primary); background: var(--primary); color: var(--primary-ink); }
+.seg button:disabled { cursor: default; }
+.fix { flex: 1 1 100%; font-size: .88rem; color: var(--ko); font-weight: bold; }
+
+select {
+  font: inherit; font-size: .95rem; max-width: 100%;
+  padding: 6px 8px; border-radius: 6px;
+  border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
+}
+select.is-ok { border-color: var(--ok); background: var(--ok-soft); }
+select.is-ko { border-color: var(--ko); background: var(--ko-soft); }
+.gaps { line-height: 2.5; margin: 0; }
+.gaps select { margin-inline: 2px; }
+
+.feedback {
+  border-left: 4px solid var(--ok);
+  background: var(--ok-soft);
+  border-radius: 6px;
+  padding: 12px 14px;
+}
+.feedback.ko { border-left-color: var(--ko); background: var(--ko-soft); }
+.feedback strong { display: block; margin-bottom: 2px; }
+.feedback.ok strong { color: var(--ok); }
+.feedback.ko strong { color: var(--ko); }
+.feedback p { margin: 0; }
+
+/* résultat */
+.score { font-size: 2.6rem; font-weight: bold; color: var(--heading); font-variant-numeric: tabular-nums; line-height: 1; }
+.misses { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+
+.site-foot { margin-top: 28px; font-size: .8rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 12px; }
+
+@media (prefers-reduced-motion: reduce) { .progress > div { transition: none; } }
+@media (max-width: 480px) {
+  .site-head h1 { font-size: 1.55rem; }
+  .stage-body { padding: 18px 14px 16px; }
+  .vf { grid-template-columns: 1fr; }
+}
+
+</style><style>
+.today{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:18px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.today>div{flex:1 1 300px}
+.today h2,.plan h2{margin:0 0 4px;font-size:1.15rem;color:var(--heading)}
+.today p{margin:0;color:var(--muted);font-size:.94rem}
+.meter{height:8px;background:var(--track);border-radius:4px;overflow:hidden;margin-top:10px}
+.meter>div{height:100%;background:var(--ok)}
+.meter-txt{margin-top:4px!important;font-size:.85rem!important}
+.plan{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:18px}
+.plan-intro{margin:6px 0 10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.plan input{font:inherit;padding:5px 8px;border:1.5px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink)}
+.plan-list{margin:0;padding-left:0;list-style:none;display:grid;gap:6px}
+.plan-list li{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;padding:8px 10px;border-radius:6px;background:var(--bg)}
+.plan-list li strong{color:var(--heading);min-width:120px}
+.plan-list li.now{background:var(--soft);outline:2px solid var(--accent)}
+.plan-list li.past{opacity:.6}
+.tile.final{border-color:var(--accent)}
+.tile.plus{border-style:dashed}
+.note{margin:0;padding:10px 12px;border-radius:6px;background:var(--soft);color:var(--heading);font-size:.92rem}
+.sit{display:grid;gap:14px}
+.from{color:var(--muted);font-weight:normal;text-transform:none;letter-spacing:0}
+.chip.small{margin-left:8px;font-size:.72rem;padding:1px 7px;text-transform:none;letter-spacing:0}
+textarea{font:inherit;width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);resize:vertical}
+.feedback.neutral{border-left-color:var(--primary);background:var(--soft)}
+.feedback.neutral strong{color:var(--heading)}
+.feedback.neutral.ok{border-left-color:var(--ok)}
+.feedback.neutral.ko{border-left-color:var(--ko)}
+.feedback p+p{margin-top:8px}
+.crit-title{font-weight:bold}
+.crit{margin:4px 0 8px;padding-left:20px}
+.reset{margin-top:18px;text-align:right}
+.source{margin-top:6px}
+</style></head><body>
+<div class="wrap">
+  <header class="site-head">
+    <div class="kicker">ECCG Aimée-Stitelmann · Employé·e de commerce CFC, 2e année · DCO E, unité E1-2</div>
+    <h1>Le droit d’auteur</h1>
+    <p class="sub">Révision CA1, chapitre 17</p>
+    <div class="rule"></div>
+  </header>
+  <main id="app"></main>
+  <footer class="site-foot">Révisions Droit d’auteur, CA1 chapitre 17 · D’après la théorie et la fiche de synthèse du chapitre 17 et le moyen « Le numérique et moi », volume 2 (CREME) · Autocorrection, les résultats restent sur cet appareil et ne sont transmis que par le bouton « Envoyer mon résultat »</footer>
+</div>
+<script>
+const THEMES = [
+  {
+    id: "prot",
+    label: "Thème 1",
+    titre: "Ce que protège le droit d’auteur",
+    resume: "Les trois conditions d’une œuvre, la protection automatique, les photos, les idées et l’IA",
+    rappel: [
+      {
+        titre: "Une œuvre, trois conditions qui se cumulent",
+        items: [
+          ["La loi", "La loi fédérale sur le droit d’auteur, la LDA, protège toute création de l’esprit, littéraire ou artistique, qui présente un caractère individuel."],
+          ["Une création de l’esprit", "Elle provient d’une activité intellectuelle humaine."],
+          ["Littéraire ou artistique", "La catégorie est très large, un texte, une photo, une musique, un plan, un logiciel."],
+          ["Un caractère individuel", "Elle se distingue de ce que produirait n’importe qui dans la même situation."],
+        ],
+      },
+      {
+        titre: "Ce que la loi protège, et ce qu’elle ne protège pas",
+        items: [
+          ["Protection automatique", "Rien à déposer, rien à enregistrer, aucun symbole à apposer. L’absence de mention ne signifie jamais que l’œuvre est libre."],
+          ["Toutes les photos", "Depuis le 1er avril 2020, la loi protège aussi les photos sans caractère individuel, un cliché de vacances ou la photo d’un produit. Toute photo prise par une personne est protégée."],
+          ["La forme, pas l’idée", "Le droit d’auteur protège la forme d’expression, pas les idées ni les faits bruts. Un chiffre se reprend en citant sa source, le graphique qui l’illustre se refait."],
+          ["Les images produites par une IA", "Sans apport créatif d’une personne, elles ne sont en principe pas des œuvres. Elles peuvent pourtant reproduire une œuvre protégée ou le visage d’une personne réelle, et ces droits s’appliquent alors."],
+        ],
+      },
+    ],
+    exercices: [
+      {
+        id: "p1", src: "d", type: "qcm",
+        q: "Un photographe amateur publie sur son blog une photo de coucher de soleil, sans aucune mention. Que peut-on en dire ?",
+        options: ["Elle est protégée, comme toute photo prise par une personne", "Elle est libre, car aucune licence n’est indiquée", "Elle n’est pas protégée, car elle n’a pas de caractère individuel", "Elle est libre pour un usage non commercial"],
+        answer: 0,
+        expl: "La protection est automatique, sans mention ni dépôt. Depuis 2020, même une photo banale est protégée. L’absence de licence ne donne aucun droit.",
+      },
+      {
+        id: "p2", src: "d", type: "classer",
+        q: "Ce contenu est-il protégé par le droit d’auteur ?",
+        categories: ["Protégé", "Pas protégé"],
+        items: [
+          ["Le mode d’emploi rédigé par le fabricant d’une imprimante", 0],
+          ["L’idée d’offrir un café aux clients du samedi", 1],
+          ["La photo d’un produit prise sans recherche par un collègue", 0],
+          ["Le nombre de colis livrés en Suisse l’an dernier", 1],
+          ["Le graphique qu’un institut a dessiné pour présenter ce nombre", 0],
+          ["Une image produite par une IA à partir de trois mots, sans retouche", 1],
+          ["Le logiciel de caisse d’un magasin", 0],
+        ],
+        expl: "Un texte, une photo, un graphique ou un logiciel sont des formes d’expression protégées. Une idée et un fait brut ne le sont pas. Une image d’IA sans apport humain n’est en principe pas une œuvre.",
+      },
+      {
+        id: "p3", src: "d", type: "vf",
+        q: "Une œuvre n’est protégée que si elle porte le symbole ©.",
+        answer: false,
+        expl: "Faux. La protection naît avec l’œuvre. Il n’y a rien à déposer ni aucun symbole à apposer.",
+      },
+      {
+        id: "p4", src: "d", type: "assoc",
+        q: "Associez chaque condition à ce qu’elle veut dire.",
+        pairs: [
+          ["Création de l’esprit", "Elle vient d’une activité intellectuelle humaine"],
+          ["Littéraire ou artistique", "Texte, photo, musique, plan ou logiciel"],
+          ["Caractère individuel", "Elle se distingue de ce que n’importe qui aurait fait"],
+        ],
+        expl: "Les trois conditions se cumulent. Si l’une manque, le contenu n’est pas une œuvre au sens de la loi.",
+      },
+      {
+        id: "p5", src: "d", type: "qcm",
+        q: "Un institut publie le nombre de vélos vendus en Suisse, avec un graphique. Que pouvez-vous faire pour une présentation au travail ?",
+        options: ["Reprendre le chiffre en citant la source et refaire le graphique", "Copier le graphique tel quel, puisqu’il est public", "Ne rien reprendre du tout, même le chiffre est protégé", "Copier le graphique en retirant le logo de l’institut"],
+        answer: 0,
+        expl: "Le chiffre est un fait brut, il n’est pas protégé. Le graphique est une forme d’expression, il l’est. On cite la source et on refait le graphique.",
+      },
+      {
+        id: "p6", src: "d", type: "vf",
+        q: "La photo d’un classeur prise rapidement par une collègue pour le site de l’entreprise est protégée par le droit d’auteur.",
+        answer: true,
+        expl: "Vrai. Depuis le 1er avril 2020, les photos sans caractère individuel sont aussi protégées. Toute photo prise par une personne l’est.",
+      },
+      {
+        id: "p7", src: "d", type: "qcm",
+        q: "Une image produite par une IA montre un personnage de dessin animé très connu. Que peut-on en dire ?",
+        options: ["Elle reproduit une œuvre protégée, les droits sur ce personnage s’appliquent", "Elle est libre, car une IA ne peut pas être auteur", "Elle appartient à la personne qui a écrit la consigne", "Elle est protégée 50 ans, comme une photo"],
+        answer: 0,
+        expl: "L’image elle-même n’est en principe pas une œuvre. Mais elle reproduit une œuvre protégée, le personnage, et les droits de ses auteurs s’appliquent.",
+      },
+      {
+        id: "p8", src: "d", type: "trous",
+        q: "Complétez le texte avec les mots proposés.",
+        texte: "La protection naît avec l’œuvre, elle est {}. Le droit d’auteur protège la forme d’expression, pas les {}.",
+        answers: ["automatique", "idées"],
+        bank: ["payante", "textes"],
+        expl: "Rien à déposer, rien à payer. Et seule la forme est protégée, une idée se reprend librement.",
+      },
+      {
+        id: "p9", src: "d", type: "situation",
+        q: "Lisez la situation, puis répondez aux trois questions.",
+        scenario: "Nora prépare la page internet d’une fiduciaire. Elle trouve dans un moteur de recherche une photo du lac Léman, sans nom d’auteur ni licence. Son collègue lui dit « Elle est sur internet, on peut la prendre ».",
+        parts: [
+          { q: "Cette photo est-elle protégée ?", options: ["Oui, la protection est automatique", "Non, aucune licence n’est indiquée", "Seulement si elle porte le symbole ©"], answer: 0 },
+          { q: "Que doit faire Nora ?", options: ["Chercher une image dont la licence permet l’usage, ou obtenir l’accord de l’auteur", "Utiliser la photo en citant le moteur de recherche", "Utiliser la photo en la recadrant"], answer: 0 },
+          { q: "Que retenir de la phrase du collègue ?", options: ["Trouvé ne veut pas dire libre", "Tout ce qui est public est libre", "Il a raison si la photo est petite"], answer: 0 },
+        ],
+        expl: "La protection ne dépend ni d’une mention ni d’un dépôt. On cherche une permission, jamais l’absence d’interdiction. Le moteur de recherche n’est pas l’auteur.",
+      },
+      {
+        id: "p10", src: "d", type: "libre",
+        q: "Un collègue affirme « Cette image est sur Google, donc on peut la mettre sur notre site ». Répondez-lui en deux ou trois phrases.",
+        modele: "Non, une image trouvée sur internet est protégée dès sa création, même sans mention ni symbole. Pour l’utiliser, il faut une licence qui le permet ou l’accord de son auteur. Sinon, on cherche une image sur une banque qui filtre par licence.",
+        criteres: ["Je dis que la protection est automatique, sans mention", "Je dis qu’il faut une licence ou l’accord de l’auteur", "Je propose une solution"],
+        expl: "Trouvé ne veut pas dire libre. C’est l’erreur la plus fréquente.",
+      },
+    ],
+  },
+  {
+    id: "duree",
+    label: "Thème 2",
+    titre: "Combien de temps dure la protection",
+    resume: "Les délais en Suisse, le calcul de la date et le domaine public",
+    rappel: [
+      {
+        titre: "Les durées de protection en Suisse",
+        table: {
+          head: ["Type d’œuvre", "Durée de protection"],
+          rows: [
+            ["Les œuvres en général", "70 ans après le décès de l’auteur"],
+            ["Les logiciels", "50 ans après le décès de l’auteur"],
+            ["Les photos sans caractère individuel", "50 ans après la prise de vue"],
+            ["Les œuvres à plusieurs auteurs", "Le délai part du décès du dernier coauteur survivant"],
+          ],
+        },
+      },
+      {
+        titre: "Calculer et conclure",
+        items: [
+          ["Le calcul", "Année du décès + 70, ou + 50 pour un logiciel. Le délai court jusqu’au 31 décembre de cette année, l’œuvre est libre le 1er janvier suivant."],
+          ["Exemple", "Un auteur décédé en 1950. 1950 + 70 = 2020. L’œuvre est libre depuis le 1er janvier 2021."],
+          ["Le domaine public", "Au terme du délai, l’œuvre tombe dans le domaine public. L’utilisation devient libre, y compris commerciale. On continue de citer l’auteur."],
+          ["Attention", "Le délai ne part pas de la création de l’œuvre, sauf pour les photos sans caractère individuel."],
+        ],
+      },
+    ],
+    exercices: [
+      {
+        id: "d1", src: "d", type: "qcm",
+        q: "Une écrivaine est décédée en 1950. Depuis quand ses romans sont-ils dans le domaine public ?",
+        options: ["Depuis le 1er janvier 2021", "Depuis le 1er janvier 2000", "Depuis le 1er janvier 2051", "Ils seront libres 70 ans après leur publication"],
+        answer: 0,
+        expl: "1950 + 70 = 2020. Le délai court jusqu’au 31 décembre 2020, les romans sont libres depuis le 1er janvier 2021.",
+      },
+      {
+        id: "d2", src: "d", type: "situation",
+        q: "Lisez la situation, puis répondez aux deux questions.",
+        scenario: "Une chanson a été écrite en 1965 par deux auteurs. Le parolier est décédé en 1980, la compositrice en 2005.",
+        parts: [
+          { q: "De quel décès part le délai ?", options: ["Celui de la compositrice, décédée en 2005", "Celui du parolier, décédé en 1980", "Aucun, le délai part de 1965"], answer: 0 },
+          { q: "À partir de quand la chanson sera-t-elle libre ?", options: ["Le 1er janvier 2076", "Le 1er janvier 2051", "Le 1er janvier 2036"], answer: 0 },
+        ],
+        expl: "Pour une œuvre à plusieurs auteurs, le délai part du décès du dernier coauteur survivant. 2005 + 70 = 2075, la chanson sera libre le 1er janvier 2076.",
+      },
+      {
+        id: "d3", src: "d", type: "classer",
+        q: "En 2026, cette œuvre est-elle encore protégée ou déjà libre ?",
+        categories: ["Encore protégée", "Déjà libre"],
+        items: [
+          ["Un tableau d’un peintre décédé en 1940", 1],
+          ["Un roman d’un auteur décédé en 1960", 0],
+          ["Un logiciel écrit par un développeur décédé en 1970", 1],
+          ["Une photo banale, sans caractère individuel, prise en 1980", 0],
+          ["Une photo banale, sans caractère individuel, prise en 1970", 1],
+          ["Un portrait artistique d’un photographe décédé en 1990", 0],
+        ],
+        expl: "Peintre 1940 + 70 = 2010, libre. Roman 1960 + 70 = 2030, protégé. Logiciel 1970 + 50 = 2020, libre. Photo banale 1980 + 50 = 2030, protégée. Photo banale 1970 + 50 = 2020, libre. Portrait artistique 1990 + 70 = 2060, protégé.",
+      },
+      {
+        id: "d4", src: "d", type: "vf",
+        q: "Une affiche tombée dans le domaine public peut être utilisée dans une publicité.",
+        answer: true,
+        expl: "Vrai. Dans le domaine public, l’utilisation est libre, y compris commerciale. On continue de citer l’auteur.",
+      },
+      {
+        id: "d5", src: "d", type: "qcm",
+        q: "Combien de temps un logiciel est-il protégé en Suisse ?",
+        options: ["50 ans après le décès de son auteur", "70 ans après le décès de son auteur", "50 ans après sa mise en vente", "Tant que l’entreprise qui le vend existe"],
+        answer: 0,
+        expl: "Les logiciels ont un délai plus court que les autres œuvres, 50 ans après le décès de l’auteur.",
+      },
+      {
+        id: "d6", src: "d", type: "qcm",
+        q: "Un collègue, toujours en vie, a pris en 2010 une photo banale d’une vitrine. Jusqu’à quand est-elle protégée ?",
+        options: ["Jusqu’à fin 2060, 50 ans après la prise de vue", "Jusqu’à 70 ans après le décès du collègue", "Elle n’est pas protégée, elle est banale", "Jusqu’à fin 2030, 20 ans après la prise de vue"],
+        answer: 0,
+        expl: "Une photo sans caractère individuel est protégée 50 ans après la prise de vue. 2010 + 50 = 2060.",
+      },
+      {
+        id: "d7", src: "d", type: "vf",
+        q: "Pour un roman, le délai de protection part de la date de sa publication.",
+        answer: false,
+        expl: "Faux. Pour les œuvres en général, le délai part du décès de l’auteur. Seules les photos sans caractère individuel comptent à partir de la prise de vue.",
+      },
+      {
+        id: "d8", src: "d", type: "trous",
+        q: "Complétez le texte avec les mots proposés.",
+        texte: "Une œuvre est protégée {} après le décès de son auteur. Pour un logiciel, le délai est de {} après le décès.",
+        answers: ["70 ans", "50 ans"],
+        bank: ["20 ans", "100 ans"],
+        expl: "70 ans pour les œuvres en général, 50 ans pour les logiciels.",
+      },
+      {
+        id: "d9", src: "d", type: "libre",
+        q: "Un portrait artistique pris en 1930 par un photographe décédé en 1975 est encore protégé. Une photo banale prise en 1965 ne l’est plus. Expliquez pourquoi.",
+        modele: "Le portrait a un caractère individuel, c’est une œuvre protégée 70 ans après le décès du photographe, donc jusqu’à fin 2045. La photo banale n’a pas de caractère individuel, elle est protégée 50 ans après la prise de vue, donc jusqu’à fin 2015.",
+        criteres: ["Je distingue l’œuvre avec caractère individuel de la photo banale", "Je cite 70 ans après le décès pour le portrait", "Je cite 50 ans après la prise de vue pour la photo banale"],
+        expl: "La règle change selon qu’il s’agit d’une œuvre ou d’une simple photo.",
+      },
+    ],
+  },
+  {
+    id: "regimes",
+    label: "Thème 3",
+    titre: "Les cinq régimes de protection",
+    resume: "Domaine public, tous droits réservés, Creative Commons, autre licence et copyleft",
+    rappel: [
+      {
+        titre: "Chaque contenu relève d’un de ces cinq régimes",
+        table: {
+          head: ["Régime", "Ce que c’est", "Règle d’utilisation"],
+          rows: [
+            ["Domaine public", "Le délai de protection est écoulé.", "Utilisation libre, même commerciale. On cite l’auteur."],
+            ["Droit d’auteur, tous droits réservés", "L’auteur garde tous ses droits.", "Aucune réutilisation sans autorisation explicite de l’auteur."],
+            ["Licence Creative Commons", "Une autorisation donnée d’avance, avec des conditions codées par des sigles.", "Utilisation libre dans les limites de la licence, avec la mention complète."],
+            ["Autre licence", "Un contrat d’usage, souvent payant, avec une banque d’images ou une agence.", "Lire la portée exacte, la durée, le support et le caractère commercial ou non."],
+            ["Copyleft", "L’œuvre se réutilise et se modifie si le résultat reste sous la même licence ouverte.", "Chez Creative Commons, c’est le sigle SA."],
+          ],
+        },
+      },
+      {
+        titre: "Deux pièges",
+        items: [
+          ["Aucune mention", "Une image sans aucune indication relève du droit d’auteur, tous droits réservés. C’est le régime par défaut."],
+          ["Le filigrane", "Un filigrane signale une image de démonstration, non payée. On ne l’utilise jamais telle quelle, et on ne cherche pas à l’effacer."],
+        ],
+      },
+    ],
+    exercices: [
+      {
+        id: "r1", src: "d", type: "assoc",
+        q: "Associez chaque régime à sa règle d’utilisation.",
+        pairs: [
+          ["Domaine public", "Libre, même commercial, en citant l’auteur"],
+          ["Tous droits réservés", "Rien sans l’autorisation explicite de l’auteur"],
+          ["Licence Creative Commons", "Libre dans les limites des sigles, avec la mention"],
+          ["Autre licence", "Seulement le support, la durée et l’usage prévus au contrat"],
+          ["Copyleft", "Modifiable si le résultat garde la même licence ouverte"],
+        ],
+        expl: "Avant d’utiliser un contenu, on identifie toujours son régime. C’est lui qui dit ce qui est permis.",
+      },
+      {
+        id: "r2", src: "d", type: "classer",
+        q: "À quel régime appartient chaque contenu ?",
+        categories: ["Domaine public", "Tous droits réservés", "Creative Commons", "Autre licence", "Copyleft"],
+        items: [
+          ["Une gravure de 1830, son auteur est décédé en 1848", 0],
+          ["Une photo trouvée sur un blog, sans aucune mention", 1],
+          ["Une illustration accompagnée de la mention CC BY 4.0", 2],
+          ["Une photo d’agence achetée pour un an, pour le site seulement", 3],
+          ["Un logiciel libre modifiable si la version modifiée garde la même licence", 4],
+          ["La chanson d’une artiste vivante, vendue en ligne", 1],
+        ],
+        expl: "Sans aucune indication, c’est le régime par défaut, tous droits réservés. Un contrat avec une agence est une autre licence. Le copyleft impose de garder la même licence ouverte.",
+      },
+      {
+        id: "r3", src: "d", type: "qcm",
+        q: "Une image ne porte aucune mention de licence. De quel régime relève-t-elle ?",
+        options: ["Du droit d’auteur, tous droits réservés", "Du domaine public", "D’une licence Creative Commons", "Du copyleft"],
+        answer: 0,
+        expl: "Tous droits réservés est le régime par défaut. Sans licence lisible, il faut l’autorisation explicite de l’auteur.",
+      },
+      {
+        id: "r4", src: "d", type: "qcm",
+        q: "Une banque d’images vous vend une photo sous une « autre licence ». Que devez-vous vérifier avant de l’utiliser ?",
+        options: ["La portée exacte de la licence, le support, la durée et l’usage commercial", "Que le photographe est encore en vie", "Que la photo porte le symbole ©", "Rien, une photo achetée peut servir à tout"],
+        answer: 0,
+        expl: "Une autre licence est un contrat. Ce qui n’y est pas prévu n’est pas permis.",
+      },
+      {
+        id: "r5", src: "d", type: "vf",
+        q: "Une photo achetée à une banque d’images peut être utilisée sur tous les supports, puisqu’elle a été payée.",
+        answer: false,
+        expl: "Faux. La licence fixe le support, la durée et l’usage. Une licence limitée au site internet ne couvre pas une brochure imprimée.",
+      },
+      {
+        id: "r6", src: "d", type: "qcm",
+        q: "Une image porte un grand filigrane en diagonale. Que faites-vous ?",
+        options: ["Je ne l’utilise pas telle quelle, j’achète la licence ou je choisis une autre image", "Je l’utilise et je masque le filigrane avec un texte", "Je l’utilise, le filigrane prouve que l’image est libre", "Je supprime le filigrane avec un logiciel de retouche"],
+        answer: 0,
+        expl: "Le filigrane signale une image de démonstration, non payée. On ne l’utilise pas et on ne cherche pas à l’effacer.",
+      },
+      {
+        id: "r7", src: "d", type: "qcm",
+        q: "Quel sigle Creative Commons porte l’idée du copyleft ?",
+        options: ["SA", "ND", "NC", "BY"],
+        answer: 0,
+        expl: "SA, partage dans les mêmes conditions. L’œuvre modifiée doit garder la même licence ouverte, c’est l’idée du copyleft.",
+      },
+      {
+        id: "r8", src: "d", type: "situation",
+        q: "Lisez la situation, puis répondez aux trois questions.",
+        scenario: "Une agence de voyages achète une photo à une banque d’images. La licence permet de l’utiliser sur son site internet pendant douze mois.",
+        parts: [
+          { q: "De quel régime s’agit-il ?", options: ["Une autre licence", "Une licence Creative Commons", "Le domaine public"], answer: 0 },
+          { q: "L’agence peut-elle imprimer la photo sur ses flyers ?", options: ["Non, la licence ne couvre que le site internet", "Oui, la photo a été payée", "Oui, si elle cite le photographe"], answer: 0 },
+          { q: "Peut-elle garder la photo sur son site pendant deux ans ?", options: ["Non, sauf si elle prolonge la licence", "Oui, une fois achetée la photo lui appartient", "Oui, si le site n’est pas commercial"], answer: 0 },
+        ],
+        expl: "Une autre licence se lit comme un contrat. Support, durée et usage sont limités à ce qui est écrit.",
+      },
+      {
+        id: "r9", src: "d", type: "vf",
+        q: "Une œuvre du domaine public peut être utilisée par une entreprise, même pour vendre.",
+        answer: true,
+        expl: "Vrai. Le domaine public permet aussi l’usage commercial. On continue de citer l’auteur.",
+      },
+      {
+        id: "r10", src: "d", type: "libre",
+        q: "Expliquez la différence entre le domaine public et le régime tous droits réservés. Donnez un exemple pour chacun.",
+        modele: "Dans le domaine public, le délai de protection est écoulé et l’utilisation est libre, par exemple un tableau d’un peintre décédé en 1900. Dans le régime tous droits réservés, l’auteur garde tous ses droits et il faut son autorisation, par exemple une photo trouvée sur un blog sans mention.",
+        criteres: ["Domaine public, je parle du délai écoulé et de l’usage libre", "Tous droits réservés, je parle de l’autorisation de l’auteur", "Mes deux exemples sont justes"],
+        expl: "Le domaine public dépend du temps écoulé. Tous droits réservés est la situation par défaut.",
+      },
+    ],
+  },
+  {
+    id: "cc",
+    label: "Thème 4",
+    titre: "Les licences Creative Commons",
+    resume: "Les quatre sigles, les six licences, le réflexe NC et la mention CC0",
+    rappel: [
+      {
+        titre: "Quatre sigles qui se combinent",
+        items: [
+          ["BY, attribution", "Citer l’auteur initial. Ce sigle figure dans toutes les licences Creative Commons."],
+          ["SA, partage dans les mêmes conditions", "L’œuvre modifiée doit garder la même licence."],
+          ["NC, pas d’utilisation commerciale", "L’usage commercial est interdit."],
+          ["ND, pas de modification", "L’œuvre s’utilise telle quelle, aucune modification n’est permise. Un recadrage est une modification."],
+        ],
+      },
+      {
+        titre: "Six licences, deux questions",
+        table: {
+          head: ["Licence", "Usage commercial", "Modification"],
+          rows: [
+            ["CC BY", "Autorisé", "Autorisée"],
+            ["CC BY-SA", "Autorisé", "Autorisée, même licence"],
+            ["CC BY-ND", "Autorisé", "Interdite"],
+            ["CC BY-NC", "Interdit", "Autorisée"],
+            ["CC BY-NC-SA", "Interdit", "Autorisée, même licence"],
+            ["CC BY-NC-ND", "Interdit", "Interdite"],
+          ],
+        },
+      },
+      {
+        titre: "Le réflexe en entreprise",
+        items: [
+          ["D’abord NC", "Dès que le sigle NC figure dans la licence, tout usage par une entreprise qui vend un produit ou un service est exclu. C’est la première chose à vérifier."],
+          ["Ensuite ND", "S’il faut recadrer, retoucher ou recolorer, le sigle ND exclut l’image."],
+          ["CC0", "L’auteur renonce à ses droits. Le contenu s’utilise comme une œuvre du domaine public, sans condition."],
+        ],
+      },
+    ],
+    exercices: [
+      {
+        id: "c1", src: "d", type: "assoc",
+        q: "Associez chaque sigle à ce qu’il impose.",
+        pairs: [
+          ["BY", "Citer l’auteur initial"],
+          ["SA", "Garder la même licence pour l’œuvre modifiée"],
+          ["NC", "Pas d’utilisation commerciale"],
+          ["ND", "Aucune modification"],
+        ],
+        expl: "BY figure dans toutes les licences. Les trois autres s’ajoutent selon ce que l’auteur veut permettre.",
+      },
+      {
+        id: "c2", src: "d", type: "classer",
+        q: "Une boutique veut utiliser l’image telle quelle sur une affiche de vente. Est-ce permis ?",
+        categories: ["Permis", "Interdit"],
+        items: [["CC BY", 0], ["CC BY-SA", 0], ["CC BY-ND", 0], ["CC0", 0], ["CC BY-NC", 1], ["CC BY-NC-SA", 1], ["CC BY-NC-ND", 1]],
+        expl: "Seul le sigle NC interdit l’usage commercial. ND n’empêche pas l’usage commercial, il interdit seulement la modification.",
+      },
+      {
+        id: "c3", src: "d", type: "classer",
+        q: "Un élève veut recadrer l’image pour un exposé en classe, sans but commercial. Est-ce permis ?",
+        categories: ["Permis", "Interdit"],
+        items: [["CC BY", 0], ["CC BY-NC", 0], ["CC BY-NC-SA", 0], ["CC BY-ND", 1], ["CC BY-NC-ND", 1]],
+        expl: "Un recadrage est une modification. Seul le sigle ND l’interdit. L’usage n’est pas commercial, NC ne bloque donc rien ici.",
+      },
+      {
+        id: "c4", src: "d", type: "qcm",
+        q: "Une photo est sous licence CC BY-ND. Vous devez la recadrer en bandeau pour un site. Que faites-vous ?",
+        options: ["Je cherche une autre image, ND interdit le recadrage", "Je la recadre et j’ajoute la mention complète", "Je la recadre, un recadrage n’est pas une modification", "Je la recadre si le site n’est pas commercial"],
+        answer: 0,
+        expl: "ND interdit toute modification, recadrage compris. La mention ne change rien à cette interdiction.",
+      },
+      {
+        id: "c5", src: "d", type: "qcm",
+        q: "Une association reprend un dessin sous CC BY-SA, le modifie et publie sa version. Sous quelle licence doit-elle la diffuser ?",
+        options: ["Sous CC BY-SA", "Sous la licence de son choix", "Sous CC BY-NC-SA", "Elle n’a pas le droit de modifier le dessin"],
+        answer: 0,
+        expl: "SA impose de partager l’œuvre modifiée dans les mêmes conditions, donc sous CC BY-SA.",
+      },
+      {
+        id: "c6", src: "d", type: "vf",
+        q: "Le sigle BY figure dans toutes les licences Creative Commons.",
+        answer: true,
+        expl: "Vrai. Citer l’auteur est la condition commune à toutes les licences. Seule la mention CC0 dispense de condition.",
+      },
+      {
+        id: "c7", src: "d", type: "qcm",
+        q: "Une image est publiée avec la mention CC0. Que signifie-t-elle ?",
+        options: ["L’auteur renonce à ses droits, l’usage est libre", "L’usage est libre, sauf l’usage commercial", "Toute utilisation est interdite sans contrat", "L’image est réservée aux usages scolaires"],
+        answer: 0,
+        expl: "Avec CC0, le contenu s’utilise comme une œuvre du domaine public, sans condition. Citer la source reste une bonne pratique.",
+      },
+      {
+        id: "c8", src: "d", type: "situation",
+        q: "Lisez la situation, puis répondez aux trois questions.",
+        scenario: "Une boulangerie prépare un flyer pour ses promotions. Elle trouve une jolie photo de croissants sous licence CC BY-NC-SA 4.0.",
+        parts: [
+          { q: "Le flyer est-il un usage commercial ?", options: ["Oui, il sert à vendre", "Non, il est distribué gratuitement", "Seulement s’il est imprimé en couleur"], answer: 0 },
+          { q: "La boulangerie peut-elle utiliser cette photo ?", options: ["Non, le sigle NC l’interdit", "Oui, avec la mention complète", "Oui, si elle ne la modifie pas"], answer: 0 },
+          { q: "Quel est le bon réflexe ?", options: ["Chercher une image sans le sigle NC", "Retirer le sigle NC de la mention", "Recolorer la photo pour qu’elle soit différente"], answer: 0 },
+        ],
+        expl: "Même gratuit pour le client, un support qui fait vendre reste commercial. Le sigle NC suffit à exclure l’image.",
+      },
+      {
+        id: "c9", src: "d", type: "qcm",
+        q: "Une photographe veut interdire l’usage commercial, mais accepter toutes les modifications, sans imposer la licence aux versions modifiées. Quelle licence choisit-elle ?",
+        options: ["CC BY-NC", "CC BY-NC-SA", "CC BY-NC-ND", "CC BY-SA"],
+        answer: 0,
+        expl: "NC interdit l’usage commercial. Sans ND, les modifications sont permises. Sans SA, les versions modifiées ne sont pas obligées de garder la licence.",
+      },
+      {
+        id: "c10", src: "d", type: "libre",
+        q: "Expliquez pourquoi le sigle NC est la première chose à vérifier quand on travaille pour une entreprise.",
+        modele: "Une entreprise vend des produits ou des services, ses supports sont donc commerciaux, même quand ils sont gratuits pour le client. Le sigle NC interdit tout usage commercial. S’il est présent, l’image est exclue, quels que soient les autres sigles.",
+        criteres: ["Je dis que les supports d’une entreprise sont commerciaux", "Je dis que NC interdit l’usage commercial", "Je conclus que l’image est exclue"],
+        expl: "Vérifier NC en premier évite de perdre du temps sur une image qui ne pourra de toute façon pas servir.",
+      },
+    ],
+  },
+  {
+    id: "image",
+    label: "Thème 5",
+    titre: "Droit d’auteur et droit à l’image",
+    resume: "Deux droits différents sur une même photo, et deux accords à obtenir",
+    rappel: [
+      {
+        titre: "Deux droits à ne pas confondre",
+        table: {
+          head: ["", "Droit d’auteur", "Droit à l’image"],
+          rows: [
+            ["Ce qui est protégé", "La création elle-même", "La personne représentée sur l’image"],
+            ["Qui détient le droit", "Celui qui a créé, le photographe par exemple", "Celui qui est photographié"],
+            ["Ce qu’il faut obtenir", "Une licence ou une cession de droits", "Le consentement de la personne"],
+            ["Domaine", "La loi sur le droit d’auteur, la LDA", "La protection de la personnalité, comme la protection des données"],
+          ],
+        },
+      },
+      {
+        titre: "La règle à retenir",
+        items: [
+          ["Deux accords", "Une photo sur laquelle une personne est reconnaissable exige deux accords, celui du photographe et celui de la personne."],
+          ["La moitié du problème", "Avoir acheté la photo ne règle que le droit d’auteur. Il reste le droit à l’image des personnes reconnaissables."],
+          ["Personne reconnaissable", "Si personne n’est reconnaissable, la question du droit à l’image ne se pose pas. Le droit d’auteur du photographe, lui, demeure."],
+        ],
+      },
+    ],
+    exercices: [
+      {
+        id: "i1", src: "d", type: "classer",
+        q: "Quel droit est en jeu dans chaque situation ?",
+        categories: ["Droit d’auteur", "Droit à l’image", "Les deux", "Aucun"],
+        items: [
+          ["Copier sur le site de l’entreprise le texte d’un article de presse", 0],
+          ["Publier une photo que vous avez prise d’un collègue reconnaissable", 1],
+          ["Publier la photo d’un photographe où l’on reconnaît une cliente", 2],
+          ["Reprendre un chiffre officiel en citant sa source", 3],
+          ["Mettre en ligne la vidéo d’un vidéaste où l’on reconnaît des clients", 2],
+          ["Reprendre l’idée d’une promotion vue chez un concurrent", 3],
+        ],
+        expl: "Une œuvre de quelqu’un d’autre, c’est le droit d’auteur. Une personne reconnaissable, c’est le droit à l’image. Une idée ou un fait brut, aucun des deux.",
+      },
+      {
+        id: "i2", src: "d", type: "qcm",
+        q: "Qui détient le droit à l’image sur une photo de groupe ?",
+        options: ["Chaque personne reconnaissable sur la photo", "Le photographe", "L’entreprise qui a acheté la photo", "La plateforme où la photo est publiée"],
+        answer: 0,
+        expl: "Le droit à l’image appartient à la personne photographiée. Le photographe détient le droit d’auteur.",
+      },
+      {
+        id: "i3", src: "d", type: "vf",
+        q: "J’ai acheté une photo à un photographe, je peux donc publier le visage des personnes qui y figurent.",
+        answer: false,
+        expl: "Faux. L’achat règle le droit d’auteur. Il faut encore l’accord des personnes reconnaissables.",
+      },
+      {
+        id: "i4", src: "d", type: "qcm",
+        q: "De quel domaine relève le droit à l’image ?",
+        options: ["De la protection de la personnalité", "De la loi sur le droit d’auteur", "Du droit des contrats", "Des licences Creative Commons"],
+        answer: 0,
+        expl: "Le droit à l’image protège la personne, comme la protection des données. Le droit d’auteur protège la création.",
+      },
+      {
+        id: "i5", src: "d", type: "situation",
+        q: "Lisez la situation, puis répondez aux trois questions.",
+        scenario: "Un garage engage un photographe indépendant pour sa soirée clients. Il achète une licence pour publier les photos sur son site. Sur la meilleure photo, on reconnaît dix clients.",
+        parts: [
+          { q: "Le droit d’auteur est-il réglé ?", options: ["Oui, par la licence achetée au photographe", "Non, il faut l’accord des clients", "Non, il faut déposer la photo"], answer: 0 },
+          { q: "Que manque-t-il encore ?", options: ["L’accord des dix clients reconnaissables", "Rien, la licence suffit", "La mention CC BY"], answer: 0 },
+          { q: "Quelle solution est correcte ?", options: ["Obtenir leur accord écrit, ou choisir une photo où personne n’est reconnaissable", "Publier et retirer la photo si quelqu’un se plaint", "Publier en ajoutant le nom du photographe"], answer: 0 },
+        ],
+        expl: "Deux droits, deux accords. La licence règle le droit d’auteur, le consentement des personnes règle le droit à l’image.",
+      },
+      {
+        id: "i6", src: "d", type: "vf",
+        q: "Sur une photo, le photographe détient le droit d’auteur et la personne photographiée détient le droit à l’image.",
+        answer: true,
+        expl: "Vrai. Ce sont deux droits distincts, avec deux accords à obtenir.",
+      },
+      {
+        id: "i7", src: "d", type: "vf",
+        q: "Le droit à l’image est réglé par la loi sur le droit d’auteur.",
+        answer: false,
+        expl: "Faux. Il relève de la protection de la personnalité, comme la protection des données.",
+      },
+      {
+        id: "i8", src: "d", type: "qcm",
+        q: "Une image créée par une IA montre le visage d’une chanteuse célèbre. Peut-elle être publiée librement sur le compte d’un magasin ?",
+        options: ["Non, le visage d’une personne réelle est protégé par son droit à l’image", "Oui, une IA ne peut pas être auteur", "Oui, si l’image est retouchée", "Oui, si le magasin indique que l’image vient d’une IA"],
+        answer: 0,
+        expl: "L’image n’est peut-être pas une œuvre, mais elle montre une personne réelle. Son droit à l’image s’applique.",
+      },
+      {
+        id: "i9", src: "d", type: "qcm",
+        q: "Vous photographiez vous-même une collègue reconnaissable pour la page « Notre équipe ». Que vous faut-il ?",
+        options: ["L’accord de la collègue", "Une licence Creative Commons", "L’accord d’un photographe professionnel", "Rien, vous êtes l’auteur de la photo"],
+        answer: 0,
+        expl: "Comme auteur, vous détenez le droit d’auteur. Votre collègue détient toujours le droit sur son image.",
+      },
+      {
+        id: "i10", src: "d", type: "libre",
+        q: "Expliquez pourquoi acheter une photo ne règle que la moitié du problème quand on y voit des personnes.",
+        modele: "L’achat règle le droit d’auteur du photographe. Les personnes reconnaissables ont un droit à l’image, qui relève de la protection de la personnalité. Il faut donc aussi leur consentement avant de publier.",
+        criteres: ["Je dis que l’achat règle le droit d’auteur", "Je cite le droit à l’image des personnes", "Je dis qu’il faut leur consentement"],
+        expl: "C’est la règle des deux accords.",
+      },
+    ],
+  },
+  {
+    id: "citer",
+    label: "Thème 6",
+    titre: "Chercher, citer et vérifier",
+    resume: "Les quatre gestes de la recherche, la mention en quatre éléments et la méthode",
+    rappel: [
+      {
+        titre: "Chercher un contenu réutilisable, quatre gestes dans cet ordre",
+        items: [
+          ["1. Filtrer", "Choisir une banque ou un moteur qui permet de filtrer par licence. Openverse et Picpedia pour les images, Au bout du fil pour les sons."],
+          ["2. Lire", "Lire la licence de l’élément précis, et non celle affichée en page d’accueil du site."],
+          ["3. Vérifier", "Vérifier que l’usage commercial est permis dès que l’entreprise vend quelque chose."],
+          ["4. Noter", "Noter immédiatement les quatre éléments de la mention, avant de fermer la page."],
+        ],
+      },
+      {
+        titre: "La mention correcte",
+        items: [
+          ["Quatre éléments", "L’auteur, le titre de l’œuvre, la source ou l’adresse, et la licence."],
+          ["Exemple", "Lac au petit matin, par M. Reynard, Openverse, licence CC BY 4.0."],
+          ["Sans ces quatre éléments", "La condition d’attribution n’est pas remplie, même si l’image était libre."],
+        ],
+      },
+      {
+        titre: "La méthode devant un contenu trouvé",
+        items: [
+          ["Question 1", "De quel régime relève ce contenu, et la licence autorise-t-elle mon usage ?"],
+          ["Question 2", "Mon usage est-il commercial, et le sigle NC est-il présent ?"],
+          ["Question 3", "Une personne est-elle reconnaissable, et son accord a-t-il été obtenu ?"],
+          ["Question 4", "Ai-je noté les quatre éléments de la mention ?"],
+        ],
+      },
+    ],
+    exercices: [
+      {
+        id: "m1", src: "d", type: "qcm",
+        q: "Quels sont les quatre éléments d’une mention complète ?",
+        options: ["L’auteur, le titre, la source et la licence", "L’auteur, la date, le prix et la licence", "Le titre, la taille, la source et le symbole ©", "L’auteur, le pays, la plateforme et la date"],
+        answer: 0,
+        expl: "Auteur, titre, source et licence. S’il en manque un, la condition d’attribution n’est pas remplie.",
+      },
+      {
+        id: "m2", src: "d", type: "classer",
+        q: "Ces mentions sont-elles complètes ?",
+        categories: ["Complète", "Incomplète"],
+        items: [
+          ["Vieille ville, par A. Rochat, Openverse, licence CC BY 4.0", 0],
+          ["Photo de A. Rochat, licence CC BY 4.0", 1],
+          ["Vieille ville, Openverse, CC BY 4.0", 1],
+          ["Marché aux fleurs, par L. Perret, Picpedia, licence CC BY-SA 4.0", 0],
+          ["Marché aux fleurs, par L. Perret, Picpedia", 1],
+        ],
+        expl: "Il faut les quatre éléments. Il manque le titre et la source dans la deuxième, l’auteur dans la troisième, la licence dans la dernière.",
+      },
+      {
+        id: "m3", src: "d", type: "qcm",
+        q: "Quel est le premier des quatre gestes pour trouver une image réutilisable ?",
+        options: ["Choisir une banque ou un moteur qui filtre par licence", "Noter les quatre éléments de la mention", "Vérifier l’usage commercial", "Télécharger l’image en haute définition"],
+        answer: 0,
+        expl: "On commence par filtrer, puis on lit la licence, on vérifie l’usage commercial et on note la mention.",
+      },
+      {
+        id: "m4", src: "d", type: "qcm",
+        q: "Sur une banque d’images, la page d’accueil indique « Contenus libres ». Quelle licence devez-vous lire ?",
+        options: ["Celle de l’élément précis que vous voulez utiliser", "Celle de la page d’accueil, elle vaut pour tout le site", "Aucune, les contenus sont libres", "Celle du premier résultat de la recherche"],
+        answer: 0,
+        expl: "Chaque élément peut avoir sa propre licence. On lit toujours celle de l’élément précis.",
+      },
+      {
+        id: "m5", src: "d", type: "qcm",
+        q: "Vous cherchez un son de vagues sous licence claire. Quelle source citée en cours convient ?",
+        options: ["Au bout du fil", "Picpedia", "Un moteur de recherche d’images", "Le site d’une radio"],
+        answer: 0,
+        expl: "Au bout du fil est cité en cours pour les sons. Openverse et Picpedia servent aux images.",
+      },
+      {
+        id: "m6", src: "d", type: "vf",
+        q: "Une image sous CC BY est libre, la mention peut donc être omise sur un petit visuel.",
+        answer: false,
+        expl: "Faux. Pour une licence CC BY, la mention est justement la condition de l’autorisation. Sans elle, l’utilisation devient illicite.",
+      },
+      {
+        id: "m7", src: "d", type: "trous",
+        q: "Complétez le texte avec les mots proposés.",
+        texte: "On cherche sur une banque qui permet de filtrer par {}. On note la mention {} de fermer la page.",
+        answers: ["licence", "avant"],
+        bank: ["prix", "après"],
+        expl: "Filtrer par licence évite les mauvaises surprises. Noter la mention tout de suite évite de devoir retrouver la page.",
+      },
+      {
+        id: "m8", src: "d", type: "situation",
+        q: "Lisez la situation, puis répondez aux trois questions.",
+        scenario: "Pour le site d’une pharmacie, Léo trouve sur Openverse une photo de plantes médicinales, intitulée Herbier, publiée par S. Monnier sous licence CC BY-SA 4.0. Il doit en changer les couleurs.",
+        parts: [
+          { q: "L’usage commercial est-il permis ?", options: ["Oui, il n’y a pas de sigle NC", "Non, la pharmacie vend des produits", "Seulement sans modification"], answer: 0 },
+          { q: "Léo peut-il changer les couleurs ?", options: ["Oui, mais la version modifiée garde la licence CC BY-SA", "Non, toute modification est interdite", "Oui, et la photo modifiée appartient alors à la pharmacie"], answer: 0 },
+          { q: "Quelle mention écrit-il ?", options: ["Herbier, par S. Monnier, Openverse, licence CC BY-SA 4.0, couleurs modifiées", "Photo Openverse", "Herbier, licence libre"], answer: 0 },
+        ],
+        expl: "Pas de NC, l’usage commercial est permis. SA autorise la modification si la licence est conservée. La mention complète signale aussi la modification.",
+      },
+      {
+        id: "m9", src: "d", type: "qcm",
+        q: "Selon la méthode du cours, quelle question vous posez-vous quand une personne est reconnaissable sur l’image ?",
+        options: ["Son accord a-t-il été obtenu ?", "La licence est-elle récente ?", "L’image est-elle assez grande ?", "Le photographe est-il connu ?"],
+        answer: 0,
+        expl: "C’est la troisième question de la méthode. Une personne reconnaissable, c’est un second accord à obtenir.",
+      },
+      {
+        id: "m10", src: "d", type: "libre",
+        q: "Rédigez la mention complète de cette image. Titre, Le pont du Mont-Blanc. Auteur, C. Jaquet. Source, Picpedia. Licence, CC BY 4.0.",
+        modele: "Le pont du Mont-Blanc, par C. Jaquet, Picpedia, licence CC BY 4.0.",
+        criteres: ["J’ai écrit le titre et l’auteur", "J’ai écrit la source", "J’ai écrit la licence exacte, CC BY 4.0"],
+        expl: "Ordre conseillé, titre, auteur, source, licence, comme dans l’exemple du cours.",
+      },
+    ],
+  },
+  {
+    id: "confusions",
+    label: "Série finale",
+    titre: "Les notions faciles à confondre",
+    resume: "Une série mélangée sur les paires qui posent le plus de problèmes, avec deux questions du chapitre 16",
+    final: true,
+    rappel: [
+      {
+        titre: "Les paires à distinguer",
+        items: [
+          ["NC ou ND", "NC interdit l’usage commercial. ND interdit la modification. Une image ND peut servir à vendre, telle quelle."],
+          ["SA ou ND", "SA permet de modifier, en gardant la même licence. ND interdit de modifier."],
+          ["Droit d’auteur ou droit à l’image", "Le photographe, c’est le droit d’auteur. La personne reconnaissable, c’est le droit à l’image."],
+          ["CC0 ou aucune mention", "CC0, l’auteur renonce à ses droits. Aucune mention, tous droits réservés."],
+          ["Photo banale ou logiciel", "Les deux, 50 ans. La photo banale à partir de la prise de vue, le logiciel à partir du décès de l’auteur."],
+          ["Le chiffre ou le graphique", "Le chiffre est un fait brut, libre. Le graphique est une forme d’expression, protégée."],
+        ],
+      },
+    ],
+    exercices: [
+      {
+        id: "x1", src: "d", type: "classer",
+        q: "Quel sigle interdit ce que l’entreprise veut faire ?",
+        categories: ["NC", "ND"],
+        items: [["Mettre l’image sur une affiche de vente", 0], ["Recadrer l’image en bandeau", 1], ["Utiliser l’image dans un catalogue", 0], ["Changer les couleurs de l’image", 1]],
+        expl: "Un usage pour vendre, c’est NC qui bloque. Une modification, c’est ND qui bloque.",
+      },
+      {
+        id: "x2", src: "d", type: "vf",
+        q: "Une image sous licence CC BY-ND ne peut pas être utilisée par une entreprise.",
+        answer: false,
+        expl: "Faux. ND interdit la modification, pas l’usage commercial. L’entreprise peut l’utiliser telle quelle, avec la mention.",
+      },
+      {
+        id: "x3", src: "d", type: "qcm",
+        q: "Quelle licence permet de modifier une image, à condition de garder la même licence ?",
+        options: ["CC BY-SA", "CC BY-ND", "CC BY-NC-ND", "CC0"],
+        answer: 0,
+        expl: "SA autorise la modification et impose la même licence. ND l’interdit. CC0 ne pose aucune condition.",
+      },
+      {
+        id: "x4", src: "d", type: "classer",
+        q: "Qui détient quel droit ?",
+        categories: ["Droit d’auteur", "Droit à l’image"],
+        items: [["Le photographe d’un mariage", 0], ["Les mariés, reconnaissables sur la photo", 1], ["La graphiste qui a dessiné une affiche", 0], ["Le client filmé pour une vidéo publicitaire", 1]],
+        expl: "Celui qui crée détient le droit d’auteur. Celui qui est représenté détient le droit à l’image.",
+      },
+      {
+        id: "x5", src: "d", type: "classer",
+        q: "Que faire de cette image pour un site commercial ?",
+        categories: ["Utilisable sans condition", "Demander l’autorisation"],
+        items: [["Une image avec la mention CC0", 0], ["Une image sans aucune mention", 1], ["Une gravure dont l’auteur est décédé en 1900", 0], ["Une photo d’un blog personnel, sans licence", 1]],
+        expl: "CC0 et le domaine public permettent l’usage libre. Sans aucune mention, l’image reste tous droits réservés.",
+      },
+      {
+        id: "x6", src: "d", type: "qcm",
+        q: "Une photo banale prise en 2000 et un logiciel dont l’auteur est décédé en 2000. Lequel est libre le premier ?",
+        options: ["Les deux en même temps, le 1er janvier 2051", "La photo, car elle est banale", "Le logiciel, car il est technique", "Aucun des deux avant 2071"],
+        answer: 0,
+        expl: "Les deux sont protégés 50 ans. La photo à partir de la prise de vue, le logiciel à partir du décès. 2000 + 50 = 2050, libres le 1er janvier 2051.",
+      },
+      {
+        id: "x7", src: "d", type: "vf",
+        q: "Un chiffre publié par l’Office fédéral de la statistique peut être repris dans un rapport, en citant la source.",
+        answer: true,
+        expl: "Vrai. Un chiffre est un fait brut, il n’est pas protégé. C’est le graphique qui le présente qui l’est.",
+      },
+      {
+        id: "x8", src: "d", type: "qcm",
+        q: "Une image est accompagnée de la seule mention « Tous droits réservés ». De quel régime s’agit-il ?",
+        options: ["Du droit d’auteur, l’autorisation de l’auteur est nécessaire", "Du domaine public", "De la licence CC0", "Du copyleft"],
+        answer: 0,
+        expl: "Avec ou sans cette mention, c’est le régime par défaut. Il faut l’autorisation explicite de l’auteur.",
+      },
+      {
+        id: "x9", src: "d", type: "qcm",
+        q: "Reprise du chapitre 16. Un courriel urgent, signé du directeur, demande à la comptable de virer immédiatement une grosse somme sur un nouveau compte, sans en parler à personne. De quoi s’agit-il probablement ?",
+        options: ["D’une fraude au président", "D’une demande d’accès à ses données", "D’une mise à jour de sécurité", "D’une mesure organisationnelle de l’entreprise"],
+        answer: 0,
+        expl: "L’urgence, le secret et le nouveau compte sont les signes typiques d’une fraude au président. On vérifie par un autre canal avant d’agir.",
+      },
+      {
+        id: "x10", src: "d", type: "classer",
+        q: "Reprise du chapitre 16. Ces mesures de protection des données sont-elles techniques ou organisationnelles ?",
+        categories: ["Technique", "Organisationnelle"],
+        items: [["Chiffrer les ordinateurs portables", 0], ["Former le personnel à reconnaître l’hameçonnage", 1], ["Installer un pare-feu", 0], ["Rédiger une directive sur les mots de passe", 1]],
+        expl: "Une mesure technique agit sur le matériel ou les logiciels. Une mesure organisationnelle agit sur les règles et les comportements.",
+      },
+    ],
+  },
+  {
+    id: "plus",
+    label: "Pour aller plus loin",
+    titre: "Pour aller plus loin",
+    resume: "Les exceptions prévues par la loi et l’actualité de l’IA. Ces questions ne font pas partie de l’évaluation.",
+    plus: true,
+    rappel: [
+      {
+        titre: "Ce que la loi permet sans autorisation",
+        items: [
+          ["Usage privé, LDA art. 19", "Toute utilisation à des fins personnelles ou dans un cercle de personnes étroitement liées, comme des parents ou des amis."],
+          ["Enseignement, LDA art. 19", "Toute utilisation d’œuvres par un enseignant et ses élèves, à des fins pédagogiques."],
+          ["Dans les entreprises, LDA art. 19", "La loi admet aussi des copies au sein d’une entreprise, pour l’information interne ou la documentation."],
+          ["Citation, LDA art. 25", "Un extrait qui sert à commenter, à illustrer ou à démontrer, avec l’auteur et la source indiqués."],
+          ["La limite", "Un site, une affiche, un post ou une publicité destinés au public n’entrent dans aucune de ces exceptions. Il faut une licence ou une autorisation."],
+        ],
+      },
+      {
+        titre: "L’IA et le droit d’auteur, l’actualité",
+        items: [
+          ["Allemagne, novembre 2025", "Le 11 novembre 2025, le tribunal régional de Munich I a donné raison à la GEMA, la société qui gère les droits des auteurs de musique, contre OpenAI. Selon le jugement, mémoriser des paroles de chansons dans un modèle d’IA est une reproduction qui exige l’accord des ayants droit. Le jugement n’est pas définitif (LTO, 11.11.2025)."],
+          ["Suisse, la motion Gössi", "Déposée en décembre 2024, elle demande de mieux protéger la propriété intellectuelle contre les abus liés à l’IA. Le Conseil national l’a adoptée sous une forme modifiée le 16 septembre 2025, le Conseil des États a confirmé cette version le 11 décembre 2025 (Parlement suisse)."],
+          ["La suite", "Le Conseil fédéral doit préparer une base légale. En juin 2026, le Conseil des États a confirmé que le projet sur le droit voisin des médias serait complété avec l’IA (Parlement suisse, 17.6.2026). Ces informations évoluent, elles ne sont pas à apprendre."],
+        ],
+      },
+    ],
+    exercices: [
+      {
+        id: "e1", src: "e", type: "classer",
+        q: "Une exception de la loi permet-elle cet usage sans autorisation ?",
+        categories: ["Usage privé", "Enseignement", "Citation", "Aucune"],
+        items: [
+          ["Léa copie un chapitre d’un livre emprunté pour réviser seule chez elle", 0],
+          ["Un enseignant projette un extrait de film pour le faire analyser en classe", 1],
+          ["Une journaliste reprend deux phrases d’un discours pour les commenter, avec la source", 2],
+          ["Un club de football met sur son site public la photo d’un photographe professionnel", 3],
+          ["Une boulangerie imprime le poème entier d’une poétesse vivante sur ses sachets", 3],
+        ],
+        expl: "Le cercle privé, la classe et la citation commentée sont prévus par la loi. Un site public ou un emballage commercial ne le sont pas.",
+      },
+      {
+        id: "e2", src: "e", type: "vf",
+        q: "Partager une chanson achetée avec les 300 membres d’un groupe sur un réseau social reste un usage privé.",
+        answer: false,
+        expl: "Faux. L’usage privé se limite à soi et à un cercle de personnes étroitement liées, comme des parents ou des amis. Trois cents personnes dépassent ce cercle.",
+      },
+      {
+        id: "e3", src: "e", type: "qcm",
+        q: "Une entreprise peut-elle invoquer une exception pour mettre une photo protégée sur sa page d’accueil ?",
+        options: ["Non, une publication destinée au public n’entre dans aucune exception", "Oui, l’usage interne en entreprise est autorisé", "Oui, si elle cite la source comme une citation", "Oui, si la page n’est consultée que par des clients"],
+        answer: 0,
+        expl: "La loi admet des copies internes pour l’information ou la documentation. Une page d’accueil vise le public, il faut une licence ou une autorisation.",
+      },
+      {
+        id: "e4", src: "e", type: "qcm",
+        q: "Qu’a décidé le tribunal régional de Munich I le 11 novembre 2025 dans l’affaire GEMA contre OpenAI ?",
+        options: ["Mémoriser des paroles de chansons dans un modèle d’IA est une reproduction qui exige l’accord des ayants droit", "Les IA peuvent utiliser librement toutes les chansons publiées", "Les chansons créées par une IA sont protégées 70 ans", "OpenAI devient auteur des paroles mémorisées"],
+        answer: 0,
+        expl: "Le tribunal a donné raison à la GEMA. Le jugement n’est pas définitif, d’autres instances pourront se prononcer.",
+      },
+      {
+        id: "e5", src: "e", type: "vf",
+        q: "En Suisse, le Parlement a adopté une motion qui demande de mieux protéger la propriété intellectuelle contre les abus liés à l’IA.",
+        answer: true,
+        expl: "Vrai. La motion Gössi a été adoptée par les deux chambres en 2025. Le Conseil fédéral doit maintenant préparer une base légale.",
+      },
+      {
+        id: "e6", src: "e", type: "libre",
+        q: "À votre avis, pourquoi les auteurs demandent-ils d’être consultés, voire payés, quand leurs œuvres servent à entraîner une IA ?",
+        modele: "Une IA apprend à partir d’œuvres existantes, textes, images ou musiques, qui sont souvent protégées. Les auteurs estiment que cette utilisation est une reproduction de leur travail. Ils demandent donc à donner leur accord et à recevoir une rémunération, comme pour toute autre utilisation.",
+        criteres: ["Je dis que l’IA s’entraîne sur des œuvres protégées", "Je relie cela au droit de l’auteur d’autoriser l’utilisation", "Je parle d’accord ou de rémunération"],
+        expl: "La question est ouverte et le droit est en train d’évoluer. Il n’y a pas une seule bonne réponse.",
+      },
+    ],
+  },
+];
+
+</script>
+<script>
+(function () {
+  "use strict";
+
+  var STORE_KEY = "2cd-e12-ch17-droit-auteur-revision-v1";
+  var NEED = 3;
+  function loadStore() {
+    try { var s = JSON.parse(localStorage.getItem(STORE_KEY)); return s && typeof s === "object" ? s : {}; } catch (e) { return {}; }
+  }
+  function saveStore() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (e) { /* stockage indisponible */ }
+  }
+  var store = loadStore();
+  if (!store.q) store.q = {};
+  if (!store.best) store.best = {};
+
+  function today() {
+    var d = new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+  function qrec(id) { return store.q[id] || { days: [], seen: 0 }; }
+  function acquired(id) { return qrec(id).days.length >= NEED; }
+  function record(id, ok) {
+    var r = qrec(id);
+    r.seen = Date.now();
+    r.last = ok;
+    if (ok) { var d = today(); if (r.days.indexOf(d) < 0) r.days.push(d); }
+    else r.days = r.days.slice(0, Math.max(0, Math.min(r.days.length, NEED) - 1)); /* vision, point 4 : un jour retiré après une erreur */
+    store.q[id] = r;
+    saveStore();
+  }
+
+  var app = document.getElementById("app");
+
+  function el(tag, attrs) {
+    var n = document.createElement(tag);
+    if (attrs) {
+      Object.keys(attrs).forEach(function (k) {
+        var v = attrs[k];
+        if (v === null || v === undefined || v === false) return;
+        if (k === "class") n.className = v;
+        else if (k === "text") n.textContent = v;
+        else if (k.indexOf("on") === 0) n.addEventListener(k.slice(2), v);
+        else n.setAttribute(k, v === true ? "" : v);
+      });
+    }
+    for (var i = 2; i < arguments.length; i++) {
+      var c = arguments[i];
+      if (c === null || c === undefined || c === false) continue;
+      if (Array.isArray(c)) c.forEach(function (x) { if (x) n.append(x.nodeType ? x : document.createTextNode(x)); });
+      else n.append(c.nodeType ? c : document.createTextNode(c));
+    }
+    return n;
+  }
+
+  function shuffle(a) {
+    var b = a.slice();
+    for (var i = b.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = b[i]; b[i] = b[j]; b[j] = t;
+    }
+    return b;
+  }
+  function range(n) { var r = []; for (var i = 0; i < n; i++) r.push(i); return r; }
+  function unique(a) { return a.filter(function (x, i) { return a.indexOf(x) === i; }); }
+
+  var TYPE_LABEL = {
+    qcm: "Choix multiple", vf: "Vrai ou faux", assoc: "Associer",
+    classer: "Classer", trous: "Texte à trous", situation: "Situation à analyser", libre: "Réponse libre",
+  };
+
+  var EVAL_THEMES = THEMES.map(function (t, i) { return i; }).filter(function (i) { return !THEMES[i].plus; });
+
+  function countAcquired(ti) {
+    return THEMES[ti].exercices.filter(function (ex) { return acquired(ex.id); }).length;
+  }
+
+  var S = { view: "home" };
+
+  function go(state) { S = state; render(); }
+  function render() {
+    app.textContent = "";
+    ({ home: viewHome, rappel: viewRappel, serie: viewSerie, resultat: viewResultat })[S.view]();
+    window.scrollTo(0, 0);
+    var h = app.querySelector("[data-focus]");
+    if (h) h.focus({ preventScroll: true });
+  }
+
+  function topbar(label, titre, extra) {
+    return el("div", { class: "topbar" },
+      el("div", { class: "crumb" }, el("strong", { text: label }), " · " + titre),
+      el("div", { class: "actions" },
+        extra || null,
+        el("button", { class: "linkbtn", type: "button", onclick: function () { go({ view: "home" }); } }, "Retour à l’accueil")
+      )
+    );
+  }
+
+  // ---------------------------------------------------------------- plan
+  function addDays(iso, n) {
+    var p = iso.split("-").map(Number);
+    var d = new Date(p[0], p[1] - 1, p[2] + n);
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+  function fmt(iso) {
+    var p = iso.split("-");
+    return p[2] + "." + p[1] + "." + p[0];
+  }
+  var PLAN = [
+    [7, "J-7", "Faites chaque thème, rappel puis série."],
+    [4, "J-4", "Révision du jour, puis refaites vos erreurs."],
+    [2, "J-2", "Série finale, les notions faciles à confondre."],
+    [1, "J-1", "Révision du jour, une dernière fois."],
+  ];
+  function planBox() {
+    var box = el("section", { class: "plan", "aria-labelledby": "plan-title" });
+    var input = el("input", { type: "date", id: "evaldate", value: store.evalDate || "" });
+    var list = el("ol", { class: "plan-list" });
+    function fill() {
+      list.textContent = "";
+      var t = today();
+      PLAN.forEach(function (p) {
+        var date = store.evalDate ? addDays(store.evalDate, -p[0]) : null;
+        var cls = date === t ? "now" : (date && date < t ? "past" : "");
+        list.append(el("li", { class: cls },
+          el("strong", { text: p[1] + (date ? ", " + fmt(date) : "") }),
+          el("span", { text: p[2] }),
+          date === t ? el("span", { class: "chip ok", text: "Aujourd’hui" }) : null
+        ));
+      });
+    }
+    input.addEventListener("change", function () { store.evalDate = input.value || null; saveStore(); fill(); });
+    fill();
+    box.append(
+      el("h2", { id: "plan-title", text: "Plan de révision conseillé" }),
+      el("p", { class: "plan-intro" }, el("label", { for: "evaldate", text: "Date de l’évaluation " }), input),
+      list
+    );
+    return box;
+  }
+
+  // ---------------------------------------------------------------- accueil
+  function viewHome() {
+    var total = 0, acq = 0;
+    EVAL_THEMES.forEach(function (ti) { total += THEMES[ti].exercices.length; acq += countAcquired(ti); });
+
+    app.append(el("p", { class: "intro", tabindex: "-1", "data-focus": true },
+      "Chaque thème commence par un court rappel, puis une série d’exercices corrigés. Une question est acquise quand vous la réussissez trois fois, lors de jours différents."));
+
+    app.append(el("section", { class: "today" },
+      el("div", null,
+        el("h2", { text: "Révision du jour" }),
+        el("p", { text: "Dix questions choisies pour vous, d’abord celles qui ne sont pas encore acquises, puis les plus anciennes." }),
+        el("div", { class: "meter", role: "img", "aria-label": acq + " questions acquises sur " + total },
+          el("div", { style: "width:" + (total ? acq / total * 100 : 0) + "%" })),
+        el("p", { class: "meter-txt", text: acq + " questions acquises sur " + total })
+      ),
+      el("button", { class: "btn accent", type: "button", onclick: startToday }, "Commencer la révision du jour")
+    ));
+
+    app.append(planBox());
+
+    var tiles = el("div", { class: "tiles" });
+    THEMES.forEach(function (t, i) {
+      var n = t.exercices.length, a = countAcquired(i);
+      var best = store.best[t.id];
+      tiles.append(el("article", { class: "tile" + (t.plus ? " plus" : "") + (t.final ? " final" : "") },
+        el("span", { class: "num", text: t.label }),
+        el("h2", { text: t.titre }),
+        el("p", { text: t.resume }),
+        el("div", { class: "meta" },
+          el("span", { text: n + " questions" }),
+          el("span", { class: "chip" + (a === n ? " ok" : ""), text: a + " / " + n + " acquises" }),
+          best !== undefined ? el("span", { text: "Meilleure série " + best + " / " + n }) : null
+        ),
+        el("button", {
+          class: "btn", type: "button",
+          onclick: function () { go({ view: "rappel", theme: i, slide: 0 }); },
+        }, best !== undefined ? "Reprendre" : "Commencer")
+      ));
+    });
+    app.append(tiles);
+
+    app.append(el("div", { class: "reset" },
+      el("button", {
+        class: "linkbtn", type: "button",
+        onclick: function () {
+          if (resetArmed) { store = { q: {}, best: {} }; saveStore(); resetArmed = false; render(); }
+          else { resetArmed = true; this.textContent = "Cliquez encore pour tout effacer"; }
+        },
+      }, "Effacer ma progression sur cet appareil")
+    ));
+  }
+  var resetArmed = false;
+
+  // ---------------------------------------------------------------- rappel
+  function viewRappel() {
+    var t = THEMES[S.theme];
+    var n = t.rappel.length;
+    var s = t.rappel[S.slide];
+    var last = S.slide === n - 1;
+
+    var content;
+    if (s.table) {
+      var thead = el("thead", null, el("tr", null, s.table.head.map(function (h) { return el("th", { scope: "col", text: h }); })));
+      var tbody = el("tbody", null, s.table.rows.map(function (r) {
+        return el("tr", null, r.map(function (c, j) { return j === 0 ? el("th", { scope: "row", text: c }) : el("td", { text: c }); }));
+      }));
+      content = el("div", { class: "tablewrap" }, el("table", { class: "recap" }, thead, tbody));
+    } else {
+      content = el("dl", { class: "recall" }, s.items.map(function (it) {
+        return el("div", null, el("dt", { text: it[0] }), el("dd", { text: it[1] }));
+      }));
+    }
+    var themeIdx = S.theme;
+    app.append(
+      topbar(t.label, t.titre),
+      el("section", { class: "stage", "aria-labelledby": "slide-title" },
+        el("div", { class: "progress" }, el("div", { style: "width:" + ((S.slide + 1) / n * 100) + "%" })),
+        el("div", { class: "stage-body" },
+          el("div", { class: "step", text: "Rappel " + (S.slide + 1) + " sur " + n }),
+          t.plus && S.slide === 0 ? el("p", { class: "note", text: "Cette partie va au-delà du cours. Elle ne fait pas partie de l’évaluation." }) : null,
+          el("h2", { id: "slide-title", tabindex: "-1", "data-focus": true, text: s.titre }),
+          content,
+          el("div", { class: "actions" },
+            el("button", { class: "btn ghost", type: "button", disabled: S.slide === 0, onclick: function () { S.slide--; render(); } }, "Précédent"),
+            el("span", { class: "spacer" }),
+            last ? null : el("button", { class: "linkbtn", type: "button", onclick: function () { startTheme(themeIdx); } }, "Passer aux exercices"),
+            last
+              ? el("button", { class: "btn accent", type: "button", onclick: function () { startTheme(themeIdx); } }, "Commencer les exercices")
+              : el("button", { class: "btn", type: "button", onclick: function () { S.slide++; render(); } }, "Suivant")
+          )
+        )
+      )
+    );
+  }
+
+  // ---------------------------------------------------------------- séries
+  function startTheme(ti, only) {
+    var items = (only || range(THEMES[ti].exercices.length)).map(function (i) { return { t: ti, i: i }; });
+    go({ view: "serie", kind: only ? "errors" : "theme", theme: ti, queue: shuffle(items), pos: 0, results: [] });
+  }
+  function startToday() {
+    var pool = [];
+    EVAL_THEMES.forEach(function (ti) {
+      THEMES[ti].exercices.forEach(function (ex, i) { pool.push({ t: ti, i: i, r: qrec(ex.id), a: acquired(ex.id) }); });
+    });
+    pool = shuffle(pool);
+    pool.sort(function (x, y) {
+      if (x.a !== y.a) return x.a ? 1 : -1;
+      return (x.r.seen || 0) - (y.r.seen || 0);
+    });
+    var pick = pool.slice(0, 10).map(function (x) { return { t: x.t, i: x.i }; });
+    go({ view: "serie", kind: "today", theme: null, queue: shuffle(pick), pos: 0, results: [] });
+  }
+  function startList(list) {
+    go({ view: "serie", kind: "errors", theme: S.theme, queue: shuffle(list), pos: 0, results: [] });
+  }
+
+  function optionButtons(labels, order, onPick, extraClass) {
+    var state = { selected: null, buttons: [] };
+    var box = el("div", { class: "opts" + (extraClass ? " " + extraClass : ""), role: "group" });
+    order.forEach(function (oi) {
+      var b = el("button", {
+        class: "opt", type: "button", "aria-pressed": "false",
+        onclick: function () {
+          state.selected = oi;
+          state.buttons.forEach(function (x) { x.btn.setAttribute("aria-pressed", x.idx === oi ? "true" : "false"); });
+          onPick();
+        },
+      }, el("span", { class: "mark", "aria-hidden": "true" }), el("span", { text: labels[oi] }));
+      state.buttons.push({ idx: oi, btn: b });
+      box.append(b);
+    });
+    state.node = box;
+    state.mark = function (answer) {
+      state.buttons.forEach(function (x) {
+        x.btn.disabled = true;
+        if (x.idx === answer) x.btn.classList.add("is-ok");
+        else if (x.idx === state.selected) x.btn.classList.add("is-ko");
+      });
+      return state.selected === answer;
+    };
+    return state;
+  }
+
+  function widget(ex, onChange) {
+    var w;
+    if (ex.type === "qcm") {
+      var q = optionButtons(ex.options, shuffle(range(ex.options.length)), onChange);
+      w = { node: q.node, complete: function () { return q.selected !== null; }, check: function () { return q.mark(ex.answer); } };
+    } else if (ex.type === "vf") {
+      var v = optionButtons(["Vrai", "Faux"], [0, 1], onChange, "vf");
+      w = { node: v.node, complete: function () { return v.selected !== null; }, check: function () { return v.mark(ex.answer ? 0 : 1); } };
+    } else if (ex.type === "situation") {
+      var parts = ex.parts.map(function (p) {
+        var ord = p.options.length > 2 ? shuffle(range(p.options.length)) : range(p.options.length);
+        return { p: p, g: optionButtons(p.options, ord, onChange) };
+      });
+      var box = el("div", { class: "sit" },
+        el("p", { class: "scenario", text: ex.scenario }),
+        parts.map(function (x) { return el("div", { class: "part" }, el("p", { text: x.p.q }), x.g.node); })
+      );
+      w = {
+        node: box,
+        complete: function () { return parts.every(function (x) { return x.g.selected !== null; }); },
+        check: function () {
+          var ok = true;
+          parts.forEach(function (x) { if (!x.g.mark(x.p.answer)) ok = false; });
+          return ok;
+        },
+      };
+    } else if (ex.type === "assoc") {
+      var rights = shuffle(ex.pairs.map(function (p) { return p[1]; }));
+      var rows = shuffle(ex.pairs).map(function (p) {
+        var sel = el("select", { "aria-label": p[0], onchange: onChange },
+          el("option", { value: "", text: "Choisir…" }),
+          rights.map(function (r) { return el("option", { value: r, text: r }); })
+        );
+        var row = el("div", { class: "row" }, el("span", { class: "lbl" }, el("strong", { text: p[0] })), sel);
+        return { p: p, sel: sel, row: row };
+      });
+      w = {
+        node: el("div", { class: "rows" }, rows.map(function (r) { return r.row; })),
+        complete: function () { return rows.every(function (r) { return r.sel.value !== ""; }); },
+        check: function () {
+          var ok = true;
+          rows.forEach(function (r) {
+            r.sel.disabled = true;
+            var good = r.sel.value === r.p[1];
+            r.row.classList.add(good ? "is-ok" : "is-ko");
+            if (!good) { ok = false; r.row.append(el("div", { class: "fix", text: "Bonne réponse, " + r.p[1] })); }
+          });
+          return ok;
+        },
+      };
+    } else if (ex.type === "classer") {
+      var items = shuffle(ex.items).map(function (it) {
+        var st = { it: it, selected: null, btns: [] };
+        var seg = el("div", { class: "seg", role: "group", "aria-label": it[0] });
+        ex.categories.forEach(function (c, ci) {
+          var b = el("button", {
+            type: "button", "aria-pressed": "false",
+            onclick: function () {
+              st.selected = ci;
+              st.btns.forEach(function (x, xi) { x.setAttribute("aria-pressed", xi === ci ? "true" : "false"); });
+              onChange();
+            },
+          }, c);
+          st.btns.push(b);
+          seg.append(b);
+        });
+        st.row = el("div", { class: "row" }, el("span", { class: "lbl", text: it[0] }), seg);
+        return st;
+      });
+      w = {
+        node: el("div", { class: "rows" }, items.map(function (s) { return s.row; })),
+        complete: function () { return items.every(function (s) { return s.selected !== null; }); },
+        check: function () {
+          var ok = true;
+          items.forEach(function (s) {
+            s.btns.forEach(function (b) { b.disabled = true; });
+            var good = s.selected === s.it[1];
+            s.row.classList.add(good ? "is-ok" : "is-ko");
+            if (!good) { ok = false; s.row.append(el("div", { class: "fix", text: "Bonne réponse, " + ex.categories[s.it[1]] })); }
+          });
+          return ok;
+        },
+      };
+    } else if (ex.type === "trous") {
+      var bank = shuffle(unique(ex.answers.concat(ex.bank)));
+      var segs = ex.texte.split("{}");
+      var sels = [];
+      var p = el("p", { class: "gaps" });
+      segs.forEach(function (sg, i) {
+        p.append(document.createTextNode(sg));
+        if (i < segs.length - 1) {
+          var s = el("select", { "aria-label": "Mot manquant " + (i + 1), onchange: onChange },
+            el("option", { value: "", text: "…" }),
+            bank.map(function (b) { return el("option", { value: b, text: b }); })
+          );
+          sels.push(s);
+          p.append(s);
+        }
+      });
+      w = {
+        node: p,
+        complete: function () { return sels.every(function (s) { return s.value !== ""; }); },
+        check: function () {
+          var ok = true;
+          sels.forEach(function (s, i) {
+            s.disabled = true;
+            var good = s.value === ex.answers[i];
+            s.classList.add(good ? "is-ok" : "is-ko");
+            if (!good) ok = false;
+          });
+          return ok;
+        },
+        solution: function () {
+          var out = el("p");
+          segs.forEach(function (sg, i) {
+            out.append(document.createTextNode(sg));
+            if (i < segs.length - 1) out.append(el("strong", { text: ex.answers[i] }));
+          });
+          return out;
+        },
+      };
+    } else if (ex.type === "libre") {
+      var ta = el("textarea", { rows: "5", "aria-label": "Votre réponse", placeholder: "Écrivez votre réponse ici", oninput: onChange });
+      w = {
+        node: ta, libre: true,
+        complete: function () { return ta.value.trim().length >= 10; },
+        lock: function () { ta.readOnly = true; },
+      };
+    }
+    return w;
+  }
+
+  function viewSerie() {
+    var len = S.queue.length;
+    var item = S.queue[S.pos];
+    var t = THEMES[item.t];
+    var ex = t.exercices[item.i];
+
+    var fill = el("div", { style: "width:" + (S.pos / len * 100) + "%" });
+    var validate = el("button", { class: "btn", type: "button", disabled: true }, ex.type === "libre" ? "Voir la réponse attendue" : "Valider");
+    var w = widget(ex, function () { validate.disabled = !w.complete(); });
+    var fb = el("div", { "aria-live": "polite" });
+    var actions = el("div", { class: "actions" }, validate);
+    var lastQ = S.pos === len - 1;
+
+    function conclude(ok, box) {
+      S.results.push({ t: item.t, i: item.i, ok: ok });
+      record(ex.id, ok);
+      fill.style.width = ((S.pos + 1) / len * 100) + "%";
+      actions.textContent = "";
+      var next = el("button", {
+        class: "btn " + (lastQ ? "accent" : ""), type: "button",
+        onclick: function () { if (lastQ) finish(); else { S.pos++; render(); } },
+      }, lastQ ? "Voir le résultat" : "Question suivante");
+      actions.append(next);
+      next.focus({ preventScroll: true });
+      box.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    }
+
+    validate.addEventListener("click", function () {
+      if (!w.complete()) return;
+      if (w.libre) {
+        w.lock();
+        var checks = ex.criteres.map(function (c) { return el("li", { text: c }); });
+        var box = el("div", { class: "feedback neutral", tabindex: "-1" },
+          el("strong", { text: "Réponse attendue" }),
+          el("p", { text: ex.modele }),
+          el("p", { class: "crit-title", text: "Comparez avec votre réponse" }),
+          el("ul", { class: "crit" }, checks),
+          el("p", { text: ex.expl })
+        );
+        fb.append(box);
+        actions.textContent = "";
+        var yes = el("button", { class: "btn", type: "button" }, "J’avais l’essentiel");
+        var no = el("button", { class: "btn ghost", type: "button" }, "Il me manquait des éléments");
+        yes.addEventListener("click", function () { box.classList.add("ok"); conclude(true, box); });
+        no.addEventListener("click", function () { box.classList.add("ko"); conclude(false, box); });
+        actions.append(yes, no);
+        box.scrollIntoView({ block: "nearest", behavior: "smooth" });
+        return;
+      }
+      var ok = w.check();
+      var box2 = el("div", { class: "feedback " + (ok ? "ok" : "ko"), tabindex: "-1" },
+        el("strong", { text: ok ? "Bonne réponse" : "À revoir" }),
+        !ok && w.solution ? w.solution() : null,
+        el("p", { text: ex.expl })
+      );
+      fb.append(box2);
+      conclude(ok, box2);
+    });
+
+    var label = S.kind === "today" ? "Révision du jour" : t.label;
+    var titre = S.kind === "today" ? "Questions de tous les thèmes" : t.titre;
+    var themeIdx = item.t;
+    app.append(
+      topbar(label, titre, S.kind === "today" ? null : el("button", { class: "linkbtn", type: "button", onclick: function () { go({ view: "rappel", theme: themeIdx, slide: 0 }); } }, "Revoir le rappel")),
+      el("section", { class: "stage", "aria-labelledby": "q-title" },
+        el("div", { class: "progress" }, fill),
+        el("div", { class: "stage-body" },
+          el("div", { class: "step" },
+            (S.kind === "errors" ? "Reprise des erreurs · " : "") + "Question " + (S.pos + 1) + " sur " + len,
+            "  ", el("span", { class: "type", text: TYPE_LABEL[ex.type] }),
+            S.kind === "today" ? el("span", { class: "from", text: "  " + t.label }) : null,
+            acquired(ex.id) ? el("span", { class: "chip ok small", text: "Acquise" }) : null
+          ),
+          el("h3", { id: "q-title", tabindex: "-1", "data-focus": true, text: ex.type === "vf" ? "« " + ex.q + " »" : ex.q }),
+          w.node,
+          fb,
+          actions
+        )
+      )
+    );
+  }
+
+  function missLabel(ex) {
+    if (ex.scenario) return ex.scenario;
+    if (ex.type === "trous") return ex.texte.split("{}").join("…");
+    return ex.q;
+  }
+
+  function finish() {
+    var ok = S.results.filter(function (r) { return r.ok; }).length;
+    var misses = S.results.filter(function (r) { return !r.ok; }).map(function (r) { return { t: r.t, i: r.i }; });
+    if (S.kind === "theme") {
+      var id = THEMES[S.theme].id;
+      store.best[id] = Math.max(store.best[id] || 0, ok);
+      saveStore();
+    }
+    go({ view: "resultat", kind: S.kind, theme: S.theme, ok: ok, total: S.results.length, misses: misses });
+  }
+
+  // ---------------------------------------------------------------- résultat
+  function viewResultat() {
+    var today_ = S.kind === "today";
+    var t = today_ ? null : THEMES[S.theme];
+    var ratio = S.ok / S.total;
+    var msg = S.ok === S.total
+      ? "Série réussie sans erreur."
+      : ratio >= 0.7
+        ? "Bonne série. Reprenez les questions manquées pour consolider."
+        : "Relisez le rappel, puis refaites la série.";
+    var misses = S.misses, themeIdx = S.theme;
+    var nextTheme = !today_ && S.theme < THEMES.length - 1 ? S.theme + 1 : null;
+
+    app.append(
+      topbar(today_ ? "Révision du jour" : t.label, today_ ? "Questions de tous les thèmes" : t.titre),
+      el("section", { class: "stage", "aria-labelledby": "r-title" },
+        el("div", { class: "progress" }, el("div", { style: "width:100%" })),
+        el("div", { class: "stage-body" },
+          el("div", { class: "step", text: S.kind === "errors" ? "Résultat de la reprise" : "Résultat de la série" }),
+          el("h2", { id: "r-title", tabindex: "-1", "data-focus": true, text: today_ ? "Révision du jour" : t.titre }),
+          el("div", { class: "score", text: S.ok + " / " + S.total }),
+          el("p", { style: "margin:0", text: msg }),
+          S.kind === "theme" ? SuiviEC.bouton({ ex: "cfc-e12-ch17-" + t.id, titre: "Révisions Droit d’auteur · " + t.titre, score: S.ok, sur: S.total }) : null,
+          misses.length ? el("div", null,
+            el("h3", { style: "margin:0 0 6px", text: "Questions à revoir" }),
+            el("ol", { class: "misses" }, misses.map(function (m) { return el("li", { text: missLabel(THEMES[m.t].exercices[m.i]) }); }))
+          ) : null,
+          el("div", { class: "actions" },
+            misses.length ? el("button", { class: "btn accent", type: "button", onclick: function () { startList(misses); } }, "Refaire mes erreurs (" + misses.length + ")") : null,
+            today_
+              ? el("button", { class: "btn", type: "button", onclick: startToday }, "Nouvelle révision du jour")
+              : el("button", { class: "btn", type: "button", onclick: function () { startTheme(themeIdx); } }, "Refaire toute la série"),
+            today_ ? null : el("button", { class: "btn ghost", type: "button", onclick: function () { go({ view: "rappel", theme: themeIdx, slide: 0 }); } }, "Revoir le rappel"),
+            nextTheme !== null ? el("button", { class: "btn ghost", type: "button", onclick: function () { go({ view: "rappel", theme: nextTheme, slide: 0 }); } }, "Thème suivant") : null
+          )
+        )
+      )
+    );
+  }
+
+  render();
+})();
+
+</script>
+</body></html>
+
+</body></html>
+</body></html>

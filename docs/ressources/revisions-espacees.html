@@ -1,0 +1,1224 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<nav id="ec-retour" aria-label="Espace cours"><a href="../#cfc-dco-e12">&larr; Espace cours</a></nav>
+<style>
+#ec-retour{all:initial;display:block;box-sizing:border-box;background:#1F4E78;padding:6px 16px;padding-left:max(16px,env(safe-area-inset-left,0px));font:600 15px/1.3 "Source Sans 3","Segoe UI",Roboto,system-ui,sans-serif}
+#ec-retour a{all:initial;display:inline-flex;align-items:center;min-height:32px;color:#FFFFFF;font:inherit;cursor:pointer}
+#ec-retour a:hover{text-decoration:underline}
+#ec-retour a:focus-visible{outline:2px solid #FFFFFF;outline-offset:2px;border-radius:4px}
+@media (pointer:coarse){#ec-retour a{min-height:44px}}
+@media print{#ec-retour{display:none}}
+</style>
+<script>
+(function(){
+  var nav = document.getElementById("ec-retour"), a = nav.querySelector("a");
+  /* Barre sur toute la largeur, quelle que soit la marge de la page */
+  /* Calcul après chargement des styles de la page, qui peuvent venir après la barre */
+  function ajuster(){
+    try {
+      var b = getComputedStyle(document.body), px = function(v){ return parseFloat(v) || 0; };
+      var haut = px(b.paddingTop) + px(b.marginTop), g = px(b.paddingLeft) + px(b.marginLeft), d = px(b.paddingRight) + px(b.marginRight);
+      if (g > 64 || d > 64) g = d = 0; /* page centrée par ses marges : on laisse la barre dans la colonne */
+      nav.style.margin = (-haut) + "px " + (-d) + "px " + haut + "px " + (-g) + "px";
+    } catch(x){}
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ajuster); else ajuster();
+  addEventListener("load", ajuster); addEventListener("resize", ajuster);
+  a.addEventListener("click", function(e){
+    try {
+      var r = document.referrer;
+      if (r && new URL(r).origin === location.origin && history.length > 1){ e.preventDefault(); history.back(); }
+    } catch(x){}
+  });
+})();
+</script>
+
+<title>Révisions espacées</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Code+Pro:wght@500&display=swap">
+<style>
+/* Mise en page : une colonne étroite façon fiche bristol, une carte par écran ; charte école v1.1 (le bleu agit, l'orange signale). */
+:root{
+  --bg:#F4F7FA; --surface:#FFFFFF; --ink:#14263A; --muted:#55687B; --line:#D7E0EA;
+  --blue:#1F4E78; --blue-ink:#FFFFFF; --blue-soft:#D6E4F0; --orange:#E8601C; --orange-ink:#B34A12;
+  --ok:#1D6B3A; --ok-soft:#E3F1E8; --ko:#B34A12; --ko-soft:#FBEADF; --rule:#9DBBD8;
+  --font:"Source Sans 3",Arial,Helvetica,sans-serif; --mono:"Source Code Pro",Consolas,monospace;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0E1823; --surface:#16222F; --ink:#E6EDF5; --muted:#9DB0C3; --line:#2B3B4D;
+  --blue:#4A86C0; --blue-ink:#FFFFFF; --blue-soft:#1F3A55; --orange:#F07A3A; --orange-ink:#F49A68;
+  --ok:#5CC48A; --ok-soft:#173726; --ko:#F49A68; --ko-soft:#3A2418; --rule:#35587A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E1823; --surface:#16222F; --ink:#E6EDF5; --muted:#9DB0C3; --line:#2B3B4D;
+  --blue:#4A86C0; --blue-ink:#FFFFFF; --blue-soft:#1F3A55; --orange:#F07A3A; --orange-ink:#F49A68;
+  --ok:#5CC48A; --ok-soft:#173726; --ko:#F49A68; --ko-soft:#3A2418; --rule:#35587A; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.45;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 32px}
+.page{max-width:680px;margin:0 auto}
+header.tete{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding-block:18px 14px;border-bottom:1px solid var(--line);margin-bottom:20px}
+.marque{font-weight:700;font-size:20px;letter-spacing:.01em}
+.marque small{display:block;font-weight:400;font-size:14px;color:var(--muted)}
+nav.onglets{display:flex;gap:4px;flex-wrap:wrap}
+nav.onglets button{background:none;border:0;border-radius:8px;padding:8px 12px;font:inherit;font-size:15px;color:var(--muted);cursor:pointer}
+nav.onglets button[aria-current="page"]{background:var(--blue-soft);color:var(--ink);font-weight:600}
+h1{font-size:26px;line-height:1.2;margin:0 0 6px;text-wrap:balance}
+h2{font-size:20px;margin:28px 0 10px;text-wrap:balance}
+h3{font-size:17px;margin:18px 0 8px}
+p{margin:0 0 12px}
+.muted{color:var(--muted)}
+.etiquette{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+button,.btn{font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 18px;border-radius:var(--r);border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:600;user-select:none}
+.btn.principal{background:var(--blue);border-color:var(--blue);color:var(--blue-ink)}
+.btn.large{width:100%;min-height:54px;font-size:18px}
+.btn.petit{min-height:36px;padding:6px 12px;font-size:15px}
+.btn.danger{color:var(--orange-ink);border-color:var(--orange)}
+.btn:disabled{opacity:.45;cursor:default}
+@media (hover:hover){.btn:not(:disabled):hover{border-color:var(--blue)} .btn.principal:not(:disabled):hover{filter:brightness(1.08)} nav.onglets button:hover{color:var(--ink)}}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.rang{display:flex;flex-wrap:wrap;gap:10px}
+.bloc{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.bloc+.bloc{margin-top:14px}
+/* Boîtes de Leitner : cinq tiroirs */
+.boites{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:14px 0 6px}
+.boite{border:1px solid var(--line);border-radius:8px;padding:8px 4px 6px;text-align:center;background:var(--surface);min-width:0}
+.boite b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
+.boite span{font-size:12px;color:var(--muted);display:block;line-height:1.2}
+.boite .jauge{height:4px;border-radius:2px;background:var(--blue-soft);margin-top:6px;overflow:hidden}
+.boite .jauge i{display:block;height:100%;background:var(--blue)}
+.boite.neuve{border-style:dashed}
+.legende{font-size:13px;color:var(--muted)}
+/* Fiche bristol */
+.fiche{background:var(--surface);border:1px solid var(--line);border-radius:6px;box-shadow:0 1px 3px rgba(20,38,58,.08);padding:16px 18px 20px;position:relative}
+.fiche .entete{display:flex;justify-content:space-between;gap:10px;align-items:baseline;border-bottom:2px solid var(--rule);padding-bottom:8px;margin-bottom:14px;font-size:14px;color:var(--muted)}
+.fiche .question{font-size:21px;font-weight:600;line-height:1.3;margin-bottom:16px;text-wrap:pretty}
+.choix{display:grid;gap:10px}
+.choix button{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;min-height:52px;padding:12px 14px;border-radius:var(--r);border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:17px}
+.choix button .cle{font-family:var(--mono);font-size:14px;color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:0 6px;line-height:1.5;flex:none}
+.choix.masses{grid-template-columns:1fr 1fr}
+.choix.masses button:last-child{grid-column:1/-1}
+@media (max-width:460px){.choix.masses{grid-template-columns:1fr}}
+@media (hover:hover){.choix button:not(:disabled):hover{border-color:var(--blue);background:var(--blue-soft)}}
+@media (hover:none){.choix button:not(:disabled):active{background:var(--blue-soft)}}
+.choix button.juste{border-color:var(--ok);background:var(--ok-soft)}
+.choix button.faux{border-color:var(--ko);background:var(--ko-soft)}
+.choix button:disabled{cursor:default}
+.verso{border-top:1px dashed var(--line);margin-top:6px;padding-top:14px;font-size:18px}
+.retour{margin-top:16px;border-radius:var(--r);padding:12px 14px;border-left:4px solid}
+.retour.ok{background:var(--ok-soft);border-color:var(--ok)}
+.retour.ko{background:var(--ko-soft);border-color:var(--ko)}
+.retour strong{display:block;margin-bottom:2px}
+.progres{height:6px;background:var(--blue-soft);border-radius:3px;overflow:hidden;margin:0 0 14px}
+.progres i{display:block;height:100%;background:var(--blue);transition:width .2s}
+@media (prefers-reduced-motion:reduce){.progres i{transition:none}}
+.suite{margin-top:16px;display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+.liste-choix{display:flex;flex-wrap:wrap;gap:8px}
+.liste-choix label{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:var(--r);padding:10px 14px;background:var(--surface);cursor:pointer;min-height:46px}
+.liste-choix input{accent-color:var(--blue);width:18px;height:18px}
+.liste-choix label:has(input:checked){border-color:var(--blue);background:var(--blue-soft)}
+input[type=text],textarea,select{font:inherit;font-size:16px;border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--surface);color:var(--ink);width:100%}
+textarea{min-height:90px;font-family:var(--mono);font-size:14px}
+.champs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:460px){.champs{grid-template-columns:1fr}}
+label.champ{display:grid;gap:4px;font-size:15px;color:var(--muted)}
+.qr{background:#FFFFFF;border-radius:8px;padding:12px;width:min(260px,100%);margin:6px 0 10px}
+.qr svg{display:block;width:100%;height:auto}
+.code{font-family:var(--mono);font-size:13px;word-break:break-all;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;user-select:all}
+.avis{border-left:4px solid var(--orange);background:var(--surface);border-radius:0 var(--r) var(--r) 0;padding:10px 14px;margin:0 0 16px}
+.chiffres{display:flex;gap:24px;flex-wrap:wrap;margin:6px 0 14px}
+.chiffres div b{display:block;font-size:30px;font-variant-numeric:tabular-nums;line-height:1.1}
+.chiffres div span{font-size:14px;color:var(--muted)}
+.table-defile{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tbody tr:nth-child(even){background:color-mix(in srgb,var(--blue-soft) 35%,transparent)}
+.taux{display:inline-flex;align-items:center;gap:8px}
+.barre{width:70px;height:6px;border-radius:3px;background:var(--line);overflow:hidden;display:inline-block}
+.barre i{display:block;height:100%;background:var(--ok)}
+.barre.bas i{background:var(--orange)}
+.notion{margin-top:14px}
+.notion summary{cursor:pointer;display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);font-weight:600;list-style:none}
+.notion summary::-webkit-details-marker{display:none}
+.notion[open] summary{border-radius:var(--r) var(--r) 0 0}
+.notion .table-defile{border-top:0;border-radius:0 0 var(--r) var(--r)}
+.pastille{display:inline-block;font-size:12px;border-radius:999px;padding:1px 8px;border:1px solid var(--line);color:var(--muted);font-weight:600;white-space:nowrap}
+.pastille.alerte{border-color:var(--orange);color:var(--orange-ink)}
+.vide{border:1px dashed var(--line);border-radius:var(--r);padding:18px;color:var(--muted);text-align:center}
+footer.pied{margin-top:36px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;color:var(--muted);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+footer.pied button{background:none;border:0;color:var(--muted);text-decoration:underline;font:inherit;padding:4px 0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+
+<div class="page">
+  <header class="tete">
+    <div class="marque">Révisions espacées<small id="sous-titre">Dix minutes par jour</small></div>
+    <nav class="onglets" id="onglets" aria-label="Rubriques"></nav>
+  </header>
+  <main id="app" aria-live="polite"></main>
+  <footer class="pied">
+    <span>École de commerce Aimée-Stitelmann · aucune donnée envoyée</span>
+    <span><button type="button" id="lien-theme">Thème clair / sombre</button> · <button type="button" id="lien-enseignant">Espace enseignant</button></span>
+  </footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+"use strict";
+// ───────── Réglages ─────────
+// Adresse publique de l'artefact : sert au QR code des résultats (rempli après la première publication).
+const LIEN = "https://klaidi-b.github.io/espace-cours/ressources/revisions-espacees.html";
+const MAX_SEANCE = 20, MAX_NOUVELLES = 8;
+const INTERVALLES = [0, 1, 2, 4, 8, 16]; // jours avant la revue, par boîte
+const CLASSES = ["1re AFP", "2e AFP", "2e CFC", "3e CFC", "MP", "Préqualifiant (DC)", "Autre"];
+const MASSES = ["Actifs circulants", "Actifs immobilisés", "Capitaux étrangers à court terme", "Capitaux étrangers à long terme", "Capitaux propres"];
+const CLE = "revisions-espacees:v1", CLE_ENS = "revisions-espacees:enseignant:v1";
+
+// ───────── Cartes (validées par l'enseignant le 21.11.2026) ─────────
+// Types : qcm (choix[0] = bonne réponse), vf (reponse true/false), classer (masse = index dans MASSES), rv (recto-verso auto-évalué).
+const CHAPITRES = [
+{ id: "bilan", titre: "Le bilan", branche: "Comptabilité", niveau: "CFC 1",
+  source: "Théorie de Compta PME, chapitre « Le bilan »",
+  notions: ["Rôle du bilan", "Actif et passif", "Masses du bilan", "Fortune nette et découvert", "Plan comptable", "Variations du bilan"],
+  cartes: [
+  { id: "b01", n: 0, t: "qcm", q: "Que représente le bilan ?", choix: ["Une photographie du patrimoine de l'entreprise à un jour donné", "Le résumé des charges et des produits de l'année", "La liste des opérations dans l'ordre chronologique", "La liste ordonnée de tous les comptes"], ex: "Le bilan montre le patrimoine à une date précise, par exemple au 31 décembre. Les charges et produits sont au compte de résultat ; la liste des comptes est le plan comptable." },
+  { id: "b02", n: 0, t: "vf", q: "Le total de l'actif est toujours égal au total du passif.", reponse: true, ex: "C'est la règle de base : les fonds utilisés (actif) sont toujours égaux aux fonds reçus (passif)." },
+  { id: "b03", n: 0, t: "qcm", q: "Une raison individuelle doit tenir une comptabilité complète dès un chiffre d'affaires de…", choix: ["500'000 francs", "100'000 francs", "250'000 francs", "1'000'000 francs"], ex: "CO art. 957 : dès 500'000 francs de chiffre d'affaires. En dessous, une comptabilité des recettes et des dépenses suffit." },
+  { id: "b04", n: 0, t: "rv", q: "Que sont les inventaires ?", r: "Le recensement de tout ce que l'entreprise possède et de tout ce qu'elle doit, fait avant de dresser le bilan.", ex: "Comptage de la caisse, relevés de la poste et de la banque, liste des marchandises, factures pas encore encaissées ou payées : chaque élément est rattaché à un compte." },
+  { id: "b05", n: 1, t: "qcm", q: "Que montre l'actif ?", choix: ["Comment les fonds sont utilisés (les emplois)", "D'où viennent les fonds (les sources)", "Les dettes envers des tiers", "Le résultat de l'exercice"], ex: "L'actif, à gauche, montre l'emploi des fonds : argent, créances, marchandises, machines, véhicules." },
+  { id: "b06", n: 1, t: "qcm", q: "Que montre le passif ?", choix: ["D'où viennent les fonds (les sources)", "Comment les fonds sont utilisés (les emplois)", "Les marchandises en stock", "Les charges de l'année"], ex: "Le passif, à droite, montre l'origine des fonds : les dettes envers des tiers et l'apport du propriétaire." },
+  { id: "b07", n: 1, t: "rv", q: "Que sont les capitaux étrangers ?", r: "Les dettes envers des tiers.", ex: "Fournisseurs, banque, hypothèque : ces fonds appartiennent à d'autres que le propriétaire." },
+  { id: "b08", n: 1, t: "rv", q: "Que sont les capitaux propres ?", r: "L'apport du propriétaire et les résultats laissés dans l'entreprise : la fortune nette.", ex: "Ce qui resterait au propriétaire si l'on vendait tous les actifs et payait toutes les dettes." },
+  { id: "b09", n: 2, t: "classer", q: "Caisse", masse: 0, ex: "Liquidités : la caisse est déjà de l'argent. Actifs circulants." },
+  { id: "b10", n: 2, t: "classer", q: "Poste", masse: 0, ex: "Avoir sur le compte postal : des liquidités. Actifs circulants." },
+  { id: "b11", n: 2, t: "classer", q: "Créances clients", masse: 0, ex: "Factures envoyées aux clients, bientôt encaissées : elles se transforment vite en argent. Actifs circulants." },
+  { id: "b12", n: 2, t: "classer", q: "Stock de marchandises", masse: 0, ex: "Marchandises destinées à la vente : elles redeviennent de l'argent rapidement. Actifs circulants." },
+  { id: "b13", n: 2, t: "classer", q: "Véhicules", masse: 1, ex: "Un véhicule sert durablement, plus d'un an. Actifs immobilisés." },
+  { id: "b14", n: 2, t: "classer", q: "Mobilier et installations", masse: 1, ex: "Le mobilier sert durablement, plus d'un an. Actifs immobilisés." },
+  { id: "b15", n: 2, t: "classer", q: "Infrastructure informatique", masse: 1, ex: "Ordinateurs, imprimantes, logiciels : utilisés plusieurs années. Actifs immobilisés." },
+  { id: "b16", n: 2, t: "classer", q: "Dettes fournisseurs", masse: 2, ex: "Factures de fournisseurs à payer dans les douze mois. Capitaux étrangers à court terme." },
+  { id: "b17", n: 2, t: "classer", q: "Banque (n/dette)", masse: 2, ex: "Un découvert bancaire est une dette exigible rapidement. Capitaux étrangers à court terme." },
+  { id: "b18", n: 2, t: "classer", q: "Emprunt bancaire à long terme", masse: 3, ex: "Dette à rembourser dans plus d'un an. Capitaux étrangers à long terme." },
+  { id: "b19", n: 2, t: "classer", q: "Dettes hypothécaires", masse: 3, ex: "L'hypothèque sur un immeuble se rembourse sur plusieurs années. Capitaux étrangers à long terme." },
+  { id: "b20", n: 2, t: "classer", q: "Capital", masse: 4, ex: "Apport du propriétaire. Capitaux propres." },
+  { id: "b21", n: 2, t: "vf", q: "Une dette à rembourser dans plus d'un an fait partie des capitaux étrangers à court terme.", reponse: false, ex: "À plus d'un an, c'est du long terme (emprunt, hypothèque). Le court terme regroupe les dettes à payer dans les douze mois." },
+  { id: "b22", n: 2, t: "qcm", q: "Dans quel ordre range-t-on les actifs ?", choix: ["Du plus liquide au moins liquide", "Du moins liquide au plus liquide", "Du plus grand montant au plus petit", "Dans l'ordre alphabétique"], ex: "On commence par la caisse, la poste et la banque, et on termine par les immobilisations." },
+  { id: "b23", n: 2, t: "qcm", q: "Dans quel ordre range-t-on les dettes ?", choix: ["De la plus exigible à la moins exigible", "De la moins exigible à la plus exigible", "Du plus grand montant au plus petit", "Dans l'ordre alphabétique"], ex: "D'abord ce qu'il faut payer le plus tôt (fournisseurs), ensuite le long terme, puis les capitaux propres." },
+  { id: "b24", n: 3, t: "rv", q: "Comment calcule-t-on les capitaux propres ?", r: "Capitaux propres = actifs − capitaux étrangers.", ex: "Si le résultat est négatif, les dettes dépassent les actifs : c'est un découvert." },
+  { id: "b25", n: 3, t: "qcm", q: "Actifs 84'000.00, capitaux étrangers 61'500.00. Quelle est la situation ?", choix: ["Fortune nette de 22'500.00, au passif", "Découvert de 22'500.00, à l'actif", "Fortune nette de 145'500.00, au passif", "Découvert de 22'500.00, au passif"], ex: "84'000.00 − 61'500.00 = 22'500.00. Positif : fortune nette (capital), au passif." },
+  { id: "b26", n: 3, t: "qcm", q: "Actifs 84'000.00, capitaux étrangers 91'500.00. Quelle est la situation ?", choix: ["Découvert de 7'500.00, à l'actif", "Fortune nette de 7'500.00, au passif", "Découvert de 7'500.00, au passif", "Fortune nette de 175'500.00, au passif"], ex: "84'000.00 − 91'500.00 = −7'500.00. Les dettes dépassent les actifs : découvert, placé à l'actif pour que le bilan reste équilibré." },
+  { id: "b27", n: 3, t: "vf", q: "Avant le bouclement, une perte de l'exercice figure au passif du bilan.", reponse: false, ex: "Un bénéfice figure au passif. Une perte figure du côté de l'actif, sur une ligne séparée." },
+  { id: "b28", n: 4, t: "qcm", q: "Dans le numéro d'un compte, le premier chiffre indique…", choix: ["la classe", "la masse", "le groupe", "le compte"], ex: "1 = classe (Actifs), 10 = masse (Actifs circulants), 100 = groupe (Liquidités), 1000 = compte (Caisse)." },
+  { id: "b29", n: 4, t: "qcm", q: "Que contient la classe 2 du plan comptable ?", choix: ["Les passifs (capitaux étrangers et capitaux propres)", "Les actifs", "Le chiffre d'affaires", "Les charges de personnel"], ex: "Classe 1 : actifs. Classe 2 : passifs. Classe 3 : chiffre d'affaires. Classe 5 : charges de personnel." },
+  { id: "b30", n: 5, t: "qcm", q: "Achat d'un scooter à crédit : quel effet sur le bilan ?", choix: ["Actif + et passif +, le total augmente", "Actif − et passif −, le total diminue", "Actif + et actif −, total inchangé", "Passif + et passif −, total inchangé"], ex: "Le scooter entre à l'actif, la dette envers le vendeur augmente le passif : le total augmente." },
+  { id: "b31", n: 5, t: "qcm", q: "Paiement par la poste de la facture du scooter : quel effet sur le bilan ?", choix: ["Actif − et passif −, le total diminue", "Actif + et passif +, le total augmente", "Actif + et actif −, total inchangé", "Passif + et passif −, total inchangé"], ex: "L'avoir postal diminue (actif −) et la dette disparaît (passif −) : le total diminue." },
+  { id: "b32", n: 5, t: "qcm", q: "Retrait au guichet postal pour alimenter la caisse : quel effet sur le bilan ?", choix: ["Permutation d'actifs, total inchangé", "Permutation de passifs, total inchangé", "Actif + et passif +, le total augmente", "Actif − et passif −, le total diminue"], ex: "La caisse augmente, la poste diminue du même montant : deux actifs changent, le total ne bouge pas." },
+  { id: "b33", n: 5, t: "vf", q: "Une permutation modifie le total du bilan.", reponse: false, ex: "Une permutation change seulement la composition du bilan (deux actifs ou deux passifs) : le total reste le même." }
+  ] },
+{ id: "comptes", titre: "Les comptes, débit et crédit", branche: "Comptabilité", niveau: "CFC 1",
+  source: "Théorie de Compta PME, chapitre « Les comptes et les règles du débit et du crédit »",
+  notions: ["Le compte en T", "Types de comptes", "Règles du débit et du crédit", "Comptes de bilan et de résultat", "Raisonner en trois questions"],
+  cartes: [
+  { id: "c01", n: 0, t: "qcm", q: "Comment s'appelle le côté gauche d'un compte ?", choix: ["Le débit", "Le crédit", "Le solde", "L'actif"], ex: "Le compte se dessine comme un T : à gauche le débit, à droite le crédit." },
+  { id: "c02", n: 0, t: "qcm", q: "Comment s'appelle le côté droit d'un compte ?", choix: ["Le crédit", "Le débit", "Le solde", "Le passif"], ex: "À droite le crédit, à gauche le débit." },
+  { id: "c03", n: 0, t: "rv", q: "Qu'est-ce que le solde d'un compte ?", r: "La différence entre les deux côtés du compte.", ex: "On l'inscrit du côté le plus faible pour que les deux côtés aient le même total." },
+  { id: "c04", n: 0, t: "vf", q: "Le solde s'inscrit du côté le plus faible, pour équilibrer le compte.", reponse: true, ex: "Le solde complète le côté le plus faible : les deux totaux deviennent égaux." },
+  { id: "c05", n: 0, t: "rv", q: "Que signifient SI et SF ?", r: "Solde initial et solde final.", ex: "Selon l'enseignant, on rencontre aussi San (solde à nouveau) et Spb (solde pour bilan)." },
+  { id: "c06", n: 1, t: "type", q: "Caisse", type: 0, ex: "Argent que possède l'entreprise : compte d'actif (classe 1)." },
+  { id: "c07", n: 1, t: "type", q: "Créances clients", type: 0, ex: "Factures envoyées aux clients, que l'entreprise va encaisser : compte d'actif (classe 1)." },
+  { id: "c08", n: 1, t: "type", q: "Dettes fournisseurs", type: 1, ex: "Factures à payer aux fournisseurs : compte de passif (classe 2)." },
+  { id: "c09", n: 1, t: "type", q: "Capital", type: 1, ex: "Apport du propriétaire, une source des fonds : compte de passif (classe 2)." },
+  { id: "c10", n: 1, t: "type", q: "Loyers", type: 2, ex: "Le loyer payé pour les locaux est consommé pendant la période : compte de charge (classe 6)." },
+  { id: "c11", n: 1, t: "type", q: "Salaires", type: 2, ex: "Charges de personnel : compte de charge (classe 5)." },
+  { id: "c12", n: 1, t: "type", q: "Publicité", type: 2, ex: "Autre charge d'exploitation : compte de charge (classe 6)." },
+  { id: "c13", n: 1, t: "type", q: "Ventes de marchandises", type: 3, ex: "Chiffre d'affaires, ce que l'entreprise gagne : compte de produit (classe 3)." },
+  { id: "c14", n: 2, t: "dc", q: "Un compte d'actif augmente au…", cote: 0, ex: "L'actif est à gauche du bilan : un compte d'actif s'ouvre et augmente au débit." },
+  { id: "c15", n: 2, t: "dc", q: "Un compte d'actif diminue au…", cote: 1, ex: "Un actif augmente au débit, il diminue donc au crédit." },
+  { id: "c16", n: 2, t: "dc", q: "Un compte de passif augmente au…", cote: 1, ex: "Le passif est à droite du bilan : un compte de passif s'ouvre et augmente au crédit." },
+  { id: "c17", n: 2, t: "dc", q: "Un compte de passif diminue au…", cote: 0, ex: "Un passif augmente au crédit, il diminue donc au débit." },
+  { id: "c18", n: 2, t: "dc", q: "Une charge augmente au…", cote: 0, ex: "Les charges s'inscrivent au débit (une diminution au crédit est rare)." },
+  { id: "c19", n: 2, t: "dc", q: "Un produit augmente au…", cote: 1, ex: "Les produits s'inscrivent au crédit (une diminution au débit est rare)." },
+  { id: "c20", n: 2, t: "dc", q: "Le solde initial d'un compte d'actif s'inscrit au…", cote: 0, ex: "Un compte d'actif s'ouvre du même côté que l'actif au bilan : au débit." },
+  { id: "c21", n: 2, t: "dc", q: "Le solde initial d'un compte de passif s'inscrit au…", cote: 1, ex: "Un compte de passif s'ouvre du même côté que le passif au bilan : au crédit." },
+  { id: "c22", n: 2, t: "dc", q: "Le solde final d'un compte d'actif s'inscrit au…", cote: 1, ex: "Le débit d'un compte d'actif est le côté le plus fort : le solde final s'inscrit au crédit pour l'équilibrer." },
+  { id: "c23", n: 3, t: "vf", q: "Les comptes de charges et de produits reprennent le solde de l'exercice précédent.", reponse: false, ex: "Ils partent de zéro à chaque exercice : ils mesurent ce qui a été consommé ou gagné pendant la période. Seuls les comptes de bilan reprennent un solde." },
+  { id: "c24", n: 3, t: "qcm", q: "Où va le solde final des comptes d'actif et de passif ?", choix: ["Au bilan final, qui sert de bilan d'ouverture à l'exercice suivant", "Au compte de résultat", "Au journal", "Nulle part, il est effacé"], ex: "Le solde final est reporté au bilan final ; ce bilan ouvre l'exercice suivant." },
+  { id: "c25", n: 3, t: "vf", q: "Chaque opération touche au moins deux comptes, et le montant au débit est égal au montant au crédit.", reponse: true, ex: "C'est le principe de la partie double : débit = crédit." },
+  { id: "c26", n: 4, t: "rv", q: "Quelles sont les trois questions à se poser pour une opération ?", r: "Quels comptes sont touchés ? De quel type est chaque compte ? Chaque compte augmente-t-il ou diminue-t-il ?", ex: "Le type du compte dit de quel côté il augmente ; l'augmentation s'inscrit du côté +, la diminution du côté −." },
+  { id: "c27", n: 4, t: "qcm", q: "Achat d'un scooter de 5'000.00, payable à 30 jours : quel compte est débité ?", choix: ["Véhicules", "Autres dettes", "Caisse", "Dettes fournisseurs"], ex: "Le scooter entre dans le compte Véhicules (actif), qui augmente : débit." },
+  { id: "c28", n: 4, t: "qcm", q: "Même opération (scooter de 5'000.00, payable à 30 jours) : quel compte est crédité ?", choix: ["Autres dettes", "Véhicules", "Banque (n/avoir)", "Capital"], ex: "Rien n'est encore payé : la dette augmente (passif), crédit. Ce n'est pas une facture de marchandises, d'où Autres dettes et non Dettes fournisseurs." },
+  { id: "c29", n: 4, t: "qcm", q: "Dans l'achat du scooter à crédit, le compte Véhicules…", choix: ["augmente, il est donc débité", "augmente, il est donc crédité", "diminue, il est donc crédité", "diminue, il est donc débité"], ex: "Véhicules est un actif ; il augmente, donc il est débité de 5'000.00." }
+  ] },
+{ id: "journal", titre: "Le journal et les écritures", branche: "Comptabilité", niveau: "CFC 1",
+  source: "Théorie de Compta PME, chapitre « Le journal et les écritures »",
+  notions: ["Le journal et le grand livre", "Écritures simples", "Écriture composée", "Facture comptabilisée ou non", "Corriger par extourne"],
+  cartes: [
+  { id: "j01", n: 0, t: "qcm", q: "Dans quel ordre le journal enregistre-t-il les opérations ?", choix: ["Dans l'ordre chronologique", "Compte par compte", "Du plus grand montant au plus petit", "Dans l'ordre alphabétique"], ex: "Le journal suit l'ordre du temps ; c'est le grand livre qui classe les montants par compte." },
+  { id: "j02", n: 0, t: "rv", q: "Que contient une écriture au journal ?", r: "La date, le numéro de pièce, un libellé court, le compte débité, le compte crédité et le montant.", ex: "Le numéro de pièce relie l'écriture à son justificatif (facture, quittance, relevé)." },
+  { id: "j03", n: 0, t: "qcm", q: "Journal et grand livre : quelle est la différence ?", choix: ["Le journal suit l'ordre du temps, le grand livre classe les mêmes montants par compte", "Le grand livre suit l'ordre du temps, le journal classe par compte", "Le grand livre ne contient que les charges et les produits", "Le journal ne contient que les comptes du bilan"], ex: "Les mêmes montants, rangés deux fois : par date dans le journal, par compte dans le grand livre." },
+  { id: "j04", n: 0, t: "vf", q: "Chaque écriture du journal est reportée dans les comptes qu'elle touche, au grand livre.", reponse: true, ex: "On la reporte au débit ou au crédit de chaque compte, avec sa date ou son numéro de pièce." },
+  { id: "j05", n: 1, t: "qcm", q: "Le propriétaire verse de la caisse 2'000.00 sur le compte bancaire.", choix: ["Débit Banque (n/avoir) / Crédit Caisse", "Débit Caisse / Crédit Banque (n/avoir)", "Débit Banque (n/avoir) / Crédit Capital", "Débit Capital / Crédit Caisse"], ex: "La banque (actif) augmente : débit. La caisse (actif) diminue : crédit. Le capital n'est pas touché." },
+  { id: "j06", n: 1, t: "qcm", q: "Achat de marchandises à crédit, 3'500.00.", choix: ["Débit Achats de marchandises / Crédit Dettes fournisseurs", "Débit Dettes fournisseurs / Crédit Achats de marchandises", "Débit Stock de marchandises / Crédit Dettes fournisseurs", "Débit Achats de marchandises / Crédit Caisse"], ex: "L'achat (charge) s'inscrit au débit ; la dette envers le fournisseur (passif) augmente : crédit." },
+  { id: "j07", n: 1, t: "qcm", q: "Vente de marchandises au comptant, 900.00.", choix: ["Débit Caisse / Crédit Ventes de marchandises", "Débit Ventes de marchandises / Crédit Caisse", "Débit Créances clients / Crédit Ventes de marchandises", "Débit Caisse / Crédit Stock de marchandises"], ex: "Au comptant : la caisse (actif) augmente, débit. La vente (produit) s'inscrit au crédit. À crédit, ce serait Créances clients." },
+  { id: "j08", n: 1, t: "qcm", q: "Paiement du loyer par la banque, 1'400.00.", choix: ["Débit Loyers / Crédit Banque (n/avoir)", "Débit Banque (n/avoir) / Crédit Loyers", "Débit Loyers / Crédit Caisse", "Débit Autres dettes / Crédit Banque (n/avoir)"], ex: "Le loyer (charge) s'inscrit au débit ; la banque (actif) diminue : crédit." },
+  { id: "j09", n: 1, t: "dc", q: "Achat de marchandises à crédit : Dettes fournisseurs s'inscrit au…", cote: 1, ex: "La dette (passif) augmente : crédit." },
+  { id: "j10", n: 1, t: "dc", q: "Vente de marchandises au comptant : Caisse s'inscrit au…", cote: 0, ex: "La caisse (actif) augmente : débit." },
+  { id: "j11", n: 2, t: "rv", q: "Qu'est-ce qu'une écriture composée ?", r: "Une écriture à plusieurs lignes au débit et/ou au crédit, quand l'opération touche plus de deux comptes. Total des débits = total des crédits.", ex: "Exemple : un achat payé en partie par la banque et en partie à crédit." },
+  { id: "j12", n: 2, t: "vf", q: "Dans une écriture composée, le total des débits peut différer du total des crédits.", reponse: false, ex: "Comme toute écriture, elle doit être équilibrée : total des débits = total des crédits." },
+  { id: "j13", n: 2, t: "qcm", q: "Achat d'une machine de 8'000.00 : 3'000.00 payés par la banque, le solde à crédit. Quel montant s'inscrit au débit de Machines et appareils ?", choix: ["8'000.00", "3'000.00", "5'000.00", "11'000.00"], ex: "La machine entre pour son prix total, 8'000.00. Au crédit : banque 3'000.00 et dette 5'000.00, soit aussi 8'000.00." },
+  { id: "j14", n: 2, t: "qcm", q: "Achat d'un véhicule de 32'000.00 : l'ancien est repris pour 12'000.00, le solde payé par la banque. Combien la banque est-elle créditée ?", choix: ["20'000.00", "32'000.00", "12'000.00", "44'000.00"], ex: "32'000.00 − 12'000.00 de reprise = 20'000.00 payés par la banque." },
+  { id: "j15", n: 2, t: "qcm", q: "Même opération (véhicule de 32'000.00, ancien repris 12'000.00) : où apparaît le compte Véhicules ?", choix: ["Au débit 32'000.00 et au crédit 12'000.00", "Au débit 20'000.00 seulement", "Au débit 32'000.00 seulement", "Au crédit 32'000.00"], ex: "Le nouveau véhicule entre (débit 32'000.00), l'ancien sort (crédit 12'000.00)." },
+  { id: "j16", n: 2, t: "qcm", q: "Paiement par la poste de 7'000.00 : solde d'une facture du garage 2'000.00 et remboursement partiel de l'emprunt 5'000.00. Quel compte est crédité ?", choix: ["Poste (CP), 7'000.00", "Autres dettes, 2'000.00", "Emprunt bancaire à long terme, 5'000.00", "Banque (n/avoir), 7'000.00"], ex: "L'argent sort de la poste : crédit 7'000.00. Les deux dettes diminuent : débit Autres dettes 2'000.00 et Emprunt bancaire à long terme 5'000.00." },
+  { id: "j17", n: 3, t: "qcm", q: "Facture reçue pour une imprimante, 550.00, comptabilisée à réception.", choix: ["Débit Infrastructure informatique / Crédit Autres dettes", "Débit Autres dettes / Crédit Infrastructure informatique", "Débit Infrastructure informatique / Crédit Banque (n/avoir)", "Débit Frais d'administration / Crédit Autres dettes"], ex: "L'imprimante (actif) augmente : débit. Pas encore payée : la dette augmente, crédit Autres dettes." },
+  { id: "j18", n: 3, t: "qcm", q: "Paiement par la banque de la facture de l'imprimante (550.00, déjà comptabilisée).", choix: ["Débit Autres dettes / Crédit Banque (n/avoir)", "Débit Infrastructure informatique / Crédit Banque (n/avoir)", "Débit Banque (n/avoir) / Crédit Autres dettes", "Débit Infrastructure informatique / Crédit Autres dettes"], ex: "La facture était comptabilisée : le paiement solde la dette (débit Autres dettes) et la banque diminue (crédit)." },
+  { id: "j19", n: 3, t: "qcm", q: "Imprimante de 550.00 payée par la banque, la facture n'ayant pas été comptabilisée.", choix: ["Débit Infrastructure informatique / Crédit Banque (n/avoir)", "Débit Autres dettes / Crédit Banque (n/avoir)", "Débit Infrastructure informatique / Crédit Autres dettes", "Débit Banque (n/avoir) / Crédit Infrastructure informatique"], ex: "Sans dette enregistrée, on passe directement l'achat contre le moyen de paiement." },
+  { id: "j20", n: 3, t: "rv", q: "La facture était comptabilisée : que fait le paiement ?", r: "Il solde la dette (ou la créance) déjà enregistrée.", ex: "Si la facture n'était pas comptabilisée, on passe l'achat ou la vente directement contre le moyen de paiement." },
+  { id: "j21", n: 4, t: "rv", q: "Qu'est-ce qu'une extourne ?", r: "La même écriture, débit et crédit inversés, sous le même numéro de pièce : elle annule l'écriture fausse.", ex: "On passe ensuite l'écriture juste. Le journal garde la trace de la correction." },
+  { id: "j22", n: 4, t: "vf", q: "On peut effacer une écriture validée du journal.", reponse: false, ex: "Une écriture validée ne s'efface pas : on l'extourne, puis on passe l'écriture juste." },
+  { id: "j23", n: 4, t: "qcm", q: "Le loyer de 1'400.00 a été passé par erreur Débit Publicité / Crédit Banque (n/avoir). Quelle est l'extourne ?", choix: ["Débit Banque (n/avoir) / Crédit Publicité", "Débit Loyers / Crédit Banque (n/avoir)", "Débit Publicité / Crédit Banque (n/avoir)", "Débit Banque (n/avoir) / Crédit Loyers"], ex: "L'extourne reprend l'écriture fausse en inversant débit et crédit : elle l'annule." },
+  { id: "j24", n: 4, t: "qcm", q: "Loyer passé par erreur en Publicité, puis extourné : quelle écriture passe-t-on ensuite ?", choix: ["Débit Loyers / Crédit Banque (n/avoir)", "Débit Publicité / Crédit Banque (n/avoir)", "Débit Banque (n/avoir) / Crédit Loyers", "Débit Loyers / Crédit Publicité"], ex: "Après l'extourne, on passe l'écriture juste : Loyers au débit, Banque (n/avoir) au crédit." },
+  { id: "j25", n: 4, t: "qcm", q: "Quel numéro de pièce porte l'extourne ?", choix: ["Le même que l'écriture fausse", "Le numéro suivant", "Aucun numéro", "Le numéro de l'écriture juste"], ex: "L'extourne garde le numéro de pièce de l'écriture qu'elle annule." }
+  ] },
+{ id: "resultat", titre: "Compte de résultat, compte privé et bouclement", branche: "Comptabilité", niveau: "CFC 1",
+  source: "Théorie de Compta PME, chapitre « Compte de résultat, compte privé et bouclement »",
+  notions: ["Le compte de résultat", "Choisir le compte de produit", "Effet sur le résultat et sur le bilan", "Le compte privé", "Le bouclement (B1 et B2)"],
+  cartes: [
+  { id: "r01", n: 0, t: "qcm", q: "Que compare le compte de résultat ?", choix: ["Les charges et les produits de l'exercice", "Les actifs et les passifs", "Les débits et les crédits du journal", "Les entrées et les sorties de la caisse"], ex: "Il oppose les charges (consommations de l'exercice) aux produits (ventes, prestations). Les actifs et passifs sont au bilan." },
+  { id: "r02", n: 0, t: "vf", q: "Si les produits dépassent les charges, l'entreprise réalise un bénéfice.", reponse: true, ex: "Produits > charges : bénéfice. Charges > produits : perte." },
+  { id: "r03", n: 0, t: "qcm", q: "Dans le compte de résultat en forme de compte, où s'inscrit le bénéfice ?", choix: ["Du côté des charges, pour équilibrer les totaux", "Du côté des produits", "Au bilan seulement", "Il n'y figure pas"], ex: "Les deux côtés ont toujours le même total : le bénéfice complète le côté des charges, le plus faible." },
+  { id: "r04", n: 0, t: "qcm", q: "Dans le compte de résultat en forme de compte, où s'inscrit une perte ?", choix: ["Du côté des produits, pour équilibrer les totaux", "Du côté des charges", "Au passif du bilan seulement", "Elle n'y figure pas"], ex: "En cas de perte, les produits sont le côté le plus faible : la perte s'y inscrit pour équilibrer." },
+  { id: "r05", n: 0, t: "vf", q: "Le bénéfice du compte de résultat est le même que la différence qui apparaît au bilan.", reponse: true, ex: "Le compte de résultat explique comment s'est formé le bénéfice ; le bilan le montre dans les capitaux propres. C'est le même montant." },
+  { id: "r06", n: 0, t: "rv", q: "Comment appelle-t-on les comptes de charges et de produits ?", r: "Les comptes de gestion.", ex: "Une charge augmente au débit, un produit au crédit." },
+  { id: "r07", n: 1, t: "qcm", q: "Un magasin vend des marchandises : quel compte de produit ?", choix: ["Ventes de marchandises", "Honoraires", "Produits des travaux", "Autres produits"], ex: "Magasin ou grossiste : Ventes de marchandises." },
+  { id: "r08", n: 1, t: "qcm", q: "Une fiduciaire facture un conseil : quel compte de produit ?", choix: ["Honoraires", "Ventes de marchandises", "Produits des travaux", "Produits des courses"], ex: "Conseil (fiduciaire, avocat, médecin) : Honoraires." },
+  { id: "r09", n: 1, t: "qcm", q: "Un garage facture une réparation : quel compte de produit ?", choix: ["Produits des travaux", "Honoraires", "Ventes de marchandises", "Autres produits"], ex: "Entretien, réparation, installation (garage, électricien) : Produits des travaux." },
+  { id: "r10", n: 1, t: "qcm", q: "Un taxi encaisse une course : quel compte de produit ?", choix: ["Produits des courses", "Produits des travaux", "Ventes de marchandises", "Honoraires"], ex: "Transport de personnes ou de biens : Produits des courses." },
+  { id: "r11", n: 2, t: "qcm", q: "Achat de marchandises payé en espèces : quel effet ?", choix: ["Le bénéfice diminue, l'actif diminue", "Le bénéfice augmente, l'actif augmente", "Aucun effet sur le résultat, l'actif diminue", "Le bénéfice diminue, le passif augmente"], ex: "L'achat est une charge (bénéfice −) et la caisse diminue (actif −)." },
+  { id: "r12", n: 2, t: "qcm", q: "Vente de marchandises à crédit : quel effet ?", choix: ["Le bénéfice augmente, l'actif augmente", "Le bénéfice diminue, l'actif diminue", "Aucun effet sur le résultat, l'actif augmente", "Le bénéfice augmente, le passif augmente"], ex: "La vente est un produit (bénéfice +) et la créance client augmente (actif +)." },
+  { id: "r13", n: 2, t: "qcm", q: "Paiement d'une facture de fournisseur déjà comptabilisée : quel effet ?", choix: ["Aucun effet sur le résultat, l'actif et le passif diminuent", "Le bénéfice diminue, l'actif diminue", "Le bénéfice diminue, le passif diminue", "Le bénéfice augmente, le passif diminue"], ex: "Seuls des comptes du bilan sont touchés : la dette disparaît (passif −) et l'argent sort (actif −). La charge avait été passée à la réception de la facture." },
+  { id: "r14", n: 2, t: "qcm", q: "Intérêts reçus sur le compte bancaire : quel effet ?", choix: ["Le bénéfice augmente, l'actif augmente", "Aucun effet sur le résultat, l'actif augmente", "Le bénéfice diminue, l'actif augmente", "Le bénéfice augmente, le passif augmente"], ex: "Les intérêts reçus sont un produit (bénéfice +) et la banque augmente (actif +)." },
+  { id: "r15", n: 2, t: "vf", q: "Une opération qui ne touche que des comptes du bilan n'a aucun effet sur le résultat.", reponse: true, ex: "Le résultat ne change que par les charges et les produits." },
+  { id: "r16", n: 2, t: "vf", q: "Une charge augmente le bénéfice.", reponse: false, ex: "Une charge diminue le bénéfice, un produit l'augmente." },
+  { id: "r17", n: 3, t: "rv", q: "À quoi sert le compte Privé ?", r: "À enregistrer ce que le propriétaire prélève (argent ou biens) pour ses besoins personnels.", ex: "Les prélèvements s'inscrivent au débit du compte Privé ; son solde est viré au capital en fin d'exercice." },
+  { id: "r18", n: 3, t: "type", q: "Privé", type: 1, ex: "Compte de capitaux propres de la raison individuelle : classe 2, passif." },
+  { id: "r19", n: 3, t: "qcm", q: "Le propriétaire prélève 500.00 en espèces pour ses besoins privés.", choix: ["Débit Privé / Crédit Caisse", "Débit Caisse / Crédit Privé", "Débit Salaires / Crédit Caisse", "Débit Capital / Crédit Caisse"], ex: "Le prélèvement s'inscrit au débit du compte Privé ; la caisse diminue : crédit." },
+  { id: "r20", n: 3, t: "vf", q: "Le propriétaire d'une raison individuelle reçoit un salaire de son entreprise, comptabilisé en Salaires.", reponse: false, ex: "Il ne reçoit pas de salaire : il prélève pour ses besoins, au débit du compte Privé." },
+  { id: "r21", n: 4, t: "qcm", q: "B1 : bénéfice de l'exercice 9'000.00.", choix: ["Débit Compte de résultat / Crédit Privé", "Débit Privé / Crédit Compte de résultat", "Débit Compte de résultat / Crédit Capital", "Débit Capital / Crédit Compte de résultat"], ex: "Le bénéfice est viré au compte privé, à son crédit : il appartient au propriétaire." },
+  { id: "r22", n: 4, t: "qcm", q: "Bénéfice 9'000.00, prélèvements privés 6'000.00 : quelle est l'écriture B2 ?", choix: ["Débit Privé / Crédit Capital, 3'000.00", "Débit Capital / Crédit Privé, 3'000.00", "Débit Privé / Crédit Capital, 15'000.00", "Débit Privé / Crédit Capital, 9'000.00"], ex: "Solde du privé : 9'000.00 au crédit − 6'000.00 au débit = 3'000.00 créditeur, viré au capital, qui augmente." },
+  { id: "r23", n: 4, t: "qcm", q: "B1 en cas de perte.", choix: ["Débit Privé / Crédit Compte de résultat", "Débit Compte de résultat / Crédit Privé", "Débit Capital / Crédit Compte de résultat", "Débit Compte de résultat / Crédit Capital"], ex: "Une perte est virée au débit du compte privé : elle a coûté au propriétaire." },
+  { id: "r24", n: 4, t: "dc", q: "Les prélèvements dépassent le bénéfice : le compte privé a un solde débiteur. Dans B2, le capital s'inscrit au…", cote: 0, ex: "B2 devient Débit Capital / Crédit Privé : le capital diminue." },
+  { id: "r25", n: 4, t: "rv", q: "Que représente le solde du compte privé viré au capital ?", r: "La variation de la fortune nette de l'exercice.", ex: "Le compte privé réunit ce que l'exercice a rapporté (bénéfice) ou coûté (perte, prélèvements) au propriétaire." }
+  ] },
+{ id: "marchandises", titre: "Marchandises et stock", branche: "Comptabilité", niveau: "CFC 1",
+  source: "Théorie de Compta PME, chapitre « Marchandises et stock »",
+  notions: ["Les comptes de marchandises", "Rabais, remises et escomptes", "Frais d'achat, frais de vente et prélèvements", "Variation du stock", "CAN, PRAMA, PRAMV et marge brute"],
+  cartes: [
+  { id: "m01", n: 0, t: "qcm", q: "Qu'est-ce qui distingue une entreprise commerciale ?", choix: ["Elle achète des marchandises et les revend sans les transformer", "Elle transforme des matières en produits finis", "Elle ne vend que des prestations", "Elle n'a pas de stock"], ex: "Librairie, magasin de sport : on achète et on revend. Ce qui distingue le commerce, c'est le stock de marchandises." },
+  { id: "m02", n: 0, t: "type", q: "Stock de marchandises", type: 0, ex: "Marchandises en réserve à l'inventaire : actif (classe 1)." },
+  { id: "m03", n: 0, t: "type", q: "Achats de marchandises", type: 2, ex: "Charge de marchandises (classe 4) : achats au débit, retours aux fournisseurs au crédit." },
+  { id: "m04", n: 0, t: "type", q: "Ventes de marchandises", type: 3, ex: "Produit (classe 3) : ventes au crédit, retours des clients au débit." },
+  { id: "m05", n: 0, t: "type", q: "Variation de stocks", type: 2, ex: "Compte de charge (classe 4) : diminution du stock au débit, augmentation au crédit." },
+  { id: "m06", n: 0, t: "vf", q: "Pendant l'exercice, on ne touche pas au compte Stock de marchandises.", reponse: true, ex: "Il garde la valeur du dernier inventaire jusqu'à la clôture ; les achats vont en Achats de marchandises." },
+  { id: "m07", n: 0, t: "qcm", q: "Achat de marchandises à crédit, 6'000.00.", choix: ["Débit Achats de marchandises / Crédit Dettes fournisseurs", "Débit Stock de marchandises / Crédit Dettes fournisseurs", "Débit Dettes fournisseurs / Crédit Achats de marchandises", "Débit Achats de marchandises / Crédit Autres dettes"], ex: "Les achats vont en charge (Achats de marchandises), pas au stock ; la dette envers le fournisseur de marchandises va en Dettes fournisseurs." },
+  { id: "m08", n: 0, t: "qcm", q: "Retour de marchandises défectueuses au fournisseur, 700.00 (facture comptabilisée).", choix: ["Débit Dettes fournisseurs / Crédit Achats de marchandises", "Débit Achats de marchandises / Crédit Dettes fournisseurs", "Débit Dettes fournisseurs / Crédit Stock de marchandises", "Débit Dettes fournisseurs / Crédit Déductions obtenues"], ex: "Le retour annule une partie de l'achat (crédit Achats de marchandises) et diminue la dette (débit)." },
+  { id: "m09", n: 0, t: "qcm", q: "Un client retourne des marchandises, 800.00 (facture comptabilisée).", choix: ["Débit Ventes de marchandises / Crédit Créances clients", "Débit Créances clients / Crédit Ventes de marchandises", "Débit Stock de marchandises / Crédit Créances clients", "Débit Déductions accordées / Crédit Créances clients"], ex: "Le retour annule une partie de la vente (débit Ventes de marchandises) et diminue la créance (crédit)." },
+  { id: "m10", n: 0, t: "rv", q: "Qu'est-ce que le CAB ?", r: "Le chiffre d'affaires brut : le solde du compte Ventes de marchandises.", ex: "Le CAN, chiffre d'affaires net, s'obtient en ajoutant les prestations propres et en déduisant notamment les déductions accordées et les frais de ventes." },
+  { id: "m11", n: 1, t: "qcm", q: "Réduction pour un défaut de la marchandise, des soldes ou une liquidation : comment s'appelle-t-elle ?", choix: ["Rabais", "Remise", "Escompte", "Retour"], ex: "Rabais : défaut, soldes, liquidation. Remise : quantité ou client privilégié. Escompte : paiement rapide." },
+  { id: "m12", n: 1, t: "qcm", q: "Réduction pour une grande quantité ou un client privilégié : comment s'appelle-t-elle ?", choix: ["Remise", "Rabais", "Escompte", "Prestation propre"], ex: "Remise : quantité ou client privilégié (revendeur)." },
+  { id: "m13", n: 1, t: "qcm", q: "Réduction pour un paiement rapide : comment s'appelle-t-elle ?", choix: ["Escompte", "Rabais", "Remise", "Frais de ventes"], ex: "Escompte : par exemple 2 % à 10 jours, net à 30 jours." },
+  { id: "m14", n: 1, t: "qcm", q: "Rabais de 150.00 accordé à un client sur une facture comptabilisée.", choix: ["Débit Déductions accordées / Crédit Créances clients", "Débit Créances clients / Crédit Déductions accordées", "Débit Déductions obtenues / Crédit Créances clients", "Débit Ventes de marchandises / Crédit Déductions accordées"], ex: "Les déductions accordées aux clients vont au débit de Déductions accordées ; la créance diminue (crédit)." },
+  { id: "m15", n: 1, t: "qcm", q: "Un client paie par la poste une facture de 2'000.00 en déduisant 2 % d'escompte. Combien s'inscrit au débit de Poste (CP) ?", choix: ["1'960.00", "2'000.00", "40.00", "2'040.00"], ex: "Escompte : 2 % de 2'000.00 = 40.00, au débit de Déductions accordées. La poste reçoit 1'960.00 ; Créances clients est crédité de 2'000.00." },
+  { id: "m16", n: 1, t: "qcm", q: "Nous payons par la poste une facture de marchandises de 3'000.00 avec 2 % d'escompte. Quel compte est crédité de 60.00 ?", choix: ["Déductions obtenues", "Déductions accordées", "Achats de marchandises", "Poste (CP)"], ex: "Débit Dettes fournisseurs 3'000.00 ; crédit Poste (CP) 2'940.00 et Déductions obtenues 60.00." },
+  { id: "m17", n: 1, t: "qcm", q: "Remise de 300.00 obtenue après coup du fournisseur (facture comptabilisée).", choix: ["Débit Dettes fournisseurs / Crédit Déductions obtenues", "Débit Déductions obtenues / Crédit Dettes fournisseurs", "Débit Dettes fournisseurs / Crédit Déductions accordées", "Débit Achats de marchandises / Crédit Dettes fournisseurs"], ex: "Les déductions obtenues des fournisseurs vont au crédit de Déductions obtenues ; la dette diminue (débit)." },
+  { id: "m18", n: 1, t: "vf", q: "Les déductions accordées aux clients diminuent le chiffre d'affaires.", reponse: true, ex: "Déductions accordées diminuent le chiffre d'affaires ; déductions obtenues diminuent le coût des achats." },
+  { id: "m19", n: 2, t: "qcm", q: "Droits de douane sur des marchandises importées, payés en espèces, 120.00.", choix: ["Débit Frais d'achats / Crédit Caisse", "Débit Frais de ventes / Crédit Caisse", "Débit Caisse / Crédit Frais d'achats", "Débit Frais d'administration / Crédit Caisse"], ex: "Douane, transport et assurance des marchandises achetées sont des frais d'achats." },
+  { id: "m20", n: 2, t: "qcm", q: "Frais de livraison des marchandises vendues, payés par la banque, 480.00.", choix: ["Débit Frais de ventes / Crédit Banque (n/avoir)", "Débit Frais d'achats / Crédit Banque (n/avoir)", "Débit Banque (n/avoir) / Crédit Frais de ventes", "Débit Frais de véhicules / Crédit Banque (n/avoir)"], ex: "Expédition et emballage des marchandises vendues, à la charge de l'entreprise : Frais de ventes, au débit." },
+  { id: "m21", n: 2, t: "qcm", q: "Le propriétaire prend des marchandises pour 300.00 pour son usage personnel.", choix: ["Débit Privé / Crédit Prestations propres", "Débit Privé / Crédit Ventes de marchandises", "Débit Privé / Crédit Stock de marchandises", "Débit Prestations propres / Crédit Privé"], ex: "Prélèvement au débit du compte privé, au crédit de Prestations propres." },
+  { id: "m22", n: 2, t: "vf", q: "Les frais d'achats augmentent le coût des marchandises.", reponse: true, ex: "Les frais d'achats s'ajoutent au coût des marchandises ; les frais de ventes, eux, diminuent le chiffre d'affaires." },
+  { id: "m23", n: 3, t: "qcm", q: "Augmentation du stock de 1'200.00 à la clôture.", choix: ["Débit Stock de marchandises / Crédit Variation de stocks", "Débit Variation de stocks / Crédit Stock de marchandises", "Débit Stock de marchandises / Crédit Achats de marchandises", "Débit Achats de marchandises / Crédit Stock de marchandises"], ex: "Le stock (actif) augmente : débit. Une partie des achats n'a pas été vendue : la charge diminue, crédit Variation de stocks." },
+  { id: "m24", n: 3, t: "qcm", q: "Diminution du stock de 800.00 à la clôture.", choix: ["Débit Variation de stocks / Crédit Stock de marchandises", "Débit Stock de marchandises / Crédit Variation de stocks", "Débit Achats de marchandises / Crédit Stock de marchandises", "Débit Stock de marchandises / Crédit Achats de marchandises"], ex: "On a vendu plus que ce qu'on a acheté : charge supplémentaire au débit de Variation de stocks ; le stock diminue (crédit)." },
+  { id: "m25", n: 3, t: "rv", q: "Qu'est-ce que la variation de stock ?", r: "La différence entre le stock final (inventaire de clôture) et le stock initial.", ex: "Elle corrige la charge de marchandises de l'exercice." },
+  { id: "m26", n: 3, t: "vf", q: "Avec l'inventaire intermittent, le stock du bilan n'est juste qu'après l'écriture de variation de stock.", reponse: true, ex: "Le stock n'est corrigé qu'une fois par an, après l'inventaire physique. Avec l'inventaire permanent, il est connu à tout moment." },
+  { id: "m27", n: 4, t: "rv", q: "Comment calcule-t-on le PRAMA ?", r: "Achats + frais d'achats − déductions obtenues.", ex: "PRAMA : prix de revient d'achat des marchandises achetées." },
+  { id: "m28", n: 4, t: "rv", q: "Comment calcule-t-on le CAN ?", r: "Ventes + prestations propres − déductions accordées − frais de ventes − pertes sur créances.", ex: "CAN : chiffre d'affaires net. Exemple : 80'000 + 600 − 2'500 − 1'200 − 400 = 76'500.00." },
+  { id: "m29", n: 4, t: "qcm", q: "PRAMA 49'700.00, le stock augmente de 2'500.00. Quel est le PRAMV ?", choix: ["47'200.00", "52'200.00", "49'700.00", "2'500.00"], ex: "PRAMV = PRAMA − augmentation de stock = 49'700.00 − 2'500.00 = 47'200.00 (ou + une diminution)." },
+  { id: "m30", n: 4, t: "qcm", q: "CAN 76'500.00, PRAMV 47'200.00. Quelle est la marge brute ?", choix: ["29'300.00", "26'800.00", "123'700.00", "47'200.00"], ex: "Marge brute = CAN − PRAMV = 76'500.00 − 47'200.00 = 29'300.00. 26'800.00 serait CAN − PRAMA : il faut le PRAMV." },
+  { id: "m31", n: 4, t: "qcm", q: "Comment calcule-t-on le taux de marge brute ?", choix: ["Marge brute ÷ CAN × 100", "Marge brute ÷ PRAMV × 100", "CAN ÷ marge brute × 100", "Bénéfice net ÷ CAN × 100"], ex: "Exemple : 29'300 ÷ 76'500 × 100 = 38,3 %." },
+  { id: "m32", n: 4, t: "vf", q: "La marge brute doit couvrir toutes les autres charges d'exploitation, sinon l'entreprise subit une perte.", reponse: true, ex: "Au 2e degré du compte de résultat, la marge brute fait face aux salaires, loyers, publicité… et dégage le bénéfice net ou la perte nette." }
+  ] },
+{ id: "dco16donnees", titre: "Ch. 16, la protection des données", branche: "DCO E1-E2", niveau: "2e CFC",
+  source: "Théorie du chapitre 16, protection des données (CA1_Ch16_Theorie_Protection_donnees_PROF_v1)",
+  notions: ["La loi et son vocabulaire", "Les trois niveaux de données", "Les six principes", "Les droits de la personne concernée"],
+  listes: {
+    niveaux: ["Donnée non personnelle", "Donnée personnelle", "Donnée sensible"],
+    principes: ["Licéité et bonne foi", "Finalité", "Proportionnalité", "Transparence", "Exactitude", "Sécurité"],
+    droits: ["Information", "Accès", "Rectification", "Opposition", "Effacement"]
+  },
+  cartes: [
+  { id: "d01", n: 0, t: "qcm", q: "Que protège la loi sur la protection des données ?", choix: ["La personne qui se trouve derrière les données, sa vie privée et sa personnalité", "Les données pour elles-mêmes", "Les ordinateurs de l'entreprise", "Les secrets commerciaux"], ex: "La loi ne protège pas les données pour elles-mêmes, mais la personne qui se trouve derrière." },
+  { id: "d02", n: 0, t: "qcm", q: "Depuis quand la loi fédérale sur la protection des données révisée est-elle en vigueur ?", choix: ["Le 1er septembre 2023", "Le 1er janvier 2020", "Le 25 mai 2018", "Le 1er janvier 2025"], ex: "Depuis le 1er septembre 2023, pour toute organisation, publique ou privée, quelle que soit sa taille." },
+  { id: "d03", n: 0, t: "rv", q: "Quelle est l'autorité de surveillance de la protection des données en Suisse ?", r: "Le PFPDT, Préposé fédéral à la protection des données et à la transparence.", ex: "C'est aussi à lui qu'on annonce, le cas échéant, un incident touchant des données personnelles." },
+  { id: "d04", n: 0, t: "qcm", q: "Qui est le responsable du traitement ?", choix: ["L'organisation qui décide du but et des moyens du traitement", "La personne concernée", "Le PFPDT", "L'informaticien de l'entreprise"], ex: "C'est le responsable du traitement qui répond du respect de la loi. La personne concernée est celle dont les données sont traitées." },
+  { id: "d05", n: 1, t: "cat", liste: "niveaux", q: "Le chiffre d'affaires d'un magasin", bon: 0, ex: "Cette information ne se rapporte à aucune personne physique." },
+  { id: "d06", n: 1, t: "cat", liste: "niveaux", q: "L'adresse électronique nominative d'un client", bon: 1, ex: "Elle se rapporte à une personne identifiée." },
+  { id: "d07", n: 1, t: "cat", liste: "niveaux", q: "L'historique d'achats relié à un compte client", bon: 1, ex: "Relié à un compte, il permet de remonter à la personne." },
+  { id: "d08", n: 1, t: "cat", liste: "niveaux", q: "Une information sur la santé d'un employé", bon: 2, ex: "La santé fait partie des données sensibles, qui bénéficient d'une protection renforcée." },
+  { id: "d09", n: 1, t: "cat", liste: "niveaux", q: "Les opinions syndicales d'un employé", bon: 2, ex: "Les opinions et activités religieuses, philosophiques, politiques ou syndicales sont des données sensibles." },
+  { id: "d10", n: 1, t: "vf", q: "Un numéro de carte de fidélité reste anonyme, même si l'entreprise détient la liste qui l'associe à un nom.", reponse: false, ex: "Une donnée devient personnelle dès qu'un lien permet de remonter à la personne, même indirectement." },
+  { id: "d11", n: 2, t: "cat", liste: "principes", q: "« Ai-je vraiment besoin de cette donnée, et encore aujourd'hui ? »", bon: 2, ex: "Proportionnalité : on ne collecte que le nécessaire, et on ne conserve pas plus longtemps que nécessaire." },
+  { id: "d12", n: 2, t: "cat", liste: "principes", q: "« Est-ce que je m'en sers pour ce que j'avais annoncé ? »", bon: 1, ex: "Finalité : les données ne servent qu'au but annoncé au moment de la collecte." },
+  { id: "d13", n: 2, t: "cat", liste: "principes", q: "« La personne serait-elle surprise en apprenant ce que j'en fais ? »", bon: 3, ex: "Transparence : la personne sait que ses données sont collectées et pourquoi." },
+  { id: "d14", n: 2, t: "cat", liste: "principes", q: "« Mes données sont-elles encore justes ? »", bon: 4, ex: "Exactitude : les données sont correctes et tenues à jour." },
+  { id: "d15", n: 2, t: "cat", liste: "principes", q: "« Qui peut ouvrir ce fichier, et que se passe-t-il s'il disparaît ? »", bon: 5, ex: "Sécurité : les données sont protégées contre l'accès non autorisé et contre la perte." },
+  { id: "d16", n: 2, t: "cat", liste: "principes", q: "« Ai-je le droit de traiter cette donnée, et l'ai-je obtenue loyalement ? »", bon: 0, ex: "Licéité et bonne foi : le traitement repose sur une base admise et n'induit personne en erreur." },
+  { id: "d17", n: 3, t: "cat", liste: "droits", q: "Un client veut savoir quelles données vous détenez sur lui et à qui elles ont été communiquées.", bon: 1, ex: "Droit d'accès : l'entreprise répond gratuitement, en principe dans les trente jours." },
+  { id: "d18", n: 3, t: "cat", liste: "droits", q: "Un client demande de corriger son adresse, qui est périmée.", bon: 2, ex: "Droit de rectification : corriger sans délai et confirmer la correction." },
+  { id: "d19", n: 3, t: "cat", liste: "droits", q: "Un client ne veut plus recevoir de publicité.", bon: 3, ex: "Droit d'opposition : cesser le traitement visé, désinscrire, et vérifier que cela fonctionne." },
+  { id: "d20", n: 3, t: "qcm", q: "Dans quel délai l'entreprise répond-elle à une demande d'accès ?", choix: ["Gratuitement, en principe dans les trente jours", "Contre paiement, dans les dix jours", "Dans les trois mois", "Quand l'entreprise en a le temps"], ex: "Ces droits s'exercent à tout moment, sans avoir à se justifier, et l'entreprise ne peut pas les refuser parce que la demande la dérange." },
+  { id: "d21", n: 3, t: "vf", q: "Sur demande d'effacement, l'entreprise doit tout supprimer, même les pièces comptables.", reponse: false, ex: "Certaines données doivent être gardées en vertu d'autres lois : les pièces comptables se conservent dix ans. L'effacement porte sur le reste." }
+  ] },
+{ id: "dco16securite", titre: "Ch. 16, la sécurité informatique", branche: "DCO E1-E2", niveau: "2e CFC",
+  source: "Théorie du chapitre 16, sécurité informatique (CA1_Ch16_Theorie_Securite_informatique_PROF_v1)",
+  notions: ["Ce que la sécurité protège", "Menaces et hameçonnage", "Mots de passe et gestes au poste", "En cas d'incident"],
+  listes: { objectifs: ["Confidentialité", "Intégrité", "Disponibilité"] },
+  cartes: [
+  { id: "s01", n: 0, t: "cat", liste: "objectifs", q: "Une fuite de données clients : quel objectif de la sécurité est atteint ?", bon: 0, ex: "Confidentialité : seules les personnes autorisées accèdent à l'information." },
+  { id: "s02", n: 0, t: "cat", liste: "objectifs", q: "Des montants modifiés sans contrôle : quel objectif de la sécurité est atteint ?", bon: 1, ex: "Intégrité : l'information reste exacte et complète, non altérée." },
+  { id: "s03", n: 0, t: "cat", liste: "objectifs", q: "Un service à l'arrêt, des fichiers illisibles : quel objectif de la sécurité est atteint ?", bon: 2, ex: "Disponibilité : l'information et les systèmes sont accessibles au moment où l'on en a besoin." },
+  { id: "s04", n: 0, t: "vf", q: "Dans la majorité des incidents, le point d'entrée est une erreur humaine.", reponse: true, ex: "Un clic de trop ou une pièce jointe ouverte trop vite, plutôt qu'une prouesse technique." },
+  { id: "s05", n: 1, t: "qcm", q: "Un message se fait passer pour un supérieur et réclame un virement urgent, en demandant la discrétion. De quelle menace s'agit-il ?", choix: ["Fraude au président", "Maliciel", "Accès non autorisé", "Perte de données"], ex: "La fraude au président joue sur la fausse autorité et l'urgence. On vérifie toujours par un canal connu." },
+  { id: "s06", n: 1, t: "qcm", q: "Programme qui chiffre les données et exige une rançon :", choix: ["Rançongiciel", "Hameçonnage", "Ingénierie sociale", "Accès non autorisé"], ex: "Le rançongiciel est un maliciel. Contre lui : sauvegardes régulières, dont on vérifie la restauration." },
+  { id: "s07", n: 1, t: "qcm", q: "Quel est le signal le plus fiable d'un hameçonnage ?", choix: ["L'adresse réelle de l'expéditeur, avec un domaine presque juste", "Le message vient de l'extérieur de l'entreprise", "Le message contient une pièce jointe", "Le message est poli"], ex: "On regarde l'adresse réelle, pas le nom affiché : une lettre en trop ou en moins trahit l'imitation. Un message externe n'est pas suspect pour autant." },
+  { id: "s08", n: 1, t: "vf", q: "Une facture envoyée dans une archive compressée ou un fichier exécutable doit éveiller les soupçons.", reponse: true, ex: "Une facture ne s'envoie pas sous cette forme. Autres indices : urgence artificielle, demande de mot de passe, détails incohérents." },
+  { id: "s09", n: 2, t: "qcm", q: "Quel mot de passe résiste le mieux ?", choix: ["Une phrase de quatre mots sans lien entre eux, plus de vingt signes", "Un mot court truffé de symboles", "Un mot avec un zéro à la place du o", "Le même mot de passe partout, mais très long"], ex: "La longueur compte plus que la complexité. Les substitutions connues n'apportent presque rien, et il faut un mot de passe différent par service." },
+  { id: "s10", n: 2, t: "rv", q: "Qu'est-ce que la double authentification ?", r: "Un second facteur, un code reçu sur le téléphone ou une application : même volé, le mot de passe ne suffit plus.", ex: "Un gestionnaire de mots de passe aide aussi à avoir un mot de passe différent par service sans les noter." },
+  { id: "s11", n: 2, t: "qcm", q: "Quelle combinaison verrouille la session Windows quand on quitte son poste ?", choix: ["Windows et L", "Alt et F4", "Windows et D", "Ctrl et S"], ex: "Verrouiller sa session évite qu'une personne de passage lise, copie ou modifie des données." },
+  { id: "s12", n: 2, t: "qcm", q: "Un fournisseur annonce par courriel un changement de coordonnées bancaires. Que faites-vous ?", choix: ["Je vérifie en le rappelant au numéro officiel connu", "Je paie sur les nouvelles coordonnées", "Je réponds au courriel pour confirmer", "J'attends la prochaine facture"], ex: "Un changement de coordonnées bancaires se vérifie toujours par téléphone, au numéro officiel, jamais en répondant au message." },
+  { id: "s13", n: 3, t: "qcm", q: "Vous avez ouvert une pièce jointe suspecte. Que faites-vous d'abord ?", choix: ["Je cesse toute manipulation et je déconnecte l'appareil du réseau", "J'éteins l'ordinateur et je n'en parle à personne", "Je continue à travailler et je surveille", "Je paie si une rançon est demandée"], ex: "Ensuite : annoncer sans tarder au responsable informatique et à la direction, vérifier si des données personnelles sont touchées, restaurer, documenter." },
+  { id: "s14", n: 3, t: "vf", q: "Payer la rançon garantit qu'on récupère ses données.", reponse: false, ex: "On ne paie jamais : le paiement ne garantit aucune restitution et finance l'attaque suivante." }
+  ] },
+{ id: "dco17auteur", titre: "Ch. 17, le droit d'auteur", branche: "DCO E1-E2", niveau: "2e CFC",
+  source: "Théorie du chapitre 17, droit d'auteur (CA1_Ch17_Theorie_Droit_auteur_PROF_v2)",
+  notions: ["Ce que protège la LDA", "La durée de la protection", "Les cinq régimes", "Lire une licence Creative Commons", "Droit d'auteur et droit à l'image", "Chercher un contenu et le citer"],
+  listes: {
+    regimes: ["Domaine public", "Droit d'auteur, tous droits réservés", "Licence Creative Commons", "Autre licence", "Copyleft"],
+    commercial: ["Usage commercial autorisé", "Usage commercial interdit"],
+    droits: ["Droit d'auteur", "Droit à l'image"]
+  },
+  cartes: [
+  { id: "a01", n: 0, t: "rv", q: "Quelles sont les trois conditions pour qu'une œuvre soit protégée par la LDA ?", r: "Une création de l'esprit, du domaine littéraire ou artistique, avec un caractère individuel. Les trois se cumulent.", ex: "Le domaine littéraire ou artistique est très large : un texte, une photo, une musique, un plan, un logiciel." },
+  { id: "a02", n: 0, t: "vf", q: "Une œuvre publiée sans aucune mention de droits est libre d'utilisation.", reponse: false, ex: "La protection est automatique : l'absence de mention ne signifie jamais que l'œuvre est libre. C'est l'erreur la plus fréquente." },
+  { id: "a03", n: 0, t: "qcm", q: "Que faut-il faire pour qu'une œuvre soit protégée ?", choix: ["Rien, la protection est automatique", "La déposer auprès d'un office", "L'enregistrer auprès de la Confédération", "Apposer le symbole ©"], ex: "Il n'y a rien à déposer, rien à enregistrer, aucun symbole à apposer." },
+  { id: "a04", n: 0, t: "vf", q: "Depuis le 1er avril 2020, une photo de vacances banale est aussi protégée.", reponse: true, ex: "La loi protège aussi les photographies sans caractère individuel : toute photo prise par une personne est protégée." },
+  { id: "a05", n: 0, t: "qcm", q: "Que protège le droit d'auteur ?", choix: ["La forme d'expression, pas les idées ni les faits bruts", "Les idées, même non exprimées", "Les faits et les chiffres", "Seulement les œuvres connues"], ex: "Un chiffre se reprend en citant sa source, mais le graphique qui l'illustre se refait." },
+  { id: "a06", n: 0, t: "qcm", q: "Une image produite par une intelligence artificielle sans apport créatif d'une personne :", choix: ["En principe pas une œuvre, mais elle peut reproduire une œuvre protégée ou le visage d'une personne réelle", "Toujours une œuvre protégée", "Une œuvre qui appartient au fournisseur de l'IA", "Libre d'utilisation dans tous les cas"], ex: "Faute de création humaine, ce n'est en principe pas une œuvre. Mais les droits d'une œuvre reproduite ou d'une personne reconnaissable s'appliquent." },
+  { id: "a07", n: 1, t: "qcm", q: "Combien de temps dure la protection des œuvres en général, en Suisse ?", choix: ["70 ans après le décès de l'auteur", "50 ans après le décès de l'auteur", "70 ans après la création", "20 ans après la publication"], ex: "Ensuite, l'œuvre tombe dans le domaine public et son utilisation devient libre." },
+  { id: "a08", n: 1, t: "qcm", q: "Combien de temps dure la protection des logiciels ?", choix: ["50 ans après le décès de l'auteur", "70 ans après le décès de l'auteur", "50 ans après la création", "25 ans après la publication"], ex: "Logiciels : 50 ans après le décès de l'auteur. Œuvres en général : 70 ans." },
+  { id: "a09", n: 1, t: "qcm", q: "Combien de temps dure la protection d'une photo sans caractère individuel ?", choix: ["50 ans après la prise de vue", "70 ans après le décès du photographe", "50 ans après le décès du photographe", "10 ans après la prise de vue"], ex: "Pour ces photos, le délai part de la prise de vue, pas du décès." },
+  { id: "a10", n: 1, t: "qcm", q: "Œuvre à plusieurs auteurs : d'où part le délai de protection ?", choix: ["Du décès du dernier coauteur survivant", "Du décès du premier coauteur", "De la publication de l'œuvre", "De la création de l'œuvre"], ex: "Le délai part du décès du dernier coauteur survivant." },
+  { id: "a11", n: 2, t: "cat", liste: "regimes", q: "Les droits patrimoniaux ont expiré : l'utilisation est libre, la paternité de l'auteur reste citée.", bon: 0, ex: "Domaine public : le délai est écoulé, l'utilisation est libre, y compris commerciale." },
+  { id: "a12", n: 2, t: "cat", liste: "regimes", q: "Aucune réutilisation sans une autorisation explicite de l'auteur.", bon: 1, ex: "Tous droits réservés : l'auteur conserve tous ses droits sur son œuvre." },
+  { id: "a13", n: 2, t: "cat", liste: "regimes", q: "Une autorisation donnée d'avance par l'auteur, selon des conditions codées par des sigles.", bon: 2, ex: "Licence Creative Commons : utilisation libre dans les limites de la licence, avec la mention complète." },
+  { id: "a14", n: 2, t: "cat", liste: "regimes", q: "Un contrat d'usage, souvent payant, conclu avec une banque d'images ou une agence.", bon: 3, ex: "Autre licence : lire la portée exacte, la durée, le support et le caractère commercial ou non." },
+  { id: "a15", n: 2, t: "cat", liste: "regimes", q: "Réutilisation et modification permises, à condition que le résultat reste sous la même licence ouverte.", bon: 4, ex: "Copyleft : chez Creative Commons, c'est le sigle SA qui porte cette idée." },
+  { id: "a16", n: 3, t: "qcm", q: "Que signifie le sigle NC dans une licence Creative Commons ?", choix: ["Pas d'utilisation commerciale", "Pas de modification", "Partage dans les mêmes conditions", "Attribution"], ex: "Dès que NC figure, tout usage par une entreprise qui vend un produit ou un service est exclu. C'est la première chose à vérifier." },
+  { id: "a17", n: 3, t: "qcm", q: "Que signifie le sigle ND dans une licence Creative Commons ?", choix: ["Pas de modification", "Pas d'utilisation commerciale", "Partage dans les mêmes conditions", "Attribution"], ex: "ND : l'œuvre doit être utilisée telle quelle, aucune modification n'est permise." },
+  { id: "a18", n: 3, t: "qcm", q: "Quel sigle figure dans toutes les licences Creative Commons ?", choix: ["BY", "SA", "NC", "ND"], ex: "BY, attribution : citer l'auteur initial." },
+  { id: "a19", n: 3, t: "cat", liste: "commercial", q: "CC BY-SA", bon: 0, ex: "Pas de NC : usage commercial autorisé. SA : l'œuvre modifiée garde la même licence." },
+  { id: "a20", n: 3, t: "cat", liste: "commercial", q: "CC BY-NC", bon: 1, ex: "NC : usage commercial interdit." },
+  { id: "a21", n: 3, t: "cat", liste: "commercial", q: "CC BY-ND", bon: 0, ex: "Pas de NC : usage commercial autorisé. ND : aucune modification." },
+  { id: "a22", n: 3, t: "cat", liste: "commercial", q: "CC BY-NC-ND", bon: 1, ex: "NC : usage commercial interdit. ND : modification interdite." },
+  { id: "a23", n: 3, t: "rv", q: "Que signifie la mention CC0 ?", r: "L'auteur renonce à ses droits : le contenu s'utilise comme une œuvre du domaine public, sans condition.", ex: "CC0 n'impose rien, pas même l'attribution." },
+  { id: "a24", n: 4, t: "cat", liste: "droits", q: "Il protège la personne représentée sur l'image.", bon: 1, ex: "Le droit à l'image relève de la protection de la personnalité, comme la protection des données." },
+  { id: "a25", n: 4, t: "cat", liste: "droits", q: "Il appartient au photographe.", bon: 0, ex: "Le droit d'auteur protège la création ; il appartient à celui qui l'a créée. Il s'obtient par une licence ou une cession de droits." },
+  { id: "a26", n: 4, t: "cat", liste: "droits", q: "Il s'obtient par le consentement de la personne.", bon: 1, ex: "Le droit à l'image appartient à celui qui est photographié : il faut son consentement." },
+  { id: "a27", n: 4, t: "qcm", q: "Vous avez acheté une photo sur laquelle une personne est reconnaissable. Combien d'accords faut-il ?", choix: ["Deux : celui du photographe et celui de la personne", "Un seul : l'achat suffit", "Aucun, la photo est payée", "Seulement celui de la personne"], ex: "Avoir acheté la photo ne règle que la moitié du problème : il faut aussi le consentement de la personne." },
+  { id: "a28", n: 5, t: "rv", q: "Quels sont les quatre éléments d'une mention correcte ?", r: "L'auteur, le titre de l'œuvre, la source ou l'adresse, la licence.", ex: "Exemple : Lac au petit matin, par M. Reynard, Openverse, licence CC BY 4.0. Sans ces quatre éléments, l'attribution n'est pas remplie." },
+  { id: "a29", n: 5, t: "qcm", q: "Une image porte un filigrane. Que faites-vous ?", choix: ["Je ne l'utilise pas telle quelle et je ne cherche pas à effacer le filigrane", "J'efface le filigrane avant de l'utiliser", "Je l'utilise en citant la source", "Je l'utilise si elle reste petite"], ex: "Le filigrane signale une image de démonstration, non payée." },
+  { id: "a30", n: 5, t: "qcm", q: "Sur un site d'images, quelle licence faut-il lire ?", choix: ["Celle de l'élément précis que l'on veut utiliser", "Celle affichée en page d'accueil du site", "Aucune si l'image est gratuite", "Celle du moteur de recherche"], ex: "Ensuite : vérifier l'usage commercial et noter tout de suite les quatre éléments de la mention." }
+  ] },
+{ id: "b4ch16", titre: "Ch. 16, décrire le contexte économique", branche: "B4 Économie", niveau: "3e CFC",
+  source: "Dossier théorique du chapitre 16 (B4_Ch16_Dossier_theorique_PROF) et questions charnières Q1 à Q5",
+  notions: ["L'économie politique", "Les besoins", "Les biens et les facteurs de production", "Les agents et le circuit économique", "La politique économique"],
+  listes: {
+    echelle: ["Microéconomie", "Macroéconomie"],
+    besoins: ["Vital", "Social ou culturel", "De luxe"],
+    portee: ["Individuel", "Collectif"],
+    facteurs: ["Sol", "Travail", "Capital"],
+    agents: ["Ménages", "Entreprises", "Banques", "État", "Reste du monde"],
+    flux: ["Flux réel", "Flux monétaire"],
+    leviers: ["Politique budgétaire", "Politique monétaire", "Politique sociale"]
+  },
+  cartes: [
+  { id: "e01", n: 0, t: "rv", q: "Qu'est-ce que l'économie politique ?", r: "La science sociale qui étudie comment les êtres humains utilisent des ressources rares pour satisfaire des besoins multiples.", ex: "Les ressources (temps, argent, matières premières, travail) ne suffisent pas pour tout : il faut faire des choix." },
+  { id: "e02", n: 0, t: "vf", q: "Comme les ressources sont rares, choisir une chose, c'est renoncer à une autre.", reponse: true, ex: "Inès a CHF 150.- pour le mois : si elle achète des baskets à CHF 120.-, elle renonce au concert avec ses amis." },
+  { id: "e03", n: 0, t: "qcm", q: "Laquelle de ces questions relève de la macroéconomie ?", choix: ["Comment le chômage évolue-t-il en Suisse cette année ?", "Pourquoi Inès choisit-elle l'abonnement de téléphone le moins cher ?", "Combien de kilos de café la Torréfaction du Léman doit-elle produire ce mois ?", "À quel prix un bar des Pâquis doit-il vendre son espresso ?"], ex: "La macroéconomie étudie l'économie d'un pays dans son ensemble. Une seule personne, une seule entreprise ou le prix d'un seul produit, c'est de la microéconomie." },
+  { id: "e04", n: 0, t: "cat", liste: "echelle", q: "Le budget d'un ménage", bon: 0, ex: "Un agent pris isolément : microéconomie." },
+  { id: "e05", n: 0, t: "cat", liste: "echelle", q: "L'inflation en Suisse", bon: 1, ex: "Le niveau général des prix d'un pays : macroéconomie." },
+  { id: "e06", n: 0, t: "cat", liste: "echelle", q: "Le choix d'un fournisseur par la Torréfaction du Léman", bon: 0, ex: "Une seule entreprise reste de la microéconomie, même si elle produit beaucoup." },
+  { id: "e07", n: 1, t: "cat", liste: "besoins", q: "Se faire soigner une carie", bon: 0, ex: "Se soigner est indispensable à la survie : besoin vital." },
+  { id: "e08", n: 1, t: "cat", liste: "besoins", q: "Aller à l'école", bon: 1, ex: "Nécessaire pour vivre normalement dans notre société : besoin social ou culturel." },
+  { id: "e09", n: 1, t: "cat", liste: "besoins", q: "Une montre de prestige", bon: 2, ex: "Superflu, avec une dépense importante : besoin de luxe." },
+  { id: "e10", n: 1, t: "qcm", q: "En Suisse aujourd'hui, posséder un smartphone correspond plutôt à un besoin…", choix: ["social ou culturel, car il est nécessaire pour vivre dans notre société", "vital, car on ne peut plus vivre sans", "de luxe, car il coûte cher", "collectif, car tout le monde en a un"], ex: "Indispensable au quotidien n'est pas nécessaire à la survie ; un prix élevé ne fait pas un luxe ; un besoin répandu n'est pas un besoin collectif." },
+  { id: "e11", n: 1, t: "cat", liste: "portee", q: "L'éclairage public", bon: 1, ex: "Satisfait pour tous en même temps : besoin collectif." },
+  { id: "e12", n: 1, t: "cat", liste: "portee", q: "Un abonnement de fitness", bon: 0, ex: "Il sert à une seule personne : besoin individuel (social ou culturel)." },
+  { id: "e13", n: 1, t: "vf", q: "Les besoins évoluent avec le temps et selon le lieu.", reponse: true, ex: "Il y a cinquante ans, un téléphone portable était un luxe ; aujourd'hui en Suisse, c'est un besoin social." },
+  { id: "e14", n: 2, t: "cat", liste: "facteurs", q: "La machine à torréfier", bon: 2, ex: "Capital technique. Le capital comprend aussi l'immatériel (marque, brevet) et le financier (crédit bancaire)." },
+  { id: "e15", n: 2, t: "cat", liste: "facteurs", q: "Le café vert et l'électricité", bon: 0, ex: "Sol : la terre, les matières premières, l'énergie, l'emplacement." },
+  { id: "e16", n: 2, t: "cat", liste: "facteurs", q: "Les torréfacteurs et la vendeuse", bon: 1, ex: "Travail : l'activité physique ou intellectuelle des personnes." },
+  { id: "e17", n: 2, t: "qcm", q: "Comment le facteur travail est-il rémunéré ?", choix: ["Par le salaire", "Par le loyer", "Par les intérêts", "Par le bénéfice"], ex: "Sol : loyer (ou rente). Travail : salaire. Capital : intérêts pour le prêteur, bénéfice pour le propriétaire." },
+  { id: "e18", n: 2, t: "qcm", q: "Comment le facteur sol est-il rémunéré ?", choix: ["Par le loyer (ou rente)", "Par le salaire", "Par les intérêts", "Par le bénéfice"], ex: "Sol : loyer (ou rente). Travail : salaire. Capital : intérêts ou bénéfice." },
+  { id: "e19", n: 2, t: "qcm", q: "La machine à torréfier de la Torréfaction du Léman est un bien…", choix: ["économique, matériel et de production", "économique, immatériel et de consommation", "libre, matériel et de production", "économique, matériel et de consommation durable"], ex: "Elle a un coût (économique), on la touche (matériel) et elle sert à produire (de production). Durable ne veut pas dire de consommation." },
+  { id: "e20", n: 2, t: "qcm", q: "L'eau du lac dans laquelle vous vous baignez est un bien…", choix: ["libre", "économique", "de production", "immatériel"], ex: "Gratuite et sans production : bien libre. Une bouteille d'eau minérale, produite et vendue, est un bien économique." },
+  { id: "e21", n: 2, t: "vf", q: "C'est l'usage qui décide si un ordinateur est un bien de consommation ou de production.", reponse: true, ex: "Bien de consommation pour un élève qui joue, bien de production pour une fiduciaire qui tient des comptabilités." },
+  { id: "e22", n: 2, t: "rv", q: "Quelles sont les trois questions auxquelles toute économie doit répondre ?", r: "Que produire ? Comment produire ? Pour qui produire ?", ex: "Elles découlent de la rareté des ressources." },
+  { id: "e23", n: 3, t: "cat", liste: "agents", q: "Les producteurs de café du Brésil", bon: 4, ex: "Tout ce qui est hors de Suisse : reste du monde. Il nous vend nos importations et achète nos exportations." },
+  { id: "e24", n: 3, t: "cat", liste: "agents", q: "La commune de Carouge", bon: 3, ex: "Confédération, cantons et communes forment l'État : impôts, services collectifs, redistribution." },
+  { id: "e25", n: 3, t: "cat", liste: "agents", q: "Une caisse de pension", bon: 2, ex: "Banques, assurances et caisses de pension collectent l'épargne et accordent des crédits." },
+  { id: "e26", n: 3, t: "qcm", q: "Inès reçoit son salaire de la Torréfaction du Léman. Quel flux réel en est la contrepartie ?", choix: ["Le travail qu'Inès fournit à l'entreprise", "Le café qu'Inès achète au magasin de l'entreprise", "Les impôts qu'Inès paie à l'État", "L'épargne qu'Inès place à la banque"], ex: "À chaque flux réel correspond un flux monétaire en sens inverse : le travail contre le salaire. Les impôts et l'épargne sont de l'argent." },
+  { id: "e27", n: 3, t: "cat", liste: "flux", q: "Inès paie son loyer à sa régie.", bon: 1, ex: "Un paiement en argent : flux monétaire, contrepartie de la mise à disposition du logement." },
+  { id: "e28", n: 3, t: "cat", liste: "flux", q: "La régie met le logement à disposition d'Inès.", bon: 0, ex: "Un échange de bien ou de service : flux réel." },
+  { id: "e29", n: 4, t: "rv", q: "Quelle est la différence entre économie politique et politique économique ?", r: "L'économie politique est une science qui décrit et explique l'économie ; la politique économique regroupe les actions de l'État et de la BNS pour agir sur l'économie.", ex: "L'économie politique explique, la politique économique agit." },
+  { id: "e30", n: 4, t: "qcm", q: "Laquelle de ces phrases décrit une mesure de politique économique ?", choix: ["La BNS baisse son taux directeur pour encourager les investissements", "La Suisse importe presque toutes ses matières premières", "Les besoins des êtres humains sont illimités", "Les ménages genevois consacrent une grande part de leur revenu au logement"], ex: "Une mesure suppose qu'une autorité agisse. Les autres phrases sont des constats, un principe ou une donnée statistique." },
+  { id: "e31", n: 4, t: "cat", liste: "leviers", q: "Le Canton construit une nouvelle ligne de tram.", bon: 0, ex: "Politique budgétaire : la Confédération, les cantons et les communes augmentent ou réduisent les dépenses publiques et les impôts." },
+  { id: "e32", n: 4, t: "cat", liste: "leviers", q: "La BNS modifie son taux directeur.", bon: 1, ex: "Politique monétaire : la BNS rend le crédit plus ou moins cher. Elle est indépendante du gouvernement." },
+  { id: "e33", n: 4, t: "cat", liste: "leviers", q: "L'AVS verse des rentes.", bon: 2, ex: "Politique sociale : redistribuer les revenus, protéger contre les risques." }
+  ] },
+{ id: "b4ch17marche", titre: "Ch. 17, le marché, l'offre et la demande", branche: "B4 Économie", niveau: "3e CFC",
+  source: "Dossier théorique du chapitre 17 (B4_Ch17_Dossier_theorique_PROF), tickets de sortie et questions charnières Q1 à Q10",
+  notions: ["Économie de marché et formes de marché", "Demande, offre et équilibre", "Quand les courbes se déplacent", "Élasticité et défaillances du marché"],
+  listes: {
+    formes: ["Concurrence", "Oligopole", "Monopole"],
+    deplacement: ["Demande à droite", "Demande à gauche", "Offre à droite", "Offre à gauche"],
+    elasticite: ["Élastique", "Inélastique"],
+    defaillances: ["Pouvoir de marché", "Externalité négative", "Manque d'information", "Inégalités, pauvreté"]
+  },
+  cartes: [
+  { id: "k01", n: 0, t: "qcm", q: "Dans quelle situation les prix sont-ils fixés principalement par la rencontre de l'offre et de la demande ?", choix: ["Les hôtels genevois adaptent leurs tarifs selon le nombre de réservations", "Le gouvernement décide chaque année combien de voitures produire et à quel prix", "Une seule entreprise d'État distribue le pain à un prix fixe", "Les prix sont tirés au sort par une commission"], ex: "Dans une économie de marché, les prix naissent des échanges libres. Quand l'État décide de la production et des prix, c'est une économie planifiée." },
+  { id: "k02", n: 0, t: "rv", q: "Comment appelle-t-on l'économie de la Suisse, où les prix naissent du marché mais où l'État fixe le cadre ?", r: "Une économie sociale de marché.", ex: "L'État protège les salariés, l'environnement et les consommateurs, et redistribue une partie des revenus. Aucun pays n'est une économie de marché pure." },
+  { id: "k03", n: 0, t: "cat", liste: "formes", q: "Les boulangeries et les salons de coiffure", bon: 0, ex: "Nombreux vendeurs, faible pouvoir sur le prix : concurrence." },
+  { id: "k04", n: 0, t: "cat", liste: "formes", q: "Migros et Coop dans le commerce de détail alimentaire", bon: 1, ex: "Quelques vendeurs qui se surveillent : oligopole (ici proche d'un duopole)." },
+  { id: "k05", n: 0, t: "cat", liste: "formes", q: "Le réseau d'eau d'une commune", bon: 2, ex: "Un seul vendeur : monopole, ici public, voulu par l'État." },
+  { id: "k06", n: 0, t: "qcm", q: "Trois grands opérateurs se partagent l'essentiel de la téléphonie mobile en Suisse. Quelle forme de marché ?", choix: ["Oligopole", "Monopole", "Concurrence parfaite", "Monopsone"], ex: "Quelques vendeurs : oligopole. Un monopole n'a qu'un vendeur ; le monopsone concerne un seul acheteur." },
+  { id: "k07", n: 0, t: "qcm", q: "Qui lutte contre les ententes sur les prix et les abus de position dominante ?", choix: ["La Commission de la concurrence (COMCO)", "L'Office fédéral de la statistique", "La Banque nationale suisse", "Le Préposé fédéral à la protection des données"], ex: "La COMCO peut infliger des amendes. Le Surveillant des prix, lui, examine les prix des entreprises dominantes et les tarifs publics." },
+  { id: "k08", n: 1, t: "rv", q: "Énoncez la loi de la demande.", r: "Toutes choses égales par ailleurs, quand le prix augmente, la quantité demandée diminue, et inversement.", ex: "La courbe de demande descend de gauche à droite." },
+  { id: "k09", n: 1, t: "qcm", q: "Le billet de cinéma passe de CHF 19.- à CHF 15.-. Que se passe-t-il, toutes choses égales par ailleurs ?", choix: ["La quantité demandée augmente, on se déplace le long de la courbe", "La courbe de demande se déplace à droite", "La quantité offerte augmente", "La demande diminue car le cinéma gagne moins"], ex: "Un changement du prix du bien lui-même fait bouger le long de la courbe ; un autre facteur déplace toute la courbe." },
+  { id: "k10", n: 1, t: "qcm", q: "Pourquoi la courbe d'offre monte-t-elle de gauche à droite ?", choix: ["Un prix plus élevé rend la production plus rentable, donc les entreprises offrent plus", "Les consommateurs achètent plus quand le prix monte", "L'État oblige les entreprises à produire plus", "Les coûts de production baissent toujours"], ex: "La marge par unité augmente et de nouveaux producteurs entrent sur le marché." },
+  { id: "k11", n: 1, t: "qcm", q: "À CHF 20.-, les consommateurs veulent 450 gourdes et les entreprises en offrent 200. Que se passe-t-il ?", choix: ["Pénurie de 250 gourdes, le prix tend à monter", "Excédent de 250 gourdes, le prix tend à baisser", "Le marché est à l'équilibre", "Pénurie de 250 gourdes, le prix tend à baisser"], ex: "Demande > offre : pénurie, les vendeurs augmentent le prix. L'équilibre est à CHF 30.- pour 300 gourdes." },
+  { id: "k12", n: 1, t: "qcm", q: "À CHF 5.-, on demande 300 glaces et on en offre 700. Que se passe-t-il ?", choix: ["Excédent de 400 glaces, le prix tend à baisser", "Pénurie de 400 glaces, le prix tend à monter", "Excédent de 400 glaces, le prix tend à monter", "Le marché est à l'équilibre"], ex: "Offre > demande : excédent, les vendeurs baissent le prix pour écouler le stock." },
+  { id: "k13", n: 2, t: "cat", liste: "deplacement", q: "Le revenu des ménages augmente. Marché des voyages :", bon: 0, ex: "Demande à droite : le prix et la quantité d'équilibre augmentent." },
+  { id: "k14", n: 2, t: "cat", liste: "deplacement", q: "Une nouvelle machine permet de produire des vélos moins cher. Marché des vélos :", bon: 2, ex: "Offre à droite : le prix baisse et la quantité augmente." },
+  { id: "k15", n: 2, t: "cat", liste: "deplacement", q: "Une grève bloque les livraisons de chocolat. Marché du chocolat :", bon: 3, ex: "Offre à gauche : le prix d'équilibre monte, la quantité baisse." },
+  { id: "k16", n: 2, t: "cat", liste: "deplacement", q: "Le prix du thé augmente fortement. Marché du café :", bon: 0, ex: "Le thé est un substitut du café : on boit plus de café, la demande se déplace à droite." },
+  { id: "k17", n: 2, t: "cat", liste: "deplacement", q: "Le prix des machines à café augmente. Marché du café :", bon: 1, ex: "La machine est un bien complémentaire : plus chère, elle fait reculer la demande de café, déplacement à gauche." },
+  { id: "k18", n: 2, t: "qcm", q: "Une mauvaise récolte au Brésil fait monter le prix du café vert. Sur le marché du café torréfié :", choix: ["L'offre se déplace à gauche, le prix monte et la quantité baisse", "L'offre se déplace à droite, le prix baisse", "La demande se déplace à gauche, le prix baisse", "La demande se déplace à droite, le prix monte"], ex: "Méthode en quatre étapes : l'offre est touchée (coût), elle va à gauche, le prix monte, la quantité baisse." },
+  { id: "k19", n: 2, t: "qcm", q: "Un influenceur célèbre recommande une marque de gourdes. Quelle analyse est complète ?", choix: ["La demande augmente, la courbe se déplace à droite, le prix et la quantité d'équilibre augmentent", "La demande augmente, donc le prix et la quantité d'équilibre augmentent", "L'offre augmente, donc le prix baisse", "Le prix augmente, donc la demande augmente encore"], ex: "Une analyse complète suit les quatre étapes : courbe, sens, prix, quantité." },
+  { id: "k20", n: 3, t: "qcm", q: "Le prix de l'insuline augmente de 10 %. La quantité achetée ne change presque pas. La demande est…", choix: ["inélastique", "élastique", "en hausse", "excédentaire"], ex: "Inélastique : la quantité change peu quand le prix varie (pain, sel, électricité, médicaments indispensables)." },
+  { id: "k21", n: 3, t: "cat", liste: "elasticite", q: "Les vêtements de mode", bon: 0, ex: "Beaucoup de substituts, bien non indispensable : une petite variation de prix fait fortement varier la quantité demandée." },
+  { id: "k22", n: 3, t: "cat", liste: "defaillances", q: "Une usine rejette des déchets dans le Rhône sans payer les dégâts.", bon: 1, ex: "Externalité négative. L'État peut fixer des normes, des taxes, appliquer le principe du pollueur-payeur." },
+  { id: "k23", n: 3, t: "cat", liste: "defaillances", q: "Des entreprises s'entendent pour garder des prix élevés.", bon: 0, ex: "Pouvoir de marché : la COMCO enquête et sanctionne, le Surveillant des prix intervient." },
+  { id: "k24", n: 3, t: "cat", liste: "defaillances", q: "L'acheteur d'une voiture d'occasion ne connaît pas son état réel.", bon: 2, ex: "Manque d'information : obligation d'informer, garanties, contrôles techniques." },
+  { id: "k25", n: 3, t: "qcm", q: "Un prix maximum fixé au-dessous de l'équilibre crée…", choix: ["une pénurie", "un excédent", "l'équilibre", "de l'inflation"], ex: "À ce prix, les consommateurs demandent plus et les producteurs offrent moins. Un prix minimum au-dessus de l'équilibre crée au contraire un excédent." }
+  ] },
+{ id: "b4ch17inflation", titre: "Ch. 17, l'inflation", branche: "B4 Économie", niveau: "3e CFC",
+  source: "Dossier théorique du chapitre 17 (B4_Ch17_Dossier_theorique_PROF), tickets de sortie et questions charnières Q11 à Q15",
+  notions: ["Inflation et IPC", "Calculer le renchérissement", "Causes, conséquences et lutte", "Déflation et stagflation"],
+  listes: { causes: ["Par la demande", "Par les coûts", "Par la monnaie"] },
+  cartes: [
+  { id: "f01", n: 0, t: "rv", q: "Qu'est-ce que l'inflation ?", r: "Une hausse générale et durable du niveau des prix. Elle réduit le pouvoir d'achat de la monnaie.", ex: "Avec la même somme, on achète moins de biens." },
+  { id: "f02", n: 0, t: "vf", q: "La hausse du prix du café, à elle seule, est de l'inflation.", reponse: false, ex: "Une hausse du prix d'un seul produit n'est pas de l'inflation : le café n'est qu'une partie du panier de l'IPC." },
+  { id: "f03", n: 0, t: "qcm", q: "Qui calcule l'indice des prix à la consommation (IPC) en Suisse ?", choix: ["L'Office fédéral de la statistique (OFS)", "La Banque nationale suisse", "La COMCO", "Le Surveillant des prix"], ex: "L'OFS le calcule chaque mois d'après un panier-type. Il sert à adapter salaires, rentes, tarifs et certains loyers." },
+  { id: "f04", n: 0, t: "qcm", q: "Pourquoi le logement pèse-t-il plus que l'habillement dans le panier de l'IPC ?", choix: ["Les ménages y consacrent une plus grande part de leur budget", "Les loyers augmentent plus vite", "L'État fixe les loyers", "Les vêtements sont importés"], ex: "Chaque groupe est pondéré selon sa part dans le budget des ménages, pas selon la vitesse de hausse de ses prix." },
+  { id: "f05", n: 0, t: "qcm", q: "Sous quelle hausse annuelle de l'IPC la BNS considère-t-elle que les prix sont stables ?", choix: ["Moins de 2 %", "Moins de 5 %", "Moins de 10 %", "0 % exactement"], ex: "Moins de 2 % : inflation normale. De 2 à 5 % : rampante. De 5 à 10 % : déclarée. Au-delà : galopante." },
+  { id: "f06", n: 1, t: "rv", q: "Comment calcule-t-on le taux de renchérissement ?", r: "(indice nouveau − indice ancien) ÷ indice ancien × 100.", ex: "Exemple : (101,7 − 100) ÷ 100 × 100 = 1,7 %." },
+  { id: "f07", n: 1, t: "qcm", q: "L'IPC passe de 100,0 à 101,5 points en un an. Quel est le taux de renchérissement ?", choix: ["1,5 %", "101,5 %", "15 %", "0,15 %"], ex: "(101,5 − 100,0) ÷ 100,0 × 100 = 1,5 %. Le niveau de l'indice n'est pas sa variation." },
+  { id: "f08", n: 1, t: "qcm", q: "Un indice passe de 104,0 à 106,6 points. Quel est le taux de renchérissement ?", choix: ["2,5 %", "2,6 %", "26 %", "0,025 %"], ex: "(106,6 − 104,0) ÷ 104,0 × 100 = 2,5 %. 2,6 est la différence en points, pas le taux : il faut diviser par l'indice ancien." },
+  { id: "f09", n: 1, t: "vf", q: "Si les prix montent de 2 % et le salaire de 1 %, le salaire réel baisse d'environ 1 %.", reponse: true, ex: "Un salaire qui augmente moins vite que les prix fait perdre du pouvoir d'achat." },
+  { id: "f10", n: 2, t: "cat", liste: "causes", q: "Après une crise, tout le monde rachète en même temps.", bon: 0, ex: "Inflation par la demande : la demande augmente plus vite que la production." },
+  { id: "f11", n: 2, t: "cat", liste: "causes", q: "Le crédit reste très facile pendant longtemps.", bon: 2, ex: "Inflation par la monnaie : la quantité de monnaie augmente plus vite que la production." },
+  { id: "f12", n: 2, t: "qcm", q: "En 2022, la hausse du pétrole et du gaz renchérit les produits en Suisse. De quel type d'inflation s'agit-il surtout ?", choix: ["Inflation par les coûts, importée", "Inflation par la demande", "Inflation monétaire", "Déflation"], ex: "Les coûts de production montent et se répercutent sur les prix ; venus de l'étranger, ils donnent une inflation importée." },
+  { id: "f13", n: 2, t: "qcm", q: "Pourquoi l'inflation pénalise-t-elle un épargnant ?", choix: ["Son épargne permet d'acheter moins de biens si les intérêts reçus sont inférieurs à l'inflation", "Il paie plus d'impôts sur son épargne", "La banque garde une partie de son épargne", "Ses dettes augmentent"], ex: "L'épargne perd de sa valeur. À l'inverse, les emprunteurs peuvent y gagner : leur dette pèse moins lourd." },
+  { id: "f14", n: 2, t: "qcm", q: "Pour freiner une inflation forte, que fait en général la BNS ?", choix: ["Elle relève son taux directeur", "Elle baisse son taux directeur", "Elle augmente les salaires", "Elle fixe le prix des biens"], ex: "Le crédit renchérit, la demande ralentit, les prix se calment. Mais trop freiner peut provoquer une récession." },
+  { id: "f15", n: 3, t: "qcm", q: "Croissance nulle, chômage élevé et prix qui montent fortement en même temps : c'est…", choix: ["la stagflation", "la déflation", "la surchauffe", "l'équilibre"], ex: "Stagflation : combattre l'inflation aggrave le chômage, relancer l'activité accélère l'inflation. La surchauffe combine forte croissance et inflation." },
+  { id: "f16", n: 3, t: "rv", q: "Pourquoi la déflation pousse-t-elle les ménages à reporter leurs achats ?", r: "Ils attendent que les prix baissent encore : la demande recule, puis la production et l'emploi.", ex: "La déflation est une baisse générale et durable des prix : un seul mois de baisse n'en est pas encore." }
+  ] },
+{ id: "b4ch18travail", titre: "Ch. 18, le marché du travail et le chômage", branche: "B4 Économie", niveau: "3e CFC",
+  source: "Dossier théorique du chapitre 18 (B4_Ch18_Dossier_theorique_PROF) et questions charnières Q1 à Q8",
+  notions: ["Le marché du travail et ses acteurs", "CCT et fixation des salaires", "Mesurer le chômage", "Les formes de chômage", "L'évolution du marché du travail"],
+  listes: {
+    salaires: ["Le marché", "La CCT", "La loi"],
+    chomage: ["Frictionnel", "Saisonnier", "Conjoncturel", "Structurel"],
+    secteurs: ["Primaire", "Secondaire", "Tertiaire"]
+  },
+  cartes: [
+  { id: "w01", n: 0, t: "qcm", q: "Sur le marché du travail, qui forme l'offre de travail ?", choix: ["Les personnes qui proposent leurs compétences", "Les entreprises qui recrutent", "L'État qui fixe les salaires", "Les syndicats"], ex: "Les personnes offrent leur travail ; les employeurs (entreprises, administrations, associations) le demandent." },
+  { id: "w02", n: 0, t: "vf", q: "Le salaire, prix du travail, dépend seulement de l'offre et de la demande.", reponse: false, ex: "Il dépend aussi des négociations entre partenaires sociaux, des lois et des politiques sociales." },
+  { id: "w03", n: 0, t: "qcm", q: "Un livreur à vélo, payé à la course, sans contrat de travail ni assurances sociales. Quel marché ?", choix: ["Marché informel ou secondaire", "Marché primaire", "Marché interne", "Marché permanent"], ex: "Non déclaré, sans protection, précaire : marché informel ou secondaire. Le primaire offre des emplois stables et protégés." },
+  { id: "w04", n: 0, t: "qcm", q: "Qui pilote la politique du marché du travail en Suisse ?", choix: ["Le SECO", "La BNS", "L'OFS", "La COMCO"], ex: "L'État organise aussi l'assurance chômage et les offices régionaux de placement (ORP)." },
+  { id: "w05", n: 1, t: "rv", q: "Qu'est-ce qu'une convention collective de travail (CCT) ?", r: "Un accord entre syndicats et associations patronales qui fixe pour une branche les salaires minimaux, la durée du travail et les vacances.", ex: "Pendant sa durée, les parties respectent la paix du travail." },
+  { id: "w06", n: 1, t: "qcm", q: "Que signifie la paix du travail ?", choix: ["Pendant une CCT, pas de grève ni de lock-out : on négocie", "Il est interdit de licencier", "Les salaires sont fixés par l'État", "Les syndicats sont interdits"], ex: "Les parties à la CCT renoncent à la grève et au lock-out et règlent les conflits par la négociation." },
+  { id: "w07", n: 1, t: "cat", liste: "salaires", q: "Un spécialiste en cybersécurité est très bien payé.", bon: 0, ex: "Le marché : des compétences rares sont mieux payées." },
+  { id: "w08", n: 1, t: "cat", liste: "salaires", q: "Le salaire minimum dans l'hôtellerie et la restauration.", bon: 1, ex: "La CCT : les partenaires sociaux négocient des salaires minimaux par branche." },
+  { id: "w09", n: 1, t: "cat", liste: "salaires", q: "Le salaire minimum cantonal genevois.", bon: 2, ex: "La loi : un salaire minimum légal s'applique à tous. À Genève, il est indexé chaque année au coût de la vie." },
+  { id: "w10", n: 1, t: "vf", q: "La Suisse a un salaire minimum national.", reponse: false, ex: "Il n'y a pas de salaire minimum national ; seuls quelques cantons, dont Genève, en ont introduit un." },
+  { id: "w11", n: 1, t: "qcm", q: "À Genève, un employeur paie une vendeuse au-dessous du salaire minimum cantonal. Que se passe-t-il ?", choix: ["Il viole le salaire minimum cantonal, qui s'applique à tous", "Rien, le salaire se fixe librement", "Il ne viole que la CCT de la branche", "C'est la BNS qui fixe le salaire"], ex: "Il peut y avoir une CCT, mais le minimum cantonal s'applique de toute façon. La BNS ne fixe pas les salaires." },
+  { id: "w12", n: 2, t: "rv", q: "Comment calcule-t-on le taux de chômage ?", r: "Nombre de chômeurs ÷ population active × 100.", ex: "La population active regroupe les personnes qui ont un emploi et les chômeurs." },
+  { id: "w13", n: 2, t: "qcm", q: "Une région compte 50 000 actifs et 1 500 chômeurs. Quel est le taux de chômage ?", choix: ["3 %", "30 %", "0,3 %", "1,5 %"], ex: "1 500 ÷ 50 000 × 100 = 3 %." },
+  { id: "w14", n: 2, t: "qcm", q: "Pourquoi le taux de chômage BIT est-il plus élevé que celui du SECO ?", choix: ["Il compte aussi les personnes qui cherchent un emploi sans être inscrites à l'ORP", "Il ne compte que les personnes inscrites à l'ORP", "Il inclut les retraités", "Il est calculé seulement à Genève"], ex: "Le SECO compte les inscrits à l'ORP, chaque mois. Le BIT (calculé par l'OFS, chaque trimestre) compte toutes les personnes qui cherchent ; il permet les comparaisons internationales." },
+  { id: "w15", n: 3, t: "cat", liste: "chomage", q: "Un jeune diplômé cherche son premier emploi.", bon: 0, ex: "Frictionnel : le temps de passer d'un emploi à l'autre, généralement court." },
+  { id: "w16", n: 3, t: "cat", liste: "chomage", q: "L'hôtellerie de montagne entre deux saisons.", bon: 1, ex: "Saisonnier : variations de l'activité selon les saisons." },
+  { id: "w17", n: 3, t: "cat", liste: "chomage", q: "Des licenciements pendant la crise financière de 2008.", bon: 2, ex: "Conjoncturel : l'économie ralentit, les entreprises ont besoin de moins de personnel." },
+  { id: "w18", n: 3, t: "cat", liste: "chomage", q: "Une caissière perd son emploi : son magasin installe des caisses automatiques.", bon: 3, ex: "Structurel : les compétences ne correspondent plus aux besoins de l'économie. C'est une transformation durable, pas un ralentissement." },
+  { id: "w19", n: 4, t: "cat", liste: "secteurs", q: "Un domaine viticole", bon: 0, ex: "Primaire : exploitation des ressources naturelles." },
+  { id: "w20", n: 4, t: "cat", liste: "secteurs", q: "Une entreprise horlogère", bon: 1, ex: "Secondaire : transformation de la matière, industrie, construction." },
+  { id: "w21", n: 4, t: "cat", liste: "secteurs", q: "Une entreprise de logiciels de comptabilité", bon: 2, ex: "Tertiaire : services. Le cours utilise trois secteurs." },
+  { id: "w22", n: 4, t: "qcm", q: "En Suisse, combien d'actifs travaillent aujourd'hui dans le tertiaire ?", choix: ["Environ trois sur quatre", "Environ un sur quatre", "Environ la moitié", "Environ neuf sur dix"], ex: "La mécanisation de l'agriculture, l'industrialisation puis la hausse des revenus et des besoins en services expliquent ce glissement." },
+  { id: "w23", n: 4, t: "qcm", q: "Le vieillissement de la population agit surtout sur…", choix: ["l'offre de travail, qui diminue relativement", "la demande de travail dans l'agriculture", "le prix des matières premières", "le taux directeur"], ex: "Moins de jeunes arrivent sur le marché : pénuries de main-d'œuvre, travail des seniors, recrutement à l'étranger." },
+  { id: "w24", n: 4, t: "rv", q: "Qu'est-ce que le changement structurel ?", r: "Les transformations profondes et durables de la structure d'une économie.", ex: "Facteurs : nouvelles technologies, évolution démographique, mondialisation. La formation continue devient indispensable." }
+  ] },
+{ id: "b4ch18social", titre: "Ch. 18, la politique sociale", branche: "B4 Économie", niveau: "3e CFC",
+  source: "Dossier théorique du chapitre 18 (B4_Ch18_Dossier_theorique_PROF) et questions charnières Q9 à Q15",
+  notions: ["Objectifs et assurances sociales", "Aide sociale et assurance chômage", "Défis et conflits d'objectifs"],
+  listes: { assurances: ["AVS", "AI", "AC", "LAMal", "Assurance accidents", "APG"] },
+  cartes: [
+  { id: "p01", n: 0, t: "rv", q: "Quels sont les deux objectifs de la politique sociale ?", r: "La justice sociale (améliorer la situation des personnes défavorisées) et la sécurité sociale (protéger contre les risques de la vie).", ex: "La Constitution affirme que la force de la communauté se mesure au bien-être du plus faible de ses membres." },
+  { id: "p02", n: 0, t: "qcm", q: "Laquelle de ces mesures vise la justice sociale ?", choix: ["Verser des subsides d'assurance maladie aux ménages modestes", "Augmenter le taux directeur", "Construire une autoroute", "Réduire les droits de douane"], ex: "Les autres mesures relèvent de la politique monétaire, budgétaire d'infrastructure ou commerciale." },
+  { id: "p03", n: 0, t: "vf", q: "Les assurances sociales sont obligatoires et financées surtout par des cotisations.", reponse: true, ex: "Elles sont le cœur de la sécurité sociale." },
+  { id: "p04", n: 0, t: "cat", liste: "assurances", q: "Un retraité de 66 ans", bon: 0, ex: "AVS : vieillesse et décès (rentes de survivants)." },
+  { id: "p05", n: 0, t: "cat", liste: "assurances", q: "Une personne ne peut plus travailler après une maladie grave.", bon: 1, ex: "AI : invalidité et réadaptation professionnelle." },
+  { id: "p06", n: 0, t: "cat", liste: "assurances", q: "Une employée licenciée", bon: 2, ex: "AC, assurance chômage : chômage et réinsertion." },
+  { id: "p07", n: 0, t: "cat", liste: "assurances", q: "Une consultation chez le médecin", bon: 3, ex: "LAMal : maladie et soins de base." },
+  { id: "p08", n: 0, t: "cat", liste: "assurances", q: "Lucas, salarié, se casse la jambe en faisant du ski pendant ses loisirs.", bon: 4, ex: "Pour les salariés, l'assurance accidents couvre aussi les accidents non professionnels." },
+  { id: "p09", n: 0, t: "cat", liste: "assurances", q: "Une mère prend son congé maternité.", bon: 5, ex: "APG : perte de gain pour le service militaire et civil, la maternité et la paternité." },
+  { id: "p10", n: 0, t: "cat", liste: "assurances", q: "Un jeune effectue son service civil.", bon: 5, ex: "APG : elles compensent la perte de gain pendant le service." },
+  { id: "p11", n: 1, t: "qcm", q: "Quand intervient l'aide sociale ?", choix: ["Quand une personne n'a plus de moyens suffisants, après les autres aides", "Avant toutes les assurances", "Seulement pour les retraités", "Seulement pour les étrangers"], ex: "L'aide sociale, organisée par les cantons, est le dernier filet de sécurité." },
+  { id: "p12", n: 1, t: "qcm", q: "Vous perdez votre emploi. Que faites-vous d'abord ?", choix: ["Je m'inscris à l'ORP dès que possible", "J'attends six mois avant de m'inscrire", "Je demande une rente AVS", "Je m'adresse d'abord à l'aide sociale"], ex: "Ensuite : chercher activement et prouver ses recherches, recevoir les indemnités, suivre les mesures proposées." },
+  { id: "p13", n: 1, t: "qcm", q: "Une personne au chômage inscrite à l'ORP reçoit en général…", choix: ["70 % ou 80 % de son gain assuré", "100 % de son dernier salaire", "une rente AVS", "rien pendant six mois"], ex: "70 %, ou 80 % avec des enfants à charge ou un salaire modeste. Les indemnités commencent après un court délai d'attente." },
+  { id: "p14", n: 1, t: "qcm", q: "Gain assuré CHF 5'000.- par mois, sans enfant. Quelle est l'indemnité mensuelle ?", choix: ["Environ CHF 3'500.- brut", "CHF 4'000.-", "CHF 5'000.-", "CHF 2'500.-"], ex: "0,70 × 5'000 = CHF 3'500.- brut." },
+  { id: "p15", n: 1, t: "qcm", q: "Gain assuré CHF 4'200.-, une enfant à charge. Quelle est l'indemnité mensuelle ?", choix: ["CHF 3'360.- brut", "CHF 2'940.-", "CHF 4'200.-", "CHF 3'500.-"], ex: "Avec un enfant à charge, le taux est de 80 % : 0,80 × 4'200 = CHF 3'360.- brut. 2'940.- serait le calcul à 70 %." },
+  { id: "p16", n: 2, t: "qcm", q: "Pourquoi le vieillissement de la population met-il l'AVS sous pression ?", choix: ["Il y a moins de cotisants par rentier", "Les rentes sont payées par la BNS", "Les jeunes ne paient pas de cotisations", "L'AVS est financée par les primes maladie"], ex: "Pistes : réformes de l'AVS, travail des seniors, financement additionnel." },
+  { id: "p17", n: 2, t: "qcm", q: "Un canton baisse fortement l'impôt des entreprises pour attirer des sièges sociaux. Quel conflit peut apparaître ?", choix: ["Attractivité économique contre financement des prestations sociales", "Croissance contre stabilité des prix", "Inflation contre déflation", "Exportations contre importations"], ex: "Des impôts bas attirent les entreprises mais réduisent les recettes. L'arbitrage dépend des choix politiques." }
+  ] },
+{ id: "b4ch19pib", titre: "Ch. 19, la croissance et le PIB", branche: "B4 Économie", niveau: "3e CFC",
+  source: "Dossier théorique du chapitre 19 (B4_Ch19_Dossier_theorique_PROF) et questions charnières Q1 à Q5",
+  notions: ["La croissance et ses sources", "Le PIB", "Taux de croissance, PIB nominal et réel", "PIB par habitant et comparaisons"],
+  listes: {
+    sources: ["Plus de travail", "Plus de capital", "Plus de productivité"],
+    pib: ["PIB nominal", "PIB réel"],
+    indicateurs: ["PIB total", "PIB par habitant", "PIB par habitant en PPA"]
+  },
+  cartes: [
+  { id: "g01", n: 0, t: "rv", q: "Qu'est-ce que la croissance économique ?", r: "L'augmentation durable de la valeur réelle des biens et services produits par une économie, mesurée par l'évolution du PIB.", ex: "Les États y tiennent, car elle promet des emplois, des revenus et des recettes fiscales." },
+  { id: "g02", n: 0, t: "qcm", q: "Quelle situation correspond à de la croissance économique ?", choix: ["La production de biens et services, corrigée de l'inflation, augmente d'une année à l'autre", "Les prix augmentent de 3 %, la production reste la même", "Une entreprise genevoise augmente son bénéfice", "La population suisse augmente"], ex: "Une hausse des prix n'est pas une hausse de la production ; une seule entreprise n'est pas toute l'économie ; plus d'habitants ne veut pas dire plus de production." },
+  { id: "g03", n: 0, t: "cat", liste: "sources", q: "Une horlogerie produit 10 % de montres en plus avec le même personnel grâce à un nouveau logiciel.", bon: 2, ex: "Produire davantage avec les mêmes ressources : plus de productivité (innovation, formation, organisation)." },
+  { id: "g04", n: 0, t: "cat", liste: "sources", q: "Une usine achète une nouvelle ligne de production.", bon: 1, ex: "Plus de machines, de bâtiments, d'infrastructures : plus de capital." },
+  { id: "g05", n: 0, t: "cat", liste: "sources", q: "Le taux d'activité des femmes augmente.", bon: 0, ex: "Davantage de personnes actives ou d'heures travaillées : plus de travail (aussi l'immigration, les frontaliers)." },
+  { id: "g06", n: 1, t: "rv", q: "Qu'est-ce que le PIB ?", r: "La valeur de tous les biens et services finaux produits sur le territoire d'un pays pendant une période donnée, en général une année, aux prix du marché.", ex: "On peut le calculer par la production (valeurs ajoutées), par les dépenses ou par les revenus." },
+  { id: "g07", n: 1, t: "qcm", q: "Depuis son bureau à Genève, une architecte dessine les plans d'un hôtel construit à Lyon. Son travail compte dans…", choix: ["le PIB de la Suisse, car elle produit en Suisse", "le PIB de la France, car l'hôtel est en France", "aucun PIB, car un service ne compte pas", "le PIB suisse seulement si elle a la nationalité suisse"], ex: "Le PIB suit le territoire de production, pas la nationalité. Un frontalier qui travaille à Genève compte aussi dans le PIB suisse." },
+  { id: "g08", n: 1, t: "vf", q: "Remplacer une vitre cassée augmente le PIB.", reponse: true, ex: "Le PIB compte la production de l'année, même si elle remplace un bien détruit." },
+  { id: "g09", n: 1, t: "vf", q: "Garder ses propres enfants à la maison compte dans le PIB.", reponse: false, ex: "Seul ce qui a un prix sur le marché est compté. L'économie souterraine non plus n'est pas comptée." },
+  { id: "g10", n: 1, t: "qcm", q: "Ce que gagnent les Suisses à l'étranger entre dans…", choix: ["le revenu national brut (RNB)", "le PIB", "l'IPC", "l'IDH"], ex: "Le PIB ne compte que ce qui est produit en Suisse ; le RNB compte les revenus des Suisses, y compris à l'étranger." },
+  { id: "g11", n: 2, t: "rv", q: "Comment calcule-t-on le taux de croissance du PIB ?", r: "(PIB année N+1 − PIB année N) ÷ PIB année N × 100.", ex: "Exemple : (820 − 800) ÷ 800 × 100 = 2,5 %." },
+  { id: "g12", n: 2, t: "qcm", q: "PIB de l'année N : 800 milliards. PIB de l'année N+1 : 820 milliards. Quel est le taux de croissance ?", choix: ["2,5 %", "20 %", "2,4 %", "0,25 %"], ex: "(820 − 800) ÷ 800 × 100 = 2,5 %. On divise par le PIB de départ, pas par celui d'arrivée." },
+  { id: "g13", n: 2, t: "qcm", q: "Le PIB nominal augmente de 4 % et les prix de 3 %. Quelle est la croissance réelle ?", choix: ["Environ 1 %", "Environ 7 %", "4 %", "Environ −1 %"], ex: "Croissance réelle ≈ croissance nominale − inflation = 4 − 3 = 1 %." },
+  { id: "g14", n: 2, t: "qcm", q: "Le PIB nominal passe de 600 à 624 milliards, l'inflation est de 1,5 %. Quelle est la croissance réelle ?", choix: ["Environ 2,5 %", "4 %", "Environ 5,5 %", "1,5 %"], ex: "Nominal : (624 − 600) ÷ 600 × 100 = 4 %. Réel ≈ 4 − 1,5 = 2,5 %." },
+  { id: "g15", n: 2, t: "cat", liste: "pib", q: "Calculé aux prix courants de l'année, inflation comprise.", bon: 0, ex: "PIB nominal : il donne la taille de l'économie en francs, mais fausse la comparaison d'une année à l'autre." },
+  { id: "g16", n: 2, t: "cat", liste: "pib", q: "Calculé aux prix d'une année de référence, inflation retirée.", bon: 1, ex: "PIB réel : il mesure la croissance réelle d'une année à l'autre." },
+  { id: "g17", n: 3, t: "rv", q: "Comment calcule-t-on le PIB par habitant ?", r: "PIB ÷ nombre d'habitants.", ex: "Exemple : 840 milliards ÷ 9 millions d'habitants = environ CHF 93 333.- par habitant." },
+  { id: "g18", n: 3, t: "qcm", q: "Le PIB réel augmente de 1,4 % et la population de 0,9 %. Le PIB par habitant…", choix: ["augmente d'environ 0,5 %", "augmente d'environ 2,3 %", "baisse d'environ 0,5 %", "augmente de 1,4 %"], ex: "Croissance par habitant ≈ croissance du PIB − croissance de la population = 1,4 − 0,9 = 0,5 %." },
+  { id: "g19", n: 3, t: "qcm", q: "Le PIB d'un pays augmente de 2,2 % et sa population de 1,4 %. Que peut-on dire ?", choix: ["Le PIB par habitant augmente d'environ 0,8 % : le niveau de vie progresse peu", "Le PIB par habitant augmente d'environ 3,6 %", "Le PIB par habitant baisse", "Le niveau de vie progresse de 2,2 %"], ex: "2,2 − 1,4 ≈ 0,8 % : la croissance vient surtout de la population." },
+  { id: "g20", n: 3, t: "qcm", q: "Pour comparer le niveau de vie en Suisse et au Portugal en tenant compte du coût de la vie, on utilise…", choix: ["le PIB par habitant en parité de pouvoir d'achat", "le PIB total", "le taux de croissance du PIB", "le PIB nominal par habitant"], ex: "La PPA corrige les différences de prix entre pays. Le taux de croissance mesure une évolution, pas un niveau." },
+  { id: "g21", n: 3, t: "cat", liste: "indicateurs", q: "La taille et la puissance économique d'un pays", bon: 0, ex: "PIB total : il ne tient compte ni de la population ni des prix." },
+  { id: "g22", n: 3, t: "cat", liste: "indicateurs", q: "La production moyenne par personne", bon: 1, ex: "PIB par habitant : une première idée du niveau de vie." },
+  { id: "g23", n: 3, t: "cat", liste: "indicateurs", q: "Le pouvoir d'achat réel des habitants, corrigé des différences de prix entre pays", bon: 2, ex: "PIB par habitant en PPA, parité de pouvoir d'achat." },
+  { id: "g24", n: 3, t: "rv", q: "Quelle idée illustre le Big Mac Index ?", r: "La parité de pouvoir d'achat : avec le même nombre de dollars, on achète plus dans un pays où les prix sont bas.", ex: "Le magazine The Economist compare le prix d'un même produit très standardisé dans de nombreux pays." }
+  ] },
+{ id: "b4ch19durable", titre: "Ch. 19, bien-être, politique et croissance durable", branche: "B4 Économie", niveau: "3e CFC",
+  source: "Dossier théorique du chapitre 19 (B4_Ch19_Dossier_theorique_PROF) et questions charnières Q6 à Q13",
+  notions: ["Les limites du PIB et le bien-être", "Le rôle de la Confédération", "Effets négatifs et croissance durable"],
+  listes: {
+    limites: ["Activités non déclarées", "Focalisation sur la production", "Développement durable"],
+    conjoncture: ["Conjoncture équilibrée", "Surchauffe", "Récession"],
+    politiques: ["Politique conjoncturelle", "Politique structurelle"],
+    pistes: ["Croissance verte", "Économie circulaire", "Croissance qualitative", "Décroissance"]
+  },
+  cartes: [
+  { id: "h01", n: 0, t: "qcm", q: "Lequel de ces éléments augmente le PIB sans améliorer le bien-être ?", choix: ["Une entreprise répare des vitrines cassées lors d'émeutes", "Un parent garde ses enfants à la maison", "Des bénévoles distribuent des repas", "Un retraité cultive son potager"], ex: "On remplace seulement ce qui existait. Les trois autres activités ne sont pas rémunérées : elles n'entrent pas dans le PIB." },
+  { id: "h02", n: 0, t: "cat", liste: "limites", q: "Le bénévolat n'est pas compté dans le PIB.", bon: 0, ex: "Seules les activités rémunérées et déclarées sont comptées (aussi le ménage, la garde des enfants, le potager)." },
+  { id: "h03", n: 0, t: "cat", liste: "limites", q: "Une reconstruction après une catastrophe augmente le PIB.", bon: 1, ex: "Focalisation sur la production : des dépenses qui réparent un dommage augmentent le PIB." },
+  { id: "h04", n: 0, t: "cat", liste: "limites", q: "La pollution n'est pas déduite du PIB.", bon: 2, ex: "Développement durable : les dégâts sur l'environnement et les ressources épuisées ne sont pas déduits." },
+  { id: "h05", n: 0, t: "rv", q: "Quelle différence y a-t-il entre prospérité et bien-être ?", r: "La prospérité est surtout l'aisance matérielle ; le bien-être comprend aussi la santé, l'éducation, les relations sociales, l'environnement et la satisfaction de vie.", ex: "Plusieurs indicateurs complètent le PIB : IDH, bonheur national brut, indice de performance environnementale, MONET 2030." },
+  { id: "h06", n: 0, t: "qcm", q: "Quelles sont les trois dimensions de l'indice de développement humain (IDH) ?", choix: ["Santé, éducation, niveau de vie", "Revenu, inflation, chômage", "Bonheur, traditions, environnement", "Émissions de CO2, biodiversité, santé environnementale"], ex: "Espérance de vie, durée de scolarisation, revenu par habitant en PPA. L'IDH est calculé chaque année par le PNUD." },
+  { id: "h07", n: 0, t: "qcm", q: "À partir de quelle valeur l'IDH est-il « très élevé » ?", choix: ["0,800", "0,700", "0,550", "0,900"], ex: "Très élevé : 0,800 à 1. Élevé : 0,700 à 0,799. Moyen : 0,550 à 0,699. Faible : moins de 0,550." },
+  { id: "h08", n: 0, t: "qcm", q: "Un pays veut savoir si sa politique contre la pollution progresse. Quel indicateur choisir ?", choix: ["L'indice de performance environnementale", "L'IDH", "Le classement mondial du bonheur", "Le PIB réel"], ex: "Une quarantaine d'indicateurs sur la santé environnementale, les écosystèmes et le climat." },
+  { id: "h09", n: 1, t: "cat", liste: "conjoncture", q: "Croissance trop rapide, facteurs de production saturés, apparition de l'inflation.", bon: 1, ex: "Surchauffe : il faut freiner." },
+  { id: "h10", n: 1, t: "cat", liste: "conjoncture", q: "La production recule, les capacités sont sous-utilisées, le chômage augmente.", bon: 2, ex: "Récession : il faut relancer ; la déflation menace." },
+  { id: "h11", n: 1, t: "qcm", q: "L'économie est en surchauffe et l'inflation monte. Quelle mesure va dans le bon sens ?", choix: ["La BNS relève son taux directeur", "La BNS baisse son taux directeur", "L'État baisse les impôts", "L'État augmente fortement ses investissements"], ex: "Pour freiner : relever le taux, augmenter les impôts, réduire les dépenses. Les trois autres mesures relancent la demande." },
+  { id: "h12", n: 1, t: "cat", liste: "politiques", q: "Financer la recherche et la formation professionnelle sur le long terme.", bon: 1, ex: "Politique structurelle : elle transforme durablement le fonctionnement de l'économie (formation, recherche, conditions-cadres)." },
+  { id: "h13", n: 1, t: "cat", liste: "politiques", q: "Verser une aide unique aux restaurants pendant une crise.", bon: 0, ex: "Politique conjoncturelle : une aide ponctuelle, à court terme." },
+  { id: "h14", n: 1, t: "cat", liste: "politiques", q: "Réduire la TVA pendant une année.", bon: 0, ex: "Politique conjoncturelle : une mesure fiscale temporaire (quelques mois à trois ans)." },
+  { id: "h15", n: 2, t: "qcm", q: "Le jour du dépassement de la Suisse tombe en mai. Qu'est-ce que cela signifie ?", choix: ["Si tout le monde vivait comme en Suisse, les ressources renouvelables de l'année seraient épuisées à cette date", "La Confédération a épuisé son budget annuel", "La Suisse cesse d'importer des marchandises", "Les émissions de CO2 de la Suisse sont nulles après cette date"], ex: "C'est la date à laquelle on a consommé ce que la nature peut renouveler en une année. Il ne s'agit pas du budget de l'État." },
+  { id: "h16", n: 2, t: "qcm", q: "Une économie produit davantage tout en réduisant ses émissions de CO2. Comment appelle-t-on cette évolution ?", choix: ["Le découplage", "La décroissance", "La surchauffe", "La récession"], ex: "Le découplage est l'idée de la croissance verte ; il reste souvent insuffisant." },
+  { id: "h17", n: 2, t: "cat", liste: "pistes", q: "La reprise et le recyclage des capsules", bon: 1, ex: "Économie circulaire : réparer, réutiliser, recycler plutôt que jeter." },
+  { id: "h18", n: 2, t: "cat", liste: "pistes", q: "Réduire volontairement la production et la consommation", bon: 3, ex: "Décroissance. Limites : moins d'emplois et de recettes fiscales, dette publique." },
+  { id: "h19", n: 2, t: "cat", liste: "pistes", q: "Énergies renouvelables et véhicules électriques", bon: 0, ex: "Croissance verte : produire plus en polluant moins grâce à la technologie." },
+  { id: "h20", n: 2, t: "qcm", q: "La croissance économique suisse accélère. Pour une PME de capsules de café, quel effet est le plus probable ?", choix: ["Ses ventes augmentent, mais il devient plus difficile de recruter", "Ses ventes baissent, car les ménages épargnent tout", "Rien ne change, la croissance concerne seulement l'État", "Ses coûts baissent forcément"], ex: "En forte croissance : ventes en hausse, coûts en hausse, recrutement difficile, plus de ressources et de déchets." },
+  { id: "h21", n: 2, t: "vf", q: "Avec la loi sur le climat et l'innovation, acceptée par le peuple en 2023, la Suisse vise zéro émission nette de gaz à effet de serre en 2050.", reponse: true, ex: "Les entreprises doivent aussi atteindre cet objectif." }
+  ] },
+{ id: "b4ch20", titre: "Ch. 20, l'impact de la conjoncture", branche: "B4 Économie", niveau: "3e CFC",
+  source: "Dossier théorique du chapitre 20 (B4_Ch20_Dossier_theorique_PROF) et questions charnières Q1 à Q5",
+  notions: ["La conjoncture et ses indicateurs", "Le cycle et ses phases", "L'impact sur les entreprises", "L'intervention de l'État et de la BNS", "La Suisse, petite économie ouverte"],
+  listes: {
+    indicateurs: ["Avancé", "Coïncident", "Retardé"],
+    phases: ["Expansion", "Surchauffe", "Récession", "Dépression"],
+    adaptation: ["Haute conjoncture", "Basse conjoncture"],
+    approches: ["Libérale traditionnelle", "Keynésienne"]
+  },
+  cartes: [
+  { id: "j201", n: 0, t: "rv", q: "Qu'est-ce que la conjoncture ?", r: "La situation générale de l'économie d'un pays à un moment donné. Sur le long terme l'économie croît, mais en ondulant : ce sont les cycles conjoncturels.", ex: "Le mot vient du latin « junctura » (éléments liés) et « cum » (ensemble)." },
+  { id: "j202", n: 0, t: "qcm", q: "Lequel de ces indicateurs annonce l'évolution future de la conjoncture ?", choix: ["Le baromètre conjoncturel du KOF", "Le taux de chômage du mois passé", "Le PIB de l'année dernière", "Le nombre de faillites de l'année"], ex: "Le baromètre du KOF (EPF Zurich) est un indicateur avancé. Le chômage et les faillites réagissent avec retard ; le PIB passé décrit ce qui a eu lieu." },
+  { id: "j203", n: 0, t: "cat", liste: "indicateurs", q: "L'indice des directeurs d'achat (PMI)", bon: 0, ex: "Indicateur avancé : il annonce l'évolution des prochains mois." },
+  { id: "j204", n: 0, t: "cat", liste: "indicateurs", q: "Le moral des consommateurs", bon: 0, ex: "Indicateur avancé, publié par le SECO." },
+  { id: "j205", n: 0, t: "cat", liste: "indicateurs", q: "Le PIB trimestriel", bon: 1, ex: "Indicateur coïncident : il décrit la situation actuelle, comme la production industrielle." },
+  { id: "j206", n: 0, t: "cat", liste: "indicateurs", q: "Le taux de chômage", bon: 2, ex: "Indicateur retardé : il réagit avec quelques mois de retard." },
+  { id: "j207", n: 0, t: "cat", liste: "indicateurs", q: "Le nombre de faillites", bon: 2, ex: "Indicateur retardé, comme les salaires." },
+  { id: "j208", n: 1, t: "qcm", q: "Le PIB réel recule pendant deux trimestres consécutifs. Dans quelle phase est l'économie ?", choix: ["Récession", "Expansion", "Surchauffe", "Au point culminant"], ex: "On parle souvent de récession quand le PIB réel recule deux trimestres de suite. Le point culminant marque la fin de la hausse, pas un recul prolongé." },
+  { id: "j209", n: 1, t: "rv", q: "Qu'est-ce qu'une dépression ?", r: "Un recul profond et durable de la production, avec un chômage élevé.", ex: "Plus grave qu'une récession, simple baisse de la production." },
+  { id: "j210", n: 1, t: "qcm", q: "Les entreprises tournent au maximum de leurs capacités, le chômage est très bas et les prix montent fortement. Quelle phase ?", choix: ["Surchauffe", "Expansion", "Récession", "Dépression"], ex: "En expansion, les prix augmentent modérément et il reste des capacités libres. En surchauffe, la demande est trop forte." },
+  { id: "j211", n: 1, t: "cat", liste: "phases", q: "Les ménages reportent l'achat d'une voiture, les entreprises ajournent leurs investissements, le chômage partiel augmente.", bon: 2, ex: "Récession : recul de la consommation et des investissements, hausse du chômage partiel." },
+  { id: "j212", n: 1, t: "cat", liste: "phases", q: "Le chômage recule, les commandes progressent, les prix montent modérément.", bon: 0, ex: "Expansion : production et demande en hausse, moral confiant." },
+  { id: "j213", n: 1, t: "cat", liste: "phases", q: "Moral pessimiste, chômage élevé, prix en baisse.", bon: 3, ex: "Dépression : production nettement inférieure au maximum, demande très faible." },
+  { id: "j214", n: 1, t: "cat", liste: "phases", q: "Pénurie de main-d'œuvre qualifiée, salaires au plus haut.", bon: 1, ex: "Surchauffe : chômage très faible, production au maximum des capacités." },
+  { id: "j215", n: 1, t: "vf", q: "En haut du cycle, les tendances sont inflationnistes ; en bas, déflationnistes.", reponse: true, ex: "En haut, la demande dépasse l'offre et les prix montent. En bas, l'offre dépasse la demande et les prix stagnent ou baissent." },
+  { id: "j216", n: 1, t: "qcm", q: "En récession, que devient l'épargne de précaution ?", choix: ["Elle augmente", "Elle diminue", "Elle disparaît", "Elle ne change pas"], ex: "Le moral est incertain : les ménages épargnent davantage. Elle est élevée en dépression, faible en surchauffe." },
+  { id: "j217", n: 2, t: "qcm", q: "En récession, quel problème une entreprise rencontre-t-elle le plus probablement ?", choix: ["Des stocks trop élevés et des ventes en baisse", "Une pénurie de personnel", "Des délais de livraison très longs de ses fournisseurs", "Une hausse rapide des salaires"], ex: "La pénurie de personnel et les délais longs caractérisent la surchauffe ; en récession, les salaires stagnent ou baissent." },
+  { id: "j218", n: 2, t: "cat", liste: "adaptation", q: "Recruter tôt, fidéliser, former.", bon: 0, ex: "En haute conjoncture, le personnel est difficile à trouver." },
+  { id: "j219", n: 2, t: "cat", liste: "adaptation", q: "Réduire les stocks pour libérer des liquidités.", bon: 1, ex: "En basse conjoncture, les ventes baissent : on évite d'immobiliser de l'argent en stock." },
+  { id: "j220", n: 2, t: "cat", liste: "adaptation", q: "Geler les embauches, demander la réduction de l'horaire de travail.", bon: 1, ex: "En basse conjoncture : gel des embauches, RHT, investissements reportés, pression sur les marges." },
+  { id: "j221", n: 2, t: "rv", q: "Qu'est-ce que la réduction de l'horaire de travail (RHT) ?", r: "Une prestation de l'assurance chômage : une entreprise touchée par une baisse d'activité temporaire réduit les heures au lieu de licencier, et l'assurance compense une partie de la perte de salaire.", ex: "Elle est adaptée aux baisses conjoncturelles, pas aux changements structurels." },
+  { id: "j222", n: 3, t: "cat", liste: "approches", q: "En récession, l'État laisse les prix et les salaires s'adapter.", bon: 0, ex: "Approche libérale traditionnelle : rôle de l'État limité au minimum, le marché s'ajuste de lui-même." },
+  { id: "j223", n: 3, t: "cat", liste: "approches", q: "En récession, l'État augmente ses dépenses et accepte un déficit.", bon: 1, ex: "Approche keynésienne (John Maynard Keynes) : l'État soutient l'activité en agissant surtout sur la demande." },
+  { id: "j224", n: 3, t: "qcm", q: "L'économie est en récession. Quelle mesure correspond à l'approche keynésienne ?", choix: ["L'État augmente ses investissements publics", "L'État ne fait rien et laisse le marché s'ajuster", "La BNS relève fortement son taux directeur", "L'État constitue des excédents budgétaires"], ex: "Relever les taux et constituer des excédents freinent l'économie : ce sont des mesures de haute conjoncture." },
+  { id: "j225", n: 3, t: "qcm", q: "Si la BNS relève son taux directeur, que devient la demande ?", choix: ["Elle diminue : les crédits coûtent plus cher, la consommation et les investissements reculent", "Elle augmente", "Elle ne change pas", "Elle augmente, et l'inflation avec elle"], ex: "Taux plus haut, crédits plus chers, consommation et investissements en baisse, demande en baisse, inflation en baisse." },
+  { id: "j226", n: 3, t: "qcm", q: "En dépression, quelles mesures prend l'État ?", choix: ["Beaucoup de contrats publics, des déficits budgétaires", "Peu de contrats publics, des excédents budgétaires", "Moins de contrats publics, une réduction du déficit", "Aucune mesure"], ex: "En bas du cycle, l'État relance par ses dépenses ; la BNS met plus de monnaie en circulation, avec des taux au plus bas." },
+  { id: "j227", n: 4, t: "qcm", q: "Quel est l'effet d'un franc fort ?", choix: ["Les exportations deviennent plus chères, les importations moins chères", "Les exportations deviennent moins chères", "Les importations deviennent plus chères", "Aucun effet sur le commerce extérieur"], ex: "La Suisse exporte une grande partie de sa production : elle est très exposée au cours du franc et à la conjoncture internationale." },
+  { id: "j228", n: 4, t: "qcm", q: "Pourquoi un ralentissement en Europe touche-t-il fortement la Suisse ?", choix: ["L'Union européenne est son premier client : les exportations reculent", "Les prix du pétrole baissent", "Le franc s'affaiblit forcément", "Les frontaliers ne viennent plus travailler"], ex: "Petite économie ouverte, la Suisse dépend de ses clients étrangers, au premier rang l'Union européenne." }
+  ] },
+{ id: "b4ch21", titre: "Ch. 21, les politiques économiques", branche: "B4 Économie", niveau: "3e CFC",
+  source: "Dossier théorique du chapitre 21 (B4_Ch21_Dossier_theorique_PROF) et questions charnières Q1 à Q12",
+  notions: ["Politique conjoncturelle et structurelle", "Le carré et l'hexagone magiques", "La politique monétaire", "Les politiques fiscale, budgétaire et sociale", "Les effets sur les entreprises"],
+  listes: {
+    politiques: ["Politique conjoncturelle", "Politique structurelle"],
+    fonctions: ["Financer", "Réguler", "Inciter", "Redistribuer"]
+  },
+  cartes: [
+  { id: "t01", n: 0, t: "rv", q: "Qu'est-ce que la politique économique ?", r: "L'ensemble des interventions de l'État sur l'activité économique pour atteindre la croissance, le plein emploi, la stabilité des prix et la justice sociale.", ex: "Il faut d'abord poser un diagnostic, puis fixer des priorités, et enfin choisir les instruments." },
+  { id: "t02", n: 0, t: "qcm", q: "Quelle mesure relève de la politique conjoncturelle ?", choix: ["Baisser le taux directeur pendant une récession", "Réformer la formation professionnelle", "Relever l'âge de la retraite", "Construire une ligne ferroviaire sur vingt ans"], ex: "Conjoncturelle : court terme, atténuer les fluctuations. Les trois autres mesures transforment durablement l'économie : politique structurelle." },
+  { id: "t03", n: 0, t: "cat", liste: "politiques", q: "Réformer la formation professionnelle", bon: 1, ex: "Politique structurelle : formation, recherche, infrastructures, aménagement du territoire, réformes." },
+  { id: "t04", n: 0, t: "cat", liste: "politiques", q: "Relever l'âge de la retraite", bon: 1, ex: "Réforme de long terme : plus de main-d'œuvre disponible, AVS soulagée." },
+  { id: "t05", n: 0, t: "cat", liste: "politiques", q: "Débloquer rapidement des aides et des crédits aux entreprises pendant une pandémie", bon: 0, ex: "Politique conjoncturelle de relance, à court terme, par des dépenses extraordinaires." },
+  { id: "t06", n: 0, t: "qcm", q: "Pourquoi la politique structurelle ne donne-t-elle pas de résultats rapides ?", choix: ["Elle transforme le fonctionnement de l'économie, ce qui prend des années", "Elle est décidée par la BNS", "Elle est interdite en récession", "Elle ne concerne que les cantons"], ex: "Elle agit sur les institutions, les relations entre acteurs et le fonctionnement des marchés." },
+  { id: "t07", n: 1, t: "rv", q: "Quels sont les quatre objectifs du carré magique de Kaldor ?", r: "Croissance économique, plein emploi, stabilité des prix, équilibre du commerce extérieur.", ex: "Indicateurs : PIB réel, taux de chômage, inflation (IPC), balance des transactions courantes." },
+  { id: "t08", n: 1, t: "qcm", q: "Quel indicateur mesure l'objectif de stabilité des prix ?", choix: ["Le taux d'inflation (IPC)", "Le taux de chômage", "La balance des transactions courantes", "La croissance du PIB réel"], ex: "Le chômage mesure le plein emploi, la balance l'équilibre extérieur, le PIB réel la croissance." },
+  { id: "t09", n: 1, t: "qcm", q: "Pourquoi le carré de Kaldor est-il dit « magique » ?", choix: ["Il est presque impossible d'atteindre les quatre objectifs en même temps", "Il garantit la croissance", "Il est calculé par la BNS", "Il ne change jamais"], ex: "Plus la surface du quadrilatère est grande, meilleure est la santé économique du pays." },
+  { id: "t10", n: 1, t: "rv", q: "Quels objectifs l'hexagone magique ajoute-t-il au carré ?", r: "L'équité sociale et la qualité de l'environnement.", ex: "Ils viennent du développement durable." },
+  { id: "t11", n: 1, t: "qcm", q: "La BNS relève fortement son taux pour combattre l'inflation. Avec quel objectif cette mesure peut-elle entrer en conflit ?", choix: ["Le plein emploi", "La stabilité des prix", "L'équité sociale", "La qualité de l'environnement"], ex: "Elle sert la stabilité des prix, mais freine la demande : elle menace le plein emploi et la croissance." },
+  { id: "t12", n: 1, t: "qcm", q: "Une taxe élevée sur les carburants sert surtout…", choix: ["la qualité de l'environnement, au risque de la croissance à court terme et du pouvoir d'achat", "la stabilité des prix", "le plein emploi", "l'équilibre du commerce extérieur"], ex: "Chaque mesure sert un objectif et peut en menacer un autre." },
+  { id: "t13", n: 2, t: "qcm", q: "Quelle est la priorité de la BNS ?", choix: ["Assurer la stabilité des prix, une inflation entre 0 et 2 %", "Faire le plus de bénéfices possible pour les cantons", "Fixer les salaires", "Financer le budget de la Confédération"], ex: "La BNS vise la stabilité de la monnaie, interne (prix) et externe (cours du franc). Elle ne finance pas l'État." },
+  { id: "t14", n: 2, t: "qcm", q: "Quel est l'instrument principal de la BNS ?", choix: ["Le taux directeur, auquel elle prête aux banques commerciales", "La TVA", "Le budget de la Confédération", "Les salaires minimaux"], ex: "Il oriente les taux des banques. Si nécessaire, la BNS intervient aussi sur le marché des changes." },
+  { id: "t15", n: 2, t: "vf", q: "La BNS agit de façon indépendante du gouvernement.", reponse: true, ex: "La Constitution (article 99) lui confie la politique monétaire." },
+  { id: "t16", n: 2, t: "qcm", q: "Face à un risque de déflation, que fait la BNS ?", choix: ["Elle baisse son taux directeur pour encourager le crédit", "Elle relève son taux directeur", "Elle retire de la monnaie de l'économie", "Elle augmente la TVA"], ex: "Taux plus bas, emprunts plus nombreux, consommation et investissements en hausse. La TVA relève de l'État." },
+  { id: "t17", n: 2, t: "rv", q: "Pourquoi la déflation est-elle dangereuse ?", r: "Elle peut déclencher une spirale : on reporte ses achats, la production baisse, le chômage augmente, les salaires baissent, la demande et les prix baissent encore.", ex: "C'est pourquoi la BNS vise une inflation entre 0 et 2 %, sans déflation." },
+  { id: "t18", n: 3, t: "cat", liste: "fonctions", q: "La taxe au sac poubelle", bon: 2, ex: "Inciter : encourager ou décourager un comportement (aussi la taxe sur le CO2)." },
+  { id: "t19", n: 3, t: "cat", liste: "fonctions", q: "L'impôt progressif", bon: 3, ex: "Redistribuer : réduire les inégalités en transférant une partie des recettes." },
+  { id: "t20", n: 3, t: "cat", liste: "fonctions", q: "Payer les enseignants et construire une autoroute", bon: 0, ex: "Financer : la fonction première des impôts." },
+  { id: "t21", n: 3, t: "cat", liste: "fonctions", q: "Baisser temporairement un impôt en récession", bon: 1, ex: "Réguler : stimuler l'activité en baissant les impôts, la freiner en les augmentant." },
+  { id: "t22", n: 3, t: "qcm", q: "En récession, une politique budgétaire de relance consiste à…", choix: ["augmenter les dépenses publiques et accepter un déficit", "réduire les dépenses publiques", "constituer des excédents", "augmenter fortement la TVA"], ex: "Réduire les dépenses, c'est la rigueur ; les excédents conviennent à la haute conjoncture ; une hausse d'impôt freine la demande." },
+  { id: "t23", n: 3, t: "qcm", q: "Quel solde budgétaire convient à la haute conjoncture ?", choix: ["Un excédent", "Un déficit", "Une dette en hausse", "Aucun budget"], ex: "Recettes > dépenses : excédent, en haute conjoncture. Le déficit convient à la récession." },
+  { id: "t24", n: 3, t: "qcm", q: "Que prévoit le frein à l'endettement ?", choix: ["Des déficits limités en ralentissement et des excédents en haute conjoncture", "Aucun déficit n'est jamais autorisé", "La dette doit doubler tous les dix ans", "La BNS finance les déficits de la Confédération"], ex: "Sur un cycle, les dépenses de la Confédération ne doivent pas dépasser ses recettes." },
+  { id: "t25", n: 3, t: "vf", q: "Le frein à l'endettement a été accepté par le peuple en 2001 et figure dans la Constitution.", reponse: true, ex: "Article 126, appliqué depuis 2003. Il fait débat : finances saines pour les uns, investissements publics trop limités pour les autres." },
+  { id: "t26", n: 3, t: "qcm", q: "Pourquoi l'assurance chômage stabilise-t-elle la conjoncture ?", choix: ["Elle maintient une partie du revenu des chômeurs, donc leur consommation", "Elle augmente les impôts en récession", "Elle supprime le chômage", "Elle est financée par la BNS"], ex: "Elle atténue les effets du chômage sans le supprimer ; elle est financée par les cotisations." },
+  { id: "t27", n: 3, t: "rv", q: "Qu'est-ce qu'un stabilisateur automatique ?", r: "Un mécanisme qui amortit la crise sans nouvelle décision politique, comme l'assurance chômage et la réduction de l'horaire de travail.", ex: "Les ménages touchés gardent une partie de leur revenu et continuent de consommer." },
+  { id: "t28", n: 4, t: "qcm", q: "La BNS relève son taux directeur et le franc s'apprécie. Pour une PME exportatrice, quel est l'effet le plus probable ?", choix: ["Ses produits sont plus chers à l'étranger et ses crédits coûtent plus", "Ses exportations augmentent fortement", "Ses coûts de financement baissent", "Aucun effet"], ex: "On évalue en trois étapes : la mesure, le mécanisme (taux, prix, revenus, demande), les effets sur ventes, coûts, financement et emploi." },
+  { id: "t29", n: 4, t: "qcm", q: "La BNS relève son taux directeur. Pour une entreprise de construction, quel est l'effet le plus probable ?", choix: ["Les prêts hypothécaires renchérissent, moins de clients font construire", "Elle reçoit plus de commandes", "Ses matériaux deviennent moins chers", "Aucun effet"], ex: "Le crédit plus cher freine la demande de logements neufs." },
+  { id: "t30", n: 4, t: "qcm", q: "Le franc s'apprécie. Pour un distributeur qui importe, quel est l'effet le plus probable ?", choix: ["Ses achats à l'étranger coûtent moins cher", "Ses achats à l'étranger coûtent plus cher", "Il ne peut plus importer", "Aucun effet"], ex: "Une même mesure n'a pas le même effet sur toutes les entreprises : l'exportateur perd, l'importateur gagne." },
+  { id: "t31", n: 4, t: "qcm", q: "Le Conseil fédéral présente un budget avec un excédent structurel grâce à un programme d'allègement. De quelle politique s'agit-il ?", choix: ["Budgétaire, sous la règle du frein à l'endettement", "Monétaire", "Structurelle uniquement", "Sociale"], ex: "Le budget annuel relève de la politique budgétaire ; la politique monétaire relève de la BNS." }
+  ] }
+];
+const TYPES_COMPTE = ["Actif", "Passif", "Charge", "Produit"], COTES = ["Débit", "Crédit"];
+const CARTES = {}; CHAPITRES.forEach(c => c.cartes.forEach(k => { k.chap = c.id; CARTES[k.id] = k; }));
+
+// ───────── Outils ─────────
+const $ = s => document.querySelector(s);
+const app = $("#app");
+function esc(s){ return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function aujourdhui(){ const d = new Date(); return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); }
+function dateDe(jour){ const d = new Date(jour * 864e5); return String(d.getUTCDate()).padStart(2,"0") + "." + String(d.getUTCMonth()+1).padStart(2,"0") + "." + d.getUTCFullYear(); }
+function melange(t){ t = t.slice(); for (let i = t.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [t[i], t[j]] = [t[j], t[i]]; } return t; }
+function lire(cle, defaut){ try { const v = localStorage.getItem(cle); return v ? JSON.parse(v) : defaut; } catch(e){ return defaut; } }
+function ecrire(cle, v){ try { localStorage.setItem(cle, JSON.stringify(v)); return true; } catch(e){ return false; } }
+function idHasard(){ let s = ""; for (let i = 0; i < 6; i++) s += "abcdefghijkmnpqrstuvwxyz23456789"[Math.floor(Math.random() * 32)]; return s; }
+function pct(x){ return Math.round(x * 100) + " %"; }
+
+// ───────── État de l'élève (dans ce navigateur seulement) ─────────
+let E = lire(CLE, null);
+function nouvelEtat(){ return { classe: null, chapitres: [], dev: idHasard(), cartes: {}, jour: { j: 0, nouvelles: 0 }, prenom: "", nom: "" }; }
+if (!E || typeof E !== "object" || !E.cartes) E = nouvelEtat();
+if (!E.dev) E.dev = idHasard();
+let stockageOk = ecrire(CLE, E);
+function sauver(){ stockageOk = ecrire(CLE, E); }
+function etatCarte(id){ return E.cartes[id] || { b: 0, due: 0, a: 0, s: 0 }; }
+
+// Boîtes de Leitner : juste → boîte suivante (une nouvelle carte juste passe en boîte 2) ; faux → boîte 1.
+function noter(id, juste){
+  const k = etatCarte(id), j = aujourdhui();
+  k.a++; if (juste) k.s++;
+  k.b = juste ? Math.min(Math.max(k.b, 1) + 1, 5) : 1;
+  k.due = j + INTERVALLES[k.b];
+  k.vu = j;
+  E.cartes[id] = k; sauver();
+}
+function cartesActives(){ return CHAPITRES.filter(c => E.chapitres.includes(c.id)).flatMap(c => c.cartes); }
+function bilanDuJour(){
+  const j = aujourdhui();
+  if (E.jour.j !== j) E.jour = { j, nouvelles: 0 };
+  const toutes = cartesActives();
+  const dues = toutes.filter(k => { const e = etatCarte(k.id); return e.b > 0 && e.due <= j; })
+    .sort((x, y) => etatCarte(x.id).b - etatCarte(y.id).b || etatCarte(x.id).due - etatCarte(y.id).due);
+  const neuves = toutes.filter(k => etatCarte(k.id).b === 0);
+  const nbNeuves = Math.max(0, Math.min(MAX_NOUVELLES - E.jour.nouvelles, MAX_SEANCE - Math.min(dues.length, MAX_SEANCE), neuves.length));
+  return { dues: dues.slice(0, MAX_SEANCE), neuves: neuves.slice(0, nbNeuves), toutes };
+}
+function prochaineRevue(){
+  const j = aujourdhui(); let min = null;
+  cartesActives().forEach(k => { const e = etatCarte(k.id); if (e.b > 0 && e.due > j && (min === null || e.due < min)) min = e.due; });
+  return min;
+}
+
+// ───────── Navigation ─────────
+let vue = "accueil";
+function aller(v){ vue = v; rendre(); window.scrollTo(0, 0); }
+function onglets(){
+  const nav = $("#onglets");
+  if (vue === "enseignant"){ nav.innerHTML = `<button type="button" data-v="accueil">Retour aux révisions</button>`; }
+  else if (!E.classe || !E.chapitres.length || vue === "seance"){ nav.innerHTML = ""; }
+  else {
+    nav.innerHTML = [["accueil","Aujourd'hui"],["resultats","Mes résultats"],["reglages","Réglages"]]
+      .map(([v, l]) => `<button type="button" data-v="${v}" ${vue === v ? 'aria-current="page"' : ""}>${l}</button>`).join("");
+  }
+  nav.querySelectorAll("button").forEach(b => b.onclick = () => { if (b.dataset.v === "accueil" && location.hash){ try { history.replaceState(null, "", location.pathname + location.search); } catch(e){} } aller(b.dataset.v); });
+}
+function rendre(){
+  onglets();
+  if (vue === "enseignant") return vueEnseignant();
+  if (!E.classe || !E.chapitres.length) return vueDepart();
+  if (vue === "seance") return vueSeance();
+  if (vue === "resultats") return vueResultats();
+  if (vue === "reglages") return vueDepart(true);
+  return vueAccueil();
+}
+
+// ───────── Premier lancement / réglages ─────────
+function vueDepart(reglages){
+  app.innerHTML = `
+    ${reglages ? "<h1>Réglages</h1>" : `<h1>Bienvenue</h1><p class="muted">Chaque jour, l'application vous propose les cartes à revoir au bon moment. Une séance dure environ dix minutes. Votre progression reste dans ce navigateur : rien n'est envoyé.</p>`}
+    ${stockageOk ? "" : `<p class="avis">Ce navigateur n'enregistre pas votre progression (navigation privée ?). Vous pouvez réviser, mais tout repartira de zéro à la prochaine visite.</p>`}
+    <h2>Votre année</h2>
+    <div class="liste-choix" role="radiogroup" aria-label="Votre année">
+      ${CLASSES.map((c, i) => `<label><input type="radio" name="classe" value="${i}" ${E.classe === c ? "checked" : ""}> ${esc(c)}</label>`).join("")}
+    </div>
+    <h2>Chapitres à réviser</h2>
+    ${[...new Set(CHAPITRES.map(c => c.branche))].map(b => `<h3>${esc(b)}</h3><div class="liste-choix">
+      ${CHAPITRES.filter(c => c.branche === b).map(c => `<label><input type="checkbox" name="chap" value="${c.id}" ${E.chapitres.includes(c.id) ? "checked" : ""}> ${esc(c.titre)} <span class="muted">(${c.cartes.length} cartes)</span></label>`).join("")}
+    </div>`).join("")}
+    <p class="muted" style="margin-top:10px">D'autres chapitres s'ajouteront au fil du cours.</p>
+    <p id="msg-depart" class="avis" hidden></p>
+    <div class="suite"><button type="button" class="btn principal large" id="valider-depart">${reglages ? "Enregistrer" : "Commencer"}</button></div>`;
+  $("#valider-depart").onclick = () => {
+    const c = app.querySelector('input[name=classe]:checked');
+    const ch = [...app.querySelectorAll('input[name=chap]:checked')].map(x => x.value);
+    const m = $("#msg-depart");
+    if (!c){ m.textContent = "Choisissez votre année."; m.hidden = false; return; }
+    if (!ch.length){ m.textContent = "Choisissez au moins un chapitre."; m.hidden = false; return; }
+    E.classe = CLASSES[+c.value]; E.chapitres = ch; sauver(); aller("accueil");
+  };
+}
+
+// ───────── Accueil élève ─────────
+function htmlBoites(cartes){
+  const n = [0,0,0,0,0,0]; cartes.forEach(k => n[etatCarte(k.id).b]++);
+  const total = cartes.length || 1;
+  const noms = ["Nouvelles", "Boîte 1", "Boîte 2", "Boîte 3", "Boîte 4", "Boîte 5"];
+  const sous = ["pas encore vues", "chaque jour", "tous les 2 jours", "tous les 4 jours", "tous les 8 jours", "acquises, 16 jours"];
+  return `<div class="boites">${n.map((x, i) => `<div class="boite ${i === 0 ? "neuve" : ""}"><b>${x}</b><span>${noms[i]}</span><span>${sous[i]}</span><div class="jauge"><i style="width:${Math.round(x / total * 100)}%"></i></div></div>`).join("")}</div>`;
+}
+function vueAccueil(){
+  const d = bilanDuJour(), nb = d.dues.length + d.neuves.length, pr = prochaineRevue();
+  const titres = CHAPITRES.filter(c => E.chapitres.includes(c.id)).map(c => c.titre).join(", ");
+  $("#sous-titre").textContent = E.classe + " · " + titres;
+  const branches = new Set(CHAPITRES.filter(c => E.chapitres.includes(c.id)).map(c => c.branche));
+  const neufs = CHAPITRES.filter(c => branches.has(c.branche) && !E.chapitres.includes(c.id) && !(E.ecartes || []).includes(c.id));
+  app.innerHTML = `
+    ${neufs.length ? `<div class="avis"><strong>Nouveau chapitre : ${esc(neufs[0].titre)}</strong> (${neufs[0].cartes.length} cartes). <span class="rang" style="margin-top:8px"><button type="button" class="btn petit principal" id="ajout-chap">Ajouter à mes révisions</button><button type="button" class="btn petit" id="plus-tard">Pas maintenant</button></span><span class="muted" style="display:block;font-size:14px;margin-top:6px">Vous pourrez toujours l'ajouter dans Réglages.</span></div>` : ""}
+    <p class="etiquette">${dateDe(aujourdhui())}</p>
+    <h1>${nb ? `Aujourd'hui : ${nb} carte${nb > 1 ? "s" : ""}` : "Rien à revoir aujourd'hui"}</h1>
+    <p class="muted">${nb ? `${d.dues.length} à revoir, ${d.neuves.length} nouvelle${d.neuves.length > 1 ? "s" : ""}. Environ ${Math.max(2, Math.round(nb * 0.5))} minutes.` : (pr ? `Prochaines cartes le ${dateDe(pr)}. Revenez à ce moment-là : c'est l'espacement qui fait retenir.` : "Toutes les cartes sont vues.")}</p>
+    ${nb ? `<div class="suite" style="justify-content:flex-start"><button type="button" class="btn principal large" id="go">Commencer la séance</button></div>` : ""}
+    <h2>Vos boîtes</h2>
+    ${htmlBoites(d.toutes)}
+    <p class="legende">Réponse juste : la carte passe dans la boîte suivante et revient plus tard. Réponse fausse : retour en boîte 1, la carte revient demain.</p>`;
+  const go = $("#go"); if (go) go.onclick = () => { demarrerSeance(); };
+  if (neufs.length){
+    $("#ajout-chap").onclick = () => { E.chapitres.push(neufs[0].id); sauver(); vueAccueil(); };
+    $("#plus-tard").onclick = () => { E.ecartes = [...(E.ecartes || []), neufs[0].id]; sauver(); vueAccueil(); };
+  }
+}
+
+// ───────── Séance ─────────
+let S = null;
+function demarrerSeance(){
+  const d = bilanDuJour();
+  S = { file: [...d.dues.map(k => ({ id: k.id, rattrapage: false })), ...d.neuves.map(k => ({ id: k.id, rattrapage: false }))],
+        i: 0, justes: 0, faux: 0, total: d.dues.length + d.neuves.length, neuvesIds: new Set(d.neuves.map(k => k.id)), repondu: false };
+  aller("seance");
+}
+function vueSeance(){
+  if (!S || S.i >= S.file.length) return finSeance();
+  const item = S.file[S.i], k = CARTES[item.id], chap = CHAPITRES.find(c => c.id === k.chap);
+  const e = etatCarte(k.id);
+  S.repondu = false;
+  const boiteTxt = item.rattrapage ? "À revoir encore une fois" : (e.b === 0 ? "Nouvelle carte" : "Boîte " + e.b);
+  const fait = Math.min(S.i, S.file.length);
+  let corps = "";
+  if (k.t === "qcm"){
+    S.ordre = melange(k.choix.map((_, i) => i));
+    corps = `<div class="choix">${S.ordre.map((ix, p) => `<button type="button" data-r="${ix}"><span class="cle">${p + 1}</span><span>${esc(k.choix[ix])}</span></button>`).join("")}</div>`;
+  } else if (k.t === "vf"){
+    corps = `<div class="choix masses"><button type="button" data-r="1"><span class="cle">1</span><span>Vrai</span></button><button type="button" data-r="0" style="grid-column:auto"><span class="cle">2</span><span>Faux</span></button></div>`;
+  } else if (k.t === "cat"){
+    corps = `<div class="choix masses">${chap.listes[k.liste].map((m, i) => `<button type="button" data-r="${i}" style="grid-column:auto"><span class="cle">${i + 1}</span><span>${esc(m)}</span></button>`).join("")}</div>`;
+  } else if (k.t === "dc"){
+    corps = `<div class="choix masses">${COTES.map((m, i) => `<button type="button" data-r="${i}" style="grid-column:auto"><span class="cle">${i + 1}</span><span>${m}</span></button>`).join("")}</div>`;
+  } else if (k.t === "type"){
+    corps = `<p class="muted" style="margin-top:-8px">De quel type est ce compte ?</p><div class="choix masses">${TYPES_COMPTE.map((m, i) => `<button type="button" data-r="${i}" style="grid-column:auto"><span class="cle">${i + 1}</span><span>${m}</span></button>`).join("")}</div>`;
+  } else if (k.t === "classer"){
+    corps = `<p class="muted" style="margin-top:-8px">Dans quelle masse du bilan classe-t-on ce compte ?</p><div class="choix masses">${MASSES.map((m, i) => `<button type="button" data-r="${i}"><span class="cle">${i + 1}</span><span>${esc(m)}</span></button>`).join("")}</div>`;
+  } else {
+    corps = `<p class="muted">Répondez dans votre tête, puis retournez la carte.</p><div class="suite" style="justify-content:flex-start"><button type="button" class="btn principal" id="retourner">Retourner la carte</button></div><div id="verso"></div>`;
+  }
+  app.innerHTML = `
+    <div class="progres" role="progressbar" aria-valuemin="0" aria-valuemax="${S.file.length}" aria-valuenow="${fait}" aria-label="Avancement de la séance"><i style="width:${fait / S.file.length * 100}%"></i></div>
+    <div class="fiche">
+      <div class="entete"><span>${esc(chap.titre)} · ${esc(chap.notions[k.n])}</span><span>${S.i + 1} / ${S.file.length} · ${boiteTxt}</span></div>
+      <div class="question">${esc(k.q)}</div>
+      ${corps}
+      <div id="retour"></div>
+    </div>
+    <div class="suite"><button type="button" class="btn" id="arreter">Arrêter pour aujourd'hui</button></div>`;
+  $("#arreter").onclick = () => { S = null; aller("accueil"); };
+  app.querySelectorAll(".choix button").forEach(b => b.onclick = () => repondre(k, item, b));
+  const ret = $("#retourner");
+  if (ret){ ret.onclick = () => retourner(k, item); ret.focus(); }
+  else { const premier = app.querySelector(".choix button"); if (premier) premier.focus({ preventScroll: true }); }
+}
+function bonneReponse(k){
+  if (k.t === "qcm") return 0;
+  if (k.t === "vf") return k.reponse ? 1 : 0;
+  if (k.t === "classer") return k.masse;
+  if (k.t === "dc") return k.cote;
+  if (k.t === "type") return k.type;
+  if (k.t === "cat") return k.bon;
+}
+function texteBonne(k){
+  if (k.t === "qcm") return k.choix[0];
+  if (k.t === "vf") return k.reponse ? "Vrai" : "Faux";
+  if (k.t === "classer") return MASSES[k.masse];
+  if (k.t === "dc") return COTES[k.cote];
+  if (k.t === "type") return TYPES_COMPTE[k.type];
+  if (k.t === "cat") return CHAPITRES.find(c => c.id === k.chap).listes[k.liste][k.bon];
+  return k.r;
+}
+function repondre(k, item, bouton){
+  if (S.repondu) return; S.repondu = true;
+  const r = +bouton.dataset.r, juste = r === bonneReponse(k);
+  app.querySelectorAll(".choix button").forEach(b => { b.disabled = true; if (+b.dataset.r === bonneReponse(k)) b.classList.add("juste"); });
+  if (!juste) bouton.classList.add("faux");
+  conclure(k, item, juste);
+}
+function retourner(k, item){
+  $("#retourner").parentElement.remove();
+  $("#verso").innerHTML = `<div class="verso"><strong>${esc(k.r)}</strong></div>
+    <div class="suite" style="justify-content:flex-start"><button type="button" class="btn" id="pas-su"><span class="cle" style="font-family:var(--mono);font-size:14px">2</span> Je ne savais pas</button><button type="button" class="btn principal" id="su"><span class="cle" style="font-family:var(--mono);font-size:14px">1</span> Je savais</button></div>`;
+  S.repondu = false;
+  const fin = juste => { if (S.repondu) return; S.repondu = true; $("#su").disabled = $("#pas-su").disabled = true; conclure(k, item, juste); };
+  $("#su").onclick = () => fin(true); $("#pas-su").onclick = () => fin(false); $("#su").focus();
+}
+function conclure(k, item, juste){
+  if (!item.rattrapage){
+    if (S.neuvesIds.has(k.id)){ E.jour.nouvelles++; }
+    noter(k.id, juste);
+    if (juste) S.justes++; else { S.faux++; S.file.push({ id: k.id, rattrapage: true }); }
+  }
+  const e = etatCarte(k.id);
+  const suite = item.rattrapage ? "" : (juste ? (e.b === 5 ? " Carte acquise : elle revient dans 16 jours." : ` Elle passe en boîte ${e.b} et revient dans ${INTERVALLES[e.b]} jours.`) : " Retour en boîte 1 : elle revient en fin de séance, puis demain.");
+  $("#retour").innerHTML = `<div class="retour ${juste ? "ok" : "ko"}" role="status"><strong>${juste ? (k.t === "rv" ? "Bien." : "Juste.") : (k.t === "rv" ? "À revoir." : "Pas tout à fait. Réponse : " + esc(texteBonne(k)))}</strong>${esc(k.ex)}<span class="muted">${suite}</span></div>
+    <div class="suite"><button type="button" class="btn principal" id="suivante">${S.i + 1 < S.file.length ? "Carte suivante" : "Terminer"}</button></div>`;
+  $("#suivante").onclick = () => { S.i++; vueSeance(); window.scrollTo(0, 0); };
+  $("#suivante").focus({ preventScroll: false });
+}
+function finSeance(){
+  const pr = prochaineRevue(), d = bilanDuJour();
+  const r = S || { justes: 0, faux: 0 };
+  S = null; onglets();
+  app.innerHTML = `
+    <p class="etiquette">Séance terminée</p>
+    <h1>Bien travaillé pour aujourd'hui</h1>
+    <div class="chiffres"><div><b>${r.justes + r.faux}</b><span>cartes revues</span></div><div><b>${r.justes}</b><span>justes du premier coup</span></div><div><b>${r.faux}</b><span>à revoir</span></div></div>
+    <p>${d.dues.length + d.neuves.length ? `Il reste ${d.dues.length + d.neuves.length} carte(s) possible(s) aujourd'hui.` : (pr ? `Prochaine séance : ${dateDe(pr)}.` : "")}</p>
+    ${htmlBoites(cartesActives())}
+    <div class="suite" style="justify-content:flex-start"><button type="button" class="btn principal" id="retour-accueil">Retour à l'accueil</button><button type="button" class="btn" id="vers-resultats">Mes résultats</button></div>`;
+  $("#retour-accueil").onclick = () => aller("accueil");
+  $("#vers-resultats").onclick = () => aller("resultats");
+}
+
+// Raccourcis clavier pendant la séance : 1 à 5 pour répondre, Entrée pour la carte suivante.
+document.addEventListener("keydown", ev => {
+  if (vue !== "seance" || ev.target.matches("input,textarea,select")) return;
+  const n = parseInt(ev.key, 10);
+  if (!isNaN(n)){
+    const su = $("#su"), ps = $("#pas-su");
+    if (su && !su.disabled && (n === 1 || n === 2)){ (n === 1 ? su : ps).click(); return; }
+    const b = app.querySelectorAll(".choix button")[n - 1]; if (b && !b.disabled) b.click();
+  } else if (ev.key === "Enter" && $("#suivante") && document.activeElement !== $("#suivante")){ $("#suivante").click(); }
+});
+
+// ───────── Codage des résultats (QR anonyme) ─────────
+// r1-<année>-<chapitre>-<appareil>-<jour>-<cartes> ; pour chaque carte, dans l'ordre du chapitre : boîte, essais, réussites (base 36, plafonnés à 35).
+function coder(chapId){
+  const c = CHAPITRES.find(x => x.id === chapId);
+  const cartes = c.cartes.map(k => { const e = etatCarte(k.id); return e.b.toString(36) + Math.min(e.a, 35).toString(36) + Math.min(e.s, 35).toString(36); }).join("");
+  return ["r1", CLASSES.indexOf(E.classe), chapId, E.dev, aujourdhui().toString(36), cartes].join("-");
+}
+function decoder(code){
+  const m = /^r1-(\d+)-([a-z0-9]+)-([a-z0-9]{6})-([a-z0-9]+)-([a-z0-9]*)$/.exec(String(code).trim().replace(/^.*#/, "").toLowerCase());
+  if (!m) return null;
+  const c = CHAPITRES.find(x => x.id === m[2]); if (!c) return null;
+  const cartes = {};
+  for (let i = 0; i * 3 + 2 < m[5].length && i < c.cartes.length; i++){
+    const t = m[5].substr(i * 3, 3);
+    cartes[c.cartes[i].id] = { b: parseInt(t[0], 36), a: parseInt(t[1], 36), s: parseInt(t[2], 36) };
+  }
+  return { classe: CLASSES[+m[1]] || "Autre", chap: c.id, dev: m[3], jour: parseInt(m[4], 36), cartes, nom: "" };
+}
+function fichierEleve(){
+  const cartes = {}; cartesActives().forEach(k => { const e = etatCarte(k.id); cartes[k.id] = { b: e.b, a: e.a, s: e.s }; });
+  return { type: "revisions-espacees-resultats", version: 1, prenom: E.prenom, nom: E.nom, classe: E.classe, dev: E.dev, jour: aujourdhui(), chapitres: E.chapitres, cartes };
+}
+async function enregistrer(nom, texte, zoneSecours){
+  let dl = null; try { dl = await window.claude?.use?.("downloads"); } catch(e){}
+  if (dl){
+    try { await dl.save({ filename: nom, data: texte }); return "Fichier enregistré."; }
+    catch(e){ if (e && e.code === "declined") return "Enregistrement annulé."; }
+  }
+  zoneSecours.hidden = false; zoneSecours.querySelector("textarea").value = texte;
+  return "Ce navigateur ne permet pas de télécharger ici : copiez le texte ci-dessous.";
+}
+async function copier(texte, el){
+  try { await navigator.clipboard.writeText(texte); return "Copié."; }
+  catch(e){ if (el){ el.focus(); el.select && el.select(); } return "Sélectionnez le texte et copiez-le (Ctrl C)."; }
+}
+
+// ───────── Mes résultats (élève) ─────────
+function vueResultats(){
+  const chap = E.chapitres[0];
+  app.innerHTML = `
+    <h1>Mes résultats</h1>
+    <p class="muted">Deux façons de transmettre vos résultats à votre enseignant. Rien n'est envoyé automatiquement.</p>
+    <div class="bloc">
+      <h3 style="margin-top:0">Code anonyme</h3>
+      <p class="muted">Montrez ce QR code à votre enseignant. Il contient votre année et vos réussites par carte, jamais votre nom.</p>
+      ${E.chapitres.length > 1 ? `<label class="champ">Chapitre<select id="chap-qr">${E.chapitres.map(id => `<option value="${id}">${esc(CHAPITRES.find(c => c.id === id).titre)}</option>`).join("")}</select></label>` : ""}
+      <div class="qr" id="qr"></div>
+      <div class="code" id="code-txt"></div>
+      <div class="rang" style="margin-top:10px"><button type="button" class="btn petit" id="copier-code">Copier le code</button><span id="msg-code" class="muted" role="status"></span></div>
+    </div>
+    <div class="bloc">
+      <h3 style="margin-top:0">Fichier avec votre nom</h3>
+      <p class="muted">Pour le suivi individuel : téléchargez le fichier et déposez-le dans Google Classroom. Votre nom reste dans ce fichier et dans ce navigateur.</p>
+      <div class="champs"><label class="champ">Prénom<input type="text" id="prenom" autocomplete="given-name" value="${esc(E.prenom)}"></label><label class="champ">Nom<input type="text" id="nom" autocomplete="family-name" value="${esc(E.nom)}"></label></div>
+      <div class="rang" style="margin-top:12px"><button type="button" class="btn principal" id="dl-fichier">Télécharger le fichier</button><span id="msg-fichier" class="muted" role="status"></span></div>
+      <div id="secours-fichier" hidden style="margin-top:10px"><textarea id="txt-fichier" readonly aria-label="Texte du fichier"></textarea><button type="button" class="btn petit" id="copier-fichier" style="margin-top:6px">Copier le texte</button></div>
+    </div>
+    <div class="bloc">
+      <h3 style="margin-top:0">Changer d'appareil</h3>
+      <p class="muted">Votre progression est enregistrée dans ce navigateur. Pour continuer sur un autre appareil, sauvegardez-la ici, puis reprenez-la là-bas.</p>
+      <div class="rang"><button type="button" class="btn" id="sauv">Sauvegarder ma progression</button><label class="btn" for="reprise">Reprendre une sauvegarde</label><input type="file" id="reprise" accept=".json,application/json" class="sr"></div>
+      <p id="msg-sauv" class="muted" role="status" style="margin-top:8px"></p>
+      <div id="secours-sauv" hidden><textarea id="txt-sauv" aria-label="Texte de la sauvegarde"></textarea><div class="rang" style="margin-top:6px"><button type="button" class="btn petit" id="copier-sauv">Copier le texte</button><button type="button" class="btn petit" id="coller-sauv">Reprendre ce texte</button></div></div>
+    </div>`;
+  const majQR = id => {
+    const code = coder(id), url = LIEN ? LIEN + "#" + code : code;
+    $("#code-txt").textContent = code;
+    try { const q = qrcode(0, "M"); q.addData(url); q.make(); $("#qr").innerHTML = q.createSvgTag({ cellSize: 4, margin: 2, scalable: true }); }
+    catch(e){ $("#qr").innerHTML = `<p class="muted" style="color:#333">QR code indisponible : donnez le code ci-dessous.</p>`; }
+  };
+  majQR(chap);
+  const sel = $("#chap-qr"); if (sel) sel.onchange = () => majQR(sel.value);
+  $("#copier-code").onclick = async () => { $("#msg-code").textContent = await copier($("#code-txt").textContent, null); };
+  const majNom = () => { E.prenom = $("#prenom").value.trim(); E.nom = $("#nom").value.trim(); sauver(); };
+  $("#prenom").oninput = majNom; $("#nom").oninput = majNom;
+  $("#dl-fichier").onclick = async () => {
+    if (!E.prenom || !E.nom){ $("#msg-fichier").textContent = "Indiquez votre prénom et votre nom."; return; }
+    const nomF = ("revisions-" + E.prenom + "-" + E.nom).normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^A-Za-z0-9-]+/g, "-") + ".json";
+    $("#msg-fichier").textContent = await enregistrer(nomF, JSON.stringify(fichierEleve()), $("#secours-fichier"));
+  };
+  $("#copier-fichier").onclick = async () => { $("#msg-fichier").textContent = await copier($("#txt-fichier").value, $("#txt-fichier")); };
+  $("#sauv").onclick = async () => {
+    const t = JSON.stringify({ type: "revisions-espacees-progression", version: 1, etat: { ...E, prenom: "", nom: "" } });
+    $("#msg-sauv").textContent = await enregistrer("revisions-progression.json", t, $("#secours-sauv"));
+  };
+  $("#copier-sauv").onclick = async () => { $("#msg-sauv").textContent = await copier($("#txt-sauv").value, $("#txt-sauv")); };
+  const reprendre = texte => {
+    try {
+      const o = JSON.parse(texte);
+      if (o.type !== "revisions-espacees-progression" || !o.etat || !o.etat.cartes) throw 0;
+      E = { ...nouvelEtat(), ...o.etat, prenom: E.prenom, nom: E.nom }; sauver();
+      $("#msg-sauv").textContent = "Progression reprise.";
+    } catch(e){ $("#msg-sauv").textContent = "Ce fichier n'est pas une sauvegarde de progression."; }
+  };
+  $("#coller-sauv").onclick = () => reprendre($("#txt-sauv").value);
+  $("#reprise").onchange = ev => { const f = ev.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => reprendre(r.result); r.readAsText(f); };
+}
+
+// ───────── Espace enseignant (synthèse dans ce navigateur seulement) ─────────
+let T = lire(CLE_ENS, { fiches: {} });
+if (!T || !T.fiches) T = { fiches: {} };
+function sauverT(){ ecrire(CLE_ENS, T); }
+function ajouterFiche(f){
+  const cle = f.dev + ":" + f.chap, ancien = T.fiches[cle];
+  if (ancien && ancien.jour > f.jour) return "ancien";
+  T.fiches[cle] = { ...f, nom: f.nom || (ancien && ancien.nom) || "" }; sauverT(); return ancien ? "maj" : "nouveau";
+}
+function importerTexte(texte){
+  texte = String(texte).trim(); let n = 0, refus = 0;
+  if (!texte) return { n, refus };
+  if (texte.startsWith("{")){
+    try {
+      const o = JSON.parse(texte);
+      if (o.type !== "revisions-espacees-resultats") throw 0;
+      (o.chapitres || []).forEach(chap => {
+        const c = CHAPITRES.find(x => x.id === chap); if (!c) return;
+        const cartes = {}; c.cartes.forEach(k => { if (o.cartes[k.id]) cartes[k.id] = o.cartes[k.id]; });
+        ajouterFiche({ classe: o.classe || "Autre", chap, dev: o.dev || idHasard(), jour: o.jour || aujourdhui(), cartes, nom: [o.prenom, o.nom].filter(Boolean).join(" ") }); n++;
+      });
+    } catch(e){ refus++; }
+  } else {
+    texte.split(/\s+/).forEach(l => { const f = decoder(l); if (f){ ajouterFiche(f); n++; } else refus++; });
+  }
+  return { n, refus };
+}
+let filtreClasse = "", filtreChap = CHAPITRES[0].id, annonce = "";
+function statsCartes(fiches, c){
+  return c.cartes.map(k => {
+    let a = 0, s = 0, vus = 0, b1 = 0, acquis = 0;
+    fiches.forEach(f => { const e = f.cartes[k.id]; if (!e || !e.a) return; vus++; a += e.a; s += e.s; if (e.b === 1) b1++; if (e.b === 5) acquis++; });
+    return { k, a, s, vus, b1, acquis, taux: a ? s / a : null };
+  });
+}
+function cellTaux(t){
+  if (t === null) return `<span class="muted">pas encore vue</span>`;
+  return `<span class="taux"><span class="barre ${t < 0.6 ? "bas" : ""}"><i style="width:${Math.round(t * 100)}%"></i></span>${pct(t)}</span>`;
+}
+function vueEnseignant(){
+  const toutes = Object.values(T.fiches);
+  const classes = [...new Set(toutes.map(f => f.classe))].sort();
+  const fiches = toutes.filter(f => f.chap === filtreChap && (!filtreClasse || f.classe === filtreClasse));
+  const c = CHAPITRES.find(x => x.id === filtreChap);
+  const st = statsCartes(fiches, c);
+  const parNotion = c.notions.map((nom, i) => {
+    const l = st.filter(x => x.k.n === i), a = l.reduce((t, x) => t + x.a, 0), s = l.reduce((t, x) => t + x.s, 0);
+    return { nom, l, taux: a ? s / a : null };
+  }).sort((x, y) => (x.taux === null) - (y.taux === null) || (x.taux ?? 1) - (y.taux ?? 1));
+  const nommes = fiches.filter(f => f.nom);
+  $("#sous-titre").textContent = "Espace enseignant";
+  app.innerHTML = `
+    <h1>Synthèse de la classe</h1>
+    ${annonce ? `<p class="avis" role="status">${esc(annonce)}</p>` : ""}
+    <p class="muted">Les résultats que vous ajoutez restent dans ce navigateur. Personne d'autre ne les voit.</p>
+    <div class="bloc">
+      <h3 style="margin-top:0">Ajouter des résultats</h3>
+      <p class="muted">Scannez le QR code d'un élève avec l'appareil photo de ce téléphone : la page s'ouvre et ajoute ses résultats. Vous pouvez aussi coller des codes (un par ligne) ou le texte d'un fichier, ou importer les fichiers déposés dans Classroom.</p>
+      <textarea id="codes" placeholder="r1-2-bilan-…"></textarea>
+      <div class="rang" style="margin-top:8px"><button type="button" class="btn principal" id="ajouter">Ajouter</button><label class="btn" for="fichiers">Importer des fichiers</label><input type="file" id="fichiers" multiple accept=".json,application/json" class="sr"></div>
+    </div>
+    <div class="rang" style="margin-top:18px;align-items:end">
+      <label class="champ" style="flex:1 1 180px">Année<select id="f-classe"><option value="">Toutes</option>${classes.map(x => `<option ${x === filtreClasse ? "selected" : ""}>${esc(x)}</option>`).join("")}</select></label>
+      <label class="champ" style="flex:1 1 180px">Chapitre<select id="f-chap">${CHAPITRES.map(x => `<option value="${x.id}" ${x.id === filtreChap ? "selected" : ""}>${esc(x.titre)}</option>`).join("")}</select></label>
+    </div>
+    ${fiches.length ? `
+    <div class="chiffres" style="margin-top:16px"><div><b>${fiches.length}</b><span>élève${fiches.length > 1 ? "s" : ""}</span></div><div><b>${st.filter(x => x.taux !== null && x.taux < 0.6).length}</b><span>cartes sous 60 %</span></div><div><b>${nommes.length}</b><span>fichier${nommes.length > 1 ? "s" : ""} nominatif${nommes.length > 1 ? "s" : ""}</span></div></div>
+    <h2>Notions, à reprendre d'abord</h2>
+    ${parNotion.map((p, i) => `<details class="notion" ${i === 0 ? "open" : ""}><summary><span>${esc(p.nom)}</span>${cellTaux(p.taux)}</summary>
+      <div class="table-defile"><table><thead><tr><th>Carte</th><th class="n">Réussite</th><th class="n">Élèves</th><th class="n">En boîte 1</th></tr></thead><tbody>
+      ${p.l.slice().sort((x, y) => (x.taux ?? 2) - (y.taux ?? 2)).map(x => `<tr><td>${esc(x.k.q)}${x.k.t === "rv" ? ` <span class="pastille">auto-évaluation</span>` : ""}${x.k.t === "classer" ? ` <span class="muted">(classer)</span>` : ""}</td><td class="n">${cellTaux(x.taux)}</td><td class="n">${x.vus}</td><td class="n">${x.b1 ? `<span class="pastille alerte">${x.b1}</span>` : "0"}</td></tr>`).join("")}
+      </tbody></table></div></details>`).join("")}
+    ${nommes.length ? `<h2>Suivi individuel</h2><div class="table-defile"><table><thead><tr><th>Élève</th><th>Année</th><th class="n">Cartes vues</th><th class="n">Acquises</th><th class="n">En boîte 1</th><th class="n">Réussite</th><th class="n">Au</th></tr></thead><tbody>
+      ${nommes.sort((x, y) => x.nom.localeCompare(y.nom, "fr")).map(f => { const v = Object.values(f.cartes); const a = v.reduce((t, e) => t + e.a, 0), s = v.reduce((t, e) => t + e.s, 0);
+        return `<tr><td>${esc(f.nom)}</td><td>${esc(f.classe)}</td><td class="n">${v.filter(e => e.a).length} / ${c.cartes.length}</td><td class="n">${v.filter(e => e.b === 5).length}</td><td class="n">${v.filter(e => e.b === 1).length}</td><td class="n">${a ? pct(s / a) : "–"}</td><td class="n">${dateDe(f.jour)}</td></tr>`; }).join("")}
+      </tbody></table></div>` : ""}
+    <div class="rang" style="margin-top:22px"><button type="button" class="btn" id="csv">Exporter en CSV</button><button type="button" class="btn danger" id="effacer">Effacer la synthèse</button><span id="msg-ens" class="muted" role="status"></span></div>
+    <div id="secours-csv" hidden style="margin-top:10px"><textarea readonly aria-label="Texte CSV"></textarea></div>`
+    : `<div class="vide" style="margin-top:16px">Aucun résultat pour ${filtreClasse ? esc(filtreClasse) + ", " : ""}« ${esc(c.titre)} ». Scannez un QR code d'élève ou collez un code ci-dessus.</div>`}`;
+  annonce = "";
+  $("#ajouter").onclick = () => { const r = importerTexte($("#codes").value); annonce = r.n ? `${r.n} résultat${r.n > 1 ? "s" : ""} ajouté${r.n > 1 ? "s" : ""}.` + (r.refus ? ` ${r.refus} code(s) illisible(s).` : "") : "Aucun code lisible. Vérifiez le texte collé."; vueEnseignant(); };
+  $("#fichiers").onchange = async ev => {
+    let n = 0, refus = 0;
+    for (const f of ev.target.files){ const r = importerTexte(await f.text()); n += r.n; refus += r.refus; }
+    annonce = `${n} résultat${n > 1 ? "s" : ""} importé${n > 1 ? "s" : ""}.` + (refus ? ` ${refus} fichier(s) refusé(s) : ce ne sont pas des fichiers de résultats.` : ""); vueEnseignant();
+  };
+  $("#f-classe").onchange = ev => { filtreClasse = ev.target.value; vueEnseignant(); };
+  $("#f-chap").onchange = ev => { filtreChap = ev.target.value; vueEnseignant(); };
+  const csv = $("#csv");
+  if (csv){
+    csv.onclick = async () => {
+      const lignes = [["Chapitre","Notion","Carte","Type","Élèves","Essais","Réussites","Taux","En boîte 1","Acquises"]];
+      st.forEach(x => lignes.push([c.titre, c.notions[x.k.n], x.k.q, x.k.t === "rv" ? "auto-évaluation" : x.k.t, x.vus, x.a, x.s, x.taux === null ? "" : Math.round(x.taux * 100), x.b1, x.acquis]));
+      const texte = "﻿" + lignes.map(l => l.map(v => `"${String(v).replace(/"/g, '""')}"`).join(";")).join("\r\n");
+      $("#msg-ens").textContent = await enregistrer("synthese-" + c.id + (filtreClasse ? "-" + filtreClasse.replace(/[^A-Za-z0-9]+/g, "-") : "") + ".csv", texte, $("#secours-csv"));
+    };
+    let arme = null;
+    const eff = $("#effacer");
+    const repos = () => { clearTimeout(arme); arme = null; eff.textContent = "Effacer la synthèse"; };
+    eff.onclick = () => {
+      if (!arme){ eff.textContent = "Confirmer l'effacement"; arme = setTimeout(repos, 5000); return; }
+      repos(); T = { fiches: {} }; sauverT(); annonce = "Synthèse effacée."; vueEnseignant();
+    };
+    eff.onblur = () => { if (arme) repos(); };
+  }
+}
+
+// ───────── Démarrage ─────────
+function lireAdresse(){
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (/^r1-/i.test(h)){
+    const f = decoder(h);
+    if (f){ const r = ajouterFiche(f); annonce = r === "ancien" ? "Ce résultat est plus ancien que celui déjà enregistré : rien n'a changé." : `Résultat ajouté : ${f.classe}, « ${CHAPITRES.find(c => c.id === f.chap).titre} ».`; filtreChap = f.chap; }
+    else annonce = "Le code de ce QR n'a pas pu être lu.";
+    vue = "enseignant";
+  } else if (h === "enseignant"){ vue = "enseignant"; }
+  rendre();
+}
+window.addEventListener("hashchange", lireAdresse);
+$("#lien-enseignant").onclick = () => aller("enseignant");
+$("#lien-theme").onclick = () => {
+  const r = document.documentElement, sombre = r.dataset.theme ? r.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  r.dataset.theme = sombre ? "light" : "dark"; try { localStorage.setItem("revisions-espacees:theme", r.dataset.theme); } catch(e){}
+};
+try { const th = localStorage.getItem("revisions-espacees:theme"); if (th) document.documentElement.dataset.theme = th; } catch(e){}
+lireAdresse();
+</script>
+
+</body></html>

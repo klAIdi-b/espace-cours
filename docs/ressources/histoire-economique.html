@@ -1,0 +1,498 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<nav id="ec-retour" aria-label="Espace cours"><a href="../#ressources-economie">&larr; Espace cours</a></nav>
+<style>
+#ec-retour{all:initial;display:block;box-sizing:border-box;background:#1F4E78;padding:6px 16px;padding-left:max(16px,env(safe-area-inset-left,0px));font:600 15px/1.3 "Source Sans 3","Segoe UI",Roboto,system-ui,sans-serif}
+#ec-retour a{all:initial;display:inline-flex;align-items:center;min-height:32px;color:#FFFFFF;font:inherit;cursor:pointer}
+#ec-retour a:hover{text-decoration:underline}
+#ec-retour a:focus-visible{outline:2px solid #FFFFFF;outline-offset:2px;border-radius:4px}
+@media (pointer:coarse){#ec-retour a{min-height:44px}}
+@media print{#ec-retour{display:none}}
+</style>
+<script>
+(function(){
+  var nav = document.getElementById("ec-retour"), a = nav.querySelector("a");
+  /* Barre sur toute la largeur, quelle que soit la marge de la page */
+  /* Calcul après chargement des styles de la page, qui peuvent venir après la barre */
+  function ajuster(){
+    try {
+      var b = getComputedStyle(document.body), px = function(v){ return parseFloat(v) || 0; };
+      var haut = px(b.paddingTop) + px(b.marginTop), g = px(b.paddingLeft) + px(b.marginLeft), d = px(b.paddingRight) + px(b.marginRight);
+      if (g > 64 || d > 64) g = d = 0; /* page centrée par ses marges : on laisse la barre dans la colonne */
+      nav.style.margin = (-haut) + "px " + (-d) + "px " + haut + "px " + (-g) + "px";
+    } catch(x){}
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ajuster); else ajuster();
+  addEventListener("load", ajuster); addEventListener("resize", ajuster);
+  a.addEventListener("click", function(e){
+    try {
+      var r = document.referrer;
+      if (r && new URL(r).origin === location.origin && history.length > 1){ e.preventDefault(); history.back(); }
+    } catch(x){}
+  });
+})();
+</script>
+
+<title>Histoire économique</title>
+<style>
+:root{
+  --orange:#E8601C; --orange-ink:#B8470F; --navy:#1F4E78; --sky:#D6E4F0;
+  --bg:#F5F8FB; --surface:#FFFFFF; --ink:#14263A; --muted:#566A80; --line:#D3DEE9;
+  --tint:#EAF1F8; --good:#1E7A46; --good-bg:#E3F3EA; --bad:#B42318; --bad-bg:#FBE9E7;
+  --shadow:0 1px 2px rgba(20,38,58,.06),0 8px 24px rgba(20,38,58,.07);
+  --f:Arial,"Helvetica Neue",Helvetica,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  color-scheme:dark;
+  --orange:#F27A3A; --orange-ink:#F59A66; --navy:#8DB6DE; --sky:#1B3350;
+  --bg:#0D1722; --surface:#132233; --ink:#E3EBF4; --muted:#9AADC2; --line:#26394F;
+  --tint:#172B41; --good:#5CC98A; --good-bg:#12301F; --bad:#F2877C; --bad-bg:#3A1714;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
+}}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --orange:#F27A3A; --orange-ink:#F59A66; --navy:#8DB6DE; --sky:#1B3350;
+  --bg:#0D1722; --surface:#132233; --ink:#E3EBF4; --muted:#9AADC2; --line:#26394F;
+  --tint:#172B41; --good:#5CC98A; --good-bg:#12301F; --bad:#F2877C; --bad-bg:#3A1714;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f);font-size:16px;line-height:1.5}
+button{font-family:inherit;font-size:inherit;color:inherit;cursor:pointer}
+button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+h1,h2,h3{text-wrap:balance;margin:0}
+
+/* Top bar */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--surface);border-bottom:1px solid var(--line)}
+.top-in{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;background:none;border:0;padding:4px 0;font-weight:700;font-size:1.05rem;color:var(--navy)}
+.brand-mark{width:28px;height:28px;border-radius:6px;background:var(--navy);display:grid;place-items:center}
+.brand-mark svg{display:block}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+.tab{border:1px solid transparent;background:none;border-radius:999px;padding:6px 12px;min-width:36px;justify-content:center;font-size:.88rem;color:var(--muted);display:flex;gap:6px;align-items:center}
+.tab b{font-variant-numeric:tabular-nums;color:var(--navy)}
+.tab:hover{background:var(--tint);color:var(--ink)}
+.tab[aria-current="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tab[aria-current="true"] b{color:#fff}
+:root[data-theme="dark"] .tab[aria-current="true"],:root[data-theme="dark"] .tab[aria-current="true"] b{color:#0D1722}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tab[aria-current="true"],:root:not([data-theme="light"]) .tab[aria-current="true"] b{color:#0D1722}}
+.tab .t-name{display:none}
+@media (min-width:1480px){.tab .t-name{display:inline}}
+.iconbtn{border:1px solid var(--line);background:var(--surface);border-radius:8px;width:36px;height:36px;display:grid;place-items:center;color:var(--muted)}
+.iconbtn:hover{color:var(--ink);border-color:var(--muted)}
+
+.wrap{max-width:1180px;margin:0 auto;padding-inline:16px;padding-block:28px 48px}
+
+/* Home */
+.hero{display:grid;gap:14px;max-width:760px}
+.eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--orange-ink)}
+.hero h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;color:var(--navy);letter-spacing:-.01em}
+.hero p{font-size:1.12rem;color:var(--muted);margin:0;max-width:62ch}
+
+.frise-box{margin-top:36px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:22px 20px 24px}
+.frise-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.frise-head h2{font-size:1.15rem;color:var(--ink)}
+.frise-head span{font-size:.88rem;color:var(--muted)}
+.frise-scroll{overflow-x:auto;padding-bottom:6px}
+.frise{display:grid;grid-template-columns:repeat(6,minmax(140px,1fr));gap:0;min-width:860px;position:relative}
+.seg{position:relative;background:none;border:0;padding:0 8px 0 0;text-align:left;display:grid;gap:10px;align-content:start}
+.seg-bar{height:14px;background:var(--sky);border-radius:2px;position:relative;transition:background .2s}
+.seg:first-child .seg-bar{border-radius:999px 2px 2px 999px}
+.seg:last-child .seg-bar{border-radius:2px 999px 999px 2px}
+.seg-bar::after{content:"";position:absolute;left:0;top:-6px;width:2px;height:26px;background:var(--navy)}
+.seg-num{font-size:.8rem;font-weight:700;color:var(--orange-ink);letter-spacing:.06em}
+.seg-title{font-weight:700;font-size:1rem;color:var(--ink);line-height:1.25}
+.seg-period{font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.seg:hover .seg-bar{background:color-mix(in srgb,var(--orange) 45%,var(--sky))}
+.seg[aria-pressed="true"] .seg-bar{background:var(--orange)}
+.seg[aria-pressed="true"] .seg-title{color:var(--navy)}
+
+.detail{margin-top:24px;border-top:1px solid var(--line);padding-top:22px;display:grid;grid-template-columns:1.1fr 1fr;gap:28px}
+@media (max-width:760px){.detail{grid-template-columns:1fr}}
+.detail h3{font-size:1.5rem;color:var(--navy);margin-bottom:8px}
+.detail p{margin:0 0 16px;color:var(--ink);max-width:60ch}
+.events{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.events li{display:grid;grid-template-columns:120px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.events li:last-child{border-bottom:0}
+.events .d{font-weight:700;color:var(--orange-ink);font-variant-numeric:tabular-nums}
+.btn{border:0;border-radius:10px;padding:12px 18px;font-weight:700;display:inline-flex;align-items:center;gap:8px}
+.btn-primary{background:var(--orange);color:#fff}
+.btn-primary:hover{background:var(--orange-ink)}
+:root[data-theme="dark"] .btn-primary{color:#0D1722}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn-primary{color:#0D1722}}
+.btn-ghost{background:var(--tint);color:var(--navy)}
+.btn-ghost:hover{background:var(--sky)}
+.btn[disabled]{opacity:.4;cursor:default}
+
+.howto{margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.howto div{padding-top:12px;border-top:2px solid var(--navy)}
+.howto h3{font-size:.95rem;color:var(--navy);margin-bottom:4px}
+.howto p{margin:0;color:var(--muted);font-size:.95rem}
+
+/* Chapter view */
+.ch-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.ch-head .eyebrow{display:block;margin-bottom:4px}
+.ch-head h2{font-size:1.35rem;color:var(--navy)}
+.ch-count{font-size:.9rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.progress{display:flex;gap:4px;margin-bottom:18px}
+.progress button{flex:1;height:8px;border:0;border-radius:2px;background:var(--sky);padding:0}
+.progress button.done{background:color-mix(in srgb,var(--navy) 55%,var(--sky))}
+.progress button.cur{background:var(--orange)}
+
+.stage{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);min-height:min(62vh,620px);padding:clamp(22px,4vw,52px);display:flex;flex-direction:column}
+.slide{display:grid;gap:18px;align-content:start;max-width:980px;width:100%}
+.slide-enter{animation:enter .35s ease both}
+@keyframes enter{from{opacity:.001;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.slide-enter{animation:none}}
+.kind{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+.chip{display:inline-block;background:var(--orange);color:#fff;border-radius:6px;padding:4px 10px;font-size:.9rem;font-weight:700;letter-spacing:.02em;text-transform:none;font-variant-numeric:tabular-nums}
+:root[data-theme="dark"] .chip{color:#0D1722}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .chip{color:#0D1722}}
+.s-title{font-size:clamp(1.7rem,3.4vw,2.7rem);line-height:1.1;color:var(--navy);letter-spacing:-.01em}
+.s-lead{font-size:clamp(1.08rem,1.7vw,1.35rem);line-height:1.55;margin:0;max-width:62ch}
+.s-points{list-style:none;margin:0;padding:0;display:grid;gap:10px;max-width:70ch}
+.s-points li{position:relative;padding-left:26px;font-size:clamp(1rem,1.5vw,1.2rem)}
+.s-points li::before{content:"";position:absolute;left:4px;top:.55em;width:10px;height:10px;border-radius:2px;background:var(--navy)}
+.s-example{margin-top:6px;padding-top:14px;border-top:1px dashed var(--line);max-width:72ch;font-size:clamp(1rem,1.45vw,1.15rem)}
+.s-example b{display:block;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--orange-ink);margin-bottom:4px}
+
+.cover{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(24px,4vw,56px);align-items:start}
+@media (max-width:820px){.cover{grid-template-columns:1fr}}
+.cover .big-num{font-size:clamp(4rem,10vw,7.5rem);line-height:.9;font-weight:700;color:var(--sky);font-variant-numeric:tabular-nums}
+:root[data-theme="dark"] .cover .big-num{color:#244467}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cover .big-num{color:#244467}}
+.cover .period{font-size:1.1rem;font-weight:700;color:var(--orange-ink)}
+.qlist{list-style:none;margin:0;padding:0;counter-reset:q;display:grid;gap:12px}
+.qlist li{counter-increment:q;display:grid;grid-template-columns:34px 1fr;gap:10px;font-size:1.08rem}
+.qlist li::before{content:counter(q);width:28px;height:28px;border-radius:50%;background:var(--navy);color:var(--surface);display:grid;place-items:center;font-weight:700;font-size:.9rem}
+.side-h{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--muted);margin-bottom:12px}
+.mini-frise{list-style:none;margin:0;padding:0 0 0 18px;border-left:3px solid var(--sky);display:grid;gap:16px}
+.mini-frise li{position:relative}
+.mini-frise li::before{content:"";position:absolute;left:-26px;top:4px;width:13px;height:13px;border-radius:50%;background:var(--surface);border:3px solid var(--orange)}
+.mini-frise .d{font-weight:700;color:var(--orange-ink);font-variant-numeric:tabular-nums;display:block}
+
+.swiss-list{list-style:none;margin:0;padding:0;display:grid;gap:0;max-width:820px}
+.swiss-list li{display:grid;grid-template-columns:150px 1fr;gap:18px;padding:18px 0;border-bottom:1px solid var(--line);font-size:clamp(1rem,1.5vw,1.2rem)}
+.swiss-list li:last-child{border-bottom:0}
+.swiss-list .d{font-weight:700;color:var(--orange-ink);font-variant-numeric:tabular-nums}
+@media (max-width:560px){.swiss-list li{grid-template-columns:1fr;gap:4px}}
+.cross{display:inline-grid;place-items:center;width:22px;height:22px;background:#D52B1E;border-radius:3px}
+
+.discuss-q{font-size:clamp(1.5rem,3.2vw,2.4rem);line-height:1.25;color:var(--navy);font-weight:700;max-width:30ch}
+.timer{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.timer-out{font-size:1.6rem;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink);min-width:4ch}
+
+.order-list{list-style:none;margin:0;padding:0;display:grid;gap:8px;max-width:760px}
+.order-item{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:12px;background:var(--tint);border:2px solid transparent;border-radius:10px;padding:10px 10px 10px 14px;font-size:clamp(1rem,1.4vw,1.12rem);cursor:grab;user-select:none}
+.order-item.dragging{opacity:.5}
+.order-item .pos{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+.order-item .date{display:none;font-weight:700;color:var(--orange-ink);font-variant-numeric:tabular-nums;margin-left:8px;font-size:.92em}
+.order-item.show-date .date{display:inline}
+.order-item.ok{border-color:var(--good);background:var(--good-bg)}
+.order-item.ko{border-color:var(--bad);background:var(--bad-bg)}
+.arrows{display:flex;gap:4px}
+.arrows button{width:34px;height:34px;border-radius:8px;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;color:var(--navy)}
+.arrows button:disabled{opacity:.3;cursor:default}
+.row-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.feedback{font-weight:700;font-size:1.05rem}
+.feedback.good{color:var(--good)}
+.feedback.bad{color:var(--bad)}
+
+.quiz-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:.95rem;font-variant-numeric:tabular-nums}
+.quiz-q{font-size:clamp(1.3rem,2.6vw,1.9rem);line-height:1.3;color:var(--navy);font-weight:700;max-width:40ch}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:900px}
+@media (max-width:640px){.opts{grid-template-columns:1fr}}
+.opt{text-align:left;background:var(--tint);border:2px solid transparent;border-radius:12px;padding:14px 16px;display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;font-size:clamp(1rem,1.4vw,1.12rem)}
+.opt:hover:not([disabled]){border-color:var(--navy)}
+.opt .l{font-weight:700;color:var(--navy)}
+.opt[disabled]{cursor:default}
+.opt.ok{border-color:var(--good);background:var(--good-bg)}
+.opt.ko{border-color:var(--bad);background:var(--bad-bg)}
+.opt.dim{opacity:.55}
+.explain{max-width:72ch;font-size:1.05rem;margin:0}
+.score{display:grid;gap:10px;justify-items:start}
+.score-num{font-size:clamp(3rem,8vw,5.5rem);font-weight:700;color:var(--navy);line-height:1;font-variant-numeric:tabular-nums}
+.score-num small{font-size:.4em;color:var(--muted)}
+.score-dots{display:flex;gap:8px}
+.score-dots span{width:16px;height:16px;border-radius:4px;background:var(--bad)}
+.score-dots span.g{background:var(--good)}
+
+.retenir{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 28px;max-width:960px}
+@media (max-width:700px){.retenir{grid-template-columns:1fr}}
+.retenir li{border-top:3px solid var(--navy);padding-top:12px;font-size:clamp(1rem,1.5vw,1.18rem)}
+.retenir li:nth-child(odd){border-top-color:var(--orange)}
+
+.controls{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px;flex-wrap:wrap}
+.hint{font-size:.85rem;color:var(--muted)}
+.hint kbd{font-family:var(--f);border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:1px 6px;background:var(--surface);font-size:.8rem}
+@media (max-width:640px){.hint{display:none}}
+</style>
+
+<header class="top">
+  <div class="top-in">
+    <button class="brand" id="homeBtn" aria-label="Retour à l'accueil">
+      <span class="brand-mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18"><rect x="2" y="10" width="3" height="6" fill="#fff"/><rect x="7.5" y="6" width="3" height="10" fill="#fff"/><rect x="13" y="2" width="3" height="14" fill="#E8601C"/></svg></span>
+      Histoire économique
+    </button>
+    <nav class="tabs" id="tabs" aria-label="Chapitres"></nav>
+    <button class="iconbtn" id="fsBtn" title="Plein écran" aria-label="Plein écran"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 5V1h4M11 1h4v4M15 11v4h-4M5 15H1v-4"/></svg></button>
+  </div>
+</header>
+
+<main class="wrap" id="app"></main>
+
+<script>
+const DATA = {"chapters": [{"num": 1, "title": "Des origines à l'Antiquité", "period": "10 000 av. J.-C. à 476", "frise": [{"date": "~10 000 av. J.-C.", "label": "Révolution néolithique"}, {"date": "~3300 av. J.-C.", "label": "Écriture et comptabilité en Mésopotamie"}, {"date": "~600 av. J.-C.", "label": "Premières pièces de monnaie en Lydie"}, {"date": "IIe s. av. J.-C.", "label": "Ouverture de la Route de la soie"}], "intro": "Avant les entreprises, les banques et les marchés, les êtres humains devaient déjà répondre à une question simple. Comment satisfaire ses besoins quand les ressources sont limitées ?", "questions": ["Pourquoi les êtres humains ont-ils commencé à échanger ?", "Quelles sont les limites du troc ?", "À quoi sert la monnaie ?"], "slides": [{"kicker": "Avant 10 000 av. J.-C.", "title": "Une économie de survie", "text": "Pendant la plus grande partie de leur histoire, les êtres humains vivent de la chasse, de la pêche et de la cueillette. Ils se déplacent au rythme des saisons et produisent ce qu'ils consomment.", "points": ["Pas de surplus, donc presque rien à échanger", "Le groupe partage les ressources", "La rareté est déjà au cœur de la vie quotidienne"], "example": "Un groupe de chasseurs qui abat un grand animal partage la viande avec tout le clan, car elle ne se conserve pas."}, {"kicker": "Vers 10 000 av. J.-C.", "title": "La révolution néolithique", "text": "Au Proche-Orient, dans le Croissant fertile, les humains commencent à cultiver des céréales et à élever des animaux. Ils se sédentarisent et fondent les premiers villages.", "points": ["L'agriculture produit plus que le nécessaire, c'est le surplus", "Le surplus permet à certains de faire un autre métier (potier, tisserand, forgeron)", "La spécialisation rend l'échange indispensable"], "example": "Un potier ne cultive plus son blé. Il fabrique des jarres et doit les échanger contre de la nourriture."}, {"kicker": "Le premier mode d'échange", "title": "Le troc et ses limites", "text": "Le troc consiste à échanger directement un bien contre un autre bien, sans monnaie. Il fonctionne dans un petit village, mais devient vite compliqué.", "points": ["Il faut trouver quelqu'un qui veut exactement ce que l'on propose, et inversement", "Il est difficile de comparer la valeur des biens", "Certains biens ne se divisent pas ou se gâtent vite"], "example": "Un éleveur veut des sandales, mais le cordonnier n'a pas besoin de chèvre. L'échange est impossible, même si chacun est prêt à commercer."}, {"kicker": "Vers 3300 av. J.-C.", "title": "L'écriture naît avec la comptabilité", "text": "En Mésopotamie, les premiers signes d'écriture servent souvent à compter. Sur des tablettes d'argile, les scribes notent les quantités de grain, de bétail ou de bière livrées aux temples.", "points": ["Tenir des comptes permet de contrôler les stocks et les dettes", "Les temples et les palais organisent la production et la redistribution", "L'économie devient une affaire d'administration"], "example": "Une tablette peut indiquer qu'un paysan doit livrer 30 mesures d'orge au temple après la récolte. C'est l'ancêtre d'une facture."}, {"kicker": "Vers 600 av. J.-C.", "title": "L'invention de la monnaie", "text": "Avant les pièces, on utilise des monnaies-marchandises comme le sel, le bétail ou les coquillages. En Lydie, dans l'actuelle Turquie, apparaissent les premières pièces frappées en métal précieux.", "points": ["Intermédiaire des échanges, la monnaie remplace le troc", "Unité de compte, elle permet de comparer les prix", "Réserve de valeur, elle permet d'épargner"], "example": "Le mot « salaire » vient du latin salarium, dérivé de sal, le sel. Précieux pour conserver les aliments, le sel a servi de monnaie d'échange dans plusieurs régions du monde."}, {"kicker": "De l'Antiquité à 476", "title": "Le commerce dans l'Antiquité", "text": "Les Phéniciens, puis les Grecs et les Romains développent le commerce autour de la Méditerranée. L'Empire romain construit des routes, unifie la monnaie et protège les échanges.", "points": ["La Méditerranée devient une grande zone d'échanges", "La Route de la soie relie la Chine au monde romain", "Les produits rares (soie, épices, verre) circulent sur de longues distances"], "example": "Une étoffe de soie produite en Chine passe par de nombreux marchands avant d'arriver à Rome, où elle se vend très cher."}], "suisse": [{"date": "58 av. J.-C.", "text": "Jules César mentionne Genava, ville des Allobroges située sur un passage important du Rhône."}, {"date": "Époque romaine", "text": "Genève devient un lieu d'échanges entre le lac, le Rhône et les routes vers la Gaule et l'Italie."}], "discussion": {"question": "Si la monnaie disparaissait demain, comment feriez-vous vos achats ? Quels problèmes rencontreriez-vous ?", "pistes": ["Retour au troc, donc difficulté à trouver le bon partenaire d'échange", "Impossibilité de comparer les prix et d'épargner", "Lien avec les trois fonctions de la monnaie", "Ouverture possible sur les monnaies numériques ou les systèmes d'échange locaux"]}, "order": {"instruction": "Remettez ces étapes dans l'ordre chronologique.", "items": [{"label": "Économie de chasse et de cueillette", "date": "Avant 10 000 av. J.-C."}, {"label": "Début de l'agriculture et de l'élevage", "date": "~10 000 av. J.-C."}, {"label": "Tablettes de comptabilité en Mésopotamie", "date": "~3300 av. J.-C."}, {"label": "Premières pièces frappées en Lydie", "date": "~600 av. J.-C."}, {"label": "Ouverture de la Route de la soie", "date": "IIe s. av. J.-C."}]}, "quiz": [{"q": "Qu'est-ce qui a rendu l'échange indispensable au Néolithique ?", "options": ["La chasse en groupe", "La spécialisation des métiers grâce au surplus agricole", "L'invention des pièces de monnaie", "La construction des routes romaines"], "answer": 1, "explain": "Le surplus agricole permet à certains de faire un autre métier. Chacun produit moins de choses différentes et doit donc échanger."}, {"q": "Quelle est la principale limite du troc ?", "options": ["Il est interdit par la loi", "Il faut que chacun veuille exactement ce que l'autre propose", "Il ne fonctionne qu'avec de l'or", "Il nécessite une banque"], "answer": 1, "explain": "C'est la double coïncidence des besoins. Sans elle, l'échange est impossible."}, {"q": "Laquelle de ces propositions n'est pas une fonction de la monnaie ?", "options": ["Intermédiaire des échanges", "Unité de compte", "Réserve de valeur", "Moyen de production"], "answer": 3, "explain": "La monnaie sert à échanger, à comparer et à épargner. Elle ne produit rien par elle-même."}, {"q": "Où sont apparues les premières pièces de monnaie frappées ?", "options": ["En Égypte", "À Rome", "En Lydie", "En Chine"], "answer": 2, "explain": "Les premières pièces sont frappées en Lydie, dans l'actuelle Turquie, vers 600 av. J.-C."}], "retenir": ["Le surplus agricole du Néolithique entraîne la spécialisation et l'échange", "Le troc est limité par la double coïncidence des besoins", "La monnaie a trois fonctions, échanger, compter et épargner", "L'écriture est née en partie pour tenir des comptes"], "teacher": {"duree": "1 à 2 périodes", "objectifs": ["Expliquer pourquoi l'échange apparaît avec la spécialisation", "Identifier les limites du troc", "Citer et illustrer les trois fonctions de la monnaie"], "conseils": ["Commencer par une mise en situation de troc en classe (échanger des objets sans argent) pour faire émerger les limites", "Relier la tablette mésopotamienne au cours de comptabilité et de facturation", "L'idée que les soldats romains étaient payés en sel est répandue mais débattue par les historiens. L'étymologie de salaire, elle, est bien liée au sel"]}}, {"num": 2, "title": "Moyen Âge et Renaissance", "period": "476 à 1750", "frise": [{"date": "XIIe s.", "label": "Apogée des foires de Champagne"}, {"date": "1397", "label": "Fondation de la banque Médicis"}, {"date": "1492", "label": "Christophe Colomb atteint l'Amérique"}, {"date": "1602", "label": "Création de la Compagnie néerlandaise des Indes orientales"}], "intro": "Après la chute de l'Empire romain, le commerce recule en Europe. Il renaît peu à peu avec les villes, les foires et les premiers banquiers, puis s'étend au monde entier avec les grandes découvertes.", "questions": ["Comment fonctionne l'économie féodale ?", "Comment sont nées les banques ?", "Qu'est-ce que le mercantilisme ?"], "slides": [{"kicker": "Ve au XIe siècle", "title": "L'économie féodale", "text": "L'économie repose sur la terre. Le seigneur possède le domaine et les paysans, souvent des serfs, le cultivent. En échange de sa protection, ils lui doivent une partie de leur récolte et des journées de travail.", "points": ["La richesse, c'est la terre", "Chaque domaine cherche à produire tout ce dont il a besoin", "Le commerce et la monnaie jouent un rôle limité"], "example": "Un paysan travaille trois jours par semaine sur les champs du seigneur. C'est la corvée, un impôt payé en travail."}, {"kicker": "XIe au XIIIe siècle", "title": "Le retour des villes et des foires", "text": "Grâce à de meilleures récoltes, la population augmente et les villes se développent. Les marchands se retrouvent dans de grandes foires, comme celles de Champagne, au croisement des routes entre l'Italie et la Flandre.", "points": ["Les artisans s'organisent en corporations qui fixent les règles du métier", "Les foires attirent des marchands de toute l'Europe", "La monnaie circule à nouveau"], "example": "Un marchand de Florence vend des épices à Troyes et achète du drap fabriqué en Flandre pour le revendre en Italie."}, {"kicker": "XIVe et XVe siècles", "title": "Les banquiers italiens", "text": "À Florence, Venise ou Gênes, des familles de marchands deviennent banquiers. La famille Médicis fonde sa banque en 1397 et ouvre des filiales dans plusieurs villes d'Europe.", "points": ["La lettre de change évite de voyager avec de grandes sommes en or", "Le mot « banque » vient du banc sur lequel travaillaient les changeurs", "En 1494, Luca Pacioli décrit la comptabilité en partie double"], "example": "La partie double, avec son débit et son crédit, est exactement la méthode que vous utilisez aujourd'hui en comptabilité."}, {"kicker": "1492 à 1600", "title": "Les grandes découvertes", "text": "Les Portugais et les Espagnols cherchent de nouvelles routes vers les épices d'Asie. Christophe Colomb atteint l'Amérique en 1492 et Vasco de Gama rejoint l'Inde par la mer en 1498.", "points": ["Le commerce devient mondial", "L'or et l'argent des Amériques affluent en Europe et font monter les prix", "Le commerce triangulaire repose sur la traite de millions d'Africains réduits en esclavage"], "example": "Au XVIe siècle, les prix en Espagne sont multipliés par quatre environ. Trop de monnaie pour pas assez de biens, c'est une forme d'inflation."}, {"kicker": "XVIe au XVIIIe siècle", "title": "Le mercantilisme", "text": "Les États pensent que leur richesse dépend de la quantité d'or et d'argent qu'ils possèdent. Ils cherchent donc à exporter plus qu'ils n'importent.", "points": ["L'État protège ses manufactures et taxe les produits étrangers", "En France, Colbert crée des manufactures royales", "Les compagnies des Indes font le commerce lointain"], "example": "La Compagnie néerlandaise des Indes orientales, créée en 1602, est l'une des premières sociétés à vendre des actions au public, à la Bourse d'Amsterdam."}], "suisse": [{"date": "XVe siècle", "text": "Les foires de Genève attirent des marchands de toute l'Europe. La banque Médicis y ouvre une filiale."}, {"date": "XVIe siècle", "text": "Avec la Réforme, Calvin limite le port de bijoux. De nombreux orfèvres genevois se tournent vers l'horlogerie, avec l'arrivée de réfugiés huguenots."}], "discussion": {"question": "Pour les mercantilistes, un pays s'enrichit en exportant plus qu'il n'importe. Cette idée existe-t-elle encore aujourd'hui ? Donnez un exemple.", "pistes": ["Débats actuels sur les droits de douane et le protectionnisme", "Importance de la balance commerciale dans l'actualité", "Limite de l'idée, tous les pays ne peuvent pas exporter plus qu'ils n'importent en même temps", "Exemple suisse d'une économie très exportatrice (pharma, montres, machines)"]}, "order": {"instruction": "Remettez ces événements dans l'ordre chronologique.", "items": [{"label": "Apogée des foires de Champagne", "date": "XIIe s."}, {"label": "Fondation de la banque Médicis", "date": "1397"}, {"label": "Christophe Colomb atteint l'Amérique", "date": "1492"}, {"label": "Création de la Compagnie néerlandaise des Indes orientales", "date": "1602"}, {"label": "Colbert devient contrôleur général des finances", "date": "1665"}]}, "quiz": [{"q": "Dans l'économie féodale, quelle est la principale source de richesse ?", "options": ["L'industrie", "La terre", "Les actions", "Le commerce maritime"], "answer": 1, "explain": "Le seigneur tire sa richesse de son domaine et du travail des paysans."}, {"q": "À quoi sert la lettre de change ?", "options": ["À payer ses impôts au seigneur", "À transférer de l'argent sans transporter d'or", "À acheter des actions", "À frapper de la monnaie"], "answer": 1, "explain": "Le marchand dépose de l'argent dans une ville et le récupère dans une autre, sans risquer de se faire voler en route."}, {"q": "Quelle méthode Luca Pacioli décrit-il en 1494 ?", "options": ["Le taylorisme", "La comptabilité en partie double", "Le calcul des intérêts composés", "La division du travail"], "answer": 1, "explain": "La partie double enregistre chaque opération au débit d'un compte et au crédit d'un autre."}, {"q": "Pour un mercantiliste, un pays est riche s'il…", "options": ["possède beaucoup d'or et d'argent", "importe beaucoup de produits", "supprime tous les droits de douane", "a beaucoup de paysans"], "answer": 0, "explain": "Le mercantilisme mesure la richesse en métaux précieux et cherche des excédents commerciaux."}], "retenir": ["Au Moyen Âge, la terre est la principale richesse", "Les foires et les villes relancent le commerce", "Les banquiers italiens inventent des outils encore utilisés, dont la partie double", "Les grandes découvertes mondialisent le commerce, au prix de la traite esclavagiste"], "teacher": {"duree": "1 à 2 périodes", "objectifs": ["Décrire le fonctionnement de l'économie féodale", "Expliquer le rôle des banquiers italiens et de la lettre de change", "Définir le mercantilisme et le relier à l'actualité"], "conseils": ["Faire le lien avec la comptabilité en partie double vue en cours", "Aborder la traite négrière avec sérieux, sans la réduire à un fait économique", "La hausse des prix en Espagne permet une première approche de l'inflation, reprise au chapitre 4"]}}, {"num": 3, "title": "Les révolutions industrielles", "period": "1750 à 1914", "frise": [{"date": "1769", "label": "James Watt fait breveter sa machine à vapeur"}, {"date": "1776", "label": "Adam Smith publie La Richesse des nations"}, {"date": "1850", "label": "Création du franc suisse"}, {"date": "1913", "label": "Première chaîne de montage chez Ford"}], "intro": "En un siècle et demi, la machine transforme la façon de produire, de travailler et de vivre. L'usine remplace l'atelier, la ville remplace la campagne et de nouvelles idées économiques apparaissent.", "questions": ["Qu'est-ce qui change avec la révolution industrielle ?", "Quelles en sont les conséquences sociales ?", "Que proposent Adam Smith et Karl Marx ?"], "slides": [{"kicker": "1776", "title": "Adam Smith et le libéralisme", "text": "L'économiste écossais Adam Smith publie La Richesse des nations. Il est souvent considéré comme le père de l'économie moderne.", "points": ["La division du travail augmente fortement la productivité", "La « main invisible », en cherchant son intérêt, chacun contribue à la richesse de tous", "L'État doit peu intervenir dans l'économie"], "example": "Dans une manufacture d'épingles, un ouvrier seul en fabrique à peine 20 par jour. Dix ouvriers qui se partagent les tâches en produisent environ 48 000."}, {"kicker": "1760 à 1850", "title": "La première révolution industrielle", "text": "Elle commence en Angleterre. La machine à vapeur, améliorée par James Watt, utilise le charbon pour actionner les machines textiles, puis les locomotives.", "points": ["Le charbon et la vapeur remplacent la force humaine et animale", "L'usine remplace le travail à domicile", "Le chemin de fer réduit les distances, la première ligne publique ouvre en 1825"], "example": "Une fileuse à la main produit un seul fil à la fois. Une machine à filer en produit des dizaines, puis des centaines."}, {"kicker": "XIXe siècle", "title": "Les conséquences sociales", "text": "Les paysans quittent les campagnes pour travailler en usine. C'est l'exode rural. Les villes grandissent très vite, souvent dans de mauvaises conditions.", "points": ["Journées de 12 à 15 heures, salaires bas, logements insalubres", "Les enfants travaillent aussi dans les usines et les mines", "Les ouvriers s'organisent en syndicats"], "example": "Dans l'Angleterre des années 1830, des enfants de moins de dix ans travaillent encore dans les filatures, avant que des lois ne limitent peu à peu leur temps de travail."}, {"kicker": "1848 et 1867", "title": "Karl Marx et la critique du capitalisme", "text": "Face à la misère ouvrière, Karl Marx critique le capitalisme. Il publie le Manifeste du parti communiste en 1848, puis Le Capital en 1867.", "points": ["La société est divisée entre capitalistes, qui possèdent les usines, et prolétaires, qui vendent leur travail", "Le profit viendrait du travail non payé des ouvriers", "Il annonce la fin du capitalisme et une société sans classes"], "example": "Smith et Marx observent la même usine. Le premier y voit une source de richesse, le second une source d'exploitation."}, {"kicker": "1870 à 1914", "title": "La deuxième révolution industrielle", "text": "De nouvelles énergies apparaissent, l'électricité et le pétrole. Elles s'accompagnent d'inventions majeures comme le moteur à explosion, le téléphone et l'ampoule électrique.", "points": ["L'industrie chimique et l'industrie automobile se développent", "Taylor propose d'organiser scientifiquement le travail en tâches simples", "Henry Ford produit en masse grâce à la chaîne de montage"], "example": "Avec la chaîne de montage, le temps d'assemblage d'une Ford T passe d'environ 12 heures à 1 h 30. Son prix baisse et les ouvriers peuvent l'acheter."}, {"kicker": "1870 à 1914", "title": "La première mondialisation", "text": "Les bateaux à vapeur, le chemin de fer et le télégraphe accélèrent les échanges. Les grandes monnaies sont rattachées à l'or, ce qui facilite le commerce international.", "points": ["Les échanges internationaux augmentent fortement", "Des millions d'Européens émigrent vers l'Amérique", "Les puissances européennes colonisent une grande partie de l'Afrique et de l'Asie"], "example": "En 1866, un câble télégraphique traverse l'Atlantique durablement. Un prix fixé à Londres est connu à New York en quelques minutes au lieu de plusieurs jours."}], "suisse": [{"date": "1850", "text": "Le franc suisse devient la monnaie unique du pays et remplace les nombreuses monnaies cantonales."}, {"date": "1867", "text": "À Vevey, Henri Nestlé lance sa farine lactée pour nourrissons, à l'origine de l'entreprise Nestlé."}, {"date": "1882", "text": "Ouverture du tunnel ferroviaire du Gothard, qui relie le nord et le sud de l'Europe."}], "discussion": {"question": "Au XIXe siècle, les machines ont remplacé de nombreux ouvriers. Aujourd'hui, l'intelligence artificielle va-t-elle remplacer les employés de commerce ? Argumentez.", "pistes": ["Parallèle entre mécanisation et automatisation actuelle", "Certaines tâches disparaissent, d'autres métiers apparaissent", "Compétences difficiles à automatiser, relation client, jugement, conseil", "Lien possible avec le mouvement luddite qui détruisait des machines en Angleterre"]}, "order": {"instruction": "Remettez ces événements dans l'ordre chronologique.", "items": [{"label": "Brevet de la machine à vapeur de James Watt", "date": "1769"}, {"label": "Publication de La Richesse des nations d'Adam Smith", "date": "1776"}, {"label": "Ouverture de la première ligne de chemin de fer publique", "date": "1825"}, {"label": "Création du franc suisse", "date": "1850"}, {"label": "Lancement de la Ford T", "date": "1908"}]}, "quiz": [{"q": "Quelle énergie est au cœur de la première révolution industrielle ?", "options": ["L'électricité", "Le pétrole", "Le charbon", "Le nucléaire"], "answer": 2, "explain": "Le charbon alimente les machines à vapeur. L'électricité et le pétrole arrivent avec la deuxième révolution industrielle."}, {"q": "Selon Adam Smith, qu'est-ce qui augmente la productivité ?", "options": ["La division du travail", "La planification par l'État", "Le troc", "La réduction des salaires"], "answer": 0, "explain": "En se spécialisant dans une tâche, chaque ouvrier devient plus rapide. L'exemple de la manufacture d'épingles l'illustre."}, {"q": "Comment appelle-t-on le départ des paysans vers les villes ?", "options": ["La mondialisation", "L'exode rural", "Le mercantilisme", "La délocalisation"], "answer": 1, "explain": "Les paysans quittent la campagne pour trouver du travail dans les usines des villes."}, {"q": "Quelle innovation permet à Ford de baisser le prix de ses voitures ?", "options": ["Le télégraphe", "La lettre de change", "La chaîne de montage", "La machine à vapeur"], "answer": 2, "explain": "La chaîne de montage réduit fortement le temps de production, donc le coût de chaque voiture."}], "retenir": ["La machine à vapeur et le charbon lancent la révolution industrielle en Angleterre", "L'usine et la ville transforment la vie des travailleurs", "Adam Smith défend le libéralisme, Karl Marx critique le capitalisme", "L'électricité, le pétrole et la production de masse marquent la deuxième révolution industrielle"], "teacher": {"duree": "2 périodes", "objectifs": ["Distinguer les deux révolutions industrielles (énergies, secteurs, organisation du travail)", "Présenter les idées principales d'Adam Smith et de Karl Marx", "Décrire les conséquences sociales de l'industrialisation"], "conseils": ["Présenter Smith et Marx de façon équilibrée, comme deux lectures d'une même réalité", "La discussion sur l'IA fonctionne bien en débat à deux camps", "Chiffres de la manufacture d'épingles tirés de Smith lui-même (environ 4 800 épingles par ouvrier et par jour)"]}}, {"num": 4, "title": "Guerres et grande crise", "period": "1914 à 1945", "frise": [{"date": "1914", "label": "Début de la Première Guerre mondiale"}, {"date": "1923", "label": "Hyperinflation en Allemagne"}, {"date": "1929", "label": "Krach de Wall Street"}, {"date": "1944", "label": "Accords de Bretton Woods"}], "intro": "Deux guerres mondiales et la plus grave crise économique du XXe siècle bouleversent le monde. Ces années montrent que l'économie peut s'effondrer et posent une question nouvelle. Quel doit être le rôle de l'État ?", "questions": ["Qu'est-ce que l'hyperinflation ?", "Comment la crise de 1929 s'est-elle propagée ?", "Que propose Keynes pour sortir de la crise ?"], "slides": [{"kicker": "1914 à 1918", "title": "Une économie de guerre", "text": "Pendant la Première Guerre mondiale, les États orientent toute l'économie vers l'effort de guerre. Les usines fabriquent des armes et des munitions, et les femmes remplacent les hommes partis au front.", "points": ["Les États s'endettent fortement pour financer la guerre", "Ils créent beaucoup de monnaie, ce qui fait monter les prix", "Le système de l'étalon-or est abandonné"], "example": "Une usine qui fabriquait des machines à coudre se met à produire des obus. L'État devient son principal client."}, {"kicker": "1923", "title": "L'hyperinflation allemande", "text": "Après la guerre, l'Allemagne doit payer de lourdes réparations. L'État imprime massivement de la monnaie et les prix s'envolent. L'argent perd presque toute sa valeur.", "points": ["L'inflation est la hausse générale et durable des prix", "L'hyperinflation est une inflation hors de contrôle", "Les épargnants perdent tout, la confiance dans la monnaie disparaît"], "example": "En novembre 1923, un dollar vaut environ 4 200 milliards de marks. Des ouvriers sont payés deux fois par jour et courent dépenser leur salaire avant que les prix n'augmentent encore."}, {"kicker": "24 octobre 1929", "title": "Le krach de Wall Street", "text": "Dans les années 1920, les Américains achètent massivement des actions, souvent à crédit, en pensant qu'elles monteront toujours. Le « jeudi noir », la Bourse de New York s'effondre.", "points": ["Une bulle spéculative se forme quand les prix n'ont plus de lien avec la valeur réelle", "Les investisseurs qui ont emprunté ne peuvent plus rembourser", "Les banques font faillite et les épargnants perdent leurs dépôts"], "example": "Un employé emprunte pour acheter des actions à 100 dollars. Elles tombent à 20. Il a perdu son argent, mais doit toujours rembourser sa dette."}, {"kicker": "1929 à 1939", "title": "La Grande Dépression", "text": "La crise boursière devient une crise économique mondiale. Les entreprises produisent moins, licencient, et les chômeurs consomment moins. La crise s'entretient elle-même.", "points": ["Aux États-Unis, environ un actif sur quatre est au chômage en 1933", "Les pays se protègent en augmentant leurs droits de douane", "Le commerce mondial s'effondre et la crise se propage"], "example": "Moins d'achats, donc moins de production, donc plus de chômage, donc encore moins d'achats. C'est un cercle vicieux."}, {"kicker": "1933 et 1936", "title": "Keynes et le New Deal", "text": "Aux États-Unis, le président Roosevelt lance le New Deal en 1933, avec de grands travaux et des aides sociales. En 1936, l'économiste britannique John Maynard Keynes explique pourquoi l'État doit intervenir.", "points": ["En temps de crise, le marché ne se corrige pas toujours seul", "L'État peut relancer la demande par des dépenses publiques", "Cette idée rompt avec le libéralisme d'Adam Smith"], "example": "L'État finance la construction d'un barrage. Les ouvriers embauchés reçoivent un salaire, le dépensent dans les commerces, qui peuvent à leur tour embaucher."}, {"kicker": "1939 à 1945", "title": "La guerre et un nouvel ordre monétaire", "text": "La Seconde Guerre mondiale détruit une grande partie de l'Europe. Avant même la fin du conflit, 44 pays se réunissent à Bretton Woods, aux États-Unis, pour organiser l'économie d'après-guerre.", "points": ["Le dollar devient la monnaie de référence, convertible en or", "Création du Fonds monétaire international (FMI)", "Création de la Banque mondiale pour financer la reconstruction"], "example": "Les dirigeants veulent éviter de répéter les erreurs des années 1930, en particulier le protectionnisme et les dévaluations en chaîne."}], "suisse": [{"date": "1936", "text": "Touchée plus tardivement par la crise, la Suisse finit par dévaluer le franc d'environ 30 % pour soutenir ses exportations."}, {"date": "1937", "text": "Patrons et syndicats de l'horlogerie et de la métallurgie signent la Paix du travail. Ils s'engagent à négocier plutôt qu'à faire grève."}], "discussion": {"question": "Face à une crise, l'État doit-il dépenser davantage pour relancer l'économie ou réduire ses dépenses ? Quels sont les risques de chaque choix ?", "pistes": ["Relance, soutien à l'emploi mais risque d'endettement et d'inflation", "Austérité, finances saines mais risque d'aggraver la crise", "Exemples récents, plans de relance de 2008 et de 2020", "En Suisse, le frein à l'endettement limite les déficits de la Confédération"]}, "order": {"instruction": "Remettez ces événements dans l'ordre chronologique.", "items": [{"label": "Début de la Première Guerre mondiale", "date": "1914"}, {"label": "Hyperinflation en Allemagne", "date": "1923"}, {"label": "Krach de Wall Street", "date": "1929"}, {"label": "Lancement du New Deal", "date": "1933"}, {"label": "Accords de Bretton Woods", "date": "1944"}]}, "quiz": [{"q": "Qu'est-ce que l'inflation ?", "options": ["Une baisse générale des prix", "Une hausse générale et durable des prix", "Une hausse du chômage", "Une baisse de la production"], "answer": 1, "explain": "L'inflation réduit le pouvoir d'achat, car avec la même somme on achète moins de biens."}, {"q": "Quelle a été l'une des causes du krach de 1929 ?", "options": ["La spéculation sur les actions achetées à crédit", "Une guerre en Europe", "L'invention de l'euro", "La hausse du prix du pétrole"], "answer": 0, "explain": "Les investisseurs empruntaient pour acheter des actions, ce qui a gonflé une bulle qui a fini par éclater."}, {"q": "Selon Keynes, que doit faire l'État en période de crise ?", "options": ["Ne rien faire et laisser le marché se corriger", "Augmenter les impôts de tous", "Relancer la demande par des dépenses publiques", "Supprimer la monnaie"], "answer": 2, "explain": "Pour Keynes, les dépenses publiques remplacent la demande privée qui manque et relancent l'activité."}, {"q": "Quelle monnaie devient la référence mondiale après Bretton Woods ?", "options": ["La livre sterling", "Le franc suisse", "Le dollar américain", "Le mark allemand"], "answer": 2, "explain": "Le dollar est convertible en or et les autres monnaies sont rattachées au dollar."}], "retenir": ["Les guerres entraînent endettement et création monétaire, donc inflation", "En 1923, l'Allemagne connaît une hyperinflation", "Le krach de 1929 provoque la Grande Dépression et un chômage massif", "Keynes justifie l'intervention de l'État pour relancer l'économie"], "teacher": {"duree": "2 périodes", "objectifs": ["Définir l'inflation et l'hyperinflation", "Expliquer l'enchaînement de la crise de 1929", "Présenter l'idée de relance keynésienne et l'opposer au libéralisme"], "conseils": ["Dessiner au tableau le cercle vicieux de la dépression", "Des images d'époque (billets allemands de 1923) marquent fortement les élèves", "Faire le lien entre la Paix du travail et le partenariat social suisse actuel"]}}, {"num": 5, "title": "Croissance et mondialisation", "period": "1945 à 2000", "frise": [{"date": "1948", "label": "Plan Marshall"}, {"date": "1957", "label": "Traité de Rome"}, {"date": "1973", "label": "Premier choc pétrolier"}, {"date": "1995", "label": "Création de l'OMC à Genève"}], "intro": "Après la guerre, les pays occidentaux connaissent une croissance exceptionnelle. Puis les crises des années 1970 changent les idées économiques, et la fin de la guerre froide ouvre la voie à la mondialisation.", "questions": ["Pourquoi parle-t-on des Trente Glorieuses ?", "Qu'est-ce que la stagflation ?", "Comment la mondialisation s'accélère-t-elle ?"], "slides": [{"kicker": "1948 à 1952", "title": "La reconstruction", "text": "L'Europe est ruinée. Avec le plan Marshall, les États-Unis accordent environ 13 milliards de dollars d'aide aux pays d'Europe de l'Ouest pour reconstruire leurs économies.", "points": ["Reconstruction des routes, des usines et des logements", "Les États-Unis soutiennent leurs futurs clients et alliés", "Coopération entre pays européens"], "example": "L'aide permet à un pays d'acheter des machines américaines pour relancer ses usines, qui produisent à nouveau et embauchent."}, {"kicker": "1945 à 1975", "title": "Les Trente Glorieuses", "text": "Pendant trente ans, les pays occidentaux connaissent une forte croissance et le plein emploi. Le niveau de vie augmente rapidement. C'est la naissance de la société de consommation.", "points": ["Production et consommation de masse (voiture, réfrigérateur, télévision)", "Développement de l'État-providence, assurances sociales, santé, retraites", "Revers de la médaille, pollution et gaspillage des ressources"], "example": "En 1950, peu de familles possèdent une voiture ou un réfrigérateur. En 1975, la plupart des ménages en ont un."}, {"kicker": "1947 à 1991", "title": "Deux modèles s'affrontent", "text": "Pendant la guerre froide, deux systèmes économiques s'opposent. À l'Ouest, l'économie de marché. À l'Est, autour de l'URSS, l'économie planifiée.", "points": ["Économie de marché, les prix et la production dépendent de l'offre et de la demande", "Économie planifiée, l'État décide de ce qui est produit, en quelle quantité et à quel prix", "La planification entraîne souvent des pénuries et des files d'attente"], "example": "À Moscou, dans les années 1980, il fallait parfois attendre plusieurs années pour obtenir une voiture commandée."}, {"kicker": "1971 à 1979", "title": "La fin de la croissance facile", "text": "En 1971, les États-Unis mettent fin à la convertibilité du dollar en or. En 1973 puis en 1979, le prix du pétrole explose. La croissance ralentit brutalement.", "points": ["Le prix du baril est multiplié par quatre en 1973", "Le chômage augmente en même temps que les prix", "Ce mélange de stagnation et d'inflation s'appelle la stagflation"], "example": "En 1973, plusieurs pays européens, dont la Suisse, interdisent la circulation automobile certains dimanches pour économiser le carburant."}, {"kicker": "Années 1980", "title": "Le tournant libéral", "text": "Les politiques de Keynes semblent impuissantes face à la stagflation. Au Royaume-Uni avec Margaret Thatcher et aux États-Unis avec Ronald Reagan, les gouvernements réduisent le rôle de l'État.", "points": ["Privatisation d'entreprises publiques", "Déréglementation des marchés, notamment financiers", "L'économiste Milton Friedman donne la priorité à la lutte contre l'inflation"], "example": "Au Royaume-Uni, des entreprises publiques comme British Telecom ou British Airways sont vendues à des actionnaires privés."}, {"kicker": "1989 à 2000", "title": "L'accélération de la mondialisation", "text": "La chute du mur de Berlin en 1989 marque la fin de la guerre froide. L'économie de marché s'étend à presque toute la planète et les échanges internationaux explosent.", "points": ["Création de l'Organisation mondiale du commerce (OMC) en 1995", "Délocalisations vers les pays où la main-d'œuvre coûte moins cher", "Internet se diffuse auprès du grand public"], "example": "Un t-shirt peut être dessiné en Europe, fabriqué avec du coton indien au Bangladesh et vendu en Suisse."}], "suisse": [{"date": "1948", "text": "Entrée en vigueur de l'AVS, l'assurance vieillesse et survivants, pilier de l'État social suisse."}, {"date": "1992", "text": "Le peuple suisse refuse l'adhésion à l'Espace économique européen (EEE). La Suisse choisira ensuite la voie des accords bilatéraux."}, {"date": "1995", "text": "L'OMC installe son siège à Genève, qui confirme son rôle de ville internationale."}], "discussion": {"question": "Les Trente Glorieuses sont souvent présentées comme un âge d'or. Étaient-elles vraiment glorieuses pour tout le monde et pour la planète ?", "pistes": ["Progrès réels du niveau de vie, de la santé et de la protection sociale", "Coûts environnementaux, pollution, dépendance au pétrole", "Inégalités persistantes, conditions de travail en usine, travailleurs immigrés", "Lien avec le développement durable et l'empreinte écologique"]}, "order": {"instruction": "Remettez ces événements dans l'ordre chronologique.", "items": [{"label": "Lancement du plan Marshall", "date": "1948"}, {"label": "Signature du traité de Rome", "date": "1957"}, {"label": "Premier choc pétrolier", "date": "1973"}, {"label": "Chute du mur de Berlin", "date": "1989"}, {"label": "Création de l'OMC", "date": "1995"}]}, "quiz": [{"q": "Que désigne l'expression « Trente Glorieuses » ?", "options": ["La période 1914 à 1945", "La forte croissance des pays occidentaux de 1945 à 1975", "Les trente premières années de l'euro", "Une série de réformes suisses"], "answer": 1, "explain": "L'expression vient de l'économiste Jean Fourastié. Elle désigne trente années de croissance forte et de plein emploi."}, {"q": "Qu'est-ce que la stagflation ?", "options": ["Une forte croissance avec peu d'inflation", "Une baisse des prix et du chômage", "Une croissance faible accompagnée d'inflation", "Une hausse de la Bourse"], "answer": 2, "explain": "La stagflation combine stagnation de l'économie et inflation. Elle frappe les années 1970."}, {"q": "Dans une économie planifiée, qui décide de la production ?", "options": ["Les consommateurs", "Les entreprises privées", "L'État", "Les banques"], "answer": 2, "explain": "L'État fixe les quantités et les prix dans des plans, souvent sur cinq ans."}, {"q": "Où se trouve le siège de l'OMC ?", "options": ["À New York", "À Bruxelles", "À Genève", "À Washington"], "answer": 2, "explain": "L'Organisation mondiale du commerce, créée en 1995, a son siège à Genève."}], "retenir": ["Les Trente Glorieuses sont une période de forte croissance et de consommation de masse", "La guerre froide oppose économie de marché et économie planifiée", "Les chocs pétroliers provoquent la stagflation des années 1970", "Les années 1980 et 1990 voient le retour du libéralisme et l'accélération de la mondialisation"], "teacher": {"duree": "2 périodes", "objectifs": ["Caractériser les Trente Glorieuses et leurs limites", "Comparer économie de marché et économie planifiée", "Expliquer la stagflation et le tournant libéral", "Situer Genève dans la gouvernance économique mondiale"], "conseils": ["Faire interroger un grand-parent sur l'équipement de son foyer dans les années 1960, en travail à domicile", "La discussion sur les Trente Glorieuses se prête bien à un lien avec le cours de développement durable", "Le montant du plan Marshall est exprimé en dollars de l'époque"]}}, {"num": 6, "title": "Le XXIe siècle", "period": "2000 à aujourd'hui", "frise": [{"date": "2002", "label": "Mise en circulation des billets en euros"}, {"date": "2008", "label": "Faillite de Lehman Brothers"}, {"date": "2015", "label": "Accord de Paris sur le climat"}, {"date": "2020", "label": "Pandémie de Covid-19"}], "intro": "Le monde est plus connecté que jamais, mais aussi plus fragile. Crises financières, pandémie, révolution numérique et urgence climatique posent des défis que votre génération devra relever.", "questions": ["Comment la crise de 2008 est-elle née ?", "Comment le numérique transforme-t-il l'économie ?", "Pourquoi la durabilité devient-elle un enjeu économique ?"], "slides": [{"kicker": "2001 et 2002", "title": "Un monde plus intégré", "text": "La Chine entre à l'OMC en 2001 et devient « l'atelier du monde ». En 2002, les billets et pièces en euros remplacent les monnaies nationales de douze pays européens.", "points": ["La Chine devient la deuxième économie mondiale", "Les chaînes de production s'étendent sur plusieurs continents", "L'euro facilite les échanges au sein de l'Union européenne"], "example": "Un smartphone est conçu aux États-Unis, assemblé en Chine avec des composants venus de Corée, du Japon et de Taïwan."}, {"kicker": "2007 et 2008", "title": "La crise des subprimes", "text": "Aux États-Unis, des banques accordent des prêts immobiliers à des ménages peu solvables. Ces prêts sont transformés en produits financiers et vendus dans le monde entier. Quand les ménages ne peuvent plus rembourser, tout s'effondre.", "points": ["Le 15 septembre 2008, la banque Lehman Brothers fait faillite", "La crise financière devient une crise économique mondiale", "Les États sauvent les banques et lancent des plans de relance"], "example": "Une famille achète une maison à crédit en espérant que sa valeur augmentera. Les taux montent, elle ne peut plus payer, la banque saisit la maison mais ne parvient pas à la revendre."}, {"kicker": "Depuis les années 2000", "title": "L'économie numérique", "text": "Internet et le smartphone, avec l'iPhone en 2007, transforment la manière de produire, de vendre et de travailler. De grandes entreprises du numérique deviennent parmi les plus puissantes du monde.", "points": ["Le commerce en ligne concurrence les magasins traditionnels", "Les plateformes mettent en relation clients et prestataires", "Les données personnelles deviennent une ressource économique"], "example": "Une plateforme de réservation de logements ne possède aucun appartement, mais elle encaisse une commission sur chaque nuit réservée."}, {"kicker": "2020 à 2022", "title": "La pandémie et le retour de l'inflation", "text": "En 2020, la pandémie de Covid-19 met une grande partie de l'économie mondiale à l'arrêt. Les États soutiennent massivement les entreprises et les salariés. Puis, en 2022, la guerre en Ukraine fait flamber les prix de l'énergie.", "points": ["Les chaînes d'approvisionnement mondiales montrent leur fragilité", "Le télétravail et le commerce en ligne s'accélèrent", "L'inflation revient en Europe après des années de prix stables"], "example": "Pendant la pandémie, une usine européenne s'arrête faute de composants électroniques produits en Asie. Des voitures presque terminées attendent sur les parkings."}, {"kicker": "Depuis 2015", "title": "Vers une économie durable", "text": "Le changement climatique et l'épuisement des ressources ne menacent pas seulement la planète. Ils pèsent directement sur l'activité des entreprises et sur leur capacité à durer. En 2015, l'Accord de Paris et l'Agenda 2030 de l'ONU placent la durabilité au cœur de l'économie.", "points": ["Sécheresses, inondations et canicules provoquent des pénuries de matières premières et font monter les prix", "Les chaînes d'approvisionnement sont interrompues et la production peut s'arrêter", "Une entreprise durable anticipe ces risques pour assurer sa pérennité, en diversifiant ses fournisseurs, en réduisant sa consommation d'énergie ou en recyclant"], "example": "En 2024, de mauvaises récoltes en Côte d'Ivoire et au Ghana, liées notamment à des conditions météorologiques extrêmes, font plus que tripler le prix du cacao. Les chocolatiers suisses voient leurs coûts exploser et doivent augmenter leurs prix de vente."}, {"kicker": "Depuis 2022", "title": "L'intelligence artificielle", "text": "L'arrivée d'outils d'intelligence artificielle générative accessibles au grand public ouvre une nouvelle transformation du travail, comparable pour certains à une révolution industrielle.", "points": ["Automatisation de tâches administratives et de rédaction", "Nouveaux besoins en compétences numériques et en esprit critique", "Questions sur l'emploi, la protection des données et la responsabilité"], "example": "Un employé de commerce peut utiliser un outil d'IA pour rédiger une première version d'offre. Il doit ensuite vérifier les prix, le ton et les conditions avant de l'envoyer."}], "suisse": [{"date": "2008", "text": "La Confédération et la Banque nationale suisse (BNS) interviennent pour sauver UBS, fortement touchée par la crise des subprimes."}, {"date": "2011 à 2015", "text": "Face à un franc jugé trop fort, la BNS fixe un taux plancher de 1,20 franc pour un euro, puis l'abandonne le 15 janvier 2015."}, {"date": "2023", "text": "Au bord de la faillite, Credit Suisse est racheté par UBS avec le soutien de la Confédération."}], "discussion": {"question": "Selon vous, quel sera le plus grand défi économique de votre génération ? Justifiez votre choix.", "pistes": ["Climat et transition énergétique", "Transformation des métiers par l'IA et le numérique", "Coût de la vie, logement, pouvoir d'achat", "Financement des retraites et vieillissement de la population", "Faire voter la classe puis débattre des deux défis les plus cités"]}, "order": {"instruction": "Remettez ces événements dans l'ordre chronologique.", "items": [{"label": "Entrée de la Chine à l'OMC", "date": "2001"}, {"label": "Mise en circulation des billets en euros", "date": "2002"}, {"label": "Faillite de Lehman Brothers", "date": "2008"}, {"label": "Signature de l'Accord de Paris", "date": "2015"}, {"label": "Début de la pandémie de Covid-19", "date": "2020"}]}, "quiz": [{"q": "Quel événement symbolise la crise financière de 2008 ?", "options": ["La chute du mur de Berlin", "La faillite de Lehman Brothers", "La création de l'euro", "Le premier choc pétrolier"], "answer": 1, "explain": "La faillite de cette grande banque américaine, le 15 septembre 2008, provoque une panique sur les marchés mondiaux."}, {"q": "Qu'est-ce qu'un « subprime » ?", "options": ["Un prêt immobilier accordé à un emprunteur peu solvable", "Une action très rentable", "Une subvention de l'État", "Un impôt sur les banques"], "answer": 0, "explain": "Ces prêts risqués ont été revendus sous forme de produits financiers, ce qui a propagé la crise."}, {"q": "Que signifie « économie circulaire » ?", "options": ["Produire toujours plus vite", "Réutiliser, réparer et recycler pour limiter les déchets", "Faire circuler plus de monnaie", "Commercer uniquement avec ses voisins"], "answer": 1, "explain": "L'économie circulaire s'oppose au modèle linéaire « extraire, produire, jeter »."}, {"q": "Pourquoi la BNS a-t-elle fixé un taux plancher entre 2011 et 2015 ?", "options": ["Pour faire baisser les impôts", "Pour protéger les exportateurs d'un franc trop fort", "Pour adopter l'euro", "Pour augmenter le chômage"], "answer": 1, "explain": "Un franc trop fort rend les produits suisses plus chers à l'étranger et pénalise les exportations."}], "retenir": ["La mondialisation s'approfondit avec l'entrée de la Chine à l'OMC et l'euro", "La crise des subprimes de 2008 part de l'immobilier américain et touche le monde entier", "Le numérique et l'IA transforment le commerce et le travail", "La durabilité devient une condition de survie pour les entreprises, exposées aux pénuries et à la hausse des prix"], "teacher": {"duree": "2 périodes", "objectifs": ["Expliquer le mécanisme de la crise de 2008", "Identifier les effets du numérique sur le commerce et l'emploi", "Expliquer en quoi les enjeux climatiques menacent la pérennité des entreprises", "Comprendre le rôle de la BNS face au franc fort"], "conseils": ["Ce chapitre touche l'actualité, inviter les élèves à apporter un article récent", "Le taux plancher est l'occasion d'expliquer simplement le taux de change et son effet sur les exportations", "Sur la diapositive durabilité, insister sur les trois dimensions de la durabilité de l'entreprise (économique, sociale, environnementale). Demander aux élèves quelles matières premières utilisées par une entreprise qu'ils connaissent sont exposées au climat", "Terminer la séquence par la discussion sur le défi de la génération, qui sert de synthèse"]}}]};
+const CH = DATA.chapters;
+const app = document.getElementById('app');
+const tabs = document.getElementById('tabs');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const LETTERS = ['A','B','C','D'];
+
+let state = {view:'home', sel:0, ch:0, slide:0};
+const quizState = {};   // key ch -> {i, answers:[]}
+const orderState = {};  // key ch -> {items:[idx], checked}
+let timer = null;
+
+function save(){ try{ localStorage.setItem('histo-eco', JSON.stringify({ch:state.ch, slide:state.slide, sel:state.sel})); }catch(e){} }
+function load(){ try{ return JSON.parse(localStorage.getItem('histo-eco')||'null'); }catch(e){ return null; } }
+
+function buildSlides(c){
+  const s = [{type:'cover'}];
+  c.slides.forEach((x,i)=>s.push({type:'content', i}));
+  s.push({type:'suisse'}, {type:'discussion'}, {type:'order'}, {type:'quiz'}, {type:'retenir'});
+  return s;
+}
+const SLIDES = CH.map(buildSlides);
+
+function renderTabs(){
+  tabs.innerHTML = CH.map((c,i)=>`<button class="tab" title="${esc(c.title)}" data-ch="${i}" aria-current="${state.view==='chapter'&&state.ch===i}"><b>${c.num}</b><span class="t-name">${esc(c.title)}</span></button>`).join('');
+  tabs.querySelectorAll('.tab').forEach(b=>b.onclick=()=>openChapter(+b.dataset.ch,0));
+}
+
+/* ---------- Home ---------- */
+function renderHome(){
+  state.view='home'; stopTimer();
+  const c = CH[state.sel];
+  app.innerHTML = `
+  <section class="hero">
+    <span class="eyebrow">Économie</span>
+    <h1>Douze mille ans d'histoire économique</h1>
+    <p>Du troc à l'intelligence artificielle, comment les êtres humains ont-ils appris à produire, échanger et s'enrichir ? Six chapitres pour comprendre le monde économique d'aujourd'hui.</p>
+  </section>
+  <section class="frise-box" aria-label="Frise chronologique">
+    <div class="frise-head"><h2>Frise chronologique</h2><span>Cliquez sur une période pour la découvrir</span></div>
+    <div class="frise-scroll"><div class="frise" role="group">
+      ${CH.map((x,i)=>`<button class="seg" data-i="${i}" aria-pressed="${i===state.sel}">
+        <span class="seg-bar"></span>
+        <span class="seg-num">CHAPITRE ${x.num}</span>
+        <span class="seg-title">${esc(x.title)}</span>
+        <span class="seg-period">${esc(x.period)}</span>
+      </button>`).join('')}
+    </div></div>
+    <div class="detail">
+      <div>
+        <span class="eyebrow">${esc(c.period)}</span>
+        <h3>${esc(c.title)}</h3>
+        <p>${esc(c.intro)}</p>
+        <button class="btn btn-primary" id="goCh">Ouvrir le chapitre ${c.num} <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+      </div>
+      <ul class="events">${c.frise.map(e=>`<li><span class="d">${esc(e.date)}</span><span>${esc(e.label)}</span></li>`).join('')}</ul>
+    </div>
+  </section>
+  <section class="howto" aria-label="Déroulement d'un chapitre">
+    <div><h3>Découvrir</h3><p>Des diapositives courtes avec une date, les idées clés et un exemple concret.</p></div>
+    <div><h3>Discuter</h3><p>Une question ouverte pour débattre en classe, avec un minuteur.</p></div>
+    <div><h3>Classer</h3><p>Remettre cinq événements dans l'ordre chronologique.</p></div>
+    <div><h3>Vérifier</h3><p>Un quiz corrigé immédiatement, puis l'essentiel à retenir.</p></div>
+  </section>`;
+  app.querySelectorAll('.seg').forEach(b=>b.onclick=()=>{state.sel=+b.dataset.i; save(); renderHome();});
+  document.getElementById('goCh').onclick=()=>openChapter(state.sel,0);
+  renderTabs();
+}
+
+/* ---------- Chapter ---------- */
+function openChapter(ch, slide){
+  state.view='chapter'; state.ch=ch; state.slide=slide; state.sel=ch; save();
+  try{ history.replaceState(null,'','#chapitre-'+(ch+1)); }catch(e){}
+  renderChapter(true); window.scrollTo({top:0});
+}
+const KIND = {cover:'Introduction', content:'Contenu', suisse:'Et en Suisse ?', discussion:'Discussion', order:'Exercice de classement', quiz:'Quiz', retenir:'À retenir'};
+
+function renderChapter(animate){
+  stopTimer();
+  const c = CH[state.ch], list = SLIDES[state.ch], s = list[state.slide];
+  const last = state.slide===list.length-1;
+  app.innerHTML = `
+  <div class="ch-head">
+    <div><span class="eyebrow">Chapitre ${c.num} · ${esc(c.period)}</span><h2>${esc(c.title)}</h2></div>
+    <span class="ch-count">${state.slide+1} / ${list.length}</span>
+  </div>
+  <div class="progress" aria-label="Progression">${list.map((x,i)=>`<button class="${i<state.slide?'done':''} ${i===state.slide?'cur':''}" data-i="${i}" aria-label="Aller à l'étape ${i+1}, ${KIND[x.type]}" title="${KIND[x.type]}"></button>`).join('')}</div>
+  <section class="stage" aria-live="polite"><div class="slide ${animate?'slide-enter':''}" id="slide"></div></section>
+  <div class="controls">
+    <button class="btn btn-ghost" id="prev" ${state.slide===0&&state.ch===0?'disabled':''}>← ${state.slide===0?'Chapitre précédent':'Précédent'}</button>
+    <span class="hint"><kbd>←</kbd> <kbd>→</kbd> pour naviguer · <kbd>Échap</kbd> pour l'accueil</span>
+    <button class="btn btn-primary" id="next" ${last&&state.ch===CH.length-1?'disabled':''}>${last?'Chapitre suivant':'Suivant'} →</button>
+  </div>`;
+  app.querySelectorAll('.progress button').forEach(b=>b.onclick=()=>go(+b.dataset.i));
+  document.getElementById('prev').onclick=prev;
+  document.getElementById('next').onclick=next;
+  const el = document.getElementById('slide');
+  ({cover:rCover, content:rContent, suisse:rSuisse, discussion:rDiscuss, order:rOrder, quiz:rQuiz, retenir:rRetenir})[s.type](el,c,s);
+  renderTabs();
+}
+function go(i){ state.slide=i; save(); renderChapter(true); }
+function next(){ const n=SLIDES[state.ch].length; if(state.slide<n-1) go(state.slide+1); else if(state.ch<CH.length-1) openChapter(state.ch+1,0); }
+function prev(){ if(state.slide>0) go(state.slide-1); else if(state.ch>0) openChapter(state.ch-1,SLIDES[state.ch-1].length-1); }
+
+function kindLabel(t, extra){ return `<span class="kind">${extra||''}${esc(KIND[t])}</span>`; }
+
+function rCover(el,c){
+  el.innerHTML = `<div class="cover">
+    <div style="display:grid;gap:16px">
+      <span class="big-num" aria-hidden="true">${String(c.num).padStart(2,'0')}</span>
+      <span class="period">${esc(c.period)}</span>
+      <h3 class="s-title">${esc(c.title)}</h3>
+      <p class="s-lead">${esc(c.intro)}</p>
+    </div>
+    <div style="display:grid;gap:28px">
+      <div><div class="side-h">Les questions du chapitre</div><ol class="qlist">${c.questions.map(q=>`<li><span>${esc(q)}</span></li>`).join('')}</ol></div>
+      <div><div class="side-h">Repères</div><ul class="mini-frise">${c.frise.map(e=>`<li><span class="d">${esc(e.date)}</span>${esc(e.label)}</li>`).join('')}</ul></div>
+    </div>
+  </div>`;
+}
+function rContent(el,c,s){
+  const x = c.slides[s.i];
+  el.innerHTML = `
+    <span class="kind"><span class="chip">${esc(x.kicker)}</span></span>
+    <h3 class="s-title">${esc(x.title)}</h3>
+    <p class="s-lead">${esc(x.text)}</p>
+    <ul class="s-points">${x.points.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>
+    <div class="s-example"><b>Exemple</b>${esc(x.example)}</div>`;
+}
+function rSuisse(el,c){
+  el.innerHTML = `
+    <span class="kind"><span class="cross" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><rect x="4.5" y="1.5" width="3" height="9" fill="#fff"/><rect x="1.5" y="4.5" width="9" height="3" fill="#fff"/></svg></span>Repères suisses</span>
+    <h3 class="s-title">Et en Suisse ?</h3>
+    <ul class="swiss-list">${c.suisse.map(e=>`<li><span class="d">${esc(e.date)}</span><span>${esc(e.text)}</span></li>`).join('')}</ul>`;
+}
+function rDiscuss(el,c){
+  el.innerHTML = `
+    ${kindLabel('discussion')}
+    <p class="discuss-q">${esc(c.discussion.question)}</p>
+    <div class="timer">
+      <button class="btn btn-ghost" data-m="3">Minuteur 3 min</button>
+      <button class="btn btn-ghost" data-m="5">Minuteur 5 min</button>
+      <span class="timer-out" id="tOut" aria-live="off"></span>
+    </div>`;
+  el.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>startTimer(+b.dataset.m*60));
+}
+function startTimer(sec){
+  stopTimer(); const out=document.getElementById('tOut'); let t=sec;
+  const show=()=>{ out.textContent = t>0 ? `${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}` : 'Temps écoulé'; out.style.color = t>0 ? '' : 'var(--orange-ink)'; };
+  show(); timer=setInterval(()=>{ t--; show(); if(t<=0) stopTimer(); },1000);
+}
+function stopTimer(){ if(timer){ clearInterval(timer); timer=null; } }
+
+function shuffled(n){
+  const a=[...Array(n).keys()];
+  do{ for(let i=n-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } } while(a.every((v,i)=>v===i));
+  return a;
+}
+function rOrder(el,c){
+  const key=state.ch;
+  if(!orderState[key]) orderState[key]={items:shuffled(c.order.items.length), checked:false, solved:false};
+  const st=orderState[key], items=c.order.items;
+  const draw=()=>{
+    const allOk = st.items.every((v,i)=>v===i);
+    el.innerHTML = `
+      ${kindLabel('order')}
+      <h3 class="s-title" style="font-size:clamp(1.4rem,2.8vw,2.1rem)">${esc(c.order.instruction)}</h3>
+      <ol class="order-list" id="olist">${st.items.map((v,i)=>`
+        <li class="order-item ${st.checked?(v===i?'ok':'ko'):''} ${st.solved?'show-date':''}" draggable="true" data-pos="${i}">
+          <span class="pos">${i+1}</span>
+          <span>${esc(items[v].label)}<span class="date">${esc(items[v].date)}</span></span>
+          <span class="arrows">
+            <button data-mv="-1" data-pos="${i}" ${i===0?'disabled':''} aria-label="Monter">↑</button>
+            <button data-mv="1" data-pos="${i}" ${i===st.items.length-1?'disabled':''} aria-label="Descendre">↓</button>
+          </span>
+        </li>`).join('')}</ol>
+      <div class="row-actions">
+        <button class="btn btn-primary" id="oCheck">Vérifier</button>
+        <button class="btn btn-ghost" id="oSol">Afficher la solution</button>
+        <button class="btn btn-ghost" id="oReset">Recommencer</button>
+        ${st.checked?`<span class="feedback ${allOk?'good':'bad'}">${allOk?'Bravo, tout est dans le bon ordre.':`${st.items.filter((v,i)=>v===i).length} sur ${items.length} bien placés. Essayez encore.`}</span>`:''}
+      </div>`;
+    el.querySelectorAll('[data-mv]').forEach(b=>b.onclick=e=>{ e.stopPropagation(); const p=+b.dataset.pos, q=p+ +b.dataset.mv; [st.items[p],st.items[q]]=[st.items[q],st.items[p]]; st.checked=false; draw(); const nb=el.querySelector(`[data-mv="${b.dataset.mv}"][data-pos="${q}"]`); if(nb&&!nb.disabled) nb.focus(); });
+    el.querySelector('#oCheck').onclick=()=>{ st.checked=true; if(st.items.every((v,i)=>v===i)) st.solved=true; draw(); };
+    el.querySelector('#oSol').onclick=()=>{ st.items=items.map((_,i)=>i); st.checked=true; st.solved=true; draw(); };
+    el.querySelector('#oReset').onclick=()=>{ st.items=shuffled(items.length); st.checked=false; st.solved=false; draw(); };
+    let from=null;
+    el.querySelectorAll('.order-item').forEach(li=>{
+      li.addEventListener('dragstart',e=>{ from=+li.dataset.pos; li.classList.add('dragging'); try{e.dataTransfer.setData('text/plain','x');}catch(_){} });
+      li.addEventListener('dragend',()=>li.classList.remove('dragging'));
+      li.addEventListener('dragover',e=>e.preventDefault());
+      li.addEventListener('drop',e=>{ e.preventDefault(); const to=+li.dataset.pos; if(from===null||from===to) return; const [m]=st.items.splice(from,1); st.items.splice(to,0,m); st.checked=false; from=null; draw(); });
+    });
+  };
+  draw();
+}
+function rQuiz(el,c){
+  const key=state.ch, qs=c.quiz;
+  if(!quizState[key]) quizState[key]={i:0, answers:[]};
+  const st=quizState[key];
+  const draw=()=>{
+    if(st.i>=qs.length){
+      const good=st.answers.filter((a,i)=>a===qs[i].answer).length;
+      el.innerHTML = `${kindLabel('quiz')}
+        <div class="score">
+          <span class="score-num">${good}<small> / ${qs.length}</small></span>
+          <div class="score-dots">${st.answers.map((a,i)=>`<span class="${a===qs[i].answer?'g':''}" title="Question ${i+1}"></span>`).join('')}</div>
+          <p class="s-lead">${good===qs.length?'Parfait, toutes les réponses sont justes.':good>=qs.length/2?'Bon résultat. Relisez les questions manquées avant de continuer.':'Reprenez les diapositives du chapitre, puis refaites le quiz.'}</p>
+          <button class="btn btn-ghost" id="qAgain">Refaire le quiz</button>
+        </div>`;
+      el.querySelector('#qAgain').onclick=()=>{ st.i=0; st.answers=[]; draw(); };
+      return;
+    }
+    const q=qs[st.i], a=st.answers[st.i], answered=a!==undefined;
+    el.innerHTML = `
+      <div class="quiz-meta">${kindLabel('quiz')}<span>Question ${st.i+1} sur ${qs.length}</span></div>
+      <p class="quiz-q">${esc(q.q)}</p>
+      <div class="opts">${q.options.map((o,k)=>{
+        let cls=''; if(answered){ if(k===q.answer) cls='ok'; else if(k===a) cls='ko'; else cls='dim'; }
+        return `<button class="opt ${cls}" data-k="${k}" ${answered?'disabled':''}><span class="l">${LETTERS[k]}</span><span>${esc(o)}</span></button>`;}).join('')}</div>
+      ${answered?`<p class="feedback ${a===q.answer?'good':'bad'}">${a===q.answer?'Bonne réponse.':'Ce n\'est pas la bonne réponse.'}</p><p class="explain">${esc(q.explain)}</p>
+      <div class="row-actions"><button class="btn btn-primary" id="qNext">${st.i===qs.length-1?'Voir le résultat':'Question suivante'}</button></div>`:''}`;
+    el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{ st.answers[st.i]=+b.dataset.k; draw(); const n=el.querySelector('#qNext'); if(n) n.focus(); });
+    const n=el.querySelector('#qNext'); if(n) n.onclick=()=>{ st.i++; draw(); };
+  };
+  draw();
+}
+function rRetenir(el,c){
+  el.innerHTML = `${kindLabel('retenir')}
+    <h3 class="s-title">L'essentiel du chapitre ${c.num}</h3>
+    <ul class="retenir">${c.retenir.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>
+    ${state.ch<CH.length-1?`<p class="s-lead" style="color:var(--muted)">Prochain chapitre, ${esc(CH[state.ch+1].title)} (${esc(CH[state.ch+1].period)}).</p>`:`<p class="s-lead" style="color:var(--muted)">Fin de la séquence. Retournez à la frise pour revoir l'ensemble des périodes.</p>`}`;
+}
+
+/* ---------- Global ---------- */
+document.getElementById('homeBtn').onclick=()=>{ try{ history.replaceState(null,'',location.pathname); }catch(e){} renderHome(); };
+document.getElementById('fsBtn').onclick=()=>{ try{ if(document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(()=>{}); }catch(e){} };
+document.addEventListener('keydown',e=>{
+  if(e.target.closest && e.target.closest('input,textarea')) return;
+  if(state.view!=='chapter') return;
+  if(e.key==='ArrowRight'||e.key==='PageDown'){ e.preventDefault(); next(); }
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){ e.preventDefault(); prev(); }
+  else if(e.key==='Escape'){ renderHome(); }
+});
+
+(function init(){
+  const m = /^#chapitre-([1-6])$/.exec(location.hash||'');
+  const saved = load();
+  if(saved && typeof saved.sel==='number' && CH[saved.sel]) state.sel=saved.sel;
+  if(m){ openChapter(+m[1]-1, 0); return; }
+  renderHome();
+})();
+</script>
+
+</body></html>

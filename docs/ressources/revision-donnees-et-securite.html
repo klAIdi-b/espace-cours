@@ -1,0 +1,637 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<nav id="ec-retour" aria-label="Espace cours"><a href="../#cfc-dco-e12">&larr; Espace cours</a></nav>
+<style>
+#ec-retour{all:initial;display:block;box-sizing:border-box;background:#1F4E78;padding:6px 16px;padding-left:max(16px,env(safe-area-inset-left,0px));font:600 15px/1.3 "Source Sans 3","Segoe UI",Roboto,system-ui,sans-serif}
+#ec-retour a{all:initial;display:inline-flex;align-items:center;min-height:32px;color:#FFFFFF;font:inherit;cursor:pointer}
+#ec-retour a:hover{text-decoration:underline}
+#ec-retour a:focus-visible{outline:2px solid #FFFFFF;outline-offset:2px;border-radius:4px}
+@media (pointer:coarse){#ec-retour a{min-height:44px}}
+@media print{#ec-retour{display:none}}
+</style>
+<script>
+(function(){
+  var nav = document.getElementById("ec-retour"), a = nav.querySelector("a");
+  /* Barre sur toute la largeur, quelle que soit la marge de la page */
+  /* Calcul après chargement des styles de la page, qui peuvent venir après la barre */
+  function ajuster(){
+    try {
+      var b = getComputedStyle(document.body), px = function(v){ return parseFloat(v) || 0; };
+      var haut = px(b.paddingTop) + px(b.marginTop), g = px(b.paddingLeft) + px(b.marginLeft), d = px(b.paddingRight) + px(b.marginRight);
+      if (g > 64 || d > 64) g = d = 0; /* page centrée par ses marges : on laisse la barre dans la colonne */
+      nav.style.margin = (-haut) + "px " + (-d) + "px " + haut + "px " + (-g) + "px";
+    } catch(x){}
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ajuster); else ajuster();
+  addEventListener("load", ajuster); addEventListener("resize", ajuster);
+  a.addEventListener("click", function(e){
+    try {
+      var r = document.referrer;
+      if (r && new URL(r).origin === location.origin && history.length > 1){ e.preventDefault(); history.back(); }
+    } catch(x){}
+  });
+})();
+</script>
+
+<title>Révision données et sécurité</title>
+<script id="suivi-ec">
+// ---------------------------------------------------------------- suivi des exercices (Espace cours)
+// Bouton « Envoyer mon résultat à l'enseignant » : ouvre le Google Form de l'enseignant (compte eduge), déjà rempli.
+// Rien n'est envoyé sans ce clic, puis le clic sur « Envoyer » dans le formulaire.
+(function(){
+  var FORM = {"url":"https://docs.google.com/forms/d/e/1FAIpQLSfslOOOdaTYM58H3aXUpuOAjlAvKFBimegRlKyQglnJKoMLvQ/viewform","champs":{"ex":"entry.1931998358","titre":"entry.1982676462","cours":"entry.1709187195","classe":"entry.1860396507","score":"entry.56671771","sur":"entry.641575250","points":"entry.1004497509","c":"entry.1943095132"}};
+  var COURS = "DCO E1-E2", CLASSE = "2e CFC";
+  function controle(ex, score, sur){ var s=String(ex)+"|"+score+"|"+sur+"|espace-cours-suivi-2026", x=0x811c9dc5; for(var i=0;i<s.length;i++){ x^=s.charCodeAt(i); x=Math.imul(x,0x01000193)>>>0; } return (x>>>0).toString(36); }
+  function enc(v){ return encodeURIComponent(String(v)).replace(/[!'()*]/g,function(c){ return "%"+c.charCodeAt(0).toString(16).toUpperCase(); }); }
+  function slug(t){ return String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40); }
+  function style(){
+    if(document.getElementById("suivi-ec-style")) return;
+    var s=document.createElement("style"); s.id="suivi-ec-style";
+    s.textContent=".suivi-ec{margin:16px 0 6px;display:grid;justify-items:center;gap:6px;text-align:center}"+
+      ".suivi-ec a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border-radius:12px;background:#E8601C;color:#fff;font:700 17px/1.2 Arial,Helvetica,sans-serif;text-decoration:none;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18);-webkit-tap-highlight-color:transparent;touch-action:manipulation}"+
+      "@media (hover:hover){.suivi-ec a:hover{background:#C4501A}}.suivi-ec a:focus-visible{outline:3px solid #1F4E78;outline-offset:3px}"+
+      ".suivi-ec p{margin:0;max-width:56ch;font-size:13px;line-height:1.45;opacity:.85}";
+    (document.head||document.documentElement).appendChild(s);
+  }
+  window.SuiviEC = {
+    slug: slug,
+    // o = { ex, titre, score, sur, points?, tu? } ; renvoie un élément à placer sous le résultat
+    bouton: function(o){
+      style();
+      var v={ ex:o.ex, titre:o.titre, cours:COURS, classe:CLASSE, score:o.score, sur:o.sur, points:o.points==null?"":o.points, c:controle(o.ex,o.score,o.sur) };
+      var q=["usp=pp_url"].concat(Object.keys(FORM.champs).map(function(k){ return FORM.champs[k]+"="+enc(v[k]); })).join("&");
+      var d=document.createElement("div"); d.className="suivi-ec";
+      var a=document.createElement("a"); a.href=FORM.url+"?"+q; a.target="_blank"; a.rel="noopener"; a.id="envoyer-resultat";
+      a.textContent="Envoyer mon résultat à l’enseignant";
+      var p=document.createElement("p");
+      p.textContent= o.tu
+        ? "Un formulaire s’ouvre, déjà rempli. Connecte-toi avec ton adresse eduge (pas ton adresse personnelle), coche « Enregistrer mon adresse e-mail », puis appuie sur « Envoyer »."
+        : "Un formulaire s’ouvre, déjà rempli. Connectez-vous avec votre adresse eduge (pas votre adresse personnelle), cochez « Enregistrer mon adresse e-mail », puis appuyez sur « Envoyer ».";
+      d.appendChild(a); d.appendChild(p); return d;
+    }
+  };
+})();
+</script>
+<style>
+:root {
+  --orange: #E8601C;
+  --orange-survol: #C94F13;
+  --orange-fonce: #A8410F;
+  --orange-tc: #FDEADF;
+  --bleu: #1F4E78;
+  --bleu-moyen: #2E74B5;
+  --bleu-clair: #D6E4F0;
+  --bleu-tc: #EAF1FA;
+  --bandeau: #1F4E78;
+  --bandeau-texte2: #D6E4F0;
+  --bouton: #1F4E78;
+  --bouton-survol: #163A5A;
+  --vert: #2E7D4F;
+  --vert-plein: #2E7D4F;
+  --vert-tc: #E6F2EA;
+  --jaune: var(--jaune);
+  --jaune-tc: var(--jaune-tc);
+  --jaune-texte: var(--jaune-texte);
+  --surligne: var(--surligne);
+  --surligne-bord: var(--surligne-bord);
+  --lien: #1A5FB4;
+  --gris: #5A6572;
+  --gris-clair: #E3E7EC;
+  --noir: #1A1A1A;
+  --fond: #F6F8FB;
+  --surface: #FFFFFF;
+  --surface-2: var(--surface-2);
+  --blanc: #FFFFFF;
+  --ombre: var(--ombre);
+  --rayon: 10px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --orange-fonce: #F29A6B; --orange-tc: #3A2519;
+    --bleu: #9CC3E8; --bleu-moyen: #5B9BD5; --bleu-clair: #2B4660; --bleu-tc: #1B2B3B;
+    --bandeau: #183B5C; --bouton: #2E6A9E; --bouton-survol: #3A7DB5;
+    --vert: #6CC293; --vert-tc: #16302A;
+    --jaune: #D9A92E; --jaune-tc: #33290F; --jaune-texte: #E6C160;
+    --surligne: #45380F; --surligne-bord: #B8922E; --lien: #86B7F2;
+    --gris: #A3B0BD; --gris-clair: #2C3947; --noir: #E7EDF3;
+    --fond: #0F161E; --surface: #17212B; --surface-2: #131C25; --ombre: rgba(0,0,0,.45);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --orange-fonce: #F29A6B; --orange-tc: #3A2519;
+  --bleu: #9CC3E8; --bleu-moyen: #5B9BD5; --bleu-clair: #2B4660; --bleu-tc: #1B2B3B;
+  --bandeau: #183B5C; --bouton: #2E6A9E; --bouton-survol: #3A7DB5;
+  --vert: #6CC293; --vert-tc: #16302A;
+  --jaune: #D9A92E; --jaune-tc: #33290F; --jaune-texte: #E6C160;
+  --surligne: #45380F; --surligne-bord: #B8922E; --lien: #86B7F2;
+  --gris: #A3B0BD; --gris-clair: #2C3947; --noir: #E7EDF3;
+  --fond: #0F161E; --surface: #17212B; --surface-2: #131C25; --ombre: rgba(0,0,0,.45);
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--noir);
+  background: var(--fond);
+  font-size: 16px;
+  line-height: 1.5;
+}
+button { font-family: inherit; font-size: inherit; cursor: pointer; }
+button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+
+/* ---------- en-tête et pied de page ---------- */
+.bandeau { background: var(--bandeau); color: var(--blanc); padding: 18px 16px 16px; }
+.bandeau-int { max-width: 980px; margin: 0 auto; }
+.bandeau h1 { margin: 0; font-size: 22px; line-height: 1.25; }
+.bandeau p { margin: 4px 0 0; color: var(--bandeau-texte2); font-size: 14px; }
+.bandeau .trait { width: 56px; height: 3px; background: var(--orange); margin-top: 10px; border-radius: 2px; }
+main { flex: 1; width: 100%; max-width: 980px; margin: 0 auto; padding: 20px 16px 32px; }
+footer { border-top: 1px solid var(--gris-clair); background: var(--surface); }
+.pied { max-width: 980px; margin: 0 auto; padding: 10px 16px; display: flex; justify-content: space-between; gap: 12px; font-size: 12px; color: var(--gris); flex-wrap: wrap; }
+
+/* ---------- éléments communs ---------- */
+.intro { background: var(--surface); border: 1px solid var(--gris-clair); border-radius: var(--rayon); padding: 16px 18px; margin-bottom: 18px; }
+.intro p { margin: 0 0 8px; }
+.intro p:last-child { margin-bottom: 0; }
+.mention { font-size: 13px; color: var(--gris); font-style: italic; }
+.bouton { border: none; border-radius: 8px; padding: 12px 18px; font-weight: bold; background: var(--bouton); color: var(--blanc); }
+.bouton:hover { background: var(--bouton-survol); }
+.bouton.orange { background: var(--orange); }
+.bouton.orange:hover { background: var(--orange-survol); }
+.bouton.discret { background: var(--surface); color: var(--bleu); border: 1px solid var(--bleu-clair); }
+.bouton.discret:hover { background: var(--bleu-tc); }
+.barre-module { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+.barre-module h2 { margin: 0; font-size: 20px; color: var(--bleu); }
+.retour { background: none; border: none; color: var(--bleu); font-weight: bold; padding: 6px 0; }
+.retour:hover { text-decoration: underline; }
+.progression { margin-bottom: 16px; }
+.progression .texte { font-size: 13px; color: var(--gris); margin-bottom: 6px; }
+.progression .piste { height: 8px; background: var(--gris-clair); border-radius: 4px; overflow: hidden; }
+.progression .rempli { height: 100%; background: var(--orange); border-radius: 4px; transition: width .3s; }
+.carte { background: var(--surface); border: 1px solid var(--gris-clair); border-radius: var(--rayon); padding: 18px; }
+.actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+.retour-info { margin-top: 14px; border-radius: 8px; padding: 12px 14px; }
+.retour-info.juste { background: var(--vert-tc); border-left: 4px solid var(--vert); }
+.retour-info.faux { background: var(--orange-tc); border-left: 4px solid var(--orange-fonce); }
+.retour-info.partiel { background: var(--jaune-tc); border-left: 4px solid var(--jaune); }
+.retour-info .verdict { font-weight: bold; margin-bottom: 4px; }
+.retour-info.juste .verdict { color: var(--vert); }
+.retour-info.faux .verdict { color: var(--orange-fonce); }
+.retour-info.partiel .verdict { color: var(--jaune-texte); }
+.retour-info p { margin: 4px 0 0; }
+.a-retenir { margin-top: 12px; background: var(--bleu-tc); border-radius: 8px; padding: 10px 14px; color: var(--bleu); font-weight: bold; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* ---------- accueil ---------- */
+.grille { display: grid; grid-template-columns: 1fr; gap: 14px; }
+@media (min-width: 700px) { .grille { grid-template-columns: 1fr 1fr; } }
+.module { text-align: left; background: var(--surface); border: 1px solid var(--gris-clair); border-radius: var(--rayon); padding: 16px 18px; display: flex; gap: 14px; align-items: flex-start; color: var(--noir); transition: border-color .15s, box-shadow .15s; }
+.module:hover { border-color: var(--bleu-clair); box-shadow: 0 2px 10px var(--ombre); }
+.pastille { flex: 0 0 auto; width: 38px; height: 38px; border-radius: 50%; background: var(--bouton); color: var(--blanc); display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 17px; }
+.module h3 { margin: 2px 0 4px; font-size: 17px; color: var(--bleu); }
+.module p { margin: 0; font-size: 14px; }
+.module .meta { margin-top: 8px; font-size: 13px; color: var(--gris); }
+.module .etat { display: inline-block; margin-top: 8px; font-size: 12px; font-weight: bold; padding: 3px 8px; border-radius: 10px; background: var(--gris-clair); color: var(--gris); }
+.module .etat.fait { background: var(--vert-tc); color: var(--vert); }
+
+/* ---------- quiz et cas ---------- */
+.question { font-size: 18px; font-weight: bold; margin: 0 0 14px; color: var(--noir); }
+.options { display: flex; flex-direction: column; gap: 10px; }
+.option { display: flex; gap: 12px; align-items: flex-start; text-align: left; background: var(--surface); border: 2px solid var(--gris-clair); border-radius: 8px; padding: 12px 14px; color: var(--noir); }
+.option:hover:not([disabled]) { border-color: var(--bleu-moyen); background: var(--bleu-tc); }
+.option .lettre { flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%; background: var(--bleu-tc); color: var(--bleu); font-weight: bold; display: flex; align-items: center; justify-content: center; font-size: 14px; }
+.option[disabled] { cursor: default; }
+.option.bonne { border-color: var(--vert); background: var(--vert-tc); }
+.option.bonne .lettre { background: var(--vert-plein); color: var(--blanc); }
+.option.erreur { border-color: var(--orange-fonce); background: var(--orange-tc); }
+.option.erreur .lettre { background: var(--orange); color: var(--blanc); }
+.option.moyenne { border-color: var(--jaune); background: var(--jaune-tc); }
+.option .fb { display: block; margin-top: 6px; font-size: 14px; color: var(--gris); }
+.etiquette { display: inline-block; font-size: 12px; font-weight: bold; padding: 3px 10px; border-radius: 10px; margin-bottom: 10px; }
+.etiquette.entreprise { background: var(--bleu-tc); color: var(--bleu); }
+.etiquette.privee { background: var(--orange-tc); color: var(--orange-fonce); }
+.cas-titre { margin: 0 0 8px; font-size: 19px; color: var(--bleu); }
+.situation { margin: 0 0 16px; }
+
+/* ---------- messagerie ---------- */
+.messagerie { display: grid; grid-template-columns: 1fr; border: 1px solid var(--gris-clair); border-radius: var(--rayon); overflow: hidden; background: var(--surface); }
+@media (min-width: 820px) { .messagerie { grid-template-columns: 280px 1fr; } }
+.liste { display: none; border-right: 1px solid var(--gris-clair); background: var(--surface-2); }
+@media (min-width: 820px) { .liste { display: block; } }
+.liste-titre { padding: 12px 14px; font-weight: bold; color: var(--bleu); border-bottom: 1px solid var(--gris-clair); font-size: 14px; }
+.ligne-mail { padding: 10px 14px; border-bottom: 1px solid var(--gris-clair); font-size: 13px; }
+.ligne-mail.active { background: var(--bleu-tc); border-left: 3px solid var(--orange); padding-left: 11px; }
+.ligne-mail .haut { display: flex; justify-content: space-between; gap: 8px; }
+.ligne-mail .exp { font-weight: bold; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ligne-mail .obj { color: var(--gris); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ligne-mail.traite .exp { font-weight: normal; }
+.ligne-mail .marque { font-size: 11px; font-weight: bold; }
+.ligne-mail .marque.ok { color: var(--vert); }
+.ligne-mail .marque.ko { color: var(--orange-fonce); }
+.lecture { padding: 18px; min-width: 0; }
+.entete-mail { border-bottom: 1px solid var(--gris-clair); padding-bottom: 12px; margin-bottom: 14px; }
+.entete-mail .objet { font-size: 19px; font-weight: bold; margin: 0 0 10px; }
+.champ { display: grid; grid-template-columns: 56px 1fr; gap: 8px; font-size: 14px; margin-bottom: 3px; }
+.champ .nom-champ { color: var(--gris); }
+.champ .val { word-break: break-word; }
+.adresse-mail { color: var(--gris); }
+.corps-mail p { margin: 0 0 10px; }
+.lien-mail { color: var(--lien); text-decoration: underline; background: none; border: none; padding: 0; font: inherit; }
+.bulle-lien { display: block; margin: 4px 0 12px; padding: 8px 12px; background: var(--jaune-tc); border: 1px solid var(--surligne-bord); border-radius: 6px; font-size: 13px; word-break: break-all; }
+.piece { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--gris-clair); border-radius: 6px; padding: 6px 10px; font-size: 13px; background: var(--fond); margin-top: 4px; }
+.piece .ico { width: 18px; height: 22px; border: 2px solid var(--gris); border-radius: 2px; position: relative; }
+.decision { margin-top: 18px; padding-top: 14px; border-top: 1px dashed var(--gris-clair); }
+.decision .qd { font-weight: bold; margin-bottom: 10px; }
+.astuce { font-size: 13px; color: var(--gris); margin-top: 10px; }
+.zone { position: relative; border-radius: 6px; transition: background .2s, box-shadow .2s; }
+.zone.surligne { background: var(--surligne); box-shadow: 0 0 0 2px var(--surligne-bord); }
+.num { display: none; position: absolute; top: -9px; right: -9px; width: 22px; height: 22px; border-radius: 50%; background: var(--orange); color: var(--blanc); font-size: 12px; font-weight: bold; align-items: center; justify-content: center; }
+.zone.surligne .num { display: flex; }
+.zone.en-ligne.surligne { padding-right: 20px; }
+.zone.en-ligne .num { top: -10px; right: -6px; }
+.indices { margin: 8px 0 0; padding-left: 0; list-style: none; }
+.indices li { display: flex; gap: 10px; margin-bottom: 6px; }
+.indices .n { flex: 0 0 auto; width: 22px; height: 22px; border-radius: 50%; background: var(--orange); color: var(--blanc); font-size: 12px; font-weight: bold; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+
+/* ---------- tri ---------- */
+.consigne-tri { margin: 0 0 14px; }
+.scene { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.a-trier { min-height: 96px; width: 100%; display: flex; justify-content: center; align-items: center; }
+.carte-tri { touch-action: none; user-select: none; -webkit-user-select: none; background: var(--surface); border: 2px solid var(--bleu); border-radius: 10px; padding: 16px 20px; font-size: 17px; font-weight: bold; text-align: center; max-width: 420px; box-shadow: 0 4px 14px var(--ombre); cursor: grab; position: relative; z-index: 5; }
+.carte-tri.glisse { cursor: grabbing; box-shadow: 0 10px 26px var(--ombre); transition: none; }
+.carte-tri.revient { transition: transform .2s; }
+.carte-tri .poignee { display: block; font-size: 12px; font-weight: normal; color: var(--gris); margin-top: 6px; }
+.bacs { display: grid; gap: 10px; width: 100%; }
+.bacs.b2 { grid-template-columns: 1fr 1fr; }
+.bacs.b3 { grid-template-columns: 1fr; }
+@media (min-width: 620px) { .bacs.b3 { grid-template-columns: 1fr 1fr 1fr; } }
+.bac { min-height: 96px; background: var(--bleu-tc); border: 2px dashed var(--bleu-moyen); border-radius: 10px; padding: 10px; display: flex; flex-direction: column; align-items: stretch; text-align: left; color: var(--noir); }
+.bac:hover:not([disabled]) { background: var(--bleu-clair); }
+.bac.survol { background: var(--bleu-clair); border-style: solid; }
+.bac[disabled] { cursor: default; }
+.bac .nom-bac { font-weight: bold; color: var(--bleu); font-size: 15px; margin-bottom: 6px; text-align: center; }
+.bac .contenu { display: flex; flex-wrap: wrap; gap: 5px; }
+.jeton { font-size: 12px; background: var(--surface); border: 1px solid var(--gris-clair); border-radius: 12px; padding: 2px 8px; }
+.jeton.ok { border-color: var(--vert); color: var(--vert); }
+.jeton.ko { border-color: var(--orange-fonce); color: var(--orange-fonce); text-decoration: line-through; }
+
+/* ---------- bilan ---------- */
+.bilan { text-align: center; }
+.score { font-size: 44px; font-weight: bold; color: var(--bleu); margin: 6px 0 0; }
+.note { display: inline-block; margin-top: 8px; font-size: 15px; background: var(--orange-tc); color: var(--orange-fonce); font-weight: bold; padding: 4px 12px; border-radius: 12px; }
+.message-bilan { margin: 14px auto 0; max-width: 560px; }
+.a-revoir { text-align: left; margin-top: 20px; }
+.a-revoir h3 { font-size: 16px; color: var(--bleu); margin: 0 0 8px; }
+.a-revoir ul { margin: 0; padding-left: 20px; }
+.a-revoir li { margin-bottom: 6px; }
+.bilan .actions { justify-content: center; }
+</style>
+
+<header class="bandeau">
+  <div class="bandeau-int">
+    <h1>Réviser le chapitre 16</h1>
+    <p>Protection des données et sécurité informatique, DCO E, unité E1-2</p>
+    <div class="trait"></div>
+  </div>
+</header>
+<main id="app" tabindex="-1"></main>
+<footer>
+  <div class="pied">
+    <span id="pied-nom"></span>
+    <span id="pied-page"></span>
+  </div>
+</footer>
+<div id="annonce" class="sr" aria-live="polite"></div>
+
+<script>
+const D = {"fichier":"CA1_Ch16_Revision_interactive_v1.html","titre":"Réviser le chapitre 16","sousTitre":"Protection des données et sécurité informatique","contexte":"Vous êtes apprenti·e de deuxième année chez Cycles du Rhône Sàrl, magasin et atelier de vélos à Genève, douze collaborateurs et une boutique en ligne. L'entreprise, les personnes, les adresses et les marques sont fictives.","quiz":[{"q":"Qui la loi fédérale sur la protection des données protège-t-elle ?","options":["Les personnes physiques","Les personnes physiques et les entreprises","Uniquement les clients d'une entreprise","Toutes les informations, même anonymes"],"bonne":0,"expl":"Depuis la révision entrée en vigueur le 1er septembre 2023, la loi protège uniquement les personnes physiques. Elle protège la personne derrière les données, pas les données pour elles-mêmes."},{"q":"Laquelle de ces données est une donnée sensible ?","options":["L'adresse électronique d'un client","Le numéro de client d'une cliente","Le certificat médical d'un employé","La date de naissance d'un fournisseur"],"bonne":2,"expl":"Les données sur la santé font partie des données sensibles, comme les opinions religieuses, politiques ou syndicales, la sphère intime, les données génétiques et biométriques, les poursuites pénales et l'aide sociale. Les trois autres sont des données personnelles ordinaires."},{"q":"Le numéro de carte de fidélité d'une cliente, pris seul, est...","options":["Une donnée anonyme, puisqu'il n'y a pas de nom","Une donnée personnelle","Une donnée sensible","Une donnée publique"],"bonne":1,"expl":"Le magasin détient la liste qui relie chaque numéro à une personne. Dès qu'on peut remonter à la personne, même indirectement, la donnée est personnelle."},{"q":"L'atelier a noté les adresses électroniques des clients pour leur envoyer la facture de réparation. La gérante veut maintenant les utiliser pour la lettre d'information. Quel principe est en jeu ?","options":["L'exactitude","La finalité","La sécurité","La disponibilité"],"bonne":1,"expl":"Les données ne servent qu'au but annoncé au moment de la collecte. Pour la lettre d'information, il faut l'accord des clients."},{"q":"Un client demande quelles données le magasin détient sur lui. Que doit faire l'entreprise ?","options":["Répondre seulement s'il justifie sa demande","Répondre en principe dans les trente jours, gratuitement","Répondre dans l'année","Refuser, les données appartiennent au magasin"],"bonne":1,"expl":"C'est le droit d'accès. Il s'exerce sans justification, et la réponse est due en principe dans les trente jours et sans frais."},{"q":"Un pirate modifie les montants de plusieurs factures sans que personne ne s'en aperçoive. Quel objectif de la sécurité est atteint ?","options":["La confidentialité","L'intégrité","La disponibilité","La proportionnalité"],"bonne":1,"expl":"L'intégrité garantit que l'information reste exacte et complète. Une fuite toucherait la confidentialité, une panne toucherait la disponibilité."},{"q":"Lequel de ces mots de passe résiste le mieux ?","options":["P@ssw0rd2026!","Cycles1234","selle-orage-tram-citron","Xk9!q"],"bonne":2,"expl":"La longueur compte davantage que la complexité. Quatre mots sans lien entre eux font plus de vingt signes. Les substitutions connues, le zéro pour le o ou l'arobase pour le a, n'apportent presque rien."},{"q":"À quoi sert la double authentification ?","options":["À retenir ses mots de passe à sa place","À ce qu'un mot de passe volé ne suffise plus pour entrer","À chiffrer le disque de l'ordinateur","À bloquer les virus"],"bonne":1,"expl":"Elle ajoute un second facteur, un code reçu sur le téléphone ou une application. Même volé, le mot de passe seul n'ouvre plus le compte."},{"q":"Des fichiers deviennent illisibles et un message réclame une rançon. Quel est le premier geste ?","options":["Payer pour récupérer les fichiers au plus vite","Redémarrer l'ordinateur","Isoler l'appareil en le déconnectant du réseau","Supprimer le message de rançon"],"bonne":2,"expl":"On isole d'abord l'appareil pour que le rançongiciel ne se propage pas, puis on prévient immédiatement. On ne paie jamais, le paiement ne garantit rien et finance l'attaquant."},{"q":"Au café, vous voyez un Wi-Fi gratuit sans mot de passe. Vous devez consulter votre compte bancaire. Que faites-vous ?","options":["Je me connecte, le site de la banque est sécurisé","J'utilise mes données mobiles","Je me connecte mais je navigue en mode privé","Je demande le mot de passe du Wi-Fi au voisin de table"],"bonne":1,"expl":"Un réseau ouvert peut être imité ou surveillé, et rien ne garantit qu'il appartient vraiment au café. Pour une opération sensible, les données mobiles sont plus sûres. Le mode privé n'efface que l'historique, il ne protège pas la connexion."},{"q":"Une application de lampe de poche demande l'accès à vos contacts et à votre position. Que faites-vous ?","options":["J'accepte, sinon elle ne fonctionnera pas","Je refuse, une lampe n'a besoin ni de mes contacts ni de ma position","J'accepte seulement la position","J'accepte puis je désinstalle plus tard"],"bonne":1,"expl":"C'est le principe de proportionnalité appliqué à vous-même. Une application qui demande plus que ce dont elle a besoin collecte vos données pour autre chose."},{"q":"Vous voulez publier sur votre compte public une photo de soirée où apparaissent trois amis. Que faut-il faire ?","options":["Rien, c'est mon compte","Leur demander leur accord avant de publier","Publier puis retirer si quelqu'un se plaint","Flouter seulement la personne qui a bu"],"bonne":1,"expl":"Chacun a un droit sur son image. Publier sans accord peut porter atteinte à la personnalité, et une photo publiée se copie en quelques secondes."}],"mails":[{"nom":"Banque Rhodanienne","adresse":"securite@banque-rhodanienne-alerte.com","objet":"URGENT, votre accès e-banking sera suspendu","heure":"07:12","corps":["Cher client,","Suite à une activité inhabituelle, votre accès e-banking sera suspendu dans les 24 heures.","Pour éviter le blocage, confirmez immédiatement votre identifiant et votre mot de passe en cliquant ci-dessous.",{"lien":"Confirmer mon accès","vers":"http://banque-rhodanienne.secure-verif.info/login","indice":3},"Service sécurité"],"piege":true,"indices":[{"n":1,"cible":"adresse","texte":"L'adresse de l'expéditeur ne correspond pas au domaine de la banque, un mot en trop suffit."},{"n":2,"cible":"objet","texte":"L'urgence artificielle, vingt-quatre heures, sert à empêcher de réfléchir."},{"n":3,"cible":"lien","texte":"Le lien mène vers un tout autre site que celui de la banque."},{"n":4,"cible":"corps","texte":"Aucune banque ne demande un mot de passe par courriel. Formule impersonnelle, cher client."}],"reflexe":"Ne pas cliquer. Ouvrir soi-même le site de la banque en tapant son adresse, ou appeler le numéro figurant sur la carte bancaire."},{"nom":"Nadia Rochat","adresse":"n.rochat@cyclesrhone.ch","objet":"Planning de samedi","heure":"08:03","corps":["Bonjour,","Samedi, tu ouvres le magasin avec Tom à 9 h. Luis sera à l'atelier dès 10 h.","Le planning complet est affiché dans le local du personnel.","Bonne journée,","Nadia"],"piege":false,"indices":[{"n":1,"cible":"adresse","texte":"L'adresse est bien celle de l'entreprise, avec le bon domaine."},{"n":2,"cible":"corps","texte":"Le message ne demande ni clic, ni mot de passe, ni paiement. Son contenu est cohérent avec l'activité habituelle."}],"reflexe":"Traiter normalement. Un message légitime se reconnaît à la cohérence entre l'expéditeur, le ton et la demande."},{"nom":"Nadia Rochat","adresse":"n.rochat.direction@webmail-perso.com","objet":"Es-tu disponible ?","heure":"09:41","corps":["Es-tu au bureau ? J'ai besoin que tu règles aujourd'hui une facture urgente pour un nouveau fournisseur, 8 450 CHF.","Je suis en réunion toute la journée, ne m'appelle pas, réponds seulement par courriel.","C'est confidentiel, n'en parle pas aux autres pour le moment.","Nadia"],"piege":true,"indices":[{"n":1,"cible":"adresse","texte":"Le nom affiché est celui de la gérante, mais l'adresse est une messagerie privée externe."},{"n":2,"cible":"corps","texte":"Urgence, discrétion et interdiction d'appeler, c'est la signature de la fraude au président."},{"n":3,"cible":"objet","texte":"Un premier message vague pour engager la conversation avant la vraie demande."}],"reflexe":"Ne rien payer. Vérifier auprès de la gérante par un canal connu, son numéro habituel ou en personne, et prévenir la comptabilité."},{"nom":"Veloparts GmbH","adresse":"facturation@veloparts.de","objet":"Facture 2026-0914, commande CR-4471","heure":"10:15","corps":["Bonjour,","Veuillez trouver ci-joint la facture relative à votre commande CR-4471 du 2 septembre, 36 chambres à air et 12 chaînes.","Montant 1 284,60 CHF, payable à 30 jours sur le compte habituel.","Meilleures salutations,","Service facturation, Veloparts GmbH"],"piece":"Facture_2026-0914.pdf","piege":false,"indices":[{"n":1,"cible":"adresse","texte":"Le fournisseur est connu et l'adresse correspond à celle des factures précédentes."},{"n":2,"cible":"corps","texte":"La référence de commande existe, le montant est habituel, et le paiement se fait sur le compte habituel."},{"n":3,"cible":"piece","texte":"La pièce jointe est un PDF, le format normal d'une facture."}],"reflexe":"Transmettre à la comptabilité selon la procédure habituelle."},{"nom":"Veloparts GmbH","adresse":"compta@veloparts-billing.com","objet":"Changement de coordonnées bancaires","heure":"11:02","corps":["Bonjour,","Nous vous informons que nous avons changé de banque. Merci de régler désormais toutes nos factures, y compris la facture 2026-0914, sur le nouveau compte ci-dessous.","IBAN CH93 0000 0000 0000 0000 0","Merci de traiter cette modification dès aujourd'hui.","Service comptabilité"],"piege":true,"indices":[{"n":1,"cible":"adresse","texte":"Le domaine n'est plus celui du fournisseur, veloparts-billing.com au lieu de veloparts.de."},{"n":2,"cible":"corps","texte":"Un changement d'IBAN annoncé par courriel est l'arnaque la plus coûteuse pour les entreprises. Le fraudeur cite une vraie facture pour paraître crédible."}],"reflexe":"Ne jamais modifier des coordonnées bancaires sur la base d'un courriel. Appeler le fournisseur au numéro déjà connu, pas à celui du message."},{"nom":"PostExpress","adresse":"notification@postexpress-suivi.net","objet":"Votre colis est en attente","heure":"12:30","corps":["Votre colis n° 99 4471 2203 n'a pas pu être livré.","Des frais de douane de 2,90 CHF sont à régler avant la nouvelle livraison.",{"lien":"Payer les frais","vers":"http://postexpress-livraison.top/pay","indice":2},"Sans paiement sous 48 heures, le colis sera renvoyé à l'expéditeur."],"piege":true,"indices":[{"n":1,"cible":"adresse","texte":"Le domaine imite celui du transporteur sans être le sien."},{"n":2,"cible":"lien","texte":"Le lien mène vers un site sans rapport avec le transporteur. Le petit montant sert à obtenir votre numéro de carte."},{"n":3,"cible":"corps","texte":"Délai de 48 heures et menace de renvoi, l'urgence artificielle encore."}],"reflexe":"Vérifier le suivi sur le site du transporteur en tapant soi-même l'adresse, avec le numéro fourni par le vendeur."},{"nom":"InfoLac Services","adresse":"support@infolac.ch","objet":"Maintenance prévue jeudi soir","heure":"14:05","corps":["Bonjour,","Nous effectuerons jeudi dès 19 h la mise à jour des postes de Cycles du Rhône.","Merci de laisser les ordinateurs allumés et d'enregistrer votre travail avant de partir.","Rappel, nous ne vous demanderons jamais votre mot de passe, ni par téléphone ni par courriel.","L'équipe InfoLac"],"piege":false,"indices":[{"n":1,"cible":"adresse","texte":"Le prestataire informatique habituel, avec son domaine habituel."},{"n":2,"cible":"corps","texte":"Aucun lien, aucune pièce jointe, aucune demande d'identifiant. Le message rappelle même la bonne règle."}],"reflexe":"Traiter normalement et enregistrer son travail jeudi avant de partir."},{"nom":"Nuvio 365","adresse":"no-reply@nuvio365-partage.com","objet":"Eva Keller a partagé un document avec vous","heure":"15:48","corps":["Eva Keller vous a partagé le document Salaires_2026.","Pour l'ouvrir, téléchargez la pièce jointe et connectez-vous avec votre compte professionnel."],"piece":"Salaires_2026.html","piege":true,"indices":[{"n":1,"cible":"adresse","texte":"Le domaine n'est pas celui de la messagerie de l'entreprise."},{"n":2,"cible":"objet","texte":"Le sujet est choisi pour piquer la curiosité, qui ne voudrait pas voir les salaires."},{"n":3,"cible":"piece","texte":"Un fichier HTML en pièce jointe qui demande de se connecter est une fausse page de connexion."}],"reflexe":"Ne pas ouvrir. Demander directement à Eva Keller si elle a partagé quelque chose, puis signaler le message au responsable informatique."},{"nom":"Pierre Berset","adresse":"p.berset@exemple-mail.ch","objet":"Mes données personnelles","heure":"16:22","corps":["Madame, Monsieur,","J'ai fait réparer mon vélo chez vous l'an dernier. Je souhaite savoir quelles données personnelles vous détenez à mon sujet et à qui elles ont été communiquées.","Je vous remercie de votre réponse.","Pierre Berset"],"piege":false,"indices":[{"n":1,"cible":"corps","texte":"C'est une demande d'accès tout à fait légitime. Elle ne contient ni lien, ni pièce jointe, ni demande d'argent."},{"n":2,"cible":"adresse","texte":"Une adresse privée est normale pour un client."}],"reflexe":"Transmettre à la gérante. Le client exerce son droit d'accès, la réponse est due en principe dans les trente jours, sans frais."}],"cas":[{"tag":"Entreprise","titre":"Le fichier du concours","situation":"Nadia Rochat organise un concours sur les réseaux sociaux. Elle vous demande d'exporter le fichier clients complet et d'y ajouter la date de naissance, au cas où, pour l'envoyer à l'agence qui gère le concours.","choix":[{"t":"J'exporte tout le fichier avec les dates de naissance et je l'envoie à l'agence par courriel.","pts":0,"fb":"Vous transmettez beaucoup plus que nécessaire, à un tiers, par un canal non protégé. Proportionnalité et sécurité sont toutes deux contredites."},{"t":"Je ne reprends que les clients qui ont accepté les communications commerciales, sans la date de naissance, et je demande comment transmettre le fichier de façon sécurisée.","pts":1,"fb":"C'est la bonne démarche. On ne traite que le nécessaire, pour une finalité acceptée, et on protège la transmission."},{"t":"Je refuse de faire l'export, la loi interdit tout concours.","pts":0,"fb":"La loi n'interdit pas le concours. Elle encadre l'usage des données. Refuser sans proposer de solution ne règle rien."}],"cle":"Proportionnalité et finalité. On ne collecte que le nécessaire, pour le but annoncé."},{"tag":"Entreprise","titre":"Le technicien au téléphone","situation":"Un homme appelle le magasin. Il se présente comme technicien d'InfoLac et vous demande votre mot de passe pour une mise à jour urgente de la caisse.","choix":[{"t":"Je le lui donne, c'est notre prestataire.","pts":0,"fb":"C'est exactement ce que cherche l'ingénierie sociale. InfoLac a rappelé qu'il ne demande jamais de mot de passe."},{"t":"Je lui donne seulement les premiers caractères pour vérifier.","pts":0,"fb":"Un mot de passe partiel reste un mot de passe communiqué. Il facilite énormément le travail de l'attaquant."},{"t":"Je raccroche poliment, j'appelle InfoLac au numéro habituel et je préviens la gérante.","pts":1,"fb":"C'est le bon réflexe. On vérifie toujours par un canal que l'on connaît déjà, jamais par celui que l'interlocuteur propose."}],"cle":"Un mot de passe ne se communique à personne, par aucun canal, même à un technicien."},{"tag":"Entreprise","titre":"La pause de cinq minutes","situation":"Vous partez cinq minutes en pause. L'écran de caisse affiche la fiche d'une cliente, avec son adresse et son historique d'achats.","choix":[{"t":"Je laisse tel quel, je reviens tout de suite.","pts":0,"fb":"Cinq minutes suffisent pour qu'une personne de passage lise, photographie ou modifie des données."},{"t":"J'éteins l'écran.","pts":0.5,"fb":"Mieux que rien, mais la session reste ouverte. N'importe qui peut rallumer l'écran et continuer."},{"t":"Je verrouille ma session, touche Windows et L.","pts":1,"fb":"C'est le geste attendu. Il prend une seconde et protège la session entière."}],"cle":"On verrouille sa session dès que l'on quitte son poste, même brièvement."},{"tag":"Entreprise","titre":"La clé du parking","situation":"En arrivant, vous trouvez une clé USB sur le parking du magasin. Une étiquette indique Salaires 2026.","choix":[{"t":"Je la branche pour découvrir à qui elle appartient.","pts":0,"fb":"Une clé piégée installe un programme malveillant dès le branchement. L'étiquette est faite pour vous donner envie de l'ouvrir."},{"t":"Je la branche sur l'ordinateur de l'atelier, qui est moins important.","pts":0,"fb":"Tous les postes sont reliés au même réseau. Un poste infecté menace les autres."},{"t":"Je la remets au responsable informatique sans la brancher.","pts":1,"fb":"C'est la bonne décision. On ne branche jamais un support inconnu."}],"cle":"Ne jamais brancher un support inconnu, clé trouvée ou prêtée."},{"tag":"Entreprise","titre":"La demande d'effacement","situation":"Un ancien client demande par courriel que toutes ses données soient supprimées. Il a acheté un vélo il y a deux ans, avec une facture.","choix":[{"t":"Je supprime tout, y compris la facture.","pts":0,"fb":"Les pièces comptables se conservent dix ans. Les supprimer contrevient à une autre loi."},{"t":"Je supprime ce qui n'est pas soumis à une obligation de conservation, et je l'en informe.","pts":1,"fb":"C'est la bonne réponse. Le droit à l'effacement s'arrête là où une autre loi impose de conserver."},{"t":"Je refuse, un client ne peut pas exiger cela.","pts":0,"fb":"Le droit à l'effacement existe. L'entreprise ne peut pas le refuser au motif que la demande la dérange."}],"cle":"Le droit à l'effacement a une limite, les données que la loi impose de conserver."},{"tag":"Entreprise","titre":"L'écran de rançon","situation":"Eva Keller, à la comptabilité, a ouvert une pièce jointe. Ses fichiers deviennent illisibles et un message réclame une rançon en cryptomonnaie.","choix":[{"t":"Elle paie la rançon pour débloquer les fichiers au plus vite.","pts":0,"fb":"Le paiement ne garantit aucune restitution et finance l'attaquant. On ne paie jamais."},{"t":"Elle débranche son poste du réseau et prévient immédiatement la gérante et InfoLac.","pts":1,"fb":"C'est la marche à suivre. Isoler, annoncer, puis restaurer depuis la sauvegarde. Si des données clients sont touchées, une annonce au PFPDT peut être nécessaire."},{"t":"Elle redémarre l'ordinateur et continue son travail.","pts":0,"fb":"Le rançongiciel continue de chiffrer et peut se propager aux autres postes."}],"cle":"Après un incident, on isole l'appareil et on annonce sans tarder. Signaler n'est pas un aveu de faiblesse."},{"tag":"Vie privée","titre":"Le SMS du colis","situation":"Vous attendez justement un colis. Vous recevez un SMS, votre colis PostExpress est bloqué, payez 1,90 CHF pour la livraison, avec un lien.","choix":[{"t":"Je paie, le montant est ridicule et j'attends vraiment un colis.","pts":0,"fb":"Le petit montant sert à obtenir votre numéro de carte. Le fraudeur compte sur le fait que beaucoup de gens attendent un colis."},{"t":"Je réponds STOP pour ne plus recevoir ces messages.","pts":0,"fb":"Répondre confirme que votre numéro est actif. Vous recevrez davantage de messages frauduleux."},{"t":"Je ne clique pas et je vérifie le suivi avec le numéro fourni par le vendeur, sur le site du transporteur.","pts":1,"fb":"C'est le bon réflexe. Vous pouvez aussi signaler le message à l'Office fédéral de la cybersécurité."}],"cle":"Les signes de l'hameçonnage sont les mêmes par SMS que par courriel."},{"tag":"Vie privée","titre":"Le téléphone perdu","situation":"Vous avez perdu votre téléphone dans le tram. Il contient vos messageries, vos photos et l'application de votre banque.","choix":[{"t":"J'attends quelques jours, quelqu'un le rapportera peut-être.","pts":0,"fb":"Chaque heure compte. Pendant ce temps, vos comptes restent accessibles."},{"t":"Je le verrouille ou l'efface à distance, je fais bloquer la carte SIM et je change mes principaux mots de passe.","pts":1,"fb":"C'est la bonne marche à suivre. Pensez aussi à prévenir votre banque."},{"t":"Je change seulement le mot de passe de mon compte Instagram.","pts":0.5,"fb":"C'est un début, mais la banque, la messagerie et la carte SIM restent exposées."}],"cle":"Un appareil perdu se traite comme un incident, on isole, on bloque, on change les accès."}],"tri":[{"titre":"Trois niveaux de données","consigne":"Classez chaque information dans le bon niveau.","bacs":["Non personnelle","Personnelle","Sensible"],"cartes":[{"t":"Le chiffre d'affaires du magasin en 2025","b":0,"e":"Il concerne l'entreprise, aucune personne physique."},{"t":"Le prix d'un vélo électrique","b":0,"e":"Une information sur un produit, pas sur une personne."},{"t":"Les horaires d'ouverture du magasin","b":0,"e":"Aucune personne n'est concernée."},{"t":"L'adresse électronique d'un client","b":1,"e":"Elle se rapporte à une personne identifiée."},{"t":"Le numéro de carte de fidélité d'une cliente","b":1,"e":"Le magasin détient la liste qui relie ce numéro à la cliente."},{"t":"Le numéro de téléphone du représentant d'un fournisseur","b":1,"e":"Il concerne une personne physique, même dans un cadre professionnel."},{"t":"Le certificat médical d'un employé","b":2,"e":"Les données sur la santé sont sensibles."},{"t":"L'appartenance syndicale d'une collaboratrice","b":2,"e":"Les opinions et activités syndicales sont sensibles."},{"t":"L'empreinte digitale qui déverrouille la caisse","b":2,"e":"Une donnée biométrique qui identifie une personne de façon univoque est sensible."},{"t":"Une condamnation pénale d'un candidat","b":2,"e":"Les poursuites et sanctions pénales sont des données sensibles."}]},{"titre":"Mesure technique ou organisationnelle","consigne":"La loi exige des mesures techniques et organisationnelles. Classez chaque mesure.","bacs":["Technique","Organisationnelle"],"cartes":[{"t":"La double authentification sur la messagerie","b":0,"e":"Un dispositif informatique qui agit sans intervention humaine à chaque connexion."},{"t":"Une sauvegarde automatique chaque nuit","b":0,"e":"Elle est assurée par un système informatique."},{"t":"Le chiffrement de l'ordinateur portable","b":0,"e":"Une protection logicielle des données stockées."},{"t":"Le verrouillage automatique de l'écran après cinq minutes","b":0,"e":"Un réglage du système."},{"t":"Un antivirus tenu à jour","b":0,"e":"Un logiciel de protection."},{"t":"Une charte informatique signée par chaque collaborateur","b":1,"e":"Une règle de comportement, qui repose sur les personnes."},{"t":"Une formation annuelle contre l'hameçonnage","b":1,"e":"Elle agit sur les connaissances et les réflexes des personnes."},{"t":"Un appel de vérification avant tout changement d'IBAN","b":1,"e":"Une procédure de travail."},{"t":"La destruction des documents clients au broyeur","b":1,"e":"Une consigne de travail appliquée par les personnes."}]},{"titre":"Mot de passe faible ou robuste","consigne":"Jugez la solidité de chaque mot de passe.","bacs":["Faible","Robuste"],"cartes":[{"t":"Cycles2026","b":0,"e":"Le nom de l'entreprise et l'année, deux éléments que l'on devine immédiatement."},{"t":"P@ssw0rd!","b":0,"e":"Les substitutions connues n'apportent presque rien, ce mot figure dans toutes les listes."},{"t":"Rochat1975","b":0,"e":"Un nom et une année de naissance se trouvent souvent sur les réseaux sociaux."},{"t":"Xk9!q","b":0,"e":"Complexe mais beaucoup trop court, cinq signes se cassent en un instant."},{"t":"azerty123","b":0,"e":"Une suite de touches du clavier, parmi les plus utilisées au monde."},{"t":"selle-orage-tram-citron","b":1,"e":"Quatre mots sans lien, plus de vingt signes. La longueur fait la solidité."},{"t":"Mon chat Filou dort sur le radiateur","b":1,"e":"Une phrase de passe longue et facile à retenir, à condition de ne l'utiliser que pour un seul service."},{"t":"saumon.piano.glacier.lundi","b":1,"e":"Quatre mots sans lien entre eux, longue et mémorisable."}]}]};
+
+// ------------------------------------------------------------ outils
+const app = document.getElementById('app');
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const melanger = (t) => { const a = t.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const noteSuisse = (s, m) => (Math.round((1 + 5 * s / m) * 2) / 2).toFixed(1);
+const fmtPts = (x) => (Number.isInteger(x) ? String(x) : String(x).replace('.', ','));
+const heure = (h) => { const [a, b] = h.split(':'); return String(+a) + ' h ' + b; };
+const LETTRES = ['A', 'B', 'C', 'D', 'E'];
+function annoncer(t) { const a = document.getElementById('annonce'); a.textContent = ''; setTimeout(() => { a.textContent = t; }, 30); }
+function pied(texte) { document.getElementById('pied-nom').textContent = D.sousTitre; /* vision phase 3 : plus de nom de fichier interne */ document.getElementById('pied-page').textContent = texte; }
+function haut() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+function progression(i, n, libelle) {
+  return '<div class="progression"><div class="texte">' + esc(libelle) + ' ' + (i + 1) + ' sur ' + n + '</div>'
+    + '<div class="piste"><div class="rempli" style="width:' + Math.round(100 * i / n) + '%"></div></div></div>';
+}
+function barre(titre) {
+  return '<div class="barre-module"><button class="retour" data-action="accueil">&larr; Retour aux modules</button>'
+    + '<h2>' + esc(titre) + '</h2></div>';
+}
+
+const MODULES = [
+  { id: 'quiz', titre: 'Quiz commenté', desc: 'Douze questions sur la loi, les menaces et les bons réflexes. Chaque réponse est expliquée.', meta: '12 questions, environ 10 minutes' },
+  { id: 'mails', titre: 'La boîte mail piégée', desc: 'Neuf courriels reçus un mardi chez Cycles du Rhône. Lesquels sont des pièges ?', meta: '9 messages, environ 15 minutes' },
+  { id: 'cas', titre: 'Cas pratiques', desc: 'Huit situations, au magasin et dans votre vie privée. À vous de décider.', meta: '8 situations, environ 12 minutes' },
+  { id: 'tri', titre: 'Tri et classement', desc: 'Trois séries de cartes à glisser dans la bonne catégorie.', meta: '27 cartes, environ 10 minutes' }
+];
+const meilleurs = {};
+let S = null;
+
+// ------------------------------------------------------------ accueil
+function accueil() {
+  S = null;
+  pied('Accueil');
+  let h = '<section class="intro"><p>' + esc(D.contexte) + '</p>'
+    + '<p>Quatre modules indépendants, à faire dans l\'ordre que vous voulez, en une fois ou sur plusieurs soirs. Chaque réponse est corrigée et expliquée immédiatement.</p>'
+    + '<p class="mention">Rien n\'est enregistré ni transmis, sauf si vous appuyez sur « Envoyer mon résultat ». Vos réponses restent sur votre appareil et disparaissent à la fermeture de la page.</p></section>'
+    + '<div class="grille">';
+  MODULES.forEach((m, i) => {
+    const b = meilleurs[m.id];
+    h += '<button class="module" data-module="' + m.id + '"><span class="pastille">' + (i + 1) + '</span><span>'
+      + '<h3>' + esc(m.titre) + '</h3><p>' + esc(m.desc) + '</p><div class="meta">' + esc(m.meta) + '</div>'
+      + (b ? '<span class="etat fait">Meilleur résultat ' + fmtPts(b.s) + ' sur ' + b.m + '</span>' : '<span class="etat">Pas encore fait</span>')
+      + '</span></button>';
+  });
+  h += '</div>';
+  app.innerHTML = h;
+  app.querySelectorAll('[data-module]').forEach((b) => b.addEventListener('click', () => lancer(b.dataset.module)));
+}
+
+function lancer(id) {
+  if (id === 'quiz') demarrerQuiz();
+  if (id === 'mails') demarrerMails();
+  if (id === 'cas') demarrerCas();
+  if (id === 'tri') demarrerTri();
+  haut();
+}
+function numModule(id) { return MODULES.findIndex((m) => m.id === id) + 1; }
+
+app.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-action]');
+  if (!b) return;
+  if (b.dataset.action === 'accueil') { accueil(); haut(); app.focus(); }
+  if (b.dataset.action === 'refaire') { lancer(S.module); }
+});
+
+// ------------------------------------------------------------ bilan commun
+function bilan(module, titre, score, max, rates) {
+  const b = meilleurs[module];
+  if (!b || score > b.s) meilleurs[module] = { s: score, m: max };
+  const taux = score / max;
+  let msg;
+  if (taux >= 0.9) msg = 'Excellent. Vous maîtrisez ce module, vous pouvez passer au suivant.';
+  else if (taux >= 0.6) msg = 'Bonne base. Relisez les points ci-dessous dans votre fiche de synthèse, puis refaites le module.';
+  else msg = 'Ce module n\'est pas encore acquis. Reprenez la fiche de synthèse du chapitre 16, puis recommencez le module, les questions changent d\'ordre.';
+  let h = barre(titre) + '<div class="carte bilan"><div>Votre résultat</div>'
+    + '<div class="score">' + fmtPts(score) + ' sur ' + max + '</div>'
+    + '<div class="note">Note indicative ' + noteSuisse(score, max) + '</div>'
+    + '<p class="message-bilan">' + esc(msg) + '</p>';
+  if (rates.length) {
+    h += '<div class="a-revoir"><h3>À revoir</h3><ul>' + rates.map((r) => '<li>' + esc(r) + '</li>').join('') + '</ul></div>';
+  }
+  h += '<div class="actions"><button class="bouton orange" data-action="refaire">Recommencer ce module</button>'
+    + '<button class="bouton discret" data-action="accueil">Retour aux modules</button></div></div>';
+  app.innerHTML = h;
+  const actionsBilan = app.querySelector('.carte.bilan .actions');
+  if (actionsBilan) actionsBilan.parentNode.insertBefore(SuiviEC.bouton({ ex: "dco-ch16-" + module, titre: "Révision données et sécurité · " + titre, score: score, sur: max }), actionsBilan);
+  pied('Module ' + numModule(module) + ' sur 4, bilan');
+  annoncer('Module terminé. ' + fmtPts(score) + ' sur ' + max + '.');
+  haut();
+}
+
+// ------------------------------------------------------------ module 1, quiz
+function demarrerQuiz() {
+  S = { module: 'quiz', i: 0, score: 0, rates: [], items: melanger(D.quiz).map((q) => {
+    const ordre = melanger(q.options.map((o, k) => k));
+    return { q: q.q, options: ordre.map((k) => q.options[k]), bonne: ordre.indexOf(q.bonne), expl: q.expl };
+  }) };
+  afficherQuiz();
+}
+function afficherQuiz() {
+  const it = S.items[S.i], n = S.items.length;
+  pied('Module 1 sur 4, question ' + (S.i + 1));
+  let h = barre('Quiz commenté') + progression(S.i, n, 'Question') + '<div class="carte"><p class="question">' + esc(it.q) + '</p><div class="options">';
+  it.options.forEach((o, k) => { h += '<button class="option" data-k="' + k + '"><span class="lettre">' + LETTRES[k] + '</span><span>' + esc(o) + '</span></button>'; });
+  h += '</div><div id="retour"></div></div>';
+  app.innerHTML = h;
+  app.querySelectorAll('.option').forEach((b) => b.addEventListener('click', () => repondreQuiz(+b.dataset.k)));
+}
+function repondreQuiz(k) {
+  const it = S.items[S.i];
+  const boutons = app.querySelectorAll('.option');
+  boutons.forEach((b) => { b.disabled = true; });
+  boutons[it.bonne].classList.add('bonne');
+  const ok = k === it.bonne;
+  if (ok) S.score++; else { boutons[k].classList.add('erreur'); S.rates.push(it.q + ' Réponse attendue, ' + it.options[it.bonne] + '.'); }
+  const der = S.i === S.items.length - 1;
+  document.getElementById('retour').innerHTML = '<div class="retour-info ' + (ok ? 'juste' : 'faux') + '"><div class="verdict">'
+    + (ok ? 'Juste' : 'Pas tout à fait') + '</div><p>' + esc(it.expl) + '</p></div>'
+    + '<div class="actions"><button class="bouton" id="suite">' + (der ? 'Voir mon résultat' : 'Question suivante') + '</button></div>';
+  annoncer((ok ? 'Juste. ' : 'Pas tout à fait. ') + it.expl);
+  const s = document.getElementById('suite');
+  s.addEventListener('click', () => { S.i++; if (S.i < S.items.length) { afficherQuiz(); haut(); } else bilan('quiz', 'Quiz commenté', S.score, S.items.length, S.rates); });
+  s.focus({ preventScroll: true });
+}
+
+// ------------------------------------------------------------ module 2, boîte mail
+function demarrerMails() {
+  S = { module: 'mails', i: 0, score: 0, rates: [], res: [] };
+  afficherMail();
+}
+function zone(cible, contenu, bloc) {
+  const tag = bloc ? 'div' : 'span';
+  return '<' + tag + ' class="zone' + (bloc ? '' : ' en-ligne') + '" data-cible="' + cible + '"' + (bloc ? '' : ' style="display:inline-block"') + '>' + contenu + '<span class="num"></span></' + tag + '>';
+}
+function afficherMail() {
+  const m = D.mails[S.i], n = D.mails.length;
+  pied('Module 2 sur 4, message ' + (S.i + 1));
+  let liste = '<div class="liste"><div class="liste-titre">Boîte de réception</div>';
+  D.mails.forEach((x, k) => {
+    const r = S.res[k];
+    liste += '<div class="ligne-mail' + (k === S.i ? ' active' : '') + (r !== undefined ? ' traite' : '') + '"><div class="haut"><span class="exp">' + esc(x.nom) + '</span><span>' + esc(heure(x.heure)) + '</span></div>'
+      + '<div class="obj">' + esc(x.objet) + '</div>'
+      + (r !== undefined ? '<div class="marque ' + (r ? 'ok' : 'ko') + '">' + (r ? 'Bien jugé' : 'Mal jugé') + '</div>' : '') + '</div>';
+  });
+  liste += '</div>';
+  let corps = '';
+  m.corps.forEach((c) => {
+    if (typeof c === 'string') corps += '<p>' + esc(c) + '</p>';
+    else corps += '<p>' + zone('lien', '<button class="lien-mail" data-vers="' + esc(c.vers) + '">' + esc(c.lien) + '</button>', false) + '</p><div class="bulle-slot"></div>';
+  });
+  let h = barre('La boîte mail piégée') + progression(S.i, n, 'Message')
+    + '<div class="messagerie">' + liste + '<div class="lecture">'
+    + '<div class="entete-mail">' + zone('objet', '<p class="objet">' + esc(m.objet) + '</p>', true)
+    + '<div class="champ"><span class="nom-champ">De</span><span class="val">' + esc(m.nom) + ' ' + zone('adresse', '<span class="adresse-mail">&lt;' + esc(m.adresse) + '&gt;</span>', false) + '</span></div>'
+    + '<div class="champ"><span class="nom-champ">À</span><span class="val">apprenti@cyclesrhone.ch</span></div>'
+    + '<div class="champ"><span class="nom-champ">Reçu</span><span class="val">Aujourd\'hui à ' + esc(heure(m.heure)) + '</span></div></div>'
+    + zone('corps', '<div class="corps-mail">' + corps + '</div>', true)
+    + (m.piece ? zone('piece', '<span class="piece"><span class="ico"></span>' + esc(m.piece) + '</span>', false) : '')
+    + '<div class="decision" id="decision"><div class="qd">Que faites-vous de ce message ?</div><div class="actions" style="margin-top:0">'
+    + '<button class="bouton" data-choix="0">Je le traite normalement</button>'
+    + '<button class="bouton orange" data-choix="1">C\'est un piège, je le signale</button></div>'
+    + '<p class="astuce">Astuce, touchez ou cliquez un lien pour voir où il mène vraiment. Aucune page ne s\'ouvre.</p></div>'
+    + '<div id="retour"></div></div></div>';
+  app.innerHTML = h;
+  app.querySelectorAll('.lien-mail').forEach((b) => b.addEventListener('click', () => {
+    const slot = b.closest('p').nextElementSibling;
+    slot.innerHTML = '<span class="bulle-lien">Ce lien mène en réalité vers ' + esc(b.dataset.vers) + '</span>';
+  }));
+  app.querySelectorAll('[data-choix]').forEach((b) => b.addEventListener('click', () => jugerMail(b.dataset.choix === '1')));
+}
+function jugerMail(ditPiege) {
+  const m = D.mails[S.i];
+  const ok = ditPiege === m.piege;
+  S.res[S.i] = ok;
+  if (ok) S.score++; else S.rates.push('Le message de ' + m.nom + ', ' + m.objet + '. ' + (m.piege ? 'C\'était un piège. ' : 'Il était légitime. ') + m.reflexe);
+  document.getElementById('decision').remove();
+  m.indices.forEach((ind) => {
+    const z = app.querySelector('.zone[data-cible="' + ind.cible + '"]');
+    if (z) { z.classList.add('surligne'); z.querySelector(':scope > .num').textContent = ind.n; }
+  });
+  app.querySelectorAll('.lien-mail').forEach((b) => b.click());
+  const der = S.i === D.mails.length - 1;
+  let h = '<div class="retour-info ' + (ok ? 'juste' : 'faux') + '"><div class="verdict">' + (ok ? 'Bien jugé. ' : 'Mal jugé. ')
+    + (m.piege ? 'Ce message est un piège.' : 'Ce message est légitime.') + '</div>'
+    + '<ul class="indices">' + m.indices.map((x) => '<li><span class="n">' + x.n + '</span><span>' + esc(x.texte) + '</span></li>').join('') + '</ul></div>'
+    + '<div class="a-retenir">Le bon réflexe. ' + esc(m.reflexe) + '</div>'
+    + '<div class="actions"><button class="bouton" id="suite">' + (der ? 'Voir mon résultat' : 'Message suivant') + '</button></div>';
+  document.getElementById('retour').innerHTML = h;
+  annoncer((ok ? 'Bien jugé. ' : 'Mal jugé. ') + (m.piege ? 'Ce message est un piège.' : 'Ce message est légitime.'));
+  const s = document.getElementById('suite');
+  s.addEventListener('click', () => { S.i++; if (S.i < D.mails.length) { afficherMail(); haut(); } else bilan('mails', 'La boîte mail piégée', S.score, D.mails.length, S.rates); });
+  s.focus({ preventScroll: true });
+}
+
+// ------------------------------------------------------------ module 3, cas pratiques
+function demarrerCas() {
+  S = { module: 'cas', i: 0, score: 0, rates: [], items: D.cas.map((c) => {
+    const ordre = melanger(c.choix.map((x, k) => k));
+    return Object.assign({}, c, { choix: ordre.map((k) => c.choix[k]) });
+  }) };
+  afficherCas();
+}
+function afficherCas() {
+  const c = S.items[S.i], n = S.items.length;
+  pied('Module 3 sur 4, situation ' + (S.i + 1));
+  let h = barre('Cas pratiques') + progression(S.i, n, 'Situation') + '<div class="carte">'
+    + '<span class="etiquette ' + (c.tag === 'Entreprise' ? 'entreprise' : 'privee') + '">' + esc(c.tag) + '</span>'
+    + '<h3 class="cas-titre">' + esc(c.titre) + '</h3><p class="situation">' + esc(c.situation) + '</p>'
+    + '<p class="question" style="font-size:16px">Que faites-vous ?</p><div class="options">';
+  c.choix.forEach((x, k) => { h += '<button class="option" data-k="' + k + '"><span class="lettre">' + LETTRES[k] + '</span><span class="txt">' + esc(x.t) + '</span></button>'; });
+  h += '</div><div id="retour"></div></div>';
+  app.innerHTML = h;
+  app.querySelectorAll('.option').forEach((b) => b.addEventListener('click', () => repondreCas(+b.dataset.k)));
+}
+function repondreCas(k) {
+  const c = S.items[S.i];
+  const boutons = app.querySelectorAll('.option');
+  boutons.forEach((b) => { b.disabled = true; });
+  const choisi = c.choix[k];
+  c.choix.forEach((x, j) => {
+    if (x.pts === 1) boutons[j].classList.add('bonne');
+    if (j === k && x.pts === 0) boutons[j].classList.add('erreur');
+    if (j === k && x.pts === 0.5) boutons[j].classList.add('moyenne');
+    if (j === k || x.pts === 1) boutons[j].querySelector('.txt').insertAdjacentHTML('beforeend', '<span class="fb">' + esc(x.fb) + '</span>');
+  });
+  S.score += choisi.pts;
+  if (choisi.pts < 1) S.rates.push(c.titre + '. ' + c.cle);
+  const cls = choisi.pts === 1 ? 'juste' : (choisi.pts === 0 ? 'faux' : 'partiel');
+  const verdict = choisi.pts === 1 ? 'Bonne décision' : (choisi.pts === 0 ? 'Mauvaise décision' : 'Réponse incomplète, un demi-point');
+  const der = S.i === S.items.length - 1;
+  document.getElementById('retour').innerHTML = '<div class="retour-info ' + cls + '"><div class="verdict">' + verdict + '</div><p>' + esc(choisi.fb) + '</p></div>'
+    + '<div class="a-retenir">À retenir. ' + esc(c.cle) + '</div>'
+    + '<div class="actions"><button class="bouton" id="suite">' + (der ? 'Voir mon résultat' : 'Situation suivante') + '</button></div>';
+  annoncer(verdict + '. ' + choisi.fb);
+  const s = document.getElementById('suite');
+  s.addEventListener('click', () => { S.i++; if (S.i < S.items.length) { afficherCas(); haut(); } else bilan('cas', 'Cas pratiques', S.score, S.items.length, S.rates); });
+  s.focus({ preventScroll: true });
+}
+
+// ------------------------------------------------------------ module 4, tri
+function demarrerTri() {
+  S = { module: 'tri', r: 0, i: 0, score: 0, rates: [], max: D.tri.reduce((a, t) => a + t.cartes.length, 0),
+    series: D.tri.map((t) => Object.assign({}, t, { cartes: melanger(t.cartes) })), places: [] };
+  S.places = S.series[0].bacs.map(() => []);
+  afficherTri();
+}
+function afficherTri() {
+  const t = S.series[S.r], c = t.cartes[S.i], n = t.cartes.length;
+  pied('Module 4 sur 4, série ' + (S.r + 1) + ' sur ' + S.series.length);
+  let h = barre('Tri et classement') + progression(S.i, n, 'Série ' + (S.r + 1) + ', ' + t.titre.toLowerCase() + ', carte')
+    + '<div class="carte"><p class="consigne-tri"><strong>' + esc(t.titre) + '.</strong> ' + esc(t.consigne) + '</p>'
+    + '<div class="scene"><div class="a-trier"><div class="carte-tri" id="ct">' + esc(c.t)
+    + '<span class="poignee">Glissez la carte dans une catégorie, ou touchez la catégorie choisie</span></div></div>'
+    + '<div class="bacs b' + t.bacs.length + '">';
+  t.bacs.forEach((b, k) => {
+    h += '<button class="bac" data-bac="' + k + '"><span class="nom-bac">' + esc(b) + '</span><span class="contenu">'
+      + S.places[k].map((p) => '<span class="jeton ' + (p.ok ? 'ok' : 'ko') + '">' + esc(p.t) + '</span>').join('') + '</span></button>';
+  });
+  h += '</div></div><div id="retour"></div></div>';
+  app.innerHTML = h;
+  app.querySelectorAll('.bac').forEach((b) => b.addEventListener('click', () => deposer(+b.dataset.bac)));
+  activerGlisser(document.getElementById('ct'));
+}
+function activerGlisser(el) {
+  let d = null;
+  const bacSous = (x, y) => { const l = document.elementsFromPoint(x, y); for (const e of l) { const b = e.closest && e.closest('.bac'); if (b) return b; } return null; };
+  el.addEventListener('pointerdown', (e) => {
+    if (S.verrou) return;
+    d = { x: e.clientX, y: e.clientY, bouge: false };
+    el.setPointerCapture(e.pointerId);
+    el.classList.remove('revient');
+  });
+  el.addEventListener('pointermove', (e) => {
+    if (!d) return;
+    const dx = e.clientX - d.x, dy = e.clientY - d.y;
+    if (!d.bouge && Math.hypot(dx, dy) > 6) { d.bouge = true; el.classList.add('glisse'); }
+    if (!d.bouge) return;
+    el.style.transform = 'translate(' + dx + 'px,' + dy + 'px) rotate(' + Math.max(-6, Math.min(6, dx / 30)) + 'deg)';
+    app.querySelectorAll('.bac').forEach((b) => b.classList.remove('survol'));
+    const b = bacSous(e.clientX, e.clientY);
+    if (b) b.classList.add('survol');
+  });
+  const fin = (e) => {
+    if (!d) return;
+    const bouge = d.bouge;
+    d = null;
+    el.classList.remove('glisse');
+    app.querySelectorAll('.bac').forEach((b) => b.classList.remove('survol'));
+    const b = bouge ? bacSous(e.clientX, e.clientY) : null;
+    if (b) { el.style.visibility = 'hidden'; deposer(+b.dataset.bac); }
+    else { el.classList.add('revient'); el.style.transform = ''; }
+  };
+  el.addEventListener('pointerup', fin);
+  el.addEventListener('pointercancel', fin);
+}
+function deposer(k) {
+  if (S.verrou) return;
+  S.verrou = true;
+  const t = S.series[S.r], c = t.cartes[S.i];
+  const ok = k === c.b;
+  if (ok) S.score++; else S.rates.push(c.t + '. À classer dans « ' + t.bacs[c.b] + ' », pas dans « ' + t.bacs[k] + ' ». ' + c.e);
+  S.places[c.b].push({ t: c.t, ok });
+  app.querySelectorAll('.bac').forEach((b) => { b.disabled = true; });
+  const ct = document.getElementById('ct');
+  ct.style.visibility = 'hidden';
+  const bac = app.querySelector('.bac[data-bac="' + c.b + '"] .contenu');
+  bac.insertAdjacentHTML('beforeend', '<span class="jeton ' + (ok ? 'ok' : 'ko') + '">' + esc(c.t) + '</span>');
+  const finSerie = S.i === t.cartes.length - 1;
+  const finTout = finSerie && S.r === S.series.length - 1;
+  document.getElementById('retour').innerHTML = '<div class="retour-info ' + (ok ? 'juste' : 'faux') + '"><div class="verdict">'
+    + (ok ? 'Juste, ' + esc(t.bacs[c.b].toLowerCase()) + '.' : 'Non, cette carte va dans ' + esc(t.bacs[c.b].toLowerCase()) + '.') + '</div><p>' + esc(c.e) + '</p></div>'
+    + '<div class="actions"><button class="bouton" id="suite">' + (finTout ? 'Voir mon résultat' : (finSerie ? 'Série suivante' : 'Carte suivante')) + '</button></div>';
+  annoncer((ok ? 'Juste. ' : 'Non. ') + c.e);
+  const s = document.getElementById('suite');
+  document.getElementById('retour').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  s.addEventListener('click', () => {
+    S.verrou = false;
+    if (!finSerie) { S.i++; afficherTri(); return; }
+    if (!finTout) { S.r++; S.i = 0; S.places = S.series[S.r].bacs.map(() => []); afficherTri(); haut(); return; }
+    bilan('tri', 'Tri et classement', S.score, S.max, S.rates);
+  });
+  s.focus({ preventScroll: true });
+}
+
+accueil();
+</script>
+
+</body></html>

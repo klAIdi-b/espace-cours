@@ -1,0 +1,1200 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<nav id="ec-retour" aria-label="Espace cours"><a href="../#prequalifiant-revisions">&larr; Espace cours</a></nav>
+<style>
+#ec-retour{all:initial;display:block;box-sizing:border-box;background:#1F4E78;padding:6px 16px;padding-left:max(16px,env(safe-area-inset-left,0px));font:600 15px/1.3 "Source Sans 3","Segoe UI",Roboto,system-ui,sans-serif}
+#ec-retour a{all:initial;display:inline-flex;align-items:center;min-height:32px;color:#FFFFFF;font:inherit;cursor:pointer}
+#ec-retour a:hover{text-decoration:underline}
+#ec-retour a:focus-visible{outline:2px solid #FFFFFF;outline-offset:2px;border-radius:4px}
+@media (pointer:coarse){#ec-retour a{min-height:44px}}
+@media print{#ec-retour{display:none}}
+</style>
+<script>
+(function(){
+  var nav = document.getElementById("ec-retour"), a = nav.querySelector("a");
+  /* Barre sur toute la largeur, quelle que soit la marge de la page */
+  /* Calcul après chargement des styles de la page, qui peuvent venir après la barre */
+  function ajuster(){
+    try {
+      var b = getComputedStyle(document.body), px = function(v){ return parseFloat(v) || 0; };
+      var haut = px(b.paddingTop) + px(b.marginTop), g = px(b.paddingLeft) + px(b.marginLeft), d = px(b.paddingRight) + px(b.marginRight);
+      if (g > 64 || d > 64) g = d = 0; /* page centrée par ses marges : on laisse la barre dans la colonne */
+      nav.style.margin = (-haut) + "px " + (-d) + "px " + haut + "px " + (-g) + "px";
+    } catch(x){}
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ajuster); else ajuster();
+  addEventListener("load", ajuster); addEventListener("resize", ajuster);
+  a.addEventListener("click", function(e){
+    try {
+      var r = document.referrer;
+      if (r && new URL(r).origin === location.origin && history.length > 1){ e.preventDefault(); history.back(); }
+    } catch(x){}
+  });
+})();
+</script>
+
+<title>Remédiation Évaluation 2</title>
+<script id="suivi-ec">
+// ---------------------------------------------------------------- suivi des exercices (Espace cours)
+// Bouton « Envoyer mon résultat à l'enseignant » : ouvre le Google Form de l'enseignant (compte eduge), déjà rempli.
+// Rien n'est envoyé sans ce clic, puis le clic sur « Envoyer » dans le formulaire.
+(function(){
+  var FORM = {"url":"https://docs.google.com/forms/d/e/1FAIpQLSfslOOOdaTYM58H3aXUpuOAjlAvKFBimegRlKyQglnJKoMLvQ/viewform","champs":{"ex":"entry.1931998358","titre":"entry.1982676462","cours":"entry.1709187195","classe":"entry.1860396507","score":"entry.56671771","sur":"entry.641575250","points":"entry.1004497509","c":"entry.1943095132"}};
+  var COURS = "Révisions et évaluations", CLASSE = "Préqualifiant (DC)";
+  function controle(ex, score, sur){ var s=String(ex)+"|"+score+"|"+sur+"|espace-cours-suivi-2026", x=0x811c9dc5; for(var i=0;i<s.length;i++){ x^=s.charCodeAt(i); x=Math.imul(x,0x01000193)>>>0; } return (x>>>0).toString(36); }
+  function enc(v){ return encodeURIComponent(String(v)).replace(/[!'()*]/g,function(c){ return "%"+c.charCodeAt(0).toString(16).toUpperCase(); }); }
+  function slug(t){ return String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40); }
+  function style(){
+    if(document.getElementById("suivi-ec-style")) return;
+    var s=document.createElement("style"); s.id="suivi-ec-style";
+    s.textContent=".suivi-ec{margin:16px 0 6px;display:grid;justify-items:center;gap:6px;text-align:center}"+
+      ".suivi-ec a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border-radius:12px;background:#E8601C;color:#fff;font:700 17px/1.2 Arial,Helvetica,sans-serif;text-decoration:none;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18);-webkit-tap-highlight-color:transparent;touch-action:manipulation}"+
+      "@media (hover:hover){.suivi-ec a:hover{background:#C4501A}}.suivi-ec a:focus-visible{outline:3px solid #1F4E78;outline-offset:3px}"+
+      ".suivi-ec p{margin:0;max-width:56ch;font-size:13px;line-height:1.45;opacity:.85}"+
+      ".suivi-ec-aide{margin:14px auto 6px;max-width:56ch;font-size:14px;line-height:1.45;text-align:center;opacity:.85}";
+    (document.head||document.documentElement).appendChild(s);
+  }
+  window.SuiviEC = {
+    slug: slug,
+    // o = { ex, titre, score, sur, points?, tu? } ; renvoie un élément à placer sous le résultat
+    bouton: function(o){
+      style();
+      var v={ ex:o.ex, titre:o.titre, cours:COURS, classe:CLASSE, score:o.score, sur:o.sur, points:o.points==null?"":o.points, c:controle(o.ex,o.score,o.sur) };
+      var q=["usp=pp_url"].concat(Object.keys(FORM.champs).map(function(k){ return FORM.champs[k]+"="+enc(v[k]); })).join("&");
+      var d=document.createElement("div"); d.className="suivi-ec";
+      var a=document.createElement("a"); a.href=FORM.url+"?"+q; a.target="_blank"; a.rel="noopener"; a.id="envoyer-resultat";
+      a.textContent="Envoyer mon résultat à l’enseignant";
+      var p=document.createElement("p");
+      p.textContent= o.tu
+        ? "Un formulaire s’ouvre, déjà rempli. Connecte-toi avec ton adresse eduge (pas ton adresse personnelle), coche « Enregistrer mon adresse e-mail », puis appuie sur « Envoyer »."
+        : "Un formulaire s’ouvre, déjà rempli. Connectez-vous avec votre adresse eduge (pas votre adresse personnelle), cochez « Enregistrer mon adresse e-mail », puis appuyez sur « Envoyer ».";
+      d.appendChild(a); d.appendChild(p); return d;
+    },
+    // phrase affichée à la place du bouton quand l'envoi n'est pas proposé
+    aide: function(texte){ style(); var p=document.createElement("p"); p.className="suivi-ec-aide"; p.textContent=texte; return p; }
+  };
+})();
+</script>
+<style>
+:root {
+  --bg: #F3F6FA;
+  --surface: #FFFFFF;
+  --ink: #14263B;
+  --muted: #526579;
+  --line: #CFDDEA;
+  --heading: #1F4E78;
+  --primary: #1F4E78;
+  --primary-ink: #FFFFFF;
+  --soft: #D6E4F0;
+  --accent: #E8601C;
+  --ok: #1D7447;
+  --ok-soft: #E3F2E9;
+  --ko: #B3261E;
+  --ko-soft: #FBE8E6;
+  --track: #D6E4F0;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0D1824;
+    --surface: #152538;
+    --ink: #E6EDF5;
+    --muted: #9DB0C4;
+    --line: #2A4059;
+    --heading: #9CC3E8;
+    --primary: #3A77AD;
+    --primary-ink: #FFFFFF;
+    --soft: #1B3149;
+    --accent: #F0793C;
+    --ok: #5CC18C;
+    --ok-soft: #16362A;
+    --ko: #F07A72;
+    --ko-soft: #3B1D1D;
+    --track: #24405C;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0D1824;
+  --surface: #152538;
+  --ink: #E6EDF5;
+  --muted: #9DB0C4;
+  --line: #2A4059;
+  --heading: #9CC3E8;
+  --primary: #3A77AD;
+  --primary-ink: #FFFFFF;
+  --soft: #1B3149;
+  --accent: #F0793C;
+  --ok: #5CC18C;
+  --ok-soft: #16362A;
+  --ko: #F07A72;
+  --ko-soft: #3B1D1D;
+  --track: #24405C;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.wrap {
+  max-width: 800px;
+  margin: 0 auto;
+  padding-inline: 16px;
+  padding-block: 28px 40px;
+}
+
+/* ---------- en-tête ---------- */
+.site-head { display: grid; gap: 4px; margin-bottom: 24px; }
+.kicker {
+  font-size: 12px;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.site-head h1 {
+  margin: 0;
+  font-size: 1.9rem;
+  line-height: 1.15;
+  color: var(--heading);
+  text-wrap: balance;
+}
+.site-head .sub { margin: 0; color: var(--muted); }
+.rule { height: 3px; width: 56px; background: var(--accent); border-radius: 2px; margin-top: 10px; }
+
+/* ---------- accueil ---------- */
+.intro { margin: 0 0 18px; max-width: 62ch; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.tile {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.tile .num {
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.tile h2 { margin: 0; font-size: 1.15rem; color: var(--heading); text-wrap: balance; }
+.tile p { margin: 0; color: var(--muted); font-size: .94rem; }
+.tile .meta {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  margin-top: auto; padding-top: 8px; font-size: .88rem; color: var(--muted);
+}
+.chip {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: .8rem;
+  font-weight: bold;
+  background: var(--soft);
+  color: var(--heading);
+  font-variant-numeric: tabular-nums;
+}
+.chip.ok { background: var(--ok-soft); color: var(--ok); }
+.tile .btn { align-self: flex-start; margin-top: 6px; }
+
+/* ---------- boutons ---------- */
+.btn {
+  font: inherit;
+  font-weight: bold;
+  font-size: .95rem;
+  border-radius: 8px;
+  padding: 10px 18px;
+  cursor: pointer;
+  border: 2px solid var(--primary);
+  background: var(--primary);
+  color: var(--primary-ink);
+}
+.btn:hover { filter: brightness(1.08); }
+.btn.ghost { background: transparent; color: var(--heading); border-color: var(--line); }
+.btn.ghost:hover { border-color: var(--heading); filter: none; }
+.btn.accent { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn:disabled { opacity: .45; cursor: not-allowed; filter: none; }
+.linkbtn {
+  font: inherit; font-size: .92rem; background: none; border: 0; padding: 4px 0;
+  color: var(--heading); text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+}
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+[tabindex="-1"]:focus { outline: none; }
+
+/* ---------- scène ---------- */
+.topbar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 8px 16px; margin-bottom: 12px;
+}
+.crumb { font-size: .9rem; color: var(--muted); }
+.crumb strong { color: var(--heading); }
+.stage {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.progress { height: 5px; background: var(--track); }
+.progress > div { height: 100%; width: 0; background: var(--accent); transition: width .25s ease; }
+.stage-body { padding: 22px 20px 20px; display: grid; gap: 16px; }
+.step { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: bold; }
+.stage h2 { margin: 0; font-size: 1.35rem; color: var(--heading); text-wrap: balance; }
+.stage h3 { margin: 0; font-size: 1.08rem; line-height: 1.4; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.actions .spacer { flex: 1 1 auto; }
+
+/* rappel */
+.recall { display: grid; gap: 12px; margin: 0; }
+.recall div { display: grid; grid-template-columns: minmax(140px, 190px) 1fr; gap: 4px 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.recall div:last-child { border-bottom: 0; padding-bottom: 0; }
+.recall dt { font-weight: bold; color: var(--heading); }
+.recall dd { margin: 0; }
+@media (max-width: 560px) { .recall div { grid-template-columns: 1fr; } }
+.tablewrap { overflow-x: auto; }
+table.recap { border-collapse: collapse; width: 100%; min-width: 520px; font-size: .93rem; }
+table.recap th, table.recap td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+table.recap thead th { background: var(--primary); color: var(--primary-ink); }
+table.recap tbody th { background: var(--soft); color: var(--heading); }
+
+/* exercices */
+.type { font-size: .82rem; color: var(--accent); font-weight: bold; }
+.scenario { background: var(--soft); border-radius: 8px; padding: 14px 16px; margin: 0; }
+.opts { display: grid; gap: 8px; }
+.opt {
+  font: inherit; text-align: left; width: 100%;
+  background: var(--surface); color: var(--ink);
+  border: 1.5px solid var(--line); border-radius: 8px;
+  padding: 11px 14px; cursor: pointer;
+  display: flex; gap: 10px; align-items: flex-start;
+}
+.opt .mark {
+  flex: 0 0 auto; width: 20px; height: 20px; margin-top: 1px;
+  border: 2px solid var(--line); border-radius: 50%;
+}
+.opt:hover:not(:disabled) { border-color: var(--heading); }
+.opt[aria-pressed="true"] { border-color: var(--primary); background: var(--soft); }
+.opt[aria-pressed="true"] .mark { border-color: var(--primary); background: var(--primary); box-shadow: inset 0 0 0 3px var(--surface); }
+.opt:disabled { cursor: default; }
+.opt.is-ok { border-color: var(--ok); background: var(--ok-soft); }
+.opt.is-ko { border-color: var(--ko); background: var(--ko-soft); }
+.vf { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.part { display: grid; gap: 8px; }
+.part + .part { margin-top: 6px; }
+.part > p { margin: 0; font-weight: bold; }
+
+.rows { display: grid; gap: 10px; }
+.row {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px;
+  padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px;
+}
+.row .lbl { flex: 1 1 220px; }
+.row.is-ok { border-color: var(--ok); background: var(--ok-soft); }
+.row.is-ko { border-color: var(--ko); background: var(--ko-soft); }
+.seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.seg button {
+  font: inherit; font-size: .88rem; cursor: pointer;
+  padding: 6px 12px; border-radius: 999px;
+  border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
+}
+.seg button[aria-pressed="true"] { border-color: var(--primary); background: var(--primary); color: var(--primary-ink); }
+.seg button:disabled { cursor: default; }
+.fix { flex: 1 1 100%; font-size: .88rem; color: var(--ko); font-weight: bold; }
+
+select {
+  font: inherit; font-size: .95rem; max-width: 100%;
+  padding: 6px 8px; border-radius: 6px;
+  border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
+}
+select.is-ok { border-color: var(--ok); background: var(--ok-soft); }
+select.is-ko { border-color: var(--ko); background: var(--ko-soft); }
+.gaps { line-height: 2.5; margin: 0; }
+.gaps select { margin-inline: 2px; }
+
+.feedback {
+  border-left: 4px solid var(--ok);
+  background: var(--ok-soft);
+  border-radius: 6px;
+  padding: 12px 14px;
+}
+.feedback.ko { border-left-color: var(--ko); background: var(--ko-soft); }
+.feedback strong { display: block; margin-bottom: 2px; }
+.feedback.ok strong { color: var(--ok); }
+.feedback.ko strong { color: var(--ko); }
+.feedback p { margin: 0; }
+
+/* résultat */
+.score { font-size: 2.6rem; font-weight: bold; color: var(--heading); font-variant-numeric: tabular-nums; line-height: 1; }
+.misses { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+
+.site-foot { margin-top: 28px; font-size: .8rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 12px; }
+
+@media (prefers-reduced-motion: reduce) { .progress > div { transition: none; } }
+@media (max-width: 480px) {
+  .site-head h1 { font-size: 1.55rem; }
+  .stage-body { padding: 18px 14px 16px; }
+  .vf { grid-template-columns: 1fr; }
+}
+
+
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; margin-bottom: 14px; }
+.panel-row { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; justify-content: space-between; }
+.panel-title { margin: 0 0 8px; font-size: 1.05rem; color: var(--heading); }
+.big { font-size: 2rem; font-weight: bold; color: var(--heading); line-height: 1.1; font-variant-numeric: tabular-nums; }
+.muted { color: var(--muted); font-size: .92rem; }
+.bar { height: 8px; background: var(--track); border-radius: 999px; overflow: hidden; margin-top: 12px; }
+.bar > div { height: 100%; background: var(--accent); }
+.plan { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+.chip.warn { background: var(--accent); color: #fff; }
+.tile.hors { border-style: dashed; }
+.sit { display: grid; gap: 14px; }
+.mastery { margin-top: 6px !important; font-size: .88rem; color: var(--muted); }
+.tiles { margin-top: 4px; }
+
+textarea.ecrit { width: 100%; box-sizing: border-box; font: inherit; font-size: .98rem; padding: 10px 12px; border-radius: 8px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); resize: vertical; }
+textarea.ecrit:focus { outline: 2px solid var(--primary); outline-offset: 1px; }
+.ecritbox { display: grid; gap: 6px; }
+.autoeval { border-left: 4px solid var(--primary); background: var(--soft); border-radius: 6px; padding: 12px 14px; display: grid; gap: 8px; color: var(--ink); }
+.autoeval .modele p { margin: 0 0 6px; }
+.auto-title { font-size: .92rem; }
+.checks { display: grid; gap: 8px; }
+.check { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
+.check input { width: 20px; height: 20px; margin-top: 2px; flex: none; accent-color: var(--accent); }
+</style>
+
+<div class="wrap">
+  <header class="site-head">
+    <div class="kicker">ECCG Aimée-Stitelmann · Préqualifiant, option C · Dynamiques commerciales</div>
+    <h1>Remédiation, évaluation 2</h1>
+    <p class="sub">Parties prenantes et clientèle visée, réponses courtes et réponses écrites</p>
+    <div class="rule"></div>
+  </header>
+  <main id="app"></main>
+  <footer class="site-foot">Remédiation évaluation 2, Dynamiques commerciales · Autocorrection, les résultats restent sur cet appareil et ne sont transmis que par le bouton « Envoyer mon résultat »</footer>
+</div>
+<script>
+const THEMES = [
+  {
+    id: "pp",
+    label: "Thème 1",
+    titre: "Les parties prenantes",
+    resume: "Interne ou externe, rôle des principales, ce qu’elles apportent et attendent, attentes qui s’opposent",
+    rappel: [
+      {
+        titre: "Qu’est-ce qu’une partie prenante ?",
+        items: [
+          ["Partie prenante", "Toute personne ou tout groupe qui a un intérêt dans l’entreprise, ou qui est concerné par son activité."],
+          ["Interne", "Elle fait partie de l’entreprise et y travaille. La direction, les employés, les apprentis."],
+          ["Externe", "Elle est à l’extérieur de l’entreprise, mais en lien avec elle. Les clients, les fournisseurs, les banques, l’État, les concurrents, les syndicats."],
+          ["La question à se poser", "Cette personne fait-elle partie de l’entreprise et y travaille-t-elle ? Si oui, elle est interne. Sinon, elle est externe."],
+        ],
+      },
+      {
+        titre: "Ce qu’elles apportent, ce qu’elles attendent",
+        table: {
+          head: ["Partie prenante", "Ce qu’elle apporte", "Ce qu’elle attend"],
+          rows: [
+            ["Un client", "de l’argent, en achetant", "un bon produit à un prix juste"],
+            ["Un employé", "son travail et ses compétences", "un salaire et de bonnes conditions"],
+            ["Un apprenti", "son travail, son envie d’apprendre", "une bonne formation et un encadrement"],
+            ["Un fournisseur", "des matières, du matériel", "être payé à temps et régulièrement"],
+            ["La banque", "un prêt pour investir", "le remboursement avec des intérêts"],
+            ["L’État", "des routes, des règles, la sécurité", "le paiement des impôts et le respect des lois"],
+          ],
+        },
+      },
+      {
+        titre: "Quand les attentes s’opposent",
+        items: [
+          ["Le principe", "Les parties prenantes n’attendent pas toutes la même chose. Une décision qui plaît à l’une peut faire perdre une autre."],
+          ["Ce qu’on attend de vous", "Nommer les parties prenantes concernées, dire si elles sont internes ou externes, expliquer ce que chacune attend, puis proposer une solution qui tient compte des deux côtés."],
+          ["Une décision difficile", "Pour chaque solution, cherchez qui y perd et pourquoi. Une bonne recommandation s’appuie sur la clientèle de l’entreprise."],
+        ],
+      },
+    ],
+    exercices: [
+      {
+        id: "p1", src: "dossier", type: "classer",
+        q: "Pour une auto-école, chaque acteur est-il une partie prenante interne ou externe ?",
+        categories: ["Interne", "Externe"],
+        items: [
+          ["Le moniteur salarié", 0],
+          ["L’élève qui prend des leçons", 1],
+          ["La propriétaire qui dirige l’auto-école", 0],
+          ["Le garage qui entretient les voitures", 1],
+          ["L’apprentie de commerce au secrétariat", 0],
+          ["L’office cantonal qui fait passer l’examen", 1],
+        ],
+        expl: "Seuls ceux qui font partie de l’auto-école et y travaillent sont internes. L’élève est un client, le garage un fournisseur, l’office cantonal représente l’État, tous externes.",
+      },
+      {
+        id: "p2", src: "dossier", type: "qcm",
+        q: "Un salon de coiffure loue son local à une régie immobilière. Pour le salon, la régie est…",
+        options: [
+          "une partie prenante externe",
+          "une partie prenante interne",
+          "un concurrent",
+          "pas une partie prenante",
+        ],
+        answer: 0,
+        expl: "La régie ne travaille pas dans le salon, mais elle est en lien avec lui, elle lui loue le local et attend le loyer. C’est une partie prenante externe.",
+      },
+      {
+        id: "p3", src: "dossier", type: "assoc",
+        q: "Associez chaque partie prenante d’une boulangerie à ce qu’elle attend en retour.",
+        pairs: [
+          ["Le moulin qui livre la farine", "être payé à temps et régulièrement"],
+          ["La banque qui a prêté pour le four", "le remboursement avec des intérêts"],
+          ["Le boulanger salarié", "un salaire et de bonnes conditions"],
+          ["L’État", "le paiement des impôts et le respect des lois"],
+        ],
+        expl: "Chaque partie prenante apporte quelque chose et attend quelque chose en retour. Le moulin est un fournisseur, la banque un prêteur, le boulanger un employé, l’État fixe les règles et perçoit les impôts.",
+      },
+      {
+        id: "p4", src: "dossier", type: "qcm",
+        q: "Le magasin concurrent de la rue voisine est une partie prenante parce que…",
+        options: [
+          "il cherche à attirer les mêmes clients et met l’entreprise sous pression",
+          "il travaille avec l’entreprise",
+          "il livre l’entreprise en marchandises",
+          "il fait partie de l’entreprise",
+        ],
+        answer: 0,
+        expl: "Le concurrent est une partie prenante externe. Il n’aide pas l’entreprise, mais il influence ses décisions en proposant des offres semblables aux mêmes clients.",
+      },
+      {
+        id: "p5", src: "dossier", type: "vf",
+        q: "Un apprenti est une partie prenante externe, car il est encore en formation.",
+        answer: false,
+        expl: "Faux. L’apprenti fait partie de l’entreprise et y travaille, il est donc interne. Être en formation ne change rien.",
+      },
+      {
+        id: "p6", src: "dossier", type: "situation",
+        q: "Une librairie et ses horaires",
+        scenario: "Les deux vendeurs d’une librairie demandent de ne plus travailler le dimanche. La propriétaire veut rester ouverte ce jour-là, car beaucoup de familles viennent flâner et acheter des livres.",
+        parts: [
+          { q: "Quelles parties prenantes internes sont en désaccord ?", options: ["Les vendeurs et la propriétaire", "Les familles et la propriétaire", "Les vendeurs et les familles"], answer: 0 },
+          { q: "Quelle partie prenante externe est aussi concernée ?", options: ["Les familles qui viennent le dimanche", "Le fournisseur de livres", "La banque"], answer: 0 },
+          { q: "Quelle solution tient compte des deux côtés ?", options: ["Un tournus, chaque vendeur travaille un dimanche sur deux et la librairie reste ouverte", "Fermer le dimanche", "Obliger les vendeurs à venir chaque dimanche"], answer: 0 },
+        ],
+        expl: "Une bonne solution respecte les attentes des employés, du repos, et celles de l’entreprise et des clients, rester ouverte le dimanche. Le tournus répond aux deux.",
+      },
+      {
+        id: "p7", src: "dossier", type: "situation",
+        q: "Une décision qui fait des perdants",
+        scenario: "Le fournisseur d’un snack augmente ses prix. Le gérant hésite. Solution A, augmenter le prix des menus. Solution B, garder les prix et supprimer le poste d’un employé à temps partiel.",
+        parts: [
+          { q: "Qui perd surtout avec la solution A ?", options: ["Les clients, qui paient plus cher", "Le fournisseur", "Les employés"], answer: 0 },
+          { q: "Qui perd surtout avec la solution B ?", options: ["L’employé qui perd son poste, et les clients si le service devient plus lent", "Le fournisseur", "L’État"], answer: 0 },
+        ],
+        expl: "Chaque décision touche une partie prenante différente. Pour recommander une solution, on regarde qui y perd et on tient compte de la clientèle de l’entreprise.",
+      },
+      {
+        id: "p8", src: "dossier", type: "ecrit",
+        q: "Une fleuriste a obtenu un prêt de sa banque pour acheter une camionnette de livraison. Décrivez le rôle de la banque, ce qu’elle apporte et ce qu’elle attend en retour.",
+        modele: [
+          "La banque est une partie prenante externe de la fleuriste.",
+          "Elle apporte un prêt qui permet d’acheter la camionnette de livraison.",
+          "En retour, elle attend d’être remboursée dans les délais convenus, avec des intérêts.",
+        ],
+        expl: "Pour décrire une partie prenante, on répond aux deux questions, qu’apporte-t-elle et qu’attend-elle en retour, en restant dans la situation, ici la camionnette.",
+      },
+      {
+        id: "p9", src: "dossier", type: "ecrit",
+        q: "Un garage hésite entre deux solutions après une hausse de son loyer. Solution A, augmenter le prix des réparations. Solution B, ne plus prendre d’apprenti l’an prochain. Pour chaque solution, nommez une partie prenante qui y perd et expliquez pourquoi.",
+        modele: [
+          "Solution A, les clients y perdent, parce qu’ils paient leurs réparations plus cher. Certains risquent d’aller dans un autre garage.",
+          "Solution B, les jeunes qui cherchent une place d’apprentissage y perdent, parce qu’ils perdent une occasion de se former. Les employés risquent aussi d’avoir plus de travail.",
+        ],
+        expl: "Pour chaque solution, une partie prenante précise et une conséquence concrète, reliée à la situation du garage.",
+      },
+    ],
+  },
+  {
+    id: "cible",
+    label: "Thème 2",
+    titre: "La clientèle visée",
+    resume: "La cible et ses quatre éléments, besoin et attente, cinq familles d’attentes, comparer deux clients",
+    rappel: [
+      {
+        titre: "La cible",
+        items: [
+          ["Clientèle visée, ou cible", "Le groupe de personnes à qui une entreprise destine son offre en priorité. On la décrit avec des caractéristiques concrètes."],
+          ["Les quatre éléments", "L’âge, le budget, le mode de vie et le lieu."],
+          ["Le piège", "« Tout le monde » n’est jamais une cible. Une entreprise qui vise tout le monde ne sait ni quel prix fixer, ni à quelles heures ouvrir, ni où faire sa publicité."],
+          ["La question à se poser", "Si vous deviez reconnaître ce client dans la rue, votre description vous aiderait-elle ?"],
+        ],
+      },
+      {
+        titre: "Besoin et attente",
+        items: [
+          ["Le besoin", "Ce qui manque au client, par exemple se divertir."],
+          ["L’attente", "La façon dont il veut que ce besoin soit satisfait, par exemple voir un film le soir, près de chez soi, à petit prix."],
+        ],
+      },
+      {
+        titre: "Les cinq familles d’attentes",
+        table: {
+          head: ["Famille d’attentes", "Ce que le client dit"],
+          rows: [
+            ["Le prix", "« Je n’ai pas un gros budget ce mois-ci. »"],
+            ["La qualité", "« Il me faut quelque chose de solide, qui dure. »"],
+            ["Le choix", "« J’aimerais comparer plusieurs modèles. »"],
+            ["L’accueil et le conseil", "« J’aimerais qu’on m’explique, je n’y connais rien. »"],
+            ["La proximité et les horaires", "« Je ne peux venir qu’après 19 heures. »"],
+          ],
+        },
+      },
+      {
+        titre: "Comparer deux clients",
+        items: [
+          ["La méthode", "On décrit les deux clients sur les mêmes lignes, budget, horaires, attente principale, puis on cherche où ils s’opposent."],
+          ["La conséquence", "Là où ils s’opposent, l’entreprise a souvent intérêt à proposer deux offres."],
+          ["La limite", "Deux offres demandent plus de travail ou de stock. Toute décision a une limite."],
+        ],
+      },
+    ],
+    exercices: [
+      {
+        id: "c1", src: "dossier", type: "qcm",
+        q: "Laquelle de ces descriptions est une vraie description de cible ?",
+        options: [
+          "Des apprentis de 16 à 20 ans, au petit budget, qui passent à pied entre deux cours",
+          "Tout le monde, car tout le monde mange",
+          "Des gens sympathiques qui aiment les bonnes choses",
+          "Les jeunes",
+        ],
+        answer: 0,
+        expl: "Une cible se décrit avec des éléments concrets, l’âge, le budget, le mode de vie et le lieu. « Les jeunes » est trop vague, « tout le monde » n’est pas une cible.",
+      },
+      {
+        id: "c2", src: "dossier", type: "assoc",
+        q: "Associez chaque phrase de client à sa famille d’attentes.",
+        pairs: [
+          ["« Il y a une réduction pour les apprentis ? »", "Le prix"],
+          ["« La dernière paire n’a tenu que trois mois. »", "La qualité"],
+          ["« Vous avez d’autres couleurs ? »", "Le choix"],
+          ["« Je ne sais pas quel modèle prendre, que me conseillez-vous ? »", "L’accueil et le conseil"],
+          ["« Je passe toujours en vitesse entre deux cours. »", "La proximité et les horaires"],
+        ],
+        expl: "On repère le mot qui révèle l’attente, réduction pour le prix, n’a tenu que trois mois pour la qualité, d’autres couleurs pour le choix, conseillez pour l’accueil et le conseil, en vitesse pour la proximité et les horaires.",
+      },
+      {
+        id: "c3", src: "dossier", type: "classer",
+        q: "Chaque phrase exprime-t-elle un besoin ou une attente ?",
+        categories: ["Besoin", "Attente"],
+        items: [
+          ["Se nourrir à midi", 0],
+          ["Un menu à moins de 12 francs, servi en cinq minutes", 1],
+          ["Se déplacer en ville", 0],
+          ["Un vélo en libre-service près de la gare, payable par application", 1],
+          ["Se divertir", 0],
+          ["Un film le soir, près de chez soi, à petit prix", 1],
+        ],
+        expl: "Le besoin est ce qui manque, se nourrir, se déplacer, se divertir. L’attente précise comment le client veut que ce besoin soit satisfait.",
+      },
+      {
+        id: "c4", src: "dossier", type: "situation",
+        q: "Un salon de thé près de l’université",
+        scenario: "Un salon de thé s’installe à côté de l’université. Il propose une boisson et une pâtisserie à 8 francs avec la carte d’étudiant, le wifi gratuit et des prises pour recharger son ordinateur.",
+        parts: [
+          { q: "Quel âge a surtout sa cible ?", options: ["Environ 18 à 25 ans", "Plus de 65 ans", "Moins de 12 ans"], answer: 0 },
+          { q: "Quel est son budget ?", options: ["Petit, attentif aux réductions", "Très élevé", "On ne peut rien en dire"], answer: 0 },
+          { q: "Quel indice révèle son mode de vie ?", options: ["Le wifi et les prises, pour travailler sur son ordinateur entre les cours", "Le prix de 8 francs", "La pâtisserie"], answer: 0 },
+        ],
+        expl: "Les choix de l’entreprise révèlent sa cible. Le lieu et la carte d’étudiant indiquent l’âge et le budget, le wifi et les prises indiquent des clients qui travaillent sur leur ordinateur.",
+      },
+      {
+        id: "c5", src: "dossier", type: "qcm",
+        q: "Pour attirer des retraités, une pharmacie annonce un service de livraison seulement sur un réseau social utilisé surtout par des adolescents. Quelle est l’erreur ?",
+        options: [
+          "L’annonce ne touche pas la cible visée",
+          "Le service de livraison est inutile",
+          "Les retraités n’ont pas de besoin de santé",
+          "Il n’y a aucune erreur",
+        ],
+        answer: 0,
+        expl: "L’offre peut être bonne, mais l’annonce passe là où la cible n’est pas. Une affiche à la pharmacie ou une annonce dans le journal local toucheraient mieux les retraités.",
+      },
+      {
+        id: "c6", src: "dossier", type: "situation",
+        q: "Deux clients d’un food truck",
+        scenario: "Un food truck s’installe chaque midi devant un centre de formation, à côté d’un immeuble de bureaux. Une apprentie a une pause de 30 minutes et une dizaine de francs. Un employé de bureau a une heure de pause et un budget plus confortable.",
+        parts: [
+          { q: "Sur quoi s’opposent-ils le plus ?", options: ["Le budget et le temps disponible", "Le besoin de manger", "Le lieu"], answer: 0 },
+          { q: "Quelle conséquence pour le food truck ?", options: ["Proposer un menu rapide à petit prix et un plat plus élaboré", "Proposer un seul plat cher", "Ne servir que les employés de bureau"], answer: 0 },
+          { q: "Quelle est une limite de ce choix ?", options: ["Plus de stock et de travail, avec le risque de servir moins vite", "Les clients seront tous satisfaits", "Il n’y a aucune limite"], answer: 0 },
+        ],
+        expl: "Comparer deux clients sur les mêmes lignes montre où ils s’opposent. Cette différence justifie deux offres, mais toute décision a une limite.",
+      },
+      {
+        id: "c7", src: "dossier", type: "trous",
+        q: "Complétez.",
+        texte: "Le besoin est ce qui {} au client. L’{} est la façon dont il veut que ce besoin soit satisfait. Une cible se décrit avec l’âge, le budget, le {} et le lieu.",
+        answers: ["manque", "attente", "mode de vie"],
+        bank: ["plaît", "envie", "prix"],
+        expl: "Le besoin est un manque, l’attente précise comment le satisfaire. Les quatre éléments d’une cible sont l’âge, le budget, le mode de vie et le lieu.",
+      },
+      {
+        id: "c8", src: "dossier", type: "ecrit",
+        q: "Une auto-école propose des leçons le samedi et le soir dès 18 heures, avec un paiement possible en plusieurs fois. Décrivez sa cible avec au moins deux éléments concrets et citez deux indices tirés de la situation.",
+        modele: [
+          "La cible est surtout composée de jeunes de 17 à 25 ans, apprentis ou étudiants, en formation ou au travail la journée, avec un budget limité.",
+          "Indices, les leçons le soir et le samedi, en dehors des heures de cours ou de travail, et le paiement en plusieurs fois, pour un petit budget.",
+        ],
+        expl: "Une bonne réponse nomme la cible avec des éléments concrets, puis s’appuie sur des choix de l’entreprise tirés de l’énoncé.",
+      },
+      {
+        id: "c9", src: "dossier", type: "ecrit",
+        q: "Pour attirer des élèves du cycle d’orientation, un magasin de fournitures met en vitrine des agendas de luxe à 60 francs. Personne ne les achète. Expliquez l’erreur avec la notion de cible, puis proposez une vitrine mieux adaptée.",
+        modele: [
+          "L’offre ne correspond pas à la cible. Les élèves du cycle ont un petit budget et achètent des fournitures utiles, un agenda à 60 francs ne correspond ni à leur budget ni à leurs attentes.",
+          "Vitrine adaptée, des agendas et des fournitures à petit prix avec les prix bien visibles, ou un lot de rentrée.",
+        ],
+        expl: "On nomme la notion, la cible, on l’applique avec un élément concret, le petit budget, puis on fait une proposition précise.",
+      },
+    ],
+  },
+  {
+    id: "methode",
+    label: "Thème 3",
+    titre: "Répondre à une question ouverte",
+    resume: "La méthode en trois étapes, juger des réponses, rédiger soi-même",
+    rappel: [
+      {
+        titre: "Une réponse complète en trois étapes",
+        table: {
+          head: ["Étape", "Ce que je fais", "Exemple"],
+          rows: [
+            ["1. Je nomme", "J’utilise la notion du cours demandée, avec le bon mot.", "« L’offre ne correspond pas à la cible. »"],
+            ["2. J’applique", "Je relie la notion à la situation, avec un élément concret tiré de l’énoncé.", "« Les élèves du cycle ont un petit budget. »"],
+            ["3. Je justifie ou je propose", "J’explique pourquoi, avec « parce que », ou je fais une proposition précise.", "« Des fournitures à petit prix bien visibles. »"],
+          ],
+        },
+      },
+      {
+        titre: "Avant de passer à la question suivante",
+        items: [
+          ["Ai-je nommé la notion ?", "Partie prenante, interne, externe, cible, attente, famille d’attentes."],
+          ["Ai-je utilisé la situation ?", "Un élément précis de l’énoncé, un prix, un horaire, une personne, un lieu."],
+          ["Ai-je justifié ou proposé ?", "« Parce que… », ou une proposition concrète que l’on pourrait appliquer."],
+          ["Le piège", "Une réponse juste mais générale, sans lien avec la situation, ne rapporte que la moitié des points."],
+        ],
+      },
+    ],
+    exercices: [
+      {
+        id: "m1", src: "dossier", type: "classer",
+        q: "À quelle étape de la méthode correspond chaque morceau de réponse ?",
+        categories: ["Je nomme", "J’applique", "Je justifie"],
+        items: [
+          ["« La banque est une partie prenante externe. »", 0],
+          ["« Elle a prêté 20 000 francs pour la nouvelle machine. »", 1],
+          ["« Elle attend d’être remboursée, parce qu’un prêt doit être rendu avec des intérêts. »", 2],
+          ["« C’est une erreur de cible. »", 0],
+          ["« Les retraités utilisent peu ce réseau social. »", 1],
+          ["« Il faudrait plutôt une affiche à la pharmacie. »", 2],
+        ],
+        expl: "La notion se nomme avec le mot du cours, l’application utilise un élément de la situation, la justification explique pourquoi ou propose quelque chose de précis.",
+      },
+      {
+        id: "m2", src: "dossier", type: "qcm",
+        q: "Question, « Nommez les parties prenantes concernées par le désaccord, internes ou externes, et proposez une solution. » Quelle réponse vaut tous les points ?",
+        options: [
+          "« Les employés et le gérant, internes, ne sont pas d’accord sur le samedi. Les clients, externes, sont aussi concernés. Un tournus, chacun travaille un samedi sur deux et le magasin reste ouvert. »",
+          "« Ils ne sont pas d’accord. Il faut trouver un compromis. »",
+          "« Les employés et le gérant. Il faut fermer le samedi. »",
+          "« Les parties prenantes internes travaillent dans l’entreprise. »",
+        ],
+        answer: 0,
+        expl: "La bonne réponse nomme les parties prenantes avec leur famille, s’appuie sur la situation et propose une solution précise qui respecte les deux côtés. « Un compromis » ou une définition générale ne suffisent pas.",
+      },
+      {
+        id: "m3", src: "dossier", type: "qcm",
+        q: "Question, « Expliquez l’erreur avec la notion de cible. » Que manque-t-il à la réponse « Les stylos sont trop chers. » ?",
+        options: [
+          "La notion de cible et un élément concret, par exemple le petit budget des élèves",
+          "Rien, la réponse est complète",
+          "Le nom du magasin",
+          "Une définition du mot prix",
+        ],
+        answer: 0,
+        expl: "L’idée est juste, mais il faut nommer la notion demandée, la cible, et l’appliquer à la situation avec un élément précis.",
+      },
+      {
+        id: "m4", src: "dossier", type: "vf",
+        q: "Si ma réponse est juste mais ne parle pas de la situation de l’énoncé, j’obtiens tous les points.",
+        answer: false,
+        expl: "Faux. Une réponse générale, sans lien avec la situation, ne rapporte que la moitié des points. Il faut toujours utiliser un élément de l’énoncé.",
+      },
+      {
+        id: "m5", src: "dossier", type: "ecrit",
+        q: "Une boulangerie emploie une apprentie. Est-elle une partie prenante interne ou externe ? Qu’apporte-t-elle et qu’attend-elle de la boulangerie ?",
+        modele: [
+          "L’apprentie est une partie prenante interne, parce qu’elle fait partie de la boulangerie et y travaille.",
+          "Elle apporte son travail et son envie d’apprendre le métier. Elle attend une bonne formation et un encadrement.",
+        ],
+        expl: "La notion, interne, est nommée, puis justifiée avec la question à se poser, avant de décrire ce qu’elle apporte et ce qu’elle attend.",
+      },
+      {
+        id: "m6", src: "dossier", type: "ecrit",
+        q: "« Je travaille jusqu’à 19 heures, il me faut un magasin ouvert après. » Quelle famille d’attentes ce client exprime-t-il ? Justifiez et proposez ce que le magasin pourrait faire.",
+        modele: [
+          "Le client exprime une attente de proximité et d’horaires.",
+          "Il le montre par « jusqu’à 19 heures » et « ouvert après », ce qui compte pour lui est de pouvoir venir après le travail.",
+          "Le magasin pourrait ouvrir plus tard un ou deux soirs par semaine, ou proposer un retrait des commandes jusqu’à 20 heures.",
+        ],
+        expl: "On nomme la famille d’attentes, on cite le mot de la phrase qui la révèle, puis on propose une réponse précise de l’entreprise.",
+      },
+      {
+        id: "m7", src: "dossier", type: "ecrit",
+        q: "Un cinéma de quartier propose un tarif réduit aux étudiants le mardi soir et une séance calme l’après-midi pour les retraités. Pourquoi propose-t-il deux offres différentes ?",
+        modele: [
+          "Le cinéma a deux types de clients avec le même besoin, se divertir, mais des attentes différentes.",
+          "Les étudiants ont un petit budget et sont libres le soir, les retraités viennent l’après-midi et cherchent le calme.",
+          "Deux offres permettent de répondre à chaque type de client, ce qu’une seule offre ne ferait pas.",
+        ],
+        expl: "Une bonne réponse nomme les notions, besoin et attente, compare les deux clients avec des éléments concrets, puis en tire la conséquence pour l’entreprise.",
+      },
+    ],
+  },
+];
+
+const FINALE = {
+  id: "finale",
+  label: "Série finale",
+  titre: "Ne pas confondre",
+  resume: "Interne et externe, besoin et attente, familles d’attentes proches",
+  rappel: [
+    {
+      titre: "Les confusions fréquentes",
+      items: [
+        ["Interne ou externe", "Seule compte la question, fait-elle partie de l’entreprise et y travaille-t-elle ? Le statut, apprenti, temporaire, ne change rien."],
+        ["Besoin ou attente", "Le besoin est le manque, l’attente est la manière précise de le satisfaire."],
+        ["Prix ou qualité", "« Pas cher » parle du prix. « Solide, qui dure » parle de la qualité, même si le client accepte de payer plus."],
+        ["Accueil ou proximité", "« Qu’on m’explique » parle d’accueil et de conseil. « Sur mon chemin, après 19 heures » parle de proximité et d’horaires."],
+      ],
+    },
+  ],
+  exercices: [
+    {
+      id: "f1", src: "dossier", type: "qcm",
+      q: "Une employée temporaire travaille trois mois dans une agence de voyages. Pour l’agence, elle est…",
+      options: ["une partie prenante interne", "une partie prenante externe", "une cliente", "une fournisseuse"],
+      answer: 0,
+      expl: "Elle fait partie de l’agence et y travaille, même pour peu de temps. Elle est donc interne.",
+    },
+    {
+      id: "f2", src: "dossier", type: "qcm",
+      q: "Un syndicat défend les employés d’un grand magasin. Pour le magasin, c’est…",
+      options: ["une partie prenante externe", "une partie prenante interne", "un concurrent", "un fournisseur"],
+      answer: 0,
+      expl: "Le syndicat défend les intérêts des salariés, mais il ne fait pas partie du magasin. C’est une partie prenante externe.",
+    },
+    {
+      id: "f3", src: "dossier", type: "qcm",
+      q: "« Je paie volontiers un peu plus si la veste dure plusieurs hivers. » Quelle famille d’attentes ?",
+      options: ["La qualité", "Le prix", "Le choix", "L’accueil et le conseil"],
+      answer: 0,
+      expl: "Le client parle de durée, c’est la qualité. Il accepte même de payer plus, le prix n’est pas son attente principale.",
+    },
+    {
+      id: "f4", src: "dossier", type: "qcm",
+      q: "« J’aimerais qu’on m’aide à choisir un ordinateur, je n’y connais rien. » Quelle famille d’attentes ?",
+      options: ["L’accueil et le conseil", "Le choix", "La proximité et les horaires", "La qualité"],
+      answer: 0,
+      expl: "Le client veut qu’on l’aide et qu’on lui explique, c’est l’accueil et le conseil. Le choix serait « j’aimerais comparer plusieurs modèles ».",
+    },
+    {
+      id: "f5", src: "dossier", type: "vf",
+      q: "« Avoir chaud en hiver » est une attente.",
+      answer: false,
+      expl: "Faux. C’est un besoin, un manque à combler. « Une veste légère, imperméable, à moins de 80 francs » serait une attente.",
+    },
+    {
+      id: "f6", src: "dossier", type: "qcm",
+      q: "Une pharmacie dit « Notre clientèle, c’est tout le monde ». Pourquoi est-ce une mauvaise description ?",
+      options: [
+        "Elle ne permet de choisir ni le prix, ni les horaires, ni où faire sa publicité",
+        "Une pharmacie n’a pas de clients",
+        "Il faut toujours viser les plus riches",
+        "Ce n’est pas une mauvaise description",
+      ],
+      answer: 0,
+      expl: "Une cible se décrit avec des éléments concrets. « Tout le monde » n’aide à prendre aucune décision.",
+    },
+  ],
+};
+
+</script>
+<script>
+(function () {
+  "use strict";
+
+  var STORE_KEY = "dc-eval2-remediation-v1";
+  var GOAL = 3;
+  function loadStore() {
+    try { var s = JSON.parse(localStorage.getItem(STORE_KEY)); return s && s.q ? s : { q: {} }; } catch (e) { return { q: {} }; }
+  }
+  function saveStore(s) {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(s)); } catch (e) { /* stockage indisponible */ }
+  }
+  var store = loadStore();
+  function today() { var d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
+
+  var SETS = THEMES.concat([FINALE]);
+  var PLUS_IDX = -1;
+  var EXAM_SETS = SETS;
+
+  function rec(id) { return store.q[id] || { d: [], s: 0 }; }
+  function acquired(id) { return rec(id).d.length >= GOAL; }
+  function record(id, ok) {
+    var r = rec(id);
+    r.s = Date.now();
+    var t = today();
+    if (ok && r.d.indexOf(t) === -1) r.d.push(t);
+    if (!ok) { r.miss = (r.miss || 0) + 1; r.d = r.d.slice(0, Math.max(0, Math.min(r.d.length, GOAL) - 1)); } /* vision, point 4 : on retire un jour, pas de remise à zéro */
+    store.q[id] = r;
+    saveStore(store);
+  }
+
+  var app = document.getElementById("app");
+  function el(tag, attrs) {
+    var n = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) {
+      var v = attrs[k];
+      if (v === null || v === undefined || v === false) return;
+      if (k === "class") n.className = v;
+      else if (k === "text") n.textContent = v;
+      else if (k.indexOf("on") === 0) n.addEventListener(k.slice(2), v);
+      else n.setAttribute(k, v === true ? "" : v);
+    });
+    for (var i = 2; i < arguments.length; i++) {
+      var c = arguments[i];
+      if (c === null || c === undefined || c === false) continue;
+      if (Array.isArray(c)) c.forEach(function (x) { if (x) n.append(x.nodeType ? x : document.createTextNode(x)); });
+      else n.append(c.nodeType ? c : document.createTextNode(c));
+    }
+    return n;
+  }
+  function shuffle(a) { var b = a.slice(); for (var i = b.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = b[i]; b[i] = b[j]; b[j] = t; } return b; }
+  function range(n) { var r = []; for (var i = 0; i < n; i++) r.push(i); return r; }
+  function unique(a) { return a.filter(function (x, i) { return a.indexOf(x) === i; }); }
+  function refsOf(si) { return SETS[si].exercices.map(function (_, i) { return [si, i]; }); }
+  function exOf(ref) { return SETS[ref[0]].exercices[ref[1]]; }
+
+  var TYPE_LABEL = { qcm: "Choix multiple", vf: "Vrai ou faux", assoc: "Associer", classer: "Classer", trous: "Texte à trous", situation: "Situation à analyser", ecrit: "Réponse écrite" };
+  var S = { view: "home" };
+
+  function render() {
+    app.textContent = "";
+    ({ home: viewHome, rappel: viewRappel, serie: viewSerie, resultat: viewResultat })[S.view]();
+    window.scrollTo(0, 0);
+    var h = app.querySelector("[data-focus]");
+    if (h) h.focus({ preventScroll: true });
+  }
+  function goHome() { S = { view: "home" }; render(); }
+  function topbar(label, titre, extra) {
+    return el("div", { class: "topbar" },
+      el("div", { class: "crumb" }, el("strong", { text: label }), titre ? " · " + titre : ""),
+      el("div", { class: "actions" }, extra || null, el("button", { class: "linkbtn", type: "button", onclick: goHome }, "Retour à l’accueil")));
+  }
+
+  // ------------------------------------------------------------------ accueil
+  function countAcq(si) { return SETS[si].exercices.filter(function (e) { return acquired(e.id); }).length; }
+  function viewHome() {
+    var total = 0, acq = 0;
+    EXAM_SETS.forEach(function (s, si) { total += s.exercices.length; acq += countAcq(si); });
+    app.append(
+      el("p", { class: "intro", tabindex: "-1", "data-focus": true },
+        "Préparez la remédiation des parties C et D sur plusieurs jours. Pour les réponses écrites, rédigez d’abord, puis comparez avec la réponse modèle et vérifiez les trois étapes. Une question est acquise quand vous l’avez réussie lors de trois journées différentes. Après une erreur, une réussite déjà comptée est retirée."),
+      el("section", { class: "panel" },
+        el("div", { class: "panel-row" },
+          el("div", null,
+            el("div", { class: "kicker", text: "Votre progression" }),
+            el("div", { class: "big", text: acq + " / " + total }),
+            el("div", { class: "muted", text: "questions acquises pour la remédiation" })),
+          el("button", { class: "btn accent", type: "button", onclick: startDaily }, "Révision du jour")),
+        el("div", { class: "bar" }, el("div", { style: "width:" + (total ? acq / total * 100 : 0) + "%" }))),
+      el("section", { class: "panel" },
+        el("h2", { class: "panel-title", text: "Plan conseillé" }),
+        el("ol", { class: "plan" },
+          el("li", null, el("strong", { text: "J-5. " }), "Thèmes 1 et 2, rappel puis série complète."),
+          el("li", null, el("strong", { text: "J-3. " }), "Thème 3, la méthode et les réponses écrites."),
+          el("li", null, el("strong", { text: "J-2. " }), "Révision du jour, puis la série « Ne pas confondre »."),
+          el("li", null, el("strong", { text: "J-1. " }), "Révision du jour, et refaites vos erreurs.")))
+    );
+    var tiles = el("div", { class: "tiles" });
+    SETS.forEach(function (t, i) {
+      var n = t.exercices.length, a = countAcq(i);
+      var hors = i === PLUS_IDX;
+      tiles.append(el("article", { class: "tile" + (hors ? " hors" : "") },
+        el("span", { class: "num", text: t.label }),
+        el("h2", { text: t.titre }),
+        el("p", { text: t.resume }),
+        el("div", { class: "meta" },
+          el("span", { text: n + " questions" }),
+          hors ? el("span", { class: "chip warn", text: "Hors évaluation" }) : el("span", { class: "chip" + (a === n ? " ok" : ""), text: a + " / " + n + " acquises" })),
+        el("button", { class: "btn", type: "button", onclick: function () { S = { view: "rappel", set: i, slide: 0 }; render(); } }, "Commencer")));
+    });
+    app.append(tiles);
+  }
+
+  // ------------------------------------------------------------------ rappel
+  function viewRappel() {
+    var t = SETS[S.set], n = t.rappel.length, s = t.rappel[S.slide], last = S.slide === n - 1;
+    var content;
+    if (s.table) {
+      content = el("div", { class: "tablewrap" }, el("table", { class: "recap" },
+        el("thead", null, el("tr", null, s.table.head.map(function (h) { return el("th", { scope: "col", text: h }); }))),
+        el("tbody", null, s.table.rows.map(function (r) { return el("tr", null, r.map(function (c, j) { return j === 0 ? el("th", { scope: "row", text: c }) : el("td", { text: c }); })); }))));
+    } else {
+      content = el("dl", { class: "recall" }, s.items.map(function (it) { return el("div", null, el("dt", { text: it[0] }), el("dd", { text: it[1] })); }));
+    }
+    var go = function () { startSerie(refsOf(S.set), { label: t.label, titre: t.titre, set: S.set }); };
+    app.append(topbar(t.label, t.titre),
+      el("section", { class: "stage", "aria-labelledby": "slide-title" },
+        el("div", { class: "progress" }, el("div", { style: "width:" + ((S.slide + 1) / n * 100) + "%" })),
+        el("div", { class: "stage-body" },
+          el("div", { class: "step", text: "Rappel " + (S.slide + 1) + " sur " + n }),
+          el("h2", { id: "slide-title", tabindex: "-1", "data-focus": true, text: s.titre }),
+          content,
+          el("div", { class: "actions" },
+            el("button", { class: "btn ghost", type: "button", disabled: S.slide === 0, onclick: function () { S.slide--; render(); } }, "Précédent"),
+            el("span", { class: "spacer" }),
+            last ? null : el("button", { class: "linkbtn", type: "button", onclick: go }, "Passer aux exercices"),
+            last ? el("button", { class: "btn accent", type: "button", onclick: go }, "Commencer les exercices")
+                 : el("button", { class: "btn", type: "button", onclick: function () { S.slide++; render(); } }, "Suivant")))));
+  }
+
+  // ------------------------------------------------------------------ séries
+  function startSerie(refs, meta, mode) {
+    S = { view: "serie", queue: shuffle(refs), pos: 0, results: [], meta: meta, mode: mode || "full" };
+    render();
+  }
+  function startDaily() {
+    var all = [];
+    EXAM_SETS.forEach(function (_, si) { all = all.concat(refsOf(si)); });
+    var notAcq = all.filter(function (r) { return !acquired(exOf(r).id); });
+    var acq = all.filter(function (r) { return acquired(exOf(r).id); });
+    var bySeen = function (a, b) { return rec(exOf(a).id).s - rec(exOf(b).id).s; };
+    var pick = shuffle(notAcq).sort(bySeen).concat(acq.sort(bySeen)).slice(0, 10);
+    startSerie(pick, { label: "Révision du jour", titre: "10 questions choisies pour vous" }, "daily");
+  }
+
+  function optionButtons(labels, order, onPick, extraClass) {
+    var st = { selected: null, buttons: [] };
+    var box = el("div", { class: "opts" + (extraClass ? " " + extraClass : ""), role: "group" });
+    order.forEach(function (oi) {
+      var b = el("button", { class: "opt", type: "button", "aria-pressed": "false", onclick: function () {
+        st.selected = oi;
+        st.buttons.forEach(function (x) { x.btn.setAttribute("aria-pressed", x.idx === oi ? "true" : "false"); });
+        onPick();
+      } }, el("span", { class: "mark", "aria-hidden": "true" }), el("span", { text: labels[oi] }));
+      st.buttons.push({ idx: oi, btn: b });
+      box.append(b);
+    });
+    st.node = box;
+    st.mark = function (answer) {
+      st.buttons.forEach(function (x) {
+        x.btn.disabled = true;
+        if (x.idx === answer) x.btn.classList.add("is-ok");
+        else if (x.idx === st.selected) x.btn.classList.add("is-ko");
+      });
+      return st.selected === answer;
+    };
+    return st;
+  }
+
+  function widget(ex, onChange) {
+    if (ex.type === "qcm") {
+      var q = optionButtons(ex.options, shuffle(range(ex.options.length)), onChange);
+      return { node: q.node, complete: function () { return q.selected !== null; }, check: function () { return q.mark(ex.answer); } };
+    }
+    if (ex.type === "vf") {
+      var v = optionButtons(["Vrai", "Faux"], [0, 1], onChange, "vf");
+      return { node: v.node, complete: function () { return v.selected !== null; }, check: function () { return v.mark(ex.answer ? 0 : 1); } };
+    }
+    if (ex.type === "situation") {
+      var parts = ex.parts.map(function (p) { return { p: p, g: optionButtons(p.options, shuffle(range(p.options.length)), onChange) }; });
+      var box = el("div", { class: "sit" }, el("p", { class: "scenario", text: ex.scenario }),
+        parts.map(function (x) { return el("div", { class: "part" }, el("p", { text: x.p.q }), x.g.node); }));
+      return { node: box,
+        complete: function () { return parts.every(function (x) { return x.g.selected !== null; }); },
+        check: function () { var ok = true; parts.forEach(function (x) { if (!x.g.mark(x.p.answer)) ok = false; }); return ok; } };
+    }
+    if (ex.type === "assoc") {
+      var rights = shuffle(ex.pairs.map(function (p) { return p[1]; }));
+      var rows = shuffle(ex.pairs).map(function (p) {
+        var sel = el("select", { "aria-label": p[0], onchange: onChange }, el("option", { value: "", text: "Choisir…" }),
+          rights.map(function (r) { return el("option", { value: r, text: r }); }));
+        return { p: p, sel: sel, row: el("div", { class: "row" }, el("span", { class: "lbl" }, el("strong", { text: p[0] })), sel) };
+      });
+      return { node: el("div", { class: "rows" }, rows.map(function (r) { return r.row; })),
+        complete: function () { return rows.every(function (r) { return r.sel.value !== ""; }); },
+        check: function () {
+          var ok = true;
+          rows.forEach(function (r) {
+            r.sel.disabled = true;
+            var good = r.sel.value === r.p[1];
+            r.row.classList.add(good ? "is-ok" : "is-ko");
+            if (!good) { ok = false; r.row.append(el("div", { class: "fix", text: "Bonne réponse, " + r.p[1] })); }
+          });
+          return ok;
+        } };
+    }
+    if (ex.type === "classer") {
+      var items = shuffle(ex.items).map(function (it) {
+        var st = { it: it, selected: null, btns: [] };
+        var seg = el("div", { class: "seg", role: "group", "aria-label": it[0] });
+        ex.categories.forEach(function (c, ci) {
+          var b = el("button", { type: "button", "aria-pressed": "false", onclick: function () {
+            st.selected = ci;
+            st.btns.forEach(function (x, xi) { x.setAttribute("aria-pressed", xi === ci ? "true" : "false"); });
+            onChange();
+          } }, c);
+          st.btns.push(b); seg.append(b);
+        });
+        st.row = el("div", { class: "row" }, el("span", { class: "lbl", text: it[0] }), seg);
+        return st;
+      });
+      return { node: el("div", { class: "rows" }, items.map(function (s) { return s.row; })),
+        complete: function () { return items.every(function (s) { return s.selected !== null; }); },
+        check: function () {
+          var ok = true;
+          items.forEach(function (s) {
+            s.btns.forEach(function (b) { b.disabled = true; });
+            var good = s.selected === s.it[1];
+            s.row.classList.add(good ? "is-ok" : "is-ko");
+            if (!good) { ok = false; s.row.append(el("div", { class: "fix", text: "Bonne réponse, " + ex.categories[s.it[1]] })); }
+          });
+          return ok;
+        } };
+    }
+    if (ex.type === "ecrit") {
+      var ta = el("textarea", { class: "ecrit", rows: "6", "aria-label": "Votre réponse", placeholder: "Écrivez votre réponse en quelques phrases.", oninput: onChange });
+      return { node: el("div", { class: "ecritbox" }, ta, el("p", { class: "muted", text: "Pensez aux trois étapes, je nomme, j’applique, je justifie ou je propose." })),
+        complete: function () { return ta.value.trim().length >= 15; },
+        ecrit: true, ta: ta };
+    }
+    if (ex.type === "trous") {
+      var bank = shuffle(unique(ex.answers.concat(ex.bank || [])));
+      var segs = ex.texte.split("{}"), sels = [], p = el("p", { class: "gaps" });
+      segs.forEach(function (sg, i) {
+        p.append(document.createTextNode(sg));
+        if (i < segs.length - 1) {
+          var s = el("select", { "aria-label": "Mot manquant " + (i + 1), onchange: onChange }, el("option", { value: "", text: "…" }),
+            bank.map(function (b) { return el("option", { value: b, text: b }); }));
+          sels.push(s); p.append(s);
+        }
+      });
+      return { node: p,
+        complete: function () { return sels.every(function (s) { return s.value !== ""; }); },
+        check: function () { var ok = true; sels.forEach(function (s, i) { s.disabled = true; var g = s.value === ex.answers[i]; s.classList.add(g ? "is-ok" : "is-ko"); if (!g) ok = false; }); return ok; },
+        solution: function () { var out = el("p"); segs.forEach(function (sg, i) { out.append(document.createTextNode(sg)); if (i < segs.length - 1) out.append(el("strong", { text: ex.answers[i] })); }); return out; } };
+    }
+  }
+
+  function viewSerie() {
+    var len = S.queue.length, ref = S.queue[S.pos], ex = exOf(ref);
+    var fill = el("div", { style: "width:" + (S.pos / len * 100) + "%" });
+    var validate = el("button", { class: "btn", type: "button", disabled: true }, "Valider");
+    var w = widget(ex, function () { validate.disabled = !w.complete(); });
+    var fb = el("div", { "aria-live": "polite" });
+    var actions = el("div", { class: "actions" }, validate);
+    function conclude(ok) {
+      S.results[S.pos] = ok;
+      record(ex.id, ok);
+      fill.style.width = ((S.pos + 1) / len * 100) + "%";
+      var r = rec(ex.id);
+      var box = el("div", { class: "feedback " + (ok ? "ok" : "ko"), tabindex: "-1" },
+        el("strong", { text: ex.type === "ecrit" ? (ok ? "Réponse complète" : "À retravailler, refaites cette question un autre jour") : (ok ? "Bonne réponse" : "À revoir") }),
+        !ok && w.solution ? w.solution() : null,
+        el("p", { text: ex.expl }),
+        ex.src !== "enrichissement" ? el("p", { class: "mastery", text: acquired(ex.id) ? "Question acquise." : !ok ? (GOAL - r.d.length > 1 ? "Encore " + (GOAL - r.d.length) + " réussites, à des jours différents, pour acquérir cette question." : "Encore 1 réussite pour acquérir cette question.") : "Réussie " + r.d.length + " jour" + (r.d.length > 1 ? "s" : "") + " sur " + GOAL + " pour être acquise." }) : null);
+      fb.append(box);
+      var lastQ = S.pos === len - 1;
+      actions.textContent = "";
+      var next = el("button", { class: "btn" + (lastQ ? " accent" : ""), type: "button", onclick: function () { if (lastQ) finish(); else { S.pos++; render(); } } }, lastQ ? "Voir le résultat" : "Question suivante");
+      actions.append(next);
+      next.focus({ preventScroll: true });
+      box.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    }
+    validate.addEventListener("click", function () {
+      if (!w.complete()) return;
+      if (!w.ecrit) { conclude(w.check()); return; }
+      w.ta.readOnly = true;
+      actions.textContent = "";
+      var etapes = ["J’ai nommé la notion du cours", "J’ai utilisé un élément précis de la situation", "J’ai justifié avec « parce que » ou proposé quelque chose de précis"];
+      var boxes = etapes.map(function (t, i) {
+        var id = "et-" + i;
+        var cb = el("input", { type: "checkbox", id: id });
+        return { cb: cb, row: el("label", { class: "check", for: id }, cb, el("span", { text: t })) };
+      });
+      var auto = el("div", { class: "autoeval", tabindex: "-1" },
+        el("strong", { text: "Réponse modèle" }),
+        el("div", { class: "modele" }, ex.modele.map(function (l) { return el("p", { text: l }); })),
+        el("strong", { class: "auto-title", text: "Comparez avec votre réponse. Cochez seulement ce qui s’y trouve vraiment." }),
+        el("div", { class: "checks" }, boxes.map(function (b) { return b.row; })));
+      fb.append(auto);
+      var save = el("button", { class: "btn", type: "button", onclick: function () {
+        boxes.forEach(function (b) { b.cb.disabled = true; });
+        var ok = boxes.every(function (b) { return b.cb.checked; });
+        conclude(ok);
+      } }, "Enregistrer mon auto-évaluation");
+      actions.append(save);
+      auto.focus({ preventScroll: true });
+      auto.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    });
+    var setLabel = SETS[ref[0]].label;
+    app.append(
+      topbar(S.meta.label, S.meta.titre, S.meta.set !== undefined ? el("button", { class: "linkbtn", type: "button", onclick: function () { S = { view: "rappel", set: S.meta.set, slide: 0 }; render(); } }, "Revoir le rappel") : null),
+      el("section", { class: "stage", "aria-labelledby": "q-title" },
+        el("div", { class: "progress" }, fill),
+        el("div", { class: "stage-body" },
+          el("div", { class: "step" }, (S.mode === "errors" ? "Reprise des erreurs · " : "") + "Question " + (S.pos + 1) + " sur " + len, "  ",
+            el("span", { class: "type", text: TYPE_LABEL[ex.type] + (S.mode === "daily" ? " · " + setLabel : "") })),
+          el("h3", { id: "q-title", tabindex: "-1", "data-focus": true, text: ex.type === "vf" ? "« " + ex.q + " »" : ex.q }),
+          w.node, fb, actions)));
+  }
+
+  function finish() {
+    var ok = S.results.filter(Boolean).length;
+    var misses = S.queue.filter(function (_, i) { return !S.results[i]; });
+    S = { view: "resultat", ok: ok, total: S.queue.length, misses: misses, meta: S.meta, mode: S.mode, all: S.queue };
+    render();
+  }
+
+  function viewResultat() {
+    var ratio = S.ok / S.total;
+    var msg = S.ok === S.total ? "Série réussie sans erreur." : ratio >= 0.7 ? "Bonne série. Reprenez les questions manquées pour consolider." : "Relisez le rappel, puis refaites la série.";
+    var meta = S.meta, misses = S.misses, all = S.all;
+    app.append(topbar(meta.label, meta.titre),
+      el("section", { class: "stage", "aria-labelledby": "r-title" },
+        el("div", { class: "progress" }, el("div", { style: "width:100%" })),
+        el("div", { class: "stage-body" },
+          el("div", { class: "step", text: S.mode === "errors" ? "Résultat de la reprise" : "Résultat de la série" }),
+          el("h2", { id: "r-title", tabindex: "-1", "data-focus": true, text: meta.titre }),
+          el("div", { class: "score", text: S.ok + " / " + S.total }),
+          el("p", { style: "margin:0", text: msg }),
+          S.mode === "full" && meta.set !== undefined ? SuiviEC.bouton({ ex: "remediation-eval2-" + SuiviEC.slug(meta.label), titre: "Remédiation Évaluation 2 · " + meta.label + ", " + meta.titre, score: S.ok, sur: S.total }) : SuiviEC.aide("Pour envoyer votre résultat à votre enseignant, faites une série ou un thème complet. Le bouton n’apparaît pas en révision du jour ni quand vous refaites vos erreurs."),
+          misses.length ? el("div", null, el("h3", { style: "margin:0 0 6px", text: "Questions à revoir" }),
+            el("ol", { class: "misses" }, misses.map(function (r) { return el("li", { text: exOf(r).q }); }))) : null,
+          el("div", { class: "actions" },
+            misses.length ? el("button", { class: "btn accent", type: "button", onclick: function () { startSerie(misses, meta, "errors"); } }, "Refaire mes erreurs (" + misses.length + ")") : null,
+            S.mode === "daily" ? el("button", { class: "btn", type: "button", onclick: startDaily }, "Nouvelle révision du jour")
+                               : el("button", { class: "btn", type: "button", onclick: function () { startSerie(all, meta, "full"); } }, "Refaire toute la série"),
+            el("button", { class: "btn ghost", type: "button", onclick: goHome }, "Retour à l’accueil")))));
+  }
+
+  render();
+})();
+
+</script>
+
+</body></html>

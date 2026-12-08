@@ -1,0 +1,1316 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Révisions Démocratie et médias</title>
+<script id="suivi-ec">
+// ---------------------------------------------------------------- suivi des exercices (Espace cours)
+// Bouton « Envoyer mon résultat à l'enseignant » : ouvre le Google Form de l'enseignant (compte eduge), déjà rempli.
+// Rien n'est envoyé sans ce clic, puis le clic sur « Envoyer » dans le formulaire.
+(function(){
+  var FORM = {"url":"https://docs.google.com/forms/d/e/1FAIpQLSfslOOOdaTYM58H3aXUpuOAjlAvKFBimegRlKyQglnJKoMLvQ/viewform","champs":{"ex":"entry.1931998358","titre":"entry.1982676462","cours":"entry.1709187195","classe":"entry.1860396507","score":"entry.56671771","sur":"entry.641575250","points":"entry.1004497509","c":"entry.1943095132"}};
+  var COURS = "A1, Gestion du développement professionnel et personnel", CLASSE = "1re AFP";
+  function controle(ex, score, sur){ var s=String(ex)+"|"+score+"|"+sur+"|espace-cours-suivi-2026", x=0x811c9dc5; for(var i=0;i<s.length;i++){ x^=s.charCodeAt(i); x=Math.imul(x,0x01000193)>>>0; } return (x>>>0).toString(36); }
+  function enc(v){ return encodeURIComponent(String(v)).replace(/[!'()*]/g,function(c){ return "%"+c.charCodeAt(0).toString(16).toUpperCase(); }); }
+  function slug(t){ return String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40); }
+  function style(){
+    if(document.getElementById("suivi-ec-style")) return;
+    var s=document.createElement("style"); s.id="suivi-ec-style";
+    s.textContent=".suivi-ec{margin:16px 0 6px;display:grid;justify-items:center;gap:6px;text-align:center}"+
+      ".suivi-ec a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border-radius:12px;background:#E8601C;color:#fff;font:700 17px/1.2 Arial,Helvetica,sans-serif;text-decoration:none;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18);-webkit-tap-highlight-color:transparent;touch-action:manipulation}"+
+      "@media (hover:hover){.suivi-ec a:hover{background:#C4501A}}.suivi-ec a:focus-visible{outline:3px solid #1F4E78;outline-offset:3px}"+
+      ".suivi-ec p{margin:0;max-width:56ch;font-size:13px;line-height:1.45;opacity:.85}"+
+      ".suivi-ec-aide{margin:14px auto 6px;max-width:56ch;font-size:14px;line-height:1.45;text-align:center;opacity:.85}";
+    (document.head||document.documentElement).appendChild(s);
+  }
+  window.SuiviEC = {
+    slug: slug,
+    // o = { ex, titre, score, sur, points?, tu? } ; renvoie un élément à placer sous le résultat
+    bouton: function(o){
+      style();
+      var v={ ex:o.ex, titre:o.titre, cours:COURS, classe:CLASSE, score:o.score, sur:o.sur, points:o.points==null?"":o.points, c:controle(o.ex,o.score,o.sur) };
+      var q=["usp=pp_url"].concat(Object.keys(FORM.champs).map(function(k){ return FORM.champs[k]+"="+enc(v[k]); })).join("&");
+      var d=document.createElement("div"); d.className="suivi-ec";
+      var a=document.createElement("a"); a.href=FORM.url+"?"+q; a.target="_blank"; a.rel="noopener"; a.id="envoyer-resultat";
+      a.textContent="Envoyer mon résultat à l’enseignant";
+      var p=document.createElement("p");
+      p.textContent= o.tu
+        ? "Un formulaire s’ouvre, déjà rempli. Connecte-toi avec ton adresse eduge (pas ton adresse personnelle), coche « Enregistrer mon adresse e-mail », puis appuie sur « Envoyer »."
+        : "Un formulaire s’ouvre, déjà rempli. Connectez-vous avec votre adresse eduge (pas votre adresse personnelle), cochez « Enregistrer mon adresse e-mail », puis appuyez sur « Envoyer ».";
+      d.appendChild(a); d.appendChild(p); return d;
+    },
+    // phrase affichée à la place du bouton quand l'envoi n'est pas proposé
+    aide: function(texte){ style(); var p=document.createElement("p"); p.className="suivi-ec-aide"; p.textContent=texte; return p; }
+  };
+})();
+</script>
+<style>
+:root {
+  --bg: #F3F6FA;
+  --surface: #FFFFFF;
+  --ink: #14263B;
+  --muted: #526579;
+  --line: #CFDDEA;
+  --heading: #1F4E78;
+  --primary: #1F4E78;
+  --primary-ink: #FFFFFF;
+  --soft: #D6E4F0;
+  --accent: #E8601C;
+  --ok: #1D7447;
+  --ok-soft: #E3F2E9;
+  --ko: #B3261E;
+  --ko-soft: #FBE8E6;
+  --track: #D6E4F0;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0D1824;
+    --surface: #152538;
+    --ink: #E6EDF5;
+    --muted: #9DB0C4;
+    --line: #2A4059;
+    --heading: #9CC3E8;
+    --primary: #3A77AD;
+    --primary-ink: #FFFFFF;
+    --soft: #1B3149;
+    --accent: #F0793C;
+    --ok: #5CC18C;
+    --ok-soft: #16362A;
+    --ko: #F07A72;
+    --ko-soft: #3B1D1D;
+    --track: #24405C;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0D1824;
+  --surface: #152538;
+  --ink: #E6EDF5;
+  --muted: #9DB0C4;
+  --line: #2A4059;
+  --heading: #9CC3E8;
+  --primary: #3A77AD;
+  --primary-ink: #FFFFFF;
+  --soft: #1B3149;
+  --accent: #F0793C;
+  --ok: #5CC18C;
+  --ok-soft: #16362A;
+  --ko: #F07A72;
+  --ko-soft: #3B1D1D;
+  --track: #24405C;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.wrap {
+  max-width: 800px;
+  margin: 0 auto;
+  padding-inline: 16px;
+  padding-block: 28px 40px;
+}
+
+/* ---------- en-tête ---------- */
+.site-head { display: grid; gap: 4px; margin-bottom: 24px; }
+.kicker {
+  font-size: 12px;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.site-head h1 {
+  margin: 0;
+  font-size: 1.9rem;
+  line-height: 1.15;
+  color: var(--heading);
+  text-wrap: balance;
+}
+.site-head .sub { margin: 0; color: var(--muted); }
+.rule { height: 3px; width: 56px; background: var(--accent); border-radius: 2px; margin-top: 10px; }
+
+/* ---------- accueil ---------- */
+.intro { margin: 0 0 18px; max-width: 62ch; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.tile {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.tile .num {
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.tile h2 { margin: 0; font-size: 1.15rem; color: var(--heading); text-wrap: balance; }
+.tile p { margin: 0; color: var(--muted); font-size: .94rem; }
+.tile .meta {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  margin-top: auto; padding-top: 8px; font-size: .88rem; color: var(--muted);
+}
+.chip {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: .8rem;
+  font-weight: bold;
+  background: var(--soft);
+  color: var(--heading);
+  font-variant-numeric: tabular-nums;
+}
+.chip.ok { background: var(--ok-soft); color: var(--ok); }
+.tile .btn { align-self: flex-start; margin-top: 6px; }
+
+/* ---------- boutons ---------- */
+.btn {
+  font: inherit;
+  font-weight: bold;
+  font-size: .95rem;
+  border-radius: 8px;
+  padding: 10px 18px;
+  cursor: pointer;
+  border: 2px solid var(--primary);
+  background: var(--primary);
+  color: var(--primary-ink);
+}
+.btn:hover { filter: brightness(1.08); }
+.btn.ghost { background: transparent; color: var(--heading); border-color: var(--line); }
+.btn.ghost:hover { border-color: var(--heading); filter: none; }
+.btn.accent { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn:disabled { opacity: .45; cursor: not-allowed; filter: none; }
+.linkbtn {
+  font: inherit; font-size: .92rem; background: none; border: 0; padding: 4px 0;
+  color: var(--heading); text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+}
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+[tabindex="-1"]:focus { outline: none; }
+
+/* ---------- scène ---------- */
+.topbar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 8px 16px; margin-bottom: 12px;
+}
+.crumb { font-size: .9rem; color: var(--muted); }
+.crumb strong { color: var(--heading); }
+.stage {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.progress { height: 5px; background: var(--track); }
+.progress > div { height: 100%; width: 0; background: var(--accent); transition: width .25s ease; }
+.stage-body { padding: 22px 20px 20px; display: grid; gap: 16px; }
+.step { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: bold; }
+.stage h2 { margin: 0; font-size: 1.35rem; color: var(--heading); text-wrap: balance; }
+.stage h3 { margin: 0; font-size: 1.08rem; line-height: 1.4; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.actions .spacer { flex: 1 1 auto; }
+
+/* rappel */
+.recall { display: grid; gap: 12px; margin: 0; }
+.recall div { display: grid; grid-template-columns: minmax(140px, 190px) 1fr; gap: 4px 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.recall div:last-child { border-bottom: 0; padding-bottom: 0; }
+.recall dt { font-weight: bold; color: var(--heading); }
+.recall dd { margin: 0; }
+@media (max-width: 560px) { .recall div { grid-template-columns: 1fr; } }
+.tablewrap { overflow-x: auto; }
+table.recap { border-collapse: collapse; width: 100%; min-width: 520px; font-size: .93rem; }
+table.recap th, table.recap td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+table.recap thead th { background: var(--primary); color: var(--primary-ink); }
+table.recap tbody th { background: var(--soft); color: var(--heading); }
+
+/* exercices */
+.type { font-size: .82rem; color: var(--accent); font-weight: bold; }
+.scenario { background: var(--soft); border-radius: 8px; padding: 14px 16px; margin: 0; }
+.opts { display: grid; gap: 8px; }
+.opt {
+  font: inherit; text-align: left; width: 100%;
+  background: var(--surface); color: var(--ink);
+  border: 1.5px solid var(--line); border-radius: 8px;
+  padding: 11px 14px; cursor: pointer;
+  display: flex; gap: 10px; align-items: flex-start;
+}
+.opt .mark {
+  flex: 0 0 auto; width: 20px; height: 20px; margin-top: 1px;
+  border: 2px solid var(--line); border-radius: 50%;
+}
+.opt:hover:not(:disabled) { border-color: var(--heading); }
+.opt[aria-pressed="true"] { border-color: var(--primary); background: var(--soft); }
+.opt[aria-pressed="true"] .mark { border-color: var(--primary); background: var(--primary); box-shadow: inset 0 0 0 3px var(--surface); }
+.opt:disabled { cursor: default; }
+.opt.is-ok { border-color: var(--ok); background: var(--ok-soft); }
+.opt.is-ko { border-color: var(--ko); background: var(--ko-soft); }
+.vf { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.part { display: grid; gap: 8px; }
+.part + .part { margin-top: 6px; }
+.part > p { margin: 0; font-weight: bold; }
+
+.rows { display: grid; gap: 10px; }
+.row {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px;
+  padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px;
+}
+.row .lbl { flex: 1 1 220px; }
+.row.is-ok { border-color: var(--ok); background: var(--ok-soft); }
+.row.is-ko { border-color: var(--ko); background: var(--ko-soft); }
+.seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.seg button {
+  font: inherit; font-size: .88rem; cursor: pointer;
+  padding: 6px 12px; border-radius: 999px;
+  border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
+}
+.seg button[aria-pressed="true"] { border-color: var(--primary); background: var(--primary); color: var(--primary-ink); }
+.seg button:disabled { cursor: default; }
+.fix { flex: 1 1 100%; font-size: .88rem; color: var(--ko); font-weight: bold; }
+
+select {
+  font: inherit; font-size: .95rem; max-width: 100%;
+  padding: 6px 8px; border-radius: 6px;
+  border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
+}
+select.is-ok { border-color: var(--ok); background: var(--ok-soft); }
+select.is-ko { border-color: var(--ko); background: var(--ko-soft); }
+.gaps { line-height: 2.5; margin: 0; }
+.gaps select { margin-inline: 2px; }
+
+.feedback {
+  border-left: 4px solid var(--ok);
+  background: var(--ok-soft);
+  border-radius: 6px;
+  padding: 12px 14px;
+}
+.feedback.ko { border-left-color: var(--ko); background: var(--ko-soft); }
+.feedback strong { display: block; margin-bottom: 2px; }
+.feedback.ok strong { color: var(--ok); }
+.feedback.ko strong { color: var(--ko); }
+.feedback p { margin: 0; }
+
+/* résultat */
+.score { font-size: 2.6rem; font-weight: bold; color: var(--heading); font-variant-numeric: tabular-nums; line-height: 1; }
+.misses { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+
+.site-foot { margin-top: 28px; font-size: .8rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 12px; }
+
+@media (prefers-reduced-motion: reduce) { .progress > div { transition: none; } }
+@media (max-width: 480px) {
+  .site-head h1 { font-size: 1.55rem; }
+  .stage-body { padding: 18px 14px 16px; }
+  .vf { grid-template-columns: 1fr; }
+}
+
+</style>
+<div class="wrap">
+  <header class="site-head">
+    <div class="kicker">ECCG Aimée-Stitelmann · Employé·e de commerce AFP, 1re année · DCO A</div>
+    <h1>Démocratie et médias</h1>
+    <p class="sub">Révision des dossiers 1 et 2 (CA4a)</p>
+    <div class="rule"></div>
+  </header>
+  <main id="app"></main>
+  <footer class="site-foot">Révisions Démocratie et médias · Autocorrection, les résultats restent sur cet appareil et ne sont transmis que par le bouton « Envoyer mon résultat »</footer>
+</div>
+<script>
+const THEMES = [
+  {
+    id: "suisse-droit",
+    label: "Thème 1",
+    titre: "La Suisse, le droit et la Constitution",
+    resume: "Géographie et histoire, droit privé et public, hiérarchie des normes, droits et devoirs",
+    rappel: [
+      {
+        titre: "La Suisse en bref",
+        items: [
+          ["26 cantons", "La capitale est Berne."],
+          ["Quatre langues nationales", "L’allemand, le français, l’italien et le romanche."],
+          ["Cinq pays voisins", "La France, l’Allemagne, l’Autriche, l’Italie et le Liechtenstein."],
+          ["Régions linguistiques", "Le français à l’ouest, par exemple à Genève et Lausanne. L’allemand au nord et au centre, par exemple à Zurich et Bâle. L’italien au sud, au Tessin, par exemple à Lugano. Le romanche dans une partie des Grisons."],
+          ["1291", "Naissance de l’ancienne Confédération avec Uri, Schwytz et Unterwald."],
+          ["1848", "Première Constitution fédérale, la Suisse devient un État fédéral."],
+          ["Un État", "Il réunit trois critères, une population, un territoire reconnu par ses voisins et une autorité politique."],
+          ["Population et peuple", "La population regroupe tous les habitants. Le peuple regroupe les personnes qui ont le droit de voter et d’être élues."],
+        ],
+      },
+      {
+        titre: "Le droit",
+        items: [
+          ["Droit privé", "Les règles entre personnes physiques et morales, sans intervention directe de l’État. Par exemple le contrat d’apprentissage, le mariage, les successions et les contrats."],
+          ["Droit public", "Les règles sur l’organisation et le fonctionnement de l’État, et sur les rapports entre les individus et l’État."],
+          ["Hiérarchie des normes", "La Constitution, puis les lois, puis les ordonnances, puis les règlements. Un texte ne peut pas contredire un texte supérieur, et plus on descend, plus le texte est précis."],
+          ["La Constitution", "Elle traite de quatre thèmes, les droits fondamentaux, la structure fédérale, les droits politiques et l’organisation des autorités fédérales."],
+        ],
+      },
+      {
+        titre: "Droits et devoirs",
+        items: [
+          ["Art. 10", "Droit à la vie et à la liberté personnelle. La peine de mort et la torture sont interdites."],
+          ["Art. 11", "Protection particulière des enfants et des jeunes."],
+          ["Art. 12", "Droit d’obtenir de l’aide dans une situation de détresse."],
+          ["Art. 19", "Droit à un enseignement de base suffisant et gratuit."],
+          ["Droits politiques, art. 136", "Le droit de vote, d’élection, d’éligibilité, de référendum et d’initiative."],
+          ["Devoirs du citoyen", "Respecter la loi, payer ses impôts, faire son service militaire ou civil, aller à l’école et participer à la vie politique."],
+        ],
+      },
+    ],
+    exercices: [
+      {
+        type: "qcm",
+        q: "Quels sont les trois critères qu’un État doit réunir pour exister ?",
+        options: [
+          "Une population, un territoire reconnu et une autorité politique",
+          "Une armée, une monnaie et un drapeau",
+          "Un parlement, un gouvernement et une capitale",
+          "Une langue, une religion et une frontière",
+        ],
+        answer: 0,
+        expl: "Un État existe lorsqu’il a une population, un territoire reconnu par ses voisins et une autorité politique.",
+      },
+      {
+        type: "qcm",
+        q: "Quelles sont les langues nationales de la Suisse ?",
+        options: [
+          "L’allemand, le français et l’italien",
+          "L’allemand, le français, l’italien et le romanche",
+          "L’allemand, le français, l’italien et l’anglais",
+          "L’allemand, le français et le romanche",
+        ],
+        answer: 1,
+        expl: "La Suisse compte quatre langues nationales, le romanche est la quatrième.",
+      },
+      {
+        type: "qcm",
+        q: "Combien de cantons la Suisse compte-t-elle ?",
+        options: ["26", "20", "23", "30"],
+        answer: 0,
+        expl: "La Confédération est composée de 26 cantons, appelés aussi États.",
+      },
+      {
+        type: "qcm",
+        q: "Quelle est la capitale de la Suisse ?",
+        options: ["Berne", "Zurich", "Genève", "Lausanne"],
+        answer: 0,
+        expl: "Berne est la ville fédérale, où siègent le Conseil fédéral et le Parlement. Zurich est la plus grande ville du pays.",
+      },
+      {
+        type: "classer",
+        q: "Ces pays ont-ils une frontière commune avec la Suisse ?",
+        categories: ["Pays voisin", "Pas voisin"],
+        items: [
+          ["La France", 0],
+          ["Le Liechtenstein", 0],
+          ["L’Autriche", 0],
+          ["L’Italie", 0],
+          ["La Belgique", 1],
+          ["Le Luxembourg", 1],
+        ],
+        expl: "La Suisse a cinq pays voisins, la France, l’Allemagne, l’Autriche, l’Italie et le Liechtenstein.",
+      },
+      {
+        type: "classer",
+        q: "Quelle langue parle-t-on principalement dans chacune de ces villes ?",
+        categories: ["Français", "Allemand", "Italien"],
+        items: [
+          ["Genève", 0],
+          ["Lausanne", 0],
+          ["Zurich", 1],
+          ["Bâle", 1],
+          ["Lugano", 2],
+        ],
+        expl: "Le français domine à l’ouest du pays, l’allemand au nord et au centre, l’italien au sud, au Tessin.",
+      },
+      {
+        type: "trous",
+        q: "Complétez le texte avec les mots proposés.",
+        texte: "L’ancienne Confédération naît en {} avec les cantons d’Uri, de {} et d’Unterwald. En {}, la Suisse se dote d’une Constitution fédérale et devient un État {}.",
+        answers: ["1291", "Schwytz", "1848", "fédéral"],
+        bank: ["1515", "Genève", "centralisé"],
+        expl: "1291 marque la naissance de l’ancienne Confédération, 1848 la première Constitution fédérale.",
+      },
+      {
+        type: "classer",
+        q: "Ces règles relèvent-elles du droit privé ou du droit public ?",
+        categories: ["Droit privé", "Droit public"],
+        items: [
+          ["Le contrat d’apprentissage", 0],
+          ["Le mariage", 0],
+          ["Le partage d’un héritage entre enfants", 0],
+          ["L’organisation du Parlement fédéral", 1],
+          ["Les règles sur le paiement des impôts à l’État", 1],
+        ],
+        expl: "Le droit privé règle les rapports entre personnes. Le droit public règle l’organisation de l’État et ses rapports avec les individus.",
+      },
+      {
+        type: "qcm",
+        q: "Quel ordre va du texte le plus élevé au texte le plus précis ?",
+        options: [
+          "Constitution, lois, ordonnances, règlements",
+          "Lois, Constitution, règlements, ordonnances",
+          "Règlements, ordonnances, lois, Constitution",
+          "Constitution, ordonnances, lois, règlements",
+        ],
+        answer: 0,
+        expl: "La Constitution est au sommet. Les lois la précisent, les ordonnances complètent les lois et les règlements précisent les ordonnances.",
+      },
+      {
+        type: "vf",
+        q: "Une ordonnance peut contredire une loi fédérale si le Conseil fédéral le décide.",
+        answer: false,
+        expl: "Faux. Un texte ne peut jamais contredire un texte qui lui est supérieur. L’ordonnance est subordonnée à la loi.",
+      },
+      {
+        type: "assoc",
+        q: "Associez chaque droit politique à sa définition.",
+        pairs: [
+          ["Droit de vote", "Accepter, rejeter ou s’abstenir lors d’une votation"],
+          ["Droit d’élection", "Choisir librement ses représentants"],
+          ["Droit d’éligibilité", "Être candidat à un poste attribué par élection"],
+          ["Droit de référendum", "Demander une votation sur un texte voté par le Parlement"],
+          ["Droit d’initiative", "Proposer une modification de la Constitution"],
+        ],
+        expl: "Ces cinq droits figurent à l’article 136 de la Constitution.",
+      },
+      {
+        type: "vf",
+        q: "La Constitution suisse autorise la peine de mort pour les crimes les plus graves.",
+        answer: false,
+        expl: "Faux. L’article 10 garantit le droit à la vie et interdit la peine de mort.",
+      },
+      {
+        type: "assoc",
+        q: "Associez chaque devoir du citoyen à ce qu’il implique.",
+        pairs: [
+          ["Devoir fiscal", "Déclarer ses revenus et payer ses impôts"],
+          ["Devoir militaire", "Faire son service militaire ou un service civil"],
+          ["Devoir scolaire", "Suivre l’école obligatoire"],
+          ["Devoir civique", "Voter et élire ses représentants"],
+          ["Respect de la loi", "Respecter les lois et les droits d’autrui"],
+        ],
+        expl: "Ce sont les cinq devoirs présentés dans le dossier 1.",
+      },
+      {
+        type: "situation",
+        q: "Population ou peuple ?",
+        scenario: "Léa a 19 ans. Elle est de nationalité française et vit à Genève depuis trois ans, où elle travaille comme employée de commerce.",
+        parts: [
+          { q: "Léa fait-elle partie de la population de la Suisse ?", options: ["Oui", "Non"], answer: 0 },
+          { q: "Léa fait-elle partie du peuple suisse ?", options: ["Oui", "Non"], answer: 1 },
+        ],
+        expl: "Léa habite en Suisse, elle fait donc partie de la population. Sans la nationalité suisse, elle n’a pas le droit de voter ni d’être élue au niveau fédéral, elle ne fait donc pas partie du peuple.",
+      },
+    ],
+  },
+
+  {
+    id: "federalisme",
+    label: "Thème 2",
+    titre: "Le fédéralisme",
+    resume: "Confédération, cantons et communes, qui décide de quoi, Suisse et France",
+    rappel: [
+      {
+        titre: "Le fédéralisme",
+        items: [
+          ["Définition", "Le pouvoir de décider est partagé entre le pays entier et ses différentes parties. Chacun décide dans les domaines dont il est responsable."],
+          ["Trois niveaux", "La Confédération, les 26 cantons et les communes. Chaque niveau prélève ses propres impôts."],
+          ["Depuis 1848", "La Suisse est un État fédéral, appelé aussi Confédération."],
+          ["Fédéral ou centralisé", "La Suisse, l’Allemagne ou les États-Unis sont des États fédéraux. En France, pays centralisé, l’État décide pour tout le pays, par exemple de ce que les élèves apprennent."],
+        ],
+      },
+      {
+        titre: "Qui s’occupe de quoi ?",
+        items: [
+          ["Confédération", "Les relations avec l’étranger, l’armée, les routes nationales et l’énergie nucléaire."],
+          ["Cantons", "Chaque canton a son parlement, son gouvernement, ses tribunaux et sa constitution, qui ne doit pas contredire la Constitution fédérale. Les cantons s’occupent notamment des écoles, des hôpitaux, de la culture et de la police. Chaque canton fixe ses vacances scolaires."],
+          ["Communes", "L’aménagement local, le règlement des écoles, les pompiers, la voirie. Les grandes communes ont un parlement, les petites réunissent leurs citoyens en assemblée communale."],
+        ],
+      },
+    ],
+    exercices: [
+      {
+        type: "qcm",
+        q: "Quelle phrase définit le fédéralisme ?",
+        options: [
+          "Le pouvoir de décider est partagé entre le pays entier et ses différentes parties",
+          "Toutes les décisions sont prises par le gouvernement du pays",
+          "Chaque commune décide de tout, sans tenir compte du pays",
+          "Le pouvoir appartient à un seul chef élu à vie",
+        ],
+        answer: 0,
+        expl: "Dans un État fédéral, chaque niveau décide dans les domaines dont il est responsable.",
+      },
+      {
+        type: "classer",
+        q: "Quel niveau est principalement responsable de chaque domaine ?",
+        categories: ["Confédération", "Canton", "Commune"],
+        items: [
+          ["L’armée", 0],
+          ["Les relations avec l’étranger", 0],
+          ["Les hôpitaux", 1],
+          ["Les pompiers", 2],
+        ],
+        expl: "L’armée et les relations avec l’étranger relèvent de la Confédération, les hôpitaux des cantons, les pompiers des communes.",
+      },
+      {
+        type: "classer",
+        q: "J’habite à Plan-les-Ouates. Quel niveau est responsable de chaque domaine ?",
+        categories: ["Confédération", "Canton", "Commune"],
+        items: [
+          ["Les routes nationales", 0],
+          ["L’école secondaire II", 1],
+          ["Les transports publics", 1],
+          ["La police municipale", 2],
+          ["La voirie", 2],
+        ],
+        expl: "Les routes nationales sont fédérales, l’école secondaire II et les transports publics cantonaux, la police municipale et la voirie communales.",
+      },
+      {
+        type: "vf",
+        q: "Les dates des vacances scolaires sont les mêmes dans toute la Suisse, car la Confédération les fixe.",
+        answer: false,
+        expl: "Faux. Chaque canton fixe lui-même les dates de ses vacances scolaires.",
+      },
+      {
+        type: "qcm",
+        q: "Pourquoi le système scolaire n’est-il pas le même à Genève et en Valais ?",
+        options: [
+          "Parce que les cantons sont autonomes dans le domaine scolaire",
+          "Parce que la Confédération l’impose",
+          "Parce que les communes décident seules du programme",
+          "Parce que les deux cantons ne parlent pas la même langue",
+        ],
+        answer: 0,
+        expl: "Les cantons ont une grande liberté pour les écoles. Un collège genevois s’appelle ailleurs un gymnase, par exemple.",
+      },
+      {
+        type: "vf",
+        q: "Un canton peut adopter une constitution qui contredit la Constitution fédérale.",
+        answer: false,
+        expl: "Faux. Chaque canton a sa constitution, mais elle ne doit pas être contraire à la Constitution fédérale.",
+      },
+      {
+        type: "trous",
+        q: "Complétez le texte avec les mots proposés.",
+        texte: "La Suisse est un État {}. Le pouvoir est partagé entre la {}, les {} et les communes. Chaque niveau prélève ses propres {}.",
+        answers: ["fédéral", "Confédération", "cantons", "impôts"],
+        bank: ["centralisé", "régions", "amendes"],
+        expl: "Trois niveaux se partagent le pouvoir et chacun finance ses tâches par ses impôts.",
+      },
+      {
+        type: "situation",
+        q: "Fédéral ou centralisé ?",
+        scenario: "Dans ce pays, le ministère national décide de ce que tous les élèves du pays doivent apprendre. Les villes s’occupent seulement des bâtiments scolaires.",
+        parts: [
+          { q: "Comment ce pays est-il organisé ?", options: ["De façon centralisée", "De façon fédérale"], answer: 0 },
+          { q: "Quel pays du cours fonctionne ainsi ?", options: ["La France", "La Suisse"], answer: 0 },
+        ],
+        expl: "Les grandes décisions sont prises pour tout le pays, c’est le cas de la France. En Suisse, les cantons décident davantage eux-mêmes.",
+      },
+      {
+        type: "qcm",
+        q: "Lequel de ces pays est, comme la Suisse, un État fédéral ?",
+        options: ["L’Allemagne", "La France", "Le Portugal", "La Grèce"],
+        answer: 0,
+        expl: "L’Allemagne est organisée en Länder, un peu comme la Suisse en cantons.",
+      },
+      {
+        type: "qcm",
+        q: "Dans une petite commune, comment les citoyens se prononcent-ils sur les objets politiques ?",
+        options: [
+          "Ils se réunissent en assemblée communale",
+          "Ils écrivent au Conseil fédéral",
+          "Le canton décide à leur place",
+          "Ils votent au Parlement fédéral",
+        ],
+        answer: 0,
+        expl: "Les grandes communes ont un parlement. Dans les petites, les citoyens se réunissent en assemblée communale.",
+      },
+    ],
+  },
+
+  {
+    id: "pouvoirs",
+    label: "Thème 3",
+    titre: "La séparation des pouvoirs",
+    resume: "Législatif, exécutif, judiciaire, leurs objectifs et leur répartition",
+    rappel: [
+      {
+        titre: "Trois pouvoirs",
+        items: [
+          ["Pouvoir législatif", "Il élabore, modifie et adopte les lois."],
+          ["Pouvoir exécutif", "Il met en œuvre les lois et gouverne."],
+          ["Pouvoir judiciaire", "Il rend la justice en appliquant les lois."],
+          ["Pourquoi les séparer ?", "Pour empêcher qu’une seule personne ou une seule institution concentre le pouvoir. Chaque pouvoir contrôle les autres, ce qui limite les abus et protège les droits des citoyens."],
+        ],
+      },
+      {
+        titre: "Trois pouvoirs à trois niveaux",
+        table: {
+          head: ["", "Confédération", "Canton de Genève", "Commune"],
+          rows: [
+            ["Législatif", "Le Parlement, Conseil national et Conseil des États", "Le Grand Conseil, 100 députés", "Le législatif communal, règlements et budget"],
+            ["Exécutif", "Le Conseil fédéral, 7 membres", "Le Conseil d’État, 7 membres", "L’exécutif communal, souvent dirigé par le maire"],
+            ["Judiciaire", "Le Tribunal fédéral", "Les tribunaux cantonaux", "Aucun pouvoir judiciaire"],
+          ],
+        },
+      },
+    ],
+    exercices: [
+      {
+        type: "assoc",
+        q: "Associez chaque rôle au pouvoir qui l’exerce.",
+        pairs: [
+          ["Élabore, modifie et adopte les lois", "Pouvoir législatif"],
+          ["Met en œuvre les lois et gouverne", "Pouvoir exécutif"],
+          ["Rend la justice en appliquant les lois", "Pouvoir judiciaire"],
+        ],
+        expl: "Le législatif fait la loi, l’exécutif l’applique et gouverne, le judiciaire juge.",
+      },
+      {
+        type: "qcm",
+        q: "De quoi le Parlement fédéral est-il composé ?",
+        options: [
+          "Du Conseil national et du Conseil des États",
+          "Du Conseil national et du Conseil fédéral",
+          "Du Grand Conseil et du Conseil d’État",
+          "Du Conseil fédéral et du Tribunal fédéral",
+        ],
+        answer: 0,
+        expl: "Le Parlement fédéral réunit le Conseil national et le Conseil des États.",
+      },
+      {
+        type: "qcm",
+        q: "Combien de membres compte le Conseil fédéral ?",
+        options: ["7", "5", "26", "100"],
+        answer: 0,
+        expl: "Le gouvernement suisse est composé de sept conseillers fédéraux.",
+      },
+      {
+        type: "classer",
+        q: "À quel pouvoir appartient chaque autorité ?",
+        categories: ["Législatif", "Exécutif", "Judiciaire"],
+        items: [
+          ["Le Conseil national", 0],
+          ["Le Conseil fédéral", 1],
+          ["Le Tribunal fédéral", 2],
+          ["Le Grand Conseil", 0],
+          ["Le Conseil d’État", 1],
+          ["Les tribunaux cantonaux", 2],
+        ],
+        expl: "Conseil national et Grand Conseil font les lois, Conseil fédéral et Conseil d’État gouvernent, les tribunaux jugent.",
+      },
+      {
+        type: "vf",
+        q: "Au niveau communal, on retrouve les trois pouvoirs.",
+        answer: false,
+        expl: "Faux. Les communes ont un législatif et un exécutif, mais aucun pouvoir judiciaire.",
+      },
+      {
+        type: "qcm",
+        q: "Quel est le but principal de la séparation des pouvoirs ?",
+        options: [
+          "Empêcher que le pouvoir soit concentré entre les mains d’une seule personne",
+          "Accélérer l’adoption des lois",
+          "Réduire le nombre de fonctionnaires",
+          "Supprimer les élections",
+        ],
+        answer: 0,
+        expl: "Elle prévient les abus de pouvoir et permet à chaque pouvoir de contrôler les autres.",
+      },
+      {
+        type: "trous",
+        q: "Complétez le texte sur le canton de Genève.",
+        texte: "Le pouvoir législatif est exercé par le {}, composé de {} députés. Le pouvoir exécutif est exercé par le {}, composé de {} membres.",
+        answers: ["Grand Conseil", "100", "Conseil d’État", "7"],
+        bank: ["Conseil fédéral", "Conseil national", "46"],
+        expl: "À Genève, le Grand Conseil compte 100 députés et le Conseil d’État 7 membres.",
+      },
+      {
+        type: "situation",
+        q: "Un pouvoir sans contrôle",
+        scenario: "Dans un pays, le gouvernement écrit seul une nouvelle loi, la fait appliquer par la police, puis juge lui-même les personnes qui ne la respectent pas.",
+        parts: [
+          { q: "Quel principe n’est pas respecté ?", options: ["La séparation des pouvoirs", "Le fédéralisme", "Le droit privé"], answer: 0 },
+          { q: "Quel est le principal risque ?", options: ["Un abus de pouvoir", "Des impôts plus bas", "Des élections plus fréquentes"], answer: 0 },
+        ],
+        expl: "Le gouvernement exerce ici les trois pouvoirs à la fois. Plus personne ne le contrôle, ce qui ouvre la porte aux abus.",
+      },
+      {
+        type: "vf",
+        q: "En Suisse, les trois pouvoirs sont réunis entre les mains du Conseil fédéral.",
+        answer: false,
+        expl: "Faux. Le Conseil fédéral exerce seulement le pouvoir exécutif. Le Parlement fait les lois et le Tribunal fédéral rend la justice.",
+      },
+      {
+        type: "qcm",
+        q: "Que fait le pouvoir législatif communal ?",
+        options: [
+          "Il établit les règlements communaux et vote le budget de la commune",
+          "Il juge les habitants de la commune",
+          "Il fixe les lois fédérales",
+          "Il dirige l’armée",
+        ],
+        answer: 0,
+        expl: "Le législatif communal adopte les règlements de la commune et vote son budget.",
+      },
+    ],
+  },
+
+  {
+    id: "democratie",
+    label: "Thème 4",
+    titre: "Démocratie ou dictature ?",
+    resume: "Deux systèmes politiques comparés, le cas Démocratia contre Dictatoria",
+    rappel: [
+      {
+        titre: "Deux systèmes politiques",
+        items: [
+          ["Démocratie", "Des élections libres ont lieu régulièrement et plusieurs candidats peuvent s’affronter. Le peuple décide à qui revient le pouvoir."],
+          ["Parlementaire ou présidentielle", "Dans une démocratie parlementaire, le peuple élit le parlement. Dans une démocratie présidentielle, il élit aussi directement le président, comme en France."],
+          ["Dictature ou autocratie", "Il n’y a pas d’élections libres. Un groupe défini de personnes possède l’intégralité du pouvoir politique. Les dictatures et les monarchies absolues en sont des exemples."],
+        ],
+      },
+      {
+        titre: "Comparer avec cinq aspects",
+        table: {
+          head: ["Aspect", "Démocratia", "Dictatoria"],
+          rows: [
+            ["Pouvoir", "Les citoyens élisent leurs dirigeants", "Un chef unique détient tout le pouvoir"],
+            ["Prise de décision", "Débats publics, élections libres, votes populaires", "Décisions imposées sans débat"],
+            ["Droits des citoyens", "Élire, manifester, lancer une pétition", "Droits limités, opposants menacés de prison"],
+            ["Liberté des médias", "Médias libres et indépendants", "Médias contrôlés par l’État, propagande, censure"],
+            ["Vie quotidienne", "Participation libre à la vie politique", "Peur, surveillance, répression"],
+          ],
+        },
+      },
+    ],
+    exercices: [
+      {
+        type: "qcm",
+        q: "Dans une autocratie,",
+        options: [
+          "un groupe défini de personnes détient tout le pouvoir politique",
+          "des élections libres ont lieu régulièrement",
+          "le peuple élit directement le président",
+          "les médias peuvent critiquer librement le gouvernement",
+        ],
+        answer: 0,
+        expl: "Dans une autocratie, il n’y a pas d’élections libres et un groupe restreint possède l’intégralité du pouvoir.",
+      },
+      {
+        type: "vf",
+        q: "Dans une démocratie présidentielle comme la France, le peuple peut élire directement le président.",
+        answer: true,
+        expl: "Vrai. En démocratie présidentielle, le peuple élit le parlement et aussi le président.",
+      },
+      {
+        type: "classer",
+        q: "Chaque situation est-elle typique d’une démocratie ou d’une dictature ?",
+        categories: ["Démocratie", "Dictature"],
+        items: [
+          ["Les journaux peuvent critiquer le gouvernement", 0],
+          ["Les journalistes qui enquêtent sont arrêtés", 1],
+          ["Les dirigeants sont élus tous les quatre ans", 0],
+          ["Un parti unique soutient le chef depuis 25 ans", 1],
+          ["Les citoyens peuvent lancer une pétition", 0],
+          ["Les rassemblements publics sont interdits", 1],
+        ],
+        expl: "Élections libres, médias indépendants et droits des citoyens caractérisent la démocratie. Parti unique, censure et répression caractérisent la dictature.",
+      },
+      {
+        type: "situation",
+        q: "Le pays de Valmonte",
+        scenario: "À Valmonte, le président est au pouvoir depuis vingt ans. Des élections ont lieu, mais un seul candidat a le droit de se présenter. La télévision nationale ne diffuse que les discours officiels.",
+        parts: [
+          { q: "Quel est le système politique de Valmonte ?", options: ["Une dictature", "Une démocratie"], answer: 0 },
+          { q: "Quel indice montre que les élections ne sont pas libres ?", options: ["Un seul candidat peut se présenter", "Le président est âgé", "La télévision est nationale"], answer: 0 },
+        ],
+        expl: "Une élection avec un seul candidat n’est pas une élection libre. Les médias qui ne diffusent que le discours officiel sont un deuxième indice.",
+      },
+      {
+        type: "situation",
+        q: "Le pays de Nordhavn",
+        scenario: "À Nordhavn, le gouvernement veut construire une autoroute. Des habitants lancent une pétition, un journal publie une enquête critique sur le projet et la décision finale est soumise au vote de la population.",
+        parts: [
+          { q: "Quel est le système politique de Nordhavn ?", options: ["Une démocratie", "Une dictature"], answer: 0 },
+          { q: "Quel aspect le journal illustre-t-il ?", options: ["La liberté des médias", "Le pouvoir du chef", "La répression"], answer: 0 },
+        ],
+        expl: "Pétition, presse libre et vote populaire montrent que les citoyens participent aux décisions.",
+      },
+      {
+        type: "qcm",
+        q: "Dans une dictature, les médias",
+        options: [
+          "sont contrôlés par l’État et diffusent sa propagande",
+          "sont libres et indépendants",
+          "critiquent régulièrement le gouvernement",
+          "sont interdits de parler de politique dans tous les pays",
+        ],
+        answer: 0,
+        expl: "Dans Dictatoria, les journaux et la télévision ne parlent que des réussites du chef, toute critique est interdite.",
+      },
+      {
+        type: "trous",
+        q: "Complétez le texte avec les mots proposés.",
+        texte: "Dans une démocratie, des {} ont lieu régulièrement et le {} décide à qui revient le pouvoir. Dans une dictature, un groupe défini de personnes possède l’{} du pouvoir politique.",
+        answers: ["élections", "peuple", "intégralité"],
+        bank: ["armée", "moitié", "manifestations"],
+        expl: "Le mot clé de la démocratie est l’élection libre, celui de la dictature la concentration de tout le pouvoir.",
+      },
+      {
+        type: "vf",
+        q: "Une monarchie absolue est une forme d’autocratie.",
+        answer: true,
+        expl: "Vrai. Les dictatures et les monarchies absolues sont deux types d’autocraties.",
+      },
+      {
+        type: "assoc",
+        q: "Associez chaque aspect à la question qui permet de l’analyser.",
+        pairs: [
+          ["Pouvoir", "Qui détient le pouvoir ?"],
+          ["Prise de décision", "Comment les décisions sont-elles prises ?"],
+          ["Droits des citoyens", "Quels droits politiques ont les citoyens ?"],
+          ["Liberté des médias", "Les médias peuvent-ils critiquer ?"],
+          ["Vie quotidienne", "Comment les citoyens vivent-ils ?"],
+        ],
+        expl: "Ces cinq aspects servent à comparer deux pays, comme dans le cas Démocratia contre Dictatoria.",
+      },
+      {
+        type: "qcm",
+        q: "Dans quel système les trois pouvoirs sont-ils concentrés entre les mains d’une seule personne ?",
+        options: ["Une dictature", "Une démocratie parlementaire", "Une démocratie présidentielle", "Un État fédéral"],
+        answer: 0,
+        expl: "La concentration des trois pouvoirs est le signe d’une dictature. La démocratie repose sur leur séparation.",
+      },
+    ],
+  },
+];
+
+</script>
+<script>
+(function () {
+  "use strict";
+
+  var STORE_KEY = "ca4a-revision-v1";
+  function loadStore() {
+    try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch (e) { return {}; }
+  }
+  function saveStore(s) {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(s)); } catch (e) { /* stockage indisponible */ }
+  }
+  var store = loadStore();
+
+  var app = document.getElementById("app");
+
+  function el(tag, attrs) {
+    var n = document.createElement(tag);
+    if (attrs) {
+      Object.keys(attrs).forEach(function (k) {
+        var v = attrs[k];
+        if (v === null || v === undefined || v === false) return;
+        if (k === "class") n.className = v;
+        else if (k === "text") n.textContent = v;
+        else if (k.indexOf("on") === 0) n.addEventListener(k.slice(2), v);
+        else n.setAttribute(k, v === true ? "" : v);
+      });
+    }
+    for (var i = 2; i < arguments.length; i++) {
+      var c = arguments[i];
+      if (c === null || c === undefined || c === false) continue;
+      if (Array.isArray(c)) c.forEach(function (x) { if (x) n.append(x.nodeType ? x : document.createTextNode(x)); });
+      else n.append(c.nodeType ? c : document.createTextNode(c));
+    }
+    return n;
+  }
+
+  function shuffle(a) {
+    var b = a.slice();
+    for (var i = b.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = b[i]; b[i] = b[j]; b[j] = t;
+    }
+    return b;
+  }
+  function range(n) { var r = []; for (var i = 0; i < n; i++) r.push(i); return r; }
+  function unique(a) { return a.filter(function (x, i) { return a.indexOf(x) === i; }); }
+
+  var TYPE_LABEL = {
+    qcm: "Choix multiple", vf: "Vrai ou faux", assoc: "Associer",
+    classer: "Classer", trous: "Texte à trous", situation: "Situation à analyser",
+  };
+
+  var S = { view: "home" };
+
+  function render() {
+    app.textContent = "";
+    ({ home: viewHome, rappel: viewRappel, serie: viewSerie, resultat: viewResultat })[S.view]();
+    window.scrollTo(0, 0);
+    var h = app.querySelector("[data-focus]");
+    if (h) h.focus({ preventScroll: true });
+  }
+
+  function topbar(t, extra) {
+    return el("div", { class: "topbar" },
+      el("div", { class: "crumb" }, el("strong", { text: t.label }), " · " + t.titre),
+      el("div", { class: "actions" },
+        extra || null,
+        el("button", { class: "linkbtn", type: "button", onclick: function () { S = { view: "home" }; render(); } }, "Retour aux thèmes")
+      )
+    );
+  }
+
+  // ---------------------------------------------------------------- accueil
+  function viewHome() {
+    app.append(el("p", { class: "intro", tabindex: "-1", "data-focus": true },
+      "Choisissez un thème. Chaque thème commence par un court rappel du cours, puis une série d’exercices corrigés au fur et à mesure. Les séries changent d’ordre à chaque tentative."));
+
+    var tiles = el("div", { class: "tiles" });
+    THEMES.forEach(function (t, i) {
+      var rec = store[t.id];
+      var chip = rec
+        ? el("span", { class: "chip" + (rec.best === rec.total ? " ok" : "") }, "Meilleur score " + rec.best + " / " + rec.total)
+        : el("span", { class: "chip" }, "Pas encore commencé");
+      tiles.append(el("article", { class: "tile" },
+        el("span", { class: "num", text: t.label }),
+        el("h2", { text: t.titre }),
+        el("p", { text: t.resume }),
+        el("div", { class: "meta" }, el("span", { text: t.exercices.length + " exercices" }), chip),
+        el("button", {
+          class: "btn", type: "button",
+          onclick: function () { S = { view: "rappel", theme: i, slide: 0 }; render(); },
+        }, rec ? "Reprendre" : "Commencer")
+      ));
+    });
+    app.append(tiles);
+  }
+
+  // ---------------------------------------------------------------- rappel
+  function viewRappel() {
+    var t = THEMES[S.theme];
+    var n = t.rappel.length;
+    var s = t.rappel[S.slide];
+    var last = S.slide === n - 1;
+
+    var content;
+    if (s.table) {
+      var thead = el("thead", null, el("tr", null, s.table.head.map(function (h) { return el("th", { scope: "col", text: h }); })));
+      var tbody = el("tbody", null, s.table.rows.map(function (r) {
+        return el("tr", null, r.map(function (c, j) { return j === 0 ? el("th", { scope: "row", text: c }) : el("td", { text: c }); }));
+      }));
+      content = el("div", { class: "tablewrap" }, el("table", { class: "recap" }, thead, tbody));
+    } else {
+      content = el("dl", { class: "recall" }, s.items.map(function (it) {
+        return el("div", null, el("dt", { text: it[0] }), el("dd", { text: it[1] }));
+      }));
+    }
+
+    var prog = el("div", { class: "progress" }, el("div", { style: "width:" + ((S.slide + 1) / n * 100) + "%" }));
+    app.append(
+      topbar(t),
+      el("section", { class: "stage", "aria-labelledby": "slide-title" },
+        prog,
+        el("div", { class: "stage-body" },
+          el("div", { class: "step", text: "Rappel " + (S.slide + 1) + " sur " + n }),
+          el("h2", { id: "slide-title", tabindex: "-1", "data-focus": true, text: s.titre }),
+          content,
+          el("div", { class: "actions" },
+            el("button", {
+              class: "btn ghost", type: "button", disabled: S.slide === 0,
+              onclick: function () { S.slide--; render(); },
+            }, "Précédent"),
+            el("span", { class: "spacer" }),
+            last ? null : el("button", { class: "linkbtn", type: "button", onclick: function () { startSerie(S.theme); } }, "Passer aux exercices"),
+            last
+              ? el("button", { class: "btn accent", type: "button", onclick: function () { startSerie(S.theme); } }, "Commencer les exercices")
+              : el("button", { class: "btn", type: "button", onclick: function () { S.slide++; render(); } }, "Suivant")
+          )
+        )
+      )
+    );
+  }
+
+  // ---------------------------------------------------------------- série
+  function startSerie(themeIdx, onlyIdx) {
+    var t = THEMES[themeIdx];
+    S = {
+      view: "serie",
+      theme: themeIdx,
+      queue: shuffle(onlyIdx || range(t.exercices.length)),
+      pos: 0,
+      results: {},
+      mode: onlyIdx ? "errors" : "full",
+    };
+    render();
+  }
+
+  function optionButtons(labels, order, onPick, extraClass) {
+    var state = { selected: null, buttons: [] };
+    var box = el("div", { class: "opts" + (extraClass ? " " + extraClass : ""), role: "group" });
+    order.forEach(function (oi) {
+      var b = el("button", {
+        class: "opt", type: "button", "aria-pressed": "false",
+        onclick: function () {
+          state.selected = oi;
+          state.buttons.forEach(function (x) { x.btn.setAttribute("aria-pressed", x.idx === oi ? "true" : "false"); });
+          onPick();
+        },
+      }, el("span", { class: "mark", "aria-hidden": "true" }), el("span", { text: labels[oi] }));
+      state.buttons.push({ idx: oi, btn: b });
+      box.append(b);
+    });
+    state.node = box;
+    state.mark = function (answer) {
+      state.buttons.forEach(function (x) {
+        x.btn.disabled = true;
+        if (x.idx === answer) x.btn.classList.add("is-ok");
+        else if (x.idx === state.selected) x.btn.classList.add("is-ko");
+      });
+      return state.selected === answer;
+    };
+    return state;
+  }
+
+  function widget(ex, onChange) {
+    var w;
+    if (ex.type === "qcm") {
+      var q = optionButtons(ex.options, shuffle(range(ex.options.length)), onChange);
+      w = { node: q.node, complete: function () { return q.selected !== null; }, check: function () { return q.mark(ex.answer); } };
+    } else if (ex.type === "vf") {
+      var v = optionButtons(["Vrai", "Faux"], [0, 1], onChange, "vf");
+      w = { node: v.node, complete: function () { return v.selected !== null; }, check: function () { return v.mark(ex.answer ? 0 : 1); } };
+    } else if (ex.type === "situation") {
+      var parts = ex.parts.map(function (p) {
+        var ord = p.options.length > 2 ? shuffle(range(p.options.length)) : range(p.options.length);
+        return { p: p, g: optionButtons(p.options, ord, onChange) };
+      });
+      var box = el("div", null,
+        el("p", { class: "scenario", text: ex.scenario }),
+        parts.map(function (x) { return el("div", { class: "part" }, el("p", { text: x.p.q }), x.g.node); })
+      );
+      box.style.display = "grid"; box.style.gap = "14px";
+      w = {
+        node: box,
+        complete: function () { return parts.every(function (x) { return x.g.selected !== null; }); },
+        check: function () {
+          var ok = true;
+          parts.forEach(function (x) { if (!x.g.mark(x.p.answer)) ok = false; });
+          return ok;
+        },
+      };
+    } else if (ex.type === "assoc") {
+      var rights = shuffle(ex.pairs.map(function (p) { return p[1]; }));
+      var rows = shuffle(ex.pairs).map(function (p) {
+        var sel = el("select", { "aria-label": p[0], onchange: onChange },
+          el("option", { value: "", text: "Choisir…" }),
+          rights.map(function (r) { return el("option", { value: r, text: r }); })
+        );
+        var row = el("div", { class: "row" }, el("span", { class: "lbl" }, el("strong", { text: p[0] })), sel);
+        return { p: p, sel: sel, row: row };
+      });
+      w = {
+        node: el("div", { class: "rows" }, rows.map(function (r) { return r.row; })),
+        complete: function () { return rows.every(function (r) { return r.sel.value !== ""; }); },
+        check: function () {
+          var ok = true;
+          rows.forEach(function (r) {
+            r.sel.disabled = true;
+            var good = r.sel.value === r.p[1];
+            r.row.classList.add(good ? "is-ok" : "is-ko");
+            if (!good) { ok = false; r.row.append(el("div", { class: "fix", text: "Bonne réponse, " + r.p[1] })); }
+          });
+          return ok;
+        },
+      };
+    } else if (ex.type === "classer") {
+      var items = shuffle(ex.items).map(function (it) {
+        var st = { it: it, selected: null, btns: [] };
+        var seg = el("div", { class: "seg", role: "group", "aria-label": it[0] });
+        ex.categories.forEach(function (c, ci) {
+          var b = el("button", {
+            type: "button", "aria-pressed": "false",
+            onclick: function () {
+              st.selected = ci;
+              st.btns.forEach(function (x, xi) { x.setAttribute("aria-pressed", xi === ci ? "true" : "false"); });
+              onChange();
+            },
+          }, c);
+          st.btns.push(b);
+          seg.append(b);
+        });
+        st.row = el("div", { class: "row" }, el("span", { class: "lbl", text: it[0] }), seg);
+        return st;
+      });
+      w = {
+        node: el("div", { class: "rows" }, items.map(function (s) { return s.row; })),
+        complete: function () { return items.every(function (s) { return s.selected !== null; }); },
+        check: function () {
+          var ok = true;
+          items.forEach(function (s) {
+            s.btns.forEach(function (b) { b.disabled = true; });
+            var good = s.selected === s.it[1];
+            s.row.classList.add(good ? "is-ok" : "is-ko");
+            if (!good) { ok = false; s.row.append(el("div", { class: "fix", text: "Bonne réponse, " + ex.categories[s.it[1]] })); }
+          });
+          return ok;
+        },
+      };
+    } else if (ex.type === "trous") {
+      var bank = shuffle(unique(ex.answers.concat(ex.bank)));
+      var segs = ex.texte.split("{}");
+      var sels = [];
+      var p = el("p", { class: "gaps" });
+      segs.forEach(function (sg, i) {
+        p.append(document.createTextNode(sg));
+        if (i < segs.length - 1) {
+          var s = el("select", { "aria-label": "Mot manquant " + (i + 1), onchange: onChange },
+            el("option", { value: "", text: "…" }),
+            bank.map(function (b) { return el("option", { value: b, text: b }); })
+          );
+          sels.push(s);
+          p.append(s);
+        }
+      });
+      w = {
+        node: p,
+        complete: function () { return sels.every(function (s) { return s.value !== ""; }); },
+        check: function () {
+          var ok = true;
+          sels.forEach(function (s, i) {
+            s.disabled = true;
+            var good = s.value === ex.answers[i];
+            s.classList.add(good ? "is-ok" : "is-ko");
+            if (!good) ok = false;
+          });
+          return ok;
+        },
+        solution: function () {
+          var out = el("p");
+          segs.forEach(function (sg, i) {
+            out.append(document.createTextNode(sg));
+            if (i < segs.length - 1) out.append(el("strong", { text: ex.answers[i] }));
+          });
+          return out;
+        },
+      };
+    }
+    return w;
+  }
+
+  function viewSerie() {
+    var t = THEMES[S.theme];
+    var len = S.queue.length;
+    var exIdx = S.queue[S.pos];
+    var ex = t.exercices[exIdx];
+
+    var fill = el("div", { style: "width:" + (S.pos / len * 100) + "%" });
+    var validate = el("button", { class: "btn", type: "button", disabled: true }, "Valider");
+    var w = widget(ex, function () { validate.disabled = !w.complete(); });
+    var fb = el("div", { "aria-live": "polite" });
+    var actions = el("div", { class: "actions" }, validate);
+
+    validate.addEventListener("click", function () {
+      if (!w.complete()) return;
+      var ok = w.check();
+      S.results[exIdx] = ok;
+      fill.style.width = ((S.pos + 1) / len * 100) + "%";
+      var box = el("div", { class: "feedback " + (ok ? "ok" : "ko"), tabindex: "-1" },
+        el("strong", { text: ok ? "Bonne réponse" : "À revoir" }),
+        !ok && w.solution ? w.solution() : null,
+        el("p", { text: ex.expl })
+      );
+      fb.append(box);
+      var lastQ = S.pos === len - 1;
+      actions.textContent = "";
+      var next = el("button", {
+        class: "btn " + (lastQ ? "accent" : ""), type: "button",
+        onclick: function () {
+          if (lastQ) { finish(); } else { S.pos++; render(); }
+        },
+      }, lastQ ? "Voir le résultat" : "Question suivante");
+      actions.append(next);
+      next.focus({ preventScroll: true });
+      box.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    });
+
+    app.append(
+      topbar(t, el("button", { class: "linkbtn", type: "button", onclick: function () { S = { view: "rappel", theme: S.theme, slide: 0 }; render(); } }, "Revoir le rappel")),
+      el("section", { class: "stage", "aria-labelledby": "q-title" },
+        el("div", { class: "progress" }, fill),
+        el("div", { class: "stage-body" },
+          el("div", { class: "step" },
+            (S.mode === "errors" ? "Reprise des erreurs · " : "") + "Question " + (S.pos + 1) + " sur " + len,
+            "  ", el("span", { class: "type", text: TYPE_LABEL[ex.type] })
+          ),
+          el("h3", { id: "q-title", tabindex: "-1", "data-focus": true, text: ex.type === "situation" ? ex.q : (ex.type === "vf" ? "« " + ex.q + " »" : ex.q) }),
+          w.node,
+          fb,
+          actions
+        )
+      )
+    );
+  }
+
+  function finish() {
+    var t = THEMES[S.theme];
+    var ok = 0;
+    S.queue.forEach(function (i) { if (S.results[i]) ok++; });
+    var misses = S.queue.filter(function (i) { return !S.results[i]; }).sort(function (a, b) { return a - b; });
+    if (S.mode === "full") {
+      var prev = store[t.id];
+      store[t.id] = { best: Math.max(prev ? prev.best : 0, ok), total: S.queue.length, last: ok };
+      saveStore(store);
+    }
+    S = { view: "resultat", theme: S.theme, ok: ok, total: S.queue.length, misses: misses, mode: S.mode };
+    render();
+  }
+
+  // ---------------------------------------------------------------- résultat
+  function viewResultat() {
+    var t = THEMES[S.theme];
+    var ratio = S.ok / S.total;
+    var msg = S.ok === S.total
+      ? "Série réussie sans erreur."
+      : ratio >= 0.7
+        ? "Bonne série. Reprenez les questions manquées pour consolider."
+        : "Relisez le rappel, puis refaites la série.";
+    var nextTheme = S.theme < THEMES.length - 1 ? S.theme + 1 : null;
+    var themeIdx = S.theme, misses = S.misses;
+
+    app.append(
+      topbar(t),
+      el("section", { class: "stage", "aria-labelledby": "r-title" },
+        el("div", { class: "progress" }, el("div", { style: "width:100%" })),
+        el("div", { class: "stage-body" },
+          el("div", { class: "step", text: S.mode === "errors" ? "Résultat de la reprise" : "Résultat de la série" }),
+          el("h2", { id: "r-title", tabindex: "-1", "data-focus": true, text: t.titre }),
+          el("div", { class: "score", text: S.ok + " / " + S.total }),
+          el("p", { style: "margin:0", text: msg }),
+          S.mode === "full" ? SuiviEC.bouton({ ex: "afp-democratie-medias-" + t.id, titre: "Révisions Démocratie et médias · " + t.titre, score: S.ok, sur: S.total }) : SuiviEC.aide("Pour envoyer votre résultat à votre enseignant, faites une série ou un thème complet. Le bouton n’apparaît pas en révision du jour ni quand vous refaites vos erreurs."),
+          misses.length ? el("div", null,
+            el("h3", { style: "margin:0 0 6px", text: "Questions à revoir" }),
+            el("ol", { class: "misses" }, misses.map(function (i) { return el("li", { text: t.exercices[i].q }); }))
+          ) : null,
+          el("div", { class: "actions" },
+            misses.length ? el("button", { class: "btn accent", type: "button", onclick: function () { startSerie(themeIdx, misses); } }, "Refaire mes erreurs (" + misses.length + ")") : null,
+            el("button", { class: "btn", type: "button", onclick: function () { startSerie(themeIdx); } }, "Refaire toute la série"),
+            el("button", { class: "btn ghost", type: "button", onclick: function () { S = { view: "rappel", theme: themeIdx, slide: 0 }; render(); } }, "Revoir le rappel"),
+            nextTheme !== null ? el("button", { class: "btn ghost", type: "button", onclick: function () { S = { view: "rappel", theme: nextTheme, slide: 0 }; render(); } }, "Thème suivant") : null
+          )
+        )
+      )
+    );
+  }
+
+  render();
+})();
+
+</script>
+
+</body></html>

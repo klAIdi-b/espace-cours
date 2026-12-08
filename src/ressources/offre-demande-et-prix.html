@@ -1,0 +1,435 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Offre, demande et prix</title>
+<style>
+:root{
+  --bg:#F5F8FB; --surface:#FFFFFF; --ink:#16324F; --muted:#56687B; --line:#D6E4F0; --soft:#EAF1F8;
+  --navy:#1F4E78; --orange:#E8601C; --light:#D6E4F0;
+  --demand:#E8601C; --supply:#1F4E78; --good:#2E7D4F; --good-bg:#E4F3EA; --bad:#B3261E; --bad-bg:#FBE7E5;
+  --btn-ink:#FFFFFF; --grid:#E3ECF5;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0E1721; --surface:#15212E; --ink:#E4EDF6; --muted:#9FB2C6; --line:#27394C; --soft:#1B2A3A;
+    --navy:#8DB9E4; --orange:#F2854A; --light:#1E3246;
+    --demand:#F2854A; --supply:#8DB9E4; --good:#6CC596; --good-bg:#16301F; --bad:#F08B83; --bad-bg:#3A1C1A;
+    --btn-ink:#0E1721; --grid:#1F3043;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0E1721; --surface:#15212E; --ink:#E4EDF6; --muted:#9FB2C6; --line:#27394C; --soft:#1B2A3A;
+  --navy:#8DB9E4; --orange:#F2854A; --light:#1E3246;
+  --demand:#F2854A; --supply:#8DB9E4; --good:#6CC596; --good-bg:#16301F; --bad:#F08B83; --bad-bg:#3A1C1A;
+  --btn-ink:#0E1721; --grid:#1F3043;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.5}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:16px;padding-block:20px 40px}
+.kick{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.15;margin:.25em 0 .2em;color:var(--navy);text-wrap:balance}
+.sub{color:var(--muted);margin:0}
+.rule{height:3px;width:56px;background:var(--orange);margin:14px 0 18px;border-radius:2px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tab{font:inherit;font-weight:700;border:2px solid var(--line);background:var(--surface);color:var(--ink);padding:9px 16px;border-radius:999px;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:var(--btn-ink)}
+.tab:focus-visible,.btn:focus-visible,.opt:focus-visible,input:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:start}
+@media (max-width:820px){.stage{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
+.stepk{font-size:13px;font-weight:700;color:var(--orange);letter-spacing:.04em;text-transform:uppercase}
+.stept{font-size:clamp(22px,3vw,30px);line-height:1.2;margin:.3em 0 .5em;color:var(--ink);text-wrap:balance}
+.txt p{margin:0 0 .8em;max-width:62ch}
+.def{border-left:4px solid var(--navy);background:var(--soft);padding:10px 14px;border-radius:0 10px 10px 0;margin:0 0 .9em}
+.real{border-left:4px solid var(--orange);background:var(--soft);padding:10px 14px;border-radius:0 10px 10px 0;margin:0 0 .9em;font-size:15px}
+.real b{color:var(--orange)}
+.causes{display:flex;flex-wrap:wrap;gap:6px;margin:.2em 0 1em;padding:0;list-style:none}
+.causes li{border:1px solid var(--line);border-radius:999px;padding:3px 11px;font-size:14px;background:var(--surface)}
+table.pts{border-collapse:collapse;margin:0 0 1em;font-variant-numeric:tabular-nums;font-size:15px}
+table.pts th,table.pts td{border:1px solid var(--line);padding:4px 12px;text-align:center}
+table.pts th{background:var(--soft);font-weight:700}
+.q{margin-top:14px;border-top:1px dashed var(--line);padding-top:14px}
+.q h3{font-size:17px;margin:0 0 10px}
+.opts{display:grid;gap:8px}
+.opt{font:inherit;text-align:left;border:2px solid var(--line);background:var(--surface);color:var(--ink);padding:10px 14px;border-radius:10px;cursor:pointer}
+.opt:hover{border-color:var(--navy)}
+.opt.ok{border-color:var(--good);background:var(--good-bg)}
+.opt.ko{border-color:var(--bad);background:var(--bad-bg)}
+.opt.sel{border-color:var(--navy);background:var(--soft)}
+.expl{margin-top:10px;padding:10px 14px;border-radius:10px;background:var(--soft);font-size:15px}
+.chartbox{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px}
+svg.chart{width:100%;height:auto;display:block}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--muted);padding:6px 6px 0}
+.legend span::before{content:"";display:inline-block;width:18px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle;background:currentColor}
+.legend .d{color:var(--demand)} .legend .s{color:var(--supply)}
+.ctrl{display:grid;gap:10px;margin-top:12px}
+.ctrl label{font-size:14px;font-weight:700;display:flex;justify-content:space-between;gap:10px}
+.ctrl output{font-variant-numeric:tabular-nums;color:var(--orange)}
+input[type=range]{width:100%;accent-color:var(--orange)}
+.status{font-size:15px;padding:10px 12px;border-radius:10px;background:var(--soft);font-variant-numeric:tabular-nums}
+.status.ex{background:var(--bad-bg)} .status.pe{background:var(--bad-bg)} .status.eq{background:var(--good-bg)}
+.btn{font:inherit;font-weight:700;border:2px solid var(--navy);background:var(--navy);color:var(--btn-ink);padding:9px 16px;border-radius:10px;cursor:pointer}
+.btn.sec{background:transparent;color:var(--navy)}
+.btn:disabled{opacity:.4;cursor:default}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;flex-wrap:wrap}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--line);border:0;padding:0;cursor:pointer}
+.dot.on{background:var(--orange)}
+.hint{font-size:13px;color:var(--muted)}
+.synth{margin:0;padding-left:1.2em}
+.synth li{margin-bottom:.45em;max-width:64ch}
+.readout{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.readout div{background:var(--soft);border-radius:10px;padding:8px 12px}
+.readout small{display:block;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.readout b{font-size:22px;font-variant-numeric:tabular-nums}
+.event{border:2px solid var(--orange);border-radius:14px;padding:14px 16px;background:var(--surface)}
+.event .prod{font-size:13px;font-weight:700;color:var(--orange);text-transform:uppercase;letter-spacing:.05em}
+.event .ev{font-size:20px;font-weight:700;margin:.2em 0 0;text-wrap:balance}
+.grp{margin-top:14px}
+.grp h4{margin:0 0 8px;font-size:15px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.score{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-bottom:10px;font-variant-numeric:tabular-nums}
+.score b{color:var(--ink)}
+.foot{margin-top:28px;font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="wrap">
+  <div class="kick">ECCG Aimée-Stitelmann · Économie</div>
+  <h1>Offre, demande et prix</h1>
+  <p class="sub">Comment un prix se fixe sur un marché, étape par étape, puis à toi de prévoir.</p>
+  <div class="rule"></div>
+  <div class="tabs" role="tablist">
+    <button class="tab" id="tab-cours" role="tab" aria-selected="true">Le cours</button>
+    <button class="tab" id="tab-defi" role="tab" aria-selected="false">Le défi du marché</button>
+    <button class="tab" id="tab-libre" role="tab" aria-selected="false">Le laboratoire</button>
+  </div>
+  <main id="app"></main>
+  <div class="foot">Offre, demande et prix · Marché des glaces fictif, exemples réels sourcés · Aucune donnée n’est transmise</div>
+</div>
+
+<script>
+(function(){
+"use strict";
+// ---------------------------------------------------------------- modèle
+// Qd = 100 - 10P + sD ; Qs = 10P - 10 + sS ; P de 0 à 10, Q de 0 à 100
+function eq(sD, sS){ var P=(110+sD-sS)/20; return {P:P, Q:100-10*P+sD}; }
+function qd(P,sD){ return 100-10*P+sD; }
+function qs(P,sS){ return 10*P-10+sS; }
+function fr(x){ return x.toFixed(2); }
+function cent(q){ return Math.round(q*100).replace(/ | /g," "); }
+
+// ---------------------------------------------------------------- graphique
+var W=480,H=360,L=54,R=14,T=16,B=52;
+function X(q){ return L+(q/100)*(W-L-R); }
+function Y(p){ return T+(1-p/10)*(H-T-B); }
+var CS=null;
+function css(v){ if(!CS) CS=getComputedStyle(document.documentElement); return (CS.getPropertyValue("--"+v)||"").trim()||"#888"; }
+function lineD(sD){ return [X(100+sD),Y(0),X(sD),Y(10)]; }
+function lineS(sS){ return [X(-10+sS),Y(0),X(90+sS),Y(10)]; }
+function seg(c,color,w,dash){ return '<line x1="'+c[0]+'" y1="'+c[1]+'" x2="'+c[2]+'" y2="'+c[3]+'" stroke="'+color+'" stroke-width="'+w+'" stroke-linecap="round"'+(dash?' stroke-dasharray="7 7" opacity=".55"':'')+' clip-path="url(#clip)"/>'; }
+function draw(svg,o){
+  CS=getComputedStyle(document.documentElement);
+  var lab=o.labels||"glace", s="";
+  s+='<defs><clipPath id="clip"><rect x="'+L+'" y="'+T+'" width="'+(W-L-R)+'" height="'+(H-T-B)+'"/></clipPath></defs>';
+  s+='<rect x="0" y="0" width="'+W+'" height="'+H+'" fill="'+css("surface")+'"/>';
+  for(var p=0;p<=10;p+=2){ s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(p)+'" y2="'+Y(p)+'" stroke="'+css("grid")+'"/>';
+    s+='<text x="'+(L-8)+'" y="'+(Y(p)+4)+'" text-anchor="end" font-size="14" fill="'+css("muted")+'">'+p+'</text>'; }
+  for(var q=0;q<=100;q+=20){ s+='<line y1="'+T+'" y2="'+(H-B)+'" x1="'+X(q)+'" x2="'+X(q)+'" stroke="'+css("grid")+'"/>';
+    s+='<text x="'+X(q)+'" y="'+(H-B+18)+'" text-anchor="middle" font-size="14" fill="'+css("muted")+'">'+(lab==="glace"?(q*100):q)+'</text>'; }
+  s+='<line x1="'+L+'" y1="'+T+'" x2="'+L+'" y2="'+(H-B)+'" stroke="'+css("ink")+'" stroke-width="1.5"/>';
+  s+='<line x1="'+L+'" y1="'+(H-B)+'" x2="'+(W-R)+'" y2="'+(H-B)+'" stroke="'+css("ink")+'" stroke-width="1.5"/>';
+  s+='<text x="14" y="'+(T+ (H-T-B)/2)+'" transform="rotate(-90 14 '+(T+(H-T-B)/2)+')" text-anchor="middle" font-size="15" font-weight="700" fill="'+css("ink")+'">'+(lab==="glace"?"Prix d’un cornet (francs)":"Prix")+'</text>';
+  s+='<text x="'+(L+(W-L-R)/2)+'" y="'+(H-10)+'" text-anchor="middle" font-size="15" font-weight="700" fill="'+css("ink")+'">'+(lab==="glace"?"Quantité de cornets":"Quantité")+'</text>';
+  if(o.ghostD!=null) s+=seg(lineD(o.ghostD),css("demand"),3,true);
+  if(o.ghostS!=null) s+=seg(lineS(o.ghostS),css("supply"),3,true);
+  if(o.price!=null && o.showD && o.showS){
+    var a=qd(o.price,o.sD), b=qs(o.price,o.sS), lo=Math.min(a,b), hi=Math.max(a,b);
+    if(hi-lo>0.5){ s+='<rect x="'+X(Math.max(0,lo))+'" y="'+(Y(o.price)-7)+'" width="'+(X(Math.min(100,hi))-X(Math.max(0,lo)))+'" height="14" rx="4" fill="'+css("bad")+'" opacity=".25"/>'; }
+    s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(o.price)+'" y2="'+Y(o.price)+'" stroke="'+css("ink")+'" stroke-width="1.5" stroke-dasharray="4 4"/>';
+    s+='<text x="'+(W-R-4)+'" y="'+(Y(o.price)-10)+'" text-anchor="end" font-size="15" font-weight="700" fill="'+css("ink")+'">Prix affiché '+fr(o.price)+'</text>';
+  }
+  if(o.showD) s+=seg(lineD(o.sD),css("demand"),4);
+  if(o.showS) s+=seg(lineS(o.sS),css("supply"),4);
+  if(o.points){ o.points.forEach(function(pt,i){ if(i<(o.nPts==null?99:o.nPts)){
+      var c=pt.k==="d"?css("demand"):css("supply");
+      s+='<circle cx="'+X(pt.q)+'" cy="'+Y(pt.p)+'" r="6" fill="'+c+'" stroke="'+css("surface")+'" stroke-width="2"/>'; }}); }
+  if(o.showD){ var pd=Math.max(0.6,Math.min(9,(100+o.sD-78)/10)); s+='<text x="'+(X(qd(pd,o.sD))+10)+'" y="'+(Y(pd)-8)+'" text-anchor="start" font-size="16" font-weight="700" fill="'+css("demand")+'">Demande</text>'; }
+  if(o.showS){ var ps=Math.max(1,Math.min(9.4,(78+10-o.sS)/10)); s+='<text x="'+(X(qs(ps,o.sS))-10)+'" y="'+(Y(ps)+5)+'" text-anchor="end" font-size="16" font-weight="700" fill="'+css("supply")+'">Offre</text>'; }
+  if(o.showEq && o.showD && o.showS){
+    var e=eq(o.sD,o.sS);
+    s+='<line x1="'+L+'" x2="'+X(e.Q)+'" y1="'+Y(e.P)+'" y2="'+Y(e.P)+'" stroke="'+css("orange")+'" stroke-dasharray="3 4"/>';
+    s+='<line x1="'+X(e.Q)+'" x2="'+X(e.Q)+'" y1="'+Y(e.P)+'" y2="'+(H-B)+'" stroke="'+css("orange")+'" stroke-dasharray="3 4"/>';
+    s+='<circle cx="'+X(e.Q)+'" cy="'+Y(e.P)+'" r="8" fill="'+css("orange")+'" stroke="'+css("surface")+'" stroke-width="3"/>';
+    s+='<text x="'+(X(e.Q)+12)+'" y="'+(Y(e.P)+5)+'" font-size="15" font-weight="700" fill="'+css("orange")+'">Équilibre</text>';
+  }
+  if(o.empty){ s+='<text x="'+(L+(W-L-R)/2)+'" y="'+(T+(H-T-B)/2)+'" text-anchor="middle" font-size="64" font-weight="700" fill="'+css("line")+'">?</text>'; }
+  svg.innerHTML=s;
+}
+function tween(from,to,ms,cb,done){
+  var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(reduce){ cb(to); if(done) done(); return; }
+  var t0=null; function f(t){ if(!t0)t0=t; var k=Math.min(1,(t-t0)/ms); k=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2; cb(from+(to-from)*k); if(k<1) requestAnimationFrame(f); else if(done) done(); }
+  requestAnimationFrame(f);
+}
+function h(tag,attrs,html){ var e=document.createElement(tag); if(attrs) for(var k in attrs){ if(k==="class") e.className=attrs[k]; else e.setAttribute(k,attrs[k]); } if(html!=null) e.innerHTML=html; return e; }
+
+// ---------------------------------------------------------------- étapes du cours
+var PTS_D=[{p:3,q:70,k:"d"},{p:5,q:50,k:"d"},{p:7,q:30,k:"d"},{p:9,q:10,k:"d"}];
+var PTS_S=[{p:3,q:20,k:"s"},{p:5,q:40,k:"s"},{p:7,q:60,k:"s"},{p:9,q:80,k:"s"}];
+var STEPS=[
+ { k:"Pour commencer", t:"Qui fixe le prix d’un cornet de glace ?",
+   html:'<p>Un samedi de juin, une dizaine de glaciers vendent des cornets le long du lac. Des milliers de promeneurs hésitent à en acheter un.</p><p>Personne ne décide seul du prix. Pourtant, tous les glaciers finissent par vendre à peu près au même prix.</p>',
+   chart:{empty:true},
+   q:{q:"Selon toi, qui fixe le prix ?", o:["Chaque glacier, comme il le veut","L’État","La rencontre entre les acheteurs et les vendeurs","Le fabricant des cornets"], a:2,
+      e:"Sur un marché libre, le prix naît de la rencontre entre ceux qui veulent acheter et ceux qui veulent vendre. Un glacier trop cher perd ses clients au profit de ses voisins. Un glacier trop bon marché est vite dévalisé."} },
+ { k:"Étape 1", t:"Le marché, là où l’offre rencontre la demande",
+   html:'<p class="def"><b>Marché</b>, lieu réel ou virtuel où se rencontrent les acheteurs et les vendeurs d’un bien ou d’un service.</p><p><b style="color:var(--demand)">La demande</b> est la quantité que les acheteurs veulent acheter. <b style="color:var(--supply)">L’offre</b> est la quantité que les vendeurs veulent vendre.</p><p>Le marché aux puces de Plainpalais, un site de petites annonces, la bourse ou le marché du travail sont tous des marchés.</p>',
+   chart:{},
+   q:{q:"Sur le graphique du marché, que lit-on sur l’axe vertical ?", o:["Le prix","La quantité","Le temps","Le nombre de vendeurs"], a:0,
+      e:"Par convention, le prix se lit en hauteur et la quantité en largeur. Plus un point est haut, plus c’est cher. Plus il est à droite, plus il y a de cornets."} },
+ { k:"Étape 2", t:"La demande, plus c’est cher, moins on achète",
+   html:'<table class="pts"><tr><th>Prix du cornet</th><td>3.00</td><td>5.00</td><td>7.00</td><td>9.00</td></tr><tr><th>Cornets demandés</th><td>7000</td><td>5000</td><td>3000</td><td>1000</td></tr></table><p>Chaque point indique combien de cornets les promeneurs veulent acheter à ce prix. Reliés, ils forment la <b style="color:var(--demand)">courbe de demande</b>, qui descend.</p><p class="def"><b>Loi de la demande</b>, quand le prix monte, la quantité demandée baisse.</p>',
+   chart:{showD:true,points:PTS_D,anim:"ptsD"},
+   q:{q:"Le cornet passe de 4 à 7 francs. Que devient la quantité demandée ?", o:["Elle baisse","Elle monte","Elle ne change pas","Toute la courbe de demande se déplace"], a:0,
+      e:"On glisse le long de la courbe, de 6000 à 3000 cornets. Certains promeneurs renoncent ou achètent autre chose. La courbe elle-même ne bouge pas, seul le prix a changé."} },
+ { k:"Étape 3", t:"L’offre, plus c’est cher, plus on veut vendre",
+   html:'<table class="pts"><tr><th>Prix du cornet</th><td>3.00</td><td>5.00</td><td>7.00</td><td>9.00</td></tr><tr><th>Cornets offerts</th><td>2000</td><td>4000</td><td>6000</td><td>8000</td></tr></table><p>Quand le prix est élevé, vendre des glaces rapporte davantage. Les glaciers ouvrent plus longtemps, engagent un vendeur de plus, et de nouveaux stands s’installent. La <b style="color:var(--supply)">courbe d’offre</b> monte.</p><p class="def"><b>Loi de l’offre</b>, quand le prix monte, la quantité offerte augmente.</p>',
+   chart:{showS:true,points:PTS_S,anim:"ptsS"},
+   q:{q:"Pourquoi un glacier accepte-t-il de vendre davantage quand le prix monte ?", o:["Chaque cornet lui rapporte plus et couvre mieux ses coûts","Parce que les clients sont plus nombreux","Parce que la loi l’y oblige","Parce que la glace lui coûte moins cher à produire"], a:0,
+      e:"Un prix plus élevé rend la vente plus rentable. Les clients, eux, sont moins nombreux quand le prix monte, c’est la demande. Et le coût de production ne change pas avec le prix de vente."} },
+ { k:"Étape 4", t:"L’équilibre, le prix sur lequel tout le monde s’accorde",
+   html:'<p>Les deux courbes se croisent en un point. À <b>5.50 francs</b>, les promeneurs veulent acheter exactement ce que les glaciers veulent vendre, <b>4500 cornets</b>.</p><p class="def"><b>Prix d’équilibre</b>, ou prix du marché, prix auquel la quantité demandée est égale à la quantité offerte.</p>',
+   chart:{showD:true,showS:true,showEq:true,anim:"eq"},
+   q:{q:"Au prix d’équilibre, que se passe-t-il ?", o:["Tous les cornets proposés trouvent un acheteur","Il reste beaucoup de cornets invendus","Il manque des cornets, des clients repartent sans rien","Les glaciers vendent à perte"], a:0,
+      e:"À l’équilibre, il n’y a ni invendus ni clients déçus. C’est pour cela que le prix a tendance à s’y fixer."} },
+ { k:"Étape 5", t:"Prix trop haut, les invendus font baisser le prix",
+   html:'<p>Déplace le curseur du prix. À <b>8 francs</b>, les glaciers proposent 7000 cornets, mais les promeneurs n’en veulent que 2000.</p><p class="def"><b>Excédent</b>, l’offre dépasse la demande. Ici, 5000 cornets restent invendus.</p><p>Pour écouler leur glace, les glaciers baissent leurs prix, jusqu’à l’équilibre.</p>',
+   chart:{showD:true,showS:true,price:8,slider:true},
+   q:{q:"Que fait un glacier à qui il reste beaucoup de glace en fin d’après-midi ?", o:["Il baisse son prix pour vendre avant la fermeture","Il augmente son prix","Il garde son prix, les clients reviendront","Il ferme son stand pour ne pas perdre d’argent"], a:0,
+      e:"Face à un excédent, baisser le prix attire de nouveaux acheteurs. Garder un prix trop haut, c’est garder des invendus. Monter le prix ferait fuir encore plus de clients."} },
+ { k:"Étape 6", t:"Prix trop bas, la pénurie fait monter le prix",
+   html:'<p>À <b>3 francs</b>, les promeneurs veulent 7000 cornets, mais les glaciers n’en proposent que 2000.</p><p class="def"><b>Pénurie</b>, la demande dépasse l’offre. Ici, il manque 5000 cornets.</p><p>Des files se forment et les glaciers comprennent qu’ils peuvent monter leur prix.</p><p class="real"><b>Exemple réel.</b> En mars 2026, les 210 000 billets du Paléo Festival de Nyon se sont vendus en 19 minutes (RTS). À ce prix, bien plus de personnes voulaient un billet qu’il n’y avait de places.</p>',
+   chart:{showD:true,showS:true,price:3,slider:true},
+   q:{q:"Pourquoi les billets du Paléo partent-ils en quelques minutes ?", o:["À ce prix, la demande dépasse largement l’offre","L’offre de billets dépasse la demande","Le prix est exactement au niveau de l’équilibre","Le prix des billets est trop élevé"], a:0,
+      e:"C’est une pénurie. Le prix des billets ne monte pas pendant la vente, donc ce sont la rapidité et la chance qui départagent les acheteurs. Un prix trop élevé aurait au contraire laissé des billets invendus."} },
+ { k:"Étape 7", t:"Quand toute la demande se déplace",
+   html:'<p>Une canicule s’abat sur Genève. <b>À chaque prix</b>, les promeneurs veulent plus de glaces qu’avant. Toute la courbe de demande se déplace vers la droite.</p><p>Nouveau croisement, le prix passe à <b>6.50 francs</b> et la quantité à <b>5500 cornets</b>.</p><p><b>Ce qui déplace la demande</b></p><ul class="causes"><li>le revenu des acheteurs</li><li>la mode et les goûts</li><li>la météo</li><li>le prix d’un produit de remplacement</li><li>le nombre d’acheteurs</li></ul>',
+   chart:{showD:true,showS:true,showEq:true,shift:{sD:20,sS:0},replay:true},
+   q:{q:"Une semaine de pluie succède à la canicule. Que devient la demande de glaces ?", o:["Elle se déplace vers la gauche, le prix et la quantité baissent","Elle se déplace vers la droite","C’est la courbe d’offre qui se déplace","Rien ne bouge, seul le prix change"], a:0,
+      e:"La pluie ne change pas le prix, elle change l’envie d’acheter à chaque prix. Toute la demande recule vers la gauche. Le nouveau croisement est plus bas et plus à gauche."} },
+ { k:"Étape 8", t:"Quand toute l’offre se déplace",
+   html:'<p>Le prix du lait et du sucre augmente. Chaque cornet coûte plus cher à produire, les glaciers en proposent moins <b>à chaque prix</b>. L’offre se déplace vers la gauche.</p><p>Le prix monte à <b>6.50 francs</b> et la quantité vendue baisse à <b>3500 cornets</b>.</p><p class="real"><b>Exemple réel.</b> Face à des coûts du cacao sans précédent, Lindt &amp; Sprüngli a augmenté ses prix de 19 % en 2025, et ses volumes vendus ont reculé de 6,6 % (swissinfo.ch, janvier 2026).</p><ul class="causes"><li>les coûts de production</li><li>les récoltes et la météo</li><li>les progrès techniques</li><li>le nombre de vendeurs</li></ul>',
+   chart:{showD:true,showS:true,showEq:true,shift:{sD:0,sS:-20},replay:true},
+   q:{q:"Une nouvelle machine permet de produire deux fois plus de glace pour le même coût. Que se passe-t-il ?", o:["L’offre se déplace vers la droite, le prix baisse et la quantité monte","L’offre se déplace vers la gauche, le prix monte","La demande se déplace vers la droite","Le prix monte et la quantité baisse"], a:0,
+      e:"Produire devient moins cher, les glaciers proposent plus à chaque prix. L’offre avance vers la droite. Le croisement descend et glisse à droite, prix plus bas, quantité plus grande."} },
+ { k:"Étape 9", t:"Quand les deux courbes bougent en même temps",
+   html:'<p class="real"><b>Exemple réel.</b> En 2024, le prix du café a atteint son niveau le plus haut depuis des années. Au Brésil, la pire sécheresse depuis 70 ans, et au Vietnam, le typhon Yagi, ont réduit les récoltes. En même temps, la consommation de café en Chine a grimpé de près de 40 % en cinq ans (RTS, 2024).</p><p>L’offre recule et la demande progresse. Les deux effets font monter le prix. Pour la quantité, ils se contredisent.</p>',
+   chart:{showD:true,showS:true,showEq:true,shift:{sD:15,sS:-15},replay:true,labels:"gen"},
+   q:{q:"Offre en baisse et demande en hausse. Que devient le prix ?", o:["Il monte, les deux effets poussent dans le même sens","Il baisse","Il reste stable","On ne peut rien dire du prix"], a:0,
+      e:"Moins d’offre fait monter le prix, plus de demande aussi. Pour la quantité, l’un pousse vers la gauche et l’autre vers la droite. Elle peut monter, baisser ou rester stable, selon l’effet le plus fort."} },
+ { k:"À retenir", t:"Ce que tu sais maintenant",
+   html:'<ol class="synth"><li>Un marché réunit des acheteurs, la demande, et des vendeurs, l’offre.</li><li>Quand le prix monte, la quantité demandée baisse.</li><li>Quand le prix monte, la quantité offerte augmente.</li><li>Le prix d’équilibre est celui où la quantité demandée égale la quantité offerte.</li><li>Un prix trop haut crée un excédent, qui fait baisser le prix.</li><li>Un prix trop bas crée une pénurie, qui fait monter le prix.</li><li>Un changement de revenu, de mode ou de météo déplace toute la demande.</li><li>Un changement de coûts, de récolte ou de technique déplace toute l’offre.</li><li>Changer le prix fait glisser le long d’une courbe, changer autre chose déplace la courbe.</li></ol><p style="margin-top:14px"><button class="btn" id="go-defi">Passer au défi du marché</button></p>',
+   chart:{showD:true,showS:true,showEq:true} }
+];
+
+// ---------------------------------------------------------------- vue cours
+var cur=0, timers=[];
+function clearTimers(){ timers.forEach(clearTimeout); timers=[]; }
+function renderCours(){
+  clearTimers();
+  var st=STEPS[cur], app=document.getElementById("app"); app.innerHTML="";
+  var stage=h("div",{class:"stage"});
+  var left=h("div",{class:"panel"});
+  left.appendChild(h("div",{class:"stepk"},st.k));
+  left.appendChild(h("h2",{class:"stept",id:"step-title",tabindex:"-1"},st.t));
+  left.appendChild(h("div",{class:"txt"},st.html));
+  if(st.q){
+    var qb=h("div",{class:"q"}); qb.appendChild(h("h3",null,st.q.q));
+    var opts=h("div",{class:"opts"}), ex=h("div",{class:"expl"}); ex.hidden=true; ex.textContent=st.q.e;
+    st.q.o.forEach(function(t,i){ var b=h("button",{class:"opt",id:"s"+cur+"o"+i},t);
+      b.addEventListener("click",function(){ Array.prototype.forEach.call(opts.children,function(c,j){ c.classList.remove("ok","ko"); if(j===st.q.a) c.classList.add("ok"); }); if(i!==st.q.a) b.classList.add("ko"); ex.hidden=false; });
+      opts.appendChild(b); });
+    qb.appendChild(opts);
+    var rv=h("button",{class:"btn sec",style:"margin-top:10px",id:"reveal"+cur},"Révéler la réponse");
+    rv.addEventListener("click",function(){ opts.children[st.q.a].classList.add("ok"); ex.hidden=false; });
+    qb.appendChild(rv); qb.appendChild(ex); left.appendChild(qb);
+  }
+  var right=h("div",{class:"chartbox"});
+  var svg=document.createElementNS("http://www.w3.org/2000/svg","svg"); svg.setAttribute("viewBox","0 0 "+W+" "+H); svg.setAttribute("class","chart"); svg.setAttribute("role","img"); svg.setAttribute("aria-label","Graphique de l’offre et de la demande");
+  right.appendChild(svg);
+  var c=st.chart, o={sD:0,sS:0,showD:!!c.showD,showS:!!c.showS,showEq:!!c.showEq,points:c.points,empty:c.empty,labels:c.labels,price:c.price};
+  if(c.showD||c.showS){ var lg=h("div",{class:"legend"}); if(c.showD) lg.appendChild(h("span",{class:"d"},"Demande, les acheteurs")); if(c.showS) lg.appendChild(h("span",{class:"s"},"Offre, les vendeurs")); right.appendChild(lg); }
+  stage.appendChild(left); stage.appendChild(right); app.appendChild(stage);
+
+  if(c.anim==="ptsD"||c.anim==="ptsS"){
+    var key=c.anim==="ptsD"?"showD":"showS"; o[key]=false; o.nPts=0; draw(svg,o);
+    for(var i=1;i<=4;i++){ (function(n){ timers.push(setTimeout(function(){ o.nPts=n; draw(svg,o); },350*n)); })(i); }
+    timers.push(setTimeout(function(){ o[key]=true; draw(svg,o); },1900));
+  } else if(c.anim==="eq"){
+    o.showEq=false; draw(svg,o); timers.push(setTimeout(function(){ o.showEq=true; draw(svg,o); },700));
+  } else draw(svg,o);
+
+  if(c.slider){
+    var ctrl=h("div",{class:"ctrl"});
+    var lab=h("label",{for:"prix"+cur},'Prix affiché <output id="pout">'+fr(c.price)+' francs</output>');
+    var rg=h("input",{type:"range",id:"prix"+cur,min:"1",max:"10",step:"0.5",value:String(c.price)});
+    var status=h("div",{class:"status"});
+    var go=h("button",{class:"btn",id:"laisser"+cur},"Laisser agir le marché");
+    ctrl.appendChild(lab); ctrl.appendChild(rg); ctrl.appendChild(status); ctrl.appendChild(go); right.appendChild(ctrl);
+    var upd=function(p){ o.price=p; o.showEq=Math.abs(p-5.5)<0.01; draw(svg,o); lab.querySelector("output").textContent=fr(p)+" francs";
+      var d=qd(p,0), s2=qs(p,0), diff=Math.round(Math.abs(d-s2)*100);
+      if(Math.abs(d-s2)<0.3){ status.className="status eq"; status.textContent="Équilibre. "+cent(d)+" cornets demandés et offerts, ni invendus ni clients déçus."; }
+      else if(s2>d){ status.className="status ex"; status.textContent="Excédent. Offerts "+cent(s2)+", demandés "+cent(Math.max(0,d))+". "+diff.toLocaleString("fr-CH")+" cornets invendus, le prix va baisser."; }
+      else { status.className="status pe"; status.textContent="Pénurie. Demandés "+cent(d)+", offerts "+cent(Math.max(0,s2))+". Il manque "+diff.toLocaleString("fr-CH")+" cornets, le prix va monter."; } };
+    rg.addEventListener("input",function(){ upd(parseFloat(rg.value)); });
+    go.addEventListener("click",function(){ var from=o.price; tween(from,5.5,1400,function(v){ upd(v); },function(){ rg.value="5.5"; upd(5.5); }); });
+    upd(c.price);
+  }
+  if(c.shift){
+    var play=function(){ o.ghostD=c.shift.sD?0:null; o.ghostS=c.shift.sS?0:null; o.sD=0; o.sS=0; draw(svg,o);
+      timers.push(setTimeout(function(){ tween(0,1,1400,function(k){ o.sD=c.shift.sD*k; o.sS=c.shift.sS*k; draw(svg,o); }); },500)); };
+    var rb=h("button",{class:"btn sec",style:"margin-top:10px",id:"replay"+cur},"Rejouer le déplacement");
+    rb.addEventListener("click",function(){ clearTimers(); play(); }); right.appendChild(rb); play();
+  }
+  var gd=document.getElementById("go-defi"); if(gd) gd.addEventListener("click",function(){ setTab("defi"); });
+
+  var nav=h("div",{class:"nav"});
+  var prev=h("button",{class:"btn sec",id:"prev"},"Précédent"); prev.disabled=cur===0;
+  var next=h("button",{class:"btn",id:"next"},cur===STEPS.length-1?"Défi du marché":"Suivant");
+  var dots=h("div",{class:"dots"});
+  STEPS.forEach(function(s,i){ var d=h("button",{class:"dot"+(i===cur?" on":""),"aria-label":"Aller à "+s.k}); d.addEventListener("click",function(){ cur=i; renderCours(); }); dots.appendChild(d); });
+  prev.addEventListener("click",function(){ if(cur>0){cur--;renderCours();} });
+  next.addEventListener("click",function(){ if(cur<STEPS.length-1){cur++;renderCours();} else setTab("defi"); });
+  nav.appendChild(prev); nav.appendChild(dots); nav.appendChild(next);
+  app.appendChild(nav); app.appendChild(h("p",{class:"hint"},"Au projecteur, les flèches gauche et droite du clavier font défiler les étapes."));
+}
+
+// ---------------------------------------------------------------- défi
+var EVENTS=[
+ {p:"Glaces au bord du lac", e:"Une canicule est annoncée pour tout le week-end.", c:0, pr:"u", q:"u", x:"La chaleur donne envie de glaces à chaque prix. La demande se déplace vers la droite, le prix et la quantité montent."},
+ {p:"Glaces au bord du lac", e:"Le prix du lait augmente fortement.", c:3, pr:"u", q:"d", x:"Chaque cornet coûte plus cher à produire. Les glaciers en proposent moins à chaque prix, l’offre recule vers la gauche. Le prix monte, la quantité baisse."},
+ {p:"Glaces au bord du lac", e:"Trois nouveaux glaciers s’installent sur les quais.", c:2, pr:"d", q:"u", x:"Plus de vendeurs, c’est plus d’offre à chaque prix. L’offre avance vers la droite, le prix baisse et la quantité monte."},
+ {p:"Parapluies", e:"Une semaine de grand soleil est annoncée.", c:1, pr:"d", q:"d", x:"Personne n’a besoin de parapluie sous le soleil. La demande recule vers la gauche, le prix et la quantité baissent."},
+ {p:"Baskets", e:"Une star publie une vidéo où elle porte ce modèle.", c:0, pr:"u", q:"u", x:"La mode fait grimper l’envie d’acheter à chaque prix. La demande se déplace vers la droite, le prix et la quantité montent."},
+ {p:"Vélos", e:"Une nouvelle machine accélère le montage des vélos.", c:2, pr:"d", q:"u", x:"Un progrès technique fait baisser le coût de chaque vélo. L’offre avance vers la droite, le prix baisse et la quantité monte."},
+ {p:"Chocolat", e:"Le cacao coûte beaucoup plus cher qu’avant.", c:3, pr:"u", q:"d", x:"C’est ce qui s’est produit en 2025. Lindt & Sprüngli a augmenté ses prix de 19 % et ses volumes ont reculé de 6,6 % (swissinfo.ch). L’offre recule, le prix monte, la quantité baisse."},
+ {p:"Restaurants de midi", e:"Les salaires augmentent dans toute la région.", c:0, pr:"u", q:"u", x:"Avec un revenu plus élevé, on mange plus souvent au restaurant. La demande se déplace vers la droite."},
+ {p:"Fraises", e:"Des orages détruisent une partie des récoltes.", c:3, pr:"u", q:"d", x:"Moins de fraises à vendre à chaque prix. L’offre recule vers la gauche, le prix monte et la quantité baisse."},
+ {p:"Abonnements de transports publics", e:"Le prix de l’essence double.", c:0, pr:"u", q:"u", x:"La voiture devient chère, le bus et le train deviennent un bon remplacement. La demande d’abonnements se déplace vers la droite."},
+ {p:"Billets de cinéma", e:"Une plateforme de films en ligne baisse fortement son abonnement.", c:1, pr:"d", q:"d", x:"Le produit de remplacement devient plus attractif. La demande de billets de cinéma recule vers la gauche, le prix et la quantité baissent."},
+ {p:"Smartphones", e:"De nombreux nouveaux fabricants arrivent sur le marché.", c:2, pr:"d", q:"u", x:"Plus de vendeurs, plus d’offre à chaque prix. L’offre avance vers la droite, le prix baisse et la quantité monte."}
+];
+var COURBES=["La demande augmente, vers la droite","La demande diminue, vers la gauche","L’offre augmente, vers la droite","L’offre diminue, vers la gauche"];
+var SH=[{sD:20,sS:0},{sD:-20,sS:0},{sD:0,sS:20},{sD:0,sS:-20}];
+var D={order:[],i:0,pts:0,serie:0,best:0,answered:false,choice:{}};
+function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+function newGame(){ D.order=shuffle(EVENTS.map(function(_,i){return i;})).slice(0,8); D.i=0; D.pts=0; D.serie=0; D.best=0; D.answered=false; D.choice={}; }
+function renderDefi(){
+  clearTimers();
+  var app=document.getElementById("app"); app.innerHTML="";
+  if(!D.order.length) newGame();
+  if(D.i>=D.order.length){ return renderBilan(app); }
+  var ev=EVENTS[D.order[D.i]];
+  var stage=h("div",{class:"stage"}), left=h("div",{class:"panel"});
+  left.appendChild(h("div",{class:"score"},'Événement <b>'+(D.i+1)+' sur '+D.order.length+'</b> · Points <b>'+D.pts+'</b> · Série <b>'+D.serie+'</b>'));
+  var card=h("div",{class:"event"}); card.appendChild(h("div",{class:"prod"},ev.p)); card.appendChild(h("p",{class:"ev",id:"ev-title",tabindex:"-1"},ev.e)); left.appendChild(card);
+  function group(title,labels,key,cls){ var g=h("div",{class:"grp"}); g.appendChild(h("h4",null,title)); var box=h("div",{class:cls});
+    labels.forEach(function(t,i){ var b=h("button",{class:"opt",id:key+i},t); b.addEventListener("click",function(){ if(D.answered) return; D.choice[key]=i; Array.prototype.forEach.call(box.children,function(c){c.classList.remove("sel");}); b.classList.add("sel"); val.disabled=!(D.choice.c!=null&&D.choice.pr!=null&&D.choice.q!=null); }); box.appendChild(b); });
+    g.appendChild(box); left.appendChild(g); return box; }
+  var gc=group("1. Quelle courbe se déplace ?",COURBES,"c","opts");
+  var gp=group("2. Le prix d’équilibre",["monte","baisse"],"pr","row2");
+  var gq=group("3. La quantité échangée",["monte","baisse"],"q","row2");
+  var val=h("button",{class:"btn",style:"margin-top:16px",id:"valider"},"Voir ce qui se passe"); val.disabled=true; left.appendChild(val);
+  var fb=h("div",{class:"expl"}); fb.hidden=true; left.appendChild(fb);
+  var nx=h("button",{class:"btn",style:"margin-top:12px",id:"suivant"},D.i===D.order.length-1?"Voir mon bilan":"Événement suivant"); nx.hidden=true; left.appendChild(nx);
+
+  var right=h("div",{class:"chartbox"});
+  var svg=document.createElementNS("http://www.w3.org/2000/svg","svg"); svg.setAttribute("viewBox","0 0 "+W+" "+H); svg.setAttribute("class","chart"); svg.setAttribute("role","img"); svg.setAttribute("aria-label","Graphique du marché");
+  right.appendChild(svg);
+  var lg=h("div",{class:"legend"}); lg.appendChild(h("span",{class:"d"},"Demande")); lg.appendChild(h("span",{class:"s"},"Offre")); right.appendChild(lg);
+  var ro=h("div",{class:"readout"}); ro.innerHTML='<div><small>Prix</small><b id="rp">5.50</b></div><div><small>Quantité</small><b id="rq">45</b></div>'; right.appendChild(ro);
+  right.appendChild(fb); right.appendChild(nx);
+  stage.appendChild(left); stage.appendChild(right); app.appendChild(stage);
+  var o={sD:0,sS:0,showD:true,showS:true,showEq:true,labels:"gen"}; draw(svg,o);
+
+  val.addEventListener("click",function(){
+    D.answered=true; val.hidden=true;
+    var okc=D.choice.c===ev.c, okp=(D.choice.pr===0?"u":"d")===ev.pr, okq=(D.choice.q===0?"u":"d")===ev.q;
+    function mark(box,good,chosen){ Array.prototype.forEach.call(box.children,function(c,j){ c.classList.remove("sel"); if(j===good) c.classList.add("ok"); else if(j===chosen) c.classList.add("ko"); }); }
+    mark(gc,ev.c,D.choice.c); mark(gp,ev.pr==="u"?0:1,D.choice.pr); mark(gq,ev.q==="u"?0:1,D.choice.q);
+    var n=(okc?1:0)+(okp?1:0)+(okq?1:0); D.pts+=n;
+    if(n===3){ D.serie++; D.best=Math.max(D.best,D.serie); } else D.serie=0;
+    fb.hidden=false; fb.innerHTML='<b>'+(n===3?"Parfait, 3 points sur 3.":n+" point"+(n>1?"s":"")+" sur 3.")+'</b> '+ev.x;
+    var t=SH[ev.c]; o.ghostD=t.sD?0:null; o.ghostS=t.sS?0:null;
+    tween(0,1,1400,function(k){ o.sD=t.sD*k; o.sS=t.sS*k; draw(svg,o); var e=eq(o.sD,o.sS); document.getElementById("rp").textContent=fr(e.P); document.getElementById("rq").textContent=Math.round(e.Q); });
+    nx.hidden=false; if(window.innerWidth<820){ right.scrollIntoView({behavior:"smooth",block:"start"}); } else nx.focus();
+  });
+  nx.addEventListener("click",function(){ D.i++; D.answered=false; D.choice={}; renderDefi(); });
+}
+function renderBilan(app){
+  var max=D.order.length*3;
+  var p=h("div",{class:"panel"});
+  p.innerHTML='<div class="stepk">Bilan</div><h2 class="stept" id="bilan-title" tabindex="-1">'+D.pts+' points sur '+max+'</h2>'+
+   '<p>Meilleure série de réponses parfaites, <b>'+D.best+'</b>.</p>'+
+   '<p>'+(D.pts>=max*0.8?"Tu sais repérer quelle courbe bouge et dans quel sens. C’est l’essentiel.":D.pts>=max*0.5?"La base est là. Revois les étapes 7 et 8 du cours, qui distinguent un déplacement de la demande et un déplacement de l’offre.":"Reprends le cours à l’étape 7. Commence toujours par te demander si l’événement touche les acheteurs ou les vendeurs.")+'</p>'+
+   '<p class="hint">La méthode en trois questions. Qui est touché, les acheteurs ou les vendeurs ? Veulent-ils plus ou moins à chaque prix ? Où se trouve le nouveau croisement ?</p>';
+  var again=h("button",{class:"btn",id:"rejouer"},"Rejouer avec d’autres événements"); again.addEventListener("click",function(){ newGame(); renderDefi(); });
+  p.appendChild(again); app.appendChild(p);
+}
+
+// ---------------------------------------------------------------- laboratoire
+var LAB={sD:0,sS:0};
+function renderLibre(){
+  clearTimers();
+  var app=document.getElementById("app"); app.innerHTML="";
+  var stage=h("div",{class:"stage"}), left=h("div",{class:"panel"});
+  left.appendChild(h("div",{class:"stepk"},"Laboratoire"));
+  left.appendChild(h("h2",{class:"stept"},"Déplace les courbes toi-même"));
+  left.appendChild(h("div",{class:"txt"},'<p>Invente un événement, puis déplace la demande, l’offre, ou les deux. Observe où se trouve le nouveau croisement.</p><p>La ligne en pointillé garde la position de départ pour comparer.</p>'));
+  var ctrl=h("div",{class:"ctrl"});
+  ctrl.innerHTML='<label for="lab-d">Demande <output id="od">0</output></label><input type="range" id="lab-d" min="-30" max="30" step="1" value="'+LAB.sD+'">'+
+                 '<label for="lab-s">Offre <output id="os">0</output></label><input type="range" id="lab-s" min="-30" max="30" step="1" value="'+LAB.sS+'">';
+  left.appendChild(ctrl);
+  var msg=h("div",{class:"status",style:"margin-top:12px"}); left.appendChild(msg);
+  var rs=h("button",{class:"btn sec",style:"margin-top:12px",id:"reset"},"Revenir au départ"); left.appendChild(rs);
+  var right=h("div",{class:"chartbox"});
+  var svg=document.createElementNS("http://www.w3.org/2000/svg","svg"); svg.setAttribute("viewBox","0 0 "+W+" "+H); svg.setAttribute("class","chart"); svg.setAttribute("role","img"); svg.setAttribute("aria-label","Graphique du marché");
+  right.appendChild(svg);
+  var lg=h("div",{class:"legend"}); lg.appendChild(h("span",{class:"d"},"Demande")); lg.appendChild(h("span",{class:"s"},"Offre")); right.appendChild(lg);
+  var ro=h("div",{class:"readout"}); right.appendChild(ro);
+  stage.appendChild(left); stage.appendChild(right); app.appendChild(stage);
+  function sens(v){ return v>0?"vers la droite":v<0?"vers la gauche":"sans bouger"; }
+  function upd(){
+    var e=eq(LAB.sD,LAB.sS), e0=eq(0,0);
+    draw(svg,{sD:LAB.sD,sS:LAB.sS,showD:true,showS:true,showEq:true,labels:"gen",ghostD:LAB.sD?0:null,ghostS:LAB.sS?0:null});
+    document.getElementById("od").textContent=(LAB.sD>0?"+":"")+LAB.sD+", "+sens(LAB.sD);
+    document.getElementById("os").textContent=(LAB.sS>0?"+":"")+LAB.sS+", "+sens(LAB.sS);
+    function arrow(a,b){ return Math.abs(a-b)<0.05?"stable":a>b?"en hausse":"en baisse"; }
+    ro.innerHTML='<div><small>Prix</small><b>'+fr(e.P)+'</b><div class="hint">'+arrow(e.P,e0.P)+'</div></div><div><small>Quantité</small><b>'+Math.round(e.Q)+'</b><div class="hint">'+arrow(e.Q,e0.Q)+'</div></div>';
+    msg.textContent= (!LAB.sD&&!LAB.sS)?"Point de départ, prix 5.50 et quantité 45.":"Par rapport au départ, le prix est "+arrow(e.P,e0.P)+" et la quantité est "+arrow(e.Q,e0.Q)+".";
+  }
+  document.getElementById("lab-d").addEventListener("input",function(ev){ LAB.sD=parseInt(ev.target.value,10); upd(); });
+  document.getElementById("lab-s").addEventListener("input",function(ev){ LAB.sS=parseInt(ev.target.value,10); upd(); });
+  rs.addEventListener("click",function(){ LAB.sD=0; LAB.sS=0; document.getElementById("lab-d").value="0"; document.getElementById("lab-s").value="0"; upd(); });
+  upd();
+}
+
+// ---------------------------------------------------------------- onglets
+var TAB="cours";
+function setTab(t){ TAB=t; ["cours","defi","libre"].forEach(function(x){ document.getElementById("tab-"+x).setAttribute("aria-selected",x===t?"true":"false"); });
+  if(t==="cours") renderCours(); else if(t==="defi") renderDefi(); else renderLibre();
+  try{ localStorage.setItem("od-tab",t); }catch(e){} }
+document.getElementById("tab-cours").addEventListener("click",function(){ setTab("cours"); });
+document.getElementById("tab-defi").addEventListener("click",function(){ setTab("defi"); });
+document.getElementById("tab-libre").addEventListener("click",function(){ setTab("libre"); });
+document.addEventListener("keydown",function(e){
+  if(TAB!=="cours") return; var tg=e.target&&e.target.tagName; if(tg==="INPUT"||tg==="TEXTAREA"||tg==="SELECT") return;
+  if(e.key==="ArrowRight"&&cur<STEPS.length-1){ cur++; renderCours(); }
+  if(e.key==="ArrowLeft"&&cur>0){ cur--; renderCours(); }
+});
+setTab("cours");
+})();
+</script>
+
+</body></html>

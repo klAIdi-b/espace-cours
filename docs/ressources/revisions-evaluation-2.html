@@ -1,0 +1,1301 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<nav id="ec-retour" aria-label="Espace cours"><a href="../#prequalifiant-revisions">&larr; Espace cours</a></nav>
+<style>
+#ec-retour{all:initial;display:block;box-sizing:border-box;background:#1F4E78;padding:6px 16px;padding-left:max(16px,env(safe-area-inset-left,0px));font:600 15px/1.3 "Source Sans 3","Segoe UI",Roboto,system-ui,sans-serif}
+#ec-retour a{all:initial;display:inline-flex;align-items:center;min-height:32px;color:#FFFFFF;font:inherit;cursor:pointer}
+#ec-retour a:hover{text-decoration:underline}
+#ec-retour a:focus-visible{outline:2px solid #FFFFFF;outline-offset:2px;border-radius:4px}
+@media (pointer:coarse){#ec-retour a{min-height:44px}}
+@media print{#ec-retour{display:none}}
+</style>
+<script>
+(function(){
+  var nav = document.getElementById("ec-retour"), a = nav.querySelector("a");
+  /* Barre sur toute la largeur, quelle que soit la marge de la page */
+  /* Calcul après chargement des styles de la page, qui peuvent venir après la barre */
+  function ajuster(){
+    try {
+      var b = getComputedStyle(document.body), px = function(v){ return parseFloat(v) || 0; };
+      var haut = px(b.paddingTop) + px(b.marginTop), g = px(b.paddingLeft) + px(b.marginLeft), d = px(b.paddingRight) + px(b.marginRight);
+      if (g > 64 || d > 64) g = d = 0; /* page centrée par ses marges : on laisse la barre dans la colonne */
+      nav.style.margin = (-haut) + "px " + (-d) + "px " + haut + "px " + (-g) + "px";
+    } catch(x){}
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ajuster); else ajuster();
+  addEventListener("load", ajuster); addEventListener("resize", ajuster);
+  a.addEventListener("click", function(e){
+    try {
+      var r = document.referrer;
+      if (r && new URL(r).origin === location.origin && history.length > 1){ e.preventDefault(); history.back(); }
+    } catch(x){}
+  });
+})();
+</script>
+
+<title>Révisions Évaluation 2</title>
+<script id="suivi-ec">
+// ---------------------------------------------------------------- suivi des exercices (Espace cours)
+// Bouton « Envoyer mon résultat à l'enseignant » : ouvre le Google Form de l'enseignant (compte eduge), déjà rempli.
+// Rien n'est envoyé sans ce clic, puis le clic sur « Envoyer » dans le formulaire.
+(function(){
+  var FORM = {"url":"https://docs.google.com/forms/d/e/1FAIpQLSfslOOOdaTYM58H3aXUpuOAjlAvKFBimegRlKyQglnJKoMLvQ/viewform","champs":{"ex":"entry.1931998358","titre":"entry.1982676462","cours":"entry.1709187195","classe":"entry.1860396507","score":"entry.56671771","sur":"entry.641575250","points":"entry.1004497509","c":"entry.1943095132"}};
+  var COURS = "Révisions et évaluations", CLASSE = "Préqualifiant (DC)";
+  function controle(ex, score, sur){ var s=String(ex)+"|"+score+"|"+sur+"|espace-cours-suivi-2026", x=0x811c9dc5; for(var i=0;i<s.length;i++){ x^=s.charCodeAt(i); x=Math.imul(x,0x01000193)>>>0; } return (x>>>0).toString(36); }
+  function enc(v){ return encodeURIComponent(String(v)).replace(/[!'()*]/g,function(c){ return "%"+c.charCodeAt(0).toString(16).toUpperCase(); }); }
+  function slug(t){ return String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40); }
+  function style(){
+    if(document.getElementById("suivi-ec-style")) return;
+    var s=document.createElement("style"); s.id="suivi-ec-style";
+    s.textContent=".suivi-ec{margin:16px 0 6px;display:grid;justify-items:center;gap:6px;text-align:center}"+
+      ".suivi-ec a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border-radius:12px;background:#E8601C;color:#fff;font:700 17px/1.2 Arial,Helvetica,sans-serif;text-decoration:none;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18);-webkit-tap-highlight-color:transparent;touch-action:manipulation}"+
+      "@media (hover:hover){.suivi-ec a:hover{background:#C4501A}}.suivi-ec a:focus-visible{outline:3px solid #1F4E78;outline-offset:3px}"+
+      ".suivi-ec p{margin:0;max-width:56ch;font-size:13px;line-height:1.45;opacity:.85}"+
+      ".suivi-ec-aide{margin:14px auto 6px;max-width:56ch;font-size:14px;line-height:1.45;text-align:center;opacity:.85}";
+    (document.head||document.documentElement).appendChild(s);
+  }
+  window.SuiviEC = {
+    slug: slug,
+    // o = { ex, titre, score, sur, points?, tu? } ; renvoie un élément à placer sous le résultat
+    bouton: function(o){
+      style();
+      var v={ ex:o.ex, titre:o.titre, cours:COURS, classe:CLASSE, score:o.score, sur:o.sur, points:o.points==null?"":o.points, c:controle(o.ex,o.score,o.sur) };
+      var q=["usp=pp_url"].concat(Object.keys(FORM.champs).map(function(k){ return FORM.champs[k]+"="+enc(v[k]); })).join("&");
+      var d=document.createElement("div"); d.className="suivi-ec";
+      var a=document.createElement("a"); a.href=FORM.url+"?"+q; a.target="_blank"; a.rel="noopener"; a.id="envoyer-resultat";
+      a.textContent="Envoyer mon résultat à l’enseignant";
+      var p=document.createElement("p");
+      p.textContent= o.tu
+        ? "Un formulaire s’ouvre, déjà rempli. Connecte-toi avec ton adresse eduge (pas ton adresse personnelle), coche « Enregistrer mon adresse e-mail », puis appuie sur « Envoyer »."
+        : "Un formulaire s’ouvre, déjà rempli. Connectez-vous avec votre adresse eduge (pas votre adresse personnelle), cochez « Enregistrer mon adresse e-mail », puis appuyez sur « Envoyer ».";
+      d.appendChild(a); d.appendChild(p); return d;
+    },
+    // phrase affichée à la place du bouton quand l'envoi n'est pas proposé
+    aide: function(texte){ style(); var p=document.createElement("p"); p.className="suivi-ec-aide"; p.textContent=texte; return p; }
+  };
+})();
+</script>
+<style>
+:root {
+  --bg: #F3F6FA;
+  --surface: #FFFFFF;
+  --ink: #14263B;
+  --muted: #526579;
+  --line: #CFDDEA;
+  --heading: #1F4E78;
+  --primary: #1F4E78;
+  --primary-ink: #FFFFFF;
+  --soft: #D6E4F0;
+  --accent: #E8601C;
+  --ok: #1D7447;
+  --ok-soft: #E3F2E9;
+  --ko: #B3261E;
+  --ko-soft: #FBE8E6;
+  --track: #D6E4F0;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0D1824;
+    --surface: #152538;
+    --ink: #E6EDF5;
+    --muted: #9DB0C4;
+    --line: #2A4059;
+    --heading: #9CC3E8;
+    --primary: #3A77AD;
+    --primary-ink: #FFFFFF;
+    --soft: #1B3149;
+    --accent: #F0793C;
+    --ok: #5CC18C;
+    --ok-soft: #16362A;
+    --ko: #F07A72;
+    --ko-soft: #3B1D1D;
+    --track: #24405C;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0D1824;
+  --surface: #152538;
+  --ink: #E6EDF5;
+  --muted: #9DB0C4;
+  --line: #2A4059;
+  --heading: #9CC3E8;
+  --primary: #3A77AD;
+  --primary-ink: #FFFFFF;
+  --soft: #1B3149;
+  --accent: #F0793C;
+  --ok: #5CC18C;
+  --ok-soft: #16362A;
+  --ko: #F07A72;
+  --ko-soft: #3B1D1D;
+  --track: #24405C;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.wrap {
+  max-width: 800px;
+  margin: 0 auto;
+  padding-inline: 16px;
+  padding-block: 28px 40px;
+}
+
+/* ---------- en-tête ---------- */
+.site-head { display: grid; gap: 4px; margin-bottom: 24px; }
+.kicker {
+  font-size: 12px;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.site-head h1 {
+  margin: 0;
+  font-size: 1.9rem;
+  line-height: 1.15;
+  color: var(--heading);
+  text-wrap: balance;
+}
+.site-head .sub { margin: 0; color: var(--muted); }
+.rule { height: 3px; width: 56px; background: var(--accent); border-radius: 2px; margin-top: 10px; }
+
+/* ---------- accueil ---------- */
+.intro { margin: 0 0 18px; max-width: 62ch; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.tile {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.tile .num {
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.tile h2 { margin: 0; font-size: 1.15rem; color: var(--heading); text-wrap: balance; }
+.tile p { margin: 0; color: var(--muted); font-size: .94rem; }
+.tile .meta {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  margin-top: auto; padding-top: 8px; font-size: .88rem; color: var(--muted);
+}
+.chip {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: .8rem;
+  font-weight: bold;
+  background: var(--soft);
+  color: var(--heading);
+  font-variant-numeric: tabular-nums;
+}
+.chip.ok { background: var(--ok-soft); color: var(--ok); }
+.tile .btn { align-self: flex-start; margin-top: 6px; }
+
+/* ---------- boutons ---------- */
+.btn {
+  font: inherit;
+  font-weight: bold;
+  font-size: .95rem;
+  border-radius: 8px;
+  padding: 10px 18px;
+  cursor: pointer;
+  border: 2px solid var(--primary);
+  background: var(--primary);
+  color: var(--primary-ink);
+}
+.btn:hover { filter: brightness(1.08); }
+.btn.ghost { background: transparent; color: var(--heading); border-color: var(--line); }
+.btn.ghost:hover { border-color: var(--heading); filter: none; }
+.btn.accent { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn:disabled { opacity: .45; cursor: not-allowed; filter: none; }
+.linkbtn {
+  font: inherit; font-size: .92rem; background: none; border: 0; padding: 4px 0;
+  color: var(--heading); text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+}
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+[tabindex="-1"]:focus { outline: none; }
+
+/* ---------- scène ---------- */
+.topbar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 8px 16px; margin-bottom: 12px;
+}
+.crumb { font-size: .9rem; color: var(--muted); }
+.crumb strong { color: var(--heading); }
+.stage {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.progress { height: 5px; background: var(--track); }
+.progress > div { height: 100%; width: 0; background: var(--accent); transition: width .25s ease; }
+.stage-body { padding: 22px 20px 20px; display: grid; gap: 16px; }
+.step { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: bold; }
+.stage h2 { margin: 0; font-size: 1.35rem; color: var(--heading); text-wrap: balance; }
+.stage h3 { margin: 0; font-size: 1.08rem; line-height: 1.4; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.actions .spacer { flex: 1 1 auto; }
+
+/* rappel */
+.recall { display: grid; gap: 12px; margin: 0; }
+.recall div { display: grid; grid-template-columns: minmax(140px, 190px) 1fr; gap: 4px 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.recall div:last-child { border-bottom: 0; padding-bottom: 0; }
+.recall dt { font-weight: bold; color: var(--heading); }
+.recall dd { margin: 0; }
+@media (max-width: 560px) { .recall div { grid-template-columns: 1fr; } }
+.tablewrap { overflow-x: auto; }
+table.recap { border-collapse: collapse; width: 100%; min-width: 520px; font-size: .93rem; }
+table.recap th, table.recap td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+table.recap thead th { background: var(--primary); color: var(--primary-ink); }
+table.recap tbody th { background: var(--soft); color: var(--heading); }
+
+/* exercices */
+.type { font-size: .82rem; color: var(--accent); font-weight: bold; }
+.scenario { background: var(--soft); border-radius: 8px; padding: 14px 16px; margin: 0; }
+.opts { display: grid; gap: 8px; }
+.opt {
+  font: inherit; text-align: left; width: 100%;
+  background: var(--surface); color: var(--ink);
+  border: 1.5px solid var(--line); border-radius: 8px;
+  padding: 11px 14px; cursor: pointer;
+  display: flex; gap: 10px; align-items: flex-start;
+}
+.opt .mark {
+  flex: 0 0 auto; width: 20px; height: 20px; margin-top: 1px;
+  border: 2px solid var(--line); border-radius: 50%;
+}
+.opt:hover:not(:disabled) { border-color: var(--heading); }
+.opt[aria-pressed="true"] { border-color: var(--primary); background: var(--soft); }
+.opt[aria-pressed="true"] .mark { border-color: var(--primary); background: var(--primary); box-shadow: inset 0 0 0 3px var(--surface); }
+.opt:disabled { cursor: default; }
+.opt.is-ok { border-color: var(--ok); background: var(--ok-soft); }
+.opt.is-ko { border-color: var(--ko); background: var(--ko-soft); }
+.vf { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.part { display: grid; gap: 8px; }
+.part + .part { margin-top: 6px; }
+.part > p { margin: 0; font-weight: bold; }
+
+.rows { display: grid; gap: 10px; }
+.row {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px;
+  padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px;
+}
+.row .lbl { flex: 1 1 220px; }
+.row.is-ok { border-color: var(--ok); background: var(--ok-soft); }
+.row.is-ko { border-color: var(--ko); background: var(--ko-soft); }
+.seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.seg button {
+  font: inherit; font-size: .88rem; cursor: pointer;
+  padding: 6px 12px; border-radius: 999px;
+  border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
+}
+.seg button[aria-pressed="true"] { border-color: var(--primary); background: var(--primary); color: var(--primary-ink); }
+.seg button:disabled { cursor: default; }
+.fix { flex: 1 1 100%; font-size: .88rem; color: var(--ko); font-weight: bold; }
+
+select {
+  font: inherit; font-size: .95rem; max-width: 100%;
+  padding: 6px 8px; border-radius: 6px;
+  border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
+}
+select.is-ok { border-color: var(--ok); background: var(--ok-soft); }
+select.is-ko { border-color: var(--ko); background: var(--ko-soft); }
+.gaps { line-height: 2.5; margin: 0; }
+.gaps select { margin-inline: 2px; }
+
+.feedback {
+  border-left: 4px solid var(--ok);
+  background: var(--ok-soft);
+  border-radius: 6px;
+  padding: 12px 14px;
+}
+.feedback.ko { border-left-color: var(--ko); background: var(--ko-soft); }
+.feedback strong { display: block; margin-bottom: 2px; }
+.feedback.ok strong { color: var(--ok); }
+.feedback.ko strong { color: var(--ko); }
+.feedback p { margin: 0; }
+
+/* résultat */
+.score { font-size: 2.6rem; font-weight: bold; color: var(--heading); font-variant-numeric: tabular-nums; line-height: 1; }
+.misses { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+
+.site-foot { margin-top: 28px; font-size: .8rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 12px; }
+
+@media (prefers-reduced-motion: reduce) { .progress > div { transition: none; } }
+@media (max-width: 480px) {
+  .site-head h1 { font-size: 1.55rem; }
+  .stage-body { padding: 18px 14px 16px; }
+  .vf { grid-template-columns: 1fr; }
+}
+
+
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; margin-bottom: 14px; }
+.panel-row { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; justify-content: space-between; }
+.panel-title { margin: 0 0 8px; font-size: 1.05rem; color: var(--heading); }
+.big { font-size: 2rem; font-weight: bold; color: var(--heading); line-height: 1.1; font-variant-numeric: tabular-nums; }
+.muted { color: var(--muted); font-size: .92rem; }
+.bar { height: 8px; background: var(--track); border-radius: 999px; overflow: hidden; margin-top: 12px; }
+.bar > div { height: 100%; background: var(--accent); }
+.plan { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+.chip.warn { background: var(--accent); color: #fff; }
+.tile.hors { border-style: dashed; }
+.sit { display: grid; gap: 14px; }
+.mastery { margin-top: 6px !important; font-size: .88rem; color: var(--muted); }
+.tiles { margin-top: 4px; }
+</style>
+<div class="wrap">
+  <header class="site-head">
+    <div class="kicker">ECCG Aimée-Stitelmann · Préqualifiant, option C · Dynamiques commerciales</div>
+    <h1>Révisions, évaluation 2</h1>
+    <p class="sub">Secteurs d’activité, fonctions de l’entreprise, parties prenantes, clientèle visée</p>
+    <div class="rule"></div>
+  </header>
+  <main id="app"></main>
+  <footer class="site-foot">Révisions évaluation 2, Dynamiques commerciales · Autocorrection, les résultats restent sur cet appareil et ne sont transmis que par le bouton « Envoyer mon résultat »</footer>
+</div>
+<script>
+const THEMES = [
+  {
+    id: "secteurs",
+    label: "Thème 1",
+    titre: "Les secteurs d’activité",
+    resume: "Activité principale, primaire, secondaire, tertiaire, chaîne entre secteurs, cas délicats",
+    rappel: [
+      {
+        titre: "L’activité principale",
+        items: [
+          ["Activité principale", "L’activité pour laquelle une entreprise existe avant tout, celle qui occupe la plus grande part de son travail et de ses revenus."],
+          ["Secteur d’activité", "Un grand groupe qui rassemble les entreprises selon la nature de leur activité principale."],
+          ["La règle", "On classe toujours une entreprise selon son activité principale, jamais selon une activité annexe ni selon le produit qu’elle vend."],
+        ],
+      },
+      {
+        titre: "Les trois secteurs",
+        table: {
+          head: ["Secteur", "Ce qu’on y fait", "Exemples"],
+          rows: [
+            ["Primaire", "Prélever les ressources de la nature", "Exploitation agricole, pêcheur, exploitation forestière, carrière"],
+            ["Secondaire", "Transformer les ressources en produits", "Boulangerie qui fabrique son pain, fabrique de chocolat, entreprise de construction"],
+            ["Tertiaire", "Rendre des services", "Magasin, banque, salon de coiffure, garage qui répare, entreprise de transport"],
+          ],
+        },
+      },
+      {
+        titre: "Les pièges à éviter",
+        items: [
+          ["Vendre sa propre production", "Un pêcheur qui vend lui-même ses poissons reste dans le primaire, la vente est une activité annexe."],
+          ["Réparer", "Réparer une machine est un service, secteur tertiaire, même si la machine sert à l’agriculture."],
+          ["Revendre", "Un magasin qui revend du pain sans le fabriquer est dans le tertiaire. Une boulangerie qui fabrique son pain est dans le secondaire."],
+          ["Changer d’activité principale", "Si une entreprise arrête de fabriquer et se contente de revendre, elle change de secteur."],
+        ],
+      },
+    ],
+    exercices: [
+      {
+        id: "s1", src: "dossier", type: "classer",
+        q: "Dans quel secteur classez-vous chaque entreprise ?",
+        categories: ["Primaire", "Secondaire", "Tertiaire"],
+        items: [
+          ["Un éleveur qui vend lui-même ses œufs à la ferme", 0],
+          ["Un atelier qui répare des vélos électriques", 2],
+          ["Une entreprise qui fabrique des skis", 1],
+          ["Un magasin qui revend des skis de plusieurs marques", 2],
+          ["Une exploitation qui cultive des salades", 0],
+          ["Une entreprise qui fabrique des pâtes fraîches", 1],
+        ],
+        expl: "L’éleveur prélève une ressource de la nature, vendre ses œufs ne change rien. Réparer et revendre sont des services. Fabriquer des skis ou des pâtes, c’est transformer, donc le secondaire.",
+      },
+      {
+        id: "s2", src: "dossier", type: "qcm",
+        q: "Sur quoi se base-t-on pour classer une entreprise dans un secteur ?",
+        options: [
+          "Sur son activité principale",
+          "Sur le produit qu’elle vend",
+          "Sur le nombre de personnes qu’elle emploie",
+          "Sur le lieu où elle se trouve",
+        ],
+        answer: 0,
+        expl: "Le secteur dépend de l’activité principale. Le produit vendu peut tromper, un magasin et une fabrique peuvent vendre le même produit sans être dans le même secteur.",
+      },
+      {
+        id: "s3", src: "dossier", type: "situation",
+        q: "La boulangerie du quartier",
+        scenario: "Une boulangerie fabrique son pain chaque nuit dans son fournil. Le matin, elle le vend au comptoir et propose aussi du café.",
+        parts: [
+          { q: "Dans quel secteur la classez-vous ?", options: ["Secondaire", "Tertiaire", "Primaire"], answer: 0 },
+          { q: "Pourquoi ?", options: ["Son activité principale est de fabriquer le pain", "Elle vend au comptoir", "Elle propose du café"], answer: 0 },
+        ],
+        expl: "La boulangerie transforme la farine en pain, c’est son activité principale. La vente au comptoir et le café sont des activités annexes.",
+      },
+      {
+        id: "s4", src: "dossier", type: "trous",
+        q: "Complétez la chaîne du pain.",
+        texte: "L’agriculteur cultive le blé, secteur {}. Le meunier le transforme en farine, secteur {}. Une épicerie revend le pain fabriqué par le boulanger, secteur {}.",
+        answers: ["primaire", "secondaire", "tertiaire"],
+        bank: [],
+        expl: "Chaque étape de la chaîne appartient à un secteur, le primaire prélève, le secondaire transforme, le tertiaire rend un service, ici la vente.",
+      },
+      {
+        id: "s5", src: "dossier", type: "situation",
+        q: "Un atelier qui change",
+        scenario: "Un atelier genevois fabrique des sacs en cuir. Trois ans plus tard, il arrête la fabrication. Il achète des sacs à l’étranger et les revend dans sa boutique.",
+        parts: [
+          { q: "Secteur au début", options: ["Secondaire", "Tertiaire", "Primaire"], answer: 0 },
+          { q: "Secteur trois ans plus tard", options: ["Tertiaire", "Secondaire", "Primaire"], answer: 0 },
+        ],
+        expl: "Au début, l’activité principale est la fabrication. Ensuite, l’atelier ne transforme plus rien, son activité principale devient la revente, il passe au tertiaire. Le produit est le même, c’est l’activité principale qui a changé.",
+      },
+      {
+        id: "s6", src: "dossier", type: "vf",
+        q: "Une entreprise qui vend les objets qu’elle a elle-même fabriqués appartient au secteur tertiaire, puisqu’elle vend.",
+        answer: false,
+        expl: "Faux. Si son activité principale est de fabriquer, elle reste dans le secondaire. La vente de sa propre production est une activité annexe.",
+      },
+    ],
+  },
+
+  {
+    id: "fonctions",
+    label: "Thème 2",
+    titre: "Les fonctions de l’entreprise",
+    resume: "Fonction, personne et service, les sept fonctions, le processus d’une commande",
+    rappel: [
+      {
+        titre: "Trois mots que l’on confond",
+        items: [
+          ["Fonction", "Un ensemble de tâches de même nature, par exemple toutes les tâches liées à l’argent. Elle existe dans toute entreprise, même tenue par une seule personne."],
+          ["Personne", "Celle qui réalise des tâches. Dans une petite entreprise, une même personne assure plusieurs fonctions."],
+          ["Service", "Le groupe de personnes qui exerce une fonction, par exemple le service comptable. Il n’apparaît que lorsque l’entreprise est assez grande."],
+          ["La direction", "Elle fixe les objectifs, décide des investissements et coordonne toutes les fonctions."],
+        ],
+      },
+      {
+        titre: "Les fonctions",
+        table: {
+          head: ["Fonction", "Ce qu’elle fait"],
+          rows: [
+            ["Production", "Fabriquer le produit ou réaliser la prestation, contrôler la qualité"],
+            ["Vente", "Trouver les clients, conseiller, établir les devis, prendre les commandes, encaisser"],
+            ["Administration", "Gérer le courrier, les agendas, les dossiers, l’accueil"],
+            ["Finance", "Suivre les paiements, tenir la comptabilité, calculer les coûts, établir le budget"],
+            ["Ressources humaines", "Recruter, former, gérer les contrats, les salaires et les congés"],
+            ["Achat", "Choisir les fournisseurs, comparer les offres, commander"],
+            ["Logistique", "Gérer les stocks, ranger, organiser le transport et les livraisons"],
+          ],
+        },
+      },
+      {
+        titre: "Les fonctions dans un processus",
+        items: [
+          ["Processus", "Une suite d’étapes qui transforme une demande en résultat. Chaque étape est prise en charge par une fonction."],
+          ["Quand ça bloque", "Les problèmes naissent souvent entre deux fonctions qui ne se transmettent pas l’information, par exemple une vente promise sans vérifier le stock."],
+          ["Quand l’entreprise grandit", "Les fonctions restent les mêmes, mais elles sont confiées à des groupes de personnes, des services apparaissent. Chacun se spécialise, mais l’information circule moins facilement."],
+        ],
+      },
+    ],
+    exercices: [
+      {
+        id: "f1", src: "dossier", type: "classer",
+        q: "Quelle fonction réalise chaque tâche ? Lisez bien, le mot qui compte n’est pas toujours le premier.",
+        categories: ["Production", "Vente", "Administration", "Finance", "Ressources humaines", "Achat", "Logistique"],
+        items: [
+          ["Calculer combien coûte la fabrication d’un meuble", 3],
+          ["Comparer les prix de trois fournisseurs de bois", 5],
+          ["Établir un devis pour un client", 1],
+          ["Organiser les congés de l’équipe pour l’été", 4],
+          ["Ranger les planches livrées à l’abri de l’humidité", 6],
+          ["Classer les contrats de garantie des clients", 2],
+        ],
+        expl: "Calculer un coût relève de la finance, comparer des fournisseurs de l’achat, un devis de la vente, les congés des ressources humaines, le rangement du stock de la logistique, le classement de documents de l’administration.",
+      },
+      {
+        id: "f2", src: "dossier", type: "qcm",
+        q: "Quelle est la différence entre une fonction et un service ?",
+        options: [
+          "La fonction est un ensemble de tâches, le service est le groupe de personnes qui l’exerce",
+          "Le service est un ensemble de tâches, la fonction est une personne",
+          "La fonction n’existe que dans les grandes entreprises",
+          "Il n’y a aucune différence, ce sont deux mots pour la même chose",
+        ],
+        answer: 0,
+        expl: "La fonction existe dans toute entreprise. Le service est le groupe de personnes chargé d’une fonction et n’apparaît que dans une entreprise assez grande.",
+      },
+      {
+        id: "f3", src: "dossier", type: "classer",
+        q: "Fonction, personne ou service ?",
+        categories: ["Fonction", "Personne", "Service"],
+        items: [
+          ["Recruter, former et gérer les salaires", 0],
+          ["Madame Dubois, la comptable", 1],
+          ["Les cinq employés chargés des ventes", 2],
+          ["Toutes les tâches liées à l’argent de l’entreprise", 0],
+          ["Le service du personnel", 2],
+        ],
+        expl: "Une liste de tâches de même nature est une fonction. Un nom est une personne. Un groupe de personnes chargé d’une fonction est un service.",
+      },
+      {
+        id: "f4", src: "dossier", type: "vf",
+        q: "Une entreprise tenue par une seule personne n’a pas de fonction finance.",
+        answer: false,
+        expl: "Faux. Toutes les fonctions existent, même dans une très petite entreprise. C’est la même personne qui les assure, sans service.",
+      },
+      {
+        id: "f5", src: "dossier", type: "situation",
+        q: "Une commande de pizzas pour un anniversaire",
+        scenario: "Un client commande vingt pizzas par téléphone. L’équipe vérifie qu’il reste assez de pâte, puis les pizzas sont préparées, livrées et payées.",
+        parts: [
+          { q: "Le client passe commande et on lui annonce le prix", options: ["Vente", "Production", "Finance"], answer: 0 },
+          { q: "On vérifie le stock de pâte et de fromage", options: ["Logistique", "Achat", "Administration"], answer: 0 },
+          { q: "Les pizzas sont préparées et cuites", options: ["Production", "Logistique", "Vente"], answer: 0 },
+          { q: "Le paiement est enregistré dans les comptes", options: ["Finance", "Vente", "Administration"], answer: 0 },
+        ],
+        expl: "Un processus traverse plusieurs fonctions. Chaque étape a sa fonction, et toutes doivent se transmettre l’information pour que la commande arrive à temps.",
+      },
+      {
+        id: "f6", src: "dossier", type: "qcm",
+        q: "Une entreprise passe de 8 à 50 personnes. Que se passe-t-il le plus souvent ?",
+        options: [
+          "Les fonctions sont confiées à des groupes de personnes, des services apparaissent",
+          "De nouvelles fonctions apparaissent, qui n’existaient pas avant",
+          "La fonction direction disparaît, car chacun décide",
+          "Une même personne assure davantage de fonctions",
+        ],
+        answer: 0,
+        expl: "Les fonctions existaient déjà. Ce qui change, c’est leur organisation, elles sont confiées à des services. Chacun se spécialise, mais il faut veiller à ce que l’information circule entre les services.",
+      },
+    ],
+  },
+
+  {
+    id: "parties",
+    label: "Thème 3",
+    titre: "Les parties prenantes",
+    resume: "Définition, internes et externes, ce qu’elles apportent et attendent, attentes opposées",
+    rappel: [
+      {
+        titre: "Qui sont les parties prenantes ?",
+        items: [
+          ["Partie prenante", "Toute personne ou tout groupe qui a un intérêt dans l’entreprise, ou qui est concerné par son activité."],
+          ["Interne", "Elle fait partie de l’entreprise et y travaille, la direction et les propriétaires, les employés, les apprentis."],
+          ["Externe", "Elle est à l’extérieur, mais en lien avec l’entreprise, les clients, les fournisseurs, les banques, l’État, les concurrents, les syndicats."],
+          ["La question à se poser", "Cette personne fait-elle partie de l’entreprise et y travaille-t-elle ? Si oui, elle est interne. Sinon, elle est externe."],
+        ],
+      },
+      {
+        titre: "Ce qu’elles apportent, ce qu’elles attendent",
+        table: {
+          head: ["Partie prenante", "Ce qu’elle apporte", "Ce qu’elle attend"],
+          rows: [
+            ["Client", "De l’argent, en achetant", "Un bon produit à un prix juste"],
+            ["Employé", "Son travail et ses compétences", "Un salaire et de bonnes conditions"],
+            ["Fournisseur", "Des matières, du matériel", "Être payé à temps et régulièrement"],
+            ["Banque", "Un prêt pour investir", "Le remboursement avec des intérêts"],
+            ["État", "Des routes, des règles, la sécurité", "Le paiement des impôts et le respect des lois"],
+          ],
+        },
+      },
+      {
+        titre: "Des attentes qui s’opposent",
+        items: [
+          ["Exemple", "Les employés veulent une hausse de salaire, les propriétaires veulent plus de bénéfice."],
+          ["Une décision a des perdants", "Augmenter les prix pénalise les clients. Réduire les heures pénalise les employés. Une bonne décision cherche la solution qui ménage le mieux chaque partie prenante."],
+        ],
+      },
+    ],
+    exercices: [
+      {
+        id: "p1", src: "dossier", type: "qcm",
+        q: "Une partie prenante est une personne ou un groupe qui",
+        options: [
+          "a un intérêt dans l’entreprise ou est concerné par son activité",
+          "travaille obligatoirement dans l’entreprise",
+          "a signé un contrat avec l’entreprise",
+          "achète régulièrement les produits de l’entreprise",
+        ],
+        answer: 0,
+        expl: "Il suffit d’avoir un intérêt dans l’entreprise ou d’être concerné par son activité. Les clients ne sont qu’une partie prenante parmi d’autres.",
+      },
+      {
+        id: "p2", src: "dossier", type: "classer",
+        q: "Interne ou externe ?",
+        categories: ["Interne", "Externe"],
+        items: [
+          ["L’apprentie de deuxième année", 0],
+          ["Le syndicat qui défend les employés", 1],
+          ["La régie qui loue le local", 1],
+          ["Le gérant du magasin", 0],
+          ["Le magasin concurrent de la rue voisine", 1],
+          ["Les vendeuses", 0],
+        ],
+        expl: "Seules les personnes qui font partie de l’entreprise et y travaillent sont internes. Le syndicat défend les employés, mais il ne fait pas partie de l’entreprise.",
+      },
+      {
+        id: "p3", src: "dossier", type: "assoc",
+        q: "Associez chaque partie prenante à ce qu’elle attend de l’entreprise.",
+        pairs: [
+          ["La banque", "Le remboursement du prêt avec des intérêts"],
+          ["L’État", "Le paiement des impôts et le respect des lois"],
+          ["Le fournisseur", "Être payé à temps et régulièrement"],
+          ["L’employé", "Un salaire et de bonnes conditions de travail"],
+          ["Le client", "Un bon produit à un prix juste"],
+        ],
+        expl: "Chaque partie prenante apporte quelque chose à l’entreprise et attend quelque chose en retour.",
+      },
+      {
+        id: "p4", src: "dossier", type: "situation",
+        q: "La salle de concert",
+        scenario: "Une salle de concert organise des soirées jusqu’à deux heures du matin. Les habitants de l’immeuble d’en face se plaignent du bruit. Ils n’achètent jamais de billets.",
+        parts: [
+          { q: "Ces habitants sont-ils une partie prenante de la salle ?", options: ["Oui, ils sont concernés par son activité", "Non, ils n’achètent rien"], answer: 0 },
+          { q: "Interne ou externe ?", options: ["Externe", "Interne"], answer: 0 },
+        ],
+        expl: "Une partie prenante n’a pas besoin d’acheter. Il suffit d’être concerné par l’activité de l’entreprise, ici par le bruit.",
+      },
+      {
+        id: "p5", src: "dossier", type: "situation",
+        q: "Le restaurant du marché",
+        scenario: "Les cuisiniers d’un restaurant demandent une augmentation de salaire. Le patron hésite, car ses clients trouvent déjà les menus trop chers.",
+        parts: [
+          { q: "Quelles parties prenantes ont des attentes opposées ?", options: ["Les cuisiniers et les clients", "Les cuisiniers et l’État", "Les clients et les fournisseurs"], answer: 0 },
+          { q: "Quelle solution ménage le mieux les deux ?", options: ["Une petite hausse de salaire, financée par des économies sur le gaspillage plutôt que par les prix", "Augmenter fortement les prix des menus", "Refuser toute augmentation sans discuter"], answer: 0 },
+        ],
+        expl: "Augmenter les salaires en relevant fortement les prix fait perdre les clients. Refuser sans discuter fait perdre les cuisiniers. La meilleure solution cherche à ménager les deux parties.",
+      },
+      {
+        id: "p6", src: "dossier", type: "qcm",
+        q: "Un fournisseur augmente ses prix. Le commerçant décide de répercuter toute la hausse sur ses prix de vente. Quelle partie prenante y perd d’abord ?",
+        options: ["Les clients", "Le fournisseur", "L’État", "La banque"],
+        answer: 0,
+        expl: "Les clients paient plus cher. Si la clientèle a un petit budget, le commerçant risque aussi d’en perdre une partie.",
+      },
+    ],
+  },
+
+  {
+    id: "clientele",
+    label: "Thème 4",
+    titre: "La clientèle visée",
+    resume: "La cible, ses éléments concrets, besoin et attente, les cinq familles d’attentes",
+    rappel: [
+      {
+        titre: "La cible",
+        items: [
+          ["Clientèle visée, ou cible", "Le groupe de personnes à qui une entreprise destine son offre en priorité."],
+          ["Jamais « tout le monde »", "Une entreprise qui vise tout le monde ne sait ni quel prix fixer, ni à quelles heures ouvrir, ni où faire sa publicité."],
+          ["Quatre éléments concrets", "L’âge, le budget, le mode de vie et le lieu."],
+          ["Une offre adaptée", "L’offre doit correspondre à la cible. Un produit trop cher pour une cible au petit budget ne se vend pas."],
+        ],
+      },
+      {
+        titre: "Besoin et attente",
+        items: [
+          ["Besoin", "Ce qui manque au client, par exemple se nourrir."],
+          ["Attente", "La façon dont il veut que son besoin soit satisfait, par exemple manger vite, près de l’école, pour moins de 10 francs."],
+          ["Le prix", "« Je n’ai pas un gros budget ce mois-ci. »"],
+          ["La qualité", "« Il me faut quelque chose de solide, qui dure. »"],
+          ["Le choix", "« J’aimerais comparer plusieurs modèles. »"],
+          ["L’accueil et le conseil", "« J’aimerais qu’on m’explique, je n’y connais rien. »"],
+          ["La proximité et les horaires", "« Je ne peux venir qu’après 19 heures. »"],
+        ],
+      },
+      {
+        titre: "Comparer deux clients",
+        items: [
+          ["La méthode", "Décrire les deux clients sur les mêmes lignes, budget, horaires, attente principale."],
+          ["La décision", "Repérer la ligne où ils s’opposent le plus. C’est là que l’entreprise doit souvent prévoir deux offres différentes."],
+        ],
+      },
+    ],
+    exercices: [
+      {
+        id: "c1", src: "dossier", type: "qcm",
+        q: "Que désigne la cible d’une entreprise ?",
+        options: [
+          "Le groupe de personnes à qui elle destine son offre en priorité",
+          "Le chiffre d’affaires qu’elle veut atteindre",
+          "Le concurrent qu’elle veut dépasser",
+          "L’ensemble de la population du canton",
+        ],
+        answer: 0,
+        expl: "La cible est un groupe de clients précis, décrit avec des éléments concrets.",
+      },
+      {
+        id: "c2", src: "dossier", type: "vf",
+        q: "« Nos clients, c’est tout le monde » est une bonne description de cible.",
+        answer: false,
+        expl: "Faux. Une cible se décrit avec des éléments concrets, l’âge, le budget, le mode de vie et le lieu.",
+      },
+      {
+        id: "c3", src: "dossier", type: "classer",
+        q: "Quelle famille d’attentes chaque client exprime-t-il ?",
+        categories: ["Prix", "Qualité", "Choix", "Accueil et conseil", "Proximité et horaires"],
+        items: [
+          ["« Vous êtes ouverts le samedi soir ? »", 4],
+          ["« Vous avez d’autres modèles en vitrine ? »", 2],
+          ["« Je ne sais pas lequel prendre, vous pouvez m’aider ? »", 3],
+          ["« Il existe une réduction pour les apprentis ? »", 0],
+          ["« Je préfère payer plus, mais qu’il dure des années. »", 1],
+        ],
+        expl: "Attention au dernier client, il parle d’argent, mais ce qu’il recherche avant tout, c’est que le produit dure, donc la qualité.",
+      },
+      {
+        id: "c4", src: "dossier", type: "situation",
+        q: "Besoin ou attente ?",
+        scenario: "Une apprentie explique « Je dois me rendre au travail chaque matin. Je veux un trajet de moins de vingt minutes et un abonnement à petit prix. »",
+        parts: [
+          { q: "« Me rendre au travail chaque matin »", options: ["Le besoin", "L’attente"], answer: 0 },
+          { q: "« Moins de vingt minutes et un abonnement à petit prix »", options: ["L’attente", "Le besoin"], answer: 0 },
+        ],
+        expl: "Le besoin est ce qui manque, se déplacer. L’attente précise comment elle veut que ce besoin soit satisfait.",
+      },
+      {
+        id: "c5", src: "dossier", type: "situation",
+        q: "Le snack devant l’école",
+        scenario: "Un snack ouvre en face d’une école professionnelle. Il propose des menus à 28 francs, servis en 25 minutes. Après un mois, presque aucun élève n’y mange.",
+        parts: [
+          { q: "Quel est le problème principal ?", options: ["L’offre ne correspond pas au budget ni au temps de la cible", "Les élèves n’ont pas besoin de manger à midi", "Le snack est trop près de l’école"], answer: 0 },
+          { q: "Quelle offre serait mieux adaptée ?", options: ["Un menu rapide à moins de 12 francs, prêt en cinq minutes", "Un menu gastronomique à 40 francs", "Une ouverture seulement le soir"], answer: 0 },
+        ],
+        expl: "Les élèves ont un petit budget et une pause courte. Une offre adaptée à la cible tient compte de ces deux éléments.",
+      },
+      {
+        id: "c6", src: "dossier", type: "situation",
+        q: "Deux clients d’un cinéma",
+        scenario: "Un cinéma accueille Noah, 17 ans, apprenti, petit budget, libre le soir, et Madame Perret, 70 ans, retraitée, budget confortable, préfère l’après-midi et le calme.",
+        parts: [
+          { q: "Sur quelle ligne s’opposent-ils le plus ?", options: ["Les horaires et le budget", "Le besoin de se divertir", "Le lieu du cinéma"], answer: 0 },
+          { q: "Que peut faire le cinéma ?", options: ["Proposer un tarif jeune le soir et une séance calme l’après-midi", "Garder une seule séance par jour pour tous", "Viser uniquement les clients les plus riches"], answer: 0 },
+        ],
+        expl: "Les deux veulent se divertir, mais leurs attentes diffèrent. Là où ils s’opposent, le cinéma prévoit deux offres.",
+      },
+    ],
+  },
+];
+
+const FINALE = {
+  id: "confusions",
+  label: "Série finale",
+  titre: "Ne pas confondre",
+  resume: "Les notions que l’on mélange le plus souvent, à faire juste avant l’évaluation",
+  rappel: [
+    {
+      titre: "Les paires à bien distinguer",
+      items: [
+        ["Fonction et service", "Des tâches d’un côté, un groupe de personnes de l’autre."],
+        ["Interne et externe", "Fait partie de l’entreprise et y travaille, ou non."],
+        ["Besoin et attente", "Ce qui manque, puis la façon de le satisfaire."],
+        ["Prix et qualité", "Payer moins, ou payer pour que cela dure."],
+        ["Fabriquer et revendre", "Secondaire si l’activité principale est de fabriquer, tertiaire si elle est de revendre."],
+      ],
+    },
+  ],
+  exercices: [
+    {
+      id: "n1", src: "dossier", type: "classer",
+      q: "Fonction ou service ?",
+      categories: ["Fonction", "Service"],
+      items: [
+        ["Le service des achats d’un grand magasin", 1],
+        ["Choisir les fournisseurs et commander", 0],
+        ["Les trois personnes qui gèrent les stocks", 1],
+        ["Gérer les stocks et organiser les livraisons", 0],
+      ],
+      expl: "Une liste de tâches est une fonction. Un groupe de personnes chargé de ces tâches est un service.",
+    },
+    {
+      id: "n2", src: "dossier", type: "classer",
+      q: "Interne ou externe ?",
+      categories: ["Interne", "Externe"],
+      items: [
+        ["Les propriétaires de l’entreprise", 0],
+        ["Le comptable salarié", 0],
+        ["La banque qui a prêté de l’argent", 1],
+        ["Les clients fidèles", 1],
+      ],
+      expl: "Un client fidèle reste externe, il ne fait pas partie de l’entreprise. Les propriétaires sont internes, avec la direction.",
+    },
+    {
+      id: "n3", src: "dossier", type: "qcm",
+      q: "« Je veux un repas chaud, végétarien, livré en moins de 30 minutes. » Que précise cette phrase ?",
+      options: ["L’attente du client", "Le besoin du client", "La cible de l’entreprise", "Le prix du repas"],
+      answer: 0,
+      expl: "Le besoin est de se nourrir. La phrase précise comment le client veut que ce besoin soit satisfait, c’est son attente.",
+    },
+    {
+      id: "n4", src: "dossier", type: "classer",
+      q: "Prix ou qualité ?",
+      categories: ["Prix", "Qualité"],
+      items: [
+        ["« C’est trop cher pour moi ce mois-ci. »", 0],
+        ["« Je veux des chaussures qui tiennent tout l’hiver. »", 1],
+        ["« Je paie plus si c’est solide. »", 1],
+        ["« Avez-vous un modèle moins cher ? »", 0],
+      ],
+      expl: "Le client qui accepte de payer plus pour que cela dure attend de la qualité, même s’il parle d’argent.",
+    },
+    {
+      id: "n5", src: "dossier", type: "classer",
+      q: "Fabriquer ou revendre, quel secteur ?",
+      categories: ["Secondaire", "Tertiaire"],
+      items: [
+        ["Une chocolaterie qui fabrique ses tablettes", 0],
+        ["Un kiosque qui vend des tablettes de chocolat", 1],
+        ["Une fromagerie d’alpage qui fabrique ses tommes", 0],
+        ["Une fromagerie de ville qui achète et revend des fromages", 1],
+      ],
+      expl: "Le même produit peut être fabriqué ou seulement revendu. C’est l’activité principale qui décide du secteur.",
+    },
+    {
+      id: "n6", src: "dossier", type: "vf",
+      q: "Le client est une partie prenante interne, puisque l’entreprise ne peut pas vivre sans lui.",
+      answer: false,
+      expl: "Faux. Le client est indispensable, mais il ne fait pas partie de l’entreprise et n’y travaille pas. Il est externe.",
+    },
+  ],
+};
+
+const PLUS = {
+  id: "plusloin",
+  label: "Pour aller plus loin",
+  titre: "Trois entreprises genevoises",
+  resume: "Hors évaluation. Des cas réels pour voir les notions en action",
+  rappel: [
+    {
+      titre: "Genève Aéroport",
+      items: [
+        ["Qui est-ce ?", "Un établissement public autonome qui appartient à la République et canton de Genève. Une partie de son bénéfice est reversée chaque année au canton."],
+        ["Deux clientèles", "Les compagnies aériennes, qui paient des redevances pour utiliser l’aéroport, et les passagers."],
+        ["Les riverains", "Le bruit des avions gêne les habitants des communes proches. Une redevance par passager finance l’indemnisation des riverains."],
+        ["Source", "Grand Conseil de Genève, PL 13796, rapport de gestion 2025 de l’Aéroport international de Genève, déposé le 22 avril 2026, consulté le 6 octobre 2026."],
+      ],
+    },
+    {
+      titre: "Les Laiteries Réunies de Genève",
+      items: [
+        ["Qui est-ce ?", "Une entreprise genevoise centenaire qui transforme le lait des producteurs de la région dans sa centrale laitière de Plan-les-Ouates."],
+        ["Plusieurs activités", "Produits laitiers et fromages, viande et charcuterie, logistique, négoce de spécialités alimentaires."],
+        ["Ses clients", "Notamment Migros Genève, Coop et des restaurants."],
+        ["Sources", "Communiqué de presse des LRG du 26 avril 2024 et texte d’introduction au rapport annuel 2022, publiés sur agirinfo.com, consultés le 6 octobre 2026."],
+      ],
+    },
+    {
+      titre: "Favarger",
+      items: [
+        ["Qui est-ce ?", "Une fabrique de chocolat fondée en 1826 à Genève, installée à Versoix. Selon l’entreprise, c’est la seule fabrique de chocolat encore en activité dans le canton."],
+        ["Ses matières premières", "Le cacao ne pousse que dans les régions chaudes proches de l’équateur, il n’est donc pas récolté en Suisse. Pour ses Avelines, l’entreprise indique utiliser des noisettes du Piémont, en Italie."],
+        ["Sources", "favarger.com, page « L’histoire », et Genève Tourisme, fiche Favarger, consultés le 6 octobre 2026."],
+      ],
+    },
+  ],
+  exercices: [
+    {
+      id: "a1", src: "enrichissement", type: "qcm",
+      q: "Les riverains de l’aéroport n’achètent rien à l’aéroport. Pourquoi sont-ils quand même une partie prenante ?",
+      options: [
+        "Parce qu’ils sont concernés par son activité, ils subissent le bruit",
+        "Parce qu’ils travaillent à l’aéroport",
+        "Parce qu’ils sont propriétaires de l’aéroport",
+        "Ils ne sont pas une partie prenante",
+      ],
+      answer: 0,
+      expl: "Une partie prenante peut simplement être concernée par l’activité de l’entreprise, sans rien acheter.",
+    },
+    {
+      id: "a2", src: "enrichissement", type: "classer",
+      q: "Genève Aéroport a deux clientèles. Classez ces attentes.",
+      categories: ["Compagnies aériennes", "Passagers"],
+      items: [
+        ["Des taxes d’utilisation raisonnables", 0],
+        ["Des contrôles de sécurité rapides", 1],
+        ["Des créneaux pour décoller et atterrir", 0],
+        ["Des commerces et de l’information claire", 1],
+      ],
+      expl: "Une même entreprise peut servir deux clientèles très différentes, avec des attentes différentes.",
+    },
+    {
+      id: "a3", src: "enrichissement", type: "qcm",
+      q: "Les LRG transforment du lait, font de la logistique et revendent des spécialités. Quel est leur secteur principal ?",
+      options: [
+        "Secondaire, car leur activité principale est la transformation du lait",
+        "Tertiaire, car elles font de la logistique",
+        "Primaire, car le lait vient des vaches",
+        "On ne peut pas les classer, elles ont trop d’activités",
+      ],
+      answer: 0,
+      expl: "Une entreprise peut toucher plusieurs secteurs. On la classe selon son activité principale, ici la transformation du lait.",
+    },
+    {
+      id: "a4", src: "enrichissement", type: "situation",
+      q: "Un yogourt des LRG",
+      scenario: "Les LRG vendent leurs yogourts à Migros Genève. Une famille achète ensuite un yogourt au magasin et le mange.",
+      parts: [
+        { q: "Qui est le client des LRG ?", options: ["Migros Genève", "La famille"], answer: 0 },
+        { q: "Qui consomme le yogourt ?", options: ["La famille", "Migros Genève"], answer: 0 },
+      ],
+      expl: "Le client est celui qui achète et paie l’entreprise. Le consommateur est celui qui utilise le produit. Les LRG doivent satisfaire les deux.",
+    },
+    {
+      id: "a5", src: "enrichissement", type: "qcm",
+      q: "Pourquoi Favarger doit-elle acheter son cacao à des fournisseurs éloignés ?",
+      options: [
+        "Parce que le cacao ne pousse pas en Suisse",
+        "Parce que le cacao suisse est trop cher",
+        "Parce que la loi interdit d’acheter du cacao en Suisse",
+        "Parce que Favarger ne fabrique pas son chocolat",
+      ],
+      answer: 0,
+      expl: "Le cacaoyer ne pousse que dans les régions chaudes proches de l’équateur. Toute chocolaterie suisse dépend donc de fournisseurs lointains.",
+    },
+  ],
+};
+
+</script>
+<script>
+(function () {
+  "use strict";
+
+  var STORE_KEY = "dc-eval2-revision-v1";
+  var GOAL = 3;
+  function loadStore() {
+    try { var s = JSON.parse(localStorage.getItem(STORE_KEY)); return s && s.q ? s : { q: {} }; } catch (e) { return { q: {} }; }
+  }
+  function saveStore(s) {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(s)); } catch (e) { /* stockage indisponible */ }
+  }
+  var store = loadStore();
+  function today() { var d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
+
+  var SETS = THEMES.concat([FINALE, PLUS]);
+  var FINALE_IDX = THEMES.length, PLUS_IDX = THEMES.length + 1;
+  var EXAM_SETS = SETS.slice(0, PLUS_IDX);
+
+  function rec(id) { return store.q[id] || { d: [], s: 0 }; }
+  function acquired(id) { return rec(id).d.length >= GOAL; }
+  function record(id, ok) {
+    var r = rec(id);
+    r.s = Date.now();
+    var t = today();
+    if (ok && r.d.indexOf(t) === -1) r.d.push(t);
+    if (!ok) { r.miss = (r.miss || 0) + 1; r.d = r.d.slice(0, Math.max(0, Math.min(r.d.length, GOAL) - 1)); } /* vision, point 4 : on retire un jour, pas de remise à zéro */
+    store.q[id] = r;
+    saveStore(store);
+  }
+
+  var app = document.getElementById("app");
+  function el(tag, attrs) {
+    var n = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) {
+      var v = attrs[k];
+      if (v === null || v === undefined || v === false) return;
+      if (k === "class") n.className = v;
+      else if (k === "text") n.textContent = v;
+      else if (k.indexOf("on") === 0) n.addEventListener(k.slice(2), v);
+      else n.setAttribute(k, v === true ? "" : v);
+    });
+    for (var i = 2; i < arguments.length; i++) {
+      var c = arguments[i];
+      if (c === null || c === undefined || c === false) continue;
+      if (Array.isArray(c)) c.forEach(function (x) { if (x) n.append(x.nodeType ? x : document.createTextNode(x)); });
+      else n.append(c.nodeType ? c : document.createTextNode(c));
+    }
+    return n;
+  }
+  function shuffle(a) { var b = a.slice(); for (var i = b.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = b[i]; b[i] = b[j]; b[j] = t; } return b; }
+  function range(n) { var r = []; for (var i = 0; i < n; i++) r.push(i); return r; }
+  function unique(a) { return a.filter(function (x, i) { return a.indexOf(x) === i; }); }
+  function refsOf(si) { return SETS[si].exercices.map(function (_, i) { return [si, i]; }); }
+  function exOf(ref) { return SETS[ref[0]].exercices[ref[1]]; }
+
+  var TYPE_LABEL = { qcm: "Choix multiple", vf: "Vrai ou faux", assoc: "Associer", classer: "Classer", trous: "Texte à trous", situation: "Situation à analyser" };
+  var S = { view: "home" };
+
+  function render() {
+    app.textContent = "";
+    ({ home: viewHome, rappel: viewRappel, serie: viewSerie, resultat: viewResultat })[S.view]();
+    window.scrollTo(0, 0);
+    var h = app.querySelector("[data-focus]");
+    if (h) h.focus({ preventScroll: true });
+  }
+  function goHome() { S = { view: "home" }; render(); }
+  function topbar(label, titre, extra) {
+    return el("div", { class: "topbar" },
+      el("div", { class: "crumb" }, el("strong", { text: label }), titre ? " · " + titre : ""),
+      el("div", { class: "actions" }, extra || null, el("button", { class: "linkbtn", type: "button", onclick: goHome }, "Retour à l’accueil")));
+  }
+
+  // ------------------------------------------------------------------ accueil
+  function countAcq(si) { return SETS[si].exercices.filter(function (e) { return acquired(e.id); }).length; }
+  function viewHome() {
+    var total = 0, acq = 0;
+    EXAM_SETS.forEach(function (s, si) { total += s.exercices.length; acq += countAcq(si); });
+    app.append(
+      el("p", { class: "intro", tabindex: "-1", "data-focus": true },
+        "Entraînez-vous sur plusieurs jours. Une question est acquise quand vous l’avez réussie lors de trois journées différentes. Après une erreur, une réussite déjà comptée est retirée. La révision du jour vous propose d’abord ce qui n’est pas encore acquis."),
+      el("section", { class: "panel" },
+        el("div", { class: "panel-row" },
+          el("div", null,
+            el("div", { class: "kicker", text: "Votre progression" }),
+            el("div", { class: "big", text: acq + " / " + total }),
+            el("div", { class: "muted", text: "questions acquises pour l’évaluation" })),
+          el("button", { class: "btn accent", type: "button", onclick: startDaily }, "Révision du jour")),
+        el("div", { class: "bar" }, el("div", { style: "width:" + (total ? acq / total * 100 : 0) + "%" }))),
+      el("section", { class: "panel" },
+        el("h2", { class: "panel-title", text: "Plan conseillé" }),
+        el("ol", { class: "plan" },
+          el("li", null, el("strong", { text: "J-7. " }), "Thèmes 1 et 2, rappel puis série complète."),
+          el("li", null, el("strong", { text: "J-4. " }), "Thèmes 3 et 4, rappel puis série complète."),
+          el("li", null, el("strong", { text: "J-2. " }), "Révision du jour, puis la série « Ne pas confondre »."),
+          el("li", null, el("strong", { text: "J-1. " }), "Révision du jour, et refaites vos erreurs.")))
+    );
+    var tiles = el("div", { class: "tiles" });
+    SETS.forEach(function (t, i) {
+      var n = t.exercices.length, a = countAcq(i);
+      var hors = i === PLUS_IDX;
+      tiles.append(el("article", { class: "tile" + (hors ? " hors" : "") },
+        el("span", { class: "num", text: t.label }),
+        el("h2", { text: t.titre }),
+        el("p", { text: t.resume }),
+        el("div", { class: "meta" },
+          el("span", { text: n + " questions" }),
+          hors ? el("span", { class: "chip warn", text: "Hors évaluation" }) : el("span", { class: "chip" + (a === n ? " ok" : ""), text: a + " / " + n + " acquises" })),
+        el("button", { class: "btn", type: "button", onclick: function () { S = { view: "rappel", set: i, slide: 0 }; render(); } }, "Commencer")));
+    });
+    app.append(tiles);
+  }
+
+  // ------------------------------------------------------------------ rappel
+  function viewRappel() {
+    var t = SETS[S.set], n = t.rappel.length, s = t.rappel[S.slide], last = S.slide === n - 1;
+    var content;
+    if (s.table) {
+      content = el("div", { class: "tablewrap" }, el("table", { class: "recap" },
+        el("thead", null, el("tr", null, s.table.head.map(function (h) { return el("th", { scope: "col", text: h }); }))),
+        el("tbody", null, s.table.rows.map(function (r) { return el("tr", null, r.map(function (c, j) { return j === 0 ? el("th", { scope: "row", text: c }) : el("td", { text: c }); })); }))));
+    } else {
+      content = el("dl", { class: "recall" }, s.items.map(function (it) { return el("div", null, el("dt", { text: it[0] }), el("dd", { text: it[1] })); }));
+    }
+    var go = function () { startSerie(refsOf(S.set), { label: t.label, titre: t.titre, set: S.set }); };
+    app.append(topbar(t.label, t.titre),
+      el("section", { class: "stage", "aria-labelledby": "slide-title" },
+        el("div", { class: "progress" }, el("div", { style: "width:" + ((S.slide + 1) / n * 100) + "%" })),
+        el("div", { class: "stage-body" },
+          el("div", { class: "step", text: "Rappel " + (S.slide + 1) + " sur " + n }),
+          el("h2", { id: "slide-title", tabindex: "-1", "data-focus": true, text: s.titre }),
+          content,
+          el("div", { class: "actions" },
+            el("button", { class: "btn ghost", type: "button", disabled: S.slide === 0, onclick: function () { S.slide--; render(); } }, "Précédent"),
+            el("span", { class: "spacer" }),
+            last ? null : el("button", { class: "linkbtn", type: "button", onclick: go }, "Passer aux exercices"),
+            last ? el("button", { class: "btn accent", type: "button", onclick: go }, "Commencer les exercices")
+                 : el("button", { class: "btn", type: "button", onclick: function () { S.slide++; render(); } }, "Suivant")))));
+  }
+
+  // ------------------------------------------------------------------ séries
+  function startSerie(refs, meta, mode) {
+    S = { view: "serie", queue: shuffle(refs), pos: 0, results: [], meta: meta, mode: mode || "full" };
+    render();
+  }
+  function startDaily() {
+    var all = [];
+    EXAM_SETS.forEach(function (_, si) { all = all.concat(refsOf(si)); });
+    var notAcq = all.filter(function (r) { return !acquired(exOf(r).id); });
+    var acq = all.filter(function (r) { return acquired(exOf(r).id); });
+    var bySeen = function (a, b) { return rec(exOf(a).id).s - rec(exOf(b).id).s; };
+    var pick = shuffle(notAcq).sort(bySeen).concat(acq.sort(bySeen)).slice(0, 10);
+    startSerie(pick, { label: "Révision du jour", titre: "10 questions choisies pour vous" }, "daily");
+  }
+
+  function optionButtons(labels, order, onPick, extraClass) {
+    var st = { selected: null, buttons: [] };
+    var box = el("div", { class: "opts" + (extraClass ? " " + extraClass : ""), role: "group" });
+    order.forEach(function (oi) {
+      var b = el("button", { class: "opt", type: "button", "aria-pressed": "false", onclick: function () {
+        st.selected = oi;
+        st.buttons.forEach(function (x) { x.btn.setAttribute("aria-pressed", x.idx === oi ? "true" : "false"); });
+        onPick();
+      } }, el("span", { class: "mark", "aria-hidden": "true" }), el("span", { text: labels[oi] }));
+      st.buttons.push({ idx: oi, btn: b });
+      box.append(b);
+    });
+    st.node = box;
+    st.mark = function (answer) {
+      st.buttons.forEach(function (x) {
+        x.btn.disabled = true;
+        if (x.idx === answer) x.btn.classList.add("is-ok");
+        else if (x.idx === st.selected) x.btn.classList.add("is-ko");
+      });
+      return st.selected === answer;
+    };
+    return st;
+  }
+
+  function widget(ex, onChange) {
+    if (ex.type === "qcm") {
+      var q = optionButtons(ex.options, shuffle(range(ex.options.length)), onChange);
+      return { node: q.node, complete: function () { return q.selected !== null; }, check: function () { return q.mark(ex.answer); } };
+    }
+    if (ex.type === "vf") {
+      var v = optionButtons(["Vrai", "Faux"], [0, 1], onChange, "vf");
+      return { node: v.node, complete: function () { return v.selected !== null; }, check: function () { return v.mark(ex.answer ? 0 : 1); } };
+    }
+    if (ex.type === "situation") {
+      var parts = ex.parts.map(function (p) { return { p: p, g: optionButtons(p.options, shuffle(range(p.options.length)), onChange) }; });
+      var box = el("div", { class: "sit" }, el("p", { class: "scenario", text: ex.scenario }),
+        parts.map(function (x) { return el("div", { class: "part" }, el("p", { text: x.p.q }), x.g.node); }));
+      return { node: box,
+        complete: function () { return parts.every(function (x) { return x.g.selected !== null; }); },
+        check: function () { var ok = true; parts.forEach(function (x) { if (!x.g.mark(x.p.answer)) ok = false; }); return ok; } };
+    }
+    if (ex.type === "assoc") {
+      var rights = shuffle(ex.pairs.map(function (p) { return p[1]; }));
+      var rows = shuffle(ex.pairs).map(function (p) {
+        var sel = el("select", { "aria-label": p[0], onchange: onChange }, el("option", { value: "", text: "Choisir…" }),
+          rights.map(function (r) { return el("option", { value: r, text: r }); }));
+        return { p: p, sel: sel, row: el("div", { class: "row" }, el("span", { class: "lbl" }, el("strong", { text: p[0] })), sel) };
+      });
+      return { node: el("div", { class: "rows" }, rows.map(function (r) { return r.row; })),
+        complete: function () { return rows.every(function (r) { return r.sel.value !== ""; }); },
+        check: function () {
+          var ok = true;
+          rows.forEach(function (r) {
+            r.sel.disabled = true;
+            var good = r.sel.value === r.p[1];
+            r.row.classList.add(good ? "is-ok" : "is-ko");
+            if (!good) { ok = false; r.row.append(el("div", { class: "fix", text: "Bonne réponse, " + r.p[1] })); }
+          });
+          return ok;
+        } };
+    }
+    if (ex.type === "classer") {
+      var items = shuffle(ex.items).map(function (it) {
+        var st = { it: it, selected: null, btns: [] };
+        var seg = el("div", { class: "seg", role: "group", "aria-label": it[0] });
+        ex.categories.forEach(function (c, ci) {
+          var b = el("button", { type: "button", "aria-pressed": "false", onclick: function () {
+            st.selected = ci;
+            st.btns.forEach(function (x, xi) { x.setAttribute("aria-pressed", xi === ci ? "true" : "false"); });
+            onChange();
+          } }, c);
+          st.btns.push(b); seg.append(b);
+        });
+        st.row = el("div", { class: "row" }, el("span", { class: "lbl", text: it[0] }), seg);
+        return st;
+      });
+      return { node: el("div", { class: "rows" }, items.map(function (s) { return s.row; })),
+        complete: function () { return items.every(function (s) { return s.selected !== null; }); },
+        check: function () {
+          var ok = true;
+          items.forEach(function (s) {
+            s.btns.forEach(function (b) { b.disabled = true; });
+            var good = s.selected === s.it[1];
+            s.row.classList.add(good ? "is-ok" : "is-ko");
+            if (!good) { ok = false; s.row.append(el("div", { class: "fix", text: "Bonne réponse, " + ex.categories[s.it[1]] })); }
+          });
+          return ok;
+        } };
+    }
+    if (ex.type === "trous") {
+      var bank = shuffle(unique(ex.answers.concat(ex.bank || [])));
+      var segs = ex.texte.split("{}"), sels = [], p = el("p", { class: "gaps" });
+      segs.forEach(function (sg, i) {
+        p.append(document.createTextNode(sg));
+        if (i < segs.length - 1) {
+          var s = el("select", { "aria-label": "Mot manquant " + (i + 1), onchange: onChange }, el("option", { value: "", text: "…" }),
+            bank.map(function (b) { return el("option", { value: b, text: b }); }));
+          sels.push(s); p.append(s);
+        }
+      });
+      return { node: p,
+        complete: function () { return sels.every(function (s) { return s.value !== ""; }); },
+        check: function () { var ok = true; sels.forEach(function (s, i) { s.disabled = true; var g = s.value === ex.answers[i]; s.classList.add(g ? "is-ok" : "is-ko"); if (!g) ok = false; }); return ok; },
+        solution: function () { var out = el("p"); segs.forEach(function (sg, i) { out.append(document.createTextNode(sg)); if (i < segs.length - 1) out.append(el("strong", { text: ex.answers[i] })); }); return out; } };
+    }
+  }
+
+  function viewSerie() {
+    var len = S.queue.length, ref = S.queue[S.pos], ex = exOf(ref);
+    var fill = el("div", { style: "width:" + (S.pos / len * 100) + "%" });
+    var validate = el("button", { class: "btn", type: "button", disabled: true }, "Valider");
+    var w = widget(ex, function () { validate.disabled = !w.complete(); });
+    var fb = el("div", { "aria-live": "polite" });
+    var actions = el("div", { class: "actions" }, validate);
+    validate.addEventListener("click", function () {
+      if (!w.complete()) return;
+      var ok = w.check();
+      S.results[S.pos] = ok;
+      record(ex.id, ok);
+      fill.style.width = ((S.pos + 1) / len * 100) + "%";
+      var r = rec(ex.id);
+      var box = el("div", { class: "feedback " + (ok ? "ok" : "ko"), tabindex: "-1" },
+        el("strong", { text: ok ? "Bonne réponse" : "À revoir" }),
+        !ok && w.solution ? w.solution() : null,
+        el("p", { text: ex.expl }),
+        ex.src !== "enrichissement" ? el("p", { class: "mastery", text: acquired(ex.id) ? "Question acquise." : !ok ? (GOAL - r.d.length > 1 ? "Encore " + (GOAL - r.d.length) + " réussites, à des jours différents, pour acquérir cette question." : "Encore 1 réussite pour acquérir cette question.") : "Réussie " + r.d.length + " jour" + (r.d.length > 1 ? "s" : "") + " sur " + GOAL + " pour être acquise." }) : null);
+      fb.append(box);
+      var lastQ = S.pos === len - 1;
+      actions.textContent = "";
+      var next = el("button", { class: "btn" + (lastQ ? " accent" : ""), type: "button", onclick: function () { if (lastQ) finish(); else { S.pos++; render(); } } }, lastQ ? "Voir le résultat" : "Question suivante");
+      actions.append(next);
+      next.focus({ preventScroll: true });
+      box.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    });
+    var setLabel = SETS[ref[0]].label;
+    app.append(
+      topbar(S.meta.label, S.meta.titre, S.meta.set !== undefined ? el("button", { class: "linkbtn", type: "button", onclick: function () { S = { view: "rappel", set: S.meta.set, slide: 0 }; render(); } }, "Revoir le rappel") : null),
+      el("section", { class: "stage", "aria-labelledby": "q-title" },
+        el("div", { class: "progress" }, fill),
+        el("div", { class: "stage-body" },
+          el("div", { class: "step" }, (S.mode === "errors" ? "Reprise des erreurs · " : "") + "Question " + (S.pos + 1) + " sur " + len, "  ",
+            el("span", { class: "type", text: TYPE_LABEL[ex.type] + (S.mode === "daily" ? " · " + setLabel : "") })),
+          el("h3", { id: "q-title", tabindex: "-1", "data-focus": true, text: ex.type === "vf" ? "« " + ex.q + " »" : ex.q }),
+          w.node, fb, actions)));
+  }
+
+  function finish() {
+    var ok = S.results.filter(Boolean).length;
+    var misses = S.queue.filter(function (_, i) { return !S.results[i]; });
+    S = { view: "resultat", ok: ok, total: S.queue.length, misses: misses, meta: S.meta, mode: S.mode, all: S.queue };
+    render();
+  }
+
+  function viewResultat() {
+    var ratio = S.ok / S.total;
+    var msg = S.ok === S.total ? "Série réussie sans erreur." : ratio >= 0.7 ? "Bonne série. Reprenez les questions manquées pour consolider." : "Relisez le rappel, puis refaites la série.";
+    var meta = S.meta, misses = S.misses, all = S.all;
+    app.append(topbar(meta.label, meta.titre),
+      el("section", { class: "stage", "aria-labelledby": "r-title" },
+        el("div", { class: "progress" }, el("div", { style: "width:100%" })),
+        el("div", { class: "stage-body" },
+          el("div", { class: "step", text: S.mode === "errors" ? "Résultat de la reprise" : "Résultat de la série" }),
+          el("h2", { id: "r-title", tabindex: "-1", "data-focus": true, text: meta.titre }),
+          el("div", { class: "score", text: S.ok + " / " + S.total }),
+          el("p", { style: "margin:0", text: msg }),
+          S.mode === "full" && meta.set !== undefined ? SuiviEC.bouton({ ex: "revisions-eval2-" + SuiviEC.slug(meta.label), titre: "Révisions Évaluation 2 · " + meta.label + ", " + meta.titre, score: S.ok, sur: S.total }) : SuiviEC.aide("Pour envoyer votre résultat à votre enseignant, faites une série ou un thème complet. Le bouton n’apparaît pas en révision du jour ni quand vous refaites vos erreurs."),
+          misses.length ? el("div", null, el("h3", { style: "margin:0 0 6px", text: "Questions à revoir" }),
+            el("ol", { class: "misses" }, misses.map(function (r) { return el("li", { text: exOf(r).q }); }))) : null,
+          el("div", { class: "actions" },
+            misses.length ? el("button", { class: "btn accent", type: "button", onclick: function () { startSerie(misses, meta, "errors"); } }, "Refaire mes erreurs (" + misses.length + ")") : null,
+            S.mode === "daily" ? el("button", { class: "btn", type: "button", onclick: startDaily }, "Nouvelle révision du jour")
+                               : el("button", { class: "btn", type: "button", onclick: function () { startSerie(all, meta, "full"); } }, "Refaire toute la série"),
+            el("button", { class: "btn ghost", type: "button", onclick: goHome }, "Retour à l’accueil")))));
+  }
+
+  render();
+})();
+
+</script>
+
+</body></html>

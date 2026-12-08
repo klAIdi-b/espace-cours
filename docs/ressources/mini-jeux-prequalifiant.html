@@ -1,0 +1,1243 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<nav id="ec-retour" aria-label="Espace cours"><a href="../#jeux-prequalifiant">&larr; Espace cours</a></nav>
+<style>
+#ec-retour{all:initial;display:block;box-sizing:border-box;background:#1F4E78;padding:6px 16px;padding-left:max(16px,env(safe-area-inset-left,0px));font:600 15px/1.3 "Source Sans 3","Segoe UI",Roboto,system-ui,sans-serif}
+#ec-retour a{all:initial;display:inline-flex;align-items:center;min-height:32px;color:#FFFFFF;font:inherit;cursor:pointer}
+#ec-retour a:hover{text-decoration:underline}
+#ec-retour a:focus-visible{outline:2px solid #FFFFFF;outline-offset:2px;border-radius:4px}
+@media (pointer:coarse){#ec-retour a{min-height:44px}}
+@media print{#ec-retour{display:none}}
+</style>
+<script>
+(function(){
+  var nav = document.getElementById("ec-retour"), a = nav.querySelector("a");
+  /* Barre sur toute la largeur, quelle que soit la marge de la page */
+  /* Calcul après chargement des styles de la page, qui peuvent venir après la barre */
+  function ajuster(){
+    try {
+      var b = getComputedStyle(document.body), px = function(v){ return parseFloat(v) || 0; };
+      var haut = px(b.paddingTop) + px(b.marginTop), g = px(b.paddingLeft) + px(b.marginLeft), d = px(b.paddingRight) + px(b.marginRight);
+      if (g > 64 || d > 64) g = d = 0; /* page centrée par ses marges : on laisse la barre dans la colonne */
+      nav.style.margin = (-haut) + "px " + (-d) + "px " + haut + "px " + (-g) + "px";
+    } catch(x){}
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ajuster); else ajuster();
+  addEventListener("load", ajuster); addEventListener("resize", ajuster);
+  a.addEventListener("click", function(e){
+    try {
+      var r = document.referrer;
+      if (r && new URL(r).origin === location.origin && history.length > 1){ e.preventDefault(); history.back(); }
+    } catch(x){}
+  });
+})();
+</script>
+
+<title>Mini-jeux Préqualifiant</title>
+<script id="suivi-ec">
+// ---------------------------------------------------------------- suivi des exercices (Espace cours)
+// Bouton « Envoyer mon résultat à l'enseignant » : ouvre le Google Form de l'enseignant (compte eduge), déjà rempli.
+// Rien n'est envoyé sans ce clic, puis le clic sur « Envoyer » dans le formulaire.
+(function(){
+  var FORM = {"url":"https://docs.google.com/forms/d/e/1FAIpQLSfslOOOdaTYM58H3aXUpuOAjlAvKFBimegRlKyQglnJKoMLvQ/viewform","champs":{"ex":"entry.1931998358","titre":"entry.1982676462","cours":"entry.1709187195","classe":"entry.1860396507","score":"entry.56671771","sur":"entry.641575250","points":"entry.1004497509","c":"entry.1943095132"}};
+  var COURS = "Mini-jeux Préqualifiant", CLASSE = "Préqualifiant (DC)";
+  function controle(ex, score, sur){ var s=String(ex)+"|"+score+"|"+sur+"|espace-cours-suivi-2026", x=0x811c9dc5; for(var i=0;i<s.length;i++){ x^=s.charCodeAt(i); x=Math.imul(x,0x01000193)>>>0; } return (x>>>0).toString(36); }
+  function enc(v){ return encodeURIComponent(String(v)).replace(/[!'()*]/g,function(c){ return "%"+c.charCodeAt(0).toString(16).toUpperCase(); }); }
+  function slug(t){ return String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40); }
+  function style(){
+    if(document.getElementById("suivi-ec-style")) return;
+    var s=document.createElement("style"); s.id="suivi-ec-style";
+    s.textContent=".suivi-ec{margin:16px 0 6px;display:grid;justify-items:center;gap:6px;text-align:center}"+
+      ".suivi-ec a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border-radius:12px;background:#E8601C;color:#fff;font:700 17px/1.2 Arial,Helvetica,sans-serif;text-decoration:none;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18);-webkit-tap-highlight-color:transparent;touch-action:manipulation}"+
+      "@media (hover:hover){.suivi-ec a:hover{background:#C4501A}}.suivi-ec a:focus-visible{outline:3px solid #1F4E78;outline-offset:3px}"+
+      ".suivi-ec p{margin:0;max-width:56ch;font-size:13px;line-height:1.45;opacity:.85}";
+    (document.head||document.documentElement).appendChild(s);
+  }
+  window.SuiviEC = {
+    slug: slug,
+    // o = { ex, titre, score, sur, points?, tu? } ; renvoie un élément à placer sous le résultat
+    bouton: function(o){
+      style();
+      var v={ ex:o.ex, titre:o.titre, cours:COURS, classe:CLASSE, score:o.score, sur:o.sur, points:o.points==null?"":o.points, c:controle(o.ex,o.score,o.sur) };
+      var q=["usp=pp_url"].concat(Object.keys(FORM.champs).map(function(k){ return FORM.champs[k]+"="+enc(v[k]); })).join("&");
+      var d=document.createElement("div"); d.className="suivi-ec";
+      var a=document.createElement("a"); a.href=FORM.url+"?"+q; a.target="_blank"; a.rel="noopener"; a.id="envoyer-resultat";
+      a.textContent="Envoyer mon résultat à l’enseignant";
+      var p=document.createElement("p");
+      p.textContent= o.tu
+        ? "Un formulaire s’ouvre, déjà rempli. Connecte-toi avec ton adresse eduge (pas ton adresse personnelle), coche « Enregistrer mon adresse e-mail », puis appuie sur « Envoyer »."
+        : "Un formulaire s’ouvre, déjà rempli. Connectez-vous avec votre adresse eduge (pas votre adresse personnelle), cochez « Enregistrer mon adresse e-mail », puis appuyez sur « Envoyer ».";
+      d.appendChild(a); d.appendChild(p); return d;
+    }
+  };
+})();
+</script>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Mise en page : portail en cartes, puis un jeu centré, consigne en haut, cas dessous. Même charte que les mini-jeux AFP et CFC. */
+:root{
+  --bleu:#1F4E78; --orange:#E8601C; --action:#C4501A; --clair:#D6E4F0;
+  --fond:#F4F7FB; --surface:#FFFFFF; --texte:#1A1A1A; --doux:#556270; --bord:#C9D5E3;
+  --juste:#1D6B3A; --juste-fond:#DDF0E3; --faux:#9A3A10; --faux-fond:#FCE8DD;
+  --segment:#EEF3F9; --titre:#1F4E78;
+  --police:Arial,Helvetica,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bleu:#2B5F8F; --orange:#F08A50; --action:#C4501A; --clair:#23405E;
+  --fond:#0F1A26; --surface:#172636; --texte:#E6EDF5; --doux:#A9B7C6; --bord:#2E4560;
+  --juste:#8FD6A6; --juste-fond:#1E3A28; --faux:#F2A27A; --faux-fond:#3D2418;
+  --segment:#1D3146; --titre:#9CC3E8; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bleu:#2B5F8F; --orange:#F08A50; --action:#C4501A; --clair:#23405E;
+  --fond:#0F1A26; --surface:#172636; --texte:#E6EDF5; --doux:#A9B7C6; --bord:#2E4560;
+  --juste:#8FD6A6; --juste-fond:#1E3A28; --faux:#F2A27A; --faux-fond:#3D2418;
+  --segment:#1D3146; --titre:#9CC3E8; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fond);color:var(--texte);font-family:var(--police);font-size:17px;line-height:1.5}
+.bande{background:var(--bleu);color:#fff}
+.bande .int{max-width:1100px;margin:0 auto;padding-block:14px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.bande h1{margin:0;font-size:1.2rem}
+.bande .classe{font-size:.85rem;font-weight:bold;background:var(--action);padding:4px 10px;border-radius:3px}
+.bande button.retour{font:inherit;font-weight:bold;color:#fff;background:transparent;border:2px solid #fff;padding:6px 12px;border-radius:4px;cursor:pointer}
+main{max-width:1100px;margin:0 auto;padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h2{color:var(--titre);font-size:1.15rem;margin:26px 0 10px;text-wrap:balance}
+h2:first-child{margin-top:0}
+p.intro{margin:0 0 6px;color:var(--doux);max-width:65ch}
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.carte{background:var(--surface);border:2px solid var(--bord);border-radius:6px;padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.carte h3{margin:0;font-size:1.05rem;color:var(--titre)}
+.carte p{margin:0;color:var(--doux);font-size:.95rem}
+.carte .pied{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:6px}
+.carte.prochain{border-style:dashed}
+.carte.prochain .etat{font-size:.85rem;font-weight:bold;color:var(--doux)}
+.etoiles{font-size:1.05rem;letter-spacing:2px;color:var(--orange);font-variant-numeric:tabular-nums;white-space:nowrap}
+.etoiles .vide{color:var(--bord)}
+.etoiles small{letter-spacing:0;color:var(--doux);font-size:.85rem;margin-left:4px}
+button.act,button.sec{font:inherit;font-weight:bold;border-radius:4px;cursor:pointer;padding:10px 18px}
+button.act{background:var(--action);color:#fff;border:2px solid var(--action)}
+button.act:hover{filter:brightness(.93)}
+button.sec{background:var(--surface);color:var(--titre);border:2px solid var(--titre)}
+button.sec:hover{background:var(--clair)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.note{background:var(--clair);padding:12px 16px;border-radius:4px;font-size:.93rem;margin-top:22px;max-width:75ch}
+.pied-page{color:var(--doux);font-size:.85rem;margin-top:26px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.lien{font:inherit;background:none;border:none;color:var(--titre);text-decoration:underline;cursor:pointer;padding:0}
+
+/* Accueil du jeu */
+.manches{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin:12px 0}
+.manche{font:inherit;text-align:left;background:var(--surface);border:2px solid var(--bord);border-radius:6px;padding:12px;cursor:pointer;color:var(--texte);display:flex;flex-direction:column;gap:4px}
+.manche:hover:not(:disabled){border-color:var(--titre)}
+.manche b{color:var(--titre)}
+.manche span{font-size:.88rem;color:var(--doux)}
+.manche:disabled{cursor:default;background:var(--fond)}
+.defi{background:var(--surface);border:2px solid var(--titre);border-radius:6px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}
+.defi p{margin:0}
+
+/* Jeu */
+.haut{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.haut .titre{font-weight:bold;color:var(--titre)}
+.progres{display:flex;gap:5px}
+.progres i{width:14px;height:14px;border-radius:50%;border:2px solid var(--titre);display:block}
+.progres i.fait{background:var(--titre)}
+.progres i.cours{background:var(--orange);border-color:var(--orange)}
+.chrono{font-weight:bold;font-size:1.2rem;font-variant-numeric:tabular-nums;color:var(--titre)}
+.chrono.fin{color:var(--faux)}
+.consigne{background:var(--surface);border:2px solid var(--titre);border-radius:6px;padding:14px 16px;margin-bottom:14px}
+.consigne .q{font-size:1.25rem;font-weight:bold;color:var(--titre);margin:2px 0 4px}
+.consigne .q em{font-style:normal;background:var(--clair);padding:0 8px;border-radius:3px}
+.consigne .aide{color:var(--doux);font-size:.93rem;margin:0}
+.consigne .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.zone{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:820px){.zone{grid-template-columns:1fr}}
+.courriel{background:var(--surface);border:1px solid var(--bord);border-radius:6px;overflow:hidden;min-width:0}
+.courriel .entete{background:var(--fond);border-bottom:1px solid var(--bord);padding:10px 14px;font-size:.88rem;color:var(--doux);display:grid;grid-template-columns:auto 1fr;gap:2px 10px}
+.courriel .entete b{color:var(--texte);font-weight:normal}
+.courriel .entete .obj{font-weight:bold;color:var(--texte)}
+.courriel .corps{padding:14px 16px;font-size:1.05rem;line-height:1.9}
+.courriel .corps p{margin:0 0 10px}
+.seg{background:var(--segment);border-radius:3px;padding:2px 3px;cursor:pointer;box-decoration-break:clone;-webkit-box-decoration-break:clone;border-bottom:2px solid transparent}
+.seg:hover{border-bottom-color:var(--titre)}
+.seg.faux{background:var(--faux-fond);color:var(--faux);border-bottom-color:var(--faux)}
+.seg.juste{background:var(--juste-fond);border-bottom-color:var(--juste)}
+.seg.montre{outline:3px solid var(--orange);outline-offset:1px}
+.tag{display:inline-block;font-size:.72rem;font-weight:bold;line-height:1.3;color:#fff;background:var(--juste);border-radius:3px;padding:1px 5px;margin-left:3px;vertical-align:middle}
+:root[data-theme="dark"] .tag{color:#0F1A26}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tag{color:#0F1A26}}
+.verrou .seg{cursor:default}
+.fiche{background:var(--surface);border:2px solid var(--bord);border-radius:6px;padding:12px 14px;min-width:0}
+.fiche h4{margin:0 0 8px;color:var(--titre);font-size:1rem}
+.fiche table{width:100%;border-collapse:collapse;font-size:.93rem}
+.fiche th{text-align:left;vertical-align:top;color:var(--titre);padding:6px 8px 6px 0;width:5.5em;white-space:nowrap}
+.fiche td{padding:6px 0;border-bottom:1px solid var(--bord);color:var(--texte)}
+.fiche tr.attente td{color:var(--doux)}
+.fiche tr.actuelle th,.fiche tr.actuelle td{background:var(--clair)}
+.fiche td.manque{color:var(--faux);font-weight:bold}
+.retourmsg{border-radius:4px;padding:10px 14px;margin-top:10px;font-size:.98rem}
+.retourmsg.ok{background:var(--juste-fond);color:var(--texte);border-left:5px solid var(--juste)}
+.retourmsg.ko{background:var(--faux-fond);color:var(--texte);border-left:5px solid var(--faux)}
+.choix{display:grid;gap:8px;margin-top:10px}
+.choix button{font:inherit;text-align:left;background:var(--surface);color:var(--texte);border:2px solid var(--bord);border-radius:4px;padding:10px 12px;cursor:pointer}
+.choix button:hover:not(:disabled){border-color:var(--titre)}
+.choix button.juste{border-color:var(--juste);background:var(--juste-fond)}
+.choix button.faux{border-color:var(--faux);background:var(--faux-fond)}
+.bilan{background:var(--surface);border:2px solid var(--titre);border-radius:6px;padding:22px;text-align:center;max-width:560px;margin:10px auto}
+.bilan .grandes{font-size:2.4rem;letter-spacing:6px;color:var(--orange)}
+.bilan .grandes .vide{color:var(--bord)}
+.bilan p{margin:8px 0}
+.bilan .actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.confirm{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap}
+/* Check-list du jour J */
+.cl-zone{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:16px;align-items:start}
+@media (max-width:820px){.cl-zone{grid-template-columns:1fr}}
+.cl-liste{background:var(--surface);border:2px solid var(--bord);border-radius:6px;padding:12px 14px;min-width:0}
+.cl-liste h4,.salle h4{margin:0 0 8px;color:var(--titre);font-size:1rem}
+.cl-liste ol{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.cl-liste li{display:grid;grid-template-columns:1.6em minmax(0,1fr);gap:6px;padding:6px 8px;border-radius:4px;font-size:.97rem}
+.cl-liste li .case{width:1.3em;height:1.3em;border:2px solid var(--titre);border-radius:3px;display:grid;place-items:center;font-size:.85rem;font-weight:bold;line-height:1}
+.cl-liste li.actuelle{background:var(--clair);font-weight:bold}
+.cl-liste li.pret .case{background:var(--juste);border-color:var(--juste);color:var(--surface)}
+.cl-liste li.regle .case{background:var(--orange);border-color:var(--orange);color:var(--surface)}
+.cl-liste li.attente{color:var(--doux)}
+.cl-fiche{margin-top:12px;font-size:.9rem;color:var(--doux);border-top:1px solid var(--bord);padding-top:8px}
+.cl-fiche b{color:var(--texte)}
+.salle{background:var(--surface);border:2px solid var(--bord);border-radius:6px;padding:12px 14px;min-width:0}
+.salle .plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.salle .zone-s{border:2px dashed var(--bord);border-radius:6px;padding:8px 10px;background:var(--fond);min-width:0}
+.salle .zone-s.vise{border:3px solid var(--orange);background:var(--surface)}
+.salle .zone-s b{display:block;color:var(--titre);font-size:.85rem;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.salle .zone-s ul{margin:0;padding-left:1.1em;font-size:.93rem}
+.salle .zone-s li{margin:2px 0}
+.ordre{display:grid;gap:8px;margin-top:10px}
+.ordre .item{display:grid;grid-template-columns:2em minmax(0,1fr) auto;align-items:center;gap:8px;background:var(--surface);border:2px solid var(--bord);border-radius:4px;padding:8px 10px}
+.ordre .item.juste{border-color:var(--juste);background:var(--juste-fond)}
+.ordre .item.faux{border-color:var(--faux);background:var(--faux-fond)}
+.ordre .num{font-weight:bold;color:var(--titre);text-align:center}
+.ordre .fl{display:flex;gap:6px}
+.ordre .fl button{font:inherit;font-weight:bold;width:2.4em;height:2.4em;border-radius:4px;border:2px solid var(--titre);background:var(--surface);color:var(--titre);cursor:pointer}
+.ordre .fl button:disabled{opacity:.3;cursor:default}
+.duo{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.duo button{min-width:9em}
+/* Tri des entreprises */
+.fiche-ent{background:var(--surface);border:2px solid var(--titre);border-radius:6px;padding:16px 18px;max-width:560px;margin:0 auto 14px;display:grid;gap:4px}
+.fiche-ent .nom{font-size:1.25rem;font-weight:bold;color:var(--titre)}
+.fiche-ent .desc{font-size:1.05rem}
+.fiche-ent .emp{font-variant-numeric:tabular-nums;color:var(--doux)}
+.fiche-ent .emp b{color:var(--texte);font-size:1.15rem}
+.fiche-ent .faits{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.fiche-ent .faits span{font-size:.82rem;font-weight:bold;background:var(--juste-fond);color:var(--texte);border-radius:3px;padding:2px 8px}
+.bacs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.bac{font:inherit;text-align:left;background:var(--surface);color:var(--texte);border:2px solid var(--titre);border-radius:6px;padding:10px 12px;cursor:pointer;display:grid;gap:4px;align-content:start;min-width:0}
+.bac:hover:not(:disabled){background:var(--clair)}
+.bac:disabled{cursor:default}
+.bac .t{font-weight:bold;font-size:1.05rem;color:var(--titre)}
+.bac .d{font-size:.85rem;color:var(--doux)}
+.bac .tas{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.bac .tas i{font-style:normal;font-size:.75rem;background:var(--fond);border:1px solid var(--bord);border-radius:3px;padding:1px 5px;color:var(--doux)}
+.bac.juste{border-color:var(--juste);background:var(--juste-fond)}
+.bac.faux{border-color:var(--faux);background:var(--faux-fond)}
+.bac.montre{outline:3px solid var(--orange);outline-offset:1px}
+.bac.juste:disabled,.bac.montre:disabled,.bac.faux:disabled{opacity:1}
+/* Calendrier à remonter */
+.cal-zone{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:820px){.cal-zone{grid-template-columns:1fr}}
+.cals{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;min-width:0}
+.mois{background:var(--surface);border:2px solid var(--bord);border-radius:6px;padding:10px;min-width:0}
+.mois h4{margin:0 0 6px;color:var(--titre);font-size:1rem;text-align:center}
+.mois .grille7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.mois .jsem{font-size:.75rem;font-weight:bold;color:var(--doux);text-align:center;padding:2px 0}
+.jour{font:inherit;font-size:.95rem;font-variant-numeric:tabular-nums;min-height:2.6em;border:1px solid var(--bord);border-radius:4px;background:var(--fond);color:var(--texte);cursor:pointer;padding:2px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;min-width:0}
+.jour:hover:not(:disabled){border-color:var(--titre);background:var(--clair)}
+.jour.vide{visibility:hidden}
+.jour.we{color:var(--doux)}
+.jour small{font-size:.62rem;font-weight:bold;line-height:1}
+.jour.evt{background:var(--orange);border-color:var(--orange);color:#fff;font-weight:bold}
+:root[data-theme="dark"] .jour.evt{color:#0F1A26}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .jour.evt{color:#0F1A26}}
+.jour.evt:hover:not(:disabled){background:var(--orange);border-color:var(--titre)}
+.jour.place:hover:not(:disabled){background:var(--juste-fond)}
+.jour.place{background:var(--juste-fond);border:2px solid var(--juste);font-weight:bold;color:var(--texte)}
+.jour.faux{background:var(--faux-fond);border:2px solid var(--faux)}
+.jour.montre{outline:3px solid var(--orange);outline-offset:1px}
+.retro{background:var(--surface);border:2px solid var(--bord);border-radius:6px;padding:12px 14px;min-width:0}
+.retro h4{margin:0 0 8px;color:var(--titre);font-size:1rem}
+.retro table{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:6px}
+.retro td{padding:5px 4px;border-bottom:1px solid var(--bord);vertical-align:top}
+.retro td.d{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:bold;color:var(--titre)}
+.retro tr.attente td{color:var(--doux)}
+.retro tr.attente td.d{font-weight:normal}
+.retro tr.evt td{color:var(--orange);font-weight:bold}
+.retro tr.actuelle td{background:var(--clair);color:var(--texte)}
+/* Qui s'en occupe ? */
+.boite-zone{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:16px;align-items:start}
+@media (max-width:820px){.boite-zone{grid-template-columns:1fr}.boite{order:2}}
+.boite{background:var(--surface);border:2px solid var(--bord);border-radius:6px;padding:12px 14px;min-width:0}
+.boite h4{margin:0 0 8px;color:var(--titre);font-size:1rem}
+.boite ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.boite li{padding:6px 8px;border-radius:4px;font-size:.9rem;display:grid;gap:2px;color:var(--doux);border-left:3px solid var(--bord)}
+.boite li.actuel{background:var(--clair);color:var(--texte);font-weight:bold;border-left-color:var(--orange)}
+.boite li.envoye{color:var(--texte);border-left-color:var(--juste)}
+.boite li .vers{font-size:.8rem;font-weight:bold;color:var(--juste)}
+.boite-msg{display:grid;gap:12px;min-width:0}
+.boite-msg .fiche-ent,.boite-msg .courriel{margin:0;max-width:none}
+/* Organigramme à remplir */
+.orga-zone{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:16px;align-items:start}
+@media (max-width:900px){.orga-zone{grid-template-columns:1fr}}
+.presentation{background:var(--surface);border:2px solid var(--bord);border-radius:6px;padding:12px 14px;min-width:0}
+.presentation h4{margin:0 0 6px;color:var(--titre);font-size:1rem}
+.presentation p{margin:0 0 8px;font-size:.97rem}
+.orga-defile{overflow-x:auto;background:var(--surface);border:2px solid var(--bord);border-radius:6px;padding:12px 6px}
+.orga{min-width:max-content;margin:0 auto;display:flex;justify-content:center}
+.orga ul{padding:18px 0 0;margin:0;position:relative;display:flex;justify-content:center}
+.orga > ul{padding-top:0}
+.orga li{list-style:none;position:relative;padding:18px 4px 0;display:flex;flex-direction:column;align-items:center}
+.orga > ul > li{padding-top:0}
+.orga li::before,.orga li::after{content:"";position:absolute;top:0;right:50%;width:50%;height:18px;border-top:2px solid var(--titre)}
+.orga li::after{right:auto;left:50%;border-left:2px solid var(--titre)}
+.orga li:only-child::before,.orga li:only-child::after{display:none}
+.orga li:only-child{padding-top:18px}
+.orga li:only-child > .poste{position:relative}
+.orga li:only-child > .poste::before{content:"";position:absolute;left:50%;top:-18px;height:18px;border-left:2px solid var(--titre)}
+.orga > ul > li:only-child > .tete-orga .poste::before{display:none}
+.orga li:first-child::before,.orga li:last-child::after{border:0 none}
+.orga li:last-child::before{border-right:2px solid var(--titre);border-radius:0 4px 0 0}
+.orga li:first-child::after{border-radius:4px 0 0 0}
+.orga ul ul::before{content:"";position:absolute;top:0;left:50%;height:18px;border-left:2px solid var(--titre)}
+.tete-orga{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;width:100%}
+.lien-conseil{display:flex;align-items:center}
+.lien-conseil i{display:block;width:22px;border-top:2px dashed var(--titre)}
+.poste{border:2px solid var(--titre);border-radius:6px;background:var(--surface);padding:6px 8px;min-width:104px;max-width:140px;text-align:center;display:grid;gap:2px}
+.poste .role{font-size:.72rem;color:var(--doux);line-height:1.2}
+.poste .nom{font-weight:bold;font-size:.9rem;color:var(--doux)}
+.poste.rempli{background:var(--juste-fond);border-color:var(--juste)}
+.poste.rempli .nom{color:var(--texte)}
+.poste.vise{border:3px solid var(--orange);background:var(--clair)}
+.poste.vise .nom{color:var(--orange)}
+.poste.conseil{border-style:dashed}
+.noms{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.noms button.juste{border-color:var(--juste);background:var(--juste-fond)}
+.noms button.faux{border-color:var(--faux);background:var(--faux-fond)}
+/* Quelle fonction ? */
+.bac .t.fn{font-family:Consolas,"Courier New",monospace;letter-spacing:.02em}
+/* Le bon graphique */
+.graph-boite{background:var(--surface);border:2px solid var(--bord);border-radius:6px;padding:8px;max-width:520px;margin:0 auto 14px}
+.mini-graph{display:block;width:100%;height:auto}
+@media (prefers-reduced-motion:no-preference){.seg,.choix button{transition:background-color .15s}}
+</style>
+
+<div class="bande"><div class="int">
+  <h1 id="titreBande">Mini-jeux Préqualifiant</h1>
+  <span class="classe">Préqualifiant</span>
+  <button class="retour" id="btnRetour" hidden>Tous les jeux</button>
+</div></div>
+<main id="app"></main>
+
+<script>
+
+(function(){
+"use strict";
+
+/* ---------- Portail ---------- */
+var JEUX = [
+ {groupe:"Dynamiques commerciales", liste:[
+  {id:"tri", titre:"Le tri des entreprises", texte:"CG2. Entreprise ou pas ? Biens, services ou les deux ? Primaire, secondaire ou tertiaire ?", pret:true},
+  {id:"autour", titre:"Autour de l'entreprise", texte:"CG3. Les parties prenantes, ce qu'elles attendent, la clientèle visée et les fournisseurs.", pret:true},
+  {id:"marketing", titre:"Les 4P et l'éthique", texte:"CG4. Produit, prix, place, promotion. Obligation légale ou engagement volontaire ? Vague ou vérifiable ?", pret:true},
+  {id:"flux", titre:"Ça entre ou ça sort ?", texte:"CG5. Entrées et sorties, recettes et dépenses, chiffre d'affaires et bénéfice.", pret:true}
+ ]}
+];
+
+/* ---------- Progression (navigateur de l'élève seulement) ---------- */
+var CLE = "minijeux-preq:v1";
+var IDS_JEUX = ["tri","autour","marketing","flux"];
+function progVide(){ var p={}; IDS_JEUX.forEach(function(k){ p[k]={etoiles:{}, defi:0}; }); return p; }
+var prog = progVide();
+try{ var lu = JSON.parse(localStorage.getItem(CLE)||"null"); if(lu && typeof lu==="object"){ IDS_JEUX.forEach(function(k){ if(lu[k]){ prog[k].etoiles = lu[k].etoiles||{}; prog[k].defi = lu[k].defi||0; } }); } }catch(e){}
+function sauver(){ try{ localStorage.setItem(CLE, JSON.stringify(prog)); }catch(e){} }
+
+/* ---------- Outils ---------- */
+var app = document.getElementById("app");
+function el(tag, attrs, enfants){
+  var n = document.createElement(tag);
+  if(attrs) for(var a in attrs){
+    if(a==="class") n.className = attrs[a];
+    else if(a==="text") n.textContent = attrs[a];
+    else if(a.slice(0,2)==="on") n.addEventListener(a.slice(2), attrs[a]);
+    else n.setAttribute(a, attrs[a]);
+  }
+  (enfants||[]).forEach(function(c){ if(c==null) return; n.appendChild(typeof c==="string"? document.createTextNode(c) : c); });
+  return n;
+}
+function etoiles(n, max){
+  var s = el("span",{class:"etoiles","aria-label":n+" étoiles sur "+max});
+  if(max<=3){ for(var i=0;i<max;i++) s.appendChild(el("span",{class:i<n?"":"vide",text:"★"})); }
+  else { s.appendChild(el("span",{text:"★"})); s.appendChild(el("small",{text:n+" / "+max})); }
+  return s;
+}
+function melanger(t){ t=t.slice(); for(var i=t.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var x=t[i]; t[i]=t[j]; t[j]=x; } return t; }
+function totalEtoiles(jeu){ var t=0, e=prog[jeu].etoiles; for(var k in e) t+=e[k]; return t; }
+function nbManches(jeu){ if(jeu==="tri") return TRI.length; return jeu==="autour"? AUTOUR.length : (jeu==="marketing"? MARKETING.length : (jeu==="flux"? FLUX.length : 0)); }
+var minuteur = null;
+function stopMinuteur(){ if(minuteur){ clearInterval(minuteur); minuteur=null; } }
+/* Vision, phase 3 : après une erreur dans un défi, la correction reste affichée, chrono arrêté, jusqu'au bouton « Continuer » */
+function boutonSuivantDefi(suite){
+  var msgs = app.querySelectorAll(".retourmsg"), m = msgs[msgs.length-1];
+  var b = el("button",{class:"act",text:"Continuer",onclick:function(){ b.disabled = true; suite(); }});
+  var d = el("div",{class:"actions"},[b]);
+  if(m && m.parentNode) m.parentNode.insertBefore(d, m.nextSibling); else app.appendChild(d);
+  try { b.focus({preventScroll:false}); } catch(e){ b.focus(); }
+}
+function retourMsg(conteneur, ok, texte, suite, libelle){
+  var old = conteneur.querySelector(".retourmsg"); if(old) old.remove();
+  var m = el("div",{class:"retourmsg "+(ok?"ok":"ko")},[ texte ]);
+  if(suite) m.appendChild(el("div",{class:"actions"},[ el("button",{class:"act",text:libelle||"Continuer",onclick:suite}) ]));
+  conteneur.appendChild(m);
+  var b = m.querySelector("button"); if(b) b.focus();
+}
+function bilanManche(jeu, i, erreurs, consigne, rejouer, suivante, retour){
+  var n = erreurs===0? 3 : (erreurs<=2? 2 : 1);
+  if(!prog[jeu].etoiles[i] || prog[jeu].etoiles[i]<n){ prog[jeu].etoiles[i]=n; sauver(); }
+  consigne.innerHTML = "";
+  var phrase = erreurs===0? "Sans aucune erreur. Bravo." : (erreurs===1? "Une seule erreur. Très bien." : erreurs+" erreurs. La manche est terminée.");
+  var acts = el("div",{class:"actions"});
+  if(suivante) acts.appendChild(el("button",{class:"act",text:"Manche suivante",onclick:suivante}));
+  acts.appendChild(el("button",{class:"sec",text:"Rejouer cette manche",onclick:rejouer}));
+  acts.appendChild(el("button",{class:"sec",text:"Choisir une manche",onclick:retour}));
+  var g = el("div",{class:"grandes"}); for(var s=0;s<3;s++) g.appendChild(el("span",{class:s<n?"":"vide",text:"★"}));
+  consigne.appendChild(el("div",{class:"bilan"},[ g, el("p",{},[el("b",{text:phrase})]), acts ]));
+  var nomJeu = jeu; JEUX.forEach(function(gr){ gr.liste.forEach(function(x){ if(x.id===jeu) nomJeu = x.titre; }); });
+  consigne.appendChild(SuiviEC.bouton({ ex: "mini-jeux-preq-" + jeu + "-m" + (i + 1), titre: nomJeu + " · Manche " + (i + 1), score: n, sur: 3 }));
+  var b = consigne.querySelector("button"); if(b) b.focus();
+}
+function accueilJeu(cfg){
+  btnRetour.hidden = false;
+  document.getElementById("titreBande").textContent = cfg.titre;
+  app.classList.remove("verrou");
+  app.innerHTML = "";
+  app.appendChild(el("h2",{text:"Choisissez une manche"}));
+  app.appendChild(el("p",{class:"intro",text:cfg.intro}));
+  var m = el("div",{class:"manches"});
+  cfg.manches.forEach(function(c,i){
+    var ouvert = i===0 || prog[cfg.id].etoiles[i-1]>0;
+    var b = el("button",{class:"manche"},[ el("b",{text:"Manche "+(i+1)}), el("span",{text:ouvert? c.titre : "Réussissez la manche "+i+" d'abord"}), el("span",{text:c.niveau}), etoiles(prog[cfg.id].etoiles[i]||0,3) ]);
+    if(!ouvert) b.disabled = true; else b.addEventListener("click", function(){ cfg.jouer(i); });
+    m.appendChild(b);
+  });
+  app.appendChild(m);
+  var record = prog[cfg.id].defi;
+  app.appendChild(el("div",{class:"defi"},[
+    el("div",{},[ el("p",{},[el("b",{text:"Défi 2 minutes"})]), el("p",{class:"intro",text:cfg.defiTexte+" Le chrono s'arrête pendant la correction."+(record? " Votre record est de "+record+" bonnes réponses." : "")}) ]),
+    el("button",{class:"sec",text:"Lancer le défi",onclick:cfg.defi})
+  ]));
+  app.appendChild(el("div",{class:"note"},[ el("b",{text:"Rappel du cours. "}), cfg.rappel ]));
+}
+
+/* ---------- Navigation ---------- */
+var btnRetour = document.getElementById("btnRetour");
+btnRetour.addEventListener("click", function(){ aller(""); });
+function aller(h){ if(location.hash.replace("#","")===h) route(); else location.hash = h; }
+window.addEventListener("hashchange", route);
+function route(){
+  stopMinuteur();
+  var h = location.hash.replace("#","");
+  window.scrollTo(0,0);
+  if(h==="autour") accueilAutour();
+  else if(h==="marketing") accueilMarketing();
+  else if(h==="tri") accueilTri();
+  else if(h==="flux") accueilFlux();
+  else portail();
+}
+function portail(){
+  btnRetour.hidden = true;
+  document.getElementById("titreBande").textContent = "Mini-jeux Préqualifiant";
+  app.classList.remove("verrou");
+  app.innerHTML = "";
+  app.appendChild(el("p",{class:"intro",text:"Des jeux courts pour vérifier que vous savez appliquer le cours à des situations de travail. Une manche dure quelques minutes. Gagnez jusqu'à trois étoiles par manche."}));
+  JEUX.forEach(function(g){
+    app.appendChild(el("h2",{text:g.groupe}));
+    var grille = el("div",{class:"grille"});
+    g.liste.forEach(function(j){
+      var pied = j.pret? el("div",{class:"pied"},[ etoiles(totalEtoiles(j.id), nbManches(j.id)*3), el("button",{class:"act",text:"Jouer",onclick:function(){ aller(j.id); }}) ])
+                       : el("div",{class:"pied"},[ el("span",{class:"etat",text:"En préparation"}) ]);
+      grille.appendChild(el("div",{class:"carte"+(j.pret?"":" prochain")},[ el("h3",{text:j.titre}), el("p",{text:j.texte}), pied ]));
+    });
+    app.appendChild(grille);
+  });
+  var pp = el("div",{class:"pied-page"},[ el("span",{text:"Vos étoiles restent sur cet appareil. Rien n'est envoyé, sauf par le bouton « Envoyer mon résultat »."}) ]);
+  var zone = el("span",{class:"confirm"});
+  var b = el("button",{class:"lien",text:"Effacer mes étoiles"});
+  b.addEventListener("click", function(){
+    zone.innerHTML="";
+    zone.appendChild(el("span",{text:"Tout effacer ?"}));
+    zone.appendChild(el("button",{class:"sec",text:"Oui, effacer",onclick:function(){ prog=progVide(); sauver(); portail(); }}));
+    zone.appendChild(el("button",{class:"lien",text:"Annuler",onclick:function(){ portail(); }}));
+  });
+  zone.appendChild(b); pp.appendChild(zone);
+  app.appendChild(pp);
+}
+
+/* ---------- Autour de l'entreprise : données ---------- */
+var A_OPTS = {
+ cote:{q:"Cet acteur est-il interne ou externe ?", options:[
+   {id:"interne", t:"Interne", d:"Il fait partie de l'entreprise et y travaille."},
+   {id:"externe", t:"Externe", d:"Il est à l'extérieur, mais en lien avec l'entreprise."}]},
+ acteur:{q:"Quelle partie prenante est-ce ?", options:[
+   {id:"direction", t:"Direction, propriétaires", d:"Décident, dirigent, fixent les objectifs."},
+   {id:"employes", t:"Employés", d:"Réalisent le travail au quotidien."},
+   {id:"apprentis", t:"Apprentis", d:"Apprennent le métier en travaillant."},
+   {id:"clients", t:"Clients", d:"Achètent et font vivre l'entreprise."},
+   {id:"fournisseurs", t:"Fournisseurs", d:"Livrent les matières et le matériel."},
+   {id:"banques", t:"Banques", d:"Prêtent de l'argent pour investir."},
+   {id:"etat", t:"État, autorités", d:"Perçoivent les impôts, fixent les règles."},
+   {id:"concurrents", t:"Concurrents", d:"Proposent des offres semblables aux mêmes clients."},
+   {id:"syndicats", t:"Syndicats", d:"Défendent les intérêts des salariés."}]},
+ chaine:{q:"Pour cette entreprise, qui est-ce ?", options:[
+   {id:"amont", t:"Son fournisseur, en amont", d:"Il lui livre ce dont elle a besoin."},
+   {id:"aval", t:"Son client, en aval", d:"Il lui achète ce qu'elle produit."}]}
+};
+var AUTOUR = [
+ { titre:"Dedans ou dehors ?", niveau:"8 acteurs, avec la question à se poser", kind:"cote", aide:true, contexte:"La pizzeria Da Carla, aux Eaux-Vives, emploie un pizzaiolo, deux serveuses et une apprentie.", tas:true, cas:[
+   {texte:"Carla, la patronne, qui fixe les prix et décide des horaires", rep:["interne"], expl:"Elle fait partie de l'entreprise et la dirige."},
+   {texte:"Le pizzaiolo, salarié de la pizzeria", rep:["interne"], expl:"Il travaille dans l'entreprise."},
+   {texte:"Le grossiste qui livre la farine et la mozzarella", rep:["externe"], expl:"Il ne travaille pas dans la pizzeria, il la livre."},
+   {texte:"L'apprentie de 1re année", rep:["interne"], expl:"Elle apprend le métier en travaillant dans l'entreprise."},
+   {texte:"La famille qui commande quatre pizzas le vendredi", rep:["externe"], expl:"Les clients sont à l'extérieur de l'entreprise."},
+   {texte:"La banque qui a prêté l'argent du nouveau four", rep:["externe"], expl:"Elle est en lien avec la pizzeria, mais n'y travaille pas."},
+   {texte:"La pizzeria concurrente, à deux rues", rep:["externe"], expl:"Elle vise les mêmes clients, depuis l'extérieur."},
+   {texte:"L'administration fiscale du canton", rep:["externe"], expl:"L'État perçoit les impôts, il est externe."}
+ ]},
+ { titre:"Qui est-ce ?", niveau:"9 descriptions, rôles affichés", kind:"acteur", aide:true, contexte:"L'atelier de vélos Rouage, à Plainpalais.", cas:[
+   {texte:"Il vend à l'atelier les pneus, les chaînes et les freins.", rep:["fournisseurs"], expl:"Il livre le matériel nécessaire, c'est un fournisseur."},
+   {texte:"Elle lui a prêté 20'000 francs pour agrandir l'atelier.", rep:["banques"], expl:"Prêter de l'argent pour investir, c'est le rôle de la banque."},
+   {texte:"Il apporte son vélo à réparer et paie la facture.", rep:["clients"], expl:"Il achète un service, c'est un client."},
+   {texte:"Il répare les vélos toute la journée et reçoit un salaire.", rep:["employes"], expl:"Il réalise le travail au quotidien, c'est un employé."},
+   {texte:"Il fixe les règles d'hygiène et de sécurité et perçoit les impôts.", rep:["etat"], expl:"C'est l'État, avec les autorités publiques."},
+   {texte:"Un autre atelier de vélos ouvre en face et propose les mêmes réparations.", rep:["concurrents"], expl:"Il vise les mêmes clients avec une offre semblable."},
+   {texte:"Il apprend le métier de mécanicien en vélo, trois jours par semaine à l'atelier.", rep:["apprentis"], expl:"Il apprend le métier en travaillant, c'est un apprenti."},
+   {texte:"Il négocie avec les patrons des ateliers des salaires minimums pour les mécaniciens.", rep:["syndicats"], expl:"Défendre les intérêts des salariés, c'est le rôle du syndicat."},
+   {texte:"Elle a créé l'atelier, elle décide des investissements et des prix.", rep:["direction"], expl:"Décider et diriger, c'est la direction, ici la propriétaire."}
+ ]},
+ { titre:"Ce qu'il attend", niveau:"6 acteurs, choisir leur attente", type:"qcm", contexte:"L'épicerie Au Petit Marché, à Carouge.", cas:[
+   {texte:"La vendeuse salariée de l'épicerie", choix:["Un salaire versé à temps, de bonnes conditions de travail","Des prix bas sur les fruits","Être payée à trente jours"], bonne:0, expl:"Un employé apporte son travail et attend un salaire, de bonnes conditions et la sécurité de l'emploi."},
+   {texte:"Le producteur de légumes qui livre l'épicerie", choix:["Une bonne formation","Être payé à temps et recevoir des commandes régulières","Le respect des horaires d'ouverture"], bonne:1, expl:"Un fournisseur attend d'être payé à temps et des commandes régulières."},
+   {texte:"Une cliente du quartier", choix:["Des produits frais et un bon accueil, à un prix juste","Le paiement des impôts","Un bénéfice élevé"], bonne:0, expl:"Un client attend un bon produit ou un bon service, à un prix juste."},
+   {texte:"La commune de Carouge", choix:["Des commandes régulières","Le respect des règles et le paiement des impôts","Un salaire versé à temps"], bonne:1, expl:"L'État et les autorités attendent le respect des lois et le paiement des impôts."},
+   {texte:"Le propriétaire de l'épicerie", choix:["Que l'épicerie réussisse et dégage un bénéfice","Des prix toujours plus bas","Une augmentation de salaire"], bonne:0, expl:"La direction et les propriétaires attendent que l'entreprise réussisse et dégage un bénéfice."},
+   {texte:"La banque qui a prêté l'argent de la vitrine réfrigérée", choix:["Un bon encadrement","Être remboursée, avec les intérêts","Des produits frais"], bonne:1, expl:"La banque prête de l'argent et attend d'être remboursée, avec un intérêt."}
+ ]},
+ { titre:"La bonne cible", niveau:"6 offres, choisir la clientèle visée", type:"qcm", cas:[
+   {texte:"Un abonnement de fitness à 29 francs par mois, ouvert jusqu'à minuit, près de l'université", choix:["Des étudiants et des apprentis au petit budget, aux horaires irréguliers","Des retraités qui veulent un coach privé","Tout le monde"], bonne:0, expl:"Le prix bas, les horaires tardifs et le lieu parlent à des jeunes au petit budget. « Tout le monde » n'est jamais une cible."},
+   {texte:"Des plats cuisinés livrés à domicile, avec des menus mixés et sans sel", choix:["Des sportifs qui veulent prendre du muscle","Des personnes âgées qui cuisinent difficilement","Des étudiants pressés"], bonne:1, expl:"Les menus mixés et sans sel répondent aux besoins de personnes âgées."},
+   {texte:"Un atelier de bricolage le mercredi après-midi, pour les 6 à 10 ans", choix:["Les enfants de cet âge, et leurs parents qui paient l'atelier","Les adolescents","Les grands-parents seulement"], bonne:0, expl:"La cible est l'enfant qui participe, et le parent qui choisit et paie."},
+   {texte:"Une montre de luxe à 9'000 francs, vendue dans une boutique de la rue du Rhône", choix:["Des collégiens","Des adultes au budget élevé, qui cherchent un objet rare","Des familles nombreuses"], bonne:1, expl:"Le prix et le lieu visent des adultes au budget élevé."},
+   {texte:"Un commerçant répond « tout le monde » quand on lui demande sa cible.", choix:["C'est une bonne réponse, il ne perd aucun client","Ce n'est pas une cible. Il ne sait ni quel prix fixer, ni quand ouvrir, ni où faire sa publicité","C'est une cible, mais trop petite"], bonne:1, expl:"Une cible se décrit avec des éléments concrets, l'âge, le budget, le mode de vie et le lieu."},
+   {texte:"Pour décrire la cible d'une laverie ouverte jusqu'à 23 heures dans un quartier d'étudiants, quels éléments utiliser ?", choix:["Des gens sympas","L'âge, le budget, le mode de vie et le lieu","La couleur préférée"], bonne:1, expl:"On décrit la cible avec des éléments concrets qui permettraient de reconnaître ce client dans la rue."}
+ ]},
+ { titre:"En amont, en aval", niveau:"8 questions sur les fournisseurs, sans aide", type:"mixte", cas:[
+   {kind:"chaine", texte:"Un apiculteur vend son miel à une biscuiterie, qui vend ses biscuits à une épicerie. Pour la biscuiterie, l'apiculteur est…", rep:["amont"], expl:"Il livre le miel dont la biscuiterie a besoin, il est en amont."},
+   {kind:"chaine", texte:"Même chaîne. Pour la biscuiterie, l'épicerie est…", rep:["aval"], expl:"L'épicerie achète les biscuits, elle est en aval."},
+   {kind:"chaine", texte:"Un torréfacteur achète du café vert à une coopérative et vend son café grillé à des restaurants. Pour le torréfacteur, la coopérative est…", rep:["amont"], expl:"Elle lui livre la matière première, elle est en amont."},
+   {kind:"qcm", texte:"Un traiteur achète tout son poisson à un seul grossiste. Le grossiste ne peut plus livrer pendant une semaine. Comment s'appelle ce risque ?", choix:["La dépendance envers un seul fournisseur","La concurrence","Le bénéfice"], bonne:0, expl:"Avec un seul fournisseur, l'entreprise dépend entièrement de lui. Un deuxième fournisseur réduit ce risque."},
+   {kind:"qcm", texte:"Lequel est un vrai critère pour choisir un fournisseur ?", choix:["La musique d'attente au téléphone","Des livraisons toujours à l'heure","La couleur du camion de livraison"], bonne:1, expl:"La fiabilité des livraisons est un vrai critère, comme le prix, la qualité, le délai, le service après-vente et les conditions de paiement."},
+   {kind:"qcm", texte:"Une cantine scolaire doit servir des repas à 7 francs. Quel critère compte le plus pour choisir ses fournisseurs ?", choix:["Le prix","La qualité exceptionnelle","Le délai"], bonne:0, expl:"Chaque franc de plus fait dépasser son budget, le prix passe en premier."},
+   {kind:"qcm", texte:"Un fleuriste commande ses roses pour la Saint-Valentin. Quel critère compte le plus ?", choix:["Le prix le plus bas","Le délai, des roses livrées avant le 14 février","La musique d'attente"], bonne:1, expl:"Livrées après la fête, les roses ne se vendent plus. Le délai passe en premier."},
+   {kind:"qcm", texte:"Un fournisseur accorde trente jours pour payer la facture. De quel critère s'agit-il ?", choix:["Les conditions de paiement","La qualité","Le service après-vente"], bonne:0, expl:"Le délai pour payer fait partie des conditions de paiement."}
+ ]}
+];
+
+/* ---------- Autour de l'entreprise : jeu ---------- */
+function accueilAutour(){
+  accueilJeu({id:"autour", titre:"Autour de l'entreprise", manches:AUTOUR, jouer:jouerAutour, defi:lancerDefiAutour,
+    intro:"Une entreprise ne vit jamais seule. Repérez les acteurs qui l'entourent, ce qu'ils attendent d'elle, sa clientèle et ses fournisseurs.",
+    defiTexte:"Interne ou externe, et quelle partie prenante ? Le plus vite possible.",
+    rappel:"Une partie prenante a un intérêt dans l'entreprise. Interne, elle y travaille. Externe, elle est à l'extérieur mais en lien avec elle. Le fournisseur est en amont, le client en aval."});
+}
+function jouerAutour(i){
+  var m = AUTOUR[i], pos = 0, erreurs = 0, tas = {};
+  app.classList.remove("verrou");
+  app.innerHTML = "";
+  var pastilles = el("div",{class:"progres","aria-hidden":"true"});
+  m.cas.forEach(function(){ pastilles.appendChild(el("i")); });
+  app.appendChild(el("div",{class:"haut"},[ el("span",{class:"titre",text:"Manche "+(i+1)+" · "+m.titre}), pastilles ]));
+  var consigne = el("div",{class:"consigne","aria-live":"polite"});
+  var zone = el("div",{class:"zone-jeu"});
+  app.appendChild(consigne); app.appendChild(zone);
+  function qcmA(choix, bonne, expl, apres){
+    var ch = el("div",{class:"choix"}), essais = 0, bonBouton = null;
+    melanger(choix.map(function(t,j){ return j; })).forEach(function(j){
+      var b = el("button",{text:choix[j]}); if(j===bonne) bonBouton = b;
+      b.addEventListener("click", function(){
+        if(j===bonne){ b.classList.add("juste"); tous(); retourMsg(consigne, true, "Juste. "+expl, apres); return; }
+        essais++; erreurs++; b.classList.add("faux"); b.disabled = true;
+        if(essais>=2){ bonBouton.classList.add("juste"); tous(); retourMsg(consigne, false, "Non. "+expl+" La bonne réponse est en vert.", apres); }
+        else retourMsg(consigne, false, "Ce n'est pas la bonne réponse. Essayez encore.");
+      });
+      ch.appendChild(b);
+    });
+    function tous(){ Array.prototype.forEach.call(ch.children, function(x){ x.disabled = true; }); }
+    consigne.appendChild(ch);
+  }
+  function poser(){
+    var c = m.cas[pos], kind = c.kind || m.kind, essais = 0;
+    Array.prototype.forEach.call(pastilles.children, function(p,j){ p.className = j<pos? "fait" : (j===pos? "cours" : ""); });
+    consigne.innerHTML = ""; zone.innerHTML = "";
+    consigne.appendChild(el("div",{class:"aide",text:"Cas "+(pos+1)+" sur "+m.cas.length+(m.contexte? ". "+m.contexte : "")}));
+    if(kind==="qcm" || m.type==="qcm"){
+      consigne.appendChild(el("div",{class:"q",text: m.titre==="Ce qu'il attend"? "Qu'attend-il de l'entreprise ?" : (m.titre==="La bonne cible"? "Quelle réponse choisissez-vous ?" : "Quelle réponse choisissez-vous ?")}));
+      zone.appendChild(el("div",{class:"fiche-ent"},[ el("div",{class:"nom",text:c.texte}) ]));
+      return qcmA(c.choix, c.bonne, c.expl, suivant);
+    }
+    var k = A_OPTS[kind];
+    consigne.appendChild(el("div",{class:"q",text:k.q}));
+    zone.appendChild(el("div",{class:"fiche-ent"},[ el("div",{class:"nom",text:c.texte}) ]));
+    var bacs = el("div",{class:"bacs"}), boutons = {};
+    k.options.forEach(function(o){
+      var b = el("button",{class:"bac"},[ el("span",{class:"t",text:o.t}) ]);
+      if(m.aide) b.appendChild(el("span",{class:"d",text:o.d}));
+      if(m.tas){ var t = el("span",{class:"tas"}); (tas[o.id]||[]).forEach(function(n){ t.appendChild(el("i",{text:n})); }); b.appendChild(t); }
+      b.addEventListener("click", function(){
+        if(c.rep.indexOf(o.id)>=0){ b.classList.add("juste"); ranger(); retourMsg(consigne, true, "Juste. "+c.expl, suivant); return; }
+        essais++; erreurs++; b.classList.add("faux"); b.disabled = true;
+        if(essais>=2){ boutons[c.rep[0]].classList.add("montre"); ranger(); retourMsg(consigne, false, "Non. "+c.expl, suivant); }
+        else retourMsg(consigne, false, "Ce n'est pas « "+o.t+" ». Relisez et essayez encore.");
+      });
+      boutons[o.id] = b; bacs.appendChild(b);
+    });
+    function ranger(){ (tas[c.rep[0]] = tas[c.rep[0]]||[]).push(c.texte.split(",")[0]); for(var q in boutons) boutons[q].disabled = true; }
+    zone.appendChild(bacs);
+  }
+  function suivant(){
+    pos++;
+    if(pos<m.cas.length) poser();
+    else { zone.innerHTML = ""; Array.prototype.forEach.call(pastilles.children, function(p){ p.className="fait"; }); bilanManche("autour", i, erreurs, consigne, function(){ jouerAutour(i); }, i<AUTOUR.length-1? function(){ jouerAutour(i+1); } : null, accueilAutour); }
+  }
+  poser();
+}
+function lancerDefiAutour(){
+  var pool = [];
+  AUTOUR.forEach(function(m){ m.cas.forEach(function(c){ var k = c.kind || m.kind; if(k==="cote"||k==="acteur"||k==="chaine") pool.push({c:c, k:k}); }); });
+  pool = melanger(pool);
+  var pos = 0, score = 0, reste = 120, bloque = false;
+  app.classList.remove("verrou");
+  app.innerHTML = "";
+  var chrono = el("span",{class:"chrono",text:"2:00"});
+  var scoreEl = el("span",{class:"titre",text:"0 bonne réponse"});
+  app.appendChild(el("div",{class:"haut"},[ scoreEl, chrono ]));
+  var consigne = el("div",{class:"consigne","aria-live":"polite"});
+  var zone = el("div");
+  app.appendChild(consigne); app.appendChild(zone);
+  function maj(){ var m=Math.floor(reste/60), s=reste%60; chrono.textContent = m+":"+(s<10?"0":"")+s; chrono.classList.toggle("fin", reste<=15); }
+  minuteur = setInterval(function(){ if(bloque) return; reste--; maj(); if(reste<=0) fin(); }, 1000);
+  function question(){
+    if(pos>=pool.length) pool = pool.concat(melanger(pool));
+    var it = pool[pos], k = A_OPTS[it.k];
+    bloque = false;
+    consigne.innerHTML = "";
+    consigne.appendChild(el("div",{class:"q",text:k.q}));
+    zone.innerHTML = "";
+    zone.appendChild(el("div",{class:"fiche-ent"},[ el("div",{class:"nom",text:it.c.texte}) ]));
+    var bacs = el("div",{class:"bacs"});
+    k.options.forEach(function(o){
+      var b = el("button",{class:"bac"},[ el("span",{class:"t",text:o.t}) ]);
+      b.addEventListener("click", function(){
+        if(bloque) return; bloque = true;
+        var ok = it.c.rep.indexOf(o.id)>=0;
+        b.classList.add(ok?"juste":"faux");
+        if(ok){ score++; scoreEl.textContent = score+(score>1?" bonnes réponses":" bonne réponse"); }
+        consigne.appendChild(el("div",{class:"retourmsg "+(ok?"ok":"ko"),text:(ok? "Juste. " : "Non. ")+it.c.expl}));
+        if(ok) setTimeout(function(){ if(reste>0){ pos++; question(); } }, 1000); else boutonSuivantDefi(function(){ if(reste>0){ pos++; question(); } });
+      });
+      bacs.appendChild(b);
+    });
+    zone.appendChild(bacs);
+  }
+  function fin(){
+    stopMinuteur(); bloque = true;
+    var record = score>prog.autour.defi;
+    if(record){ prog.autour.defi = score; sauver(); }
+    zone.innerHTML = ""; consigne.innerHTML = "";
+    consigne.appendChild(el("div",{class:"bilan"},[
+      el("p",{class:"aide",text:"Temps écoulé"}),
+      el("div",{class:"grandes",text:String(score)}),
+      el("p",{},[el("b",{text: score+(score>1?" bonnes réponses":" bonne réponse")+(record&&score>0? ". Nouveau record." : ".")})]),
+      el("div",{class:"actions"},[ el("button",{class:"act",text:"Rejouer le défi",onclick:lancerDefiAutour}), el("button",{class:"sec",text:"Retour aux manches",onclick:accueilAutour}) ])
+    ]));
+  }
+  maj(); question();
+}
+
+/* ---------- Les 4P et l'éthique : données ---------- */
+var M_OPTS = {
+ p4:{q:"Quel P cette décision concerne-t-elle ?", options:[
+   {id:"produit", t:"Produit", d:"Ce que le client reçoit, ses caractéristiques, sa marque, ce qui l'entoure."},
+   {id:"prix", t:"Prix", d:"Le montant, les réductions, la forme du prix."},
+   {id:"place", t:"Place", d:"Le chemin par lequel l'offre arrive jusqu'au client."},
+   {id:"promotion", t:"Promotion", d:"Faire connaître l'offre."}]},
+ loi:{q:"Obligation légale ou engagement volontaire ?", options:[
+   {id:"L", t:"Obligation légale", d:"L'entreprise doit le faire, c'est la loi."},
+   {id:"E", t:"Engagement volontaire", d:"L'entreprise va plus loin que la loi, et le rend public."}]},
+ domaine:{q:"Dans quel domaine est cet engagement ?", options:[
+   {id:"environnement", t:"Environnement", d:"La nature, les ressources, les déchets."},
+   {id:"social", t:"Social", d:"Les personnes, la formation, l'intégration."},
+   {id:"transparence", t:"Transparence", d:"Informer ouvertement le public."}]},
+ verif:{q:"Cette phrase d'une charte est-elle vérifiable ?", options:[
+   {id:"V", t:"Vérifiable", d:"Une quantité, une date ou un contrôle extérieur."},
+   {id:"X", t:"Trop vague", d:"Une intention, rien à contrôler."}]}
+};
+var MARKETING = [
+ { titre:"Quel P ?", niveau:"8 décisions, définitions affichées", kind:"p4", aide:true, contexte:"Le food truck Crousti vend des crêpes sur la plaine de Plainpalais.", cas:[
+   {texte:"Proposer une crêpe sans gluten.", rep:["produit"], expl:"Cela change ce que le client reçoit. C'est le produit."},
+   {texte:"Fixer la crêpe au sucre à 5 francs.", rep:["prix"], expl:"C'est le montant demandé, le prix."},
+   {texte:"S'installer le midi devant une école de commerce.", rep:["place"], expl:"C'est le lieu où l'offre arrive jusqu'au client, la place."},
+   {texte:"Publier chaque jour sur les réseaux sociaux l'emplacement du camion.", rep:["promotion"], expl:"Faire connaître l'offre, c'est la promotion."},
+   {texte:"Accorder une crêpe offerte après dix achats.", rep:["prix"], expl:"C'est une réduction sur le prix payé."},
+   {texte:"Prendre des commandes à l'avance par message, à retirer au camion.", rep:["place"], expl:"Cela touche au chemin par lequel la crêpe arrive au client."},
+   {texte:"Servir les crêpes dans un cornet en carton recyclé, au logo du camion.", rep:["produit"], expl:"L'emballage et la marque font partie du produit."},
+   {texte:"Distribuer des flyers à la sortie du cycle d'orientation voisin.", rep:["promotion"], expl:"Les flyers font connaître l'offre."}
+ ]},
+ { titre:"Les pièges des 4P", niveau:"8 décisions, sans définitions", kind:"p4", aide:false, contexte:"Le magasin de trottinettes électriques Volta, à Carouge.", cas:[
+   {texte:"Ajouter une garantie de deux ans sur la batterie.", rep:["produit"], expl:"La garantie entoure le produit. Elle change ce que le client reçoit."},
+   {texte:"Livrer la trottinette à domicile dans tout le canton.", rep:["place"], expl:"La livraison porte sur le chemin jusqu'au client."},
+   {texte:"Accorder 15 % de réduction aux apprentis sur présentation de leur carte.", rep:["prix"], expl:"Un tarif réduit relève du prix."},
+   {texte:"Faire essayer gratuitement les trottinettes lors d'une journée portes ouvertes annoncée dans le journal local.", rep:["promotion"], expl:"L'événement et l'annonce font connaître l'offre."},
+   {texte:"Vendre aussi les trottinettes sur le site internet du magasin.", rep:["place"], expl:"Un canal de vente de plus, c'est la place, même si c'est internet."},
+   {texte:"Proposer trois modèles, de 299 à 899 francs, pour des budgets différents.", rep:["produit"], expl:"Une gamme de modèles, de l'entrée au haut de gamme, relève du produit."},
+   {texte:"Afficher 499 francs plutôt que 500 francs.", rep:["prix"], expl:"La forme du prix, ici un prix psychologique, relève du prix."},
+   {texte:"Sponsoriser le club de hockey junior de la commune.", rep:["promotion"], expl:"Le parrainage fait connaître la marque, c'est la promotion."}
+ ]},
+ { titre:"Le P qui ne va pas", niveau:"4 offres incohérentes, puis la correction", type:"qcm", cas:[
+   {texte:"Des montres suisses haut de gamme à 2'500 francs, vendues sur une table au marché aux puces, avec une affiche « prix cassés ».", choix:["Le produit","La place et la promotion","Le prix"], bonne:1, expl:"Le produit et le prix visent une clientèle aisée, mais le lieu et le message attirent des clients qui cherchent le moins cher. Correction possible, une boutique soignée et une communication sur la qualité."},
+   {texte:"Des jouets en bois pour les 3 à 6 ans, vendus dans une boutique du centre, promus uniquement sur un réseau social professionnel destiné aux entreprises.", choix:["La promotion","Le produit","La place"], bonne:0, expl:"Les parents de jeunes enfants ne sont pas sur ce réseau. Correction possible, les réseaux où sont les parents, des flyers dans les crèches et les ludothèques."},
+   {texte:"Un snack pour étudiants, près de l'université, avec un sandwich simple à 22 francs.", choix:["La place","Le prix","La promotion"], bonne:1, expl:"La cible a un petit budget. À 22 francs, le sandwich est hors de sa portée. Correction possible, un prix proche de ce que la cible accepte de payer."},
+   {texte:"Une réparation de vélos rapide et bon marché, mais dans un atelier au fond d'une cour, sans enseigne ni présence en ligne.", choix:["Le prix","Le produit","La place et la promotion"], bonne:2, expl:"Le service et le prix conviennent, mais aucun nouveau client ne peut trouver l'atelier. Correction possible, une enseigne visible et une présence sur les cartes en ligne."}
+ ]},
+ { titre:"Obligation ou engagement ?", niveau:"8 éléments, puis le domaine", kind:"loi", aide:true, cas:[
+   {texte:"Déclarer ses employés aux assurances sociales.", rep:["L"], expl:"C'est la loi, toute entreprise doit le faire."},
+   {texte:"Engager chaque année deux apprentis dans une entreprise de quinze personnes.", rep:["E"], domaine:"social", expl:"Aucune loi ne l'impose. L'entreprise va plus loin."},
+   {texte:"Respecter les règles d'hygiène dans la cuisine.", rep:["L"], expl:"Les règles d'hygiène sont une obligation légale."},
+   {texte:"Reprendre et réparer les vêtements usés vendus par la marque.", rep:["E"], domaine:"environnement", expl:"C'est un choix volontaire qui réduit les déchets."},
+   {texte:"Publier sur son site l'origine de chaque matière première.", rep:["E"], domaine:"transparence", expl:"L'entreprise informe ouvertement le public, au-delà de la loi."},
+   {texte:"Payer ses impôts.", rep:["L"], expl:"C'est une obligation légale."},
+   {texte:"Donner chaque soir les invendus à une association d'aide alimentaire.", rep:["E"], domaine:"social", expl:"Un choix volontaire qui aide des personnes. On accepte aussi l'environnement, puisqu'il évite le gaspillage.", domaineAussi:["environnement"]},
+   {texte:"Engager des personnes en situation de handicap et adapter leur poste.", rep:["E"], domaine:"social", expl:"Un engagement volontaire envers des personnes."}
+ ]},
+ { titre:"Vague, vérifiable ou écoblanchiment ?", niveau:"8 phrases de chartes, sans aide", type:"mixte", cas:[
+   {kind:"verif", texte:"« Nous plaçons l'humain au cœur de notre démarche. »", rep:["X"], expl:"Aucune quantité, aucune date, rien à contrôler."},
+   {kind:"verif", texte:"« 80 % de nos légumes viennent de moins de 50 kilomètres, liste des producteurs affichée en magasin. »", rep:["V"], expl:"Une part chiffrée, une distance et une liste que chacun peut voir."},
+   {kind:"verif", texte:"« Nous sommes soucieux de la planète. »", rep:["X"], expl:"C'est une intention, pas un engagement."},
+   {kind:"verif", texte:"« Nos pièces de rechange restent disponibles dix ans après l'achat. »", rep:["V"], expl:"Une durée précise, le client peut le vérifier."},
+   {kind:"verif", texte:"« Nos emballages sont certifiés par un organisme indépendant, dont le logo figure sur chaque boîte. »", rep:["V"], expl:"Un contrôle extérieur visible sur chaque produit."},
+   {kind:"qcm", texte:"Une marque de boissons annonce « Nos bouteilles sont en plastique recyclé ». Seule une bouteille sur trente l'est vraiment.", choix:["Un engagement solide","De l'écoblanchiment","Une obligation légale"], bonne:1, expl:"Un détail vrai présenté comme général. C'est de l'écoblanchiment."},
+   {kind:"qcm", texte:"« Nous visons la neutralité carbone. » Aucune date, aucun chiffre, aucun contrôle extérieur.", choix:["De l'écoblanchiment","Un engagement vérifiable","Une obligation légale"], bonne:0, expl:"Une intention sans date, sans chiffre et sans contrôle, présentée comme un engagement."},
+   {kind:"qcm", texte:"Comment rendre vérifiable la phrase « Nous économisons l'eau » ?", choix:["Écrire « Nous économisons vraiment beaucoup d'eau »","Annoncer une baisse chiffrée d'ici une date, et publier le relevé des compteurs","Ajouter une photo de rivière"], bonne:1, expl:"Une quantité, une date ou un contrôle extérieur rendent l'engagement vérifiable."}
+ ]}
+];
+
+/* ---------- Les 4P et l'éthique : jeu ---------- */
+function accueilMarketing(){
+  accueilJeu({id:"marketing", titre:"Les 4P et l'éthique", manches:MARKETING, jouer:jouerMarketing, defi:lancerDefiMarketing,
+    intro:"Des commerces genevois construisent leur offre. Rangez leurs décisions dans les 4P, repérez ce qui ne va pas, puis lisez leurs engagements avec un regard critique.",
+    defiTexte:"Quel P ? Obligation ou engagement ? Le plus vite possible.",
+    rappel:"Les quatre P servent la même cible. Un critère éthique est un engagement volontaire, au-delà de la loi, en environnement, social ou transparence. On demande toujours ce qui est promis, avec quel chiffre ou quelle date, et qui le vérifie."});
+}
+function jouerMarketing(i){
+  var m = MARKETING[i], pos = 0, erreurs = 0;
+  app.classList.remove("verrou");
+  app.innerHTML = "";
+  var pastilles = el("div",{class:"progres","aria-hidden":"true"});
+  m.cas.forEach(function(){ pastilles.appendChild(el("i")); });
+  app.appendChild(el("div",{class:"haut"},[ el("span",{class:"titre",text:"Manche "+(i+1)+" · "+m.titre}), pastilles ]));
+  var consigne = el("div",{class:"consigne","aria-live":"polite"});
+  var zone = el("div",{class:"zone-jeu"});
+  app.appendChild(consigne); app.appendChild(zone);
+  function qcmM(choix, bonne, expl, apres){
+    var ch = el("div",{class:"choix"}), essais = 0, bonBouton = null;
+    melanger(choix.map(function(t,j){ return j; })).forEach(function(j){
+      var b = el("button",{text:choix[j]}); if(j===bonne) bonBouton = b;
+      b.addEventListener("click", function(){
+        if(j===bonne){ b.classList.add("juste"); tous(); retourMsg(consigne, true, "Juste. "+expl, apres); return; }
+        essais++; erreurs++; b.classList.add("faux"); b.disabled = true;
+        if(essais>=2){ bonBouton.classList.add("juste"); tous(); retourMsg(consigne, false, "Non. "+expl+" La bonne réponse est en vert.", apres); }
+        else retourMsg(consigne, false, "Ce n'est pas la bonne réponse. Essayez encore.");
+      });
+      ch.appendChild(b);
+    });
+    function tous(){ Array.prototype.forEach.call(ch.children, function(x){ x.disabled = true; }); }
+    consigne.appendChild(ch);
+  }
+  function bacsM(kind, reps, aide, expl, apres){
+    var k = M_OPTS[kind], bacs = el("div",{class:"bacs"}), boutons = {}, essais = 0;
+    k.options.forEach(function(o){
+      var b = el("button",{class:"bac"},[ el("span",{class:"t",text:o.t}) ]);
+      if(aide) b.appendChild(el("span",{class:"d",text:o.d}));
+      b.addEventListener("click", function(){
+        if(reps.indexOf(o.id)>=0){ b.classList.add("juste"); fige(); retourMsg(consigne, true, "Juste. "+expl, apres); return; }
+        essais++; erreurs++; b.classList.add("faux"); b.disabled = true;
+        if(essais>=2){ boutons[reps[0]].classList.add("montre"); fige(); retourMsg(consigne, false, "Non. "+expl, apres); }
+        else retourMsg(consigne, false, "Ce n'est pas « "+o.t+" ». Relisez et essayez encore.");
+      });
+      boutons[o.id] = b; bacs.appendChild(b);
+    });
+    function fige(){ for(var q in boutons) boutons[q].disabled = true; }
+    zone.appendChild(bacs);
+  }
+  function poser(){
+    var c = m.cas[pos], kind = c.kind || m.kind;
+    Array.prototype.forEach.call(pastilles.children, function(p,j){ p.className = j<pos? "fait" : (j===pos? "cours" : ""); });
+    consigne.innerHTML = ""; zone.innerHTML = "";
+    consigne.appendChild(el("div",{class:"aide",text:"Cas "+(pos+1)+" sur "+m.cas.length+(m.contexte? ". "+m.contexte : "")}));
+    if(kind==="qcm" || m.type==="qcm"){
+      consigne.appendChild(el("div",{class:"q",text: m.type==="qcm"? "Quel P ne va pas avec les autres ?" : "Quelle réponse choisissez-vous ?"}));
+      zone.appendChild(el("div",{class:"fiche-ent"},[ el("div",{class:"nom",text:c.texte}) ]));
+      return qcmM(c.choix, c.bonne, c.expl, suivant);
+    }
+    consigne.appendChild(el("div",{class:"q",text:M_OPTS[kind].q}));
+    zone.appendChild(el("div",{class:"fiche-ent"},[ el("div",{class:"nom",text:c.texte}) ]));
+    bacsM(kind, c.rep, m.aide, c.expl, c.domaine? function(){ etapeDomaine(c); } : suivant);
+  }
+  function etapeDomaine(c){
+    consigne.innerHTML = ""; zone.innerHTML = "";
+    consigne.appendChild(el("div",{class:"aide",text:"Cas "+(pos+1)+", deuxième étape"}));
+    consigne.appendChild(el("div",{class:"q",text:M_OPTS.domaine.q}));
+    zone.appendChild(el("div",{class:"fiche-ent"},[ el("div",{class:"nom",text:c.texte}) ]));
+    var d = M_OPTS.domaine.options.filter(function(o){ return o.id===c.domaine; })[0].t.toLowerCase();
+    bacsM("domaine", [c.domaine].concat(c.domaineAussi||[]), m.aide, "Le domaine est "+d+".", suivant);
+  }
+  function suivant(){
+    pos++;
+    if(pos<m.cas.length) poser();
+    else { zone.innerHTML = ""; Array.prototype.forEach.call(pastilles.children, function(p){ p.className="fait"; }); bilanManche("marketing", i, erreurs, consigne, function(){ jouerMarketing(i); }, i<MARKETING.length-1? function(){ jouerMarketing(i+1); } : null, accueilMarketing); }
+  }
+  poser();
+}
+function lancerDefiMarketing(){
+  var pool = [];
+  MARKETING.forEach(function(m){ m.cas.forEach(function(c){ var k = c.kind || m.kind; if(k==="p4"||k==="loi"||k==="verif") pool.push({c:c, k:k}); }); });
+  pool = melanger(pool);
+  var pos = 0, score = 0, reste = 120, bloque = false;
+  app.classList.remove("verrou");
+  app.innerHTML = "";
+  var chrono = el("span",{class:"chrono",text:"2:00"});
+  var scoreEl = el("span",{class:"titre",text:"0 bonne réponse"});
+  app.appendChild(el("div",{class:"haut"},[ scoreEl, chrono ]));
+  var consigne = el("div",{class:"consigne","aria-live":"polite"});
+  var zone = el("div");
+  app.appendChild(consigne); app.appendChild(zone);
+  function maj(){ var m=Math.floor(reste/60), s=reste%60; chrono.textContent = m+":"+(s<10?"0":"")+s; chrono.classList.toggle("fin", reste<=15); }
+  minuteur = setInterval(function(){ if(bloque) return; reste--; maj(); if(reste<=0) fin(); }, 1000);
+  function question(){
+    if(pos>=pool.length) pool = pool.concat(melanger(pool));
+    var it = pool[pos], k = M_OPTS[it.k];
+    bloque = false;
+    consigne.innerHTML = "";
+    consigne.appendChild(el("div",{class:"q",text:k.q}));
+    zone.innerHTML = "";
+    zone.appendChild(el("div",{class:"fiche-ent"},[ el("div",{class:"nom",text:it.c.texte}) ]));
+    var bacs = el("div",{class:"bacs"});
+    k.options.forEach(function(o){
+      var b = el("button",{class:"bac"},[ el("span",{class:"t",text:o.t}) ]);
+      b.addEventListener("click", function(){
+        if(bloque) return; bloque = true;
+        var ok = it.c.rep.indexOf(o.id)>=0;
+        b.classList.add(ok?"juste":"faux");
+        if(ok){ score++; scoreEl.textContent = score+(score>1?" bonnes réponses":" bonne réponse"); }
+        consigne.appendChild(el("div",{class:"retourmsg "+(ok?"ok":"ko"),text:(ok? "Juste. " : "Non. ")+it.c.expl}));
+        if(ok) setTimeout(function(){ if(reste>0){ pos++; question(); } }, 1000); else boutonSuivantDefi(function(){ if(reste>0){ pos++; question(); } });
+      });
+      bacs.appendChild(b);
+    });
+    zone.appendChild(bacs);
+  }
+  function fin(){
+    stopMinuteur(); bloque = true;
+    var record = score>prog.marketing.defi;
+    if(record){ prog.marketing.defi = score; sauver(); }
+    zone.innerHTML = ""; consigne.innerHTML = "";
+    consigne.appendChild(el("div",{class:"bilan"},[
+      el("p",{class:"aide",text:"Temps écoulé"}),
+      el("div",{class:"grandes",text:String(score)}),
+      el("p",{},[el("b",{text: score+(score>1?" bonnes réponses":" bonne réponse")+(record&&score>0? ". Nouveau record." : ".")})]),
+      el("div",{class:"actions"},[ el("button",{class:"act",text:"Rejouer le défi",onclick:lancerDefiMarketing}), el("button",{class:"sec",text:"Retour aux manches",onclick:accueilMarketing}) ])
+    ]));
+  }
+  maj(); question();
+}
+
+/* ---------- Ça entre ou ça sort ? : données ---------- */
+var F_OPTS = {
+ sens:{q:"Pour l'activité, l'argent entre ou sort ?", options:[
+   {id:"E", t:"Entrée", d:"L'argent arrive dans l'activité."},
+   {id:"S", t:"Sortie", d:"L'argent part chez quelqu'un d'autre."}]},
+ nature:{q:"Recette, dépense, ou ni l'un ni l'autre ?", options:[
+   {id:"R", t:"Recette", d:"Argent reçu en échange d'une vente."},
+   {id:"D", t:"Dépense", d:"Argent payé pour ce que l'activité achète ou utilise."},
+   {id:"N", t:"Ni l'un ni l'autre", d:"L'argent change de place, ou il faudra le rendre."}]}
+};
+var FLUX = [
+ { titre:"Ça entre ou ça sort ?", niveau:"8 opérations, définitions affichées", kind:"sens", aide:true, contexte:"Le kiosque à glaces La Pistache, au bord du lac. Demandez-vous qui reçoit l'argent.", cas:[
+   {texte:"Une cliente paie deux boules en espèces.", rep:["E"], expl:"L'argent arrive au kiosque. C'est une entrée."},
+   {texte:"Le kiosque paie le lait et la crème au fermier.", rep:["S"], expl:"Le fermier reçoit l'argent. Pour le kiosque, c'est une sortie."},
+   {texte:"Un touriste paie un cornet par carte.", rep:["E"], expl:"Carte, TWINT ou espèces, le sens reste le même. C'est une entrée."},
+   {texte:"Le kiosque paie la location de son emplacement à la commune.", rep:["S"], expl:"La commune reçoit l'argent. C'est une sortie."},
+   {texte:"Une entreprise paie par TWINT quarante glaces pour la fête de son personnel.", rep:["E"], expl:"Le kiosque reçoit l'argent. C'est une entrée."},
+   {texte:"Le kiosque verse le salaire de l'étudiant engagé pour l'été.", rep:["S"], expl:"L'étudiant reçoit l'argent. C'est une sortie."},
+   {texte:"Le kiosque paie la facture d'électricité de ses congélateurs.", rep:["S"], expl:"Le fournisseur d'énergie reçoit l'argent. C'est une sortie."},
+   {texte:"Un client achète un bac de glace à emporter.", rep:["E"], expl:"L'argent arrive au kiosque. C'est une entrée."}
+ ]},
+ { titre:"Recette ou dépense ?", niveau:"8 opérations, définitions affichées", kind:"nature", aide:true, contexte:"Le salon de toilettage pour chiens Poil Net, à Lancy.", cas:[
+   {texte:"La toilette d'un caniche, payée par sa propriétaire.", rep:["R"], expl:"Le salon vend un service. C'est une recette."},
+   {texte:"L'achat de shampoings pour chiens chez le grossiste.", rep:["D"], expl:"Le salon paie ce qu'il utilise. C'est une dépense."},
+   {texte:"La banque prête 4 000 francs pour une baignoire neuve.", rep:["N"], expl:"L'argent entre, mais il ne vient pas d'une vente et il faudra le rendre."},
+   {texte:"La vente d'une brosse à une cliente.", rep:["R"], expl:"C'est une vente, donc une recette."},
+   {texte:"La prime d'assurance du salon.", rep:["D"], expl:"Le salon paie un service qu'il utilise. C'est une dépense."},
+   {texte:"La toiletteuse met 300 francs de son épargne dans la caisse.", rep:["N"], expl:"C'est un apport de la propriétaire, pas une vente. Ni recette ni dépense."},
+   {texte:"Le salaire de l'apprenti.", rep:["D"], expl:"Le salon paie le travail qu'il utilise. C'est une dépense."},
+   {texte:"Le dépôt de l'argent de la caisse sur le compte du salon.", rep:["N"], expl:"L'argent change seulement de place. Ni recette ni dépense."}
+ ]},
+ { titre:"Les pièges, le sens puis la nature", niveau:"8 opérations en deux étapes, sans aide", kind:"sens", aide:false, contexte:"Le magasin de jeux de société Le Dé d'Or, aux Eaux-Vives.", cas:[
+   {texte:"La banque prête 6 000 francs pour agrandir le magasin.", rep:["E"], nature:["N"], expl:"L'argent arrive au magasin. C'est une entrée.", explN:"Ce n'est pas une vente, et il faudra le rendre. Ni recette ni dépense."},
+   {texte:"Le magasin rembourse 500 francs de ce prêt.", rep:["S"], nature:["N"], expl:"La banque reçoit l'argent. C'est une sortie.", explN:"Le magasin rend l'argent qu'on lui a prêté. Ce n'est pas une dépense."},
+   {texte:"Un client paie un jeu de stratégie par TWINT.", rep:["E"], nature:["R"], expl:"L'argent arrive au magasin, TWINT ne change pas le sens.", explN:"C'est une vente, donc une recette."},
+   {texte:"Une école paie une animation jeux dans ses classes.", rep:["E"], nature:["R"], expl:"L'école paie le magasin. C'est une entrée.", explN:"Le magasin vend un service. C'est une recette."},
+   {texte:"Le magasin paie les jeux commandés au distributeur.", rep:["S"], nature:["D"], expl:"Le distributeur reçoit l'argent. C'est une sortie.", explN:"Le magasin achète sa marchandise. C'est une dépense."},
+   {texte:"Le patron apporte 1 000 francs de son argent personnel.", rep:["E"], nature:["N"], expl:"L'argent arrive dans le magasin. C'est une entrée.", explN:"C'est un apport du patron, pas une vente. Ni recette ni dépense."},
+   {texte:"Le magasin paie son loyer.", rep:["S"], nature:["D"], expl:"Le propriétaire reçoit l'argent. C'est une sortie.", explN:"Le magasin paie le local qu'il utilise. C'est une dépense."},
+   {texte:"Les participants paient 10 francs chacun pour la soirée jeux du vendredi.", rep:["E"], nature:["R"], expl:"L'argent arrive au magasin. C'est une entrée.", explN:"Le magasin vend une soirée. C'est une recette."}
+ ]},
+ { titre:"Chiffre d'affaires ou bénéfice ?", niveau:"5 questions, petits calculs", type:"qcm", contexte:"Le studio photo Déclic, à Plainpalais.", cas:[
+   {q:"Quel est le chiffre d'affaires du lundi ?", texte:"Lundi, le studio fait 6 séances photo à 90 francs et vend 10 tirages encadrés à 15 francs.", choix:["690 francs","540 francs","105 francs"], bonne:0, expl:"6 × 90 = 540 et 10 × 15 = 150. 540 + 150 = 690 francs, le total des ventes."},
+   {q:"Quel est le bénéfice du lundi ?", texte:"Les ventes du lundi font 690 francs. Les dépenses du jour, matériel, part du loyer et salaire, font 410 francs.", choix:["1 100 francs","280 francs","410 francs"], bonne:1, expl:"Bénéfice = chiffre d'affaires moins dépenses. 690 − 410 = 280 francs."},
+   {q:"La photographe a-t-elle raison ?", texte:"La photographe dit « On a gagné 690 francs aujourd'hui ».", choix:["Oui, toutes les ventes sont un gain","Non, 690 francs est le chiffre d'affaires, le gain est le bénéfice, 280 francs","Non, il faut ajouter les dépenses aux ventes"], bonne:1, expl:"Le chiffre d'affaires compte les ventes. Ce qui est gagné, c'est ce qui reste une fois les dépenses retirées."},
+   {q:"Pourquoi la caisse ne contient-elle pas 690 francs ?", texte:"Le soir, la caisse du studio contient 230 francs.", choix:["Le chiffre d'affaires a été mal calculé","Une partie des clients a payé par carte ou par TWINT, cet argent est sur le compte","Les dépenses ont été ajoutées à la caisse"], bonne:1, expl:"La caisse ne contient que les espèces. Les paiements par carte ou TWINT arrivent sur le compte."},
+   {q:"Quel studio a gagné le plus ce mois-ci ?", texte:"Studio A, ventes 18 000 francs, dépenses 16 500 francs. Studio B, ventes 12 000 francs, dépenses 9 000 francs.", choix:["Le studio A, il vend plus","Les deux ont gagné autant","Le studio B, 3 000 francs contre 1 500"], bonne:2, expl:"A gagne 18 000 − 16 500 = 1 500 francs. B gagne 12 000 − 9 000 = 3 000 francs. Vendre plus ne veut pas dire gagner plus."}
+ ]},
+ { titre:"Relever la semaine", niveau:"6 questions, sans aide", type:"qcm", contexte:"L'atelier de céramique Terre et Feu, à Meyrin.", cas:[
+   {q:"Quelle est la première étape pour relever la semaine ?", texte:"Mme Okafor a devant elle les tickets, les factures et les quittances de la semaine.", choix:["Classer les pièces par date","Additionner les entrées","Calculer le bénéfice"], bonne:0, expl:"On classe d'abord les pièces par date, puis on écrit une ligne par opération."},
+   {q:"Quel libellé est le plus clair ?", texte:"Un client a payé son cours de poterie du samedi.", choix:["Vente","M. Favre, cours de poterie du samedi","Argent reçu"], bonne:1, expl:"Un bon libellé dit qui et quoi."},
+   {q:"Quelle pièce montre tous les mouvements du compte bancaire ?", texte:"Mme Okafor veut vérifier les paiements arrivés sur le compte de l'atelier.", choix:["Le ticket de caisse","La quittance","Le relevé de compte"], bonne:2, expl:"Le relevé de compte liste les mouvements du compte. Le ticket prouve une vente, la quittance un paiement fait."},
+   {q:"Quel est le chiffre d'affaires de la semaine ?", texte:"Les entrées de la semaine font 1 240 francs, dont un prêt de la banque de 800 francs. Le reste vient des ventes.", choix:["440 francs","1 240 francs","2 040 francs"], bonne:0, expl:"Le prêt est une entrée, mais pas une vente. 1 240 − 800 = 440 francs."},
+   {q:"Que devrait contenir la caisse le vendredi soir ?", texte:"Caisse au début de la semaine, 80 francs. Entrées en espèces, 310 francs. Sorties en espèces, 95 francs.", choix:["215 francs","295 francs","485 francs"], bonne:1, expl:"Début + entrées − sorties. 80 + 310 − 95 = 295 francs."},
+   {q:"Comment noter ce remboursement ?", texte:"Mme Okafor rembourse 200 francs du prêt à la banque.", choix:["En sortie, même si ce n'est pas une dépense","En entrée","Ne pas le noter, puisque ce n'est pas une dépense"], bonne:0, expl:"L'argent quitte l'atelier, on le relève en sortie. Ce n'est pas une dépense, il rend un prêt."}
+ ]}
+];
+
+/* ---------- Ça entre ou ça sort ? : jeu ---------- */
+function accueilFlux(){
+  accueilJeu({id:"flux", titre:"Ça entre ou ça sort ?", manches:FLUX, jouer:jouerFlux, defi:lancerDefiFlux,
+    intro:"Suivez l'argent de petits commerces genevois. Dites s'il entre ou s'il sort, si c'est une recette, une dépense ou ni l'un ni l'autre, puis calculez le chiffre d'affaires et le bénéfice.",
+    defiTexte:"Entrée ou sortie ? Recette, dépense ou ni l'un ni l'autre ? Le plus vite possible.",
+    rappel:"Pour trouver le sens, demandez-vous qui reçoit l'argent. Une recette vient toujours d'une vente. Un prêt, un apport ou un dépôt ne sont ni des recettes ni des dépenses. Le bénéfice est le chiffre d'affaires moins les dépenses."});
+}
+function jouerFlux(i){
+  var m = FLUX[i], pos = 0, erreurs = 0;
+  app.classList.remove("verrou");
+  app.innerHTML = "";
+  var pastilles = el("div",{class:"progres","aria-hidden":"true"});
+  m.cas.forEach(function(){ pastilles.appendChild(el("i")); });
+  app.appendChild(el("div",{class:"haut"},[ el("span",{class:"titre",text:"Manche "+(i+1)+" · "+m.titre}), pastilles ]));
+  var consigne = el("div",{class:"consigne","aria-live":"polite"});
+  var zone = el("div",{class:"zone-jeu"});
+  app.appendChild(consigne); app.appendChild(zone);
+  function qcmF(choix, bonne, expl, apres){
+    var ch = el("div",{class:"choix"}), essais = 0, bonBouton = null;
+    melanger(choix.map(function(t,j){ return j; })).forEach(function(j){
+      var b = el("button",{text:choix[j]}); if(j===bonne) bonBouton = b;
+      b.addEventListener("click", function(){
+        if(j===bonne){ b.classList.add("juste"); tous(); retourMsg(consigne, true, "Juste. "+expl, apres); return; }
+        essais++; erreurs++; b.classList.add("faux"); b.disabled = true;
+        if(essais>=2){ bonBouton.classList.add("juste"); tous(); retourMsg(consigne, false, "Non. "+expl+" La bonne réponse est en vert.", apres); }
+        else retourMsg(consigne, false, "Ce n'est pas la bonne réponse. Essayez encore.");
+      });
+      ch.appendChild(b);
+    });
+    function tous(){ Array.prototype.forEach.call(ch.children, function(x){ x.disabled = true; }); }
+    consigne.appendChild(ch);
+  }
+  function bacsF(kind, reps, expl, apres){
+    var k = F_OPTS[kind], bacs = el("div",{class:"bacs"}), boutons = {}, essais = 0;
+    k.options.forEach(function(o){
+      var b = el("button",{class:"bac"},[ el("span",{class:"t",text:o.t}) ]);
+      if(m.aide) b.appendChild(el("span",{class:"d",text:o.d}));
+      b.addEventListener("click", function(){
+        if(reps.indexOf(o.id)>=0){ b.classList.add("juste"); fige(); retourMsg(consigne, true, "Juste. "+expl, apres); return; }
+        essais++; erreurs++; b.classList.add("faux"); b.disabled = true;
+        if(essais>=2){ boutons[reps[0]].classList.add("montre"); fige(); retourMsg(consigne, false, "Non. "+expl, apres); }
+        else retourMsg(consigne, false, "Ce n'est pas « "+o.t+" ». Relisez et essayez encore.");
+      });
+      boutons[o.id] = b; bacs.appendChild(b);
+    });
+    function fige(){ for(var q in boutons) boutons[q].disabled = true; }
+    zone.appendChild(bacs);
+  }
+  function entete(etape){
+    consigne.innerHTML = ""; zone.innerHTML = "";
+    consigne.appendChild(el("div",{class:"aide",text:"Cas "+(pos+1)+" sur "+m.cas.length+(etape? ", deuxième étape" : (m.contexte? ". "+m.contexte : ""))}));
+  }
+  function poser(){
+    var c = m.cas[pos];
+    Array.prototype.forEach.call(pastilles.children, function(p,j){ p.className = j<pos? "fait" : (j===pos? "cours" : ""); });
+    entete(false);
+    if(m.type==="qcm"){
+      consigne.appendChild(el("div",{class:"q",text:c.q}));
+      zone.appendChild(el("div",{class:"fiche-ent"},[ el("div",{class:"nom",text:c.texte}) ]));
+      return qcmF(c.choix, c.bonne, c.expl, suivant);
+    }
+    consigne.appendChild(el("div",{class:"q",text:F_OPTS[m.kind].q}));
+    zone.appendChild(el("div",{class:"fiche-ent"},[ el("div",{class:"nom",text:c.texte}) ]));
+    bacsF(m.kind, c.rep, c.expl, c.nature? function(){ etapeNature(c); } : suivant);
+  }
+  function etapeNature(c){
+    entete(true);
+    consigne.appendChild(el("div",{class:"q",text:F_OPTS.nature.q}));
+    zone.appendChild(el("div",{class:"fiche-ent"},[ el("div",{class:"nom",text:c.texte}) ]));
+    bacsF("nature", c.nature, c.explN, suivant);
+  }
+  function suivant(){
+    pos++;
+    if(pos<m.cas.length) poser();
+    else { zone.innerHTML = ""; Array.prototype.forEach.call(pastilles.children, function(p){ p.className="fait"; }); bilanManche("flux", i, erreurs, consigne, function(){ jouerFlux(i); }, i<FLUX.length-1? function(){ jouerFlux(i+1); } : null, accueilFlux); }
+  }
+  poser();
+}
+function lancerDefiFlux(){
+  var pool = [];
+  FLUX.forEach(function(m){ if(m.type==="qcm") return; m.cas.forEach(function(c){
+    pool.push({texte:c.texte, k:m.kind, rep:c.rep, expl:c.expl});
+    if(c.nature) pool.push({texte:c.texte, k:"nature", rep:c.nature, expl:c.explN});
+  }); });
+  pool = melanger(pool);
+  var pos = 0, score = 0, reste = 120, bloque = false;
+  app.classList.remove("verrou");
+  app.innerHTML = "";
+  var chrono = el("span",{class:"chrono",text:"2:00"});
+  var scoreEl = el("span",{class:"titre",text:"0 bonne réponse"});
+  app.appendChild(el("div",{class:"haut"},[ scoreEl, chrono ]));
+  var consigne = el("div",{class:"consigne","aria-live":"polite"});
+  var zone = el("div");
+  app.appendChild(consigne); app.appendChild(zone);
+  function maj(){ var m=Math.floor(reste/60), s=reste%60; chrono.textContent = m+":"+(s<10?"0":"")+s; chrono.classList.toggle("fin", reste<=15); }
+  minuteur = setInterval(function(){ if(bloque) return; reste--; maj(); if(reste<=0) fin(); }, 1000);
+  function question(){
+    if(pos>=pool.length) pool = pool.concat(melanger(pool));
+    var it = pool[pos], k = F_OPTS[it.k];
+    bloque = false;
+    consigne.innerHTML = "";
+    consigne.appendChild(el("div",{class:"q",text:k.q}));
+    zone.innerHTML = "";
+    zone.appendChild(el("div",{class:"fiche-ent"},[ el("div",{class:"nom",text:it.texte}) ]));
+    var bacs = el("div",{class:"bacs"});
+    k.options.forEach(function(o){
+      var b = el("button",{class:"bac"},[ el("span",{class:"t",text:o.t}) ]);
+      b.addEventListener("click", function(){
+        if(bloque) return; bloque = true;
+        var ok = it.rep.indexOf(o.id)>=0;
+        b.classList.add(ok?"juste":"faux");
+        if(ok){ score++; scoreEl.textContent = score+(score>1?" bonnes réponses":" bonne réponse"); }
+        consigne.appendChild(el("div",{class:"retourmsg "+(ok?"ok":"ko"),text:(ok? "Juste. " : "Non. ")+it.expl}));
+        if(ok) setTimeout(function(){ if(reste>0){ pos++; question(); } }, 1000); else boutonSuivantDefi(function(){ if(reste>0){ pos++; question(); } });
+      });
+      bacs.appendChild(b);
+    });
+    zone.appendChild(bacs);
+  }
+  function fin(){
+    stopMinuteur(); bloque = true;
+    var record = score>prog.flux.defi;
+    if(record){ prog.flux.defi = score; sauver(); }
+    zone.innerHTML = ""; consigne.innerHTML = "";
+    consigne.appendChild(el("div",{class:"bilan"},[
+      el("p",{class:"aide",text:"Temps écoulé"}),
+      el("div",{class:"grandes",text:String(score)}),
+      el("p",{},[el("b",{text: score+(score>1?" bonnes réponses":" bonne réponse")+(record&&score>0? ". Nouveau record." : ".")})]),
+      el("div",{class:"actions"},[ el("button",{class:"act",text:"Rejouer le défi",onclick:lancerDefiFlux}), el("button",{class:"sec",text:"Retour aux manches",onclick:accueilFlux}) ])
+    ]));
+  }
+  maj(); question();
+}
+
+/* ---------- Le tri des entreprises : données ---------- */
+var T_OPTS = {
+ ent:{q:"Est-ce une entreprise ?", options:[
+   {id:"oui", t:"Oui", d:"Elle réunit des moyens pour produire et vendre des biens ou des services, le plus souvent pour un bénéfice."},
+   {id:"non", t:"Non", d:"Elle ne vend rien, ou elle ne cherche pas de bénéfice."}]},
+ offre:{q:"Ce qu'elle propose, ce sont surtout des biens, des services, ou les deux ?", options:[
+   {id:"biens", t:"Surtout des biens", d:"Des choses que l'on peut toucher et emporter."},
+   {id:"services", t:"Des services", d:"Un travail fait pour le client, que l'on ne peut pas toucher."},
+   {id:"deux", t:"Les deux", d:"Des biens et des services, ensemble."}]},
+ secteur:{q:"Dans quel secteur classer cette entreprise ?", options:[
+   {id:"primaire", t:"Primaire", d:"Prélever. On récolte ou on extrait ce que la nature fournit."},
+   {id:"secondaire", t:"Secondaire", d:"Transformer. On fabrique un produit à partir de matières premières."},
+   {id:"tertiaire", t:"Tertiaire", d:"Rendre un service, sans fabriquer de bien nouveau."}]}
+};
+var TRI = [
+ { titre:"Entreprise ou pas ?", niveau:"7 organisations, définitions affichées", kind:"ent", aide:true, cas:[
+   {texte:"Une fleuriste qui tient seule son stand au marché.", rep:["oui"], expl:"Une seule personne suffit. Elle réunit des moyens, vend des fleurs et cherche un bénéfice."},
+   {texte:"La bibliothèque municipale du quartier.", rep:["non"], expl:"Elle prête des livres gratuitement, financée par l'impôt. Elle ne vend rien et ne cherche pas de bénéfice."},
+   {texte:"Un atelier de sérigraphie qui imprime des tee-shirts pour des clubs.", rep:["oui"], expl:"Il produit et vend à des clients, et il cherche un bénéfice."},
+   {texte:"Le club de football junior, géré par des parents bénévoles.", rep:["non"], expl:"Les cotisations servent à faire vivre le club. Il ne cherche pas de bénéfice."},
+   {texte:"Une entreprise de déménagement de douze personnes.", rep:["oui"], expl:"Elle vend un service, le déménagement, et cherche un bénéfice."},
+   {texte:"Un groupe d'amis qui organise un pique-nique, chacun apporte à manger.", rep:["non"], expl:"Personne ne vend rien et personne ne cherche de bénéfice."},
+   {texte:"Une société qui crée des applications pour téléphone et les vend à des commerces.", rep:["oui"], expl:"Elle réunit des personnes, des ordinateurs et de l'argent pour vendre ses applications."}
+ ]},
+ { titre:"Biens, services ou les deux ?", niveau:"8 entreprises, définitions affichées", kind:"offre", aide:true, cas:[
+   {texte:"Une fromagerie de quartier.", rep:["biens"], expl:"Elle vend surtout des fromages, des biens que l'on emporte."},
+   {texte:"Une auto-école.", rep:["services"], expl:"Les leçons de conduite sont un service. On ne repart avec aucun objet."},
+   {texte:"Un magasin de vélos qui vend des vélos et les répare.", rep:["deux"], expl:"Les vélos sont des biens, la réparation est un service."},
+   {texte:"Un salon de manucure.", rep:["services"], expl:"La manucure est un travail fait pour la cliente. C'est un service."},
+   {texte:"Un restaurant.", rep:["deux"], expl:"Les plats sont des biens, le service à table est un service."},
+   {texte:"Une papeterie.", rep:["biens"], expl:"Elle vend surtout des cahiers, des stylos et du papier, des biens."},
+   {texte:"Un magasin d'informatique qui vend des ordinateurs et les installe chez ses clients.", rep:["deux"], expl:"L'ordinateur est un bien, son installation est un service."},
+   {texte:"Une entreprise de déneigement.", rep:["services"], expl:"Dégager la neige est un travail fait pour le client. C'est un service."}
+ ]},
+ { titre:"Prélever, transformer ou servir ?", niveau:"8 entreprises, définitions affichées", kind:"secteur", aide:true, cas:[
+   {texte:"Une exploitation maraîchère qui cultive des salades et des tomates.", rep:["primaire"], expl:"Elle cultive et récolte. Elle prélève ce que la nature fournit."},
+   {texte:"Une fabrique de pâtes fraîches.", rep:["secondaire"], expl:"Elle transforme la farine et les œufs en pâtes."},
+   {texte:"Une agence immobilière.", rep:["tertiaire"], expl:"Elle aide à vendre ou à louer des logements. Elle rend un service."},
+   {texte:"Une pisciculture qui élève des truites.", rep:["primaire"], expl:"Elle élève des poissons, comme un éleveur élève des animaux. C'est le primaire."},
+   {texte:"Une menuiserie qui fabrique des portes et des fenêtres.", rep:["secondaire"], expl:"Elle transforme le bois en portes et en fenêtres."},
+   {texte:"Un cabinet dentaire.", rep:["tertiaire"], expl:"Le dentiste soigne ses patients. Il rend un service."},
+   {texte:"Une gravière qui extrait du sable et du gravier.", rep:["primaire"], expl:"Elle extrait du sol ce que la nature fournit."},
+   {texte:"Une brasserie artisanale qui produit de la bière.", rep:["secondaire"], expl:"Elle transforme l'orge, le houblon et l'eau en bière."}
+ ]},
+ { titre:"Les pièges, l'activité principale", niveau:"8 entreprises, sans définitions", kind:"secteur", aide:false, cas:[
+   {texte:"Un glacier artisanal fabrique ses glaces et les vend dans sa propre boutique.", rep:["secondaire"], expl:"Il vend au public, mais son activité principale est de fabriquer les glaces. Vendre ne suffit pas à le classer au tertiaire."},
+   {texte:"Un kiosque à glaces revend des glaces achetées à une fabrique.", rep:["tertiaire"], expl:"Il ne fabrique rien, il revend. C'est le tertiaire."},
+   {texte:"Un atelier qui répare les machines à café des clients.", rep:["tertiaire"], expl:"Il répare un bien qui appartient déjà au client, il ne le fabrique pas. C'est un service."},
+   {texte:"Une entreprise de charpente qui construit des toits.", rep:["secondaire"], expl:"La construction transforme des matériaux en bâtiments. C'est le secondaire."},
+   {texte:"Une maraîchère qui vend ses propres légumes au marché.", rep:["primaire"], expl:"Son activité principale est de cultiver et récolter. La vente au marché vient ensuite."},
+   {texte:"Une compagnie de bus.", rep:["tertiaire"], expl:"Transporter des personnes est un service, même avec de grosses machines."},
+   {texte:"Une scierie qui découpe des troncs en planches.", rep:["secondaire"], expl:"Le bois est déjà coupé en forêt. La scierie le transforme en planches."},
+   {texte:"Une boutique en ligne qui vend des vêtements fabriqués ailleurs.", rep:["tertiaire"], expl:"Elle vend sans fabriquer. Internet ne change pas le secteur."}
+ ]},
+ { titre:"Trouver l'activité principale", niveau:"6 questions, sans aide", type:"qcm", cas:[
+   {q:"Quelle est son activité principale ?", texte:"Un bowling propose des pistes de jeu, un bar et une salle à louer pour les anniversaires.", choix:["Faire jouer ses clients au bowling","Servir des boissons","Louer une salle"], bonne:0, expl:"Sans les pistes, le bar et la salle n'existeraient pas. C'est le cœur du métier."},
+   {q:"Quelle est son activité principale ?", texte:"Un camping loue des emplacements pour les tentes, tient une petite épicerie et ouvre une piscine en été.", choix:["Vendre des produits d'épicerie","Accueillir des campeurs","Faire nager les vacanciers"], bonne:1, expl:"C'est pour dormir sur place que les clients viennent. L'épicerie et la piscine complètent l'offre."},
+   {q:"Dans quel secteur la classer ?", texte:"Une ferme cultive des pommes, tient un petit magasin et accueille des classes pour des visites.", choix:["Tertiaire, elle vend dans son magasin","Primaire, elle cultive et récolte des pommes","Secondaire, elle fabrique des pommes"], bonne:1, expl:"Son activité principale est de cultiver et récolter. Le magasin et les visites viennent en plus."},
+   {q:"Quelle question permet de trouver l'activité principale ?", texte:"Une entreprise fait plusieurs choses à la fois.", choix:["Quelle activité rapporte le plus de clients le dimanche ?","Si l'entreprise arrêtait cette activité, existerait-elle encore ?","Quelle activité est la plus récente ?"], bonne:1, expl:"Si la réponse est non, c'est l'activité principale."},
+   {q:"Dans quels secteurs sont ces deux commerces ?", texte:"Une torréfaction grille son café et le vend dans sa boutique. Le bar d'en face sert ce même café à ses clients.", choix:["Les deux au tertiaire, ils vendent du café","La torréfaction au secondaire, le bar au tertiaire","Les deux au secondaire, c'est le même café"], bonne:1, expl:"La torréfaction transforme les grains, le bar rend un service. Le même produit peut se trouver dans deux secteurs."},
+   {q:"Quel secteur rassemble la plupart des entreprises en Suisse ?", texte:"Pensez aux entreprises de votre quartier.", choix:["Le primaire","Le secondaire","Le tertiaire"], bonne:2, expl:"En Suisse, la grande majorité des entreprises appartiennent au secteur tertiaire."}
+ ]}
+];
+
+/* ---------- Le tri des entreprises : jeu ---------- */
+function accueilTri(){
+  accueilJeu({id:"tri", titre:"Le tri des entreprises", manches:TRI, jouer:jouerTri, defi:lancerDefiTri,
+    intro:"Une organisation arrive. Dites si c'est une entreprise, ce qu'elle propose, puis rangez-la dans son secteur à partir de son activité principale.",
+    defiTexte:"Entreprise ou pas, biens ou services, et quel secteur ? Le plus vite possible.",
+    rappel:"Une entreprise réunit des moyens pour produire et vendre, le plus souvent pour un bénéfice. Primaire, on prélève. Secondaire, on transforme. Tertiaire, on rend un service. C'est l'activité principale qui décide du secteur, le simple fait de vendre ne suffit pas."});
+}
+function jouerTri(i){
+  var m = TRI[i], pos = 0, erreurs = 0;
+  app.classList.remove("verrou");
+  app.innerHTML = "";
+  var pastilles = el("div",{class:"progres","aria-hidden":"true"});
+  m.cas.forEach(function(){ pastilles.appendChild(el("i")); });
+  app.appendChild(el("div",{class:"haut"},[ el("span",{class:"titre",text:"Manche "+(i+1)+" · "+m.titre}), pastilles ]));
+  var consigne = el("div",{class:"consigne","aria-live":"polite"});
+  var zone = el("div",{class:"zone-jeu"});
+  app.appendChild(consigne); app.appendChild(zone);
+  function qcmT(choix, bonne, expl, apres){
+    var ch = el("div",{class:"choix"}), essais = 0, bonBouton = null;
+    melanger(choix.map(function(t,j){ return j; })).forEach(function(j){
+      var b = el("button",{text:choix[j]}); if(j===bonne) bonBouton = b;
+      b.addEventListener("click", function(){
+        if(j===bonne){ b.classList.add("juste"); tous(); retourMsg(consigne, true, "Juste. "+expl, apres); return; }
+        essais++; erreurs++; b.classList.add("faux"); b.disabled = true;
+        if(essais>=2){ bonBouton.classList.add("juste"); tous(); retourMsg(consigne, false, "Non. "+expl+" La bonne réponse est en vert.", apres); }
+        else retourMsg(consigne, false, "Ce n'est pas la bonne réponse. Essayez encore.");
+      });
+      ch.appendChild(b);
+    });
+    function tous(){ Array.prototype.forEach.call(ch.children, function(x){ x.disabled = true; }); }
+    consigne.appendChild(ch);
+  }
+  function bacsT(kind, reps, expl, apres){
+    var k = T_OPTS[kind], bacs = el("div",{class:"bacs"}), boutons = {}, essais = 0;
+    k.options.forEach(function(o){
+      var b = el("button",{class:"bac"},[ el("span",{class:"t",text:o.t}) ]);
+      if(m.aide) b.appendChild(el("span",{class:"d",text:o.d}));
+      b.addEventListener("click", function(){
+        if(reps.indexOf(o.id)>=0){ b.classList.add("juste"); fige(); retourMsg(consigne, true, "Juste. "+expl, apres); return; }
+        essais++; erreurs++; b.classList.add("faux"); b.disabled = true;
+        if(essais>=2){ boutons[reps[0]].classList.add("montre"); fige(); retourMsg(consigne, false, "Non. "+expl, apres); }
+        else retourMsg(consigne, false, "Ce n'est pas « "+o.t+" ». Relisez et essayez encore.");
+      });
+      boutons[o.id] = b; bacs.appendChild(b);
+    });
+    function fige(){ for(var q in boutons) boutons[q].disabled = true; }
+    zone.appendChild(bacs);
+  }
+  function poser(){
+    var c = m.cas[pos];
+    Array.prototype.forEach.call(pastilles.children, function(p,j){ p.className = j<pos? "fait" : (j===pos? "cours" : ""); });
+    consigne.innerHTML = ""; zone.innerHTML = "";
+    consigne.appendChild(el("div",{class:"aide",text:"Cas "+(pos+1)+" sur "+m.cas.length}));
+    consigne.appendChild(el("div",{class:"q",text: m.type==="qcm"? c.q : T_OPTS[m.kind].q}));
+    zone.appendChild(el("div",{class:"fiche-ent"},[ el("div",{class:"nom",text:c.texte}) ]));
+    if(m.type==="qcm") qcmT(c.choix, c.bonne, c.expl, suivant);
+    else bacsT(m.kind, c.rep, c.expl, suivant);
+  }
+  function suivant(){
+    pos++;
+    if(pos<m.cas.length) poser();
+    else { zone.innerHTML = ""; Array.prototype.forEach.call(pastilles.children, function(p){ p.className="fait"; }); bilanManche("tri", i, erreurs, consigne, function(){ jouerTri(i); }, i<TRI.length-1? function(){ jouerTri(i+1); } : null, accueilTri); }
+  }
+  poser();
+}
+function lancerDefiTri(){
+  var pool = [];
+  TRI.forEach(function(m){ if(m.type==="qcm") return; m.cas.forEach(function(c){ pool.push({texte:c.texte, k:m.kind, rep:c.rep, expl:c.expl}); }); });
+  pool = melanger(pool);
+  var pos = 0, score = 0, reste = 120, bloque = false;
+  app.classList.remove("verrou");
+  app.innerHTML = "";
+  var chrono = el("span",{class:"chrono",text:"2:00"});
+  var scoreEl = el("span",{class:"titre",text:"0 bonne réponse"});
+  app.appendChild(el("div",{class:"haut"},[ scoreEl, chrono ]));
+  var consigne = el("div",{class:"consigne","aria-live":"polite"});
+  var zone = el("div");
+  app.appendChild(consigne); app.appendChild(zone);
+  function maj(){ var m=Math.floor(reste/60), s=reste%60; chrono.textContent = m+":"+(s<10?"0":"")+s; chrono.classList.toggle("fin", reste<=15); }
+  minuteur = setInterval(function(){ if(bloque) return; reste--; maj(); if(reste<=0) fin(); }, 1000);
+  function question(){
+    if(pos>=pool.length) pool = pool.concat(melanger(pool));
+    var it = pool[pos], k = T_OPTS[it.k];
+    bloque = false;
+    consigne.innerHTML = "";
+    consigne.appendChild(el("div",{class:"q",text:k.q}));
+    zone.innerHTML = "";
+    zone.appendChild(el("div",{class:"fiche-ent"},[ el("div",{class:"nom",text:it.texte}) ]));
+    var bacs = el("div",{class:"bacs"});
+    k.options.forEach(function(o){
+      var b = el("button",{class:"bac"},[ el("span",{class:"t",text:o.t}) ]);
+      b.addEventListener("click", function(){
+        if(bloque) return; bloque = true;
+        var ok = it.rep.indexOf(o.id)>=0;
+        b.classList.add(ok?"juste":"faux");
+        if(ok){ score++; scoreEl.textContent = score+(score>1?" bonnes réponses":" bonne réponse"); }
+        consigne.appendChild(el("div",{class:"retourmsg "+(ok?"ok":"ko"),text:(ok? "Juste. " : "Non. ")+it.expl}));
+        if(ok) setTimeout(function(){ if(reste>0){ pos++; question(); } }, 1000); else boutonSuivantDefi(function(){ if(reste>0){ pos++; question(); } });
+      });
+      bacs.appendChild(b);
+    });
+    zone.appendChild(bacs);
+  }
+  function fin(){
+    stopMinuteur(); bloque = true;
+    var record = score>prog.tri.defi;
+    if(record){ prog.tri.defi = score; sauver(); }
+    zone.innerHTML = ""; consigne.innerHTML = "";
+    consigne.appendChild(el("div",{class:"bilan"},[
+      el("p",{class:"aide",text:"Temps écoulé"}),
+      el("div",{class:"grandes",text:String(score)}),
+      el("p",{},[el("b",{text: score+(score>1?" bonnes réponses":" bonne réponse")+(record&&score>0? ". Nouveau record." : ".")})]),
+      el("div",{class:"actions"},[ el("button",{class:"act",text:"Rejouer le défi",onclick:lancerDefiTri}), el("button",{class:"sec",text:"Retour aux manches",onclick:accueilTri}) ])
+    ]));
+  }
+  maj(); question();
+}
+
+route();
+})();
+</script>
+
+</body></html>

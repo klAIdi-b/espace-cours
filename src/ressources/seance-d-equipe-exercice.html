@@ -1,0 +1,571 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Séance d'équipe, exercice</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Mise en page : une colonne étroite, une étape par écran, la situation en haut, les choix en dessous */
+:root{
+  --bleu:#1F4E78; --orange:#E8601C; --orange-fonce:#C4501A; --bleu-clair:#D6E4F0;
+  --fond:#F5F8FB; --surface:#FFFFFF; --texte:#14222F; --doux:#4A5B6B; --ligne:#C9D6E3;
+  --vert:#1D6B3A; --vert-fond:#E3F1E8; --jaune:#7A5300; --jaune-fond:#FBF0D9; --rouge:#A3321C; --rouge-fond:#F8E3DD;
+  --bulle:#EAF1F8; --police:Arial, Helvetica, sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bleu:#8DB8E0; --orange:#F08A50; --orange-fonce:#E0743A; --bleu-clair:#1E3A55;
+  --fond:#0F1A24; --surface:#172634; --texte:#E6EEF5; --doux:#A8B8C8; --ligne:#2E4459;
+  --vert:#7FD19C; --vert-fond:#16352A; --jaune:#F0C870; --jaune-fond:#3A2F14; --rouge:#F29A85; --rouge-fond:#3E2019;
+  --bulle:#1E3346; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bleu:#8DB8E0; --orange:#F08A50; --orange-fonce:#E0743A; --bleu-clair:#1E3A55;
+  --fond:#0F1A24; --surface:#172634; --texte:#E6EEF5; --doux:#A8B8C8; --ligne:#2E4459;
+  --vert:#7FD19C; --vert-fond:#16352A; --jaune:#F0C870; --jaune-fond:#3A2F14; --rouge:#F29A85; --rouge-fond:#3E2019;
+  --bulle:#1E3346; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--fond);color:var(--texte);font-family:var(--police);font-size:17px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+.page{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+header.tete{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;border-bottom:3px solid var(--orange);padding-bottom:10px}
+.marque{color:var(--bleu);font-weight:bold;font-size:15px;letter-spacing:.02em}
+.marque span{color:var(--doux);font-weight:normal}
+.pastilles{display:flex;gap:8px;flex-wrap:wrap}
+.pastille{font-size:13px;padding:3px 10px;border-radius:999px;border:1px solid var(--ligne);background:var(--surface);color:var(--doux)}
+.pastille.niveau{background:var(--bleu);color:var(--surface);border-color:var(--bleu)}
+h1{font-size:28px;line-height:1.2;color:var(--bleu);margin:0;text-wrap:balance}
+h2{font-size:21px;line-height:1.25;color:var(--bleu);margin:0;text-wrap:balance}
+p{margin:0}
+.carte{background:var(--surface);border:1px solid var(--ligne);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.etiquette{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--doux);font-weight:bold}
+.suivi{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.barre{display:flex;gap:4px;flex:1;min-width:160px;max-width:300px}
+.barre i{flex:1;height:6px;border-radius:3px;background:var(--ligne)}
+.barre i.fait{background:var(--bleu)}
+.barre i.encours{background:var(--orange)}
+.humeur{font-size:14px;padding:4px 10px;border-radius:999px;font-weight:bold}
+.humeur.h0{background:var(--rouge-fond);color:var(--rouge)}
+.humeur.h1{background:var(--jaune-fond);color:var(--jaune)}
+.humeur.h2{background:var(--vert-fond);color:var(--vert)}
+.bulle{background:var(--bulle);border-radius:4px 14px 14px 14px;padding:12px 14px;border-left:4px solid var(--bleu)}
+.bulle .qui{font-size:13px;color:var(--doux);font-weight:bold;margin-bottom:4px}
+.ecran{border:2px solid var(--bleu);border-radius:8px;overflow:hidden}
+.ecran .barre-ecran{background:var(--bleu);color:var(--surface);font-size:13px;padding:6px 12px;font-weight:bold}
+.ecran .corps{padding:12px;display:flex;flex-direction:column;gap:8px;font-size:15px}
+.ecran dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0}
+.ecran dt{color:var(--doux)}
+.ecran dd{margin:0;font-weight:bold}
+.table-defile{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--ligne);vertical-align:top}
+th{background:var(--bleu-clair);color:var(--texte);font-size:13px}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+.statut-rupture{color:var(--rouge);font-weight:bold}
+.statut-stock{color:var(--vert);font-weight:bold}
+.note-interne{background:var(--jaune-fond);color:var(--jaune);padding:6px 10px;border-radius:6px;font-size:14px}
+.question{font-weight:bold;font-size:18px}
+.choix{display:flex;flex-direction:column;gap:10px}
+.choix button{display:flex;gap:12px;align-items:flex-start;text-align:left;font:inherit;color:var(--texte);background:var(--surface);
+  border:2px solid var(--ligne);border-radius:10px;padding:12px 14px;cursor:pointer;width:100%}
+.choix button:hover{border-color:var(--bleu)}
+.choix button .lettre{flex:none;width:28px;height:28px;border-radius:50%;background:var(--bleu-clair);color:var(--bleu);font-weight:bold;display:grid;place-items:center;font-size:15px}
+.choix button[disabled]{cursor:default;opacity:.55}
+.choix button.choisi{opacity:1;border-color:var(--orange)}
+.consequence{border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.consequence.n2{background:var(--vert-fond)}
+.consequence.n1{background:var(--jaune-fond)}
+.consequence.n0{background:var(--rouge-fond)}
+.consequence .verdict{font-weight:bold}
+.n2 .verdict{color:var(--vert)} .n1 .verdict{color:var(--jaune)} .n0 .verdict{color:var(--rouge)}
+.reflexe{border-top:1px solid var(--ligne);padding-top:8px}
+.reflexe b{color:var(--bleu)}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.btn{font:inherit;font-weight:bold;border-radius:8px;padding:11px 18px;cursor:pointer;border:2px solid var(--bleu);background:var(--surface);color:var(--bleu)}
+.btn.principal{background:var(--orange-fonce);border-color:var(--orange-fonce);color:#FFFFFF}
+.btn:disabled{opacity:.5;cursor:default}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.fin{border-left:6px solid var(--bleu)}
+.fin.f2{border-left-color:var(--vert)} .fin.f1{border-left-color:var(--jaune)} .fin.f0{border-left-color:var(--rouge)}
+label{font-weight:bold;font-size:15px;display:block;margin-bottom:4px}
+input[type=text],textarea{width:100%;font:inherit;color:var(--texte);background:var(--surface);border:2px solid var(--ligne);border-radius:8px;padding:10px 12px}
+textarea{min-height:260px;resize:vertical}
+.champs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.infos{background:var(--bleu-clair);border-radius:8px;padding:12px 14px;font-size:15px}
+.infos ul,.criteres ul{margin:6px 0 0;padding-left:20px}
+.criteres{display:grid;gap:10px}
+.critere{border:1px solid var(--ligne);border-radius:8px;padding:10px 12px}
+.critere b{color:var(--bleu)}
+.critere .trois{font-size:14px;color:var(--doux);margin-top:4px}
+.coche{display:flex;gap:10px;align-items:flex-start;font-weight:normal;font-size:15px;margin:0}
+.coche input{width:20px;height:20px;margin-top:2px;flex:none}
+.recap{white-space:pre-wrap;font-family:var(--police);font-size:14px;width:100%;min-height:220px;background:var(--fond)}
+.message{font-size:14px;color:var(--doux);min-height:1.2em}
+.petit{font-size:14px;color:var(--doux)}
+.mail-entete{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:15px}
+.mail-entete span:nth-child(odd){color:var(--doux)}
+@media (max-width:480px){h1{font-size:24px} body{font-size:16px}}
+@media (prefers-reduced-motion:no-preference){.apparait{animation:apparait .25s ease-out}@keyframes apparait{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}}
+.ecrit{width:100%;font:inherit;color:var(--texte);background:var(--surface);border:2px solid var(--ligne);border-radius:8px;padding:10px 12px;min-height:90px;resize:vertical}
+.ecrit[readonly]{background:var(--fond)}
+.eviter{border-left:3px solid var(--rouge);padding:4px 0 4px 12px;display:flex;flex-direction:column;gap:2px}
+</style>
+
+<div class="page">
+  <header class="tete">
+    <div class="marque">Au bureau <span>· situations de travail</span></div>
+    <div class="pastilles"><span class="pastille niveau">CFC 1</span><span class="pastille">Scénario 8 · exercice</span><span class="pastille">20 à 25 min</span></div>
+  </header>
+  <main id="app" aria-live="polite"></main>
+</div>
+
+<script>
+"use strict";
+const CLE = "au-bureau-08-exercice-v1";
+
+const S = {
+  nn: "08", numero: 8, niveau: "CFC 1", duree: "20 à 25 min",
+  fichier: "Au_bureau_08_Seance_equipe_CFC1",
+  titre: "Organiser une séance d'équipe",
+  titreExercice: "Séance d'équipe, exercice",
+  entreprise: "Imprimerie Jonction SA",
+  interlocuteur: "Mme Laurent",
+  humeurs: ["Séance compromise", "Séance incertaine", "Séance bien préparée"],
+  aRetenir: "Clarifier l'objectif et les contraintes avant d'agir. Choisir le créneau d'après les disponibilités réelles. Réserver et confirmer par écrit. Construire un ordre du jour avec des durées. Gérer les absences en informant et en transmettant l'information.",
+  contexte: [
+    "Vous travaillez au secrétariat de direction d'Imprimerie Jonction SA, une imprimerie genevoise de 25 personnes.",
+    "Nous sommes le mercredi 2 décembre 2026. Votre responsable est Mme Laurent, cheffe de l'administration.",
+    "L'entreprise change de logiciel de commandes en janvier. L'équipe administrative et commerciale doit être formée."
+  ],
+  documents: {
+    agenda: {
+      barre: "Agendas partagés · semaine du 7 au 11 décembre 2026",
+      colonnes: ["Créneau", "Équipe (8 personnes)", "Salle de conférence", "Mme Kunz, formatrice"],
+      lignes: [
+        { cellules: ["Mardi 8.12, 9 h à 12 h", "5 présentes, 3 en tournée chez des clients", "Libre", "Disponible"] },
+        { cellules: ["Jeudi 10.12, 8 h à 10 h", "7 présentes", "Occupée (visite d'un client)", "Disponible"] },
+        { cellules: ["Jeudi 10.12, 10 h à 12 h", "7 présentes, l'apprenti est à l'école", "Libre", "Disponible"] },
+        { cellules: ["Vendredi 11.12, 9 h à 12 h", "8 présentes", "Libre", "Pas disponible"] }
+      ],
+      note: "Matériel de la salle · projecteur et écran fixes, 12 places, 4 ordinateurs portables à réserver au service informatique."
+    }
+  },
+  etapes: [
+    {
+      titre: "La demande",
+      situation: "Mme Laurent vous appelle dans son bureau.",
+      parole: "Il faut organiser une séance pour présenter le nouveau logiciel de commandes à l'équipe, la semaine prochaine. Mme Kunz, la formatrice du fournisseur, viendra. Vous vous en chargez ?",
+      question: "Que faites-vous avant de quitter son bureau ?",
+      choix: [
+        { texte: "Vous demandez seulement la date qu'elle préfère.", points: 1,
+          suite: "Mme Laurent répond « la semaine prochaine, le matin ». Vous ne savez pas combien de temps prévoir ni qui doit venir.",
+          reflexe: "La date ne suffit pas. Pour organiser une séance, il faut aussi l'objectif, les participants, la durée et le matériel." },
+        { texte: "Vous dites « C'est noté » et vous retournez à votre bureau.", points: 0,
+          suite: "De retour à votre place, vous ne savez ni qui inviter, ni pour combien de temps.",
+          reflexe: "Une demande floue produit une séance mal préparée. Posez vos questions tout de suite." },
+        { texte: "Vous demandez qui doit venir, combien de temps prévoir, le matériel nécessaire et si une pause café est prévue.", points: 2,
+          suite: "Mme Laurent précise, les 8 personnes de l'équipe, 1 h 30, projecteur et quatre ordinateurs portables pour les exercices, café et croissants. Convocation à envoyer avant vendredi.",
+          reflexe: "Objectif, participants, durée, lieu, matériel, budget, délai, ces questions évitent les allers-retours." },
+        { texte: "Vous proposez de demander directement à l'équipe ce qu'elle souhaite.", points: 0,
+          suite: "Vous recevez huit avis différents. La séance n'avance pas.",
+          reflexe: "C'est la responsable qui fixe le cadre de la séance. L'équipe est consultée sur ses disponibilités." }
+      ]
+    },
+    {
+      titre: "Choisir le créneau",
+      situation: "Vous consultez les agendas partagés de l'équipe, de la salle et de la formatrice.",
+      ecran: "agenda",
+      question: "Quel créneau proposez-vous à Mme Laurent ?",
+      choix: [
+        { texte: "Vendredi 11.12 à 9 h, toute l'équipe est présente.", points: 0,
+          suite: "Mme Kunz n'est pas disponible vendredi. Sans formatrice, la séance n'a pas de sens.",
+          reflexe: "Vérifiez d'abord la disponibilité de la personne indispensable." },
+        { texte: "Mardi 8.12 à 9 h, la salle et la formatrice sont libres.", points: 1,
+          suite: "Trois personnes sur huit seraient absentes. Il faudrait refaire la formation pour elles.",
+          reflexe: "Cherchez le créneau où le plus de participants sont présents, en plus de la salle et de l'intervenante." },
+        { texte: "Jeudi 10.12 à 8 h 30, tôt le matin pour ne pas déranger la journée.", points: 0,
+          suite: "La salle de conférence est occupée jusqu'à 10 h par une visite de client.",
+          reflexe: "Contrôlez toutes les colonnes, participants, salle et intervenante." },
+        { texte: "Jeudi 10.12 de 10 h à 11 h 30, sept personnes, la salle et la formatrice sont disponibles.", points: 2,
+          suite: "Mme Laurent valide. « L'apprenti recevra le support et sera formé par son maître d'apprentissage. »",
+          reflexe: "Le bon créneau réunit la personne indispensable, la salle et le maximum de participants." }
+      ]
+    },
+    {
+      titre: "Réserver",
+      situation: "Le créneau est validé. Il faut maintenant tout organiser.",
+      question: "Que faites-vous ?",
+      choix: [
+        { texte: "Vous réservez la salle, les quatre ordinateurs, le café, et vous confirmez la date à Mme Kunz par e-mail.", points: 2,
+          suite: "Tout est réservé avant midi. Mme Kunz confirme et demande que les ordinateurs soient allumés à 9 h 50.",
+          reflexe: "Réserver tout de suite et confirmer par écrit à l'intervenante évite les mauvaises surprises." },
+        { texte: "Vous réservez la salle, le reste peut attendre.", points: 1,
+          suite: "Lundi, le service informatique n'a plus d'ordinateurs portables libres jeudi.",
+          reflexe: "Le matériel et l'intervenante se réservent en même temps que la salle." },
+        { texte: "Vous attendez que toute l'équipe ait confirmé sa présence avant de réserver.", points: 0,
+          suite: "Entre-temps, quelqu'un d'autre réserve la salle de conférence jeudi matin.",
+          reflexe: "On réserve dès que la date est décidée. Les confirmations des participants viennent ensuite." },
+        { texte: "Vous demandez à Mme Kunz de s'occuper de la salle et du matériel.", points: 0,
+          suite: "Mme Kunz est une intervenante externe. Elle ne connaît ni vos salles ni votre service informatique.",
+          reflexe: "L'organisation pratique revient à l'entreprise qui reçoit." }
+      ]
+    },
+    {
+      titre: "L'ordre du jour",
+      situation: "Vous préparez l'ordre du jour de la séance (1 h 30, de 10 h à 11 h 30).",
+      question: "Quelle version choisissez-vous ?",
+      choix: [
+        { texte: "« Séance sur le nouveau logiciel. »", points: 0,
+          suite: "Les participants ne savent pas s'ils doivent préparer quelque chose ni comment se passera la séance.",
+          reflexe: "Un ordre du jour annonce les points traités, pas seulement le sujet." },
+        { texte: "« 1. Accueil. 2. Présentation du logiciel. 3. Exercices. 4. Questions. »", points: 1,
+          suite: "C'est clair, mais sans durées. Mme Kunz demande combien de temps elle a pour sa présentation.",
+          reflexe: "Indiquer la durée de chaque point aide l'intervenante et permet de finir à l'heure." },
+        { texte: "« 1. Accueil, 5 min. 2. Présentation du logiciel par Mme Kunz, 40 min. 3. Exercices sur ordinateur, 30 min. 4. Questions et suite du projet, 15 min. »", points: 2,
+          suite: "Mme Kunz est satisfaite. Le total fait exactement 1 h 30.",
+          reflexe: "Points numérotés, intervenant et durée, et un total égal à la durée de la séance." },
+        { texte: "« 1. Logiciel. 2. Divers. »", points: 0,
+          suite: "Le point « Divers » attire des sujets qui n'ont rien à voir. La séance déborde.",
+          reflexe: "Un point « Divers » non limité fait déborder une séance de formation." }
+      ]
+    },
+    {
+      titre: "Une absence",
+      situation: "Lundi, votre collègue M. Pittet répond à la convocation.",
+      qui: "M. Pittet",
+      parole: "Désolé, jeudi à 10 h j'ai un rendez-vous chez un client important. Je ne pourrai pas venir.",
+      question: "Que faites-vous ?",
+      choix: [
+        { texte: "Vous déplacez toute la séance pour qu'il puisse venir.", points: 0,
+          suite: "Mme Kunz n'a pas d'autre date avant janvier. Il faut tout réorganiser.",
+          reflexe: "On ne déplace pas une séance validée pour une seule absence, sauf décision de la responsable." },
+        { texte: "Vous lui répondez qu'il doit annuler son rendez-vous.", points: 0,
+          suite: "M. Pittet est vexé. Ce n'est pas à vous de fixer ses priorités.",
+          reflexe: "Vous organisez la séance, vous ne décidez pas pour vos collègues." },
+        { texte: "Vous lui enverrez le support après la séance, sans en parler à Mme Laurent.", points: 1,
+          suite: "M. Pittet a le support, mais Mme Laurent découvre son absence jeudi et se demande pourquoi.",
+          reflexe: "Votre responsable doit connaître les absences à une séance qu'elle a demandée." },
+        { texte: "Vous informez Mme Laurent et vous proposez d'envoyer à M. Pittet le support et le procès-verbal.", points: 2,
+          suite: "Mme Laurent accepte et prévoit 30 minutes avec M. Pittet la semaine suivante.",
+          reflexe: "Informer la responsable et proposer une solution pour transmettre l'information." }
+      ]
+    }
+  ],
+  fins: [
+    { min: 8, niveau: 2, titre: "Une séance réussie",
+      texte: "Jeudi à 10 h, tout est prêt. La séance finit à 11 h 30 précises. Mme Kunz félicite l'entreprise pour l'organisation et Mme Laurent vous confie la préparation de la formation de janvier." },
+    { min: 5, niveau: 1, titre: "La séance a lieu, avec des imprévus",
+      texte: "La séance se tient, mais il manque du matériel au début et elle déborde de 20 minutes. Mme Laurent vous demande une liste de contrôle pour la prochaine fois." },
+    { min: 0, niveau: 0, titre: "La séance est reportée",
+      texte: "Entre la salle occupée, le matériel manquant et la formatrice mal informée, la séance doit être reportée en janvier, juste avant le changement de logiciel." }
+  ],
+  production: {
+    nom: "la convocation", libelle: "Convocation avec ordre du jour",
+    annonce: "À la fin, vous rédigez la convocation avec l'ordre du jour.",
+    bouton: "Rédiger la convocation",
+    consigne: "Rédigez l'e-mail de convocation à l'équipe, avec Mme Laurent en copie. Il doit contenir toutes les informations pratiques et l'ordre du jour.",
+    de: "secretariat.direction@imprimerie-jonction (adresse fictive)", a: "Équipe administrative et commerciale (8 personnes), copie Mme Laurent",
+    debut: "Bonjour à toutes et à tous,\n\n...",
+    coches: ["J'ai indiqué la date, l'heure de début et de fin, et le lieu", "J'ai expliqué l'objectif de la séance et présenté l'intervenante", "J'ai mis l'ordre du jour, avec les durées", "J'ai dit ce qu'il faut préparer (identifiants)", "J'ai demandé une confirmation avec un délai"]
+  },
+  infosMail: [
+    "Jeudi 10 décembre 2026, de 10 h à 11 h 30, salle de conférence",
+    "Objectif, présentation du nouveau logiciel de commandes utilisé dès janvier",
+    "Intervenante, Mme Kunz, formatrice du fournisseur du logiciel",
+    "Ordre du jour, accueil 5 min, présentation 40 min, exercices sur ordinateur 30 min, questions et suite 15 min",
+    "À préparer, vos identifiants du réseau (exercices sur ordinateur)",
+    "Confirmer sa présence jusqu'au lundi 7 décembre, café et croissants offerts"
+  ],
+  criteres: [
+    { nom: "Informations pratiques", trois: "Date, heures de début et de fin, lieu, objectif et intervenante sont indiqués et exacts." },
+    { nom: "Ordre du jour", trois: "Quatre points numérotés, avec intervenant et durée, total de 1 h 30." },
+    { nom: "Forme de la convocation", trois: "Objet précis, informations faciles à trouver (liste ou paragraphes courts), signature." },
+    { nom: "Clarté pour l'équipe", trois: "Ton cordial et professionnel, ce qu'il faut préparer et la confirmation demandée avec un délai." }
+  ]
+};
+const MAX = S.etapes.length * 2;
+
+/* ---------- état ---------- */
+function etatVide(){ return { ecran: "intro", etape: 0, ecrits: [], compare: [], auto: [], prenom: "", nom: "", classe: "", objet: "", message: "", coches: [] }; }
+let E = etatVide();
+try { const t = localStorage.getItem(CLE); if (t) E = Object.assign(etatVide(), JSON.parse(t)); } catch (e) {}
+function sauver(){ try { localStorage.setItem(CLE, JSON.stringify(E)); } catch (e) {} }
+
+const app = document.getElementById("app");
+function h(tag, attrs, ...enfants){
+  const el = document.createElement(tag);
+  if (attrs) for (const k in attrs){
+    if (k === "class") el.className = attrs[k];
+    else if (k.startsWith("on")) el.addEventListener(k.slice(2), attrs[k]);
+    else if (attrs[k] !== false && attrs[k] != null) el.setAttribute(k, attrs[k] === true ? "" : attrs[k]);
+  }
+  for (const c of enfants.flat()){ if (c == null || c === false) continue; el.append(c.nodeType ? c : document.createTextNode(c)); }
+  return el;
+}
+const AUTO = ["Oui, j'avais le bon réflexe", "En partie", "Non, je n'y avais pas pensé"];
+function meilleur(et){ return et.choix.find(c => c.points === 2); }
+function aller(ecran){ E.ecran = ecran; sauver(); rendre(); window.scrollTo({ top: 0 }); const t = app.querySelector("h1,h2"); if (t){ t.setAttribute("tabindex","-1"); t.focus({ preventScroll: true }); } }
+
+/* ---------- écrans ---------- */
+function ecranIntro(){
+  const enCours = E.ecrits.some(Boolean);
+  return h("div", { class: "page apparait", style: "padding:0" },
+    h("h1", null, S.titre),
+    h("div", { class: "carte" },
+      h("div", { class: "etiquette" }, "Votre situation"),
+      ...S.contexte.map(t => h("p", null, t))
+    ),
+    h("div", { class: "carte" },
+      h("div", { class: "etiquette" }, "Comment ça marche"),
+      h("p", null, "Cinq moments de la journée. À chaque fois, vous écrivez vous-même ce que vous dites ou faites, en une ou deux phrases."),
+      h("p", null, "Ensuite seulement, vous voyez ce qu'un professionnel ferait et les réactions à éviter. Vous comparez honnêtement avec votre réponse."),
+      h("p", null, S.production.annonce + " Votre enseignant lit vos réponses et évalue votre texte avec une grille.")
+    ),
+    h("div", { class: "actions" },
+      h("button", { class: "btn principal", onclick: () => aller(enCours && E.ecran !== "intro" ? E.ecran : "etape") }, enCours ? "Reprendre" : "Commencer"),
+      enCours ? h("button", { class: "btn", onclick: recommencer }, "Tout recommencer") : null
+    )
+  );
+}
+
+function suivi(){
+  const barre = h("div", { class: "barre", "aria-hidden": "true" },
+    S.etapes.map((_, i) => h("i", { class: i < E.etape || (i === E.etape && E.auto[i] != null) ? "fait" : i === E.etape ? "encours" : "" })));
+  return h("div", { class: "suivi" }, h("div", { class: "petit" }, `Étape ${E.etape + 1} sur ${S.etapes.length}`), barre);
+}
+
+function ecranLogiciel(cle){
+  const d = S.documents[cle];
+  const corps = h("div", { class: "corps" });
+  if (d.champs) corps.append(h("dl", null, d.champs.flatMap(([a, b]) => [h("dt", null, a), h("dd", null, b)])));
+  if (d.colonnes) corps.append(h("div", { class: "table-defile" }, h("table", null,
+    h("thead", null, h("tr", null, d.colonnes.map(c => h("th", null, c)))),
+    h("tbody", null, d.lignes.map(l => h("tr", { class: l.classe || null }, l.cellules.map((c, k) => {
+      const cl = [(d.nombres || []).includes(k) ? "num" : "", (l.statut && k === l.statut.col) ? l.statut.classe : ""].join(" ").trim();
+      return h("td", cl ? { class: cl } : null, c);
+    }))))
+  )));
+  if (d.note) corps.append(h("div", { class: "note-interne" }, d.note));
+  return h("div", { class: "ecran" }, h("div", { class: "barre-ecran" }, d.barre), corps);
+}
+
+function ecranEtape(){
+  const i = E.etape, et = S.etapes[i];
+  const bloc = h("div", { class: "page apparait", style: "padding:0" }, suivi(), h("h2", null, et.titre));
+  const carte = h("div", { class: "carte" }, h("p", null, et.situation));
+  if (et.parole) carte.append(h("div", { class: "bulle" }, h("div", { class: "qui" }, et.qui || S.interlocuteur), h("p", null, et.parole)));
+  if (et.ecran) carte.append(ecranLogiciel(et.ecran));
+  bloc.append(carte);
+  bloc.append(h("p", { class: "question" }, et.question));
+
+  const zone = h("textarea", { id: "ecrit" + i, class: "ecrit", placeholder: "Écrivez ici ce que vous dites ou faites, en une ou deux phrases." });
+  zone.value = E.ecrits[i] || "";
+  if (E.compare[i]) zone.readOnly = true;
+  zone.addEventListener("input", () => { E.ecrits[i] = zone.value; sauver(); });
+  const msg = h("p", { class: "message", role: "status" });
+  bloc.append(h("div", { class: "carte" }, h("label", { for: "ecrit" + i }, "Votre réponse"), zone,
+    E.compare[i] ? h("p", { class: "petit" }, "Votre réponse est enregistrée. Elle n'est plus modifiable.") :
+      h("div", { class: "actions" }, h("button", { class: "btn principal", onclick: () => {
+        if ((E.ecrits[i] || "").trim().length < 15){ msg.textContent = "Écrivez au moins une phrase complète avant de comparer."; zone.focus(); return; }
+        E.compare[i] = true; sauver(); rendre();
+        const c = app.querySelector(".comparaison"); if (c) c.scrollIntoView({ block: "start", behavior: "smooth" });
+      } }, "Comparer avec un professionnel")),
+    msg));
+
+  if (E.compare[i]){
+    const bon = meilleur(et);
+    const autres = et.choix.filter(c => c !== bon);
+    bloc.append(h("div", { class: "comparaison consequence n2" },
+      h("div", { class: "verdict" }, "Ce qu'un professionnel ferait"),
+      h("p", null, bon.texte),
+      h("p", { class: "reflexe" }, h("b", null, "Le bon réflexe. "), bon.reflexe)));
+    bloc.append(h("div", { class: "carte" },
+      h("div", { class: "etiquette" }, "Réactions à éviter"),
+      ...autres.map(c => h("div", { class: "eviter" }, h("p", null, c.texte), h("p", { class: "petit" }, c.reflexe)))));
+    const auto = h("div", { class: "carte" }, h("p", { class: "question" }, "Votre réponse contenait-elle le bon réflexe ?"));
+    const choix = h("div", { class: "choix" });
+    AUTO.forEach((t, k) => choix.append(h("button", { class: E.auto[i] === k ? "choisi" : "", "aria-pressed": E.auto[i] === k ? "true" : "false", onclick: () => {
+        E.auto[i] = k; sauver(); rendre();
+        const s = app.querySelector(".suite-recit"); if (s) s.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      } }, h("span", null, t))));
+    auto.append(choix);
+    bloc.append(auto);
+    if (E.auto[i] != null){
+      bloc.append(h("div", { class: "carte suite-recit" }, h("div", { class: "etiquette" }, "La suite de l'histoire"), h("p", null, bon.suite)));
+      bloc.append(h("div", { class: "actions" }, h("button", { class: "btn principal", onclick: suivant }, i < S.etapes.length - 1 ? "Étape suivante" : "Voir le bilan")));
+    }
+  }
+  return bloc;
+}
+function suivant(){
+  if (E.etape < S.etapes.length - 1){ E.etape++; aller("etape"); }
+  else aller("fin");
+}
+
+function ecranFin(){
+  const nb = [0, 0, 0]; E.auto.forEach(a => { if (a != null) nb[a]++; });
+  return h("div", { class: "page apparait", style: "padding:0" },
+    h("h2", null, "Bilan du scénario"),
+    h("div", { class: "carte" },
+      h("div", { class: "etiquette" }, "Votre auto-évaluation"),
+      h("p", null, `Bon réflexe ${nb[0]} fois, en partie ${nb[1]} fois, pas encore ${nb[2]} fois, sur ${S.etapes.length} moments.`),
+      h("div", { class: "table-defile" }, h("table", null,
+        h("thead", null, h("tr", null, h("th", null, "Étape"), h("th", null, "Votre réponse"), h("th", null, "Auto-évaluation"))),
+        h("tbody", null, S.etapes.map((et, i) => h("tr", null, h("td", null, et.titre), h("td", null, E.ecrits[i] || ""), h("td", null, E.auto[i] != null ? AUTO[E.auto[i]] : "")))))
+      )),
+    h("div", { class: "carte" },
+      h("div", { class: "etiquette" }, "À retenir"),
+      h("p", null, S.aRetenir)
+    ),
+    h("div", { class: "actions" },
+      h("button", { class: "btn principal", onclick: () => aller("production") }, S.production.bouton),
+      h("button", { class: "btn", onclick: recommencer }, "Tout recommencer"))
+  );
+}
+
+function champ(id, etiquette, cle, attrs){
+  const el = h(attrs && attrs.multi ? "textarea" : "input", Object.assign({ id, type: attrs && attrs.multi ? null : "text", autocomplete: "off" }, attrs && attrs.placeholder ? { placeholder: attrs.placeholder } : {}));
+  el.value = E[cle] || "";
+  el.addEventListener("input", () => { E[cle] = el.value; sauver(); });
+  return h("div", { style: "min-width:0" }, h("label", { for: id }, etiquette), el);
+}
+
+function ecranProduction(){
+  const coches = S.production.coches;
+  return h("div", { class: "page apparait", style: "padding:0" },
+    h("h2", null, "Votre production · " + S.production.nom),
+    h("div", { class: "carte" },
+      h("p", null, S.production.consigne),
+      h("div", { class: "infos" }, h("b", null, "Les informations à utiliser"), h("ul", null, S.infosMail.map(t => h("li", null, t))))
+    ),
+    h("div", { class: "carte" },
+      h("div", { class: "etiquette" }, "Ce qui sera évalué (chaque critère de 0 à 3)"),
+      h("div", { class: "criteres" }, S.criteres.map((c, i) => h("div", { class: "critere" }, h("b", null, `${i + 1}. ${c.nom}`), h("div", { class: "trois" }, "Pour obtenir 3 · " + c.trois))))
+    ),
+    h("div", { class: "carte" },
+      h("div", { class: "champs" }, champ("prenom", "Prénom", "prenom"), champ("nom", "Nom", "nom"), champ("classe", "Classe", "classe")),
+      S.production.de ? h("div", { class: "mail-entete" }, h("span", null, "De"), h("span", null, S.production.de), h("span", null, "À"), h("span", null, S.production.a)) : null,
+      champ("objet", S.production.champObjet || "Objet", "objet"),
+      champ("message", "Message", "message", { multi: true, placeholder: S.production.debut }),
+    ),
+    h("div", { class: "carte" },
+      h("div", { class: "etiquette" }, "Avant d'envoyer, vérifiez"),
+      ...coches.map((t, i) => {
+        const cb = h("input", { type: "checkbox", id: "coche" + i });
+        cb.checked = !!E.coches[i];
+        cb.addEventListener("change", () => { E.coches[i] = cb.checked; sauver(); });
+        return h("label", { class: "coche", for: "coche" + i }, cb, h("span", null, t));
+      })
+    ),
+    h("div", { class: "actions" },
+      h("button", { class: "btn principal", onclick: () => {
+        const manque = [];
+        if (!E.prenom.trim() || !E.nom.trim()) manque.push("votre prénom et votre nom");
+        if (!E.classe.trim()) manque.push("votre classe");
+        if (E.message.trim().length < 40) manque.push("le texte de l'e-mail");
+        const m = document.getElementById("msg-prod");
+        if (manque.length){ m.textContent = "Il manque encore " + manque.join(", ") + "."; return; }
+        aller("recap");
+      } }, "Terminer et voir mon récapitulatif"),
+      h("button", { class: "btn", onclick: () => aller("fin") }, "Retour")),
+    h("p", { class: "message", id: "msg-prod", role: "status" })
+  );
+}
+
+function texteRecap(){
+  const l = [];
+  l.push(`AU BUREAU · Scénario ${S.numero} · ${S.titre}, exercice (${S.niveau})`);
+  l.push(`Élève · ${E.prenom} ${E.nom} · Classe ${E.classe}`);
+  l.push("Date · " + new Date().toLocaleDateString("fr-CH"));
+  l.push("");
+  l.push("MES RÉPONSES ÉCRITES");
+  S.etapes.forEach((et, i) => {
+    l.push(`${i + 1}. ${et.titre}`);
+    l.push("   Ma réponse · " + (E.ecrits[i] || "(pas de réponse)"));
+    l.push("   Auto-évaluation · " + (E.auto[i] != null ? AUTO[E.auto[i]] : "(non faite)"));
+  });
+  l.push("");
+  l.push("PRODUCTION · " + S.production.libelle);
+  l.push((S.production.champObjet || "Objet") + " · " + (E.objet || "(vide)"));
+  l.push("");
+  l.push(E.message);
+  l.push("");
+  l.push("Grille OCO (à remplir par l'enseignant, 0 à 3)");
+  S.criteres.forEach((c, i) => l.push(`${i + 1}. ${c.nom} · ...`));
+  return l.join("\n");
+}
+function echapper(s){ return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+function htmlRecap(){
+  const lignes = S.etapes.map((et, i) => `<tr><td>${i + 1}. ${echapper(et.titre)}</td><td>${echapper(E.ecrits[i] || "(pas de réponse)")}</td><td>${E.auto[i] != null ? echapper(AUTO[E.auto[i]]) : ""}</td></tr>`).join("");
+  const grille = S.criteres.map((c, i) => `<tr><td>${i + 1}. ${echapper(c.nom)}<br><small>${echapper(c.trois)}</small></td><td>0 · 1 · 2 · 3</td></tr>`).join("");
+  return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Récapitulatif ${echapper(E.prenom + " " + E.nom)}</title>
+<style>body{font-family:Arial,Helvetica,sans-serif;color:#14222F;max-width:760px;margin:24px auto;padding:0 16px;line-height:1.45}
+h1{color:#1F4E78;font-size:22px;border-bottom:3px solid #E8601C;padding-bottom:6px}h2{color:#1F4E78;font-size:17px;margin-top:22px}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #C9D6E3;padding:6px 8px;text-align:left;vertical-align:top}th{background:#D6E4F0}
+.mail{border:1px solid #C9D6E3;padding:12px;white-space:pre-wrap}small{color:#4A5B6B}.ecrit{width:100%;font:inherit;color:var(--texte);background:var(--surface);border:2px solid var(--ligne);border-radius:8px;padding:10px 12px;min-height:90px;resize:vertical}
+.ecrit[readonly]{background:var(--fond)}
+.eviter{border-left:3px solid var(--rouge);padding:4px 0 4px 12px;display:flex;flex-direction:column;gap:2px}
+</style></head><body>
+<h1>Au bureau · ${echapper(S.titre)}, exercice (${S.niveau})</h1>
+<p><b>${echapper(E.prenom)} ${echapper(E.nom)}</b> · classe ${echapper(E.classe)} · ${new Date().toLocaleDateString("fr-CH")}</p>
+<h2>Réponses écrites</h2><table><tr><th>Étape</th><th>Réponse de l'élève</th><th>Auto-évaluation</th></tr>${lignes}</table>
+<h2>${echapper(S.production.libelle)}</h2><p><b>${echapper(S.production.champObjet || "Objet")}</b> · ${echapper(E.objet || "(vide)")}</p><div class="mail">${echapper(E.message)}</div>
+<h2>Grille OCO (enseignant)</h2><table><tr><th>Critère</th><th>Niveau</th></tr>${grille}</table>
+</body></html>`;
+}
+
+function ecranRecap(){
+  const texte = texteRecap();
+  const zone = h("textarea", { class: "recap", id: "recap", readonly: true, "aria-label": "Texte du récapitulatif" }); zone.value = texte;
+  const msg = h("p", { class: "message", id: "msg-recap", role: "status" });
+  const btnTel = h("button", { class: "btn principal", hidden: true, onclick: async () => {
+    const dl = await outilTelechargement;
+    if (!dl) return;
+    try {
+      const nomFichier = `Au_bureau_${S.nn}_exercice_${(E.nom || "eleve").replace(/[^\p{L}\p{N}-]+/gu, "_")}_${(E.prenom || "").replace(/[^\p{L}\p{N}-]+/gu, "_")}.html`;
+      await dl.save({ filename: nomFichier, data: htmlRecap() });
+      msg.textContent = "Fichier enregistré. Joignez-le au devoir dans Google Classroom.";
+    } catch (e) {
+      msg.textContent = e && e.code === "declined" ? "Téléchargement annulé." : "Le téléchargement n'est pas possible ici. Utilisez le bouton Copier.";
+    }
+  } }, "Télécharger le récapitulatif");
+  outilTelechargement.then(dl => { if (dl) btnTel.hidden = false; });
+  return h("div", { class: "page apparait", style: "padding:0" },
+    h("h2", null, "Votre récapitulatif"),
+    h("div", { class: "carte" },
+      h("p", null, "Rendez ce récapitulatif dans Google Classroom. Téléchargez-le et joignez le fichier au devoir, ou copiez le texte et collez-le dans le devoir."),
+      zone,
+      h("div", { class: "actions" }, btnTel,
+        h("button", { class: "btn", onclick: () => {
+          const fallback = () => { zone.focus(); zone.select(); msg.textContent = "Le texte est sélectionné. Copiez-le avec Ctrl + C (ou un appui long sur téléphone)."; };
+          try { navigator.clipboard.writeText(texte).then(() => { msg.textContent = "Récapitulatif copié. Collez-le dans le devoir Google Classroom."; }, fallback); } catch (e) { fallback(); }
+        } }, "Copier le texte")),
+      msg),
+    h("div", { class: "actions" },
+      h("button", { class: "btn", onclick: () => aller("production") }, "Modifier mon e-mail"),
+      h("button", { class: "btn", onclick: recommencer }, "Rejouer le scénario"))
+  );
+}
+
+let confirmeRaz = 0;
+function recommencer(ev){
+  const b = ev && ev.currentTarget;
+  if (b && confirmeRaz < Date.now() - 5000){
+    confirmeRaz = Date.now(); const t = b.textContent; b.textContent = "Confirmer, tout effacer";
+    setTimeout(() => { if (b.isConnected) b.textContent = t; confirmeRaz = 0; }, 5000); return;
+  }
+  confirmeRaz = 0;
+  const garde = { prenom: E.prenom, nom: E.nom, classe: E.classe };
+  E = Object.assign(etatVide(), garde); sauver(); aller("intro");
+}
+
+const outilTelechargement = (async () => {
+  try { return (window.claude && window.claude.use) ? await window.claude.use("downloads") : null; } catch (e) { return null; }
+})();
+
+function rendre(){
+  app.replaceChildren();
+  const vue = { intro: ecranIntro, etape: ecranEtape, fin: ecranFin, production: ecranProduction, recap: ecranRecap }[E.ecran] || ecranIntro;
+  app.append(vue());
+}
+rendre();
+</script>
+
+</body></html>

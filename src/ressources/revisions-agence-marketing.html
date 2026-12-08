@@ -1,0 +1,330 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Révisions, agence marketing</title>
+<script id="suivi-ec">
+// ---------------------------------------------------------------- suivi des exercices (Espace cours)
+// Bouton « Envoyer mon résultat à l'enseignant » : ouvre le Google Form de l'enseignant (compte eduge), déjà rempli.
+// Rien n'est envoyé sans ce clic, puis le clic sur « Envoyer » dans le formulaire.
+(function(){
+  var FORM = {"url":"https://docs.google.com/forms/d/e/1FAIpQLSfslOOOdaTYM58H3aXUpuOAjlAvKFBimegRlKyQglnJKoMLvQ/viewform","champs":{"ex":"entry.1931998358","titre":"entry.1982676462","cours":"entry.1709187195","classe":"entry.1860396507","score":"entry.56671771","sur":"entry.641575250","points":"entry.1004497509","c":"entry.1943095132"}};
+  var COURS = "C6 Marketing", CLASSE = "3e CFC";
+  function controle(ex, score, sur){ var s=String(ex)+"|"+score+"|"+sur+"|espace-cours-suivi-2026", x=0x811c9dc5; for(var i=0;i<s.length;i++){ x^=s.charCodeAt(i); x=Math.imul(x,0x01000193)>>>0; } return (x>>>0).toString(36); }
+  function enc(v){ return encodeURIComponent(String(v)).replace(/[!'()*]/g,function(c){ return "%"+c.charCodeAt(0).toString(16).toUpperCase(); }); }
+  function slug(t){ return String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40); }
+  function style(){
+    if(document.getElementById("suivi-ec-style")) return;
+    var s=document.createElement("style"); s.id="suivi-ec-style";
+    s.textContent=".suivi-ec{margin:16px 0 6px;display:grid;justify-items:center;gap:6px;text-align:center}"+
+      ".suivi-ec a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border-radius:12px;background:#E8601C;color:#fff;font:700 17px/1.2 Arial,Helvetica,sans-serif;text-decoration:none;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18);-webkit-tap-highlight-color:transparent;touch-action:manipulation}"+
+      "@media (hover:hover){.suivi-ec a:hover{background:#C4501A}}.suivi-ec a:focus-visible{outline:3px solid #1F4E78;outline-offset:3px}"+
+      ".suivi-ec p{margin:0;max-width:56ch;font-size:13px;line-height:1.45;opacity:.85}"+
+      ".suivi-ec-aide{margin:14px auto 6px;max-width:56ch;font-size:14px;line-height:1.45;text-align:center;opacity:.85}";
+    (document.head||document.documentElement).appendChild(s);
+  }
+  window.SuiviEC = {
+    slug: slug,
+    // o = { ex, titre, score, sur, points?, tu? } ; renvoie un élément à placer sous le résultat
+    bouton: function(o){
+      style();
+      var v={ ex:o.ex, titre:o.titre, cours:COURS, classe:CLASSE, score:o.score, sur:o.sur, points:o.points==null?"":o.points, c:controle(o.ex,o.score,o.sur) };
+      var q=["usp=pp_url"].concat(Object.keys(FORM.champs).map(function(k){ return FORM.champs[k]+"="+enc(v[k]); })).join("&");
+      var d=document.createElement("div"); d.className="suivi-ec";
+      var a=document.createElement("a"); a.href=FORM.url+"?"+q; a.target="_blank"; a.rel="noopener"; a.id="envoyer-resultat";
+      a.textContent="Envoyer mon résultat à l’enseignant";
+      var p=document.createElement("p");
+      p.textContent= o.tu
+        ? "Un formulaire s’ouvre, déjà rempli. Connecte-toi avec ton adresse eduge (pas ton adresse personnelle), coche « Enregistrer mon adresse e-mail », puis appuie sur « Envoyer »."
+        : "Un formulaire s’ouvre, déjà rempli. Connectez-vous avec votre adresse eduge (pas votre adresse personnelle), cochez « Enregistrer mon adresse e-mail », puis appuyez sur « Envoyer ».";
+      d.appendChild(a); d.appendChild(p); return d;
+    },
+    // phrase affichée à la place du bouton quand l'envoi n'est pas proposé
+    aide: function(texte){ style(); var p=document.createElement("p"); p.className="suivi-ec-aide"; p.textContent=texte; return p; }
+  };
+})();
+</script>
+<style>
+:root{--bg:#F3F6FA;--sf:#FFFFFF;--ink:#14263B;--mu:#526579;--li:#CFDDEA;--he:#1F4E78;--pr:#1F4E78;--pi:#FFFFFF;--so:#D6E4F0;--ac:#E8601C;--ok:#1D7447;--oks:#E3F2E9;--ko:#B3261E;--kos:#FBE8E6;color-scheme:light}
+:root[data-theme=dark]{--bg:#0D1824;--sf:#152538;--ink:#E6EDF5;--mu:#9DB0C4;--li:#2A4059;--he:#9CC3E8;--pr:#3A77AD;--pi:#FFFFFF;--so:#1B3149;--ac:#F0793C;--ok:#5CC18C;--oks:#16362A;--ko:#F07A72;--kos:#3B1D1D;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+header{background:var(--pr);color:var(--pi);padding:14px 18px;display:flex;align-items:center;gap:12px}
+header .t{flex:1;min-width:0}header h1{font-size:19px;margin:0;line-height:1.25}header .s{font-size:13px;opacity:.85}
+header button{background:transparent;border:1px solid rgba(255,255,255,.5);color:var(--pi);border-radius:8px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer}
+main{max-width:760px;margin:0 auto;padding:18px 14px 60px}
+h2{color:var(--he);font-size:21px;margin:8px 0 12px}h3{color:var(--he);font-size:17px;margin:0 0 6px}
+.card{background:var(--sf);border:1px solid var(--li);border-radius:12px;padding:16px;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.btn{display:inline-block;background:var(--pr);color:var(--pi);border:0;border-radius:10px;padding:11px 16px;font:inherit;font-weight:600;cursor:pointer;margin:4px 6px 4px 0}
+.btn.ac{background:var(--ac)}.btn.gh{background:transparent;color:var(--he);border:1px solid var(--li)}.btn:disabled{opacity:.45;cursor:default}
+.bar{height:8px;background:var(--so);border-radius:6px;overflow:hidden;margin:8px 0 4px}.bar i{display:block;height:100%;background:var(--ac)}
+.mu{color:var(--mu);font-size:14px}.tag{display:inline-block;font-size:12px;font-weight:700;color:var(--ac);text-transform:uppercase;letter-spacing:.06em}
+.opt{display:block;width:100%;text-align:left;background:var(--sf);color:var(--ink);border:2px solid var(--li);border-radius:10px;padding:12px 14px;margin:8px 0;font:inherit;cursor:pointer}
+.opt.sel{border-color:var(--pr);background:var(--so)}.opt.ok{border-color:var(--ok);background:var(--oks)}.opt.ko{border-color:var(--ko);background:var(--kos)}
+.ctx{background:var(--so);border-left:4px solid var(--pr);padding:10px 14px;border-radius:0 8px 8px 0;margin:0 0 12px}
+.q{font-size:18px;font-weight:600;margin:0 0 10px}
+.fb{margin-top:12px;padding:12px 14px;border-radius:10px}.fb.ok{background:var(--oks);border:1px solid var(--ok)}.fb.ko{background:var(--kos);border:1px solid var(--ko)}.fb.ne{background:var(--so);border:1px solid var(--li)}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--li)}.row:last-child{border-bottom:0}.row .l{flex:1 1 220px}
+.chip{border:2px solid var(--li);background:var(--sf);color:var(--ink);border-radius:20px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}.chip.sel{border-color:var(--pr);background:var(--so);font-weight:600}
+.chip.ok{border-color:var(--ok);background:var(--oks)}.chip.ko{border-color:var(--ko);background:var(--kos)}
+select{font:inherit;padding:6px 8px;border-radius:8px;border:2px solid var(--li);background:var(--sf);color:var(--ink);max-width:100%}
+select.ok{border-color:var(--ok)}select.ko{border-color:var(--ko)}
+textarea{width:100%;min-height:110px;font:inherit;padding:10px;border-radius:10px;border:2px solid var(--li);background:var(--sf);color:var(--ink)}
+.top .btn{white-space:nowrap;margin:0}.sure{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.flash{min-height:200px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:21px;font-weight:600;cursor:pointer;background:var(--sf);border:2px solid var(--li);border-radius:14px;padding:24px}
+.flash.back{background:var(--so);font-weight:400;font-size:18px}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{border:1px solid var(--li);padding:6px 8px;text-align:left}th{background:var(--pr);color:var(--pi)}
+ul{padding-left:20px;margin:6px 0}.plus{border-left:4px solid var(--ac)}
+</style></head><body>
+<header><div class="t"><h1>Révisions, agence marketing</h1><div class="s">C6 Marketing · Chapitre 29 · Employé·e de commerce CFC, 3e année</div></div><button id="th" type="button">Thème</button></header>
+<main id="m"></main>
+<script>
+(function(){
+var D={"code": "C6_Ch29", "title": "Révisions, agence marketing", "sub": "C6 Marketing · Chapitre 29 · Employé·e de commerce CFC, 3e année", "welcome": {"title": "Réviser le chapitre 29", "text": "Commencez par la mission d’agence, trois clients à conseiller. Travaillez ensuite les quatre thèmes, puis la série des notions à ne pas confondre."}, "special": {"kind": "agence", "tag": "Méthode du chapitre", "title": "Mission agence marketing", "text": "Trois clients genevois fictifs vous confient leur marketing. À chaque décision, convainquez-les. Visez les trois étoiles et battez votre record.", "clients": [{"nom": "Pizzeria Pâquis Express", "brief": "Pizzeria fictive des Pâquis, salle de 20 places, livraison à vélo. Les commandes baissent le midi. Budget marketing, 300.– par mois.", "steps": [{"label": "Étudier le marché", "q": "Par quoi commencez-vous ?", "opts": [{"t": "Interroger les clients du midi et compter les passants de 11 h 30 à 13 h 30", "pts": 2, "fb": "Des données primaires ciblées sur le problème du midi."}, {"t": "Lancer tout de suite une campagne TikTok", "pts": 0, "fb": "Agir avant d’analyser, c’est dépenser sans savoir à qui parler."}, {"t": "Lire un article sur les tendances de la pizza en Italie", "pts": 1, "fb": "Donnée secondaire peu adaptée au quartier."}]}, {"label": "Choisir la cible", "q": "L’enquête montre que 60 % des passants du midi sont des employés de bureau pressés. Quelle cible ?", "opts": [{"t": "Les employés de bureau du quartier, stratégie concentrée", "pts": 2, "fb": "Segment important, besoin clair, accessible."}, {"t": "Tout le monde, stratégie indifférenciée", "pts": 0, "fb": "Trop large pour un petit budget."}, {"t": "Les touristes", "pts": 1, "fb": "Présents, mais pas majoritaires le midi selon l’enquête."}]}, {"label": "Proposition de valeur", "q": "Quelle phrase retenez-vous ?", "opts": [{"t": "Pour les employés des Pâquis, une pizza du midi prête en 10 minutes ou livrée au bureau, à prix fixe de 15.– avec boisson", "pts": 2, "fb": "Cible, bénéfice et différence sont présents."}, {"t": "« La passion de la pizza »", "pts": 0, "fb": "C’est un slogan, sans bénéfice précis."}, {"t": "« Nous voulons rendre les gens heureux »", "pts": 0, "fb": "C’est une mission."}]}, {"label": "Prix", "q": "Le coût d’un menu est de 9.–. Quel prix ?", "opts": [{"t": "15.– le menu, dans les prix du quartier", "pts": 2, "fb": "Marge correcte et prix cohérent avec la concurrence."}, {"t": "9.50, pour être le moins cher", "pts": 0, "fb": "Marge trop faible, et le prix ne couvre pas la livraison."}, {"t": "24.–, prix premium", "pts": 1, "fb": "Trop cher pour un repas rapide de bureau."}]}, {"label": "Promotion", "q": "Quelle action pour 300.– par mois ?", "opts": [{"t": "Flyers dans les bureaux du quartier avec un code de commande en ligne, et carte de fidélité", "pts": 2, "fb": "Touche directement la cible, mesurable avec le code."}, {"t": "Spot à la télévision nationale", "pts": 0, "fb": "Hors budget et hors cible."}, {"t": "Annonce Instagram visant toute la Suisse romande", "pts": 1, "fb": "Ciblage géographique trop large."}]}]}, {"nom": "Atelier Couture Carouge", "brief": "Atelier fictif de retouches et de vêtements upcyclés à Carouge. Clientèle surtout de plus de 50 ans. La gérante veut attirer les 18 à 30 ans.", "steps": [{"label": "Données", "q": "Quelle source pour connaître les habitudes des jeunes sur les réseaux en Suisse ?", "opts": [{"t": "L’étude JAMES de la ZHAW et de Swisscom", "pts": 2, "fb": "Étude suisse reconnue, méthode publiée."}, {"t": "Un post viral sur la mode", "pts": 0, "fb": "Aucune méthode, aucune source."}, {"t": "L’avis de son neveu", "pts": 1, "fb": "Un témoignage, pas une donnée représentative."}]}, {"label": "Persona", "q": "Quelle information est la plus utile pour son persona ?", "opts": [{"t": "Les réseaux qu’elle utilise et ce qui la freine à faire réparer ses vêtements", "pts": 2, "fb": "Médias et freins guident les décisions."}, {"t": "Son plat préféré", "pts": 0, "fb": "Sans lien avec la décision."}, {"t": "Son prénom", "pts": 1, "fb": "Utile pour humaniser, mais insuffisant."}]}, {"label": "Positionnement", "q": "Quels axes pour la carte perceptuelle ?", "opts": [{"t": "Prix et caractère unique ou durable des vêtements", "pts": 2, "fb": "Deux critères importants pour la cible."}, {"t": "Couleur de l’enseigne et âge de la gérante", "pts": 0, "fb": "Sans importance pour la cible."}, {"t": "Prix et nombre de machines à coudre", "pts": 1, "fb": "Le prix est pertinent, le second axe ne l’est pas."}]}, {"label": "Allégation", "q": "Quel message en vitrine ?", "opts": [{"t": "« Vos vêtements réparés en 48 h, déjà 1 200 pièces sauvées de la poubelle en 2025 »", "pts": 2, "fb": "Précis et vérifiable (chiffre à documenter)."}, {"t": "« La mode 100 % neutre pour la planète »", "pts": 0, "fb": "Allégation absolue non prouvée, greenwashing."}, {"t": "« Mode verte et responsable »", "pts": 1, "fb": "Vague, à préciser."}]}]}, {"nom": "Salle de grimpe Arve", "brief": "Salle d’escalade fictive près de l’Arve. Pleine le soir, vide en matinée. Objectif, remplir les matinées.", "steps": [{"label": "Objectif", "q": "Quel objectif est SMART ?", "opts": [{"t": "« Vendre 50 abonnements matin de plus d’ici au 31 mars »", "pts": 2, "fb": "Spécifique, mesurable, daté."}, {"t": "« Avoir plus de monde le matin »", "pts": 0, "fb": "Ni mesurable ni daté."}, {"t": "« Devenir la meilleure salle de Suisse »", "pts": 0, "fb": "Ni réaliste ni mesurable."}]}, {"label": "Cible", "q": "Qui est disponible en matinée ?", "opts": [{"t": "Étudiants, travailleurs en horaires décalés et retraités actifs", "pts": 2, "fb": "Segments réellement disponibles le matin."}, {"t": "Les élèves du secondaire", "pts": 0, "fb": "Ils sont en cours le matin."}, {"t": "Les employés de bureau", "pts": 1, "fb": "Peu disponibles, sauf exception."}]}, {"label": "Prix", "q": "Quelle politique de prix pour le matin ?", "opts": [{"t": "Abonnement « matin » 30 % moins cher", "pts": 2, "fb": "Le prix oriente la demande vers les heures creuses."}, {"t": "Même prix partout", "pts": 1, "fb": "Simple, mais n’incite pas à venir le matin."}, {"t": "Hausse des prix le matin", "pts": 0, "fb": "Contraire à l’objectif."}]}, {"label": "Contrôle", "q": "Fin mars, 22 abonnements vendus sur 50. Que faites-vous ?", "opts": [{"t": "Analyser pourquoi (enquête auprès des non-acheteurs) et ajuster l’offre", "pts": 2, "fb": "C’est le cycle, contrôler puis améliorer."}, {"t": "Abandonner l’idée", "pts": 0, "fb": "Trop tôt, sans comprendre la cause."}, {"t": "Doubler le budget publicitaire sans rien changer", "pts": 1, "fb": "Peut aider, mais sans analyse le problème peut rester."}]}]}]}, "themes": [{"id": "t1", "name": "Démarche et étude de marché", "rappel": "<ul><li>Le marketing part des <b>besoins des clients</b>. Démarche, analyser, choisir, agir, contrôler, améliorer.</li><li>Données <b>secondaires</b> (déjà publiées) et <b>primaires</b> (collectées), <b>quantitatives</b> (combien) et <b>qualitatives</b> (pourquoi).</li><li>Questionnaire neutre, une idée par question, anonyme. Part = nombre ÷ total × 100.</li></ul>", "qs": [{"id": "a1", "t": "qcm", "q": "Quelle action relève du marketing sans être de la publicité ?", "opts": ["Adapter les horaires d’ouverture à la cible", "Acheter une annonce Instagram", "Imprimer des affiches", "Tourner un spot radio"], "a": 0, "why": "Le marketing touche aussi la distribution, le prix et le produit.", "src": "d"}, {"id": "a2", "t": "cls", "q": "Primaire ou secondaire ?", "cats": ["Primaire", "Secondaire"], "items": [["Statistique de l’OCSTAT", 1], ["Questionnaire de la classe", 0], ["Rapport de branche", 1], ["Entretiens avec des clients", 0]], "why": "Primaire, collectée pour la question posée.", "src": "d"}, {"id": "a3", "t": "qcm", "q": "Quelle question est neutre ?", "opts": ["Comment jugez-vous nos prix ? Très bas · Bas · Corrects · Élevés · Très élevés · Je ne sais pas", "N’êtes-vous pas d’accord que nos prix sont bas ?", "Nos prix bas et notre service vous plaisent-ils ?", "Pourquoi trouvez-vous nos prix trop élevés ?"], "a": 0, "no": {"1": "Question orientée.", "2": "Deux idées dans une question.", "3": "Suppose une opinion."}, "why": "Mots neutres et réponses complètes.", "src": "d"}, {"id": "a4", "t": "gap", "q": "Complétez.", "text": "Sur 200 répondants, 50 roulent chaque jour. Cela représente [0]. La formule est nombre ÷ [1] × 100.", "gaps": [{"opts": ["25 %", "50 %", "4 %"], "a": "25 %"}, {"opts": ["total", "nombre"], "a": "total"}], "why": "50 ÷ 200 × 100 = 25 %.", "src": "d"}, {"id": "a5", "t": "vf", "q": "On peut publier les réponses d’une enquête avec le prénom des répondants si ce sont des camarades.", "a": false, "why": "Faux. Les réponses restent anonymes, ce sont des données personnelles.", "src": "d"}, {"id": "a6", "t": "match", "q": "Associez chaque notion à sa définition.", "pairs": [["Population", "Tout le groupe étudié"], ["Échantillon", "Les personnes interrogées"], ["Pré-test", "Essai du questionnaire avant diffusion"], ["Qualitatif", "Chercher le pourquoi"]], "why": "Vocabulaire de l’étude de marché.", "src": "d"}, {"id": "a7", "t": "qcm", "q": "Pour une salle de fitness, une application de sport à domicile est un concurrent…", "opts": ["indirect", "direct", "fournisseur", "sans importance"], "a": 0, "why": "Autre offre, même besoin.", "src": "d"}, {"id": "a8", "t": "free", "q": "Citez une donnée fiable sur la mobilité à Genève avec sa source et son année.", "model": "En 2021, 8 % des déplacements des habitants du canton se font à vélo (OCSTAT, communication statistique n° 71).", "crit": ["un chiffre", "la source", "l’année des données"], "src": "d"}]}, {"id": "t2", "name": "Segmenter, cibler, persona", "rappel": "<ul><li>Critères <b>géographiques</b>, <b>démographiques</b>, <b>comportementaux</b>, <b>psychologiques</b>.</li><li>Stratégies <b>indifférenciée</b>, <b>différenciée</b>, <b>concentrée</b>, <b>niche</b>.</li><li><b>Persona</b>, client-type fondé sur des données. <b>Parcours</b>, besoin, recherche, comparaison, achat, après-achat.</li></ul>", "qs": [{"id": "b1", "t": "cls", "q": "Quel critère ?", "cats": ["Géographique", "Démographique", "Comportemental", "Psychologique"], "items": [["Habitants de Carouge", 0], ["18 à 25 ans", 1], ["Achètent chaque semaine", 2], ["Attachés au commerce local", 3]], "why": "Lieu, âge, comportement, valeurs.", "src": "d"}, {"id": "b2", "t": "qcm", "q": "Une marque propose une gamme par âge. Stratégie ?", "opts": ["Différenciée", "Indifférenciée", "Niche", "Concentrée"], "a": 0, "why": "Une offre adaptée à chaque segment.", "src": "d"}, {"id": "b3", "t": "qcm", "q": "Pourquoi un persona doit-il s’appuyer sur des données ?", "opts": ["Pour éviter de décider à partir d’un client imaginaire", "Pour qu’il soit plus long", "Parce que la loi l’exige", "Pour connaître le nom des clients"], "a": 0, "why": "Le persona guide des décisions, il doit refléter la réalité.", "src": "d"}, {"id": "b4", "t": "match", "q": "Associez l’étape du parcours à l’action.", "pairs": [["Recherche", "Être visible sur Google Maps"], ["Comparaison", "Afficher la garantie et les avis"], ["Achat", "Proposer le paiement en trois fois"], ["Après-achat", "Offrir un premier contrôle"]], "why": "Le marketing agit à chaque étape.", "src": "d"}, {"id": "b5", "t": "vf", "q": "Une petite entreprise a souvent intérêt à viser tout le marché.", "a": false, "why": "Faux. Avec peu de moyens, une stratégie concentrée ou de niche est plus efficace.", "src": "d"}, {"id": "b6", "t": "qcm", "q": "Quelle information du persona sert à choisir les canaux ?", "opts": ["Ses médias et réseaux", "Son signe astrologique", "Son numéro de téléphone", "Sa couleur préférée"], "a": 0, "why": "On communique là où la cible se trouve.", "src": "d"}, {"id": "b7", "t": "qcm", "q": "Le client lit des avis avant de choisir. Étape ?", "opts": ["Comparaison", "Besoin", "Achat", "Après-achat"], "a": 0, "why": "Il compare les options.", "src": "d"}, {"id": "b8", "t": "free", "q": "Justifiez le choix d’une cible avec trois critères.", "model": "Les étudiants et apprentis, segment grand, besoin fort (73 % intéressés), accessible par Instagram et les écoles.", "crit": ["trois critères", "une donnée", "cohérence"], "src": "d"}]}, {"id": "t3", "name": "Valeur, positionnement, mix", "rappel": "<ul><li><b>Proposition de valeur</b>, pour qui, quel bénéfice, quelle différence. Ni slogan, ni mission.</li><li><b>Carte perceptuelle</b>, deux axes importants pour la cible.</li><li><b>4P</b>, produit (cœur, réel, services), prix (coûts, concurrence, valeur perçue), distribution (directe, indirecte, omnicanal), promotion (payé, possédé, gagné). Mix <b>cohérent</b>.</li></ul>", "qs": [{"id": "c1", "t": "cls", "q": "Slogan, mission ou proposition de valeur ?", "cats": ["Slogan", "Mission", "Proposition de valeur"], "items": [["« Le goût des Alpes »", 0], ["« Nourrir durablement la Suisse »", 1], ["« Pour les familles, des légumes bio livrés le samedi, cueillis la veille »", 2]], "why": "La proposition de valeur dit pour qui, quel bénéfice, quelle différence.", "src": "d"}, {"id": "c2", "t": "qcm", "q": "Coût 200.–, marge 30 % du coût. Prix ?", "opts": ["260.–", "230.–", "286.–", "170.–"], "a": 0, "no": {"1": "Ajoute 30 francs.", "2": "Marge sur le prix de vente."}, "why": "200 × 1,30 = 260.–.", "src": "d"}, {"id": "c3", "t": "qcm", "q": "Une garantie de deux ans appartient à…", "opts": ["aux services associés du produit", "au cœur du produit", "à la promotion", "à la distribution"], "a": 0, "why": "Service ajouté au produit réel.", "src": "d"}, {"id": "c4", "t": "match", "q": "Payé, possédé ou gagné ?", "pairs": [["Annonce sponsorisée", "Payé"], ["Compte Instagram de la marque", "Possédé"], ["Avis client", "Gagné"], ["Article de presse spontané", "Gagné"]], "why": "Gagné, d’autres parlent de nous.", "src": "d"}, {"id": "c5", "t": "qcm", "q": "Quelle idée est incohérente pour une montre de luxe ?", "opts": ["Vente « 2 pour 1 » en supermarché", "Boutique dans une rue prestigieuse", "Entretien à vie", "Sponsoring d’un tournoi de golf"], "a": 0, "why": "Le prix et le lieu contredisent le positionnement.", "src": "d"}, {"id": "c6", "t": "vf", "q": "Sur une carte perceptuelle, on choisit deux axes importants pour l’entreprise.", "a": false, "why": "Faux. Les axes doivent compter pour la cible.", "src": "d"}, {"id": "c7", "t": "qcm", "q": "Vente sur le site de la marque et en pharmacie. Distribution ?", "opts": ["Mixte", "Directe", "Indirecte", "Aucune"], "a": 0, "why": "Directe (site) et indirecte (pharmacies).", "src": "d"}, {"id": "c8", "t": "free", "q": "Écrivez la proposition de valeur d’un service de votre choix.", "model": "Pour les apprentis de Genève, des cours de rattrapage en comptabilité en ligne le soir, à 15.– l’heure, donnés par des étudiants de la HEG.", "crit": ["une cible précise", "un bénéfice", "une différence"], "src": "d"}]}, {"id": "t4", "name": "Piloter et rester responsable", "rappel": "<ul><li>Objectif <b>SMART</b>, spécifique, mesurable, atteignable, réaliste, daté.</li><li>Cycle, analyser, planifier, mettre en œuvre, contrôler, améliorer. Environnement et <b>PESTEL</b>.</li><li><b>Greenwashing</b>, image écologique trompeuse. En Suisse, depuis 2025, une allégation climatique se prouve.</li></ul>", "qs": [{"id": "d1", "t": "qcm", "q": "« Gagner 300 abonnés Instagram. » Que manque-t-il ?", "opts": ["Une échéance", "Un chiffre", "Un réseau précis", "Rien"], "a": 0, "why": "Le T de SMART.", "src": "d"}, {"id": "d2", "t": "cls", "q": "Quelle étape du cycle ?", "cats": ["Planifier", "Mettre en œuvre", "Contrôler", "Améliorer"], "items": [["Fixer un objectif", 0], ["Publier l’annonce", 1], ["Comparer les ventes à l’objectif", 2], ["Changer d’offre", 3]], "why": "Le cycle de gestion.", "src": "d"}, {"id": "d3", "t": "qcm", "q": "Un fournisseur unique de pièces, c’est…", "opts": ["une menace (risque de rupture)", "une opportunité", "un concurrent", "un segment"], "a": 0, "why": "S’il ne livre plus, l’activité s’arrête.", "src": "d"}, {"id": "d4", "t": "vf", "q": "En Suisse, depuis le 1er janvier 2025, les indications sur l’impact climatique doivent être prouvées.", "a": true, "why": "Vrai, sur des bases objectives et vérifiables (LCD).", "src": "d"}, {"id": "d5", "t": "qcm", "q": "Laquelle est une allégation honnête ?", "opts": ["Bouteille en 50 % de plastique recyclé, certifié par un organisme indépendant", "100 % vert", "Zéro impact sur la planète", "Écologique et responsable"], "a": 0, "why": "Précise et vérifiable.", "src": "d"}, {"id": "d6", "t": "match", "q": "Associez chaque tendance à sa lettre PESTEL.", "pairs": [["Nouvelle loi sur la publicité", "Légal"], ["Vélos électriques plus performants", "Technologique"], ["Hausse du coût de la vie", "Économique"], ["Attrait de la mobilité douce", "Social"]], "why": "La grille PESTEL classe les grandes tendances.", "src": "d"}, {"id": "d7", "t": "qcm", "q": "Quelle action répond le mieux à la critique de surconsommation ?", "opts": ["Un service de réparation et de reprise", "-70 % sur tout", "Doubler la publicité", "Changer de logo chaque année"], "a": 0, "why": "Prolonger la vie des produits.", "src": "d"}, {"id": "d8", "t": "free", "q": "Rendez SMART « fidéliser davantage nos clients ».", "model": "Vendre 40 abonnements d’entretien d’ici au 31 décembre, contre 12 aujourd’hui.", "crit": ["un chiffre", "une échéance", "un objectif réaliste"], "src": "d"}]}], "mix": [{"id": "m1", "t": "qcm", "q": "Direct ou indirect ? Un abonnement de bus pour un vendeur de vélos.", "opts": ["Indirect", "Direct", "Fournisseur", "Revendeur"], "a": 0, "why": "Même besoin, autre offre.", "src": "d"}, {"id": "m2", "t": "qcm", "q": "Comportemental ou psychologique ? « Clients qui cherchent le prix le plus bas. »", "opts": ["Comportemental", "Psychologique", "Démographique", "Géographique"], "a": 0, "why": "Avantage recherché, un comportement d’achat.", "src": "d"}, {"id": "m3", "t": "qcm", "q": "Concentrée ou niche ? « Seulement des vélos vintage des années 1970. »", "opts": ["Niche", "Concentrée", "Différenciée", "Indifférenciée"], "a": 0, "why": "Petit segment très précis.", "src": "d"}, {"id": "m4", "t": "qcm", "q": "Mission ou proposition de valeur ? « Rendre la mobilité durable accessible à tous. »", "opts": ["Mission", "Proposition de valeur", "Slogan", "Positionnement"], "a": 0, "why": "Raison d’être, sans cible ni bénéfice précis.", "src": "d"}, {"id": "m5", "t": "qcm", "q": "Possédé ou gagné ? « Story d’une cliente satisfaite. »", "opts": ["Gagné", "Possédé", "Payé", "Interne"], "a": 0, "why": "Quelqu’un d’autre parle de nous.", "src": "d"}, {"id": "m6", "t": "qcm", "q": "Primaire ou secondaire ? « Comptage des clients à l’entrée. »", "opts": ["Primaire", "Secondaire", "Qualitative", "Externe"], "a": 0, "why": "Collectée par l’entreprise elle-même.", "src": "d"}, {"id": "m7", "t": "qcm", "q": "Contrôler ou analyser ? « Comparer ses ventes à l’objectif. »", "opts": ["Contrôler", "Analyser", "Planifier", "Améliorer"], "a": 0, "why": "On compare un résultat à un objectif.", "src": "d"}, {"id": "m8", "t": "qcm", "q": "Produit réel ou services associés ? « Éclairage et cadenas inclus. »", "opts": ["Produit réel", "Services associés", "Cœur du produit", "Prix"], "a": 0, "why": "Caractéristiques du produit lui-même.", "src": "d"}], "repriseTitle": "Questions de reprise des années précédentes", "reprise": [{"id": "r1", "t": "qcm", "q": "Vente 379.–, coût 270.–. Marge brute ?", "opts": ["109.–", "649.–", "270.–", "28.80"], "a": 0, "why": "379 − 270 = 109.– (comptabilité de 2e année).", "src": "d"}, {"id": "r2", "t": "qcm", "q": "Une adresse e-mail qui permet d’identifier une personne est…", "opts": ["une donnée personnelle", "une donnée publique libre", "une donnée secondaire", "une donnée anonyme"], "a": 0, "why": "Elle est protégée par la nLPD.", "src": "d"}], "plus": [{"id": "p1", "t": "qcm", "ctx": "En 2023, la Commission suisse pour la loyauté a jugé non prouvée l’affirmation de la FIFA selon laquelle la Coupe du monde 2022 au Qatar était neutre en carbone.", "q": "Quelle leçon pour une entreprise ?", "opts": ["Une allégation climatique doit pouvoir être prouvée", "Il suffit de promettre une compensation", "Les allégations sportives ne sont pas concernées", "Seule l’Union européenne contrôle ces allégations"], "a": 0, "why": "Sans preuve, l’allégation est jugée trompeuse.", "src": "e"}, {"id": "p2", "t": "qcm", "ctx": "Selon l’OCSTAT, en 2021, les habitants du canton de Genève font 8 % de leurs déplacements à vélo, vélo électrique compris.", "q": "Quel type de donnée est-ce ?", "opts": ["Secondaire et quantitative", "Primaire et qualitative", "Primaire et quantitative", "Secondaire et qualitative"], "a": 0, "why": "Publiée par un office (secondaire), chiffrée (quantitative).", "src": "e"}, {"id": "p3", "t": "vf", "ctx": "Freitag fabrique depuis 1993 à Zurich des sacs à partir de vieilles bâches de camion. Chaque sac est une pièce unique.", "q": "L’unicité de chaque sac fait partie de la proposition de valeur de la marque.", "a": true, "why": "Vrai. C’est une différence forte face aux concurrents.", "src": "e"}]};
+var KEY='rev_'+D.code, st={q:{},f:{}};
+try{var raw=localStorage.getItem(KEY); if(raw) st=JSON.parse(raw); if(!st.f) st.f={}; if(!st.q) st.q={};}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
+try{var tm=localStorage.getItem('rev_theme'); if(tm) document.documentElement.setAttribute('data-theme',tm); else if(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.setAttribute('data-theme','dark');}catch(e){}
+document.getElementById('th').onclick=function(){var r=document.documentElement,n=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('rev_theme',n);}catch(e){}};
+var M=document.getElementById('m');
+var today=function(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();};
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function h(s){return String(s);}
+var ALL=[];D.themes.forEach(function(t){t.qs.forEach(function(q){q.th=t.id;ALL.push(q);});});
+(D.mix||[]).forEach(function(q){q.th='mix';ALL.push(q);});(D.reprise||[]).forEach(function(q){q.th='rep';ALL.push(q);});(D.plus||[]).forEach(function(q){q.th='plus';ALL.push(q);});
+function rec(id){return st.q[id]||(st.q[id]={d:[],n:0,last:0,err:false});}
+function acquired(id){return rec(id).d.length>=3;}
+function core(){return ALL.filter(function(q){return q.th!=='plus';});}
+function pct(list){if(!list.length)return 0;return Math.round(100*list.filter(function(q){return acquired(q.id);}).length/list.length);}
+function bar(p){return '<div class="bar"><i style="width:'+p+'%"></i></div>';}
+
+function home(){
+  var c=core(), errs=ALL.filter(function(q){return st.q[q.id]&&st.q[q.id].err;});
+  var s='<div class="card"><h2>'+D.welcome.title+'</h2><p>'+D.welcome.text+'</p>'+bar(pct(c))+'<div class="mu">'+pct(c)+' % des questions acquises. Une question est acquise après trois réussites, lors de trois jours différents.</div>'
+   +'<p><button class="btn ac" id="day">Révision du jour</button><button class="btn gh" id="err"'+(errs.length?'':' disabled')+'>Refaire mes erreurs ('+errs.length+')</button></p></div>';
+  if(D.special) s+='<div class="card"><span class="tag">'+D.special.tag+'</span><h3>'+D.special.title+'</h3><p class="mu">'+D.special.text+'</p><button class="btn" id="sp">Commencer</button></div>';
+  s+='<h2>Les thèmes</h2><div class="grid">';
+  D.themes.forEach(function(t,i){s+='<div class="card"><span class="tag">Thème '+(i+1)+'</span><h3>'+t.name+'</h3>'+bar(pct(t.qs))+'<div class="mu">'+pct(t.qs)+' % acquis, '+t.qs.length+' questions</div><button class="btn" data-t="'+t.id+'">Rappel et série</button></div>';});
+  s+='</div>';
+  if(D.mix&&D.mix.length) s+='<div class="card"><span class="tag">Série finale</span><h3>Les notions à ne pas confondre</h3><p class="mu">Uniquement des questions qui mélangent des notions proches. À faire en dernier.</p><button class="btn" id="mix">Commencer</button></div>';
+  if(D.reprise&&D.reprise.length) s+='<div class="card"><span class="tag">Reprise</span><h3>'+D.repriseTitle+'</h3><button class="btn gh" id="rep">Commencer</button></div>';
+  if(D.plus&&D.plus.length) s+='<div class="card plus"><span class="tag">Pour aller plus loin</span><h3>Au-delà du dossier</h3><p class="mu">Ces questions élargissent le cours avec l’actualité. Elles ne font pas partie de l’évaluation.</p><button class="btn gh" id="plus">Commencer</button></div>';
+  s+='<div class="card"><h3>Plan conseillé avant l’évaluation</h3><table><tr><th>Quand</th><th>Quoi</th></tr><tr><td>J-7</td><td>Chaque thème, rappel puis série complète.</td></tr><tr><td>J-4</td><td>Révision du jour, puis vos erreurs.</td></tr><tr><td>J-2</td><td>Révision du jour, puis les notions à ne pas confondre.</td></tr><tr><td>J-1</td><td>Révision du jour seulement. Relisez les rappels des thèmes les moins acquis.</td></tr></table>'
+   +'<p><button class="btn gh" id="rs">Effacer ma progression</button></p></div>';
+  M.innerHTML=s; scrollTo(0,0);
+  document.getElementById('day').onclick=function(){var c2=core();var na=shuf(c2.filter(function(q){return !acquired(q.id);}));var ac=c2.filter(function(q){return acquired(q.id);}).sort(function(a,b){return rec(a.id).last-rec(b.id).last;});run(na.concat(ac).slice(0,10),'Révision du jour',false);};
+  document.getElementById('err').onclick=function(){run(shuf(errs),'Mes erreurs',false);};
+  [].forEach.call(document.querySelectorAll('[data-t]'),function(b){b.onclick=function(){theme(b.getAttribute('data-t'));};});
+  var x;
+  if(x=document.getElementById('mix')) x.onclick=function(){run(shuf(D.mix),'Notions à ne pas confondre',false);};
+  if(x=document.getElementById('rep')) x.onclick=function(){run(shuf(D.reprise),'Reprise',false);};
+  if(x=document.getElementById('plus')) x.onclick=function(){run(shuf(D.plus),'Pour aller plus loin',false);};
+  if(x=document.getElementById('sp')) x.onclick=function(){SPECIAL[D.special.kind]();};
+  document.getElementById('rs').onclick=function(){if(confirmBox()){st={q:{},f:{}};save();home();}};
+}
+var askReset=false;
+function confirmBox(){ if(askReset){askReset=false;return true;} askReset=true; var b=document.getElementById('rs'); b.textContent='Cliquez encore pour confirmer'; return false; }
+
+function theme(id){
+  var t=D.themes.filter(function(x){return x.id===id;})[0];
+  M.innerHTML='<div class="top"><button class="btn gh" id="bk">← Accueil</button></div><div class="card"><span class="tag">Rappel</span><h2>'+t.name+'</h2>'+t.rappel+'</div><button class="btn ac" id="go">Lancer la série ('+t.qs.length+' questions)</button>';
+  scrollTo(0,0);
+  document.getElementById('bk').onclick=home;
+  document.getElementById('go').onclick=function(){run(shuf(t.qs),t.name,true);};
+}
+
+function run(list,title,full){
+  var i=0, res=[];
+  function next(){ if(i>=list.length) return end(); show(list[i]); }
+  function show(q){
+    var s='<div class="top"><button class="btn gh" id="bk">← Accueil</button><span class="mu">'+title+', '+(i+1)+' / '+list.length+'</span></div><div class="card">';
+    if(q.ctx) s+='<div class="ctx">'+q.ctx+'</div>';
+    s+='<p class="q">'+q.q+'</p><div id="zone"></div><div class="sure" id="sure"><button class="btn" data-s="1">Valider, je suis sûr</button><button class="btn gh" data-s="0">Valider, pas sûr</button></div><div id="fb"></div></div>';
+    M.innerHTML=s; scrollTo(0,0);
+    document.getElementById('bk').onclick=home;
+    var Z=document.getElementById('zone'), get=RENDER[q.t](q,Z);
+    [].forEach.call(document.querySelectorAll('[data-s]'),function(b){b.onclick=function(){
+      var r=get(); if(r===null) return;
+      document.getElementById('sure').style.display='none';
+      var sure=b.getAttribute('data-s')==='1';
+      if(q.t==='free'){ selfEval(q,function(ok){finish(q,ok,sure);}); return; }
+      feedback(q,r.ok,r.msg,sure); finish(q,r.ok,sure,true);
+    };});
+  }
+  function feedback(q,ok,msg,sure){
+    var t=ok?(sure?'Juste.':'Juste, même si vous n’étiez pas sûr. Relisez l’explication pour consolider.'):(sure?'Pas juste, alors que vous étiez sûr. Lisez bien l’explication, c’est une confusion à corriger.':'Pas juste.');
+    document.getElementById('fb').innerHTML='<div class="fb '+(ok?'ok':'ko')+'"><b>'+t+'</b>'+(msg?'<br>'+msg:'')+'<br>'+q.why+(q.src==='e'?'<div class="mu">Enrichissement, au-delà du dossier.</div>':'')+'</div>';
+  }
+  function finish(q,ok,sure,showNext){
+    var r=rec(q.id); r.n++; r.last=Date.now(); r.err=!ok;
+    if(ok&&r.d.indexOf(today())<0) r.d.push(today());
+    if(!ok) r.d=r.d.slice(0, Math.max(0, r.d.length-1));
+    save(); res.push({q:q,ok:ok});
+    var fb=document.getElementById('fb'); var b=document.createElement('button'); b.className='btn ac'; b.textContent=i+1<list.length?'Question suivante':'Voir le bilan'; b.onclick=function(){i++;next();}; fb.appendChild(b);
+  }
+  function selfEval(q,cb){
+    var fb=document.getElementById('fb');
+    fb.innerHTML='<div class="fb ne"><b>Réponse modèle</b><br>'+q.model+'<br><b>Vérifiez votre réponse</b><ul>'+q.crit.map(function(c){return '<li>'+c+'</li>';}).join('')+'</ul><button class="btn" data-e="1">J’ai tous les éléments</button><button class="btn gh" data-e="0">Il me manque des éléments</button></div>';
+    [].forEach.call(fb.querySelectorAll('[data-e]'),function(b){b.onclick=function(){var ok=b.getAttribute('data-e')==='1';fb.innerHTML='<div class="fb ne">'+q.model+'</div>';cb(ok);};});
+  }
+  function end(){
+    var ok=res.filter(function(r){return r.ok;}).length, ko=res.filter(function(r){return !r.ok;});
+    var s='<div class="card"><h2>Bilan, '+title+'</h2><p class="q">'+ok+' réponses justes sur '+res.length+'</p>'+bar(Math.round(100*ok/Math.max(1,res.length)));
+    if(ko.length) s+='<p>À revoir</p><ul>'+ko.map(function(r){return '<li>'+r.q.q+'</li>';}).join('')+'</ul><button class="btn ac" id="redo">Refaire seulement ces erreurs</button>';
+    else s+='<p>Toutes les réponses sont justes. Revenez un autre jour, une question n’est acquise qu’après trois réussites lors de jours différents.</p>';
+    s+='<button class="btn gh" id="bk">Retour à l’accueil</button></div>';
+    M.innerHTML=s; scrollTo(0,0);
+    if(full||/^(Notions à ne pas confondre|Reprise|Pour aller plus loin)$/.test(title)){ var bq=M.querySelector('.card .bar'); if(bq) bq.parentNode.insertBefore(SuiviEC.bouton({ ex: "c6-ch29-" + SuiviEC.slug(title), titre: "Révisions, agence marketing · " + title, score: ok, sur: res.length }), bq.nextSibling); } else { var bq2=M.querySelector('.card .bar'); if(bq2) bq2.parentNode.insertBefore(SuiviEC.aide("Pour envoyer votre résultat à votre enseignant, faites une série ou un thème complet. Le bouton n’apparaît pas en révision du jour ni quand vous refaites vos erreurs."), bq2.nextSibling); }
+    document.getElementById('bk').onclick=home;
+    var r=document.getElementById('redo'); if(r) r.onclick=function(){run(shuf(ko.map(function(x){return x.q;})),'Mes erreurs',false);};
+  }
+  next();
+}
+
+var RENDER={
+  qcm:function(q,Z){var order=shuf(q.opts.map(function(o,k){return k;})),sel=null;
+    Z.innerHTML=order.map(function(k){return '<button class="opt" data-k="'+k+'">'+q.opts[k]+'</button>';}).join('');
+    var bs=Z.querySelectorAll('.opt');[].forEach.call(bs,function(b){b.onclick=function(){if(Z.dataset.done)return;[].forEach.call(bs,function(x){x.classList.remove('sel');});b.classList.add('sel');sel=+b.getAttribute('data-k');};});
+    return function(){if(sel===null)return null;Z.dataset.done=1;[].forEach.call(bs,function(b){var k=+b.getAttribute('data-k');if(k===q.a)b.classList.add('ok');else if(k===sel)b.classList.add('ko');});
+      return {ok:sel===q.a,msg:sel!==q.a&&q.no&&q.no[sel]?q.no[sel]:''};};},
+  vf:function(q,Z){var sel=null;Z.innerHTML='<button class="opt" data-v="1">Vrai</button><button class="opt" data-v="0">Faux</button>';var bs=Z.querySelectorAll('.opt');
+    [].forEach.call(bs,function(b){b.onclick=function(){if(Z.dataset.done)return;[].forEach.call(bs,function(x){x.classList.remove('sel');});b.classList.add('sel');sel=b.getAttribute('data-v')==='1';};});
+    return function(){if(sel===null)return null;Z.dataset.done=1;[].forEach.call(bs,function(b){var v=b.getAttribute('data-v')==='1';if(v===q.a)b.classList.add('ok');else if(v===sel)b.classList.add('ko');});return {ok:sel===q.a,msg:''};};},
+  cls:function(q,Z){var items=shuf(q.items.map(function(it,k){return k;})),ch={};
+    Z.innerHTML=items.map(function(k){return '<div class="row"><div class="l">'+q.items[k][0]+'</div><div>'+q.cats.map(function(c,ci){return '<button class="chip" data-i="'+k+'" data-c="'+ci+'">'+c+'</button>';}).join(' ')+'</div></div>';}).join('');
+    var bs=Z.querySelectorAll('.chip');[].forEach.call(bs,function(b){b.onclick=function(){if(Z.dataset.done)return;var k=b.getAttribute('data-i');[].forEach.call(Z.querySelectorAll('[data-i="'+k+'"]'),function(x){x.classList.remove('sel');});b.classList.add('sel');ch[k]=+b.getAttribute('data-c');};});
+    return function(){if(Object.keys(ch).length<q.items.length)return null;Z.dataset.done=1;var bad=[];
+      [].forEach.call(bs,function(b){var k=+b.getAttribute('data-i'),c=+b.getAttribute('data-c');if(c===q.items[k][1])b.classList.add('ok');else if(ch[k]===c)b.classList.add('ko');});
+      q.items.forEach(function(it,k){if(ch[k]!==it[1])bad.push(it[0]+', '+q.cats[it[1]]);});
+      return {ok:!bad.length,msg:bad.length?'À corriger, '+bad.join(' ; ')+'.':''};};},
+  match:function(q,Z){var rights=shuf(q.pairs.map(function(p){return p[1];}).filter(function(v,i,a){return a.indexOf(v)===i;}));
+    Z.innerHTML=q.pairs.map(function(p,k){return '<div class="row"><div class="l">'+p[0]+'</div><select data-k="'+k+'"><option value="">Choisir</option>'+rights.map(function(r){return '<option>'+r+'</option>';}).join('')+'</select></div>';}).join('');
+    var ss=Z.querySelectorAll('select');
+    return function(){var miss=[].some.call(ss,function(s){return !s.value;});if(miss)return null;Z.dataset.done=1;var bad=0;
+      [].forEach.call(ss,function(s){var k=+s.getAttribute('data-k'),ok=s.value===q.pairs[k][1];s.classList.add(ok?'ok':'ko');s.disabled=true;if(!ok){bad++;s.insertAdjacentHTML('afterend','<span class="mu"> → '+q.pairs[k][1]+'</span>');}});
+      return {ok:!bad,msg:''};};},
+  gap:function(q,Z){var html=q.text.replace(/\[(\d+)\]/g,function(m,k){var g=q.gaps[+k];return '<select data-k="'+k+'"><option value="">...</option>'+shuf(g.opts).map(function(o){return '<option>'+o+'</option>';}).join('')+'</select>';});
+    Z.innerHTML='<p style="line-height:2.2">'+html+'</p>';var ss=Z.querySelectorAll('select');
+    return function(){if([].some.call(ss,function(s){return !s.value;}))return null;Z.dataset.done=1;var bad=0;
+      [].forEach.call(ss,function(s){var g=q.gaps[+s.getAttribute('data-k')],ok=s.value===g.a;s.classList.add(ok?'ok':'ko');s.disabled=true;if(!ok){bad++;s.insertAdjacentHTML('afterend','<span class="mu"> → '+g.a+'</span>');}});
+      return {ok:!bad,msg:''};};},
+  free:function(q,Z){Z.innerHTML='<textarea placeholder="Écrivez votre réponse avant de comparer"></textarea>';var ta=Z.querySelector('textarea');
+    return function(){if(ta.value.trim().length<10)return null;ta.disabled=true;return {ok:null};};}
+};
+
+// Activités signatures, une par chapitre
+var SPECIAL={
+  flash:function(){
+    var cards=D.special.cards; if(!st.f) st.f={};
+    var box=function(id){return st.f[id]||1;};
+    var queue=shuf(cards.filter(function(c){return box(c.id)<3;})).concat(shuf(cards.filter(function(c){return box(c.id)>=3;}))).slice(0,15), i=0;
+    function draw(){
+      if(i>=queue.length){ var b3=cards.filter(function(c){return box(c.id)>=3;}).length;
+        M.innerHTML='<div class="card"><h2>Bilan des cartes</h2><p>'+b3+' cartes sur '+cards.length+' sont dans la boîte 3 (bien sues).</p>'+bar(Math.round(100*b3/cards.length))+'<p class="mu">Boîte 1, à revoir à chaque fois. Boîte 2, presque su. Boîte 3, su. Une erreur renvoie la carte en boîte 1.</p><button class="btn ac" id="again">Nouvelle série</button><button class="btn gh" id="bk">Accueil</button></div>';
+        document.getElementById('again').onclick=SPECIAL.flash;document.getElementById('bk').onclick=home;return;}
+      var c=queue[i];
+      M.innerHTML='<div class="top"><button class="btn gh" id="bk">← Accueil</button><span class="mu">Carte '+(i+1)+' / '+queue.length+', boîte '+box(c.id)+'</span></div><div class="flash" id="fc">'+c.f+'</div><p class="mu" style="text-align:center">Dites la réponse à voix haute ou dans votre tête, puis touchez la carte.</p><div id="ev"></div>';
+      document.getElementById('bk').onclick=home;
+      document.getElementById('fc').onclick=function(){var fc=this;if(fc.classList.contains('back'))return;fc.classList.add('back');fc.innerHTML=c.b;
+        document.getElementById('ev').innerHTML='<button class="btn" data-k="1">Je savais</button><button class="btn gh" data-k="0">Je ne savais pas</button>';
+        [].forEach.call(document.querySelectorAll('[data-k]'),function(b){b.onclick=function(){st.f[c.id]=b.getAttribute('data-k')==='1'?Math.min(3,box(c.id)+1):1;save();i++;draw();};});};
+    }
+    draw();
+  }
+  ,sim:function(){
+    var sc=shuf(D.special.scenarios).slice(0,8), i=0, ok=0;
+    function line(x1,y1,x2,y2,c,dash){return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" stroke-width="3"'+(dash?' stroke-dasharray="8 6"':'')+'/>';}
+    function svg(c,s){ // espace 0..100, D p=80-0.6q, O p=10+0.6q
+      var X=function(q){return 40+q*3.2;}, Y=function(p){return 300-p*2.8;};
+      var dq=c==='D'?(s==='+'?20:-20):0, oq=c==='O'?(s==='+'?20:-20):0;
+      var g='<svg viewBox="0 0 380 330" style="width:100%;max-width:440px;display:block;margin:0 auto" role="img" aria-label="Graphique offre et demande">';
+      g+=line(40,20,40,300,'var(--mu)')+line(40,300,370,300,'var(--mu)')+'<text x="44" y="16" font-size="13" fill="var(--mu)">Prix</text><text x="300" y="320" font-size="13" fill="var(--mu)">Quantité</text>';
+      g+=line(X(0),Y(80),X(100),Y(20),'#1F4E78')+line(X(0),Y(10),X(100),Y(70),'#E8601C');
+      var q0=70/1.2,p0=10+0.6*q0; g+='<circle cx="'+X(q0)+'" cy="'+Y(p0)+'" r="6" fill="var(--mu)"/>';
+      if(c){ if(c==='D') g+=line(X(0+dq<0?0:dq),Y(80-0.6*(Math.max(0,dq)-dq)),X(100),Y(80-0.6*(100-dq)),'#1F4E78',1);
+        else g+=line(X(Math.max(0,oq)),Y(10+0.6*(Math.max(0,oq)-oq)),X(100),Y(10+0.6*(100-oq)),'#E8601C',1);
+        var q1=c==='D'?(70+0.6*dq)/1.2:(70+0.6*oq)/1.2, p1=c==='D'?80-0.6*(q1-dq):10+0.6*(q1-oq);
+        g+='<line x1="40" y1="'+Y(p1)+'" x2="'+X(q1)+'" y2="'+Y(p1)+'" stroke="#1D7447" stroke-dasharray="3 4"/><line x1="'+X(q1)+'" y1="'+Y(p1)+'" x2="'+X(q1)+'" y2="300" stroke="#1D7447" stroke-dasharray="3 4"/><circle cx="'+X(q1)+'" cy="'+Y(p1)+'" r="7" fill="#1D7447"/>';}
+      g+='<text x="330" y="'+(Y(20)-8)+'" font-size="14" fill="#1F4E78" font-weight="700">D</text><text x="330" y="'+(Y(70)-8)+'" font-size="14" fill="#E8601C" font-weight="700">O</text></svg>';
+      return g;}
+    function draw(){
+      if(i>=sc.length){M.innerHTML='<div class="card"><h2>Bilan du simulateur</h2><p class="q">'+ok+' analyses complètes justes sur '+sc.length+'</p>'+bar(Math.round(100*ok/sc.length))+'<p class="mu">Une analyse est juste si les quatre étapes sont justes.</p><button class="btn ac" id="again">Nouvelle série</button><button class="btn gh" id="bk">Accueil</button></div>';document.getElementById('again').onclick=SPECIAL.sim;document.getElementById('bk').onclick=home;return;}
+      var s=sc[i], ch={};
+      var Q=[['c','1. Quelle courbe ?',['Demande','Offre']],['s','2. Dans quel sens ?',['À droite','À gauche']],['p','3. Prix d’équilibre ?',['Hausse','Baisse']],['q','4. Quantité d’équilibre ?',['Hausse','Baisse']]];
+      M.innerHTML='<div class="top"><button class="btn gh" id="bk">← Accueil</button><span class="mu">Situation '+(i+1)+' / '+sc.length+'</span></div><div class="card"><div class="ctx">'+s.t+'</div><div id="g">'+svg(null)+'</div>'+Q.map(function(x){return '<div class="row"><div class="l"><b>'+x[1]+'</b></div><div>'+x[2].map(function(o,k){return '<button class="chip" data-g="'+x[0]+'" data-v="'+k+'">'+o+'</button>';}).join(' ')+'</div></div>';}).join('')+'<p><button class="btn" id="val">Valider et voir le graphique</button></p><div id="fb"></div></div>';
+      document.getElementById('bk').onclick=home;
+      [].forEach.call(M.querySelectorAll('.chip'),function(b){b.onclick=function(){if(M.dataset.done==='1')return;var g=b.getAttribute('data-g');[].forEach.call(M.querySelectorAll('[data-g="'+g+'"]'),function(x){x.classList.remove('sel');});b.classList.add('sel');ch[g]=+b.getAttribute('data-v');};});
+      M.dataset.done='0';
+      document.getElementById('val').onclick=function(){ if(Object.keys(ch).length<4) return; M.dataset.done='1';
+        var good={c:s.c==='D'?0:1,s:s.s==='+'?0:1}; good.p=(s.c==='D')===(s.s==='+')?0:1; good.q=s.s==='+'?0:1;
+        var all=true; Object.keys(good).forEach(function(k){[].forEach.call(M.querySelectorAll('[data-g="'+k+'"]'),function(x){var v=+x.getAttribute('data-v');if(v===good[k])x.classList.add('ok');else if(v===ch[k])x.classList.add('ko');});if(ch[k]!==good[k])all=false;});
+        if(all)ok++;
+        document.getElementById('g').innerHTML=svg(s.c,s.s);
+        document.getElementById('fb').innerHTML='<div class="fb '+(all?'ok':'ko')+'"><b>'+(all?'Analyse complète juste.':'Analyse à corriger.')+'</b><br>'+s.why+'</div><button class="btn ac" id="nx">Situation suivante</button>';
+        document.getElementById('nx').onclick=function(){i++;draw();};
+        this.style.display='none';};
+    }
+    draw();
+  }
+
+  ,path:function(){
+    var st2=D.special.steps, i=0, ok=0, log=[];
+    function draw(){
+      if(i>=st2.length){M.innerHTML='<div class="card"><h2>Fin du parcours</h2><p class="q">'+ok+' bonnes réponses sur '+st2.length+'</p>'+bar(Math.round(100*ok/st2.length))+'<table><tr><th>Âge</th><th>Ce qui protège</th></tr>'+log.map(function(l){return '<tr><td>'+l[0]+'</td><td>'+l[1]+'</td></tr>';}).join('')+'</table><p><button class="btn ac" id="again">Recommencer</button><button class="btn gh" id="bk">Accueil</button></p></div>';document.getElementById('again').onclick=SPECIAL.path;document.getElementById('bk').onclick=home;return;}
+      var s=st2[i], order=shuf(s.opts.map(function(o,k){return k;})), sel=null;
+      M.innerHTML='<div class="top"><button class="btn gh" id="bk">← Accueil</button><span class="mu">Étape '+(i+1)+' / '+st2.length+'</span></div>'+bar(Math.round(100*i/st2.length))+'<div class="card"><span class="tag">'+s.age+'</span><div class="ctx">'+s.t+'</div><p class="q">'+s.q+'</p><div id="z">'+order.map(function(k){return '<button class="opt" data-k="'+k+'">'+s.opts[k]+'</button>';}).join('')+'</div><button class="btn" id="val">Valider</button><div id="fb"></div></div>';
+      document.getElementById('bk').onclick=home;
+      var bs=M.querySelectorAll('.opt');[].forEach.call(bs,function(b){b.onclick=function(){if(M.dataset.d==='1')return;[].forEach.call(bs,function(x){x.classList.remove('sel');});b.classList.add('sel');sel=+b.getAttribute('data-k');};});
+      M.dataset.d='0';
+      document.getElementById('val').onclick=function(){if(sel===null)return;M.dataset.d='1';this.style.display='none';var good=sel===s.a;if(good)ok++;log.push([s.age,s.opts[s.a]]);
+        [].forEach.call(bs,function(b){var k=+b.getAttribute('data-k');if(k===s.a)b.classList.add('ok');else if(k===sel)b.classList.add('ko');});
+        document.getElementById('fb').innerHTML='<div class="fb '+(good?'ok':'ko')+'"><b>'+(good?'Juste.':'Pas juste.')+'</b><br>'+s.why+'</div><button class="btn ac" id="nx">Étape suivante</button>';
+        document.getElementById('nx').onclick=function(){i++;draw();};};
+    }
+    draw();
+  }
+  ,agence:function(){
+    var C=D.special.clients, ci=0, si=0, pts=0, max=0, log=[];
+    function stars(p,m){var r=m?p/m:0;return r>=.85?3:r>=.6?2:r>=.35?1:0;}
+    function draw(){
+      if(ci>=C.length){var s=stars(pts,max);try{var best=+localStorage.getItem(KEY+'_agence')||0;if(pts>best)localStorage.setItem(KEY+'_agence',pts);}catch(e){}
+        M.innerHTML='<div class="card"><span class="tag">Bilan de l’agence</span><h2>'+['Mandats perdus','Clients mitigés','Clients satisfaits','Clients enthousiastes'][s]+'</h2><p class="q">'+pts+' points sur '+max+'</p>'+bar(Math.round(100*pts/max))+'<p style="font-size:30px;margin:6px 0">'+'★'.repeat(s)+'☆'.repeat(3-s)+'</p><table><tr><th>Décision</th><th>Meilleur choix</th></tr>'+log.map(function(l){return '<tr><td>'+l[0]+'</td><td>'+l[1]+'</td></tr>';}).join('')+'</table><p><button class="btn ac" id="again">Nouvelle partie</button><button class="btn gh" id="bk">Accueil</button></p></div>';
+        document.getElementById('again').onclick=SPECIAL.agence;document.getElementById('bk').onclick=home;return;}
+      var c=C[ci], st=c.steps[si], order=shuf(st.opts.map(function(o,k){return k;})), sel=null;
+      M.innerHTML='<div class="top"><button class="btn gh" id="bk">← Accueil</button><span class="mu">Client '+(ci+1)+' / '+C.length+' · décision '+(si+1)+' / '+c.steps.length+' · '+pts+' pts</span></div>'+bar(Math.round(100*(ci+si/c.steps.length)/C.length))+'<div class="card"><span class="tag">'+c.nom+'</span>'+(si===0?'<div class="ctx">'+c.brief+'</div>':'')+'<h3>'+st.label+'</h3><p class="q">'+st.q+'</p><div id="z">'+order.map(function(k){return '<button class="opt" data-k="'+k+'">'+st.opts[k].t+'</button>';}).join('')+'</div><button class="btn" id="val">Proposer au client</button><div id="fb"></div></div>';
+      document.getElementById('bk').onclick=home;
+      var bs=M.querySelectorAll('.opt');[].forEach.call(bs,function(b){b.onclick=function(){if(M.dataset.d==='1')return;[].forEach.call(bs,function(x){x.classList.remove('sel');});b.classList.add('sel');sel=+b.getAttribute('data-k');};});
+      M.dataset.d='0';
+      document.getElementById('val').onclick=function(){if(sel===null)return;M.dataset.d='1';this.style.display='none';
+        var o=st.opts[sel], best=0;st.opts.forEach(function(x,k){if(x.pts>st.opts[best].pts)best=k;});pts+=o.pts;max+=st.opts[best].pts;log.push([c.nom+', '+st.label,st.opts[best].t]);
+        [].forEach.call(bs,function(b){var k=+b.getAttribute('data-k');if(k===best)b.classList.add('ok');else if(k===sel)b.classList.add('ko');});
+        var lab=o.pts===st.opts[best].pts?'Le client est convaincu.':o.pts>0?'Le client hésite.':'Le client refuse.';
+        document.getElementById('fb').innerHTML='<div class="fb '+(o.pts===st.opts[best].pts?'ok':'ko')+'"><b>'+lab+' +'+o.pts+' pt</b><br>'+o.fb+(sel!==best?'<br><span class="mu">Meilleur choix, '+st.opts[best].t+'</span>':'')+'</div><button class="btn ac" id="nx">Continuer</button>';
+        document.getElementById('nx').onclick=function(){si++;if(si>=c.steps.length){si=0;ci++;}draw();};};
+    }
+    draw();
+  }
+  ,defi:function(){
+    var pool=shuf(D.special.qs), i=0, score=0, streak=0, bestStreak=0, errs=[], T=D.special.seconds||75, left=T, timer=null, done=false;
+    function end(){done=true;clearInterval(timer);var best=0;try{best=+localStorage.getItem(KEY+'_defi')||0;if(score>best)localStorage.setItem(KEY+'_defi',score);}catch(e){}
+      M.innerHTML='<div class="card"><span class="tag">Fin du défi</span><h2>'+score+' points</h2><p class="mu">Meilleure série, '+bestStreak+' bonnes réponses d’affilée. Record personnel, '+Math.max(best,score)+' points.</p>'+(errs.length?'<h3>À revoir</h3><table><tr><th>Question</th><th>Bonne réponse</th></tr>'+errs.map(function(e){return '<tr><td>'+e.q+'</td><td>'+e.opts[e.a]+'<br><span class="mu">'+e.why+'</span></td></tr>';}).join('')+'</table>':'<p>Aucune erreur, bravo.</p>')+'<p><button class="btn ac" id="again">Rejouer</button><button class="btn gh" id="bk">Accueil</button></p></div>';
+      document.getElementById('again').onclick=SPECIAL.defi;document.getElementById('bk').onclick=home;}
+    function draw(){
+      if(done)return; if(i>=pool.length){pool=pool.concat(shuf(D.special.qs));}
+      var q=pool[i], order=shuf(q.opts.map(function(o,k){return k;}));
+      M.innerHTML='<div class="top"><button class="btn gh" id="bk">← Accueil</button><span class="mu" id="tm">'+left+' s · '+score+' pts'+(streak>1?' · série x'+streak:'')+'</span></div>'+bar(Math.round(100*left/T))+'<div class="card"><p class="q">'+q.q+'</p>'+order.map(function(k){return '<button class="opt" data-k="'+k+'">'+q.opts[k]+'</button>';}).join('')+'</div>';
+      document.getElementById('bk').onclick=function(){done=true;clearInterval(timer);home();};
+      [].forEach.call(M.querySelectorAll('.opt'),function(b){b.onclick=function(){if(done)return;var k=+b.getAttribute('data-k');if(k===q.a){streak++;bestStreak=Math.max(bestStreak,streak);score+=10+Math.min(streak-1,4)*2;b.classList.add('ok');}else{streak=0;errs.push(q);b.classList.add('ko');left=Math.max(0,left-3);}
+        i++;setTimeout(draw,k===q.a?250:700);};});
+    }
+    M.innerHTML='<div class="card"><span class="tag">Défi chronométré</span><h2>'+D.special.title+'</h2><p>'+T+' secondes pour répondre juste au plus grand nombre de questions. Une série de bonnes réponses rapporte des points bonus. Une erreur coûte 3 secondes.</p><button class="btn ac" id="go">Démarrer</button> <button class="btn gh" id="bk">Accueil</button></div>';
+    document.getElementById('bk').onclick=home;
+    document.getElementById('go').onclick=function(){draw();timer=setInterval(function(){left--;var t=document.getElementById('tm');if(t)t.textContent=left+' s · '+score+' pts'+(streak>1?' · série x'+streak:'');var b=M.querySelector('.bar i');if(b)b.style.width=Math.round(100*left/T)+'%';if(left<=0)end();},1000);};
+  }
+
+};
+home();
+})();
+</script></body></html>
+</body></html>

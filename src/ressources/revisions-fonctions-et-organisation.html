@@ -1,0 +1,1836 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Révisions Fonctions et organisation</title>
+<script id="suivi-ec">
+// ---------------------------------------------------------------- suivi des exercices (Espace cours)
+// Bouton « Envoyer mon résultat à l'enseignant » : ouvre le Google Form de l'enseignant (compte eduge), déjà rempli.
+// Rien n'est envoyé sans ce clic, puis le clic sur « Envoyer » dans le formulaire.
+(function(){
+  var FORM = {"url":"https://docs.google.com/forms/d/e/1FAIpQLSfslOOOdaTYM58H3aXUpuOAjlAvKFBimegRlKyQglnJKoMLvQ/viewform","champs":{"ex":"entry.1931998358","titre":"entry.1982676462","cours":"entry.1709187195","classe":"entry.1860396507","score":"entry.56671771","sur":"entry.641575250","points":"entry.1004497509","c":"entry.1943095132"}};
+  var COURS = "C2, Identifier les interfaces et les coordonner", CLASSE = "1re AFP";
+  function controle(ex, score, sur){ var s=String(ex)+"|"+score+"|"+sur+"|espace-cours-suivi-2026", x=0x811c9dc5; for(var i=0;i<s.length;i++){ x^=s.charCodeAt(i); x=Math.imul(x,0x01000193)>>>0; } return (x>>>0).toString(36); }
+  function enc(v){ return encodeURIComponent(String(v)).replace(/[!'()*]/g,function(c){ return "%"+c.charCodeAt(0).toString(16).toUpperCase(); }); }
+  function slug(t){ return String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40); }
+  function style(){
+    if(document.getElementById("suivi-ec-style")) return;
+    var s=document.createElement("style"); s.id="suivi-ec-style";
+    s.textContent=".suivi-ec{margin:16px 0 6px;display:grid;justify-items:center;gap:6px;text-align:center}"+
+      ".suivi-ec a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border-radius:12px;background:#E8601C;color:#fff;font:700 17px/1.2 Arial,Helvetica,sans-serif;text-decoration:none;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18);-webkit-tap-highlight-color:transparent;touch-action:manipulation}"+
+      "@media (hover:hover){.suivi-ec a:hover{background:#C4501A}}.suivi-ec a:focus-visible{outline:3px solid #1F4E78;outline-offset:3px}"+
+      ".suivi-ec p{margin:0;max-width:56ch;font-size:13px;line-height:1.45;opacity:.85}"+
+      ".suivi-ec-aide{margin:14px auto 6px;max-width:56ch;font-size:14px;line-height:1.45;text-align:center;opacity:.85}";
+    (document.head||document.documentElement).appendChild(s);
+  }
+  window.SuiviEC = {
+    slug: slug,
+    // o = { ex, titre, score, sur, points?, tu? } ; renvoie un élément à placer sous le résultat
+    bouton: function(o){
+      style();
+      var v={ ex:o.ex, titre:o.titre, cours:COURS, classe:CLASSE, score:o.score, sur:o.sur, points:o.points==null?"":o.points, c:controle(o.ex,o.score,o.sur) };
+      var q=["usp=pp_url"].concat(Object.keys(FORM.champs).map(function(k){ return FORM.champs[k]+"="+enc(v[k]); })).join("&");
+      var d=document.createElement("div"); d.className="suivi-ec";
+      var a=document.createElement("a"); a.href=FORM.url+"?"+q; a.target="_blank"; a.rel="noopener"; a.id="envoyer-resultat";
+      a.textContent="Envoyer mon résultat à l’enseignant";
+      var p=document.createElement("p");
+      p.textContent= o.tu
+        ? "Un formulaire s’ouvre, déjà rempli. Connecte-toi avec ton adresse eduge (pas ton adresse personnelle), coche « Enregistrer mon adresse e-mail », puis appuie sur « Envoyer »."
+        : "Un formulaire s’ouvre, déjà rempli. Connectez-vous avec votre adresse eduge (pas votre adresse personnelle), cochez « Enregistrer mon adresse e-mail », puis appuyez sur « Envoyer ».";
+      d.appendChild(a); d.appendChild(p); return d;
+    },
+    // phrase affichée à la place du bouton quand l'envoi n'est pas proposé
+    aide: function(texte){ style(); var p=document.createElement("p"); p.className="suivi-ec-aide"; p.textContent=texte; return p; }
+  };
+})();
+</script>
+<style>
+:root {
+  --bg: #F3F6FA;
+  --surface: #FFFFFF;
+  --ink: #14263B;
+  --muted: #526579;
+  --line: #CFDDEA;
+  --heading: #1F4E78;
+  --primary: #1F4E78;
+  --primary-ink: #FFFFFF;
+  --soft: #D6E4F0;
+  --accent: #E8601C;
+  --ok: #1D7447;
+  --ok-soft: #E3F2E9;
+  --ko: #B3261E;
+  --ko-soft: #FBE8E6;
+  --track: #D6E4F0;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0D1824;
+    --surface: #152538;
+    --ink: #E6EDF5;
+    --muted: #9DB0C4;
+    --line: #2A4059;
+    --heading: #9CC3E8;
+    --primary: #3A77AD;
+    --primary-ink: #FFFFFF;
+    --soft: #1B3149;
+    --accent: #F0793C;
+    --ok: #5CC18C;
+    --ok-soft: #16362A;
+    --ko: #F07A72;
+    --ko-soft: #3B1D1D;
+    --track: #24405C;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0D1824;
+  --surface: #152538;
+  --ink: #E6EDF5;
+  --muted: #9DB0C4;
+  --line: #2A4059;
+  --heading: #9CC3E8;
+  --primary: #3A77AD;
+  --primary-ink: #FFFFFF;
+  --soft: #1B3149;
+  --accent: #F0793C;
+  --ok: #5CC18C;
+  --ok-soft: #16362A;
+  --ko: #F07A72;
+  --ko-soft: #3B1D1D;
+  --track: #24405C;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.wrap {
+  max-width: 800px;
+  margin: 0 auto;
+  padding-inline: 16px;
+  padding-block: 28px 40px;
+}
+
+/* ---------- en-tête ---------- */
+.site-head { display: grid; gap: 4px; margin-bottom: 24px; }
+.kicker {
+  font-size: 12px;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.site-head h1 {
+  margin: 0;
+  font-size: 1.9rem;
+  line-height: 1.15;
+  color: var(--heading);
+  text-wrap: balance;
+}
+.site-head .sub { margin: 0; color: var(--muted); }
+.rule { height: 3px; width: 56px; background: var(--accent); border-radius: 2px; margin-top: 10px; }
+
+/* ---------- accueil ---------- */
+.intro { margin: 0 0 18px; max-width: 62ch; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.tile {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.tile .num {
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.tile h2 { margin: 0; font-size: 1.15rem; color: var(--heading); text-wrap: balance; }
+.tile p { margin: 0; color: var(--muted); font-size: .94rem; }
+.tile .meta {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  margin-top: auto; padding-top: 8px; font-size: .88rem; color: var(--muted);
+}
+.chip {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: .8rem;
+  font-weight: bold;
+  background: var(--soft);
+  color: var(--heading);
+  font-variant-numeric: tabular-nums;
+}
+.chip.ok { background: var(--ok-soft); color: var(--ok); }
+.tile .btn { align-self: flex-start; margin-top: 6px; }
+
+/* ---------- boutons ---------- */
+.btn {
+  font: inherit;
+  font-weight: bold;
+  font-size: .95rem;
+  border-radius: 8px;
+  padding: 10px 18px;
+  cursor: pointer;
+  border: 2px solid var(--primary);
+  background: var(--primary);
+  color: var(--primary-ink);
+}
+.btn:hover { filter: brightness(1.08); }
+.btn.ghost { background: transparent; color: var(--heading); border-color: var(--line); }
+.btn.ghost:hover { border-color: var(--heading); filter: none; }
+.btn.accent { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn:disabled { opacity: .45; cursor: not-allowed; filter: none; }
+.linkbtn {
+  font: inherit; font-size: .92rem; background: none; border: 0; padding: 4px 0;
+  color: var(--heading); text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+}
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+[tabindex="-1"]:focus { outline: none; }
+
+/* ---------- scène ---------- */
+.topbar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 8px 16px; margin-bottom: 12px;
+}
+.crumb { font-size: .9rem; color: var(--muted); }
+.crumb strong { color: var(--heading); }
+.stage {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.progress { height: 5px; background: var(--track); }
+.progress > div { height: 100%; width: 0; background: var(--accent); transition: width .25s ease; }
+.stage-body { padding: 22px 20px 20px; display: grid; gap: 16px; }
+.step { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: bold; }
+.stage h2 { margin: 0; font-size: 1.35rem; color: var(--heading); text-wrap: balance; }
+.stage h3 { margin: 0; font-size: 1.08rem; line-height: 1.4; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.actions .spacer { flex: 1 1 auto; }
+
+/* rappel */
+.recall { display: grid; gap: 12px; margin: 0; }
+.recall div { display: grid; grid-template-columns: minmax(140px, 190px) 1fr; gap: 4px 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.recall div:last-child { border-bottom: 0; padding-bottom: 0; }
+.recall dt { font-weight: bold; color: var(--heading); }
+.recall dd { margin: 0; }
+@media (max-width: 560px) { .recall div { grid-template-columns: 1fr; } }
+.tablewrap { overflow-x: auto; }
+table.recap { border-collapse: collapse; width: 100%; min-width: 520px; font-size: .93rem; }
+table.recap th, table.recap td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+table.recap thead th { background: var(--primary); color: var(--primary-ink); }
+table.recap tbody th { background: var(--soft); color: var(--heading); }
+
+/* exercices */
+.type { font-size: .82rem; color: var(--accent); font-weight: bold; }
+.scenario { background: var(--soft); border-radius: 8px; padding: 14px 16px; margin: 0; }
+.opts { display: grid; gap: 8px; }
+.opt {
+  font: inherit; text-align: left; width: 100%;
+  background: var(--surface); color: var(--ink);
+  border: 1.5px solid var(--line); border-radius: 8px;
+  padding: 11px 14px; cursor: pointer;
+  display: flex; gap: 10px; align-items: flex-start;
+}
+.opt .mark {
+  flex: 0 0 auto; width: 20px; height: 20px; margin-top: 1px;
+  border: 2px solid var(--line); border-radius: 50%;
+}
+.opt:hover:not(:disabled) { border-color: var(--heading); }
+.opt[aria-pressed="true"] { border-color: var(--primary); background: var(--soft); }
+.opt[aria-pressed="true"] .mark { border-color: var(--primary); background: var(--primary); box-shadow: inset 0 0 0 3px var(--surface); }
+.opt:disabled { cursor: default; }
+.opt.is-ok { border-color: var(--ok); background: var(--ok-soft); }
+.opt.is-ko { border-color: var(--ko); background: var(--ko-soft); }
+.vf { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.part { display: grid; gap: 8px; }
+.part + .part { margin-top: 6px; }
+.part > p { margin: 0; font-weight: bold; }
+
+.rows { display: grid; gap: 10px; }
+.row {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px;
+  padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px;
+}
+.row .lbl { flex: 1 1 220px; }
+.row.is-ok { border-color: var(--ok); background: var(--ok-soft); }
+.row.is-ko { border-color: var(--ko); background: var(--ko-soft); }
+.seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.seg button {
+  font: inherit; font-size: .88rem; cursor: pointer;
+  padding: 6px 12px; border-radius: 999px;
+  border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
+}
+.seg button[aria-pressed="true"] { border-color: var(--primary); background: var(--primary); color: var(--primary-ink); }
+.seg button:disabled { cursor: default; }
+.fix { flex: 1 1 100%; font-size: .88rem; color: var(--ko); font-weight: bold; }
+
+select {
+  font: inherit; font-size: .95rem; max-width: 100%;
+  padding: 6px 8px; border-radius: 6px;
+  border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
+}
+select.is-ok { border-color: var(--ok); background: var(--ok-soft); }
+select.is-ko { border-color: var(--ko); background: var(--ko-soft); }
+.gaps { line-height: 2.5; margin: 0; }
+.gaps select { margin-inline: 2px; }
+
+.feedback {
+  border-left: 4px solid var(--ok);
+  background: var(--ok-soft);
+  border-radius: 6px;
+  padding: 12px 14px;
+}
+.feedback.ko { border-left-color: var(--ko); background: var(--ko-soft); }
+.feedback strong { display: block; margin-bottom: 2px; }
+.feedback.ok strong { color: var(--ok); }
+.feedback.ko strong { color: var(--ko); }
+.feedback p { margin: 0; }
+
+/* résultat */
+.score { font-size: 2.6rem; font-weight: bold; color: var(--heading); font-variant-numeric: tabular-nums; line-height: 1; }
+.misses { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+
+.site-foot { margin-top: 28px; font-size: .8rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 12px; }
+
+@media (prefers-reduced-motion: reduce) { .progress > div { transition: none; } }
+@media (max-width: 480px) {
+  .site-head h1 { font-size: 1.55rem; }
+  .stage-body { padding: 18px 14px 16px; }
+  .vf { grid-template-columns: 1fr; }
+}
+
+/* ---------- tableau de bord ---------- */
+.dash, .plan {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+  padding: 16px; display: grid; gap: 14px; margin-bottom: 14px;
+}
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.stats.small { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.stat { background: var(--soft); border-radius: 8px; padding: 10px 8px; text-align: center; display: grid; gap: 2px; }
+.stat .v { font-size: 1.35rem; font-weight: bold; color: var(--heading); font-variant-numeric: tabular-nums; line-height: 1.1; }
+.stat .l { font-size: .75rem; color: var(--muted); line-height: 1.25; }
+@media (max-width: 480px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.badge { display: flex; gap: 12px; align-items: flex-start; border: 1.5px dashed var(--line); border-radius: 10px; padding: 12px 14px; }
+.badge.won { border: 2px solid var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--surface)); }
+.badge .medal { font-size: 1.8rem; line-height: 1; color: var(--muted); }
+.badge.won .medal { color: var(--accent); }
+.badge strong { color: var(--heading); }
+.badge p { margin: 2px 0 0; font-size: .9rem; color: var(--muted); }
+.jour { display: grid; gap: 6px; }
+.jour .btn { justify-self: start; font-size: 1.02rem; padding: 12px 22px; }
+.jour p { margin: 0; font-size: .88rem; color: var(--muted); }
+.plan h2 { margin: 0; font-size: 1.1rem; color: var(--heading); }
+.datefield { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.datefield label { font-weight: bold; font-size: .92rem; }
+input[type="date"] {
+  font: inherit; font-size: .95rem; padding: 6px 8px; border-radius: 6px;
+  border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
+}
+.muted { margin: 0; color: var(--muted); font-size: .9rem; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.steps li { display: flex; gap: 10px; align-items: baseline; padding: 6px 8px; border-radius: 6px; font-size: .94rem; }
+.steps li.here { background: var(--soft); }
+.steps .j { flex: 0 0 auto; font-weight: bold; color: var(--accent); min-width: 2.6em; font-variant-numeric: tabular-nums; }
+.steps .now { color: var(--heading); }
+.tilehead { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.stars { letter-spacing: 1px; font-size: 1.05rem; color: var(--muted); white-space: nowrap; }
+.stars .on { color: var(--accent); }
+.tile.final { border-color: var(--accent); }
+.tile.bonus { border-style: dashed; }
+.chip.warn { background: transparent; border: 1px solid var(--line); color: var(--muted); }
+.resetzone { margin-top: 18px; text-align: right; }
+.linkbtn.danger { color: var(--muted); font-size: .85rem; }
+
+/* ---------- série ---------- */
+.qhead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+.pills { display: flex; gap: 6px; }
+.pill { font-size: .8rem; font-weight: bold; padding: 3px 10px; border-radius: 999px; background: var(--soft); color: var(--heading); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pill.hot { background: var(--accent); color: #fff; }
+.from { font-size: .85rem; color: var(--muted); margin-top: -8px; }
+.parts { display: grid; gap: 14px; }
+.hint { margin: 0 0 8px; font-size: .9rem; color: var(--muted); }
+.gain { display: inline-block; font-weight: bold; color: var(--accent); margin-bottom: 4px; }
+.mnote { font-size: .85rem; color: var(--muted); margin-top: 6px !important; }
+.sol { margin: 4px 0 8px; padding-left: 22px; }
+textarea {
+  font: inherit; width: 100%; padding: 10px 12px; border-radius: 8px; resize: vertical;
+  border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
+}
+textarea:read-only { background: var(--soft); }
+.model { border-left: 4px solid var(--primary); background: var(--soft); border-radius: 6px; padding: 12px 14px; }
+.model strong { color: var(--heading); }
+.model p { margin: 4px 0 0; }
+.model .crit-t { font-weight: bold; margin-top: 10px; }
+.crit { margin: 4px 0 0; padding-left: 20px; }
+.model.done { margin-bottom: 12px; }
+.selfq { flex: 1 1 100%; font-weight: bold; }
+.starline { display: flex; gap: 10px; align-items: center; }
+.starline .stars { font-size: 1.5rem; }
+
+/* ---------- organigramme ---------- */
+.orga { overflow-x: auto; margin: 0; border: 1px solid var(--line); border-radius: 10px; padding: 12px 8px 10px; background: var(--surface); }
+.orga figcaption { font-size: .82rem; color: var(--muted); text-align: center; margin-bottom: 10px; }
+.o-box {
+  border: 1.5px solid var(--primary); border-radius: 6px; background: var(--surface);
+  padding: 5px 4px; text-align: center; display: grid; gap: 1px; position: relative;
+  font-size: .78rem; line-height: 1.2;
+}
+.o-f { font-weight: bold; color: var(--heading); }
+.o-n { color: var(--ink); }
+.o-dir { background: var(--primary); }
+.o-dir .o-f, .o-dir .o-n { color: var(--primary-ink); }
+.o-head { background: var(--soft); }
+.o-top { display: flex; justify-content: center; }
+.o-top .o-box { min-width: 110px; }
+.o-mid { position: relative; height: 62px; }
+.o-mid::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; border-left: 2px solid var(--primary); }
+.o-staff { position: absolute; left: calc(50% + 18px); top: 8px; width: min(46%, 190px); }
+.o-staff::before { content: ""; position: absolute; right: 100%; top: 50%; width: 18px; border-top: 2px dashed var(--primary); }
+.o-conseil { border-style: dashed; }
+.o-depts { display: grid; gap: 6px; position: relative; padding-top: 14px; }
+.o-bar { position: absolute; top: 0; border-top: 2px solid var(--primary); }
+.o-col { display: grid; gap: 12px; align-content: start; position: relative; }
+.o-col::before { content: ""; position: absolute; left: 50%; top: -14px; height: 14px; border-left: 2px solid var(--primary); }
+.o-sub::before { content: ""; position: absolute; left: 50%; top: -14px; height: 12px; border-left: 2px solid var(--primary); }
+.o-legend { margin: 10px 0 0; font-size: .78rem; color: var(--muted); text-align: center; }
+@media (max-width: 480px) {
+  .orga { padding: 10px 4px 8px; }
+  .o-box { font-size: .7rem; padding: 4px 2px; }
+  .o-depts { gap: 4px; }
+}
+
+
+/* vision phase 3 AFP : accueil allégé */
+.demarrer { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 6px 0 16px; }
+.demarrer p { flex-basis: 100%; margin: 0; font-size: .9rem; color: var(--muted); }
+details.replie { border: 1px solid var(--line); border-radius: 10px; padding: 0 14px; margin: 0 0 16px; background: var(--surface); }
+details.replie > summary { min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; font-weight: 700; color: var(--heading); list-style: none; }
+details.replie > summary::-webkit-details-marker { display: none; }
+details.replie > summary::after { content: "Afficher"; flex: none; font-weight: 400; font-size: .85rem; color: var(--muted); text-decoration: underline; }
+details.replie[open] > summary::after { content: "Masquer"; }
+details.replie > summary:focus-visible { outline: 3px solid var(--heading); outline-offset: 2px; border-radius: 6px; }
+details.replie[open] { padding-bottom: 14px; }
+.exos-t { scroll-margin-top: 12px; margin: 8px 0 12px; }
+.maitrise { color: var(--muted); font-size: .9rem; margin: 8px 0 0; }
+</style>
+<div class="wrap">
+  <header class="site-head">
+    <div class="kicker">ECCG Aimée-Stitelmann · Employé·e de commerce AFP, 1re année · DCO C</div>
+    <h1>Les fonctions et l’organisation en entreprise</h1>
+    <p class="sub">Révision du document n°2 (C2, CA3)</p>
+    <div class="rule"></div>
+  </header>
+  <main id="app"></main>
+  <footer class="site-foot">Révisions Fonctions et organisation · Autocorrection, les résultats restent sur cet appareil et ne sont transmis que par le bouton « Envoyer mon résultat »</footer>
+</div>
+<script>
+const FONCTIONS = ["Direction", "Finance", "Achat", "Production", "Ressources humaines", "Logistique", "Communication", "Vente / Marketing", "Administration"];
+
+const ORGAS = {
+  velos: {
+    nom: "Vélos du Rhône SA, fabricant de vélos électriques (entreprise fictive)",
+    top: ["Direction", "S. Rochat"],
+    conseil: ["Assistant de direction", "K. Mendes"],
+    depts: [
+      [["Finance", "L. Favre"], [["Assistante comptable", "M. Silva"]]],
+      [["RH", "D. Morel"], [["Apprentie AFP", "Y. Haddad"]]],
+      [["Production", "T. Berset"], [["Monteur", "A. Rossi"], ["Monteuse", "J. Blanc"]]],
+      [["Vente / Marketing", "E. Dubois"], [["Vendeur", "N. Kurt"]]],
+    ],
+  },
+};
+
+const INNOVA = "Innova-Tech Solutions SA (exercice supplémentaire). C. Martineau dirige l’entreprise. Une assistante de direction, A. Ducret, facilite la coordination entre les départements. M. Keller est responsable des ressources humaines, il est aidé par G. Emery, apprenti employé de commerce AFP. P. Lambert gère la production, il est assisté de L. Hug, ingénieur. C. Borel est responsable des ventes. S. Amar est responsable financier et travaille avec O. Pinto, assistant comptable.";
+
+const THEMES = [
+  // ------------------------------------------------------------------ Thème 1
+  {
+    id: "fonctions",
+    label: "Thème 1",
+    titre: "Les fonctions et leurs tâches",
+    resume: "Les neuf fonctions de l’entreprise et les tâches de chacune",
+    rappel: [
+      {
+        titre: "Qu’est-ce qu’une fonction ?",
+        items: [
+          ["Une fonction", "Un regroupement de tâches qui ont le même objectif. On parle aussi de département. Les fonctions sont les « grandes familles d’activités » de l’entreprise."],
+          ["Les neuf fonctions", "Direction, Finance, Achat, Production, Ressources humaines, Logistique, Communication, Vente / Marketing et Administration."],
+          ["Attention", "La liste peut changer d’une entreprise à l’autre, selon sa taille et son activité. Un garage qui vend des voitures n’a pas de fonction Production, un fabricant de meubles en a une."],
+        ],
+      },
+      {
+        titre: "Direction, Finance, Achat, Production, RH",
+        items: [
+          ["Direction", "Piloter l’entreprise. Fixer les objectifs, définir la stratégie, déterminer les budgets, planifier et contrôler."],
+          ["Finance", "Garder l’équilibre financier. Comptabilité, facturation et suivi des créances, recherche de financement, remboursement des dettes, versement des salaires, impôts."],
+          ["Achat", "Approvisionner l’entreprise, en amont de la Production. Acheter matières premières, marchandises et matériel, chercher des fournisseurs, négocier les contrats d’achat."],
+          ["Production", "Le cœur du métier. Concevoir le produit ou le service, planifier les ressources, fabriquer, contrôler la qualité, gérer les stocks, entretenir le matériel."],
+          ["Ressources humaines", "Gérer les employés. Recrutement, accueil des nouveaux collaborateurs, formation continue, cahier des charges, politique de rémunération."],
+        ],
+      },
+      {
+        titre: "Logistique, Communication, Vente / Marketing, Administration",
+        items: [
+          ["Logistique", "Gérer les flux de biens, d’informations et de services. Transports et livraisons, contrôle et planification des stocks, maintenance générale, technique et informatique."],
+          ["Communication", "Transmettre l’information, à l’interne (diffuser les messages aux employés) et à l’externe (conférence de presse)."],
+          ["Vente / Marketing", "Connaître les besoins des clients et vendre. Étude de marché, stratégie marketing (lieux de vente, prix, publicité), démarchage des clients, service après-vente et réclamations."],
+          ["Administration", "Soutenir les autres fonctions. Secrétariat, accueil et réception, agendas, organisation des réunions, archivage."],
+        ],
+      },
+    ],
+    exercices: [
+      {
+        type: "qcm", src: "dossier",
+        q: "Comment appelle-t-on un regroupement de tâches qui ont le même objectif ?",
+        options: ["Une fonction", "Un processus", "Un organigramme", "Une procédure"],
+        answer: 0,
+        expl: "Une fonction, ou département, regroupe les tâches qui ont le même but. Un processus est une suite d’étapes dans un ordre précis, un organigramme est un schéma de la structure.",
+      },
+      {
+        type: "assoc", src: "dossier",
+        q: "À quelle fonction appartient chaque tâche ?",
+        choices: FONCTIONS,
+        pairs: [
+          ["Tenir la comptabilité", "Finance"],
+          ["Chercher de nouveaux fournisseurs", "Achat"],
+          ["Recruter du personnel", "Ressources humaines"],
+          ["Fixer les objectifs de l’entreprise", "Direction"],
+          ["Fabriquer le produit", "Production"],
+        ],
+        expl: "La comptabilité garde l’équilibre financier, la recherche de fournisseurs sert à approvisionner l’entreprise, le recrutement concerne les employés, les objectifs relèvent du pilotage et la fabrication est le cœur du métier.",
+      },
+      {
+        type: "assoc", src: "dossier",
+        q: "À quelle fonction appartient chaque tâche ?",
+        choices: FONCTIONS,
+        pairs: [
+          ["Organiser les livraisons", "Logistique"],
+          ["Archiver les documents", "Administration"],
+          ["Réaliser une étude de marché", "Vente / Marketing"],
+          ["Organiser une conférence de presse", "Communication"],
+          ["Traiter la réclamation d’un client", "Vente / Marketing"],
+        ],
+        expl: "Les livraisons sont un flux de biens, donc la Logistique. L’archivage soutient les autres fonctions, donc l’Administration. L’étude de marché et le service après-vente relèvent de la Vente / Marketing. La conférence de presse est de la communication externe.",
+      },
+      {
+        type: "qcm", src: "dossier",
+        q: "Quelle fonction est appelée « le cœur du métier » de l’entreprise ?",
+        options: ["La Production", "La Direction", "La Vente / Marketing", "La Finance"],
+        answer: 0,
+        expl: "La Production fabrique le bien ou le service que l’entreprise vend. La Direction pilote l’entreprise, mais ce n’est pas elle qui fabrique.",
+      },
+      {
+        type: "qcm", src: "dossier",
+        q: "Où se situe la fonction Achat par rapport à la Production ?",
+        options: [
+          "En amont, elle fournit ce dont la Production a besoin",
+          "En aval, elle vend ce que la Production a fabriqué",
+          "Au-dessus, elle dirige la Production",
+          "Elle n’a aucun lien avec la Production",
+        ],
+        answer: 0,
+        expl: "L’Achat vient avant la Production. Il approvisionne l’entreprise en matières premières, marchandises et matériel. Vendre ce qui a été fabriqué, c’est le rôle de la Vente.",
+      },
+      {
+        type: "vf", src: "dossier",
+        q: "Le principal objectif de l’Administration est de soutenir les autres fonctions.",
+        answer: true,
+        expl: "Vrai. Secrétariat, accueil, agendas, réunions et archivage aident toutes les autres fonctions à travailler.",
+      },
+      {
+        type: "vf", src: "dossier",
+        q: "Toutes les entreprises ont exactement les mêmes fonctions.",
+        answer: false,
+        expl: "Faux. La liste dépend de la taille et de l’activité de l’entreprise. Un concessionnaire automobile vend et répare des voitures, mais ne les fabrique pas.",
+      },
+      {
+        type: "vf", src: "dossier",
+        q: "La fonction Communication s’adresse uniquement aux clients.",
+        answer: false,
+        expl: "Faux. Elle transmet l’information à l’interne, aux employés, et à l’externe, aux partenaires et au public.",
+      },
+      {
+        type: "situation", src: "dossier",
+        q: "Au Garage du Lac, concessionnaire automobile. À quelle fonction appartient chaque tâche ?",
+        scenario: "Le Garage du Lac vend des voitures neuves et d’occasion. Il assure aussi l’entretien et les réparations des véhicules de ses clients.",
+        parts: [
+          { q: "Un client revient se plaindre d’un bruit après une réparation.", options: ["Vente / Marketing", "Achat", "Administration"], answer: 0 },
+          { q: "Le garage commande 200 pneus d’hiver chez un fournisseur.", options: ["Logistique", "Achat", "Finance"], answer: 1 },
+          { q: "À la fin du mois, le garage verse les salaires de ses mécaniciens.", options: ["Finance", "Direction", "Production"], answer: 0 },
+        ],
+        expl: "La réclamation relève du service après-vente, donc de la Vente. Commander chez un fournisseur, c’est l’Achat. Le versement des salaires est une tâche de la Finance, parfois confiée aux RH.",
+      },
+      {
+        type: "qcm", src: "dossier",
+        q: "Une marque de chocolat interroge 500 personnes pour savoir quels goûts elles préfèrent. Quelle fonction s’en occupe ?",
+        options: ["La Vente / Marketing", "La Communication", "La Production", "La Direction"],
+        answer: 0,
+        expl: "C’est une étude de marché, qui sert à connaître les besoins des consommateurs. La Communication transmet des messages, elle ne cherche pas à connaître les goûts des clients.",
+      },
+      {
+        type: "libre", src: "dossier",
+        q: "Citez trois fonctions de l’entreprise et donnez une tâche pour chacune.",
+        modele: "Par exemple, Finance, tenir la comptabilité. Ressources humaines, recruter du personnel. Logistique, organiser les livraisons.",
+        criteres: ["Trois fonctions de la liste du cours", "Une tâche juste pour chaque fonction"],
+        expl: "Comparez votre réponse avec les rappels du thème 1. Toutes les fonctions de la liste sont acceptées si la tâche correspond.",
+      },
+    ],
+  },
+
+  // ------------------------------------------------------------------ Thème 2
+  {
+    id: "organisation",
+    label: "Thème 2",
+    titre: "Organisation structurelle et procédurale",
+    resume: "Qui fait quoi ? Comment ? Les deux types d’organisation et leurs outils",
+    rappel: [
+      {
+        titre: "Pourquoi s’organiser ?",
+        items: [
+          ["L’entreprise", "Un ensemble d’éléments organisés qui produit des biens ou des services pour satisfaire les besoins des consommateurs."],
+          ["Le but de l’organisation", "Permettre aux collaborateurs de réaliser leurs tâches avec les ressources à disposition, de la manière la plus efficace possible."],
+          ["À retenir", "Plus une entreprise est organisée, plus elle a de chances de bien fonctionner."],
+        ],
+      },
+      {
+        titre: "Les deux types d’organisation",
+        items: [
+          ["Organisation structurelle", "Elle répond à la question « Qui fait quoi ? ». Elle montre comment les tâches sont réparties et qui exerce le pouvoir."],
+          ["Ses outils", "L’organigramme, la description de poste et le cahier des charges."],
+          ["Organisation procédurale", "Elle répond à la question « Comment les tâches sont-elles effectuées ? ». Elle décrit les méthodes de travail."],
+          ["Ses outils", "Les processus et les procédures de travail."],
+        ],
+      },
+      {
+        titre: "Les outils en une phrase",
+        items: [
+          ["Organigramme", "Un schéma qui montre qui se trouve sous la responsabilité de qui."],
+          ["Description de poste et cahier des charges", "Des documents qui présentent un poste, ses tâches, ses responsabilités et les compétences demandées."],
+          ["Processus", "Une suite d’activités menées dans l’ordre pour atteindre un but fixé à l’avance."],
+          ["Procédure", "La description détaillée de la manière de réaliser une tâche, étape par étape."],
+        ],
+      },
+    ],
+    exercices: [
+      {
+        type: "qcm", src: "dossier",
+        q: "À quelle question répond l’organisation structurelle ?",
+        options: ["Qui fait quoi ?", "Comment les tâches sont-elles effectuées ?", "Combien coûte le travail ?", "Quand le travail doit-il être terminé ?"],
+        answer: 0,
+        expl: "L’organisation structurelle décrit la structure, donc la répartition des tâches et du pouvoir. « Comment ? » est la question de l’organisation procédurale.",
+      },
+      {
+        type: "qcm", src: "dossier",
+        q: "À quelle question répond l’organisation procédurale ?",
+        options: ["Comment les tâches sont-elles effectuées ?", "Qui fait quoi ?", "Qui est le chef de qui ?", "Combien d’employés compte l’entreprise ?"],
+        answer: 0,
+        expl: "L’organisation procédurale décrit les méthodes de travail. Savoir qui est le chef de qui relève de la structure, donc de l’organisation structurelle.",
+      },
+      {
+        type: "classer", src: "dossier",
+        q: "Classez chaque outil selon le type d’organisation.",
+        categories: ["Structurelle", "Procédurale"],
+        items: [
+          ["L’organigramme", 0],
+          ["Le cahier des charges", 0],
+          ["La description de poste", 0],
+          ["Le processus de recrutement", 1],
+          ["La procédure pour passer une commande", 1],
+          ["Les étapes pour traiter une réclamation", 1],
+        ],
+        expl: "Les outils qui disent qui fait quoi sont structurels. Les outils qui décrivent comment et dans quel ordre on travaille sont procéduraux.",
+      },
+      {
+        type: "qcm", src: "dossier",
+        q: "Quel est le but de l’organisation en entreprise ?",
+        options: [
+          "Permettre aux collaborateurs de réaliser leurs tâches de la manière la plus efficace possible",
+          "Augmenter le nombre de chefs dans l’entreprise",
+          "Remplacer les collaborateurs par des machines",
+          "Contrôler ce que font les clients",
+        ],
+        answer: 0,
+        expl: "L’organisation aide chacun à faire son travail avec les ressources disponibles, le plus efficacement possible.",
+      },
+      {
+        type: "vf", src: "dossier",
+        q: "Le cahier des charges est un outil de l’organisation procédurale.",
+        answer: false,
+        expl: "Faux. Le cahier des charges dit quelles tâches revient à quel poste, il répond à « Qui fait quoi ? ». C’est un outil de l’organisation structurelle.",
+      },
+      {
+        type: "vf", src: "dossier",
+        q: "Plus une entreprise est organisée, plus elle a de chances de bien fonctionner.",
+        answer: true,
+        expl: "Vrai. C’est l’idée principale du dossier. Une bonne organisation évite les oublis, les doublons et les pertes de temps.",
+      },
+      {
+        type: "situation", src: "dossier",
+        q: "Premier jour de Lina. Quel outil l’aide dans chaque cas ?",
+        scenario: "Lina commence son apprentissage AFP à la Fiduciaire Rive SA. Elle a beaucoup de questions.",
+        parts: [
+          { q: "Elle veut savoir qui est sa responsable et à qui celle-ci rend des comptes.", options: ["L’organigramme", "Le cahier des charges", "Le processus"], answer: 0 },
+          { q: "Elle veut connaître précisément les tâches de son poste.", options: ["L’organigramme", "Le cahier des charges", "Le processus"], answer: 1 },
+          { q: "Elle doit savoir dans quel ordre traiter une facture de fournisseur.", options: ["L’organigramme", "Le cahier des charges", "Le processus"], answer: 2 },
+        ],
+        expl: "L’organigramme montre les responsabilités, le cahier des charges détaille les tâches d’un poste et le processus donne l’ordre des étapes.",
+      },
+      {
+        type: "trous", src: "dossier",
+        q: "Complétez le texte.",
+        texte: "L’organisation {} décrit la structure de l’entreprise et répond à la question « Qui fait quoi ? ». L’organisation {} décrit les méthodes de travail. Ses principaux outils sont les {} et les procédures.",
+        answers: ["structurelle", "procédurale", "processus"],
+        bank: ["organigrammes", "fonctionnelle", "financière"],
+        expl: "Structurelle, qui fait quoi. Procédurale, comment. Les processus et les procédures sont les outils de l’organisation procédurale, les organigrammes ceux de l’organisation structurelle.",
+      },
+      {
+        type: "qcm", src: "dossier",
+        q: "Dans votre entreprise, un classeur explique étape par étape comment ouvrir un nouveau dossier client. De quel type d’organisation s’agit-il ?",
+        options: ["De l’organisation procédurale", "De l’organisation structurelle", "D’une fonction", "D’un organigramme"],
+        answer: 0,
+        expl: "Le classeur décrit comment faire le travail, étape par étape. C’est une procédure, donc de l’organisation procédurale.",
+      },
+      {
+        type: "libre", src: "dossier",
+        q: "Expliquez avec vos mots la différence entre l’organisation structurelle et l’organisation procédurale. Donnez un outil pour chacune.",
+        modele: "L’organisation structurelle dit qui fait quoi dans l’entreprise, par exemple avec un organigramme. L’organisation procédurale explique comment le travail est fait, par exemple avec un processus.",
+        criteres: ["Structurelle reliée à « Qui fait quoi ? »", "Procédurale reliée à « Comment ? »", "Un outil juste pour chacune"],
+        expl: "Outils structurels, organigramme, description de poste, cahier des charges. Outils procéduraux, processus et procédures.",
+      },
+    ],
+  },
+
+  // ------------------------------------------------------------------ Thème 3
+  {
+    id: "organigramme",
+    label: "Thème 3",
+    titre: "L’organigramme et les liens",
+    resume: "Lire un organigramme, liens de subordination, de collaboration et de conseil",
+    rappel: [
+      {
+        titre: "L’organigramme",
+        items: [
+          ["Définition", "Une représentation graphique de la manière dont une entreprise est ordonnée ou hiérarchisée. Il indique sous la responsabilité de qui se trouve chaque personne."],
+          ["Dans chaque case", "La fonction et le nom de la personne, par exemple « RH, M. Keller »."],
+          ["Structure fonctionnelle", "Une entreprise organisée selon ses fonctions. Exemple de la boulangerie Maillat, direction, administration, production et vente. C’est une structure très répandue."],
+        ],
+      },
+      {
+        titre: "Les trois types de liens",
+        items: [
+          ["Subordination", "Entre deux niveaux hiérarchiques différents. L’un a autorité sur l’autre, par exemple une cheffe et son employé."],
+          ["Collaboration", "Entre deux éléments du même niveau hiérarchique, par exemple deux chefs de département qui travaillent ensemble."],
+          ["Conseil", "Un poste qui aide un autre élément à bien fonctionner, sans diriger personne, par exemple une assistante de direction."],
+        ],
+      },
+      {
+        titre: "Lire un organigramme",
+        figure: "velos",
+        items: [
+          ["Trait plein vertical", "Subordination. T. Berset est le supérieur d’A. Rossi."],
+          ["Même ligne", "Collaboration. L. Favre et D. Morel sont au même niveau."],
+          ["Pointillé sur le côté", "Conseil. K. Mendes aide la direction, sans être chef d’un département."],
+        ],
+      },
+    ],
+    exercices: [
+      {
+        type: "qcm", src: "dossier",
+        q: "Qu’est-ce qu’un organigramme ?",
+        options: [
+          "Un schéma qui montre comment l’entreprise est hiérarchisée",
+          "La liste des étapes pour réaliser une tâche",
+          "Le document qui détaille les tâches d’un poste",
+          "Le tableau des salaires de l’entreprise",
+        ],
+        answer: 0,
+        expl: "L’organigramme représente la structure et indique sous la responsabilité de qui se trouve chaque personne. La liste des étapes est un processus, le détail des tâches est le cahier des charges.",
+      },
+      {
+        type: "qcm", src: "dossier",
+        q: "Quel lien existe entre deux niveaux hiérarchiques différents, avec une relation d’autorité ?",
+        options: ["Un lien de subordination", "Un lien de collaboration", "Un lien de conseil", "Un lien de procédure"],
+        answer: 0,
+        expl: "La subordination implique une autorité, l’un est le supérieur de l’autre. La collaboration relie des personnes du même niveau.",
+      },
+      {
+        type: "qcm", src: "dossier", figure: "velos",
+        q: "Quel lien existe entre L. Favre (Finance) et D. Morel (RH) ?",
+        options: ["Un lien de collaboration", "Un lien de subordination", "Un lien de conseil", "Aucun lien"],
+        answer: 0,
+        expl: "Les deux sont chefs de département, au même niveau sous la direction. Aucun n’a autorité sur l’autre, ils collaborent.",
+      },
+      {
+        type: "qcm", src: "dossier", figure: "velos",
+        q: "Quel lien existe entre K. Mendes et la directrice S. Rochat ?",
+        options: ["Un lien de conseil", "Un lien de collaboration", "Aucun lien", "K. Mendes est le supérieur de S. Rochat"],
+        answer: 0,
+        expl: "L’assistant de direction est placé sur le côté, relié en pointillé. Il aide la direction à bien fonctionner, sans diriger de département.",
+      },
+      {
+        type: "qcm", src: "dossier", figure: "velos",
+        q: "Qui est la ou le supérieur·e direct·e de Y. Haddad ?",
+        options: ["D. Morel", "S. Rochat", "K. Mendes", "L. Favre"],
+        answer: 0,
+        expl: "Y. Haddad est placée sous D. Morel, responsable RH. S. Rochat dirige toute l’entreprise, mais elle n’est pas sa supérieure directe.",
+      },
+      {
+        type: "qcm", src: "dossier", figure: "velos",
+        q: "Combien de collaborateurs compte Vélos du Rhône SA, directrice comprise ?",
+        options: ["11", "10", "9", "5"],
+        answer: 0,
+        expl: "La directrice, l’assistant de direction, quatre chefs de département et cinq employés, soit 11 personnes. Comme à l’exercice 3, on compte aussi la direction.",
+      },
+      {
+        type: "situation", src: "dossier", figure: "velos",
+        q: "Une journée chez Vélos du Rhône SA.",
+        scenario: "Utilisez l’organigramme pour répondre.",
+        parts: [
+          { q: "A. Rossi veut poser une semaine de vacances. À qui doit-il la demander en premier ?", options: ["T. Berset", "S. Rochat", "D. Morel"], answer: 0 },
+          { q: "Quel lien existe entre A. Rossi et J. Blanc ?", options: ["Collaboration", "Subordination", "Conseil"], answer: 0 },
+        ],
+        expl: "On s’adresse d’abord à son supérieur direct, ici le responsable de la Production. A. Rossi et J. Blanc sont au même niveau dans la même équipe, ils collaborent.",
+      },
+      {
+        type: "assoc", src: "dossier",
+        q: "Reconstituez l’organigramme d’Innova-Tech. Choisissez le ou la supérieur·e direct·e de chaque personne.",
+        contexte: INNOVA,
+        choices: ["C. Martineau", "M. Keller", "S. Amar", "P. Lambert", "A. Ducret"],
+        pairs: [
+          ["M. Keller", "C. Martineau"],
+          ["G. Emery", "M. Keller"],
+          ["O. Pinto", "S. Amar"],
+          ["L. Hug", "P. Lambert"],
+          ["C. Borel", "C. Martineau"],
+        ],
+        expl: "Les chefs de département sont placés directement sous la direction. Chaque assistant ou apprenti est placé sous la personne qu’il aide. A. Ducret conseille la direction, elle n’est la supérieure de personne.",
+      },
+      {
+        type: "situation", src: "dossier",
+        q: "Les liens chez Innova-Tech.",
+        scenario: INNOVA,
+        parts: [
+          { q: "Quel lien existe entre M. Keller (RH) et S. Amar (Finance) ?", options: ["Subordination", "Collaboration", "Conseil"], answer: 1 },
+          { q: "Quel lien existe entre M. Keller et G. Emery ?", options: ["Subordination", "Collaboration", "Conseil"], answer: 0 },
+          { q: "Quel lien existe entre A. Ducret et C. Martineau ?", options: ["Subordination", "Collaboration", "Conseil"], answer: 2 },
+        ],
+        expl: "Deux responsables de département sont au même niveau, ils collaborent. L’apprenti est sous l’autorité du responsable RH. L’assistante de direction conseille et aide la direction.",
+      },
+      {
+        type: "vf", src: "dossier",
+        q: "La boulangerie Maillat est organisée selon ses fonctions, c’est une structure fonctionnelle.",
+        answer: true,
+        expl: "Vrai. Elle est structurée en direction, administration, production et vente. Le dossier précise que cette structure fonctionnelle est très répandue.",
+      },
+      {
+        type: "libre", src: "dossier", figure: "velos",
+        q: "Expliquez la différence entre un lien de subordination et un lien de collaboration. Donnez un exemple de chaque lien tiré de l’organigramme.",
+        modele: "La subordination relie deux niveaux différents, l’un a autorité sur l’autre, par exemple T. Berset et A. Rossi. La collaboration relie deux personnes du même niveau, par exemple L. Favre et D. Morel.",
+        criteres: ["Subordination, niveaux différents et autorité", "Collaboration, même niveau", "Deux exemples justes tirés de l’organigramme"],
+        expl: "D’autres exemples sont justes, par exemple D. Morel et Y. Haddad pour la subordination, A. Rossi et J. Blanc pour la collaboration.",
+      },
+    ],
+  },
+
+  // ------------------------------------------------------------------ Thème 4
+  {
+    id: "processus",
+    label: "Thème 4",
+    titre: "Les processus",
+    resume: "Définition, étapes du recrutement et découpage d’une tâche",
+    rappel: [
+      {
+        titre: "Qu’est-ce qu’un processus ?",
+        items: [
+          ["Définition", "Une suite d’activités menées pour obtenir un résultat fixé à l’avance. Dans l’entreprise, il décrit une organisation du travail."],
+          ["Type d’organisation", "Le processus est un outil de l’organisation procédurale, il répond à la question « Comment ? »."],
+          ["Utilité", "Chacun sait quoi faire et dans quel ordre. Le travail est fait de la même manière à chaque fois, même quand une personne est absente."],
+        ],
+      },
+      {
+        titre: "Exemple du dossier, le recrutement (fonction RH)",
+        items: [
+          ["1", "Publication du poste"],
+          ["2", "Tri des CV et des lettres de motivation"],
+          ["3", "Présélection"],
+          ["4", "Premier entretien et sélection des candidats"],
+          ["5", "Tests de compétences, tests psychologiques"],
+          ["6", "Deuxième entretien et sélection finale"],
+        ],
+      },
+      {
+        titre: "Un processus passe d’une fonction à l’autre",
+        items: [
+          ["Exemple", "Le traitement d’une commande client."],
+          ["Vente / Marketing", "Recevoir la commande du client."],
+          ["Logistique", "Vérifier le stock, préparer le colis, livrer."],
+          ["Finance", "Envoyer la facture, contrôler le paiement."],
+          ["À retenir", "Les fonctions doivent se coordonner. Chaque passage d’une fonction à l’autre est une interface."],
+        ],
+      },
+    ],
+    exercices: [
+      {
+        type: "qcm", src: "dossier",
+        q: "Qu’est-ce qu’un processus ?",
+        options: [
+          "Une suite d’activités menées pour atteindre un but fixé à l’avance",
+          "Un regroupement de tâches qui ont le même objectif",
+          "Un schéma qui montre la hiérarchie",
+          "La liste des employés d’un département",
+        ],
+        answer: 0,
+        expl: "Le processus est une suite d’étapes vers un résultat. Le regroupement de tâches ayant le même objectif, c’est une fonction.",
+      },
+      {
+        type: "ordre", src: "dossier",
+        q: "Remettez dans l’ordre les étapes du processus de recrutement.",
+        items: [
+          "Publication du poste",
+          "Tri des CV et des lettres de motivation",
+          "Présélection",
+          "Premier entretien et sélection des candidats",
+          "Tests de compétences, tests psychologiques",
+          "Deuxième entretien et sélection finale",
+        ],
+        expl: "On publie, on trie les dossiers, on présélectionne, puis on fait passer un premier entretien, des tests et un deuxième entretien avant de choisir.",
+      },
+      {
+        type: "qcm", src: "dossier",
+        q: "Dans le recrutement, quelle étape vient juste après le tri des CV et des lettres de motivation ?",
+        options: ["La présélection", "La publication du poste", "Le deuxième entretien", "Les tests de compétences"],
+        answer: 0,
+        expl: "Après le tri, on présélectionne les candidats qui seront invités au premier entretien. Les tests et le deuxième entretien viennent plus tard.",
+      },
+      {
+        type: "qcm", src: "dossier",
+        q: "Quelle fonction est responsable du processus de recrutement ?",
+        options: ["Les Ressources humaines", "L’Administration", "La Direction", "La Communication"],
+        answer: 0,
+        expl: "Le recrutement est une tâche des Ressources humaines, qui gèrent les employés de l’entreprise.",
+      },
+      {
+        type: "vf", src: "dossier",
+        q: "Le processus est un outil de l’organisation structurelle.",
+        answer: false,
+        expl: "Faux. Le processus décrit comment on travaille, c’est un outil de l’organisation procédurale. L’organigramme est un outil structurel.",
+      },
+      {
+        type: "vf", src: "dossier",
+        q: "Dans un processus, l’ordre des étapes est important.",
+        answer: true,
+        expl: "Vrai. Un processus est une suite d’activités. On ne peut pas faire passer un entretien avant d’avoir publié le poste.",
+      },
+      {
+        type: "ordre", src: "dossier",
+        q: "Remettez dans l’ordre les étapes du traitement d’une commande client.",
+        items: [
+          "Recevoir la commande du client",
+          "Vérifier que l’article est en stock",
+          "Préparer le colis",
+          "Livrer le colis au client",
+          "Envoyer la facture",
+          "Contrôler le paiement",
+        ],
+        expl: "On reçoit la commande, on vérifie le stock, on prépare et on livre, puis on facture et on contrôle que le client a payé.",
+      },
+      {
+        type: "situation", src: "dossier",
+        q: "Le traitement d’une commande passe par plusieurs fonctions. Laquelle s’occupe de chaque étape ?",
+        scenario: "Une entreprise genevoise de matériel de bureau reçoit une commande de 20 chaises par courriel.",
+        parts: [
+          { q: "Livrer les chaises au client.", options: ["Logistique", "Production", "Achat"], answer: 0 },
+          { q: "Envoyer la facture et contrôler le paiement.", options: ["Administration", "Finance", "Direction"], answer: 1 },
+          { q: "Répondre au client et enregistrer sa commande.", options: ["Vente / Marketing", "Communication", "Ressources humaines"], answer: 0 },
+        ],
+        expl: "La livraison est un flux de biens, donc la Logistique. Facture et paiement relèvent de la Finance. La relation avec le client qui achète relève de la Vente.",
+      },
+      {
+        type: "qcm", src: "dossier",
+        q: "Pourquoi une entreprise décrit-elle ses processus ?",
+        options: [
+          "Pour que chacun sache quoi faire et dans quel ordre",
+          "Pour savoir qui est le chef de qui",
+          "Pour calculer les salaires",
+          "Pour remplacer l’organigramme",
+        ],
+        answer: 0,
+        expl: "Le processus organise le travail, étape par étape. Savoir qui est le chef de qui, c’est le rôle de l’organigramme, qui reste nécessaire.",
+      },
+      {
+        type: "libre", src: "dossier",
+        q: "Choisissez une tâche que vous faites dans votre entreprise formatrice. Découpez-la en au moins quatre étapes, dans l’ordre.",
+        modele: "Par exemple, traiter le courrier du matin. 1 Relever le courrier. 2 Ouvrir et timbrer les lettres avec la date. 3 Trier par département. 4 Distribuer à chaque destinataire. 5 Classer les copies.",
+        criteres: ["Une tâche réelle de l’entreprise", "Au moins quatre étapes", "Un ordre logique, chaque étape prépare la suivante"],
+        expl: "C’est l’exercice 5 du dossier. Si une étape manque, demandez-vous ce qu’il faut faire juste avant ou juste après.",
+      },
+    ],
+  },
+
+  // ------------------------------------------------------------------ Série finale
+  {
+    id: "finale",
+    label: "Série finale",
+    titre: "Ne pas confondre",
+    resume: "Uniquement les notions faciles à confondre, à faire juste avant l’évaluation",
+    final: true,
+    rappel: [
+      {
+        titre: "Les pièges les plus fréquents",
+        items: [
+          ["Production ou Logistique", "La Production fabrique et contrôle la qualité. La Logistique transporte, livre et gère les flux. L’entretien du matériel peut être fait par l’une ou l’autre."],
+          ["Finance ou RH", "La Finance s’occupe de l’argent, comptabilité, factures, impôts, salaires versés. Les RH s’occupent des personnes, recrutement, formation, politique de rémunération."],
+          ["Achat ou Vente", "L’Achat traite avec les fournisseurs, la Vente traite avec les clients."],
+          ["Structurelle ou procédurale", "Qui fait quoi ? ou Comment ?"],
+          ["Subordination ou collaboration", "Niveaux différents avec autorité, ou même niveau sans autorité."],
+        ],
+      },
+    ],
+    exercices: [
+      {
+        type: "classer", src: "dossier",
+        q: "Production ou Logistique ?",
+        categories: ["Production", "Logistique"],
+        items: [
+          ["Fabriquer le produit", 0],
+          ["Contrôler la qualité des produits", 0],
+          ["Planifier la fabrication", 0],
+          ["Organiser le transport des marchandises", 1],
+          ["Planifier les tournées de livraison", 1],
+        ],
+        expl: "Tout ce qui touche à la fabrication relève de la Production. Tout ce qui déplace les biens relève de la Logistique.",
+      },
+      {
+        type: "vf", src: "dossier",
+        q: "L’entretien du matériel et des machines peut être assuré par la Production ou par la Logistique, selon l’entreprise.",
+        answer: true,
+        expl: "Vrai. Le dossier classe cette tâche dans les deux fonctions. C’est l’organisation de l’entreprise qui décide.",
+      },
+      {
+        type: "classer", src: "dossier",
+        q: "Finance ou Ressources humaines ?",
+        categories: ["Finance", "RH"],
+        items: [
+          ["Tenir la comptabilité", 0],
+          ["Facturer et suivre les créances", 0],
+          ["Payer les impôts", 0],
+          ["Recruter du personnel", 1],
+          ["Organiser la formation continue", 1],
+          ["Accueillir les nouveaux collaborateurs", 1],
+        ],
+        expl: "La Finance gère l’argent de l’entreprise, les RH gèrent les personnes.",
+      },
+      {
+        type: "classer", src: "dossier",
+        q: "Achat ou Vente / Marketing ?",
+        categories: ["Achat", "Vente / Marketing"],
+        items: [
+          ["Chercher des fournisseurs", 0],
+          ["Négocier un contrat d’achat", 0],
+          ["Acheter les matières premières", 0],
+          ["Démarcher de nouveaux clients", 1],
+          ["Réaliser une étude de marché", 1],
+          ["Gérer le service après-vente", 1],
+        ],
+        expl: "L’Achat se tourne vers les fournisseurs, la Vente / Marketing vers les clients.",
+      },
+      {
+        type: "classer", src: "dossier",
+        q: "Direction, Administration ou Communication ?",
+        categories: ["Direction", "Administration", "Communication"],
+        items: [
+          ["Définir la stratégie", 0],
+          ["Déterminer les budgets", 0],
+          ["Tenir les agendas", 1],
+          ["Archiver les documents", 1],
+          ["Diffuser un message à tous les employés", 2],
+          ["Organiser une conférence de presse", 2],
+        ],
+        expl: "La Direction pilote, l’Administration soutient les autres fonctions, la Communication transmet l’information à l’interne et à l’externe.",
+      },
+      {
+        type: "classer", src: "dossier",
+        q: "Organisation structurelle ou procédurale ?",
+        categories: ["Structurelle", "Procédurale"],
+        items: [
+          ["Le schéma qui montre qui est le chef de qui", 0],
+          ["Le document qui liste les tâches du poste de réceptionniste", 0],
+          ["Les étapes à suivre pour commander des fournitures", 1],
+          ["La marche à suivre pour accueillir un nouveau collaborateur", 1],
+        ],
+        expl: "Qui est le chef et qui fait quelles tâches, c’est la structure. Les étapes et les marches à suivre, c’est la procédure.",
+      },
+      {
+        type: "qcm", src: "dossier",
+        q: "Dans un hôtel, la responsable de la réception et le chef de cuisine sont tous deux placés sous le directeur. Quel lien existe entre eux ?",
+        options: ["Un lien de collaboration", "Un lien de subordination", "Un lien de conseil", "Aucun lien"],
+        answer: 0,
+        expl: "Ils sont au même niveau hiérarchique et aucun n’a autorité sur l’autre. Ils collaborent, par exemple pour organiser un banquet.",
+      },
+      {
+        type: "qcm", src: "dossier",
+        q: "Dans le même hôtel, quel lien existe entre le chef de cuisine et un cuisinier de son équipe ?",
+        options: ["Un lien de subordination", "Un lien de collaboration", "Un lien de conseil", "Aucun lien"],
+        answer: 0,
+        expl: "Le chef de cuisine a autorité sur le cuisinier. Ils sont à deux niveaux différents, c’est un lien de subordination.",
+      },
+      {
+        type: "qcm", src: "dossier",
+        q: "Une juriste aide la direction à prendre ses décisions, mais elle ne dirige aucun employé. Quel lien a-t-elle avec la direction ?",
+        options: ["Un lien de conseil", "Un lien de subordination", "Un lien de collaboration", "Aucun lien"],
+        answer: 0,
+        expl: "Elle contribue au bon fonctionnement de la direction sans exercer d’autorité. C’est un lien de conseil.",
+      },
+      {
+        type: "qcm", src: "dossier",
+        q: "Quel mot le dossier utilise-t-il comme synonyme de « fonction » ?",
+        options: ["Département", "Processus", "Procédure", "Poste"],
+        answer: 0,
+        expl: "Une fonction est aussi appelée département. Un processus et une procédure décrivent comment travailler, un poste est la place d’une personne.",
+      },
+    ],
+  },
+
+  // ------------------------------------------------------------------ Pour aller plus loin
+  {
+    id: "plusloin",
+    label: "Pour aller plus loin",
+    titre: "Les fonctions dans des entreprises réelles",
+    resume: "Hors évaluation. Exemples suisses et prolongements du cours",
+    bonus: true,
+    rappel: [
+      {
+        titre: "Hors évaluation",
+        items: [
+          ["À savoir", "Cette série dépasse le dossier. Elle n’est pas demandée à l’évaluation, elle sert à mieux comprendre."],
+          ["Victorinox", "L’entreprise fabrique ses couteaux suisses à Ibach, dans le canton de Schwyz. La fonction Production se trouve donc en Suisse."],
+          ["Digitec Galaxus", "Le commerce en ligne gère son centre logistique à Wohlen, en Argovie, de l’entrée des marchandises jusqu’à leur sortie vers les clients."],
+        ],
+      },
+      {
+        titre: "Quelques prolongements",
+        items: [
+          ["Cumul de fonctions", "Dans une petite entreprise, une même personne peut assurer plusieurs fonctions. Chez les Maillat, Ursula s’occupe des achats, de la comptabilité et de la correspondance."],
+          ["Externalisation", "Une entreprise peut confier une fonction à une autre entreprise, par exemple sa comptabilité à une fiduciaire ou ses livraisons à un transporteur."],
+          ["Structure divisionnelle", "Une grande entreprise peut s’organiser par produits ou par régions, avec dans chaque division sa propre production et sa propre vente."],
+          ["CEO", "Dans les organigrammes en anglais, le CEO (Chief Executive Officer) est la directrice ou le directeur général."],
+        ],
+      },
+    ],
+    exercices: [
+      {
+        type: "qcm", src: "enrichissement",
+        q: "Victorinox fabrique ses couteaux à Ibach (SZ). Quelle fonction de l’entreprise se trouve à Ibach ?",
+        options: ["La Production", "La Communication", "L’Achat", "Les Ressources humaines"],
+        answer: 0,
+        expl: "Fabriquer les couteaux, c’est le cœur du métier de Victorinox, donc la Production.",
+      },
+      {
+        type: "qcm", src: "enrichissement",
+        q: "Dans son centre de Wohlen, Digitec Galaxus suit les marchandises de leur entrée jusqu’à leur sortie vers les clients. De quelle fonction s’agit-il ?",
+        options: ["La Logistique", "La Production", "La Finance", "L’Administration"],
+        answer: 0,
+        expl: "Faire entrer, stocker et faire sortir des marchandises, c’est gérer des flux de biens. C’est la Logistique.",
+      },
+      {
+        type: "vf", src: "enrichissement",
+        q: "Dans une petite entreprise, une même personne peut assurer plusieurs fonctions.",
+        answer: true,
+        expl: "Vrai. Chez les Maillat, Ursula s’occupe à la fois des achats, de la comptabilité et de la correspondance.",
+      },
+      {
+        type: "qcm", src: "enrichissement",
+        q: "Une PME confie toute sa comptabilité à une fiduciaire. Comment appelle-t-on cette pratique ?",
+        options: ["L’externalisation", "La subordination", "Le recrutement", "La présélection"],
+        answer: 0,
+        expl: "L’entreprise fait réaliser une fonction par une autre entreprise. On parle d’externalisation, ou de sous-traitance.",
+      },
+      {
+        type: "qcm", src: "enrichissement",
+        q: "Une entreprise s’organise en une division Vélos et une division Trottinettes, chacune avec sa production et sa vente. Quelle structure a-t-elle ?",
+        options: ["Une structure divisionnelle", "Une structure fonctionnelle", "Une structure procédurale", "Une structure de conseil"],
+        answer: 0,
+        expl: "L’entreprise est découpée par produits, en divisions. Une structure fonctionnelle serait découpée par fonctions, comme la boulangerie Maillat.",
+      },
+      {
+        type: "qcm", src: "enrichissement",
+        q: "Sur un organigramme en anglais, que désigne « CEO » ?",
+        options: ["La directrice ou le directeur général", "Le responsable de la comptabilité", "La responsable des ressources humaines", "L’assistant de direction"],
+        answer: 0,
+        expl: "CEO signifie Chief Executive Officer, la personne qui dirige l’entreprise. Elle se trouve tout en haut de l’organigramme.",
+      },
+    ],
+  },
+];
+
+</script>
+<script>
+(function () {
+  "use strict";
+
+  // ---------------------------------------------------------------- stockage
+  var STORE_KEY = "c2-ca32-revision-v1";
+  function loadStore() {
+    var s;
+    try { s = JSON.parse(localStorage.getItem(STORE_KEY)); } catch (e) { s = null; }
+    s = s && typeof s === "object" ? s : {};
+    s.th = s.th || {}; s.m = s.m || {}; s.pts = s.pts || 0; s.streakBest = s.streakBest || 0;
+    return s;
+  }
+  function saveStore() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (e) { /* stockage indisponible */ }
+  }
+  var store = loadStore();
+
+  var app = document.getElementById("app");
+  var ACQUIS = 3, BONUS_DES = 3, PTS = 10, PTS_BONUS = 5, JOUR_N = 10;
+
+  // ---------------------------------------------------------------- outils
+  function el(tag, attrs) {
+    var n = document.createElement(tag);
+    if (attrs) {
+      Object.keys(attrs).forEach(function (k) {
+        var v = attrs[k];
+        if (v === null || v === undefined || v === false) return;
+        if (k === "class") n.className = v;
+        else if (k === "text") n.textContent = v;
+        else if (k.indexOf("on") === 0) n.addEventListener(k.slice(2), v);
+        else n.setAttribute(k, v === true ? "" : v);
+      });
+    }
+    for (var i = 2; i < arguments.length; i++) {
+      var c = arguments[i];
+      if (c === null || c === undefined || c === false) continue;
+      if (Array.isArray(c)) c.forEach(function (x) { if (x) n.append(x.nodeType ? x : document.createTextNode(x)); });
+      else n.append(c.nodeType ? c : document.createTextNode(c));
+    }
+    return n;
+  }
+  function shuffle(a) {
+    var b = a.slice();
+    for (var i = b.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = b[i]; b[i] = b[j]; b[j] = t;
+    }
+    return b;
+  }
+  function range(n) { var r = []; for (var i = 0; i < n; i++) r.push(i); return r; }
+  function unique(a) { return a.filter(function (x, i) { return a.indexOf(x) === i; }); }
+  function today() {
+    var d = new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+  function plural(n, s, p) { return n + " " + (n > 1 ? p : s); }
+
+  var TYPE_LABEL = {
+    qcm: "Choix multiple", vf: "Vrai ou faux", assoc: "Associer", classer: "Classer",
+    trous: "Texte à trous", situation: "Situation à analyser", ordre: "Remettre en ordre", libre: "Réponse libre",
+  };
+
+  // ---------------------------------------------------------------- maîtrise et étoiles
+  function qid(th, ex) { return THEMES[th].id + "-" + ex; }
+  function mastery(th, ex) { return store.m[qid(th, ex)] || { d: [], t: 0 }; }
+  function isAcquired(th, ex) { return mastery(th, ex).d.length >= ACQUIS; }
+  function recordAnswer(th, ex, ok) {
+    var k = qid(th, ex), m = store.m[k] || { d: [], t: 0 };
+    var before = m.d.length >= ACQUIS;
+    if (ok) { if (m.d.indexOf(today()) < 0) m.d.push(today()); }
+    else m.d = m.d.slice(0, Math.max(0, Math.min(m.d.length, ACQUIS) - 1)); /* vision, point 4 : on retire un jour, pas de remise à zéro */
+    m.t = Date.now();
+    store.m[k] = m;
+    return !before && m.d.length >= ACQUIS;
+  }
+  function scored(th) { return !THEMES[th].bonus; }
+  function acquiredCount(th) {
+    return THEMES[th].exercices.filter(function (_, i) { return isAcquired(th, i); }).length;
+  }
+  function stars(th) {
+    var t = THEMES[th], rec = store.th[t.id], s = 0;
+    if (rec && rec.best / rec.total >= 0.8) s++;
+    if (rec && rec.best === rec.total) s++;
+    if (acquiredCount(th) === t.exercices.length) s++;
+    return s;
+  }
+  function starNode(n) {
+    return el("span", { class: "stars", "aria-label": n + " étoile" + (n > 1 ? "s" : "") + " sur 3" },
+      range(3).map(function (i) { return el("span", { class: i < n ? "on" : "", "aria-hidden": "true", text: i < n ? "★" : "☆" }); }));
+  }
+  function totals() {
+    var acq = 0, all = 0, st = 0, stMax = 0;
+    THEMES.forEach(function (t, i) {
+      if (!scored(i)) return;
+      acq += acquiredCount(i); all += t.exercices.length; st += stars(i); stMax += 3;
+    });
+    return { acq: acq, all: all, st: st, stMax: stMax };
+  }
+  function badgeReady() {
+    var ok = true;
+    THEMES.forEach(function (t, i) {
+      if (!scored(i)) return;
+      if (t.final) { var r = store.th[t.id]; if (!r || r.best / r.total < 0.8) ok = false; }
+      else if (stars(i) < 2) ok = false;
+    });
+    return ok;
+  }
+
+  // ---------------------------------------------------------------- navigation
+  var S = { view: "home" };
+  function go(s) { S = s; render(); }
+  function render() {
+    app.textContent = "";
+    ({ home: viewHome, rappel: viewRappel, serie: viewSerie, resultat: viewResultat })[S.view]();
+    window.scrollTo(0, 0);
+    var h = app.querySelector("[data-focus]");
+    if (h) h.focus({ preventScroll: true });
+  }
+  function topbar(label, titre, extra) {
+    return el("div", { class: "topbar" },
+      el("div", { class: "crumb" }, el("strong", { text: label }), titre ? " · " + titre : ""),
+      el("div", { class: "actions" },
+        extra || null,
+        el("button", { class: "linkbtn", type: "button", onclick: function () { go({ view: "home" }); } }, "Retour à l’accueil")
+      )
+    );
+  }
+
+  // ---------------------------------------------------------------- organigramme
+  function box(c, cls) {
+    return el("div", { class: "o-box" + (cls ? " " + cls : "") }, el("span", { class: "o-f", text: c[0] }), el("span", { class: "o-n", text: c[1] }));
+  }
+  function orga(o) {
+    var n = o.depts.length;
+    var depts = el("div", { class: "o-depts", style: "grid-template-columns:repeat(" + n + ",minmax(0,1fr))" },
+      el("div", { class: "o-bar", style: "left:" + (50 / n) + "%;right:" + (50 / n) + "%" }),
+      o.depts.map(function (d) {
+        return el("div", { class: "o-col" }, box(d[0], "o-head"), d[1].map(function (s) { return box(s, "o-sub"); }));
+      })
+    );
+    return el("figure", { class: "orga" },
+      el("figcaption", { text: o.nom }),
+      el("div", { class: "o-top" }, box(o.top, "o-dir")),
+      el("div", { class: "o-mid" }, o.conseil ? el("div", { class: "o-staff" }, box(o.conseil, "o-conseil")) : null),
+      depts,
+      el("p", { class: "o-legend", text: "Trait plein, subordination. Pointillé, conseil. Même ligne, collaboration." })
+    );
+  }
+
+  // ---------------------------------------------------------------- accueil
+  function stat(v, l) { return el("div", { class: "stat" }, el("span", { class: "v", text: String(v) }), el("span", { class: "l", text: l })); }
+
+  var PLAN = [
+    [7, "Parcourir les quatre thèmes, rappel puis série."],
+    [4, "Faire la révision du jour, puis refaire ses erreurs."],
+    [2, "Faire la révision du jour et la série finale."],
+    [1, "Relire les rappels et refaire la série finale."],
+  ];
+  function daysLeft() {
+    if (!store.evalDate) return null;
+    var p = store.evalDate.split("-").map(Number);
+    var t = new Date(p[0], p[1] - 1, p[2]), n = new Date();
+    var n0 = new Date(n.getFullYear(), n.getMonth(), n.getDate());
+    return Math.round((t - n0) / 86400000);
+  }
+
+  function viewHome() {
+    var T = totals(), ready = badgeReady();
+    var allerExos = function () { var c = document.getElementById("exos"); if (c) { var doux = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches; c.scrollIntoView({ behavior: doux ? "auto" : "smooth", block: "start" }); c.focus({ preventScroll: true }); } };
+    app.append(el("div", { class: "demarrer" },
+      el("button", { class: "btn accent", type: "button", "data-focus": true, onclick: allerExos }, "Passer aux exercices"),
+      el("button", { class: "btn ghost", type: "button", onclick: startJour }, "Révision du jour"),
+      el("p", { text: JOUR_N + " questions mélangées, d’abord celles qui ne sont pas encore acquises, puis les plus anciennes." })
+    ));
+    var pli = el("details", { class: "replie" }, el("summary", null, "Ma progression · " + T.acq + " / " + T.all + " questions acquises"));
+    app.append(pli);
+    pli.append(el("p", { class: "intro" },
+      "Révisez en plusieurs petites séances, sur plusieurs jours. Chaque bonne réponse rapporte des points, et trois bonnes réponses de suite donnent un bonus. Une question est acquise quand vous la réussissez trois jours différents."));
+
+    pli.append(el("section", { class: "dash", "aria-label": "Ma progression" },
+      el("div", { class: "stats" },
+        stat(store.pts, "points"),
+        stat(store.streakBest, "meilleure série"),
+        stat(T.acq + " / " + T.all, "questions acquises"),
+        stat(T.st + " / " + T.stMax, "étoiles")
+      ),
+      el("div", { class: "badge" + (ready ? " won" : "") },
+        el("span", { class: "medal", "aria-hidden": "true", text: ready ? "★" : "☆" }),
+        el("div", null,
+          el("strong", { text: ready ? "Badge obtenu, prêt·e pour l’évaluation" : "Badge « Prêt·e pour l’évaluation »" }),
+          el("p", { text: ready ? "Continuez la révision du jour pour garder vos acquis." : "Obtenez au moins deux étoiles dans chacun des quatre thèmes et 80 % à la série finale." })
+        )
+      ),
+      null
+    ));
+
+    // plan conseillé
+    var d = daysLeft();
+    var cur = null;
+    if (d !== null && d > 0) {
+      PLAN.forEach(function (p) { if (cur === null && p[0] <= d) cur = p[0]; });
+      if (cur === null) cur = 1;
+    }
+    var input = el("input", {
+      type: "date", id: "evaldate", value: store.evalDate || "",
+      onchange: function (e) { store.evalDate = e.target.value || null; saveStore(); render(); },
+    });
+    var info = d === null ? "Indiquez la date de l’évaluation pour savoir où vous en êtes."
+      : d > 0 ? "Évaluation dans " + plural(d, "jour", "jours") + "."
+      : d === 0 ? "L’évaluation a lieu aujourd’hui. Relisez les rappels, et bonne chance." : "La date indiquée est passée.";
+    app.append(el("details", { class: "replie", open: window.__planOuvert ? true : null, ontoggle: function () { window.__planOuvert = this.open; } }, el("summary", null, "Plan avant l’évaluation" + (d !== null && d > 0 ? " · dans " + plural(d, "jour", "jours") : "")), el("section", { class: "plan", "aria-labelledby": "plan-t" },
+      el("h2", { id: "plan-t", text: "Plan conseillé" }),
+      el("div", { class: "datefield" }, el("label", { for: "evaldate", text: "Date de l’évaluation" }), input),
+      el("p", { class: "muted", text: info }),
+      el("ol", { class: "steps" }, PLAN.map(function (p) {
+        var here = cur === p[0];
+        return el("li", { class: here ? "here" : "" },
+          el("span", { class: "j", text: "J-" + p[0] }),
+          el("span", null, p[1], here ? el("strong", { class: "now", text: d === p[0] ? " Aujourd’hui" : " Prochaine étape" }) : null));
+      }))
+    )));
+
+    app.append(el("h2", { id: "exos", class: "exos-t", tabindex: "-1", text: "Exercices" }));
+    var tiles = el("div", { class: "tiles" });
+    THEMES.forEach(function (t, i) {
+      var rec = store.th[t.id];
+      var chip = rec
+        ? el("span", { class: "chip" + (rec.best === rec.total ? " ok" : "") }, "Meilleur score " + rec.best + " / " + rec.total)
+        : el("span", { class: "chip" }, "Pas encore commencé");
+      tiles.append(el("article", { class: "tile" + (t.final ? " final" : "") + (t.bonus ? " bonus" : "") },
+        el("div", { class: "tilehead" }, el("span", { class: "num", text: t.label }), scored(i) ? starNode(stars(i)) : el("span", { class: "chip warn", text: "Hors évaluation" })),
+        el("h2", { text: t.titre }),
+        el("p", { text: t.resume }),
+        el("div", { class: "meta" },
+          el("span", { text: t.exercices.length + " exercices" }),
+          scored(i) ? el("span", { text: acquiredCount(i) + " acquis" }) : null,
+          chip),
+        el("button", { class: "btn" + (t.bonus ? " ghost" : ""), type: "button", onclick: function () { go({ view: "rappel", theme: i, slide: 0 }); } }, rec ? "Reprendre" : "Commencer")
+      ));
+    });
+    app.append(tiles);
+
+    var armed = false;
+    var reset = el("button", { class: "linkbtn danger", type: "button", onclick: function () {
+      if (!armed) { armed = true; reset.textContent = "Confirmer l’effacement de toute ma progression"; return; }
+      store = { th: {}, m: {}, pts: 0, streakBest: 0, evalDate: store.evalDate }; saveStore(); render();
+    } }, "Effacer ma progression");
+    app.append(el("div", { class: "resetzone" }, reset));
+  }
+
+  // ---------------------------------------------------------------- rappel
+  function viewRappel() {
+    var t = THEMES[S.theme];
+    var n = t.rappel.length;
+    var s = t.rappel[S.slide];
+    var last = S.slide === n - 1;
+    var content = el("dl", { class: "recall" }, s.items.map(function (it) {
+      return el("div", null, el("dt", { text: it[0] }), el("dd", { text: it[1] }));
+    }));
+    app.append(
+      topbar(t.label, t.titre),
+      el("section", { class: "stage", "aria-labelledby": "slide-title" },
+        el("div", { class: "progress" }, el("div", { style: "width:" + ((S.slide + 1) / n * 100) + "%" })),
+        el("div", { class: "stage-body" },
+          el("div", { class: "step", text: "Rappel " + (S.slide + 1) + " sur " + n }),
+          el("h2", { id: "slide-title", tabindex: "-1", "data-focus": true, text: s.titre }),
+          s.figure ? orga(ORGAS[s.figure]) : null,
+          content,
+          el("div", { class: "actions" },
+            el("button", { class: "btn ghost", type: "button", disabled: S.slide === 0, onclick: function () { S.slide--; render(); } }, "Précédent"),
+            el("span", { class: "spacer" }),
+            last ? null : el("button", { class: "linkbtn", type: "button", onclick: function () { startTheme(S.theme); } }, "Passer aux exercices"),
+            last
+              ? el("button", { class: "btn accent", type: "button", onclick: function () { startTheme(S.theme); } }, "Commencer les exercices")
+              : el("button", { class: "btn", type: "button", onclick: function () { S.slide++; render(); } }, "Suivant")
+          )
+        )
+      )
+    );
+  }
+
+  // ---------------------------------------------------------------- séries
+  function startQueue(kind, theme, refs, mode) {
+    go({ view: "serie", kind: kind, theme: theme, queue: shuffle(refs), pos: 0, results: {}, mode: mode, streak: 0, streakMax: 0, gained: 0, acquired: 0 });
+  }
+  function startTheme(th, onlyRefs) {
+    var refs = onlyRefs || range(THEMES[th].exercices.length).map(function (i) { return [th, i]; });
+    startQueue("theme", th, refs, onlyRefs ? "errors" : "full");
+  }
+  function startJour() {
+    var pool = [];
+    THEMES.forEach(function (t, th) {
+      if (!scored(th)) return;
+      t.exercices.forEach(function (_, ex) { pool.push([th, ex]); });
+    });
+    pool = shuffle(pool);
+    pool.sort(function (a, b) {
+      var ma = mastery(a[0], a[1]), mb = mastery(b[0], b[1]);
+      var aa = ma.d.length >= ACQUIS ? 1 : 0, ab = mb.d.length >= ACQUIS ? 1 : 0;
+      if (aa !== ab) return aa - ab;
+      return ma.t - mb.t;
+    });
+    startQueue("jour", null, pool.slice(0, JOUR_N), "full");
+  }
+  function key(r) { return r[0] + "-" + r[1]; }
+
+  function optionButtons(labels, order, onPick, extraClass) {
+    var state = { selected: null, buttons: [] };
+    var boxEl = el("div", { class: "opts" + (extraClass ? " " + extraClass : ""), role: "group" });
+    order.forEach(function (oi) {
+      var b = el("button", {
+        class: "opt", type: "button", "aria-pressed": "false",
+        onclick: function () {
+          state.selected = oi;
+          state.buttons.forEach(function (x) { x.btn.setAttribute("aria-pressed", x.idx === oi ? "true" : "false"); });
+          onPick();
+        },
+      }, el("span", { class: "mark", "aria-hidden": "true" }), el("span", { text: labels[oi] }));
+      state.buttons.push({ idx: oi, btn: b });
+      boxEl.append(b);
+    });
+    state.node = boxEl;
+    state.mark = function (answer) {
+      state.buttons.forEach(function (x) {
+        x.btn.disabled = true;
+        if (x.idx === answer) x.btn.classList.add("is-ok");
+        else if (x.idx === state.selected) x.btn.classList.add("is-ko");
+      });
+      return state.selected === answer;
+    };
+    return state;
+  }
+
+  function selectRows(entries, choices, onChange) {
+    // entries = [[label, bonne valeur]]
+    var rows = entries.map(function (p) {
+      var sel = el("select", { "aria-label": p[0], onchange: onChange },
+        el("option", { value: "", text: "Choisir…" }),
+        choices.map(function (r) { return el("option", { value: r, text: r }); })
+      );
+      var row = el("div", { class: "row" }, el("span", { class: "lbl" }, el("strong", { text: p[0] })), sel);
+      return { p: p, sel: sel, row: row };
+    });
+    return {
+      node: el("div", { class: "rows" }, rows.map(function (r) { return r.row; })),
+      complete: function () { return rows.every(function (r) { return r.sel.value !== ""; }); },
+      check: function (fixLabel) {
+        var ok = true;
+        rows.forEach(function (r) {
+          r.sel.disabled = true;
+          var good = r.sel.value === r.p[1];
+          r.row.classList.add(good ? "is-ok" : "is-ko");
+          if (!good) { ok = false; r.row.append(el("div", { class: "fix", text: fixLabel + r.p[1] })); }
+        });
+        return ok;
+      },
+    };
+  }
+
+  function widget(ex, onChange) {
+    var w;
+    if (ex.type === "qcm") {
+      var q = optionButtons(ex.options, shuffle(range(ex.options.length)), onChange);
+      w = { node: q.node, complete: function () { return q.selected !== null; }, check: function () { return q.mark(ex.answer); } };
+    } else if (ex.type === "vf") {
+      var v = optionButtons(["Vrai", "Faux"], [0, 1], onChange, "vf");
+      w = { node: v.node, complete: function () { return v.selected !== null; }, check: function () { return v.mark(ex.answer ? 0 : 1); } };
+    } else if (ex.type === "situation") {
+      var parts = ex.parts.map(function (p) {
+        var ord = p.options.length > 2 ? shuffle(range(p.options.length)) : range(p.options.length);
+        return { p: p, g: optionButtons(p.options, ord, onChange) };
+      });
+      w = {
+        node: el("div", { class: "parts" },
+          el("p", { class: "scenario", text: ex.scenario }),
+          parts.map(function (x) { return el("div", { class: "part" }, el("p", { text: x.p.q }), x.g.node); })),
+        complete: function () { return parts.every(function (x) { return x.g.selected !== null; }); },
+        check: function () {
+          var ok = true;
+          parts.forEach(function (x) { if (!x.g.mark(x.p.answer)) ok = false; });
+          return ok;
+        },
+      };
+    } else if (ex.type === "assoc") {
+      var choices = ex.choices ? ex.choices.slice() : shuffle(unique(ex.pairs.map(function (p) { return p[1]; })));
+      var sr = selectRows(shuffle(ex.pairs), choices, onChange);
+      w = { node: sr.node, complete: sr.complete, check: function () { return sr.check("Bonne réponse, "); } };
+    } else if (ex.type === "ordre") {
+      var pos = range(ex.items.length).map(function (i) { return String(i + 1); });
+      var so = selectRows(shuffle(ex.items.map(function (it, i) { return [it, String(i + 1)]; })), pos, onChange);
+      w = {
+        node: el("div", null, el("p", { class: "hint", text: "Pour chaque étape, choisissez sa place, de 1 (la première) à " + ex.items.length + " (la dernière)." }), so.node),
+        complete: so.complete,
+        check: function () { return so.check("Bonne place, "); },
+        solution: function () { return el("ol", { class: "sol" }, ex.items.map(function (it) { return el("li", { text: it }); })); },
+      };
+    } else if (ex.type === "classer") {
+      var items = shuffle(ex.items).map(function (it) {
+        var st = { it: it, selected: null, btns: [] };
+        var seg = el("div", { class: "seg", role: "group", "aria-label": it[0] });
+        ex.categories.forEach(function (c, ci) {
+          var b = el("button", {
+            type: "button", "aria-pressed": "false",
+            onclick: function () {
+              st.selected = ci;
+              st.btns.forEach(function (x, xi) { x.setAttribute("aria-pressed", xi === ci ? "true" : "false"); });
+              onChange();
+            },
+          }, c);
+          st.btns.push(b);
+          seg.append(b);
+        });
+        st.row = el("div", { class: "row" }, el("span", { class: "lbl", text: it[0] }), seg);
+        return st;
+      });
+      w = {
+        node: el("div", { class: "rows" }, items.map(function (s) { return s.row; })),
+        complete: function () { return items.every(function (s) { return s.selected !== null; }); },
+        check: function () {
+          var ok = true;
+          items.forEach(function (s) {
+            s.btns.forEach(function (b) { b.disabled = true; });
+            var good = s.selected === s.it[1];
+            s.row.classList.add(good ? "is-ok" : "is-ko");
+            if (!good) { ok = false; s.row.append(el("div", { class: "fix", text: "Bonne réponse, " + ex.categories[s.it[1]] })); }
+          });
+          return ok;
+        },
+      };
+    } else if (ex.type === "trous") {
+      var bank = shuffle(unique(ex.answers.concat(ex.bank)));
+      var segs = ex.texte.split("{}");
+      var sels = [];
+      var p = el("p", { class: "gaps" });
+      segs.forEach(function (sg, i) {
+        p.append(document.createTextNode(sg));
+        if (i < segs.length - 1) {
+          var s = el("select", { "aria-label": "Mot manquant " + (i + 1), onchange: onChange },
+            el("option", { value: "", text: "…" }),
+            bank.map(function (b) { return el("option", { value: b, text: b }); }));
+          sels.push(s);
+          p.append(s);
+        }
+      });
+      w = {
+        node: p,
+        complete: function () { return sels.every(function (s) { return s.value !== ""; }); },
+        check: function () {
+          var ok = true;
+          sels.forEach(function (s, i) {
+            s.disabled = true;
+            var good = s.value === ex.answers[i];
+            s.classList.add(good ? "is-ok" : "is-ko");
+            if (!good) ok = false;
+          });
+          return ok;
+        },
+        solution: function () {
+          var out = el("p");
+          segs.forEach(function (sg, i) {
+            out.append(document.createTextNode(sg));
+            if (i < segs.length - 1) out.append(el("strong", { text: ex.answers[i] }));
+          });
+          return out;
+        },
+      };
+    } else if (ex.type === "libre") {
+      var ta = el("textarea", { rows: "5", "aria-label": "Votre réponse", placeholder: "Écrivez votre réponse ici, puis comparez avec la réponse attendue.", oninput: onChange });
+      w = {
+        node: ta,
+        selfEval: true,
+        complete: function () { return ta.value.trim().length >= 3; },
+        reveal: function () {
+          ta.readOnly = true;
+          return el("div", { class: "model" },
+            el("strong", { text: "Réponse attendue" }),
+            el("p", { text: ex.modele }),
+            el("p", { class: "crit-t", text: "Votre réponse contient-elle ces éléments ?" }),
+            el("ul", { class: "crit" }, ex.criteres.map(function (c) { return el("li", { text: c }); })));
+        },
+      };
+    }
+    return w;
+  }
+
+  function serieLabel() {
+    return S.kind === "jour" ? ["Révision du jour", null] : [THEMES[S.theme].label, THEMES[S.theme].titre];
+  }
+
+  function viewSerie() {
+    var len = S.queue.length;
+    var ref = S.queue[S.pos];
+    var th = ref[0], exIdx = ref[1];
+    var ex = THEMES[th].exercices[exIdx];
+
+    var fill = el("div", { style: "width:" + (S.pos / len * 100) + "%" });
+    var validate = el("button", { class: "btn", type: "button", disabled: true }, "Valider");
+    var w = widget(ex, function () { validate.disabled = !w.complete(); });
+    var fb = el("div", { "aria-live": "polite" });
+    var actions = el("div", { class: "actions" }, validate);
+    var ptsNode = el("span", { class: "pill", text: store.pts + " points" });
+    var streakNode = el("span", { class: "pill" + (S.streak >= BONUS_DES ? " hot" : ""), text: "Série de " + S.streak });
+
+    function conclude(ok) {
+      S.results[key(ref)] = ok;
+      var gain = 0, bonus = false;
+      if (ok) {
+        S.streak++;
+        gain = PTS;
+        if (S.streak >= BONUS_DES) { gain += PTS_BONUS; bonus = true; }
+        S.gained += gain;
+        store.pts += gain;
+        if (S.streak > S.streakMax) S.streakMax = S.streak;
+        if (S.streak > store.streakBest) store.streakBest = S.streak;
+      } else {
+        S.streak = 0;
+      }
+      var newly = recordAnswer(th, exIdx, ok);
+      if (newly) S.acquired++;
+      saveStore();
+      ptsNode.textContent = store.pts + " points";
+      streakNode.textContent = "Série de " + S.streak;
+      streakNode.className = "pill" + (S.streak >= BONUS_DES ? " hot" : "");
+      fill.style.width = ((S.pos + 1) / len * 100) + "%";
+
+      var m = mastery(th, exIdx);
+      var mtxt = ok
+        ? (m.d.length >= ACQUIS ? (newly ? "Question acquise." : "Question déjà acquise.") : "Réussie " + plural(m.d.length, "jour", "jours") + " sur " + ACQUIS + " pour être acquise.")
+        : (ACQUIS - m.d.length > 1 ? "Encore " + (ACQUIS - m.d.length) + " réussites, à des jours différents, pour acquérir cette question." : "Encore 1 réussite, un autre jour, pour acquérir cette question.");
+      var boxEl = el("div", { class: "feedback " + (ok ? "ok" : "ko"), tabindex: "-1" },
+        el("strong", { text: ok ? "Bonne réponse" : "À revoir" }),
+        ok ? el("span", { class: "gain", text: "+" + gain + " points" + (bonus ? ", bonus de série" : "") }) : null,
+        !ok && w.solution ? w.solution() : null,
+        el("p", { text: ex.expl }),
+        el("p", { class: "mnote", text: mtxt })
+      );
+      fb.append(boxEl);
+      var lastQ = S.pos === len - 1;
+      actions.textContent = "";
+      var next = el("button", {
+        class: "btn " + (lastQ ? "accent" : ""), type: "button",
+        onclick: function () { if (lastQ) finish(); else { S.pos++; render(); } },
+      }, lastQ ? "Voir le résultat" : "Question suivante");
+      actions.append(next);
+      next.focus({ preventScroll: true });
+      boxEl.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    }
+
+    validate.addEventListener("click", function () {
+      if (!w.complete()) return;
+      if (w.selfEval) {
+        var model = w.reveal();
+        fb.append(model);
+        actions.textContent = "";
+        actions.append(
+          el("span", { class: "selfq", text: "Votre réponse est-elle juste ?" }),
+          el("button", { class: "btn", type: "button", onclick: function () { model.classList.add("done"); conclude(true); } }, "Oui, j’ai réussi"),
+          el("button", { class: "btn ghost", type: "button", onclick: function () { model.classList.add("done"); conclude(false); } }, "Non, à revoir")
+        );
+        model.scrollIntoView({ block: "nearest", behavior: "smooth" });
+        return;
+      }
+      conclude(w.check());
+    });
+
+    var lab = serieLabel();
+    app.append(
+      topbar(lab[0], lab[1], S.kind === "theme" ? el("button", { class: "linkbtn", type: "button", onclick: function () { go({ view: "rappel", theme: S.theme, slide: 0 }); } }, "Revoir le rappel") : null),
+      el("section", { class: "stage", "aria-labelledby": "q-title" },
+        el("div", { class: "progress" }, fill),
+        el("div", { class: "stage-body" },
+          el("div", { class: "qhead" },
+            el("div", { class: "step" },
+              (S.mode === "errors" ? "Reprise des erreurs · " : "") + "Question " + (S.pos + 1) + " sur " + len,
+              "  ", el("span", { class: "type", text: TYPE_LABEL[ex.type] })),
+            el("div", { class: "pills" }, ptsNode, streakNode)
+          ),
+          S.kind === "jour" ? el("div", { class: "from", text: THEMES[th].label + " · " + THEMES[th].titre }) : null,
+          el("h3", { id: "q-title", tabindex: "-1", "data-focus": true, text: ex.type === "vf" ? "« " + ex.q + " »" : ex.q }),
+          ex.contexte ? el("p", { class: "scenario", text: ex.contexte }) : null,
+          ex.figure ? orga(ORGAS[ex.figure]) : null,
+          w.node,
+          fb,
+          actions
+        )
+      )
+    );
+  }
+
+  function finish() {
+    var ok = 0;
+    S.queue.forEach(function (r) { if (S.results[key(r)]) ok++; });
+    var misses = S.queue.filter(function (r) { return !S.results[key(r)]; });
+    var hadBadge = badgeReady();
+    var starsBefore = S.kind === "theme" ? stars(S.theme) : 0;
+    if (S.kind === "theme" && S.mode === "full") {
+      var t = THEMES[S.theme], prev = store.th[t.id];
+      store.th[t.id] = { best: Math.max(prev ? prev.best : 0, ok), total: S.queue.length, last: ok };
+    }
+    if (S.kind === "jour") store.lastJour = today();
+    saveStore();
+    go({
+      view: "resultat", kind: S.kind, theme: S.theme, ok: ok, total: S.queue.length, misses: misses, mode: S.mode,
+      gained: S.gained, streakMax: S.streakMax, acquired: S.acquired,
+      newBadge: !hadBadge && badgeReady(), starsBefore: starsBefore,
+    });
+  }
+
+  // ---------------------------------------------------------------- résultat
+  function viewResultat() {
+    var ratio = S.ok / S.total;
+    var msg = S.ok === S.total ? "Série réussie sans erreur."
+      : ratio >= 0.7 ? "Bonne série. Reprenez les questions manquées pour consolider."
+      : "Relisez le rappel, puis refaites la série.";
+    var lab = serieLabel();
+    var kind = S.kind, th = S.theme, misses = S.misses;
+    var nextTheme = kind === "theme" && th < THEMES.length - 1 ? th + 1 : null;
+    var st = kind === "theme" && scored(th) ? stars(th) : null;
+
+    app.append(
+      topbar(lab[0], lab[1]),
+      el("section", { class: "stage", "aria-labelledby": "r-title" },
+        el("div", { class: "progress" }, el("div", { style: "width:100%" })),
+        el("div", { class: "stage-body" },
+          el("div", { class: "step", text: S.mode === "errors" ? "Résultat de la reprise" : "Résultat de la série" }),
+          el("h2", { id: "r-title", tabindex: "-1", "data-focus": true, text: lab[1] || lab[0] }),
+          el("div", { class: "score", text: S.ok + " / " + S.total }),
+          el("p", { style: "margin:0", text: msg }),
+          kind === "theme" && S.mode === "full" ? SuiviEC.bouton({ ex: "afp-fonctions-organisation-" + THEMES[th].id, titre: "Révisions Fonctions et organisation · " + THEMES[th].titre, score: S.ok, sur: S.total }) : SuiviEC.aide("Pour envoyer votre résultat à votre enseignant, faites une série ou un thème complet. Le bouton n’apparaît pas en révision du jour ni quand vous refaites vos erreurs."),
+          el("div", { class: "stats small" },
+            stat("+" + S.gained, "points gagnés"),
+            stat(S.streakMax, "meilleure série"),
+            stat(S.acquired, S.acquired > 1 ? "nouvelles questions acquises" : "nouvelle question acquise")),
+          st !== null ? el("div", { class: "starline" }, starNode(st), el("span", { text: st > S.starsBefore ? "Nouvelle étoile pour ce thème." : "Étoiles de ce thème." })) : null,
+          st !== null && st < 3 ? el("p", { class: "muted", text: "Une étoile à 80 %, une pour une série sans faute, une quand toutes les questions du thème sont acquises." }) : null,
+          S.newBadge ? el("div", { class: "badge won" }, el("span", { class: "medal", "aria-hidden": "true", text: "★" }),
+            el("div", null, el("strong", { text: "Badge obtenu, prêt·e pour l’évaluation" }), el("p", { text: "Vous avez atteint l’objectif. Gardez le rythme avec la révision du jour." }))) : null,
+          misses.length ? el("div", null,
+            el("h3", { style: "margin:0 0 6px", text: "Questions à revoir" }),
+            el("ol", { class: "misses" }, misses.map(function (r) { return el("li", { text: THEMES[r[0]].exercices[r[1]].q }); }))
+          ) : null,
+          el("div", { class: "actions" },
+            misses.length ? el("button", { class: "btn accent", type: "button", onclick: function () { startQueue(kind, th, misses, "errors"); } }, "Refaire mes erreurs (" + misses.length + ")") : null,
+            kind === "theme"
+              ? el("button", { class: "btn", type: "button", onclick: function () { startTheme(th); } }, "Refaire toute la série")
+              : el("button", { class: "btn", type: "button", onclick: startJour }, "Nouvelle révision du jour"),
+            kind === "theme" ? el("button", { class: "btn ghost", type: "button", onclick: function () { go({ view: "rappel", theme: th, slide: 0 }); } }, "Revoir le rappel") : null,
+            nextTheme !== null ? el("button", { class: "btn ghost", type: "button", onclick: function () { go({ view: "rappel", theme: nextTheme, slide: 0 }); } }, THEMES[nextTheme].final ? "Série finale" : THEMES[nextTheme].bonus ? "Pour aller plus loin" : "Thème suivant") : null
+          )
+        )
+      )
+    );
+  }
+
+  render();
+})();
+
+</script>
+
+</body></html>

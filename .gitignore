@@ -1,0 +1,5 @@
+sources/artefacts/
+__pycache__/
+*.pyc
+rapports/captures/
+node_modules/

@@ -1,0 +1,655 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Ticket de sortie Environnement proche</title>
+<script id="suivi-ec">
+// ---------------------------------------------------------------- suivi des exercices (Espace cours)
+// Bouton « Envoyer mon résultat à l'enseignant » : ouvre le Google Form de l'enseignant (compte eduge), déjà rempli.
+// Rien n'est envoyé sans ce clic, puis le clic sur « Envoyer » dans le formulaire.
+(function(){
+  var FORM = {"url":"https://docs.google.com/forms/d/e/1FAIpQLSfslOOOdaTYM58H3aXUpuOAjlAvKFBimegRlKyQglnJKoMLvQ/viewform","champs":{"ex":"entry.1931998358","titre":"entry.1982676462","cours":"entry.1709187195","classe":"entry.1860396507","score":"entry.56671771","sur":"entry.641575250","points":"entry.1004497509","c":"entry.1943095132"}};
+  var COURS = "CG3, l'environnement proche", CLASSE = "Préqualifiant (DC)";
+  function controle(ex, score, sur){ var s=String(ex)+"|"+score+"|"+sur+"|espace-cours-suivi-2026", x=0x811c9dc5; for(var i=0;i<s.length;i++){ x^=s.charCodeAt(i); x=Math.imul(x,0x01000193)>>>0; } return (x>>>0).toString(36); }
+  function enc(v){ return encodeURIComponent(String(v)).replace(/[!'()*]/g,function(c){ return "%"+c.charCodeAt(0).toString(16).toUpperCase(); }); }
+  function slug(t){ return String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40); }
+  function style(){
+    if(document.getElementById("suivi-ec-style")) return;
+    var s=document.createElement("style"); s.id="suivi-ec-style";
+    s.textContent=".suivi-ec{margin:16px 0 6px;display:grid;justify-items:center;gap:6px;text-align:center}"+
+      ".suivi-ec a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border-radius:12px;background:#E8601C;color:#fff;font:700 17px/1.2 Arial,Helvetica,sans-serif;text-decoration:none;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18);-webkit-tap-highlight-color:transparent;touch-action:manipulation}"+
+      "@media (hover:hover){.suivi-ec a:hover{background:#C4501A}}.suivi-ec a:focus-visible{outline:3px solid #1F4E78;outline-offset:3px}"+
+      ".suivi-ec p{margin:0;max-width:56ch;font-size:13px;line-height:1.45;opacity:.85}";
+    (document.head||document.documentElement).appendChild(s);
+  }
+  window.SuiviEC = {
+    slug: slug,
+    // o = { ex, titre, score, sur, points?, tu? } ; renvoie un élément à placer sous le résultat
+    bouton: function(o){
+      style();
+      var v={ ex:o.ex, titre:o.titre, cours:COURS, classe:CLASSE, score:o.score, sur:o.sur, points:o.points==null?"":o.points, c:controle(o.ex,o.score,o.sur) };
+      var q=["usp=pp_url"].concat(Object.keys(FORM.champs).map(function(k){ return FORM.champs[k]+"="+enc(v[k]); })).join("&");
+      var d=document.createElement("div"); d.className="suivi-ec";
+      var a=document.createElement("a"); a.href=FORM.url+"?"+q; a.target="_blank"; a.rel="noopener"; a.id="envoyer-resultat";
+      a.textContent="Envoyer mon résultat à l’enseignant";
+      var p=document.createElement("p");
+      p.textContent= o.tu
+        ? "Un formulaire s’ouvre, déjà rempli. Connecte-toi avec ton adresse eduge (pas ton adresse personnelle), coche « Enregistrer mon adresse e-mail », puis appuie sur « Envoyer »."
+        : "Un formulaire s’ouvre, déjà rempli. Connectez-vous avec votre adresse eduge (pas votre adresse personnelle), cochez « Enregistrer mon adresse e-mail », puis appuyez sur « Envoyer ».";
+      d.appendChild(a); d.appendChild(p); return d;
+    }
+  };
+})();
+</script>
+<style>
+:root {
+  --bg: #F3F6FA; --surface: #FFFFFF; --ink: #14263B; --muted: #526579; --line: #CFDDEA;
+  --heading: #1F4E78; --primary: #1F4E78; --primary-ink: #FFFFFF; --soft: #D6E4F0;
+  --accent: #E8601C; --ok: #1D7447; --ok-soft: #E3F2E9; --ko: #B3261E; --ko-soft: #FBE8E6;
+  --warn: #9A5B00; --warn-soft: #FFF1D6; --track: #D6E4F0;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0D1824; --surface: #152538; --ink: #E6EDF5; --muted: #9DB0C4; --line: #2A4059;
+    --heading: #9CC3E8; --primary: #3A77AD; --primary-ink: #FFFFFF; --soft: #1B3149;
+    --accent: #F0793C; --ok: #5CC18C; --ok-soft: #16362A; --ko: #F07A72; --ko-soft: #3B1D1D;
+    --warn: #F2B55C; --warn-soft: #3A2C12; --track: #24405C;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0D1824; --surface: #152538; --ink: #E6EDF5; --muted: #9DB0C4; --line: #2A4059;
+  --heading: #9CC3E8; --primary: #3A77AD; --primary-ink: #FFFFFF; --soft: #1B3149;
+  --accent: #F0793C; --ok: #5CC18C; --ok-soft: #16362A; --ko: #F07A72; --ko-soft: #3B1D1D;
+  --warn: #F2B55C; --warn-soft: #3A2C12; --track: #24405C;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 1.5; }
+.wrap { max-width: 800px; margin: 0 auto; padding-inline: 16px; padding-block: 28px 40px; }
+.site-head { display: grid; gap: 4px; margin-bottom: 24px; }
+.kicker { font-size: 12px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.site-head h1 { margin: 0; font-size: 1.9rem; line-height: 1.15; color: var(--heading); text-wrap: balance; }
+.site-head .sub { margin: 0; color: var(--muted); }
+.rule { height: 3px; width: 56px; background: var(--accent); border-radius: 2px; margin-top: 10px; }
+.intro { margin: 0 0 18px; max-width: 62ch; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.tile { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 8px; }
+.tile .num { font-size: 12px; font-weight: bold; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+.tile h2 { margin: 0; font-size: 1.15rem; color: var(--heading); text-wrap: balance; }
+.tile p { margin: 0; color: var(--muted); font-size: .94rem; }
+.tile .meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: auto; padding-top: 8px; font-size: .88rem; color: var(--muted); }
+.tile .actions { margin-top: 6px; }
+.chip { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: .8rem; font-weight: bold; background: var(--soft); color: var(--heading); font-variant-numeric: tabular-nums; }
+.chip.ok { background: var(--ok-soft); color: var(--ok); }
+.chip.ko { background: var(--ko-soft); color: var(--ko); }
+.chip.warn { background: var(--warn-soft); color: var(--warn); }
+.btn { font: inherit; font-weight: bold; font-size: .95rem; border-radius: 8px; padding: 10px 18px; cursor: pointer; border: 2px solid var(--primary); background: var(--primary); color: var(--primary-ink); }
+.btn:hover { filter: brightness(1.08); }
+.btn.ghost { background: transparent; color: var(--heading); border-color: var(--line); }
+.btn.ghost:hover { border-color: var(--heading); filter: none; }
+.btn.accent { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn:disabled { opacity: .45; cursor: not-allowed; filter: none; }
+.linkbtn { font: inherit; font-size: .92rem; background: none; border: 0; padding: 4px 0; color: var(--heading); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+[tabindex="-1"]:focus { outline: none; }
+.topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-bottom: 12px; }
+.crumb { font-size: .9rem; color: var(--muted); }
+.crumb strong { color: var(--heading); }
+.stage { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.progress { height: 5px; background: var(--track); }
+.progress > div { height: 100%; width: 0; background: var(--accent); transition: width .25s ease; }
+.stage-body { padding: 22px 20px 20px; display: grid; gap: 16px; }
+.step { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: bold; display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }
+.stage h2 { margin: 0; font-size: 1.35rem; color: var(--heading); text-wrap: balance; }
+.stage h3 { margin: 0; font-size: 1.08rem; line-height: 1.4; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.actions .spacer { flex: 1 1 auto; }
+.recall { display: grid; gap: 12px; margin: 0; }
+.recall div { display: grid; grid-template-columns: minmax(140px, 190px) 1fr; gap: 4px 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.recall div:last-child { border-bottom: 0; padding-bottom: 0; }
+.recall dt { font-weight: bold; color: var(--heading); }
+.recall dd { margin: 0; }
+@media (max-width: 560px) { .recall div { grid-template-columns: 1fr; } }
+.type { font-size: .82rem; color: var(--accent); font-weight: bold; letter-spacing: 0; text-transform: none; }
+.badge-guide { font-size: .78rem; padding: 2px 8px; border-radius: 999px; background: var(--warn-soft); color: var(--warn); letter-spacing: 0; text-transform: none; }
+.scenario { background: var(--soft); border-radius: 8px; padding: 14px 16px; margin: 0; }
+.opts { display: grid; gap: 8px; }
+.opt { font: inherit; text-align: left; width: 100%; background: var(--surface); color: var(--ink); border: 1.5px solid var(--line); border-radius: 8px; padding: 11px 14px; cursor: pointer; display: flex; gap: 10px; align-items: flex-start; }
+.opt .mark { flex: 0 0 auto; width: 20px; height: 20px; margin-top: 1px; border: 2px solid var(--line); border-radius: 50%; }
+.opt:hover:not(:disabled) { border-color: var(--heading); }
+.opt[aria-pressed="true"] { border-color: var(--primary); background: var(--soft); }
+.opt[aria-pressed="true"] .mark { border-color: var(--primary); background: var(--primary); box-shadow: inset 0 0 0 3px var(--surface); }
+.opt:disabled { cursor: default; }
+.opt.is-ok { border-color: var(--ok); background: var(--ok-soft); }
+.opt.is-ko { border-color: var(--ko); background: var(--ko-soft); }
+.vf { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.part { display: grid; gap: 8px; }
+.part > p { margin: 0; font-weight: bold; }
+.rows { display: grid; gap: 10px; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; }
+.row .lbl { flex: 1 1 200px; }
+.row.is-ok { border-color: var(--ok); background: var(--ok-soft); }
+.row.is-ko { border-color: var(--ko); background: var(--ko-soft); }
+.seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.seg button { font: inherit; font-size: .88rem; cursor: pointer; padding: 6px 12px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); }
+.seg button[aria-pressed="true"] { border-color: var(--primary); background: var(--primary); color: var(--primary-ink); }
+.seg button:disabled { cursor: default; }
+.fix { flex: 1 1 100%; font-size: .88rem; color: var(--ko); font-weight: bold; }
+select { font: inherit; font-size: .95rem; max-width: 100%; padding: 6px 8px; border-radius: 6px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); }
+select.is-ok { border-color: var(--ok); background: var(--ok-soft); }
+select.is-ko { border-color: var(--ko); background: var(--ko-soft); }
+.gaps { line-height: 2.5; margin: 0; }
+.gaps select { margin-inline: 2px; }
+textarea, input[type="text"] { font: inherit; width: 100%; padding: 10px 12px; border-radius: 8px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); }
+textarea { min-height: 120px; resize: vertical; }
+.hintbox { border: 1.5px dashed var(--accent); border-radius: 8px; padding: 10px 14px; background: var(--surface); }
+.hintbox strong { color: var(--accent); }
+.hintbox p { margin: 0; }
+.conf { display: grid; gap: 8px; padding-top: 4px; border-top: 1px solid var(--line); }
+.conf > p { margin: 0; font-size: .92rem; color: var(--muted); }
+.feedback { border-left: 4px solid var(--ok); background: var(--ok-soft); border-radius: 6px; padding: 12px 14px; display: grid; gap: 6px; }
+.feedback.ko { border-left-color: var(--ko); background: var(--ko-soft); }
+.feedback strong { display: block; }
+.feedback.ok > strong { color: var(--ok); }
+.feedback.ko > strong { color: var(--ko); }
+.feedback p { margin: 0; }
+.feedback .why { font-style: italic; }
+.model { background: var(--soft); border-radius: 8px; padding: 12px 14px; display: grid; gap: 8px; }
+.model p { margin: 0; }
+.crit { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+.score { font-size: 2.6rem; font-weight: bold; color: var(--heading); font-variant-numeric: tabular-nums; line-height: 1; }
+.misses { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+.matrix { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.cell { border-radius: 8px; padding: 12px; border: 1px solid var(--line); display: grid; gap: 2px; }
+.cell b { font-size: 1.6rem; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.cell span { font-size: .88rem; }
+.cell.ok { background: var(--ok-soft); color: var(--ok); border-color: transparent; }
+.cell.warn { background: var(--warn-soft); color: var(--warn); border-color: transparent; }
+.cell.ko { background: var(--ko-soft); color: var(--ko); border-color: transparent; }
+.cell.soft { background: var(--soft); color: var(--heading); border-color: transparent; }
+.ticket { border: 2px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--surface); }
+.ticket .band { padding: 16px 18px; color: #fff; font-weight: bold; font-size: 1.25rem; }
+.ticket .band.ok { background: var(--ok); }
+.ticket .band.warn { background: #B06A00; }
+.ticket .band.ko { background: var(--ko); }
+.ticket .body { padding: 16px 18px; display: grid; gap: 12px; }
+.ticket dl { margin: 0; display: grid; gap: 10px; }
+.ticket dl div { display: grid; grid-template-columns: 120px 1fr; gap: 10px; align-items: start; }
+.ticket dt { color: var(--muted); font-size: .9rem; }
+.ticket dd { margin: 0; }
+@media (max-width: 480px) { .ticket dl div { grid-template-columns: 1fr; gap: 2px; } }
+.themes { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; }
+.themes .opt { align-items: center; }
+.site-foot { margin-top: 28px; font-size: .8rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 12px; }
+@media (prefers-reduced-motion: reduce) { .progress > div { transition: none; } }
+@media (max-width: 480px) {
+  .site-head h1 { font-size: 1.55rem; }
+  .stage-body { padding: 18px 14px 16px; }
+  .vf, .matrix { grid-template-columns: 1fr; }
+}
+
+</style>
+<div class="wrap">
+  <header class="site-head">
+    <div class="kicker">ECCG Aimée-Stitelmann · Classe préqualifiante, option C · Dynamiques commerciales</div>
+    <h1>Ticket de sortie</h1>
+    <p class="sub">CG3, l’environnement proche de l’entreprise</p>
+    <div class="rule"></div>
+  </header>
+  <main id="app"></main>
+  <footer class="site-foot">Ticket de sortie Environnement proche · Autocorrection, les réponses restent sur cet appareil et ne sont transmises que si tu appuies sur « Envoyer mon résultat »</footer>
+</div>
+<script>
+const TICKETS = [
+  { id: "acteurs", titre: "Parties prenantes internes et externes",
+    restitution: [
+      { type: "qcm", q: "Une partie prenante interne…",
+        options: ["fait partie de l’entreprise et y travaille", "achète régulièrement à l’entreprise", "livre l’entreprise chaque semaine", "fixe les règles que l’entreprise doit respecter"], answer: 0,
+        pourquoi: [null, "C’est un client, donc une partie prenante externe.", "C’est un fournisseur, donc une partie prenante externe.", "C’est l’État, donc une partie prenante externe."],
+        expl: "Interne veut dire à l’intérieur. La direction, les employés et les apprentis sont des parties prenantes internes." },
+      { type: "qcm", q: "Laquelle de ces parties prenantes est externe ?",
+        options: ["Un syndicat", "Un apprenti", "La direction", "Un employé"], answer: 0,
+        pourquoi: [null, "L’apprenti apprend le métier dans l’entreprise, il est interne.", "La direction dirige l’entreprise de l’intérieur.", "L’employé travaille dans l’entreprise, il est interne."],
+        expl: "Le syndicat défend les salariés, mais il ne fait pas partie de l’entreprise. Il est externe." },
+    ],
+    application: [
+      { type: "classer", q: "Pour un supermarché, interne ou externe ?", categories: ["Interne", "Externe"],
+        items: [["La caissière du supermarché", 0], ["Le client qui fait ses courses", 1], ["Le transporteur qui livre les produits", 1], ["Le gérant du supermarché", 0]],
+        expl: "La caissière et le gérant travaillent dans le supermarché. Le client et le transporteur sont en lien avec lui, mais restent à l’extérieur." },
+      { type: "situation", q: "L’auto-école",
+        scenario: "Marc dirige une auto-école. Il emploie deux moniteurs. Ses élèves paient leurs leçons. Une autre auto-école vient d’ouvrir dans la même rue.",
+        parts: [
+          { q: "Les moniteurs sont des parties prenantes…", options: ["Internes", "Externes"], answer: 0 },
+          { q: "L’autre auto-école est une partie prenante…", options: ["Interne", "Externe"], answer: 1 },
+        ],
+        expl: "Les moniteurs travaillent dans l’auto-école, ils sont internes. L’autre auto-école est un concurrent, donc externe." },
+    ] },
+  { id: "roles", titre: "Rôles et attentes des parties prenantes",
+    restitution: [
+      { type: "qcm", q: "Qu’attend l’État d’une entreprise ?",
+        options: ["Le paiement des impôts et le respect des lois", "Un salaire et de bonnes conditions", "Des commandes régulières", "Un bon produit à un prix juste"], answer: 0,
+        pourquoi: [null, "C’est l’attente d’un employé.", "C’est l’attente d’un fournisseur.", "C’est l’attente d’un client."],
+        expl: "L’État apporte des routes, des règles et la sécurité. Il attend en retour les impôts et le respect des lois." },
+      { type: "qcm", q: "Qu’apporte un fournisseur à l’entreprise ?",
+        options: ["Des matières et du matériel", "De l’argent, en achetant", "Des règles et la sécurité", "Son travail au quotidien"], answer: 0,
+        pourquoi: [null, "C’est l’apport d’un client.", "C’est l’apport de l’État.", "C’est l’apport d’un employé."],
+        expl: "Le fournisseur livre les matières et le matériel nécessaires. Il attend d’être payé à temps." },
+    ],
+    application: [
+      { type: "assoc", q: "Associe chaque partie prenante à son attente.",
+        pairs: [["Un employé", "Un salaire et de bonnes conditions"], ["Un client", "Un bon produit à un prix juste"], ["Un apprenti", "Une bonne formation"]],
+        extra: ["Le paiement des impôts"],
+        expl: "L’employé attend un salaire, le client un bon produit, l’apprenti une bonne formation. Les impôts sont l’attente de l’État." },
+      { type: "vf", q: "Les concurrents sont des parties prenantes qui mettent l’entreprise sous pression.",
+        answer: true,
+        expl: "Vrai. Ils proposent des offres semblables aux mêmes clients et poussent l’entreprise à rester attractive." },
+    ] },
+  { id: "cible", titre: "La clientèle visée",
+    restitution: [
+      { type: "qcm", q: "Lequel de ces éléments ne sert pas à décrire une cible ?",
+        options: ["Le nombre d’employés du magasin", "L’âge", "Le budget", "Le lieu"], answer: 0,
+        pourquoi: [null, "L’âge est l’un des quatre éléments de description.", "Le budget est l’un des quatre éléments de description.", "Le lieu est l’un des quatre éléments de description."],
+        expl: "On décrit le client, pas le magasin. Les quatre éléments sont l’âge, le budget, le mode de vie et le lieu." },
+      { type: "vf", q: "« Tout le monde » n’est jamais une cible.",
+        answer: true,
+        expl: "Vrai. Viser tout le monde empêche de fixer un prix, des horaires ou un lieu de publicité adaptés." },
+    ],
+    application: [
+      { type: "classer", q: "Description concrète ou trop vague ?", categories: ["Concrète", "Trop vague"],
+        items: [["Des retraités qui habitent le quartier", 0], ["Des gens bien", 1], ["Des familles au budget serré", 0], ["N’importe qui", 1]],
+        expl: "L’âge, le lieu et le budget se vérifient. Des gens bien ou n’importe qui ne permettent pas de reconnaître le client." },
+      { type: "situation", q: "Le magasin de vélos électriques",
+        scenario: "Un magasin de vélos électriques haut de gamme ouvre près de la gare. Ses vélos coûtent plus de 3000 francs.",
+        parts: [
+          { q: "Quel budget vise-t-il ?", options: ["Un budget confortable", "Un petit budget"], answer: 0 },
+          { q: "Quel mode de vie vise-t-il ?", options: ["Des pendulaires qui se déplacent chaque jour", "Des personnes qui ne se déplacent presque jamais"], answer: 0 },
+        ],
+        expl: "Le prix élevé vise un budget confortable. L’emplacement près de la gare vise des personnes qui font chaque jour le trajet vers leur travail." },
+    ] },
+  { id: "attentes", titre: "Attentes et comparaison de clients",
+    restitution: [
+      { type: "qcm", q: "L’attente, c’est…",
+        options: ["la façon dont le client veut que son besoin soit satisfait", "ce qui manque au client", "le prix payé par le client", "le groupe de personnes visé par l’entreprise"], answer: 0,
+        pourquoi: [null, "Ce qui manque, c’est le besoin.", "Le prix n’est qu’une des cinq familles d’attentes.", "Le groupe visé, c’est la cible."],
+        expl: "Le besoin dit ce qui manque, l’attente dit comment le client veut le combler." },
+      { type: "trous", q: "Complète les cinq familles d’attentes.",
+        texte: "Le prix, la {}, le {}, l’accueil et le {}, la proximité et les {}.",
+        answers: ["qualité", "choix", "conseil", "horaires"], bank: ["délai"],
+        expl: "Le prix, la qualité, le choix, l’accueil et le conseil, la proximité et les horaires." },
+    ],
+    application: [
+      { type: "assoc", q: "Associe chaque phrase à la famille d’attente.",
+        pairs: [["« Je veux quelque chose qui dure longtemps. »", "La qualité"], ["« Ce magasin ouvre jusqu’à 22 heures, c’est pratique. »", "La proximité et les horaires"], ["« J’aimerais voir plusieurs modèles. »", "Le choix"]],
+        extra: ["Le prix"],
+        expl: "Durer renvoie à la qualité, l’heure d’ouverture aux horaires, plusieurs modèles au choix." },
+      { type: "qcm", q: "Un magasin d’informatique sert des débutants et des passionnés. Les débutants demandent qu’on les aide à choisir. Que doit-il prévoir pour eux ?",
+        options: ["Du conseil en magasin", "Un rayon réservé aux produits les plus chers", "Des horaires réduits", "Moins d’explications sur les produits"], answer: 0,
+        pourquoi: [null, "Les débutants ne demandent pas des produits plus chers, ils demandent de l’aide.", "Réduire les horaires ne répond pas à leur attente.", "C’est l’inverse de ce qu’ils attendent."],
+        expl: "Les débutants attendent l’accueil et le conseil. Le magasin doit y répondre, sans oublier les passionnés qui attendent autre chose." },
+    ] },
+  { id: "fournisseur", titre: "Le fournisseur et la dépendance",
+    restitution: [
+      { type: "qcm", q: "Le fournisseur se situe…",
+        options: ["en amont de l’entreprise", "en aval de l’entreprise", "à l’intérieur de l’entreprise", "après le client dans la chaîne"], answer: 0,
+        pourquoi: [null, "En aval, c’est la place du client.", "Le fournisseur est une partie prenante externe.", "Le client est au bout de la chaîne, le fournisseur au début."],
+        expl: "Le fournisseur est en amont, avant l’entreprise. Le client est en aval, après elle." },
+      { type: "vf", q: "Un fournisseur est une partie prenante interne.",
+        answer: false,
+        expl: "Faux. Le fournisseur est une autre entreprise, c’est une partie prenante externe." },
+    ],
+    application: [
+      { type: "qcm", q: "Un magasin de meubles n’a qu’un seul fournisseur de canapés, qui ferme pendant deux mois. Qu’aurait-il pu prévoir ?",
+        options: ["Travailler avec deux fournisseurs ou garder un stock de sécurité", "Baisser le prix de ses canapés", "Engager un vendeur de plus", "Changer de clientèle visée"], answer: 0,
+        pourquoi: [null, "Baisser les prix ne fait pas arriver les canapés.", "Un vendeur de plus n’a rien à vendre sans livraison.", "Changer de cible ne règle pas le manque de marchandise."],
+        expl: "Plusieurs fournisseurs et un stock de sécurité réduisent la dépendance envers un seul fournisseur." },
+      { type: "situation", q: "Le torréfacteur",
+        scenario: "Un torréfacteur genevois achète du café vert à un producteur, le torréfie, puis le vend à un bar.",
+        parts: [
+          { q: "Pour le torréfacteur, le producteur est…", options: ["Un fournisseur", "Un client"], answer: 0 },
+          { q: "Pour le torréfacteur, le bar est…", options: ["Un fournisseur", "Un client"], answer: 1 },
+        ],
+        expl: "Le torréfacteur est au milieu de la chaîne. Il est client du producteur et fournisseur du bar." },
+    ] },
+  { id: "criteres", titre: "Choisir un fournisseur",
+    restitution: [
+      { type: "qcm", q: "Un critère de sélection, c’est…",
+        options: ["un point précis que l’on examine pour comparer des fournisseurs", "le fournisseur que l’on a finalement choisi", "le prix affiché dans le catalogue", "une attente du client final"], answer: 0,
+        pourquoi: [null, "Le fournisseur choisi est le résultat de la comparaison, pas un critère.", "Le prix est un critère, mais le prix affiché seul ne suffit pas.", "Les attentes concernent les clients. Les critères servent à choisir un fournisseur."],
+        expl: "Le prix, la qualité et le délai sont les trois critères de base." },
+      { type: "vf", q: "C’est le coût total, livraison comprise, qui se compare entre deux fournisseurs.",
+        answer: true,
+        expl: "Vrai. Le prix affiché oublie la livraison et les autres frais." },
+    ],
+    application: [
+      { type: "qcm", q: "Une école commande 50 classeurs à 3 francs pièce, plus 20 francs de livraison. Quel est le coût total ?",
+        options: ["170 francs", "150 francs", "73 francs", "130 francs"], answer: 0,
+        pourquoi: [null, "150 francs est le prix des classeurs seuls. La livraison manque.", "73 francs additionne la quantité, le prix et la livraison au lieu de multiplier.", "130 francs soustrait la livraison au lieu de l’ajouter."],
+        expl: "50 × 3 = 150 francs, plus 20 francs de livraison, soit 170 francs." },
+      { type: "situation", q: "Deux imprimeurs",
+        scenario: "Un club commande 100 affiches. L’imprimeur A demande 2 francs par affiche, plus 30 francs de livraison. L’imprimeur B demande 1.50 franc par affiche, plus 60 francs de livraison.",
+        parts: [
+          { q: "Quel est le coût total de l’imprimeur A ?", options: ["230 francs", "200 francs", "32 francs"], answer: 0 },
+          { q: "Lequel est le moins cher au total ?", options: ["L’imprimeur A", "L’imprimeur B"], answer: 1 },
+        ],
+        expl: "A coûte 100 × 2 = 200 francs, plus 30 francs, soit 230 francs. B coûte 100 × 1.50 = 150 francs, plus 60 francs, soit 210 francs. B est moins cher au total." },
+    ] },
+];
+if (typeof module !== "undefined") module.exports = { TICKETS };
+
+</script>
+<script>
+function el(tag, attrs) {
+  var n = document.createElement(tag);
+  if (attrs) {
+    Object.keys(attrs).forEach(function (k) {
+      var v = attrs[k];
+      if (v === null || v === undefined || v === false) return;
+      if (k === "class") n.className = v;
+      else if (k === "text") n.textContent = v;
+      else if (k.indexOf("on") === 0) n.addEventListener(k.slice(2), v);
+      else n.setAttribute(k, v === true ? "" : v);
+    });
+  }
+  for (var i = 2; i < arguments.length; i++) {
+    var c = arguments[i];
+    if (c === null || c === undefined || c === false) continue;
+    if (Array.isArray(c)) c.forEach(function (x) { if (x) n.append(x.nodeType ? x : document.createTextNode(x)); });
+    else n.append(c.nodeType ? c : document.createTextNode(c));
+  }
+  return n;
+}
+function shuffle(a) {
+  var b = a.slice();
+  for (var i = b.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = b[i]; b[i] = b[j]; b[j] = t; }
+  return b;
+}
+function range(n) { var r = []; for (var i = 0; i < n; i++) r.push(i); return r; }
+function unique(a) { return a.filter(function (x, i) { return a.indexOf(x) === i; }); }
+
+var TYPE_LABEL = {
+  qcm: "Choix multiple", vf: "Vrai ou faux", assoc: "Associer", classer: "Classer",
+  trous: "Texte à trous", situation: "Situation à analyser", libre: "Réponse libre",
+};
+
+function optionButtons(labels, order, onPick, extraClass, groupLabel) {
+  var state = { selected: null, buttons: [] };
+  var box = el("div", { class: "opts" + (extraClass ? " " + extraClass : ""), role: "group", "aria-label": groupLabel || null });
+  order.forEach(function (oi) {
+    var b = el("button", {
+      class: "opt", type: "button", "aria-pressed": "false",
+      onclick: function () {
+        state.selected = oi;
+        state.buttons.forEach(function (x) { x.btn.setAttribute("aria-pressed", x.idx === oi ? "true" : "false"); });
+        onPick();
+      },
+    }, el("span", { class: "mark", "aria-hidden": "true" }), el("span", { text: labels[oi] }));
+    state.buttons.push({ idx: oi, btn: b });
+    box.append(b);
+  });
+  state.node = box;
+  state.mark = function (answer) {
+    state.buttons.forEach(function (x) {
+      x.btn.disabled = true;
+      if (x.idx === answer) x.btn.classList.add("is-ok");
+      else if (x.idx === state.selected) x.btn.classList.add("is-ko");
+    });
+    return state.selected === answer;
+  };
+  return state;
+}
+
+function widget(ex, onChange) {
+  var w;
+  if (ex.type === "qcm") {
+    var q = optionButtons(ex.options, shuffle(range(ex.options.length)), onChange, null, ex.q);
+    w = { node: q.node, complete: function () { return q.selected !== null; }, check: function () { return q.mark(ex.answer); },
+          why: function () { return ex.pourquoi && q.selected !== ex.answer ? ex.pourquoi[q.selected] : null; } };
+  } else if (ex.type === "vf") {
+    var v = optionButtons(["Vrai", "Faux"], [0, 1], onChange, "vf", "Vrai ou faux");
+    w = { node: v.node, complete: function () { return v.selected !== null; }, check: function () { return v.mark(ex.answer ? 0 : 1); } };
+  } else if (ex.type === "situation") {
+    var parts = ex.parts.map(function (p) {
+      var ord = p.options.length > 2 ? shuffle(range(p.options.length)) : range(p.options.length);
+      return { p: p, g: optionButtons(p.options, ord, onChange, null, p.q) };
+    });
+    var box = el("div", { class: "rows" },
+      el("p", { class: "scenario", text: ex.scenario }),
+      parts.map(function (x) { return el("div", { class: "part" }, el("p", { text: x.p.q }), x.g.node); })
+    );
+    w = {
+      node: box,
+      complete: function () { return parts.every(function (x) { return x.g.selected !== null; }); },
+      check: function () { var ok = true; parts.forEach(function (x) { if (!x.g.mark(x.p.answer)) ok = false; }); return ok; },
+    };
+  } else if (ex.type === "assoc") {
+    var rights = shuffle(unique(ex.pairs.map(function (p) { return p[1]; }).concat(ex.extra || [])));
+    var rows = shuffle(ex.pairs).map(function (p, i) {
+      var sel = el("select", { id: "assoc-" + i, "aria-label": p[0], onchange: onChange },
+        el("option", { value: "", text: "Choisir…" }),
+        rights.map(function (r) { return el("option", { value: r, text: r }); })
+      );
+      var row = el("div", { class: "row" }, el("span", { class: "lbl" }, el("strong", { text: p[0] })), sel);
+      return { p: p, sel: sel, row: row };
+    });
+    w = {
+      node: el("div", { class: "rows" }, rows.map(function (r) { return r.row; })),
+      complete: function () { return rows.every(function (r) { return r.sel.value !== ""; }); },
+      check: function () {
+        var ok = true;
+        rows.forEach(function (r) {
+          r.sel.disabled = true;
+          var good = r.sel.value === r.p[1];
+          r.row.classList.add(good ? "is-ok" : "is-ko");
+          if (!good) { ok = false; r.row.append(el("div", { class: "fix", text: "Bonne réponse, " + r.p[1] })); }
+        });
+        return ok;
+      },
+    };
+  } else if (ex.type === "classer") {
+    var items = shuffle(ex.items).map(function (it) {
+      var st = { it: it, selected: null, btns: [] };
+      var seg = el("div", { class: "seg", role: "group", "aria-label": it[0] });
+      ex.categories.forEach(function (c, ci) {
+        var b = el("button", {
+          type: "button", "aria-pressed": "false",
+          onclick: function () {
+            st.selected = ci;
+            st.btns.forEach(function (x, xi) { x.setAttribute("aria-pressed", xi === ci ? "true" : "false"); });
+            onChange();
+          },
+        }, c);
+        st.btns.push(b); seg.append(b);
+      });
+      st.row = el("div", { class: "row" }, el("span", { class: "lbl", text: it[0] }), seg);
+      return st;
+    });
+    w = {
+      node: el("div", { class: "rows" }, items.map(function (s) { return s.row; })),
+      complete: function () { return items.every(function (s) { return s.selected !== null; }); },
+      check: function () {
+        var ok = true;
+        items.forEach(function (s) {
+          s.btns.forEach(function (b) { b.disabled = true; });
+          var good = s.selected === s.it[1];
+          s.row.classList.add(good ? "is-ok" : "is-ko");
+          if (!good) { ok = false; s.row.append(el("div", { class: "fix", text: "Bonne réponse, " + ex.categories[s.it[1]] })); }
+        });
+        return ok;
+      },
+    };
+  } else if (ex.type === "trous") {
+    var bank = shuffle(unique(ex.answers.concat(ex.bank || [])));
+    var segs = ex.texte.split("{}");
+    var sels = [];
+    var p = el("p", { class: "gaps" });
+    segs.forEach(function (sg, i) {
+      p.append(document.createTextNode(sg));
+      if (i < segs.length - 1) {
+        var s = el("select", { id: "trou-" + i, "aria-label": "Mot manquant " + (i + 1), onchange: onChange },
+          el("option", { value: "", text: "…" }),
+          bank.map(function (b) { return el("option", { value: b, text: b }); })
+        );
+        sels.push(s); p.append(s);
+      }
+    });
+    w = {
+      node: p,
+      complete: function () { return sels.every(function (s) { return s.value !== ""; }); },
+      check: function () {
+        var ok = true;
+        sels.forEach(function (s, i) { s.disabled = true; var good = s.value === ex.answers[i]; s.classList.add(good ? "is-ok" : "is-ko"); if (!good) ok = false; });
+        return ok;
+      },
+      solution: function () {
+        var out = el("p");
+        segs.forEach(function (sg, i) { out.append(document.createTextNode(sg)); if (i < segs.length - 1) out.append(el("strong", { text: ex.answers[i] })); });
+        return out;
+      },
+    };
+  } else if (ex.type === "libre") {
+    var ta = el("textarea", { id: "libre-" + (ex.id || "x"), "aria-label": "Ta réponse", placeholder: "Écris ta réponse ici…", oninput: onChange });
+    w = { node: ta, libre: true, complete: function () { return ta.value.trim().length >= 15; }, check: function () { ta.readOnly = true; return null; } };
+  }
+  return w;
+}
+
+</script>
+<script>
+(function () {
+  "use strict";
+  var app = document.getElementById("app");
+  var PRENOM_KEY = "dc-eval1-ticket-prenom";
+  function lirePrenom() { try { return localStorage.getItem(PRENOM_KEY) || ""; } catch (e) { return ""; } }
+  function ecrirePrenom(v) { try { localStorage.setItem(PRENOM_KEY, v); } catch (e) { /* stockage indisponible */ } }
+  var GENERAL = { id: "general", titre: "Révision générale" };
+  var S = { view: "home" };
+
+  function render() {
+    app.textContent = "";
+    ({ home: viewHome, question: viewQuestion, flou: viewFlou, resultat: viewResultat })[S.view]();
+    window.scrollTo(0, 0);
+    var h = app.querySelector("[data-focus]");
+    if (h) h.focus({ preventScroll: true });
+  }
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+
+  // ------------------------------------------------------------------ accueil
+  function viewHome() {
+    var choix = null;
+    var input = el("input", { type: "text", id: "prenom", autocomplete: "given-name", value: lirePrenom(), "aria-label": "Ton prénom", placeholder: "Ton prénom" });
+    var start = el("button", { class: "btn accent", type: "button", disabled: true }, "Commencer le ticket");
+    function maj() { start.disabled = !(input.value.trim().length > 0 && choix !== null); }
+    input.addEventListener("input", maj);
+    var liste = TICKETS.concat([GENERAL]);
+    var themes = optionButtons(liste.map(function (t) { return t.titre; }), range(liste.length), function () { choix = liste[themes.selected]; maj(); }, "themes", "Thème de la séance");
+    start.addEventListener("click", function () {
+      var prenom = input.value.trim(); ecrirePrenom(prenom);
+      var q1, q2, t1, t2;
+      if (choix.id === "general") {
+        var dispo = shuffle(TICKETS); t1 = dispo[0]; t2 = dispo[1];
+      } else { t1 = choix; t2 = choix; }
+      q1 = pick(t1.restitution); q2 = pick(t2.application);
+      S = { view: "question", prenom: prenom, theme: choix.titre, qs: [
+        { ex: q1, genre: "Restitution", theme: t1.titre },
+        { ex: q2, genre: "Application", theme: t2.titre } ], pos: 0, res: [], flou: "" };
+      render();
+    });
+    maj();
+    app.append(
+      el("p", { class: "intro", tabindex: "-1", "data-focus": true },
+        "Trois minutes pour faire le point. Deux questions sur la notion du jour, puis une question sur ce qui reste flou pour toi. À la fin, montre l’écran à ton enseignant."),
+      el("section", { class: "stage", "aria-labelledby": "t-title" },
+        el("div", { class: "stage-body" },
+          el("h2", { id: "t-title", text: "Ton ticket de sortie" }),
+          el("label", { for: "prenom", style: "font-weight:bold" }, "Ton prénom"), input,
+          el("p", { style: "margin:0;font-weight:bold", text: "Le thème de la séance, annoncé par ton enseignant" }),
+          themes.node,
+          el("div", { class: "actions" }, start))));
+  }
+
+  // ------------------------------------------------------------------ questions 1 et 2
+  function viewQuestion() {
+    var item = S.qs[S.pos], ex = item.ex;
+    var validate = el("button", { class: "btn", type: "button", disabled: true }, "Valider");
+    var w = widget(ex, function () { validate.disabled = !w.complete(); });
+    var fb = el("div", { "aria-live": "polite" });
+    var actions = el("div", { class: "actions" }, validate);
+    validate.addEventListener("click", function () {
+      if (!w.complete()) return;
+      var ok = w.check(); S.res.push(ok);
+      var why = w.why ? w.why() : null;
+      var box = el("div", { class: "feedback " + (ok ? "ok" : "ko"), tabindex: "-1" },
+        el("strong", { text: ok ? "Bonne réponse" : "À revoir" }),
+        why ? el("p", { class: "why", text: why }) : null,
+        !ok && w.solution ? w.solution() : null,
+        el("p", { text: ex.expl }));
+      fb.append(box);
+      actions.textContent = "";
+      var next = el("button", { class: "btn", type: "button", onclick: function () {
+        if (S.pos === 0) { S.pos = 1; S.view = "question"; } else { S.view = "flou"; }
+        render(); } }, "Question suivante");
+      actions.append(next);
+      next.focus({ preventScroll: true });
+      box.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    });
+    app.append(
+      el("section", { class: "stage", "aria-labelledby": "q-title" },
+        el("div", { class: "progress" }, el("div", { style: "width:" + (S.pos / 3 * 100) + "%" })),
+        el("div", { class: "stage-body" },
+          el("div", { class: "step" }, "Question " + (S.pos + 1) + " sur 3 · " + item.genre, el("span", { class: "type", text: item.theme })),
+          el("h3", { id: "q-title", tabindex: "-1", "data-focus": true, text: ex.type === "vf" ? "« " + ex.q + " »" : ex.q }),
+          w.node, fb, actions)));
+  }
+
+  // ------------------------------------------------------------------ question 3
+  function viewFlou() {
+    var ta = el("textarea", { id: "flou", "aria-label": "Ce qui reste flou", placeholder: "Un mot, une notion, un exemple que tu n’as pas compris…" });
+    var clair = el("input", { type: "checkbox", id: "clair" });
+    var fin = el("button", { class: "btn accent", type: "button", disabled: true }, "Voir mon ticket");
+    function maj() { fin.disabled = !(clair.checked || ta.value.trim().length >= 3); ta.disabled = clair.checked; }
+    ta.addEventListener("input", maj); clair.addEventListener("change", maj);
+    fin.addEventListener("click", function () {
+      S.flou = clair.checked ? "Rien, tout est clair pour moi." : ta.value.trim();
+      S.date = new Date(); S.view = "resultat"; render();
+    });
+    app.append(
+      el("section", { class: "stage", "aria-labelledby": "f-title" },
+        el("div", { class: "progress" }, el("div", { style: "width:66%" })),
+        el("div", { class: "stage-body" },
+          el("div", { class: "step", text: "Question 3 sur 3 · Bilan" }),
+          el("h3", { id: "f-title", tabindex: "-1", "data-focus": true, text: "Qu’est-ce qui reste flou pour toi ?" }),
+          ta,
+          el("label", { for: "clair" }, clair, " Rien, tout est clair pour moi"),
+          el("div", { class: "actions" }, fin))));
+  }
+
+  // ------------------------------------------------------------------ ticket final
+  function viewResultat() {
+    var n = S.res.filter(Boolean).length;
+    var etat = n === 2 ? ["ok", "Objectif atteint"] : n === 1 ? ["warn", "Presque, à consolider"] : ["ko", "À reprendre avec ton enseignant"];
+    var d = S.date;
+    var quand = d.toLocaleDateString("fr-CH") + ", " + d.toLocaleTimeString("fr-CH", { hour: "2-digit", minute: "2-digit" });
+    var ligne = function (item, ok) {
+      return el("div", null, el("dt", { text: item.genre }),
+        el("dd", null, el("span", { class: "chip " + (ok ? "ok" : "ko"), text: ok ? "Juste" : "À revoir" }), " " + item.ex.q));
+    };
+    app.append(
+      el("div", { class: "ticket", tabindex: "-1", "data-focus": true },
+        el("div", { class: "band " + etat[0], text: n + " / 2 · " + etat[1] }),
+        el("div", { class: "body" },
+          el("dl", null,
+            el("div", null, el("dt", { text: "Prénom" }), el("dd", null, el("strong", { text: S.prenom }))),
+            el("div", null, el("dt", { text: "Thème" }), el("dd", { text: S.theme })),
+            el("div", null, el("dt", { text: "Date" }), el("dd", { text: quand })),
+            ligne(S.qs[0], S.res[0]), ligne(S.qs[1], S.res[1]),
+            el("div", null, el("dt", { text: "Reste flou" }), el("dd", { text: S.flou }))),
+          el("p", { style: "margin:0;color:var(--muted)", text: "Montre cet écran à ton enseignant avant de sortir." }))),
+      SuiviEC.bouton({ ex: "ticket-environnement-proche-" + SuiviEC.slug(S.theme), titre: "Ticket Environnement proche · " + S.theme, score: n, sur: 2, tu: true }),
+      el("div", { class: "actions", style: "margin-top:16px" },
+        el("button", { class: "btn ghost", type: "button", onclick: function () { S = { view: "home" }; render(); } }, "Nouveau ticket")));
+  }
+
+  render();
+})();
+
+</script>
+
+</body></html>

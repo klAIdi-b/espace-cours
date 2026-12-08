@@ -1,0 +1,291 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Révisions, communiquer dans l’entreprise</title>
+<script id="suivi-ec">
+// ---------------------------------------------------------------- suivi des exercices (Espace cours)
+// Bouton « Envoyer mon résultat à l'enseignant » : ouvre le Google Form de l'enseignant (compte eduge), déjà rempli.
+// Rien n'est envoyé sans ce clic, puis le clic sur « Envoyer » dans le formulaire.
+(function(){
+  var FORM = {"url":"https://docs.google.com/forms/d/e/1FAIpQLSfslOOOdaTYM58H3aXUpuOAjlAvKFBimegRlKyQglnJKoMLvQ/viewform","champs":{"ex":"entry.1931998358","titre":"entry.1982676462","cours":"entry.1709187195","classe":"entry.1860396507","score":"entry.56671771","sur":"entry.641575250","points":"entry.1004497509","c":"entry.1943095132"}};
+  var COURS = "C6 Marketing", CLASSE = "3e CFC";
+  function controle(ex, score, sur){ var s=String(ex)+"|"+score+"|"+sur+"|espace-cours-suivi-2026", x=0x811c9dc5; for(var i=0;i<s.length;i++){ x^=s.charCodeAt(i); x=Math.imul(x,0x01000193)>>>0; } return (x>>>0).toString(36); }
+  function enc(v){ return encodeURIComponent(String(v)).replace(/[!'()*]/g,function(c){ return "%"+c.charCodeAt(0).toString(16).toUpperCase(); }); }
+  function slug(t){ return String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40); }
+  function style(){
+    if(document.getElementById("suivi-ec-style")) return;
+    var s=document.createElement("style"); s.id="suivi-ec-style";
+    s.textContent=".suivi-ec{margin:16px 0 6px;display:grid;justify-items:center;gap:6px;text-align:center}"+
+      ".suivi-ec a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border-radius:12px;background:#E8601C;color:#fff;font:700 17px/1.2 Arial,Helvetica,sans-serif;text-decoration:none;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18);-webkit-tap-highlight-color:transparent;touch-action:manipulation}"+
+      "@media (hover:hover){.suivi-ec a:hover{background:#C4501A}}.suivi-ec a:focus-visible{outline:3px solid #1F4E78;outline-offset:3px}"+
+      ".suivi-ec p{margin:0;max-width:56ch;font-size:13px;line-height:1.45;opacity:.85}"+
+      ".suivi-ec-aide{margin:14px auto 6px;max-width:56ch;font-size:14px;line-height:1.45;text-align:center;opacity:.85}";
+    (document.head||document.documentElement).appendChild(s);
+  }
+  window.SuiviEC = {
+    slug: slug,
+    // o = { ex, titre, score, sur, points?, tu? } ; renvoie un élément à placer sous le résultat
+    bouton: function(o){
+      style();
+      var v={ ex:o.ex, titre:o.titre, cours:COURS, classe:CLASSE, score:o.score, sur:o.sur, points:o.points==null?"":o.points, c:controle(o.ex,o.score,o.sur) };
+      var q=["usp=pp_url"].concat(Object.keys(FORM.champs).map(function(k){ return FORM.champs[k]+"="+enc(v[k]); })).join("&");
+      var d=document.createElement("div"); d.className="suivi-ec";
+      var a=document.createElement("a"); a.href=FORM.url+"?"+q; a.target="_blank"; a.rel="noopener"; a.id="envoyer-resultat";
+      a.textContent="Envoyer mon résultat à l’enseignant";
+      var p=document.createElement("p");
+      p.textContent= o.tu
+        ? "Un formulaire s’ouvre, déjà rempli. Connecte-toi avec ton adresse eduge (pas ton adresse personnelle), coche « Enregistrer mon adresse e-mail », puis appuie sur « Envoyer »."
+        : "Un formulaire s’ouvre, déjà rempli. Connectez-vous avec votre adresse eduge (pas votre adresse personnelle), cochez « Enregistrer mon adresse e-mail », puis appuyez sur « Envoyer ».";
+      d.appendChild(a); d.appendChild(p); return d;
+    },
+    // phrase affichée à la place du bouton quand l'envoi n'est pas proposé
+    aide: function(texte){ style(); var p=document.createElement("p"); p.className="suivi-ec-aide"; p.textContent=texte; return p; }
+  };
+})();
+</script>
+<style>
+:root{--bg:#F3F6FA;--sf:#FFFFFF;--ink:#14263B;--mu:#526579;--li:#CFDDEA;--he:#1F4E78;--pr:#1F4E78;--pi:#FFFFFF;--so:#D6E4F0;--ac:#E8601C;--ok:#1D7447;--oks:#E3F2E9;--ko:#B3261E;--kos:#FBE8E6;color-scheme:light}
+:root[data-theme=dark]{--bg:#0D1824;--sf:#152538;--ink:#E6EDF5;--mu:#9DB0C4;--li:#2A4059;--he:#9CC3E8;--pr:#3A77AD;--pi:#FFFFFF;--so:#1B3149;--ac:#F0793C;--ok:#5CC18C;--oks:#16362A;--ko:#F07A72;--kos:#3B1D1D;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+header{background:var(--pr);color:var(--pi);padding:14px 18px;display:flex;align-items:center;gap:12px}
+header .t{flex:1;min-width:0}header h1{font-size:19px;margin:0;line-height:1.25}header .s{font-size:13px;opacity:.85}
+header button{background:transparent;border:1px solid rgba(255,255,255,.5);color:var(--pi);border-radius:8px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer}
+main{max-width:760px;margin:0 auto;padding:18px 14px 60px}
+h2{color:var(--he);font-size:21px;margin:8px 0 12px}h3{color:var(--he);font-size:17px;margin:0 0 6px}
+.card{background:var(--sf);border:1px solid var(--li);border-radius:12px;padding:16px;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.btn{display:inline-block;background:var(--pr);color:var(--pi);border:0;border-radius:10px;padding:11px 16px;font:inherit;font-weight:600;cursor:pointer;margin:4px 6px 4px 0}
+.btn.ac{background:var(--ac)}.btn.gh{background:transparent;color:var(--he);border:1px solid var(--li)}.btn:disabled{opacity:.45;cursor:default}
+.bar{height:8px;background:var(--so);border-radius:6px;overflow:hidden;margin:8px 0 4px}.bar i{display:block;height:100%;background:var(--ac)}
+.mu{color:var(--mu);font-size:14px}.tag{display:inline-block;font-size:12px;font-weight:700;color:var(--ac);text-transform:uppercase;letter-spacing:.06em}
+.opt{display:block;width:100%;text-align:left;background:var(--sf);color:var(--ink);border:2px solid var(--li);border-radius:10px;padding:12px 14px;margin:8px 0;font:inherit;cursor:pointer}
+.opt.sel{border-color:var(--pr);background:var(--so)}.opt.ok{border-color:var(--ok);background:var(--oks)}.opt.ko{border-color:var(--ko);background:var(--kos)}
+.ctx{background:var(--so);border-left:4px solid var(--pr);padding:10px 14px;border-radius:0 8px 8px 0;margin:0 0 12px}
+.q{font-size:18px;font-weight:600;margin:0 0 10px}
+.fb{margin-top:12px;padding:12px 14px;border-radius:10px}.fb.ok{background:var(--oks);border:1px solid var(--ok)}.fb.ko{background:var(--kos);border:1px solid var(--ko)}.fb.ne{background:var(--so);border:1px solid var(--li)}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--li)}.row:last-child{border-bottom:0}.row .l{flex:1 1 220px}
+.chip{border:2px solid var(--li);background:var(--sf);color:var(--ink);border-radius:20px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}.chip.sel{border-color:var(--pr);background:var(--so);font-weight:600}
+.chip.ok{border-color:var(--ok);background:var(--oks)}.chip.ko{border-color:var(--ko);background:var(--kos)}
+select{font:inherit;padding:6px 8px;border-radius:8px;border:2px solid var(--li);background:var(--sf);color:var(--ink);max-width:100%}
+select.ok{border-color:var(--ok)}select.ko{border-color:var(--ko)}
+textarea{width:100%;min-height:110px;font:inherit;padding:10px;border-radius:10px;border:2px solid var(--li);background:var(--sf);color:var(--ink)}
+.top .btn{white-space:nowrap;margin:0}.sure{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.flash{min-height:200px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:21px;font-weight:600;cursor:pointer;background:var(--sf);border:2px solid var(--li);border-radius:14px;padding:24px}
+.flash.back{background:var(--so);font-weight:400;font-size:18px}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{border:1px solid var(--li);padding:6px 8px;text-align:left}th{background:var(--pr);color:var(--pi)}
+ul{padding-left:20px;margin:6px 0}.plus{border-left:4px solid var(--ac)}
+</style></head><body>
+<header><div class="t"><h1>Révisions, communiquer dans l’entreprise</h1><div class="s">C6 Marketing · Chapitre 16 · Employé·e de commerce CFC, 3e année</div></div><button id="th" type="button">Thème</button></header>
+<main id="m"></main>
+<script>
+(function(){
+var D={"code": "C6_Ch16", "title": "Révisions, communiquer dans l’entreprise", "sub": "C6 Marketing · Chapitre 16 · Employé·e de commerce CFC, 3e année", "welcome": {"title": "Réviser le chapitre 16", "text": "Commencez par les cartes mémoire, quelques minutes par jour. Travaillez ensuite les quatre thèmes, puis la série des notions à ne pas confondre."}, "special": {"kind": "flash", "tag": "Méthode du chapitre", "title": "Cartes mémoire", "text": "Lisez la carte, dites la réponse, puis retournez-la. Une carte sue trois fois passe dans la boîte 3. Une erreur la renvoie en boîte 1.", "cards": [{"id": "f1", "f": "Les six éléments du schéma de communication", "b": "Émetteur, message, code, canal, récepteur, feedback."}, {"id": "f2", "f": "Le code", "b": "Le langage utilisé, mots, langue, images, symboles. Émetteur et récepteur doivent le partager."}, {"id": "f3", "f": "Le canal", "b": "Le moyen par lequel passe le message, oral, e-mail, affiche, réunion."}, {"id": "f4", "f": "Le feedback", "b": "La réaction du récepteur, qui montre comment il a compris le message."}, {"id": "f5", "f": "Le bruit", "b": "Tout ce qui perturbe la transmission, bruit réel, jargon, surcharge d’e-mails."}, {"id": "f6", "f": "Objectif cognitif", "b": "Faire connaître, faire savoir quelque chose de nouveau sur une offre ou une marque."}, {"id": "f7", "f": "Objectif affectif", "b": "Faire aimer, créer une émotion, soigner l’image."}, {"id": "f8", "f": "Objectif conatif", "b": "Faire agir, acheter, s’inscrire, changer un comportement."}, {"id": "f9", "f": "Objectif informatif", "b": "Transmettre une information pratique, sans chercher à convaincre."}, {"id": "f10", "f": "Partie prenante interne", "b": "Personne qui fait partie de l’entreprise, direction, collaborateurs, apprentis."}, {"id": "f11", "f": "Trois parties prenantes externes", "b": "Par exemple clients, fournisseurs, banques, État, médias, voisins."}, {"id": "f12", "f": "Six objectifs de la communication interne", "b": "Indiquer les tâches, transmettre des informations, créer une culture, favoriser la coopération, expliquer les choix, accompagner les changements."}, {"id": "f13", "f": "Les quatre formes de communication interne", "b": "Interpersonnelle formelle, interpersonnelle informelle, de groupe, de masse."}, {"id": "f14", "f": "Les cinq critères pour choisir un canal", "b": "Urgence, confidentialité, besoin d’échange, accès des destinataires, trace écrite."}, {"id": "f15", "f": "Cc ou Cci ?", "b": "Cc, informer en copie visible. Cci, masquer les adresses, par exemple pour des clients."}, {"id": "f16", "f": "Un bon objet d’e-mail", "b": "Précis et court, il dit le sujet et si possible l’action et le délai."}, {"id": "f17", "f": "Communication institutionnelle", "b": "Construit l’image de l’entreprise, ses valeurs, son rôle."}, {"id": "f18", "f": "Communication commerciale", "b": "Fait connaître et vendre un produit ou un service."}, {"id": "f19", "f": "Communication financière", "b": "Informe les investisseurs des résultats et de la situation financière."}, {"id": "f20", "f": "Communication globale", "b": "Des messages internes et externes cohérents, une même charte, l’interne informé avant l’externe."}]}, "themes": [{"id": "t1", "name": "Le schéma et les objectifs", "rappel": "<ul><li><b>Émetteur</b>, <b>message</b>, <b>code</b>, <b>canal</b>, <b>récepteur</b>, <b>feedback</b>. Le <b>bruit</b> perturbe.</li><li>Objectifs, <b>cognitif</b> (savoir), <b>affectif</b> (aimer), <b>conatif</b> (agir), <b>informatif</b> (fait pratique).</li></ul>", "qs": [{"id": "a1", "t": "qcm", "q": "Une vidéo de formation en allemand est envoyée à une équipe francophone. Quel élément pose problème ?", "opts": ["Le code", "Le canal", "Le récepteur", "Le feedback"], "a": 0, "no": {"1": "La vidéo est un canal possible. C’est la langue qui pose problème.", "2": "Le récepteur est la cible, c’est le message qui doit s’adapter à lui.", "3": "Le feedback révèle le problème, il ne le cause pas."}, "why": "La langue fait partie du code.", "src": "d"}, {"id": "a2", "t": "match", "q": "Associez chaque élément à l’exemple, dans la situation « La gérante annonce par affiche la fermeture du magasin. Une cliente pose une question à la caisse. »", "pairs": [["Émetteur", "La gérante"], ["Canal", "L’affiche"], ["Récepteur", "Les clients"], ["Feedback", "La question de la cliente"]], "why": "Le feedback est la réaction du récepteur.", "src": "d"}, {"id": "a3", "t": "cls", "q": "Quel est l’objectif principal ?", "cats": ["Cognitif", "Affectif", "Conatif", "Informatif"], "items": [["« Nouveau, notre abonnement inclut les bateaux du lac. »", 0], ["Un spot avec une musique douce et un repas en famille", 1], ["« Dernier jour pour profiter de l’offre. »", 2], ["« Fermeture exceptionnelle à 17 h le 24 décembre. »", 3]], "why": "Savoir, ressentir, agir, fait pratique.", "src": "d"}, {"id": "a4", "t": "qcm", "q": "« Rapportez vos piles usagées en magasin. » Quel objectif ?", "opts": ["Informatif", "Conatif", "Cognitif", "Affectif"], "a": 1, "no": {"0": "Le message demande une action, pas seulement un fait.", "2": "On ne fait pas découvrir une offre, on demande un geste."}, "why": "Le message cherche à changer un comportement.", "src": "d"}, {"id": "a5", "t": "vf", "q": "Le feedback est le moyen par lequel le message passe.", "a": false, "why": "Faux. C’est la définition du canal. Le feedback est la réaction du récepteur.", "src": "d"}, {"id": "a6", "t": "qcm", "q": "Une réunion se tient à côté d’une machine bruyante. Comment s’appelle cette perturbation ?", "opts": ["Le bruit", "Le code", "Le feedback", "La cible"], "a": 0, "why": "Tout ce qui perturbe la transmission est du bruit.", "src": "d"}, {"id": "a7", "t": "gap", "q": "Complétez.", "text": "Un message qui cherche à faire acheter est [0]. Un message qui crée une émotion est [1].", "gaps": [{"opts": ["conatif", "cognitif", "informatif"], "a": "conatif"}, {"opts": ["affectif", "conatif", "informatif"], "a": "affectif"}], "why": "Faire agir, faire aimer.", "src": "d"}, {"id": "a8", "t": "free", "q": "Décrivez une communication de votre entreprise formatrice ou de l’école avec les six éléments du schéma.", "model": "Exemple. Émetteur, le secrétariat. Message, la date des examens. Code, le français écrit. Canal, l’e-mail. Récepteur, les élèves de 3e année. Feedback, des questions sur les salles.", "crit": ["les six éléments", "un exemple réel", "un feedback plausible"], "src": "d"}]}, {"id": "t2", "name": "Les parties prenantes", "rappel": "<ul><li><b>Internes</b>, font partie de l’entreprise. <b>Externes</b>, n’en font pas partie.</li><li>Chaque partie prenante a des <b>attentes</b>, parfois opposées. On adapte le message à chaque <b>cible</b>.</li></ul>", "qs": [{"id": "b1", "t": "cls", "q": "Interne ou externe ?", "cats": ["Interne", "Externe"], "items": [["Une apprentie", 0], ["Le fournisseur de farine", 1], ["La responsable des ventes", 0], ["La commune", 1], ["La banque", 1], ["L’équipe de nuit", 0]], "why": "Interne veut dire « fait partie de l’entreprise ».", "src": "d"}, {"id": "b2", "t": "match", "q": "Associez chaque partie prenante à son attente principale.", "pairs": [["Clients", "Qualité et prix correct"], ["Fournisseurs", "Paiements dans les délais"], ["Voisins", "Peu de nuisances"], ["Banques", "Remboursement et intérêts"]], "why": "Chaque partie prenante a ses propres attentes.", "src": "d"}, {"id": "b3", "t": "qcm", "q": "Le transporteur livre chaque jour l’entreprise depuis vingt ans. Il est", "opts": ["externe, c’est un fournisseur", "interne, car il vient tous les jours", "interne, car il est indispensable", "ni l’un ni l’autre"], "a": 0, "no": {"1": "La fréquence ne change pas l’appartenance.", "2": "L’importance ne change pas l’appartenance."}, "why": "Il ne fait pas partie de l’entreprise.", "src": "d"}, {"id": "b4", "t": "vf", "q": "Toutes les parties prenantes ont les mêmes attentes envers l’entreprise.", "a": false, "why": "Faux. Les attentes diffèrent et peuvent s’opposer, par exemple prix bas et salaires élevés.", "src": "d"}, {"id": "b5", "t": "qcm", "q": "Les camions partent à 5 h pour livrer plus tôt. Quelles attentes s’opposent ?", "opts": ["Celles des revendeurs et celles des voisins", "Celles des clients et celles des banques", "Celles de l’État et celles des fournisseurs", "Celles des apprentis et celles des médias"], "a": 0, "why": "Les revendeurs veulent des livraisons tôt, les voisins du calme.", "src": "d"}, {"id": "b6", "t": "qcm", "q": "Qu’est-ce que la cible d’un message ?", "opts": ["Le destinataire du message", "L’objectif du message", "Le canal choisi", "L’émetteur"], "a": 0, "no": {"1": "L’objectif est ce qu’on attend du récepteur, pas le récepteur lui-même."}, "why": "La cible est le récepteur visé.", "src": "d"}, {"id": "b7", "t": "cls", "q": "Quelle est la cible principale ?", "cats": ["Collaborateurs", "Clients", "Investisseurs"], "items": [["Le planning des vacances d’été", 0], ["Une offre de lancement", 1], ["Les résultats semestriels", 2], ["La fête du personnel", 0]], "why": "Le contenu du message indique la cible.", "src": "d"}, {"id": "b8", "t": "free", "q": "Une salle de fitness veut ouvrir 24 heures sur 24. Nommez deux parties prenantes aux attentes opposées et proposez une mesure de communication.", "model": "Les voisins attendent le calme la nuit, la direction veut plus de membres. Mesure, une lettre aux habitants avant l’ouverture avec un numéro de contact.", "crit": ["deux parties prenantes", "deux attentes opposées", "une mesure concrète"], "src": "d"}]}, {"id": "t3", "name": "La communication interne et ses canaux", "rappel": "<ul><li>Objectifs, tâches, informations, culture, coopération, choix de la direction, changements.</li><li>Formes, <b>interpersonnelle formelle</b> ou <b>informelle</b>, <b>de groupe</b>, <b>de masse</b>.</li><li>Critères, <b>urgence</b>, <b>confidentialité</b>, <b>échange</b>, <b>accès</b>, <b>trace écrite</b>.</li></ul>", "qs": [{"id": "c1", "t": "cls", "q": "Quelle forme de communication interne ?", "cats": ["Formelle", "Informelle", "De groupe", "De masse"], "items": [["L’entretien annuel", 0], ["Une discussion à la pause", 1], ["La réunion du lundi", 2], ["Le journal interne", 3]], "why": "Deux personnes de façon prévue ou spontanée, une équipe, tout le personnel.", "src": "d"}, {"id": "c2", "t": "qcm", "q": "Des employés de nuit sans ordinateur doivent connaître une consigne de sécurité. Quel canal ?", "opts": ["Affichage et feuille remise", "Intranet", "Newsletter électronique", "Messagerie d’équipe sur ordinateur"], "a": 0, "no": {"1": "Ils n’ont pas accès à l’intranet.", "2": "Ils n’ont pas d’adresse e-mail."}, "why": "Le critère d’accès est décisif.", "src": "d"}, {"id": "c3", "t": "qcm", "q": "Un collaborateur n’obtient pas la promotion demandée. Quel canal ?", "opts": ["Un entretien individuel", "Un e-mail à toute l’équipe", "Une affiche", "Le journal interne"], "a": 0, "why": "L’information est confidentielle et il doit pouvoir réagir.", "src": "d"}, {"id": "c4", "t": "match", "q": "Associez chaque canal à son principal inconvénient.", "pairs": [["Affichage", "Pas toujours lu"], ["Réunion", "Prend du temps"], ["Intranet", "Seulement pour qui y a accès"], ["Journal interne", "Trop lent pour l’urgence"]], "why": "Chaque canal a ses limites.", "src": "d"}, {"id": "c5", "t": "vf", "q": "La communication interne devient plus importante quand l’entreprise grandit.", "a": true, "why": "Vrai. L’information circule moins naturellement et il y a plus de services à coordonner.", "src": "d"}, {"id": "c6", "t": "qcm", "q": "Le directeur explique les raisons d’un déménagement à tout le personnel. Quel objectif principal ?", "opts": ["Expliquer les choix de la direction", "Indiquer les tâches", "Créer une culture d’entreprise", "Faire acheter"], "a": 0, "why": "Il justifie une décision et accompagne le changement.", "src": "d"}, {"id": "c7", "t": "qcm", "q": "Le terminal de paiement tombe en panne pendant l’ouverture. Quel critère compte le plus ?", "opts": ["L’urgence", "La trace écrite", "La confidentialité", "La culture d’entreprise"], "a": 0, "why": "Les vendeurs doivent être informés tout de suite.", "src": "d"}, {"id": "c8", "t": "free", "q": "Une réorganisation inquiète un service. Proposez un canal principal et un canal complémentaire, avec un critère pour chacun.", "model": "Canal principal, une réunion, pour permettre les questions (échange). Complément, un document sur l’intranet, pour relire les détails (trace écrite).", "crit": ["deux canaux", "un critère pour chacun", "cohérence avec la situation"], "src": "d"}]}, {"id": "t4", "name": "E-mail et communication externe", "rappel": "<ul><li>E-mail, <b>objet précis</b>, destinataires <b>À, Cc, Cci</b>, contexte, <b>demande avec délai</b>, signature, relecture.</li><li>Externe, <b>institutionnelle</b>, <b>commerciale</b>, <b>financière</b>. <b>Communication globale</b>, cohérence et interne d’abord.</li></ul>", "qs": [{"id": "d1", "t": "qcm", "q": "Vous invitez 60 clients qui ne se connaissent pas. Où mettez-vous leurs adresses ?", "opts": ["Dans Cc", "Dans À", "Dans Cci", "Dans l’objet"], "a": 2, "no": {"0": "Cc rend les adresses visibles à tous.", "1": "À rend aussi les adresses visibles."}, "why": "Cci masque les adresses, qui sont des données personnelles.", "src": "d"}, {"id": "d2", "t": "qcm", "q": "Quel objet d’e-mail est le meilleur ?", "opts": ["Info", "URGENT", "Places de parc au nouveau site, votre choix avant le 20", "Question"], "a": 2, "why": "Il dit le sujet, l’action et le délai.", "src": "d"}, {"id": "d3", "t": "cls", "q": "Quel type de communication externe ?", "cats": ["Institutionnelle", "Commerciale", "Financière"], "items": [["Un rapport de durabilité", 0], ["Un rabais de lancement", 1], ["La convocation à l’assemblée générale", 2], ["Le sponsoring d’un festival", 0], ["Les résultats semestriels", 2]], "why": "Image, vente, investisseurs.", "src": "d"}, {"id": "d4", "t": "vf", "q": "On peut indiquer dans un e-mail d’équipe qu’un collègue est absent pour raison médicale.", "a": false, "why": "Faux. C’est une donnée de santé, elle reste confidentielle.", "src": "d"}, {"id": "d5", "t": "gap", "q": "Complétez l’ordre de l’e-mail.", "text": "Après la formule d’appel viennent le [0], puis la [1], puis la formule de politesse et la [2].", "gaps": [{"opts": ["contexte", "signature"], "a": "contexte"}, {"opts": ["demande avec délai", "pièce jointe"], "a": "demande avec délai"}, {"opts": ["signature", "date"], "a": "signature"}], "why": "Contexte, demande, politesse et signature.", "src": "d"}, {"id": "d6", "t": "qcm", "q": "Des employés apprennent une décision par un article de presse. Quel principe n’est pas respecté ?", "opts": ["L’interne avant l’externe", "Le choix du bon code", "La communication financière", "Le feedback"], "a": 0, "why": "La communication globale informe d’abord les collaborateurs.", "src": "d"}, {"id": "d7", "t": "match", "q": "Associez chaque champ à son usage.", "pairs": [["À", "Les personnes qui doivent agir"], ["Cc", "Les personnes à informer"], ["Cci", "Des adresses à masquer"], ["Objet", "Le résumé du message"]], "why": "Chaque champ a un rôle précis.", "src": "d"}, {"id": "d8", "t": "free", "q": "Écrivez l’objet et la demande d’un e-mail qui demande aux coachs leurs disponibilités de février avant le 20 janvier.", "model": "Objet, Cours de février, vos disponibilités avant le 20 janvier. Demande, Merci d’indiquer vos disponibilités dans le tableau joint d’ici au 20 janvier à 18 h.", "crit": ["objet précis", "demande claire", "délai avec date"], "src": "d"}]}], "mix": [{"id": "m1", "t": "qcm", "q": "Canal ou code ? « Le message est rédigé en anglais. »", "opts": ["Le code", "Le canal", "Le bruit", "Le feedback"], "a": 0, "why": "La langue fait partie du code.", "src": "d"}, {"id": "m2", "t": "qcm", "q": "Cognitif ou informatif ? « Notre magasin déménage au 12 rue de Carouge le 1er mars. »", "opts": ["Informatif", "Cognitif", "Conatif", "Affectif"], "a": 0, "why": "Un fait pratique, sans chercher à faire connaître une offre.", "src": "d"}, {"id": "m3", "t": "qcm", "q": "Cognitif ou informatif ? « Découvrez notre nouvelle infusion au thym du Salève. »", "opts": ["Cognitif", "Informatif", "Conatif", "Affectif"], "a": 0, "why": "On fait connaître un nouveau produit.", "src": "d"}, {"id": "m4", "t": "qcm", "q": "Formelle ou de groupe ? « La responsable fait le bilan de l’année avec une vendeuse. »", "opts": ["Interpersonnelle formelle", "De groupe", "Interpersonnelle informelle", "De masse"], "a": 0, "why": "Deux personnes, rencontre prévue.", "src": "d"}, {"id": "m5", "t": "qcm", "q": "Cc ou Cci ? « Informer votre cheffe d’un e-mail envoyé à un collègue. »", "opts": ["Cc", "Cci", "À", "Objet"], "a": 0, "why": "La cheffe est informée, il n’y a rien à masquer.", "src": "d"}, {"id": "m6", "t": "qcm", "q": "Institutionnelle ou commerciale ? « Une banque raconte son engagement pour le sport régional. »", "opts": ["Institutionnelle", "Commerciale", "Financière", "Interne"], "a": 0, "why": "Elle soigne son image, sans vendre un produit précis.", "src": "d"}, {"id": "m7", "t": "qcm", "q": "Institutionnelle ou financière ? « Une entreprise publie son rapport de gestion annuel. »", "opts": ["Financière", "Institutionnelle", "Commerciale", "Informative"], "a": 0, "why": "Le rapport informe d’abord les investisseurs sur les résultats.", "src": "d"}, {"id": "m8", "t": "qcm", "q": "Objectif ou cible ? « Les apprentis de 1re année. »", "opts": ["Une cible", "Un objectif", "Un canal", "Un code"], "a": 0, "why": "Ce sont des destinataires.", "src": "d"}], "repriseTitle": "Questions de reprise des années précédentes", "reprise": [{"id": "r1", "t": "qcm", "q": "À quoi sert un organigramme pour communiquer en interne ?", "opts": ["À savoir qui est responsable de quoi et qui informer", "À calculer les salaires", "À présenter les produits", "À fixer les prix"], "a": 0, "why": "Il montre la structure et les liens hiérarchiques.", "src": "d"}, {"id": "r2", "t": "qcm", "q": "Un processus en entreprise, c’est", "opts": ["une suite d’activités qui produit un résultat pour un client", "un document comptable", "un contrat de travail", "un canal de communication"], "a": 0, "why": "Notion de 2e année, chapitre 14.", "src": "d"}], "plus": [{"id": "p1", "t": "qcm", "ctx": "Le 17 mars 2026, la Banque Cantonale de Genève a publié ses résultats 2025 et proposé un dividende de 0,70 franc par action (communiqué BCGE).", "q": "Quelle cible vise d’abord ce type de communication ?", "opts": ["Les actionnaires et les investisseurs", "Les clients qui cherchent un crédit", "Les apprentis de la banque", "Les fournisseurs"], "a": 0, "why": "C’est une communication financière.", "src": "e"}, {"id": "p2", "t": "qcm", "ctx": "Les Services industriels de Genève (SIG) mènent depuis 2007 le programme d’économies d’énergie éco21 (communiqués SIG).", "q": "Quand SIG présente ce programme au public, il s’agit surtout de communication", "opts": ["institutionnelle", "financière", "interne", "informative"], "a": 0, "why": "SIG valorise son rôle et ses valeurs dans la transition énergétique.", "src": "e"}, {"id": "p3", "t": "vf", "ctx": "La nouvelle loi fédérale sur la protection des données (nLPD) est en vigueur depuis le 1er septembre 2023 (Conseil fédéral).", "q": "Une adresse e-mail qui permet d’identifier une personne est une donnée personnelle.", "a": true, "why": "Vrai. Elle doit être traitée avec soin, par exemple masquée avec Cci.", "src": "e"}]};
+var KEY='rev_'+D.code, st={q:{},f:{}};
+try{var raw=localStorage.getItem(KEY); if(raw) st=JSON.parse(raw); if(!st.f) st.f={}; if(!st.q) st.q={};}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
+try{var tm=localStorage.getItem('rev_theme'); if(tm) document.documentElement.setAttribute('data-theme',tm); else if(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.setAttribute('data-theme','dark');}catch(e){}
+document.getElementById('th').onclick=function(){var r=document.documentElement,n=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('rev_theme',n);}catch(e){}};
+var M=document.getElementById('m');
+var today=function(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();};
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function h(s){return String(s);}
+var ALL=[];D.themes.forEach(function(t){t.qs.forEach(function(q){q.th=t.id;ALL.push(q);});});
+(D.mix||[]).forEach(function(q){q.th='mix';ALL.push(q);});(D.reprise||[]).forEach(function(q){q.th='rep';ALL.push(q);});(D.plus||[]).forEach(function(q){q.th='plus';ALL.push(q);});
+function rec(id){return st.q[id]||(st.q[id]={d:[],n:0,last:0,err:false});}
+function acquired(id){return rec(id).d.length>=3;}
+function core(){return ALL.filter(function(q){return q.th!=='plus';});}
+function pct(list){if(!list.length)return 0;return Math.round(100*list.filter(function(q){return acquired(q.id);}).length/list.length);}
+function bar(p){return '<div class="bar"><i style="width:'+p+'%"></i></div>';}
+
+function home(){
+  var c=core(), errs=ALL.filter(function(q){return st.q[q.id]&&st.q[q.id].err;});
+  var s='<div class="card"><h2>'+D.welcome.title+'</h2><p>'+D.welcome.text+'</p>'+bar(pct(c))+'<div class="mu">'+pct(c)+' % des questions acquises. Une question est acquise après trois réussites, lors de trois jours différents.</div>'
+   +'<p><button class="btn ac" id="day">Révision du jour</button><button class="btn gh" id="err"'+(errs.length?'':' disabled')+'>Refaire mes erreurs ('+errs.length+')</button></p></div>';
+  if(D.special) s+='<div class="card"><span class="tag">'+D.special.tag+'</span><h3>'+D.special.title+'</h3><p class="mu">'+D.special.text+'</p><button class="btn" id="sp">Commencer</button></div>';
+  s+='<h2>Les thèmes</h2><div class="grid">';
+  D.themes.forEach(function(t,i){s+='<div class="card"><span class="tag">Thème '+(i+1)+'</span><h3>'+t.name+'</h3>'+bar(pct(t.qs))+'<div class="mu">'+pct(t.qs)+' % acquis, '+t.qs.length+' questions</div><button class="btn" data-t="'+t.id+'">Rappel et série</button></div>';});
+  s+='</div>';
+  if(D.mix&&D.mix.length) s+='<div class="card"><span class="tag">Série finale</span><h3>Les notions à ne pas confondre</h3><p class="mu">Uniquement des questions qui mélangent des notions proches. À faire en dernier.</p><button class="btn" id="mix">Commencer</button></div>';
+  if(D.reprise&&D.reprise.length) s+='<div class="card"><span class="tag">Reprise</span><h3>'+D.repriseTitle+'</h3><button class="btn gh" id="rep">Commencer</button></div>';
+  if(D.plus&&D.plus.length) s+='<div class="card plus"><span class="tag">Pour aller plus loin</span><h3>Au-delà du dossier</h3><p class="mu">Ces questions élargissent le cours avec l’actualité. Elles ne font pas partie de l’évaluation.</p><button class="btn gh" id="plus">Commencer</button></div>';
+  s+='<div class="card"><h3>Plan conseillé avant l’évaluation</h3><table><tr><th>Quand</th><th>Quoi</th></tr><tr><td>J-7</td><td>Chaque thème, rappel puis série complète.</td></tr><tr><td>J-4</td><td>Révision du jour, puis vos erreurs.</td></tr><tr><td>J-2</td><td>Révision du jour, puis les notions à ne pas confondre.</td></tr><tr><td>J-1</td><td>Révision du jour seulement. Relisez les rappels des thèmes les moins acquis.</td></tr></table>'
+   +'<p><button class="btn gh" id="rs">Effacer ma progression</button></p></div>';
+  M.innerHTML=s; scrollTo(0,0);
+  document.getElementById('day').onclick=function(){var c2=core();var na=shuf(c2.filter(function(q){return !acquired(q.id);}));var ac=c2.filter(function(q){return acquired(q.id);}).sort(function(a,b){return rec(a.id).last-rec(b.id).last;});run(na.concat(ac).slice(0,10),'Révision du jour',false);};
+  document.getElementById('err').onclick=function(){run(shuf(errs),'Mes erreurs',false);};
+  [].forEach.call(document.querySelectorAll('[data-t]'),function(b){b.onclick=function(){theme(b.getAttribute('data-t'));};});
+  var x;
+  if(x=document.getElementById('mix')) x.onclick=function(){run(shuf(D.mix),'Notions à ne pas confondre',false);};
+  if(x=document.getElementById('rep')) x.onclick=function(){run(shuf(D.reprise),'Reprise',false);};
+  if(x=document.getElementById('plus')) x.onclick=function(){run(shuf(D.plus),'Pour aller plus loin',false);};
+  if(x=document.getElementById('sp')) x.onclick=function(){SPECIAL[D.special.kind]();};
+  document.getElementById('rs').onclick=function(){if(confirmBox()){st={q:{},f:{}};save();home();}};
+}
+var askReset=false;
+function confirmBox(){ if(askReset){askReset=false;return true;} askReset=true; var b=document.getElementById('rs'); b.textContent='Cliquez encore pour confirmer'; return false; }
+
+function theme(id){
+  var t=D.themes.filter(function(x){return x.id===id;})[0];
+  M.innerHTML='<div class="top"><button class="btn gh" id="bk">← Accueil</button></div><div class="card"><span class="tag">Rappel</span><h2>'+t.name+'</h2>'+t.rappel+'</div><button class="btn ac" id="go">Lancer la série ('+t.qs.length+' questions)</button>';
+  scrollTo(0,0);
+  document.getElementById('bk').onclick=home;
+  document.getElementById('go').onclick=function(){run(shuf(t.qs),t.name,true);};
+}
+
+function run(list,title,full){
+  var i=0, res=[];
+  function next(){ if(i>=list.length) return end(); show(list[i]); }
+  function show(q){
+    var s='<div class="top"><button class="btn gh" id="bk">← Accueil</button><span class="mu">'+title+', '+(i+1)+' / '+list.length+'</span></div><div class="card">';
+    if(q.ctx) s+='<div class="ctx">'+q.ctx+'</div>';
+    s+='<p class="q">'+q.q+'</p><div id="zone"></div><div class="sure" id="sure"><button class="btn" data-s="1">Valider, je suis sûr</button><button class="btn gh" data-s="0">Valider, pas sûr</button></div><div id="fb"></div></div>';
+    M.innerHTML=s; scrollTo(0,0);
+    document.getElementById('bk').onclick=home;
+    var Z=document.getElementById('zone'), get=RENDER[q.t](q,Z);
+    [].forEach.call(document.querySelectorAll('[data-s]'),function(b){b.onclick=function(){
+      var r=get(); if(r===null) return;
+      document.getElementById('sure').style.display='none';
+      var sure=b.getAttribute('data-s')==='1';
+      if(q.t==='free'){ selfEval(q,function(ok){finish(q,ok,sure);}); return; }
+      feedback(q,r.ok,r.msg,sure); finish(q,r.ok,sure,true);
+    };});
+  }
+  function feedback(q,ok,msg,sure){
+    var t=ok?(sure?'Juste.':'Juste, même si vous n’étiez pas sûr. Relisez l’explication pour consolider.'):(sure?'Pas juste, alors que vous étiez sûr. Lisez bien l’explication, c’est une confusion à corriger.':'Pas juste.');
+    document.getElementById('fb').innerHTML='<div class="fb '+(ok?'ok':'ko')+'"><b>'+t+'</b>'+(msg?'<br>'+msg:'')+'<br>'+q.why+(q.src==='e'?'<div class="mu">Enrichissement, au-delà du dossier.</div>':'')+'</div>';
+  }
+  function finish(q,ok,sure,showNext){
+    var r=rec(q.id); r.n++; r.last=Date.now(); r.err=!ok;
+    if(ok&&r.d.indexOf(today())<0) r.d.push(today());
+    if(!ok) r.d=r.d.slice(0, Math.max(0, r.d.length-1));
+    save(); res.push({q:q,ok:ok});
+    var fb=document.getElementById('fb'); var b=document.createElement('button'); b.className='btn ac'; b.textContent=i+1<list.length?'Question suivante':'Voir le bilan'; b.onclick=function(){i++;next();}; fb.appendChild(b);
+  }
+  function selfEval(q,cb){
+    var fb=document.getElementById('fb');
+    fb.innerHTML='<div class="fb ne"><b>Réponse modèle</b><br>'+q.model+'<br><b>Vérifiez votre réponse</b><ul>'+q.crit.map(function(c){return '<li>'+c+'</li>';}).join('')+'</ul><button class="btn" data-e="1">J’ai tous les éléments</button><button class="btn gh" data-e="0">Il me manque des éléments</button></div>';
+    [].forEach.call(fb.querySelectorAll('[data-e]'),function(b){b.onclick=function(){var ok=b.getAttribute('data-e')==='1';fb.innerHTML='<div class="fb ne">'+q.model+'</div>';cb(ok);};});
+  }
+  function end(){
+    var ok=res.filter(function(r){return r.ok;}).length, ko=res.filter(function(r){return !r.ok;});
+    var s='<div class="card"><h2>Bilan, '+title+'</h2><p class="q">'+ok+' réponses justes sur '+res.length+'</p>'+bar(Math.round(100*ok/Math.max(1,res.length)));
+    if(ko.length) s+='<p>À revoir</p><ul>'+ko.map(function(r){return '<li>'+r.q.q+'</li>';}).join('')+'</ul><button class="btn ac" id="redo">Refaire seulement ces erreurs</button>';
+    else s+='<p>Toutes les réponses sont justes. Revenez un autre jour, une question n’est acquise qu’après trois réussites lors de jours différents.</p>';
+    s+='<button class="btn gh" id="bk">Retour à l’accueil</button></div>';
+    M.innerHTML=s; scrollTo(0,0);
+    if(full||/^(Notions à ne pas confondre|Reprise|Pour aller plus loin)$/.test(title)){ var bq=M.querySelector('.card .bar'); if(bq) bq.parentNode.insertBefore(SuiviEC.bouton({ ex: "c6-ch16-" + SuiviEC.slug(title), titre: "Révisions, communiquer dans l’entreprise · " + title, score: ok, sur: res.length }), bq.nextSibling); } else { var bq2=M.querySelector('.card .bar'); if(bq2) bq2.parentNode.insertBefore(SuiviEC.aide("Pour envoyer votre résultat à votre enseignant, faites une série ou un thème complet. Le bouton n’apparaît pas en révision du jour ni quand vous refaites vos erreurs."), bq2.nextSibling); }
+    document.getElementById('bk').onclick=home;
+    var r=document.getElementById('redo'); if(r) r.onclick=function(){run(shuf(ko.map(function(x){return x.q;})),'Mes erreurs',false);};
+  }
+  next();
+}
+
+var RENDER={
+  qcm:function(q,Z){var order=shuf(q.opts.map(function(o,k){return k;})),sel=null;
+    Z.innerHTML=order.map(function(k){return '<button class="opt" data-k="'+k+'">'+q.opts[k]+'</button>';}).join('');
+    var bs=Z.querySelectorAll('.opt');[].forEach.call(bs,function(b){b.onclick=function(){if(Z.dataset.done)return;[].forEach.call(bs,function(x){x.classList.remove('sel');});b.classList.add('sel');sel=+b.getAttribute('data-k');};});
+    return function(){if(sel===null)return null;Z.dataset.done=1;[].forEach.call(bs,function(b){var k=+b.getAttribute('data-k');if(k===q.a)b.classList.add('ok');else if(k===sel)b.classList.add('ko');});
+      return {ok:sel===q.a,msg:sel!==q.a&&q.no&&q.no[sel]?q.no[sel]:''};};},
+  vf:function(q,Z){var sel=null;Z.innerHTML='<button class="opt" data-v="1">Vrai</button><button class="opt" data-v="0">Faux</button>';var bs=Z.querySelectorAll('.opt');
+    [].forEach.call(bs,function(b){b.onclick=function(){if(Z.dataset.done)return;[].forEach.call(bs,function(x){x.classList.remove('sel');});b.classList.add('sel');sel=b.getAttribute('data-v')==='1';};});
+    return function(){if(sel===null)return null;Z.dataset.done=1;[].forEach.call(bs,function(b){var v=b.getAttribute('data-v')==='1';if(v===q.a)b.classList.add('ok');else if(v===sel)b.classList.add('ko');});return {ok:sel===q.a,msg:''};};},
+  cls:function(q,Z){var items=shuf(q.items.map(function(it,k){return k;})),ch={};
+    Z.innerHTML=items.map(function(k){return '<div class="row"><div class="l">'+q.items[k][0]+'</div><div>'+q.cats.map(function(c,ci){return '<button class="chip" data-i="'+k+'" data-c="'+ci+'">'+c+'</button>';}).join(' ')+'</div></div>';}).join('');
+    var bs=Z.querySelectorAll('.chip');[].forEach.call(bs,function(b){b.onclick=function(){if(Z.dataset.done)return;var k=b.getAttribute('data-i');[].forEach.call(Z.querySelectorAll('[data-i="'+k+'"]'),function(x){x.classList.remove('sel');});b.classList.add('sel');ch[k]=+b.getAttribute('data-c');};});
+    return function(){if(Object.keys(ch).length<q.items.length)return null;Z.dataset.done=1;var bad=[];
+      [].forEach.call(bs,function(b){var k=+b.getAttribute('data-i'),c=+b.getAttribute('data-c');if(c===q.items[k][1])b.classList.add('ok');else if(ch[k]===c)b.classList.add('ko');});
+      q.items.forEach(function(it,k){if(ch[k]!==it[1])bad.push(it[0]+', '+q.cats[it[1]]);});
+      return {ok:!bad.length,msg:bad.length?'À corriger, '+bad.join(' ; ')+'.':''};};},
+  match:function(q,Z){var rights=shuf(q.pairs.map(function(p){return p[1];}).filter(function(v,i,a){return a.indexOf(v)===i;}));
+    Z.innerHTML=q.pairs.map(function(p,k){return '<div class="row"><div class="l">'+p[0]+'</div><select data-k="'+k+'"><option value="">Choisir</option>'+rights.map(function(r){return '<option>'+r+'</option>';}).join('')+'</select></div>';}).join('');
+    var ss=Z.querySelectorAll('select');
+    return function(){var miss=[].some.call(ss,function(s){return !s.value;});if(miss)return null;Z.dataset.done=1;var bad=0;
+      [].forEach.call(ss,function(s){var k=+s.getAttribute('data-k'),ok=s.value===q.pairs[k][1];s.classList.add(ok?'ok':'ko');s.disabled=true;if(!ok){bad++;s.insertAdjacentHTML('afterend','<span class="mu"> → '+q.pairs[k][1]+'</span>');}});
+      return {ok:!bad,msg:''};};},
+  gap:function(q,Z){var html=q.text.replace(/\[(\d+)\]/g,function(m,k){var g=q.gaps[+k];return '<select data-k="'+k+'"><option value="">...</option>'+shuf(g.opts).map(function(o){return '<option>'+o+'</option>';}).join('')+'</select>';});
+    Z.innerHTML='<p style="line-height:2.2">'+html+'</p>';var ss=Z.querySelectorAll('select');
+    return function(){if([].some.call(ss,function(s){return !s.value;}))return null;Z.dataset.done=1;var bad=0;
+      [].forEach.call(ss,function(s){var g=q.gaps[+s.getAttribute('data-k')],ok=s.value===g.a;s.classList.add(ok?'ok':'ko');s.disabled=true;if(!ok){bad++;s.insertAdjacentHTML('afterend','<span class="mu"> → '+g.a+'</span>');}});
+      return {ok:!bad,msg:''};};},
+  free:function(q,Z){Z.innerHTML='<textarea placeholder="Écrivez votre réponse avant de comparer"></textarea>';var ta=Z.querySelector('textarea');
+    return function(){if(ta.value.trim().length<10)return null;ta.disabled=true;return {ok:null};};}
+};
+
+// Activités signatures, une par chapitre
+var SPECIAL={
+  flash:function(){
+    var cards=D.special.cards; if(!st.f) st.f={};
+    var box=function(id){return st.f[id]||1;};
+    var queue=shuf(cards.filter(function(c){return box(c.id)<3;})).concat(shuf(cards.filter(function(c){return box(c.id)>=3;}))).slice(0,15), i=0;
+    function draw(){
+      if(i>=queue.length){ var b3=cards.filter(function(c){return box(c.id)>=3;}).length;
+        M.innerHTML='<div class="card"><h2>Bilan des cartes</h2><p>'+b3+' cartes sur '+cards.length+' sont dans la boîte 3 (bien sues).</p>'+bar(Math.round(100*b3/cards.length))+'<p class="mu">Boîte 1, à revoir à chaque fois. Boîte 2, presque su. Boîte 3, su. Une erreur renvoie la carte en boîte 1.</p><button class="btn ac" id="again">Nouvelle série</button><button class="btn gh" id="bk">Accueil</button></div>';
+        document.getElementById('again').onclick=SPECIAL.flash;document.getElementById('bk').onclick=home;return;}
+      var c=queue[i];
+      M.innerHTML='<div class="top"><button class="btn gh" id="bk">← Accueil</button><span class="mu">Carte '+(i+1)+' / '+queue.length+', boîte '+box(c.id)+'</span></div><div class="flash" id="fc">'+c.f+'</div><p class="mu" style="text-align:center">Dites la réponse à voix haute ou dans votre tête, puis touchez la carte.</p><div id="ev"></div>';
+      document.getElementById('bk').onclick=home;
+      document.getElementById('fc').onclick=function(){var fc=this;if(fc.classList.contains('back'))return;fc.classList.add('back');fc.innerHTML=c.b;
+        document.getElementById('ev').innerHTML='<button class="btn" data-k="1">Je savais</button><button class="btn gh" data-k="0">Je ne savais pas</button>';
+        [].forEach.call(document.querySelectorAll('[data-k]'),function(b){b.onclick=function(){st.f[c.id]=b.getAttribute('data-k')==='1'?Math.min(3,box(c.id)+1):1;save();i++;draw();};});};
+    }
+    draw();
+  }
+  ,sim:function(){
+    var sc=shuf(D.special.scenarios).slice(0,8), i=0, ok=0;
+    function line(x1,y1,x2,y2,c,dash){return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" stroke-width="3"'+(dash?' stroke-dasharray="8 6"':'')+'/>';}
+    function svg(c,s){ // espace 0..100, D p=80-0.6q, O p=10+0.6q
+      var X=function(q){return 40+q*3.2;}, Y=function(p){return 300-p*2.8;};
+      var dq=c==='D'?(s==='+'?20:-20):0, oq=c==='O'?(s==='+'?20:-20):0;
+      var g='<svg viewBox="0 0 380 330" style="width:100%;max-width:440px;display:block;margin:0 auto" role="img" aria-label="Graphique offre et demande">';
+      g+=line(40,20,40,300,'var(--mu)')+line(40,300,370,300,'var(--mu)')+'<text x="44" y="16" font-size="13" fill="var(--mu)">Prix</text><text x="300" y="320" font-size="13" fill="var(--mu)">Quantité</text>';
+      g+=line(X(0),Y(80),X(100),Y(20),'#1F4E78')+line(X(0),Y(10),X(100),Y(70),'#E8601C');
+      var q0=70/1.2,p0=10+0.6*q0; g+='<circle cx="'+X(q0)+'" cy="'+Y(p0)+'" r="6" fill="var(--mu)"/>';
+      if(c){ if(c==='D') g+=line(X(0+dq<0?0:dq),Y(80-0.6*(Math.max(0,dq)-dq)),X(100),Y(80-0.6*(100-dq)),'#1F4E78',1);
+        else g+=line(X(Math.max(0,oq)),Y(10+0.6*(Math.max(0,oq)-oq)),X(100),Y(10+0.6*(100-oq)),'#E8601C',1);
+        var q1=c==='D'?(70+0.6*dq)/1.2:(70+0.6*oq)/1.2, p1=c==='D'?80-0.6*(q1-dq):10+0.6*(q1-oq);
+        g+='<line x1="40" y1="'+Y(p1)+'" x2="'+X(q1)+'" y2="'+Y(p1)+'" stroke="#1D7447" stroke-dasharray="3 4"/><line x1="'+X(q1)+'" y1="'+Y(p1)+'" x2="'+X(q1)+'" y2="300" stroke="#1D7447" stroke-dasharray="3 4"/><circle cx="'+X(q1)+'" cy="'+Y(p1)+'" r="7" fill="#1D7447"/>';}
+      g+='<text x="330" y="'+(Y(20)-8)+'" font-size="14" fill="#1F4E78" font-weight="700">D</text><text x="330" y="'+(Y(70)-8)+'" font-size="14" fill="#E8601C" font-weight="700">O</text></svg>';
+      return g;}
+    function draw(){
+      if(i>=sc.length){M.innerHTML='<div class="card"><h2>Bilan du simulateur</h2><p class="q">'+ok+' analyses complètes justes sur '+sc.length+'</p>'+bar(Math.round(100*ok/sc.length))+'<p class="mu">Une analyse est juste si les quatre étapes sont justes.</p><button class="btn ac" id="again">Nouvelle série</button><button class="btn gh" id="bk">Accueil</button></div>';document.getElementById('again').onclick=SPECIAL.sim;document.getElementById('bk').onclick=home;return;}
+      var s=sc[i], ch={};
+      var Q=[['c','1. Quelle courbe ?',['Demande','Offre']],['s','2. Dans quel sens ?',['À droite','À gauche']],['p','3. Prix d’équilibre ?',['Hausse','Baisse']],['q','4. Quantité d’équilibre ?',['Hausse','Baisse']]];
+      M.innerHTML='<div class="top"><button class="btn gh" id="bk">← Accueil</button><span class="mu">Situation '+(i+1)+' / '+sc.length+'</span></div><div class="card"><div class="ctx">'+s.t+'</div><div id="g">'+svg(null)+'</div>'+Q.map(function(x){return '<div class="row"><div class="l"><b>'+x[1]+'</b></div><div>'+x[2].map(function(o,k){return '<button class="chip" data-g="'+x[0]+'" data-v="'+k+'">'+o+'</button>';}).join(' ')+'</div></div>';}).join('')+'<p><button class="btn" id="val">Valider et voir le graphique</button></p><div id="fb"></div></div>';
+      document.getElementById('bk').onclick=home;
+      [].forEach.call(M.querySelectorAll('.chip'),function(b){b.onclick=function(){if(M.dataset.done==='1')return;var g=b.getAttribute('data-g');[].forEach.call(M.querySelectorAll('[data-g="'+g+'"]'),function(x){x.classList.remove('sel');});b.classList.add('sel');ch[g]=+b.getAttribute('data-v');};});
+      M.dataset.done='0';
+      document.getElementById('val').onclick=function(){ if(Object.keys(ch).length<4) return; M.dataset.done='1';
+        var good={c:s.c==='D'?0:1,s:s.s==='+'?0:1}; good.p=(s.c==='D')===(s.s==='+')?0:1; good.q=s.s==='+'?0:1;
+        var all=true; Object.keys(good).forEach(function(k){[].forEach.call(M.querySelectorAll('[data-g="'+k+'"]'),function(x){var v=+x.getAttribute('data-v');if(v===good[k])x.classList.add('ok');else if(v===ch[k])x.classList.add('ko');});if(ch[k]!==good[k])all=false;});
+        if(all)ok++;
+        document.getElementById('g').innerHTML=svg(s.c,s.s);
+        document.getElementById('fb').innerHTML='<div class="fb '+(all?'ok':'ko')+'"><b>'+(all?'Analyse complète juste.':'Analyse à corriger.')+'</b><br>'+s.why+'</div><button class="btn ac" id="nx">Situation suivante</button>';
+        document.getElementById('nx').onclick=function(){i++;draw();};
+        this.style.display='none';};
+    }
+    draw();
+  }
+
+  ,path:function(){
+    var st2=D.special.steps, i=0, ok=0, log=[];
+    function draw(){
+      if(i>=st2.length){M.innerHTML='<div class="card"><h2>Fin du parcours</h2><p class="q">'+ok+' bonnes réponses sur '+st2.length+'</p>'+bar(Math.round(100*ok/st2.length))+'<table><tr><th>Âge</th><th>Ce qui protège</th></tr>'+log.map(function(l){return '<tr><td>'+l[0]+'</td><td>'+l[1]+'</td></tr>';}).join('')+'</table><p><button class="btn ac" id="again">Recommencer</button><button class="btn gh" id="bk">Accueil</button></p></div>';document.getElementById('again').onclick=SPECIAL.path;document.getElementById('bk').onclick=home;return;}
+      var s=st2[i], order=shuf(s.opts.map(function(o,k){return k;})), sel=null;
+      M.innerHTML='<div class="top"><button class="btn gh" id="bk">← Accueil</button><span class="mu">Étape '+(i+1)+' / '+st2.length+'</span></div>'+bar(Math.round(100*i/st2.length))+'<div class="card"><span class="tag">'+s.age+'</span><div class="ctx">'+s.t+'</div><p class="q">'+s.q+'</p><div id="z">'+order.map(function(k){return '<button class="opt" data-k="'+k+'">'+s.opts[k]+'</button>';}).join('')+'</div><button class="btn" id="val">Valider</button><div id="fb"></div></div>';
+      document.getElementById('bk').onclick=home;
+      var bs=M.querySelectorAll('.opt');[].forEach.call(bs,function(b){b.onclick=function(){if(M.dataset.d==='1')return;[].forEach.call(bs,function(x){x.classList.remove('sel');});b.classList.add('sel');sel=+b.getAttribute('data-k');};});
+      M.dataset.d='0';
+      document.getElementById('val').onclick=function(){if(sel===null)return;M.dataset.d='1';this.style.display='none';var good=sel===s.a;if(good)ok++;log.push([s.age,s.opts[s.a]]);
+        [].forEach.call(bs,function(b){var k=+b.getAttribute('data-k');if(k===s.a)b.classList.add('ok');else if(k===sel)b.classList.add('ko');});
+        document.getElementById('fb').innerHTML='<div class="fb '+(good?'ok':'ko')+'"><b>'+(good?'Juste.':'Pas juste.')+'</b><br>'+s.why+'</div><button class="btn ac" id="nx">Étape suivante</button>';
+        document.getElementById('nx').onclick=function(){i++;draw();};};
+    }
+    draw();
+  }
+};
+home();
+})();
+</script></body></html>
+</body></html>

@@ -1,0 +1,1406 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<nav id="ec-retour" aria-label="Espace cours"><a href="../#afp-d1">&larr; Espace cours</a></nav>
+<style>
+#ec-retour{all:initial;display:block;box-sizing:border-box;background:#1F4E78;padding:6px 16px;padding-left:max(16px,env(safe-area-inset-left,0px));font:600 15px/1.3 "Source Sans 3","Segoe UI",Roboto,system-ui,sans-serif}
+#ec-retour a{all:initial;display:inline-flex;align-items:center;min-height:32px;color:#FFFFFF;font:inherit;cursor:pointer}
+#ec-retour a:hover{text-decoration:underline}
+#ec-retour a:focus-visible{outline:2px solid #FFFFFF;outline-offset:2px;border-radius:4px}
+@media (pointer:coarse){#ec-retour a{min-height:44px}}
+@media print{#ec-retour{display:none}}
+</style>
+<script>
+(function(){
+  var nav = document.getElementById("ec-retour"), a = nav.querySelector("a");
+  /* Barre sur toute la largeur, quelle que soit la marge de la page */
+  /* Calcul après chargement des styles de la page, qui peuvent venir après la barre */
+  function ajuster(){
+    try {
+      var b = getComputedStyle(document.body), px = function(v){ return parseFloat(v) || 0; };
+      var haut = px(b.paddingTop) + px(b.marginTop), g = px(b.paddingLeft) + px(b.marginLeft), d = px(b.paddingRight) + px(b.marginRight);
+      if (g > 64 || d > 64) g = d = 0; /* page centrée par ses marges : on laisse la barre dans la colonne */
+      nav.style.margin = (-haut) + "px " + (-d) + "px " + haut + "px " + (-g) + "px";
+    } catch(x){}
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ajuster); else ajuster();
+  addEventListener("load", ajuster); addEventListener("resize", ajuster);
+  a.addEventListener("click", function(e){
+    try {
+      var r = document.referrer;
+      if (r && new URL(r).origin === location.origin && history.length > 1){ e.preventDefault(); history.back(); }
+    } catch(x){}
+  });
+})();
+</script>
+
+<title>Atelier Évènements D1</title>
+<script id="suivi-ec">
+// ---------------------------------------------------------------- suivi des exercices (Espace cours)
+// Bouton « Envoyer mon résultat à l'enseignant » : ouvre le Google Form de l'enseignant (compte eduge), déjà rempli.
+// Rien n'est envoyé sans ce clic, puis le clic sur « Envoyer » dans le formulaire.
+(function(){
+  var FORM = {"url":"https://docs.google.com/forms/d/e/1FAIpQLSfslOOOdaTYM58H3aXUpuOAjlAvKFBimegRlKyQglnJKoMLvQ/viewform","champs":{"ex":"entry.1931998358","titre":"entry.1982676462","cours":"entry.1709187195","classe":"entry.1860396507","score":"entry.56671771","sur":"entry.641575250","points":"entry.1004497509","c":"entry.1943095132"}};
+  var COURS = "D1, Soutenir l'organisation d'évènements", CLASSE = "1re AFP";
+  function controle(ex, score, sur){ var s=String(ex)+"|"+score+"|"+sur+"|espace-cours-suivi-2026", x=0x811c9dc5; for(var i=0;i<s.length;i++){ x^=s.charCodeAt(i); x=Math.imul(x,0x01000193)>>>0; } return (x>>>0).toString(36); }
+  function enc(v){ return encodeURIComponent(String(v)).replace(/[!'()*]/g,function(c){ return "%"+c.charCodeAt(0).toString(16).toUpperCase(); }); }
+  function slug(t){ return String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40); }
+  function style(){
+    if(document.getElementById("suivi-ec-style")) return;
+    var s=document.createElement("style"); s.id="suivi-ec-style";
+    s.textContent=".suivi-ec{margin:16px 0 6px;display:grid;justify-items:center;gap:6px;text-align:center}"+
+      ".suivi-ec a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border-radius:12px;background:#E8601C;color:#fff;font:700 17px/1.2 Arial,Helvetica,sans-serif;text-decoration:none;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18);-webkit-tap-highlight-color:transparent;touch-action:manipulation}"+
+      "@media (hover:hover){.suivi-ec a:hover{background:#C4501A}}.suivi-ec a:focus-visible{outline:3px solid #1F4E78;outline-offset:3px}"+
+      ".suivi-ec p{margin:0;max-width:56ch;font-size:13px;line-height:1.45;opacity:.85}"+
+      ".suivi-ec-aide{margin:14px auto 6px;max-width:56ch;font-size:14px;line-height:1.45;text-align:center;opacity:.85}";
+    (document.head||document.documentElement).appendChild(s);
+  }
+  window.SuiviEC = {
+    slug: slug,
+    // o = { ex, titre, score, sur, points?, tu? } ; renvoie un élément à placer sous le résultat
+    bouton: function(o){
+      style();
+      var v={ ex:o.ex, titre:o.titre, cours:COURS, classe:CLASSE, score:o.score, sur:o.sur, points:o.points==null?"":o.points, c:controle(o.ex,o.score,o.sur) };
+      var q=["usp=pp_url"].concat(Object.keys(FORM.champs).map(function(k){ return FORM.champs[k]+"="+enc(v[k]); })).join("&");
+      var d=document.createElement("div"); d.className="suivi-ec";
+      var a=document.createElement("a"); a.href=FORM.url+"?"+q; a.target="_blank"; a.rel="noopener"; a.id="envoyer-resultat";
+      a.textContent="Envoyer mon résultat à l’enseignant";
+      var p=document.createElement("p");
+      p.textContent= o.tu
+        ? "Un formulaire s’ouvre, déjà rempli. Connecte-toi avec ton adresse eduge (pas ton adresse personnelle), coche « Enregistrer mon adresse e-mail », puis appuie sur « Envoyer »."
+        : "Un formulaire s’ouvre, déjà rempli. Connectez-vous avec votre adresse eduge (pas votre adresse personnelle), cochez « Enregistrer mon adresse e-mail », puis appuyez sur « Envoyer ».";
+      d.appendChild(a); d.appendChild(p); return d;
+    },
+    // phrase affichée à la place du bouton quand l'envoi n'est pas proposé
+    aide: function(texte){ style(); var p=document.createElement("p"); p.className="suivi-ec-aide"; p.textContent=texte; return p; }
+  };
+})();
+</script>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Mise en page, une colonne de lecture de 820 px, barre d’onglets collante, cartes réservées aux objets interactifs */
+:root {
+  --bg: #F2F6FA;
+  --surface: #FFFFFF;
+  --ink: #14263B;
+  --muted: #536679;
+  --line: #CFDDEA;
+  --heading: #1F4E78;
+  --primary: #1F4E78;
+  --primary-ink: #FFFFFF;
+  --soft: #D6E4F0;
+  --accent: #E8601C;
+  --accent-soft: #FCE8DD;
+  --ok: #1D7447;
+  --ok-soft: #E3F2E9;
+  --ko: #B3261E;
+  --ko-soft: #FBE8E6;
+  --track: #D6E4F0;
+  --font: Arial, Helvetica, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0D1824; --surface: #152538; --ink: #E6EDF5; --muted: #9DB0C4; --line: #2A4059;
+    --heading: #9CC3E8; --primary: #3A77AD; --primary-ink: #FFFFFF; --soft: #1B3149;
+    --accent: #F0793C; --accent-soft: #3A2316; --ok: #5CC18C; --ok-soft: #16362A; --ko: #F07A72; --ko-soft: #3B1D1D; --track: #24405C;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0D1824; --surface: #152538; --ink: #E6EDF5; --muted: #9DB0C4; --line: #2A4059;
+  --heading: #9CC3E8; --primary: #3A77AD; --primary-ink: #FFFFFF; --soft: #1B3149;
+  --accent: #F0793C; --accent-soft: #3A2316; --ok: #5CC18C; --ok-soft: #16362A; --ko: #F07A72; --ko-soft: #3B1D1D; --track: #24405C;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.5; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface); }
+.wrap { max-width: 820px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 22px 40px; }
+.site-head { display: grid; gap: 4px; margin-bottom: 16px; }
+.kicker { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.site-head h1 { margin: 0; font-size: 1.85rem; line-height: 1.15; color: var(--heading); text-wrap: balance; }
+.site-head .sub { margin: 0; color: var(--muted); }
+.rule { height: 3px; width: 56px; background: var(--accent); border-radius: 2px; margin-top: 8px; }
+nav.tabs { scroll-behavior: auto; position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); display: flex; gap: 4px; overflow-x: auto; padding: 8px 0; margin-bottom: 14px; border-bottom: 1px solid var(--line); scrollbar-width: thin; }
+nav.tabs a { flex: 0 0 auto; text-decoration: none; font-weight: bold; font-size: .92rem; color: var(--heading); padding: 8px 12px; border-radius: 8px; border: 1.5px solid transparent; }
+nav.tabs a:hover { border-color: var(--line); }
+nav.tabs a[aria-current="page"] { background: var(--primary); color: var(--primary-ink); }
+h2.view { margin: 0 0 6px; font-size: 1.35rem; color: var(--heading); text-wrap: balance; }
+p.lead { margin: 0 0 16px; color: var(--muted); max-width: 64ch; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+.tile { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.tile .num { font-size: 12px; font-weight: bold; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+.tile h3 { margin: 0; font-size: 1.08rem; color: var(--heading); text-wrap: balance; }
+.tile p { margin: 0; color: var(--muted); font-size: .93rem; }
+.tile .meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: auto; padding-top: 6px; font-size: .86rem; color: var(--muted); }
+.tile .btn { align-self: flex-start; margin-top: 4px; }
+.chip { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: .8rem; font-weight: bold; background: var(--soft); color: var(--heading); font-variant-numeric: tabular-nums; }
+.chip.ok { background: var(--ok-soft); color: var(--ok); }
+.chip.acc { background: var(--accent-soft); color: var(--accent); }
+.btn { font: inherit; font-weight: bold; font-size: .95rem; border-radius: 8px; padding: 10px 16px; cursor: pointer; border: 2px solid var(--primary); background: var(--primary); color: var(--primary-ink); }
+.btn:hover { filter: brightness(1.08); }
+.btn.ghost { background: transparent; color: var(--heading); border-color: var(--line); }
+.btn.ghost:hover { border-color: var(--heading); filter: none; }
+.btn.accent { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn:disabled { opacity: .45; cursor: not-allowed; filter: none; }
+.linkbtn { font: inherit; font-size: .92rem; background: none; border: 0; padding: 4px 0; color: var(--heading); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+[tabindex="-1"]:focus { outline: none; }
+.topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-bottom: 10px; }
+.crumb { font-size: .9rem; color: var(--muted); }
+.crumb strong { color: var(--heading); }
+.stage { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.progress { height: 5px; background: var(--track); }
+.progress > div { height: 100%; width: 0; background: var(--accent); transition: width .25s ease; }
+.stage-body { padding: 20px 18px 18px; display: grid; gap: 14px; min-width: 0; }
+.step { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: bold; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.stage h3 { margin: 0; font-size: 1.25rem; color: var(--heading); text-wrap: balance; }
+.stage h4 { margin: 0; font-size: 1.05rem; line-height: 1.4; }
+.stage p { margin: 0; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.actions .spacer { flex: 1 1 auto; }
+dl.recall { display: grid; gap: 10px; margin: 0; }
+dl.recall div { display: grid; grid-template-columns: minmax(130px, 200px) 1fr; gap: 2px 14px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+dl.recall div:last-child { border-bottom: 0; padding-bottom: 0; }
+dl.recall dt { font-weight: bold; color: var(--heading); }
+dl.recall dd { margin: 0; }
+@media (max-width: 560px) { dl.recall div { grid-template-columns: 1fr; } }
+.example { background: var(--soft); border-radius: 8px; padding: 12px 14px; display: grid; gap: 4px; }
+.example strong { color: var(--heading); }
+.check { border-top: 1px dashed var(--line); padding-top: 12px; display: grid; gap: 10px; }
+.type { font-size: .82rem; color: var(--accent); font-weight: bold; }
+.scenario { background: var(--soft); border-radius: 8px; padding: 12px 14px; margin: 0; }
+.hint { background: var(--accent-soft); border-radius: 8px; padding: 10px 12px; font-size: .93rem; }
+.opts { display: grid; gap: 8px; }
+.opt { font: inherit; text-align: left; width: 100%; background: var(--surface); color: var(--ink); border: 1.5px solid var(--line); border-radius: 8px; padding: 10px 12px; cursor: pointer; display: flex; gap: 10px; align-items: flex-start; }
+.opt .mark { flex: 0 0 auto; width: 20px; height: 20px; margin-top: 1px; border: 2px solid var(--line); border-radius: 50%; }
+.opt:hover:not(:disabled) { border-color: var(--heading); }
+.opt[aria-pressed="true"] { border-color: var(--primary); background: var(--soft); }
+.opt[aria-pressed="true"] .mark { border-color: var(--primary); background: var(--primary); box-shadow: inset 0 0 0 3px var(--surface); }
+.opt:disabled { cursor: default; }
+.opt.is-ok { border-color: var(--ok); background: var(--ok-soft); }
+.opt.is-ko { border-color: var(--ko); background: var(--ko-soft); }
+.vf { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.part { display: grid; gap: 8px; }
+.part > p { font-weight: bold; }
+.rows { display: grid; gap: 8px; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; min-width: 0; }
+.row .lbl { flex: 1 1 200px; min-width: 0; }
+.row.is-ok { border-color: var(--ok); background: var(--ok-soft); }
+.row.is-ko { border-color: var(--ko); background: var(--ko-soft); }
+.seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.seg button { font: inherit; font-size: .86rem; cursor: pointer; padding: 6px 11px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); }
+.seg button[aria-pressed="true"] { border-color: var(--primary); background: var(--primary); color: var(--primary-ink); }
+.seg button:disabled { cursor: default; }
+.fix { flex: 1 1 100%; font-size: .88rem; color: var(--ko); font-weight: bold; }
+select, textarea { font: inherit; font-size: .95rem; max-width: 100%; padding: 6px 8px; border-radius: 6px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); }
+textarea { width: 100%; min-height: 110px; padding: 10px; }
+select.is-ok { border-color: var(--ok); background: var(--ok-soft); }
+select.is-ko { border-color: var(--ko); background: var(--ko-soft); }
+.gaps { line-height: 2.6; margin: 0; }
+.gaps select { margin-inline: 2px; }
+.sure { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: .9rem; color: var(--muted); }
+.feedback { border-left: 4px solid var(--ok); background: var(--ok-soft); border-radius: 6px; padding: 10px 12px; }
+.feedback.ko { border-left-color: var(--ko); background: var(--ko-soft); }
+.feedback strong { display: block; margin-bottom: 2px; }
+.feedback.ok strong { color: var(--ok); }
+.feedback.ko strong { color: var(--ko); }
+.feedback p { margin: 0; }
+.model { background: var(--soft); border-radius: 8px; padding: 10px 12px; }
+.checks { display: grid; gap: 6px; }
+.checks label { display: flex; gap: 8px; align-items: flex-start; }
+.score { font-size: 2.5rem; font-weight: bold; color: var(--heading); font-variant-numeric: tabular-nums; line-height: 1; }
+.misses { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.bars { display: grid; gap: 10px; }
+.bar { display: grid; grid-template-columns: minmax(120px, 210px) 1fr auto; gap: 10px; align-items: center; font-size: .93rem; }
+.bar .track { height: 10px; background: var(--track); border-radius: 999px; overflow: hidden; }
+.bar .track > div { height: 100%; background: var(--ok); }
+@media (max-width: 480px) { .bar { grid-template-columns: 1fr auto; } .bar .track { grid-column: 1 / -1; grid-row: 2; } }
+.badges { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.badge { border: 1.5px dashed var(--line); border-radius: 10px; padding: 10px; display: grid; gap: 2px; text-align: center; color: var(--muted); font-size: .85rem; }
+.badge b { font-size: .95rem; color: var(--muted); }
+.badge .seal { width: 40px; height: 40px; margin: 0 auto 4px; border-radius: 50%; border: 2px solid var(--line); display: grid; place-items: center; font-weight: bold; font-size: .8rem; }
+.badge.on { border-style: solid; border-color: var(--accent); color: var(--ink); background: var(--surface); }
+.badge.on b { color: var(--heading); }
+.badge.on .seal { background: var(--accent); border-color: var(--accent); color: #fff; }
+.section { margin-top: 26px; display: grid; gap: 10px; }
+.section > h3 { margin: 0; font-size: 1.1rem; color: var(--heading); }
+.plan { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.plan div { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 10px; font-size: .88rem; }
+.plan b { display: block; color: var(--accent); }
+@media (max-width: 560px) { .plan { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.card3d { background: var(--surface); border: 2px solid var(--primary); border-radius: 14px; min-height: 200px; display: grid; place-items: center; padding: 22px; text-align: center; cursor: pointer; font-size: 1.15rem; }
+.card3d.back { border-color: var(--accent); background: var(--accent-soft); font-size: 1.02rem; }
+.card3d small { display: block; color: var(--muted); font-size: .8rem; margin-top: 8px; }
+.timer { font-size: 1.6rem; font-weight: bold; font-variant-numeric: tabular-nums; color: var(--accent); }
+.bigitem { font-size: 1.25rem; font-weight: bold; text-align: center; padding: 22px 10px; border-radius: 10px; background: var(--soft); color: var(--ink); transition: background .15s; }
+.bigitem.flash-ok { background: var(--ok-soft); }
+.bigitem.flash-ko { background: var(--ko-soft); }
+.catbtns { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; }
+.catbtns .btn { padding: 14px 10px; }
+.memo { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+@media (min-width: 640px) { .memo { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.mcard { hyphens: auto; -webkit-hyphens: auto; font: inherit; min-height: 92px; border-radius: 10px; border: 2px solid var(--line); background: var(--primary); color: var(--primary-ink); cursor: pointer; padding: 8px; font-size: .82rem; line-height: 1.3; word-break: break-word; }
+.mcard.up { background: var(--surface); color: var(--ink); border-color: var(--primary); }
+.mcard.term.up { font-weight: bold; font-size: .92rem; }
+.mcard.done { background: var(--ok-soft); color: var(--ink); border-color: var(--ok); cursor: default; }
+.clue { padding: 8px 12px; border-left: 4px solid var(--accent); background: var(--accent-soft); border-radius: 6px; }
+.stars { font-size: 1.6rem; letter-spacing: .1em; color: var(--accent); }
+.verdict { display: grid; gap: 8px; }
+.verdict .row { align-items: flex-start; }
+table.fiche { border-collapse: collapse; width: 100%; font-size: .93rem; }
+table.fiche th, table.fiche td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+table.fiche th { background: var(--soft); color: var(--heading); width: 32%; }
+.tablewrap { overflow-x: auto; }
+.filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.site-foot { margin-top: 28px; font-size: .8rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 12px; }
+@media (prefers-reduced-motion: reduce) { .progress > div, .bigitem { transition: none; } }
+@media (max-width: 480px) { .site-head h1 { font-size: 1.5rem; } .stage-body { padding: 16px 13px; } .vf { grid-template-columns: 1fr; } }
+
+.source { font-size: .82rem; color: var(--muted); margin: 0; }
+.feedback.warn { border-color: var(--accent); background: var(--accent-soft); }
+.form { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px 14px; }
+.field { display: flex; flex-direction: column; gap: 4px; font-size: .86rem; color: var(--muted); min-width: 0; }
+.field.wide { grid-column: 1 / -1; }
+.field input, .field select { font: inherit; font-size: .95rem; color: var(--ink); background: var(--surface); border: 1.5px solid var(--line); border-radius: 6px; padding: 8px 10px; min-width: 0; width: 100%; box-sizing: border-box; }
+.field input:focus-visible, .field select:focus-visible { outline: 3px solid var(--accent, #E8601C); outline-offset: 1px; }
+.brow { border: 1px solid var(--line); border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.brow-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.kpis > div { background: var(--soft); border-radius: 8px; padding: 10px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.kpis span { font-size: .78rem; color: var(--muted); }
+.kpis b { font-size: 1.02rem; color: var(--heading); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.sumbox { display: flex; flex-direction: column; gap: 8px; }
+table.list { border-collapse: collapse; width: 100%; font-size: .9rem; }
+table.list th, table.list td { border-bottom: 1px solid var(--line); padding: 7px 8px; text-align: left; vertical-align: top; }
+table.list th { color: var(--heading); font-size: .8rem; }
+table.list small.sub { display: block; color: var(--muted); font-size: .78rem; }
+textarea.copy { min-height: 90px; font-family: Arial, sans-serif; font-size: .82rem; }
+@media (max-width: 480px) { .kpis { grid-template-columns: 1fr; } }
+
+/* vision phase 3 AFP : accueil allégé */
+.demarrer { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 6px 0 16px; }
+.demarrer p { flex-basis: 100%; margin: 0; font-size: .9rem; color: var(--muted); }
+details.replie { border: 1px solid var(--line); border-radius: 10px; padding: 0 14px; margin: 0 0 16px; background: var(--surface); }
+details.replie > summary { min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; font-weight: 700; color: var(--heading); list-style: none; }
+details.replie > summary::-webkit-details-marker { display: none; }
+details.replie > summary::after { content: "Afficher"; flex: none; font-weight: 400; font-size: .85rem; color: var(--muted); text-decoration: underline; }
+details.replie[open] > summary::after { content: "Masquer"; }
+details.replie > summary:focus-visible { outline: 3px solid var(--heading); outline-offset: 2px; border-radius: 6px; }
+details.replie[open] { padding-bottom: 14px; }
+.exos-t { scroll-margin-top: 12px; margin: 8px 0 12px; }
+.maitrise { color: var(--muted); font-size: .9rem; margin: 8px 0 0; }
+</style>
+<div class="wrap" lang="fr">
+  <header class="site-head">
+    <div class="kicker">ECCG Aimée-Stitelmann · Employé·e de commerce AFP, 1re année · D1 CA1</div>
+    <h1>Atelier Évènements D1</h1>
+    <p class="sub">Planifier un petit évènement, de la fiche évènement au bilan</p>
+    <div class="rule"></div>
+  </header>
+  <nav class="tabs" id="tabs" aria-label="Sections">
+    <a href="#accueil">Accueil</a>
+    <a href="#theorie">Théorie</a>
+    <a href="#exercices">Exercices</a>
+    <a href="#quiz">Quiz</a>
+    <a href="#defis">Défis</a>
+    <a href="#flashcards">Flashcards</a>
+    <a href="#projet">Projet</a>
+  </nav>
+  <main id="app"></main>
+  <footer class="site-foot">Atelier Évènements D1 · Autocorrection, vos saisies et vos résultats restent sur cet appareil et ne sont transmis que par le bouton « Envoyer mon résultat » · Règles genevoises et suisses vérifiées le 6 novembre 2026, sources indiquées dans la théorie</footer>
+</div>
+<script>
+// Théorie, quatre modules. src D = dossiers de Le K (Cours 1 et mandat), E = enrichissement vérifié
+var THEORIE = [
+{
+  id: "m1", label: "Module 1", titre: "Les étapes et les informations", cs: "D1 CA1",
+  resume: "Connaître les six étapes d’un évènement, remplir la fiche évènement et comparer des offres",
+  etapes: [
+    { titre: "Un évènement ne s’improvise pas", src: "D",
+      texte: ["Un apéritif, une séance d’information, une sortie du personnel ou un stand sont des évènements. Pour qu’ils se passent bien, il faut penser à beaucoup de choses.",
+              "On commence par noter toutes ses idées. Ensuite, on les regroupe en familles pour y voir plus clair."],
+      liste: [["Préparer", "Date, heure, budget, nombre de participants, lieu"], ["Organiser", "Traiteur, boissons, matériel, tables"], ["Communiquer", "Invitation, inscriptions, rappel"], ["Le jour même", "Installation, accueil, service, rangement"]],
+      exemple: { titre: "Exemple, une matinée d’accueil", texte: "Le Garage du Lac SA accueille 12 nouveaux apprentis. Il faut penser au petit-déjeuner, à la visite de l’entreprise, aux badges, au matériel à remettre et à l’invitation des formateurs." },
+      check: { q: "Dans quelle famille placez-vous « envoyer l’invitation » ?", options: ["Communiquer", "Préparer", "Organiser", "Le jour même"], answer: 0, expl: "L’invitation sert à informer les participants. C’est de la communication." } },
+    { titre: "Les six étapes", src: "D",
+      texte: ["L’organisation d’un évènement suit toujours les mêmes six étapes, dans le même ordre.",
+              "Le bilan de la dernière étape sert de point de départ pour le prochain évènement."],
+      liste: [["1. Définir l’évènement", "Pourquoi, pour qui, quand, avec quel budget"], ["2. Rassembler les informations", "Lieu, prestataires, offres, autorisations"], ["3. Planifier", "Tâches, responsables, délais, budget"], ["4. Communiquer", "Invitation, inscriptions, rappel"], ["5. Réaliser", "Check-list, accueil, déroulement, rangement"], ["6. Faire le bilan", "Satisfaction, points à améliorer"]],
+      exemple: { titre: "Exemple, la matinée du Garage du Lac SA", texte: "La direction fixe le but et le budget de CHF 500.- (étape 1). L’apprentie demande deux offres de croissants (étape 2). Elle fait la liste des tâches (étape 3). Elle envoie le programme aux formateurs (étape 4). Le jour même, elle suit sa check-list (étape 5). Une semaine après, elle lit les réponses au questionnaire (étape 6)." },
+      check: { q: "Demander deux offres à des traiteurs, c’est quelle étape ?", options: ["2. Rassembler les informations", "1. Définir l’évènement", "3. Planifier", "5. Réaliser"], answer: 0, expl: "On cherche des informations avant de choisir et de planifier." } },
+    { titre: "La fiche évènement et ses sept questions", src: "D",
+      texte: ["Avant de planifier, il faut bien connaître la demande. On note tout dans une fiche évènement.",
+              "La fiche répond à sept questions. Une seule question oubliée peut poser problème le jour même."],
+      liste: [["Quoi ?", "Le type d’évènement et son programme"], ["Pourquoi ?", "Le but, par exemple remercier, informer, fidéliser"], ["Qui ?", "Le public, le nombre de participants, les prestataires"], ["Où ?", "Le lieu, la salle, l’accès, la place"], ["Quand ?", "La date, l’heure de début et de fin, les délais"], ["Comment ?", "Le déroulement, le matériel, la manière d’inviter"], ["Combien ?", "Le budget et le coût de chaque élément"]],
+      exemple: { titre: "Exemple, la matinée du Garage du Lac SA", texte: "Quoi, une matinée d’accueil. Pourquoi, accueillir les nouveaux apprentis. Qui, 12 apprentis et 8 formateurs. Où, dans le garage. Quand, lundi 23 août 2027, de 8 h 30 à 12 h. Comment, petit-déjeuner, visite, remise des badges. Combien, CHF 500.-." },
+      check: { q: "« 12 apprentis et 8 formateurs » répond à quelle question ?", options: ["Qui ?", "Combien ?", "Quoi ?", "Comment ?"], answer: 0, expl: "Qui décrit le public et le nombre de participants. Combien concerne l’argent." } },
+    { titre: "Repérer ce qui manque", src: "D",
+      texte: ["Une demande est souvent incomplète. Il faut repérer ce qui manque et le demander avant de planifier.",
+              "On note les informations manquantes à la fin de la fiche évènement."],
+      exemple: { titre: "Exemple, un courriel de la Pharmacie des Tilleuls", texte: "« Nous aimerions organiser une soirée pour nos 20 meilleurs clients, au printemps, dans la pharmacie, avec un petit apéritif. » Il manque la date exacte, l’heure, le budget et le programme de la soirée." },
+      check: { q: "Dans ce courriel, quelle information est déjà donnée ?", options: ["Le nombre d’invités", "Le budget", "La date exacte", "L’heure de fin"], answer: 0, expl: "Le courriel parle de 20 clients. Le budget, la date et l’heure ne sont pas indiqués." } },
+    { titre: "Où trouver l’information ?", src: "D",
+      texte: ["Les informations manquantes se trouvent à plusieurs endroits. On choisit la source la plus rapide et la plus sûre.",
+              "Chaque prix trouvé doit avoir une source, avec le lien et la date de consultation."],
+      liste: [["Le site du prestataire", "Prix, produits, horaires"], ["Une demande d’offre", "Par courriel ou par téléphone"], ["Les collègues", "Ceux qui ont déjà organisé un évènement"], ["Les archives", "Les documents de l’année précédente"]],
+      exemple: { titre: "Exemple", texte: "Pour savoir combien coûtaient les croissants l’an dernier, l’apprentie regarde dans les archives du garage. Pour le prix de cette année, elle demande une offre à la boulangerie." },
+      check: { q: "Pourquoi faut-il noter la date de consultation d’un prix ?", options: ["Parce qu’un prix peut changer avec le temps", "Parce que c’est plus joli dans le dossier", "Parce que le prix est toujours faux", "Parce que la date remplace le lien"], answer: 0, expl: "Un prix est valable à un moment donné. La date montre quand il a été vérifié." } },
+    { titre: "Comparer au moins deux offres", src: "D",
+      texte: ["Pour bien choisir, on compare toujours au moins deux offres.",
+              "On regarde le prix total, ce qui est compris et la disponibilité. Le prix le plus bas par personne ne donne pas toujours le total le plus bas."],
+      exemple: { titre: "Exemple fictif, 20 petits-déjeuners", texte: "Boulangerie A, CHF 6.- par personne, livraison comprise, total CHF 120.-. Boulangerie B, CHF 5.- par personne, plus CHF 30.- de livraison, total CHF 130.-. L’offre A est moins chère au total." },
+      check: { q: "Traiteur A, CHF 20.- par personne, service compris. Traiteur B, CHF 18.- par personne, plus CHF 100.- de service. Pour 30 personnes, quelle offre est la moins chère ?", options: ["Le traiteur A, CHF 600.-", "Le traiteur B, CHF 540.-", "Le traiteur B, CHF 640.-", "Les deux coûtent pareil"], answer: 0, expl: "A coûte 30 × 20 = CHF 600.-. B coûte 30 × 18 + 100 = CHF 640.-. A est moins cher." } }
+  ],
+  synthese: ["Un évènement se prépare en six étapes, de la définition au bilan.", "La fiche évènement répond à sept questions, quoi, pourquoi, qui, où, quand, comment et combien.", "On repère ce qui manque dans une demande et on le demande avant de planifier.", "Chaque prix a une source et une date de consultation.", "On compare au moins deux offres, en regardant le total et ce qui est compris."]
+},
+{
+  id: "m2", label: "Module 2", titre: "Les outils de planification", cs: "D1 CA1",
+  resume: "Écrire une bonne tâche, choisir les priorités, faire un rétroplanning, un Gantt, des jalons et une check-list",
+  etapes: [
+    { titre: "Une bonne tâche, un verbe, une personne, un délai", src: "D",
+      texte: ["La liste des tâches contient tout ce qu’il faut faire. Chaque tâche commence par un verbe. Elle a un responsable et un délai.",
+              "Une tâche sans verbe est floue. Une tâche sans responsable risque de ne pas être faite. Une tâche sans délai est faite trop tard."],
+      exemple: { titre: "Exemple", texte: "Mal écrit, « Badges ». Bien écrit, « Commander les badges des apprentis, Nora, vendredi 6 août »." },
+      check: { q: "Quelle tâche est bien écrite ?", options: ["Réserver la salle, Samir, 13 novembre", "La salle", "Réserver la salle", "Samir, 13 novembre"], answer: 0, expl: "Elle a un verbe, un responsable et un délai. Les autres oublient au moins un élément." } },
+    { titre: "Les priorités, urgent ou important ?", src: "D",
+      texte: ["Quand il y a beaucoup de tâches, il faut décider par quoi commencer. On se pose deux questions. Est-ce urgent ? Est-ce important ?",
+              "On obtient quatre cases. On l’appelle souvent la matrice d’Eisenhower."],
+      liste: [["Urgent et important", "Je le fais tout de suite"], ["Important, pas urgent", "Je le planifie dans mon agenda"], ["Urgent, pas important", "Je le confie à quelqu’un si possible"], ["Ni l’un ni l’autre", "Je le fais plus tard ou pas du tout"]],
+      exemple: { titre: "Exemple", texte: "La boulangerie ferme à midi et attend la commande pour demain. C’est urgent et important. Samir appelle tout de suite." },
+      check: { q: "Préparer la check-list d’un apéritif qui a lieu dans trois semaines. Quelle case ?", options: ["Important, pas urgent", "Urgent et important", "Urgent, pas important", "Ni l’un ni l’autre"], answer: 0, expl: "La check-list est importante, mais il reste trois semaines. On la planifie." } },
+    { titre: "Le rétroplanning", src: "D",
+      texte: ["Le rétroplanning part de la date de l’évènement. On remonte dans le temps pour fixer la date limite de chaque tâche.",
+              "Une semaine avant, c’est le même jour de la semaine, moins 7 jours. Deux semaines avant, moins 14 jours."],
+      exemple: { titre: "Exemple, matinée du lundi 23 août 2027", texte: "1 semaine avant, lundi 16 août. 2 semaines avant, lundi 9 août. 4 semaines avant, lundi 26 juillet. 6 semaines avant, lundi 12 juillet." },
+      check: { q: "La matinée a lieu le lundi 23 août 2027. Les badges doivent être commandés 3 semaines avant. Quelle date ?", options: ["Lundi 2 août", "Lundi 9 août", "Lundi 26 juillet", "Mardi 3 août"], answer: 0, expl: "23 août moins 21 jours donne le lundi 2 août. Le jour de la semaine reste le lundi." } },
+    { titre: "Le diagramme de Gantt", src: "D",
+      texte: ["Le diagramme de Gantt montre chaque tâche par une barre sur une ligne du temps.",
+              "On voit tout de suite ce qui se fait en même temps et ce qui dure longtemps. Dans Excel, on fait une colonne par semaine."],
+      exemple: { titre: "Exemple", texte: "La barre « Suivre les inscriptions » dure trois semaines. Pendant ce temps, la barre « Préparer la présentation » commence. Les deux tâches se font en même temps." },
+      check: { q: "Votre formatrice veut voir quelles tâches se font la même semaine. Quel outil lui montrez-vous ?", options: ["Le diagramme de Gantt", "La check-list", "La fiche évènement", "Le journal de temps"], answer: 0, expl: "Le Gantt place les tâches sur une ligne du temps. On voit ce qui se passe en même temps." } },
+    { titre: "Le jalon", src: "D",
+      texte: ["Un jalon est une étape importante avec une date fixe. On ne peut pas la dépasser.",
+              "Si un jalon est manqué, la suite du projet est bloquée."],
+      exemple: { titre: "Exemple", texte: "La fin des inscriptions est un jalon. Sans le nombre exact de participants, on ne peut pas confirmer la commande au traiteur." },
+      check: { q: "Quelle date est un bon jalon pour une soirée clients ?", options: ["La fin des inscriptions", "Le jour où l’on choisit la couleur des serviettes", "Une pause café de l’équipe", "La lecture d’un courriel publicitaire"], answer: 0, expl: "La fin des inscriptions bloque la suite. Les autres choix n’ont pas d’effet sur le projet." } },
+    { titre: "La check-list", src: "D",
+      texte: ["La check-list sert à cocher ce qui est fait, surtout le jour même.",
+              "Elle évite d’oublier une chose simple, comme les clés de la salle ou la liste des invités."],
+      exemple: { titre: "Exemple, le jour de la matinée", texte: "Clés de la salle, badges triés par nom, croissants livrés, café prêt, plan de la visite, liste des apprentis." },
+      check: { q: "Quelle est la différence entre la check-list et le rétroplanning ?", options: ["La check-list sert à cocher ce qui est fait, le rétroplanning fixe les dates des tâches", "Ce sont deux mots pour le même outil", "Le rétroplanning sert le jour même, la check-list longtemps avant", "La check-list contient le budget"], answer: 0, expl: "Le rétroplanning fixe les dates en partant de l’évènement. La check-list se coche, surtout le jour J." } }
+  ],
+  synthese: ["Une tâche a un verbe, un responsable et un délai.", "Urgent et important, je le fais tout de suite. Important, pas urgent, je le planifie.", "Le rétroplanning part de la date de l’évènement et remonte le temps.", "Le Gantt montre ce qui se fait en même temps.", "Un jalon est une date fixe qui bloque la suite si on la manque.", "La check-list se coche, surtout le jour même."]
+},
+{
+  id: "m3", label: "Module 3", titre: "Gérer son temps", cs: "D1 CA1",
+  resume: "Utiliser les outils de gestion du temps, tenir un journal et trouver des mesures réalistes",
+  etapes: [
+    { titre: "Des outils pour savoir où passe le temps", src: "D",
+      texte: ["Organiser un évènement demande beaucoup de petites tâches. Il faut vérifier régulièrement comment on utilise son temps."],
+      liste: [["Agenda électronique", "Rendez-vous, délais, plages de travail, disponibilités des collègues"], ["Journal de temps", "Ce que j’ai fait et combien de temps cela a pris"], ["Prévu et réel", "Comparer le temps prévu et le temps utilisé"], ["Liste des tâches cochée", "Ce qui est fait et ce qui reste"], ["Bilan de la semaine", "Ce qui a marché et ce qu’il faut changer"]],
+      exemple: { titre: "Exemple", texte: "Dans un agenda partagé, par exemple dans Outlook, Nora voit que sa formatrice est libre jeudi à 14 h. Elle lui propose ce moment pour valider le budget." },
+      check: { q: "Quel outil montre les disponibilités des collègues ?", options: ["L’agenda partagé", "La check-list", "Le journal de temps", "Le bilan de la semaine"], answer: 0, expl: "Un agenda partagé affiche les plages libres et occupées de chacun." } },
+    { titre: "Le journal de temps, prévu et réel", src: "D",
+      texte: ["Dans le journal de temps, on note chaque tâche, le temps prévu et le temps réel. On ajoute une remarque.",
+              "Quand le temps réel dépasse beaucoup le temps prévu, il faut chercher pourquoi."],
+      exemple: { titre: "Exemple, journal de Samir", texte: "Rédiger l’invitation, prévu 20 min, réel 50 min. Remarque, je ne savais pas quelles informations mettre. Comparer deux offres, prévu 30 min, réel 30 min." },
+      check: { q: "Dans le journal de Samir, quelle tâche a pris du retard ?", options: ["Rédiger l’invitation", "Comparer deux offres", "Les deux", "Aucune"], answer: 0, expl: "L’invitation a pris 30 minutes de plus que prévu. La comparaison a pris le temps prévu." } },
+    { titre: "Les voleurs de temps", src: "D",
+      texte: ["Certains comportements font perdre beaucoup de temps sans qu’on s’en rende compte. On les appelle les voleurs de temps."],
+      liste: [["Les interruptions", "Un collègue qui passe, un appel"], ["Les notifications", "Téléphone et messagerie"], ["Les recherches mal préparées", "Chercher sans savoir ce que l’on veut"], ["Les réunions sans ordre du jour", "On parle de tout et on ne décide rien"], ["Les tâches remises au lendemain", "Elles deviennent urgentes"]],
+      check: { q: "Samir répond à chaque notification pendant qu’il rédige. Quel voleur de temps ?", options: ["Les notifications", "Les réunions sans ordre du jour", "Les recherches mal préparées", "Les tâches remises au lendemain"], answer: 0, expl: "Chaque notification coupe son travail. Il doit ensuite se reconcentrer." } },
+    { titre: "Du constat à la mesure", src: "D",
+      texte: ["Après le constat, on propose une mesure. Une bonne mesure est concrète. On peut la faire dès demain et vérifier si elle marche.",
+              "« Je vais mieux m’organiser » n’est pas une mesure, c’est un souhait."],
+      exemple: { titre: "Exemple", texte: "Constat, l’invitation a pris 30 minutes de trop. Mesure, avant de rédiger, je reprends la fiche évènement et je note les sept réponses à mettre dans l’invitation." },
+      check: { q: "Quelle mesure est concrète ?", options: ["Je coupe les notifications pendant 45 minutes quand je rédige", "Je vais faire plus attention", "Je vais être plus efficace", "Je vais mieux gérer mon temps"], answer: 0, expl: "Elle dit quoi faire, quand et combien de temps. Les autres sont des souhaits." } }
+  ],
+  synthese: ["L’agenda, le journal de temps, la liste cochée et le bilan de la semaine aident à gérer son temps.", "Le journal compare le temps prévu et le temps réel.", "Les voleurs de temps sont les interruptions, les notifications, les recherches mal préparées, les réunions sans ordre du jour et les tâches remises.", "Une bonne mesure est concrète et peut être vérifiée."]
+},
+{
+  id: "m4", label: "Pour aller plus loin", titre: "Le projet en pratique", cs: "D1 Projet",
+  resume: "Autorisations à Genève, vaisselle, allergènes, voyage en groupe, procès-verbal et questionnaire",
+  etapes: [
+    { titre: "Un évènement dehors demande une autorisation", src: "E",
+      texte: ["Un évènement sur le domaine public, par exemple un stand dans un parc ou sur une place, demande une autorisation en Ville de Genève.",
+              "La demande doit partir au moins 30 jours avant. Pour un évènement plus grand, il faut parfois 60 ou même 90 jours. La demande se fait en ligne, sur le guichet « manifestations » de l’État de Genève."],
+      exemple: { titre: "Exemple", texte: "Un stand sur un marché le samedi 13 mars 2027. 30 jours avant, c’est le jeudi 11 février 2027. Il vaut mieux envoyer la demande avant, pour garder de la marge." },
+      source: "Ville de Genève, « Organiser une manifestation en ville de Genève », geneve.ch/demarches/manifestation, consulté le 6 novembre 2026.",
+      check: { q: "Un stand dans un parc a lieu le jeudi 20 mai 2027. Quel est le dernier jour pour envoyer la demande, 30 jours avant ?", options: ["Mardi 20 avril 2027", "Jeudi 13 mai 2027", "Jeudi 20 mai 2027", "Samedi 20 mars 2027"], answer: 0, expl: "Le 20 mai moins 30 jours donne le 20 avril. Avril compte 30 jours." } },
+    { titre: "La vaisselle réutilisable à Genève", src: "E",
+      texte: ["En Ville de Genève, la vaisselle réutilisable est obligatoire pour les activités qui ont besoin d’une autorisation sur le domaine public. Cela concerne aussi les stands de marché qui font déguster sur place.",
+              "La vaisselle jetable est interdite, même en carton ou compostable. Les cure-dents, les petites piques en bois et les serviettes en papier restent admis."],
+      exemple: { titre: "Exemple", texte: "Pour une dégustation de chocolats sur un marché, le groupe choisit des piques en bambou. Il ne propose pas de boissons, pour éviter les gobelets." },
+      source: "Ville de Genève, « Vaisselle réutilisable obligatoire », geneve.ch, consulté le 6 novembre 2026. La règle date d’avril 2024, avec une tolérance jusqu’au 1er avril 2025.",
+      check: { q: "Pour une dégustation sur un stand du marché, que peut-on utiliser ?", options: ["Des petites piques en bois", "Des gobelets en carton", "Des assiettes compostables", "Des couverts en plastique"], answer: 0, expl: "Les petites piques en bois restent admises. La vaisselle jetable est interdite, même en carton ou compostable." } },
+    { titre: "Les allergènes", src: "E",
+      texte: ["En Suisse, quand on sert de la nourriture, il faut pouvoir informer les clients sur les allergènes, par exemple le gluten, le lait ou les noix.",
+              "En principe, l’information est écrite. Elle peut être donnée oralement si une mention écrite indique qu’on peut la demander au personnel."],
+      exemple: { titre: "Exemple", texte: "Pour un apéritif, l’apprentie demande au traiteur la liste des allergènes de chaque plat. Elle pose une petite carte sur le buffet, « Informations sur les allergènes auprès de notre personnel »." },
+      source: "Office fédéral de la sécurité alimentaire et des affaires vétérinaires (OSAV), « Informations sur les aliments vendus en vrac », blv.admin.ch, consulté le 6 novembre 2026.",
+      check: { q: "Un invité demande si un plat contient des noix. Que faut-il avoir prévu ?", options: ["L’information sur les allergènes, par écrit ou auprès du personnel", "Rien, ce n’est pas obligatoire", "Seulement le prix du plat", "Un autre traiteur"], answer: 0, expl: "L’information sur les allergènes doit être disponible. On la demande au traiteur à l’avance." } },
+    { titre: "Voyager en groupe en train", src: "E",
+      texte: ["Pour une sortie en transports publics, les CFF proposent un billet de groupe dès 10 personnes, avec une réduction.",
+              "Le billet de groupe s’achète à l’avance, au moins deux jours ouvrés avant le départ. Il faut donc le mettre dans le rétroplanning."],
+      exemple: { titre: "Exemple", texte: "Une sortie a lieu le samedi 18 septembre. Le groupe note la tâche « Acheter le billet de groupe, Yanis, vendredi 10 septembre », un peu plus d’une semaine avant, pour garder de la marge." },
+      source: "CFF, « Billets de groupe », sbb.ch, consulté le 6 novembre 2026. Les conditions peuvent changer, il faut les vérifier au moment de réserver.",
+      check: { q: "Pourquoi l’achat du billet de groupe doit-il figurer dans le rétroplanning ?", options: ["Parce qu’il doit être acheté quelques jours avant le départ", "Parce qu’il s’achète dans le train", "Parce qu’il est gratuit", "Parce qu’il remplace l’invitation"], answer: 0, expl: "Le billet de groupe ne s’achète pas au dernier moment. Il faut fixer sa date limite." } },
+    { titre: "Le procès-verbal d’une séance", src: "D",
+      texte: ["Le procès-verbal, ou PV, garde une trace écrite d’une séance. Il évite les disputes du type « on n’avait jamais dit ça ».",
+              "Dans le projet, le secrétaire du groupe le rédige à chaque séance."],
+      liste: [["Date et lieu", "Quand et où la séance a eu lieu"], ["Présents", "Qui était là, et qui était absent"], ["Décisions", "Ce que le groupe a décidé"], ["Tâches et délais", "Qui fait quoi, pour quand"]],
+      exemple: { titre: "Exemple", texte: "Séance du 12 novembre. Présents, Nora, Yanis, Chloé. Décision, le groupe choisit l’offre A. Tâche, Yanis envoie la demande d’autorisation, délai 29 janvier." },
+      check: { q: "Quel élément doit figurer dans un procès-verbal ?", options: ["Les décisions prises", "Les blagues de la séance", "Les notes personnelles de chacun", "Le menu de midi"], answer: 0, expl: "Le PV note la date, les présents, les décisions, les tâches et les délais." } },
+    { titre: "Le questionnaire de feed-back", src: "D",
+      texte: ["Après l’évènement, on demande aux participants ce qu’ils ont pensé. Un questionnaire court donne plus de réponses qu’un long.",
+              "On mélange plusieurs types de questions. Ensuite, on lit les réponses et on propose deux mesures d’amélioration."],
+      liste: [["Question fermée", "Avez-vous trouvé facilement le lieu ? Oui ou non"], ["Échelle", "Notez l’accueil de 1 à 5"], ["Question ouverte", "Que faudrait-il changer la prochaine fois ?"]],
+      exemple: { titre: "Exemple", texte: "8 personnes sur 20 trouvent la présentation trop longue. Mesure, réduire la présentation de 20 à 10 minutes la prochaine fois." },
+      check: { q: "« Notez l’accueil de 1 à 5 » est une question", options: ["à échelle", "ouverte", "fermée, oui ou non", "piège"], answer: 0, expl: "La personne choisit une note sur une échelle de 1 à 5." } }
+  ],
+  synthese: ["Un évènement sur le domaine public à Genève demande une autorisation, au moins 30 jours avant.", "En Ville de Genève, la vaisselle jetable est interdite sur le domaine public, les petites piques en bois restent admises.", "Il faut pouvoir informer les invités sur les allergènes.", "Un billet de groupe CFF s’achète à l’avance, il entre dans le rétroplanning.", "Le PV note la date, les présents, les décisions, les tâches et les délais.", "Le questionnaire mélange questions fermées, échelles et questions ouvertes."]
+}
+];
+
+// Exercices, six séries. Les trois premiers exercices de chaque série portent un indice.
+var SERIES = [
+{
+  id: "s1", titre: "Les six étapes", module: "m1",
+  ex: [
+    { type: "qcm", src: "D", indice: "Cherche-t-on, décide-t-on ou informe-t-on ?", q: "Fixer avec la direction le but et le budget de l’évènement. Quelle étape ?", options: ["1. Définir l’évènement", "2. Rassembler les informations", "3. Planifier", "4. Communiquer"], answer: 0, expl: "Le but et le budget se fixent tout au début. C’est la définition de l’évènement." },
+    { type: "classer", src: "D", indice: "Pensez à l’ordre, avant, pendant et après l’évènement.", q: "Pour la soirée d’une assurance, classez chaque action dans son étape.", categories: ["Informations", "Planifier", "Communiquer", "Réaliser", "Bilan"], items: [["Comparer deux offres de salles", 0], ["Établir la liste des tâches", 1], ["Envoyer un rappel aux invités", 2], ["Accueillir les invités à l’entrée", 3], ["Lire les réponses au questionnaire", 4]], expl: "On cherche, on planifie, on informe, on réalise, puis on fait le bilan." },
+    { type: "vf", src: "D", indice: "Que fait-on avec le bilan d’un évènement ?", q: "Le bilan ne sert à rien une fois l’évènement terminé.", answer: false, expl: "Faux. Le bilan sert de point de départ pour le prochain évènement." },
+    { type: "trous", src: "D", q: "Complétez l’ordre des étapes.", texte: "D’abord, on {} l’évènement. Ensuite, on rassemble les informations, puis on {}. Après, on {} avec les invités. Le jour même, on {}. Enfin, on fait le {}.", answers: ["définit", "planifie", "communique", "réalise", "bilan"], bank: ["budget"], expl: "Définir, rassembler, planifier, communiquer, réaliser, faire le bilan." },
+    { type: "qcm", src: "D", q: "Mettre les tables en place une heure avant l’apéritif. Quelle étape ?", options: ["5. Réaliser", "3. Planifier", "4. Communiquer", "6. Faire le bilan"], answer: 0, expl: "C’est une action du jour même. On réalise l’évènement." },
+    { type: "situation", src: "D", q: "La matinée du Garage du Lac SA", scenario: "Nora organise la matinée d’accueil des apprentis. Elle a déjà fixé le budget avec la direction et demandé deux offres de croissants.", parts: [
+      { q: "Quelle étape vient ensuite ?", options: ["3. Planifier", "1. Définir l’évènement", "5. Réaliser", "6. Faire le bilan"], answer: 0 },
+      { q: "Que fait-elle à cette étape ?", options: ["La liste des tâches et le rétroplanning", "L’accueil des apprentis", "Le questionnaire de satisfaction", "Le choix du but de la matinée"], answer: 0 }],
+      expl: "Après les étapes 1 et 2, Nora planifie. Elle écrit la liste des tâches et fixe les dates." }
+  ]
+},
+{
+  id: "s2", titre: "La fiche évènement et les offres", module: "m1",
+  ex: [
+    { type: "assoc", src: "D", indice: "Combien parle d’argent, qui parle de personnes.", q: "Associez chaque information à sa question.", pairs: [["Présenter un nouveau vélo électrique", "Pourquoi ?"], ["25 clients invités", "Qui ?"], ["Jeudi à 7 h 30", "Quand ?"], ["CHF 900.- au maximum", "Combien ?"], ["Dans le magasin", "Où ?"]], expl: "Chaque information de la demande trouve sa place dans la fiche évènement." },
+    { type: "qcm", src: "D", indice: "Cherchez ce qui décrit le déroulement.", q: "« Une présentation de 15 minutes, puis des essais » répond à quelle question ?", options: ["Comment ?", "Quoi ?", "Pourquoi ?", "Quand ?"], answer: 0, expl: "Comment décrit le déroulement et le matériel. Quoi indique seulement le type d’évènement." },
+    { type: "situation", src: "D", indice: "Relisez la demande, mot par mot.", q: "Le courriel de l’Imprimerie Arve SA", scenario: "« Nous fêtons les 20 ans de l’imprimerie. Nous aimerions inviter nos 60 clients à un apéritif, dans notre atelier, un vendredi de juin, dès 17 h. » M. Duval", parts: [
+      { q: "Pourquoi organise-t-on cet apéritif ?", options: ["Fêter les 20 ans de l’imprimerie", "Présenter un nouveau produit", "Accueillir des apprentis", "Remercier les fournisseurs"], answer: 0 },
+      { q: "Quelle information manque ?", options: ["Le budget", "Le nombre d’invités", "Le lieu", "L’heure de début"], answer: 0 }],
+      expl: "Le but, le nombre, le lieu et l’heure sont donnés. Le budget manque, il faut le demander à M. Duval." },
+    { type: "vf", src: "D", q: "L’offre avec le prix par personne le plus bas est toujours la moins chère au total.", answer: false, expl: "Faux. Il faut ajouter ce qui n’est pas compris, par exemple la livraison ou le service." },
+    { type: "qcm", src: "D", q: "Salle A, CHF 300.-, nettoyage compris. Salle B, CHF 250.-, plus CHF 80.- de nettoyage. Laquelle est la moins chère ?", options: ["La salle A, CHF 300.-", "La salle B, CHF 250.-", "La salle B, CHF 330.-", "Elles coûtent pareil"], answer: 0, expl: "B coûte 250 + 80 = CHF 330.-. A coûte CHF 300.- en tout. A est moins chère." },
+    { type: "libre", src: "D", q: "Un traiteur vous envoie une offre. Citez trois éléments à vérifier avant de la choisir.", modele: "Le prix total, ce qui est compris (livraison, service, vaisselle) et la disponibilité à la date de l’évènement.", criteres: ["J’ai cité le prix total", "J’ai cité ce qui est compris", "J’ai cité la disponibilité à la date"] }
+  ]
+},
+{
+  id: "s3", titre: "Les outils de planification", module: "m2",
+  ex: [
+    { type: "classer", src: "D", indice: "Verbe, responsable, délai. Que manque-t-il ?", q: "Chaque tâche est-elle complète ? Sinon, que lui manque-t-il ?", categories: ["Complète", "Sans verbe", "Sans responsable", "Sans délai"], items: [["Commander les croissants, Yanis, 18 août", 0], ["Badges, Nora, 6 août", 1], ["Envoyer le programme, 9 août", 2], ["Préparer le plan de la visite, Chloé", 3], ["Réserver la salle, Samir, 13 novembre", 0]], expl: "Une tâche complète a un verbe, un responsable et un délai." },
+    { type: "assoc", src: "D", indice: "Cocher, remonter le temps, voir en même temps.", q: "Associez chaque situation à l’outil utilisé.", pairs: [["Le jour J, Samir coche les verres et les boissons", "Check-list"], ["Nora calcule la date d’envoi des invitations", "Rétroplanning"], ["La fin des inscriptions ne peut pas bouger", "Jalon"], ["La formatrice veut voir ce qui se fait la même semaine", "Diagramme de Gantt"]], expl: "Chaque outil a son rôle. Ensemble, ils permettent de ne rien oublier." },
+    { type: "qcm", src: "D", indice: "Que se passe-t-il si cette date est dépassée ?", q: "Pour un stand sur un marché, quelle tâche est le meilleur jalon ?", options: ["Recevoir l’autorisation de la Ville", "Choisir la couleur des nappes", "Imprimer un deuxième plan", "Prendre une photo du stand"], answer: 0, expl: "Sans autorisation, pas de stand. Cette date bloque toute la suite." },
+    { type: "vf", src: "D", q: "« Invitations » est une tâche bien écrite.", answer: false, expl: "Faux. Il manque un verbe, un responsable et un délai. Par exemple, « Envoyer les invitations, Chloé, 20 novembre »." },
+    { type: "qcm", src: "D", q: "Dans un diagramme de Gantt, que représente une barre ?", options: ["Une tâche et sa durée", "Le budget d’une tâche", "Le nom du responsable", "Un invité"], answer: 0, expl: "Chaque barre est une tâche placée sur la ligne du temps. Sa longueur montre la durée." },
+    { type: "libre", src: "D", q: "Réécrivez la tâche « Café » pour qu’elle soit claire.", modele: "Par exemple, « Commander le café et le lait pour 20 personnes, Yanis, vendredi 20 août ».", criteres: ["Ma tâche commence par un verbe", "Elle a un responsable", "Elle a un délai"] }
+  ]
+},
+{
+  id: "s4", titre: "Priorités et rétroplanning", module: "m2",
+  ex: [
+    { type: "classer", src: "D", indice: "Deux questions, est-ce urgent, est-ce important ?", q: "Lundi matin, Chloé a plusieurs tâches. Classez-les.", categories: ["Tout de suite", "Je planifie", "Je confie", "Plus tard"], items: [["Le traiteur attend le nombre de plats végétariens avant midi", 0], ["Comparer des salles pour une sortie dans deux mois", 1], ["Trier des prospectus, d’autres peuvent le faire", 2], ["Lire une lettre d’information publicitaire", 3]], expl: "Urgent et important, tout de suite. Important, pas urgent, je planifie. Urgent, pas important, je confie. Ni l’un ni l’autre, plus tard." },
+    { type: "qcm", src: "D", indice: "Moins 7 jours, le jour de la semaine ne change pas.", q: "La soirée a lieu le jeudi 16 septembre 2027. Envoyer les invitations 2 semaines avant. Quelle date ?", options: ["Jeudi 2 septembre", "Jeudi 9 septembre", "Lundi 2 septembre", "Jeudi 26 août"], answer: 0, expl: "16 septembre moins 14 jours donne le jeudi 2 septembre." },
+    { type: "qcm", src: "D", indice: "Quatre semaines, c’est 28 jours.", q: "La soirée a lieu le jeudi 16 septembre 2027. Réserver la salle 4 semaines avant. Quelle date ?", options: ["Jeudi 19 août", "Jeudi 26 août", "Jeudi 12 août", "Vendredi 20 août"], answer: 0, expl: "16 septembre moins 28 jours donne le jeudi 19 août." },
+    { type: "vf", src: "D", q: "Dans un rétroplanning, on part d’aujourd’hui et on avance jusqu’à l’évènement.", answer: false, expl: "Faux. On part de la date de l’évènement et on remonte dans le temps." },
+    { type: "qcm", src: "D", q: "Un client attend ce soir l’offre que vous devez lui envoyer. Quelle case ?", options: ["Urgent et important", "Important, pas urgent", "Urgent, pas important", "Ni l’un ni l’autre"], answer: 0, expl: "Le client attend ce soir, c’est urgent. C’est aussi important pour l’entreprise." },
+    { type: "situation", src: "D", q: "Le rétroplanning de Yanis", scenario: "La matinée a lieu le lundi 23 août 2027. Yanis doit envoyer le programme 2 semaines avant et confirmer le nombre de croissants 1 semaine avant.", parts: [
+      { q: "Date d’envoi du programme ?", options: ["Lundi 9 août", "Lundi 16 août", "Lundi 2 août", "Mardi 10 août"], answer: 0 },
+      { q: "Date de confirmation des croissants ?", options: ["Lundi 16 août", "Lundi 9 août", "Vendredi 20 août", "Lundi 23 août"], answer: 0 }],
+      expl: "23 août moins 14 jours, lundi 9 août. 23 août moins 7 jours, lundi 16 août." }
+  ]
+},
+{
+  id: "s5", titre: "Gérer son temps", module: "m3",
+  ex: [
+    { type: "assoc", src: "D", indice: "Lisez bien le verbe de chaque phrase.", q: "Associez chaque besoin à l’outil.", pairs: [["Voir quand ma formatrice est libre", "Agenda partagé"], ["Noter ce que j’ai fait et combien de temps", "Journal de temps"], ["Voir d’un coup d’œil ce qui reste à faire", "Liste des tâches cochée"], ["Me demander vendredi ce qu’il faut changer", "Bilan de la semaine"]], expl: "Chaque outil répond à un besoin différent." },
+    { type: "classer", src: "D", indice: "Interruption, notification, recherche, réunion, report.", q: "Quel voleur de temps ?", categories: ["Interruptions", "Notifications", "Recherche mal préparée", "Réunion sans ordre du jour", "Tâche remise"], items: [["Un collègue passe toutes les dix minutes pour discuter", 0], ["Le téléphone vibre à chaque message", 1], ["Chercher une salle sans critères", 2], ["Une séance où l’on parle de tout sans rien décider", 3], ["Repousser chaque jour l’appel au traiteur", 4]], expl: "Repérer le voleur de temps aide à trouver la bonne mesure." },
+    { type: "qcm", src: "D", indice: "Comparez le prévu et le réel de chaque ligne.", q: "Journal de Chloé. Invitation, prévu 20 min, réel 25 min. Recherche de salles, prévu 30 min, réel 75 min. Check-list, prévu 15 min, réel 15 min. Quelle tâche pose problème ?", options: ["La recherche de salles", "L’invitation", "La check-list", "Aucune"], answer: 0, expl: "La recherche a pris 45 minutes de plus que prévu. C’est le plus grand écart." },
+    { type: "qcm", src: "D", q: "Chloé n’avait aucun critère pour chercher une salle. Quelle mesure est la meilleure ?", options: ["Noter les critères, places, prix et accès, avant de chercher", "Chercher plus vite", "Ne plus chercher de salle", "Demander à quelqu’un de chercher à sa place à chaque fois"], answer: 0, expl: "Le problème vient du manque de critères. La mesure s’attaque à cette cause." },
+    { type: "vf", src: "D", q: "« Je vais mieux m’organiser » est une mesure réaliste.", answer: false, expl: "Faux. C’est un souhait. Une mesure dit quoi faire, et on peut vérifier si elle est faite." },
+    { type: "libre", src: "D", q: "Vous perdez du temps à cause des notifications. Écrivez une mesure concrète.", modele: "Par exemple, « Pendant les séances de projet, je mets mon téléphone en mode silencieux et je lis mes messages seulement à la pause ».", criteres: ["Ma mesure dit ce que je fais", "Elle dit quand je le fais", "On peut vérifier si je l’ai faite"] }
+  ]
+},
+{
+  id: "s6", titre: "Pour aller plus loin", module: "m4",
+  ex: [
+    { type: "qcm", src: "E", indice: "Pensez à l’espace public.", q: "Quel évènement demande une autorisation de la Ville de Genève ?", options: ["Un stand de dégustation sur une place", "Un apéritif dans la salle de conférence de l’entreprise", "Une séance d’information dans un bureau", "Un petit-déjeuner dans le magasin"], answer: 0, expl: "Le stand est sur le domaine public. Les autres évènements ont lieu dans les locaux de l’entreprise." },
+    { type: "classer", src: "E", indice: "Jetable interdit, même compostable.", q: "Sur un stand de dégustation en Ville de Genève, est-ce admis ?", categories: ["Admis", "Interdit"], items: [["Petites piques en bois", 0], ["Serviettes en papier", 0], ["Gobelets en carton", 1], ["Assiettes compostables", 1], ["Verres réutilisables", 0]], expl: "La vaisselle jetable est interdite, quelle que soit sa matière. Les piques, les cure-dents, les serviettes et la vaisselle réutilisable sont admis." },
+    { type: "vf", src: "E", indice: "Pensez à l’invité qui ne mange pas de noix.", q: "Pour un apéritif, il faut pouvoir informer les invités sur les allergènes des plats.", answer: true, expl: "Vrai. L’information est écrite, ou donnée par le personnel si une mention écrite l’indique." },
+    { type: "assoc", src: "D", q: "Associez chaque élément du procès-verbal à un exemple.", pairs: [["Date", "Jeudi 12 novembre 2026"], ["Présents", "Nora, Yanis, Chloé"], ["Décision", "Le groupe choisit l’offre A"], ["Tâche et délai", "Yanis envoie la demande, 29 janvier"]], expl: "Le PV garde une trace de qui était là, de ce qui a été décidé et de qui fait quoi." },
+    { type: "qcm", src: "D", q: "Quelle question est ouverte ?", options: ["Que faudrait-il changer la prochaine fois ?", "Avez-vous trouvé facilement le lieu ?", "Notez l’accueil de 1 à 5", "Êtes-vous venu en tram ?"], answer: 0, expl: "La personne répond avec ses propres mots. Les autres se répondent par oui, non ou une note." },
+    { type: "situation", src: "E", q: "Une sortie en train", scenario: "Une entreprise organise une sortie en train pour 12 collaborateurs. L’apprentie veut un billet de groupe CFF.", parts: [
+      { q: "Où vérifie-t-elle les conditions du billet de groupe ?", options: ["Sur le site des CFF, au moment de réserver", "Dans une offre de l’an dernier", "Dans le journal de temps", "Dans le procès-verbal"], answer: 0 },
+      { q: "Quand faut-il l’acheter ?", options: ["À l’avance, au moins deux jours ouvrés avant le départ", "Dans le train", "Le jour même à la gare", "Après la sortie"], answer: 0 }],
+      expl: "Les conditions peuvent changer, on les vérifie sur le site des CFF. En novembre 2026, le billet de groupe existe dès 10 personnes et s’achète au moins deux jours ouvrés avant le départ." }
+  ]
+}
+];
+
+// Quiz, flashcards, défis et outils du projet
+var QUIZ = [
+  { m: "m1", src: "D", q: "Quelle est la première étape de l’organisation d’un évènement ?", options: ["Définir l’évènement", "Planifier", "Communiquer", "Rassembler les informations"], answer: 0, expl: "On commence par le but, le public, la date et le budget." },
+  { m: "m1", src: "D", q: "Quelle est la dernière étape ?", options: ["Faire le bilan", "Réaliser", "Communiquer", "Planifier"], answer: 0, expl: "Le bilan vient après l’évènement. Il prépare le suivant." },
+  { m: "m1", src: "D", q: "Envoyer les invitations et suivre les inscriptions, c’est l’étape", options: ["Communiquer", "Planifier", "Réaliser", "Définir l’évènement"], answer: 0, expl: "On informe les invités et on gère leurs réponses." },
+  { m: "m1", src: "D", q: "Combien de questions compte la fiche évènement ?", options: ["Sept", "Cinq", "Six", "Dix"], answer: 0, expl: "Quoi, pourquoi, qui, où, quand, comment et combien." },
+  { m: "m1", src: "D", q: "« Remercier les collaborateurs » répond à la question", options: ["Pourquoi ?", "Quoi ?", "Qui ?", "Comment ?"], answer: 0, expl: "C’est le but de l’évènement." },
+  { m: "m1", src: "D", q: "« CHF 800.- au maximum » répond à la question", options: ["Combien ?", "Quand ?", "Qui ?", "Quoi ?"], answer: 0, expl: "Combien concerne le budget et les coûts." },
+  { m: "m1", src: "D", q: "Combien d’offres faut-il comparer au minimum ?", options: ["Deux", "Une", "Cinq", "Dix"], answer: 0, expl: "On compare toujours au moins deux offres." },
+  { m: "m1", src: "D", q: "Pour chaque prix du dossier, il faut indiquer", options: ["la source et la date de consultation", "seulement le montant", "le nom de l’élève qui l’a trouvé", "la couleur du produit"], answer: 0, expl: "La source et la date permettent de vérifier le prix." },
+  { m: "m2", src: "D", q: "Une bonne tâche contient", options: ["un verbe, un responsable et un délai", "un nom et un prix", "seulement un verbe", "une date et un lieu"], answer: 0, expl: "Le verbe dit quoi faire, le responsable qui, le délai quand." },
+  { m: "m2", src: "D", q: "Une tâche importante mais pas urgente,", options: ["je la planifie dans mon agenda", "je la fais tout de suite", "je la confie à quelqu’un", "je ne la fais pas"], answer: 0, expl: "Elle compte, mais il reste du temps. On lui réserve un moment." },
+  { m: "m2", src: "D", q: "Une tâche urgente mais pas importante,", options: ["je la confie à quelqu’un si possible", "je la fais tout de suite", "je la planifie plus tard", "je l’oublie"], answer: 0, expl: "Elle doit être faite vite, mais pas forcément par moi." },
+  { m: "m2", src: "D", q: "Le rétroplanning part", options: ["de la date de l’évènement", "d’aujourd’hui", "du budget", "de la liste des invités"], answer: 0, expl: "On remonte le temps depuis la date de l’évènement." },
+  { m: "m2", src: "D", q: "Évènement le vendredi 18 décembre. Une semaine avant, c’est le", options: ["vendredi 11 décembre", "jeudi 11 décembre", "vendredi 4 décembre", "lundi 14 décembre"], answer: 0, expl: "18 moins 7 égale 11, et le jour reste le vendredi." },
+  { m: "m2", src: "D", q: "Quel outil montre les tâches par des barres sur une ligne du temps ?", options: ["Le diagramme de Gantt", "La check-list", "Le procès-verbal", "La fiche évènement"], answer: 0, expl: "Chaque barre représente une tâche et sa durée." },
+  { m: "m2", src: "D", q: "Une étape importante avec une date fixe s’appelle", options: ["un jalon", "une check-list", "une priorité", "un voleur de temps"], answer: 0, expl: "Le jalon ne peut pas être déplacé." },
+  { m: "m2", src: "D", q: "Le jour même, on utilise surtout", options: ["la check-list", "le rétroplanning", "la comparaison des offres", "le bilan"], answer: 0, expl: "On coche ce qui est prêt, pour ne rien oublier." },
+  { m: "m3", src: "D", q: "Le journal de temps compare", options: ["le temps prévu et le temps réel", "les prix de deux offres", "les présents et les absents", "le budget et les dépenses"], answer: 0, expl: "On voit quelles tâches prennent plus de temps que prévu." },
+  { m: "m3", src: "D", q: "Une réunion sans ordre du jour est", options: ["un voleur de temps", "un jalon", "un outil de planification", "une bonne pratique"], answer: 0, expl: "On parle de tout sans rien décider, le temps passe." },
+  { m: "m3", src: "D", q: "Quelle mesure est concrète ?", options: ["Je lis mes messages seulement à la pause", "Je vais faire mieux", "Je serai plus organisé", "Je vais essayer"], answer: 0, expl: "Elle dit quoi faire et quand. On peut la vérifier." },
+  { m: "m3", src: "D", q: "Quel outil montre les disponibilités des collègues ?", options: ["L’agenda partagé", "Le journal de temps", "La check-list", "Le Gantt"], answer: 0, expl: "Dans Outlook par exemple, on voit les plages libres des collègues." },
+  { m: "m4", src: "E", q: "À Genève, un stand sur le domaine public demande une autorisation au moins", options: ["30 jours avant", "2 jours avant", "1 an avant", "le jour même"], answer: 0, expl: "Selon la Ville de Genève, au moins 30 jours avant, plus pour un grand évènement." },
+  { m: "m4", src: "E", q: "Sur un stand de dégustation en Ville de Genève, on peut utiliser", options: ["des petites piques en bois", "des gobelets en carton", "des assiettes compostables", "des couverts en plastique"], answer: 0, expl: "La vaisselle jetable est interdite, même compostable." },
+  { m: "m4", src: "D", q: "Qui rédige le procès-verbal dans le groupe ?", options: ["Le ou la secrétaire", "Le ou la coordinateur·trice", "Le ou la responsable des documents", "L’enseignant"], answer: 0, expl: "Le mandat donne ce rôle au secrétaire, qui change à chaque séance." },
+  { m: "m4", src: "D", q: "Après le questionnaire de feed-back, il faut proposer", options: ["deux mesures d’amélioration", "un nouveau budget", "une nouvelle date", "un autre évènement"], answer: 0, expl: "Le mandat demande deux mesures tirées des réponses." }
+];
+
+var CARTES = [
+  { m: "m1", r: "Les six étapes d’un évènement ?", v: "Définir, rassembler les informations, planifier, communiquer, réaliser, faire le bilan." },
+  { m: "m1", r: "Étape 1, définir l’évènement", v: "Pourquoi, pour qui, quand, avec quel budget." },
+  { m: "m1", r: "Étape 2, rassembler les informations", v: "Lieu, prestataires, offres, autorisations." },
+  { m: "m1", r: "Étape 3, planifier", v: "Tâches, responsables, délais, budget." },
+  { m: "m1", r: "Étape 4, communiquer", v: "Invitation, inscriptions, rappel." },
+  { m: "m1", r: "Étape 5, réaliser", v: "Check-list, accueil, déroulement, rangement." },
+  { m: "m1", r: "Étape 6, faire le bilan", v: "Satisfaction des participants et points à améliorer." },
+  { m: "m1", r: "Fiche évènement", v: "Document qui répond aux sept questions de la demande." },
+  { m: "m1", r: "Les sept questions ?", v: "Quoi, pourquoi, qui, où, quand, comment, combien." },
+  { m: "m1", r: "Pourquoi ?", v: "Le but de l’évènement, remercier, informer, fidéliser." },
+  { m: "m1", r: "Comment ?", v: "Le déroulement, le matériel et la manière d’inviter." },
+  { m: "m1", r: "Comparer des offres", v: "Au moins deux, avec le prix total, ce qui est compris et la disponibilité." },
+  { m: "m1", r: "Source d’un prix", v: "Le site ou l’offre, avec le lien et la date de consultation." },
+  { m: "m2", r: "Liste des tâches", v: "Toutes les tâches, chacune avec un verbe, un responsable et un délai." },
+  { m: "m2", r: "Urgent et important", v: "Je le fais tout de suite." },
+  { m: "m2", r: "Important, pas urgent", v: "Je le planifie dans mon agenda." },
+  { m: "m2", r: "Urgent, pas important", v: "Je le confie à quelqu’un si possible." },
+  { m: "m2", r: "Rétroplanning", v: "On part de la date de l’évènement et on remonte le temps." },
+  { m: "m2", r: "Diagramme de Gantt", v: "Une barre par tâche sur une ligne du temps." },
+  { m: "m2", r: "Jalon", v: "Une étape importante avec une date fixe à ne pas dépasser." },
+  { m: "m2", r: "Check-list", v: "Une liste à cocher, surtout le jour même." },
+  { m: "m3", r: "Journal de temps", v: "Chaque tâche avec le temps prévu, le temps réel et une remarque." },
+  { m: "m3", r: "Agenda partagé", v: "Rendez-vous, délais et disponibilités des collègues." },
+  { m: "m3", r: "Voleur de temps", v: "Ce qui fait perdre du temps, interruptions, notifications, réunions sans ordre du jour." },
+  { m: "m3", r: "Bilan de la semaine", v: "Ce qui a bien marché et ce qu’il faut changer." },
+  { m: "m3", r: "Mesure réaliste", v: "Une action concrète, que l’on peut faire et vérifier." },
+  { m: "m4", r: "Domaine public à Genève", v: "Autorisation à demander au moins 30 jours avant l’évènement." },
+  { m: "m4", r: "Vaisselle en Ville de Genève", v: "Réutilisable sur le domaine public. Le jetable est interdit, même compostable." },
+  { m: "m4", r: "Allergènes", v: "Information à donner par écrit, ou par le personnel si une mention l’indique." },
+  { m: "m4", r: "Procès-verbal", v: "Date, présents, décisions, tâches et délais d’une séance." },
+  { m: "m4", r: "Questionnaire de feed-back", v: "Questions fermées, échelles et questions ouvertes, puis deux mesures." }
+];
+
+var CHRONO = [
+  { id: "c1", titre: "Quelle étape ?", consigne: "Classez chaque action dans son étape.", cats: ["Définir", "Informations", "Planifier", "Communiquer", "Réaliser", "Bilan"], items: [
+    ["Fixer le budget avec la direction", 0], ["Choisir le but de l’évènement", 0], ["Fixer la date avec la direction", 0],
+    ["Demander une offre au traiteur", 1], ["Vérifier la taille de la salle", 1], ["Chercher les règles d’autorisation", 1],
+    ["Écrire la liste des tâches", 2], ["Faire le rétroplanning", 2], ["Préparer le budget détaillé", 2],
+    ["Envoyer les invitations", 3], ["Relancer les retardataires", 3], ["Publier le programme", 3],
+    ["Accueillir les invités", 4], ["Installer les tables", 4], ["Ranger la salle", 4],
+    ["Analyser le questionnaire", 5], ["Rédiger le compte rendu", 5], ["Noter les idées pour l’an prochain", 5]] },
+  { id: "c2", titre: "Quel outil ?", consigne: "Quel outil de planification utilise-t-on ?", cats: ["Liste des tâches", "Rétroplanning", "Gantt", "Jalon", "Check-list"], items: [
+    ["Noter qui fait quoi", 0], ["Écrire chaque tâche avec un verbe", 0], ["Donner un responsable à chaque tâche", 0],
+    ["Calculer la date d’envoi des invitations", 1], ["Partir du jour J et remonter", 1], ["Fixer la date limite de chaque tâche", 1],
+    ["Voir ce qui se fait la même semaine", 2], ["Dessiner une barre par tâche", 2], ["Une colonne par semaine dans Excel", 2],
+    ["La fin des inscriptions ne bouge pas", 3], ["La date de l’autorisation à ne pas manquer", 3],
+    ["Cocher les verres et les boissons", 4], ["Vérifier les clés de la salle le jour J", 4], ["Ne rien oublier le matin même", 4]] },
+  { id: "c3", titre: "Urgent ou important ?", consigne: "Que faites-vous de cette tâche ?", cats: ["Tout de suite", "Je planifie", "Je confie", "Plus tard"], items: [
+    ["L’apéritif commence dans 30 minutes, imprimer la liste", 0], ["Le traiteur ferme à midi, confirmer la commande", 0], ["Un client attend son offre ce soir", 0],
+    ["Préparer la sortie de juin", 1], ["Comparer des salles pour dans deux mois", 1], ["Préparer la check-list pour dans trois semaines", 1],
+    ["Faire dix photocopies, un collègue peut le faire", 2], ["Commander du papier, quelqu’un d’autre s’en charge", 2], ["Trier des prospectus avec d’autres", 2],
+    ["Lire une publicité", 3], ["Regarder les réseaux sociaux", 3], ["Ranger ses anciens courriels", 3]] },
+  { id: "c4", titre: "Quelle question ?", consigne: "À quelle question de la fiche évènement répond cette information ?", cats: ["Quoi", "Pourquoi", "Qui", "Où", "Quand", "Comment", "Combien"], items: [
+    ["Un petit-déjeuner de présentation", 0], ["Une sortie du personnel", 0],
+    ["Fidéliser les clients", 1], ["Remercier l’équipe", 1],
+    ["30 clients invités", 2], ["12 apprentis et 8 formateurs", 2],
+    ["Dans l’atelier", 3], ["Rue du Rhône", 3],
+    ["Lundi à 8 h 30", 4], ["Un jeudi de mars", 4],
+    ["Présentation puis essais", 5], ["Invitation par courriel", 5],
+    ["CHF 500.-", 6], ["CHF 1’200.- au maximum", 6]] }
+];
+
+var QUISUIS = [
+  { m: "m1", indices: ["J’ai sept questions.", "Je suis remplie avant de planifier.", "Je commence par quoi et pourquoi."], answer: "La fiche évènement", leurres: ["La check-list", "Le procès-verbal", "La liste des tâches"] },
+  { m: "m1", indices: ["Je suis la dernière étape.", "J’arrive après l’évènement.", "Je prépare le prochain."], answer: "Le bilan", leurres: ["La réalisation", "La communication", "La planification"] },
+  { m: "m1", indices: ["On me demande par courriel ou par téléphone.", "On me compare avec une autre.", "J’ai un prix et une date de validité."], answer: "L’offre", leurres: ["L’invitation", "Le jalon", "Le budget"] },
+  { m: "m2", indices: ["Je commence par un verbe.", "J’ai un responsable.", "J’ai un délai."], answer: "Une tâche bien écrite", leurres: ["Un jalon", "Une offre", "Une mesure"] },
+  { m: "m2", indices: ["Je pars du jour J.", "Je remonte le temps.", "Je fixe les dates limites."], answer: "Le rétroplanning", leurres: ["Le Gantt", "La check-list", "Le journal de temps"] },
+  { m: "m2", indices: ["Je suis faite de barres.", "Je montre ce qui se fait en même temps.", "On me fait souvent dans Excel."], answer: "Le diagramme de Gantt", leurres: ["Le rétroplanning", "La fiche évènement", "La liste des tâches"] },
+  { m: "m2", indices: ["Je suis une date fixe.", "Si on me manque, tout bloque.", "La fin des inscriptions en est un."], answer: "Le jalon", leurres: ["Le délai", "La priorité", "Le bilan"] },
+  { m: "m2", indices: ["On me coche.", "On m’utilise surtout le jour même.", "Avec moi, on n’oublie pas les clés."], answer: "La check-list", leurres: ["La liste des tâches", "Le rétroplanning", "Le procès-verbal"] },
+  { m: "m3", indices: ["Je compare deux temps.", "Le prévu et le réel.", "Chaque élève me tient pendant le projet."], answer: "Le journal de temps", leurres: ["L’agenda", "Le Gantt", "Le bilan de la semaine"] },
+  { m: "m3", indices: ["Je fais perdre du temps.", "Je vibre dans votre poche.", "On peut me couper."], answer: "Les notifications", leurres: ["Les interruptions", "Les réunions", "Les recherches"] },
+  { m: "m4", indices: ["Je garde une trace d’une séance.", "Je note les présents.", "Le secrétaire me rédige."], answer: "Le procès-verbal", leurres: ["La fiche évènement", "L’invitation", "Le questionnaire"] },
+  { m: "m4", indices: ["On me remplit après l’évènement.", "J’ai des questions fermées et ouvertes.", "Je donne des idées d’amélioration."], answer: "Le questionnaire de feed-back", leurres: ["La fiche évènement", "Le procès-verbal", "L’offre"] }
+];
+
+// Outils du projet
+var CAS = [
+  { n: 1, nom: "Apéritif de fin d’année", ent: "Fiduciaire Rive SA", budget: 1200 },
+  { n: 2, nom: "Matinée d’accueil des nouveaux apprentis", ent: "Garage du Lac SA", budget: 500 },
+  { n: 3, nom: "Sortie du personnel", ent: "Léman Voyages SA", budget: 2000 },
+  { n: 4, nom: "Stand de dégustation sur un marché", ent: "Chocolaterie Cacao Léman", budget: 600 },
+  { n: 5, nom: "Petit-déjeuner de présentation pour les clients", ent: "Vélos du Rhône SA", budget: 900 }
+];
+var TACHES_EX = { q: "Chaque tâche est-elle complète ? Sinon, que lui manque-t-il ?", categories: ["Complète", "Sans verbe", "Sans responsable", "Sans délai"], items: [
+  ["Acheter les piques en bambou, Chloé, 5 février", 0], ["Envoyer la demande d’autorisation, Nora, 29 janvier", 0], ["Confirmer le nombre au traiteur, Samir, 11 décembre", 0],
+  ["Boissons, Samir, 4 décembre", 1], ["Badges, Nora, 6 août", 1],
+  ["Rédiger l’invitation, 20 novembre", 2], ["Réserver le car, 12 mai", 2],
+  ["Préparer le plan de la visite, Yanis", 3], ["Imprimer les cartes de réduction, Chloé", 3]],
+  expl: "Une tâche complète a un verbe, un responsable et un délai. Il suffit qu’un élément manque pour que la tâche soit floue." };
+var VERBES = ["acheter", "accueillir", "afficher", "ajouter", "analyser", "annoncer", "apporter", "appeler", "calculer", "chercher", "choisir", "clôturer", "cocher", "commander", "comparer", "compter", "confirmer", "contacter", "contrôler", "créer", "décorer", "demander", "distribuer", "écrire", "effectuer", "envoyer", "établir", "faire", "fixer", "imprimer", "informer", "installer", "inviter", "livrer", "mettre", "nettoyer", "noter", "organiser", "payer", "planifier", "poser", "préparer", "présenter", "prévoir", "publier", "rappeler", "recevoir", "rédiger", "réserver", "relancer", "relire", "remettre", "remplir", "ranger", "répartir", "répondre", "suivre", "tenir", "tester", "trier", "valider", "vérifier"];
+
+
+</script>
+<script>
+(function () {
+  "use strict";
+  var KEY = "atelier-evenement-d1-afp-v1";
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(ST)); } catch (e) { /* stockage indisponible */ } }
+  var ST = load();
+  ["ex", "theo", "best", "cards", "projet"].forEach(function (k) { if (!ST[k] || typeof ST[k] !== "object") ST[k] = {}; });
+  if (!Array.isArray(ST.days)) ST.days = [];
+  function today() { var d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
+  function markDay() { var t = today(); if (ST.days.indexOf(t) < 0) { ST.days.push(t); save(); } }
+
+  var app = document.getElementById("app");
+  function el(tag, attrs) {
+    var n = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) {
+      var v = attrs[k];
+      if (v === null || v === undefined || v === false) return;
+      if (k === "class") n.className = v;
+      else if (k === "text") n.textContent = v;
+      else if (k.indexOf("on") === 0) n.addEventListener(k.slice(2), v);
+      else n.setAttribute(k, v === true ? "" : v);
+    });
+    for (var i = 2; i < arguments.length; i++) add(n, arguments[i]);
+    return n;
+  }
+  function add(n, c) {
+    if (c === null || c === undefined || c === false) return;
+    if (Array.isArray(c)) c.forEach(function (x) { add(n, x); });
+    else n.append(c.nodeType ? c : document.createTextNode(c));
+  }
+  function shuffle(a) { var b = a.slice(); for (var i = b.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = b[i]; b[i] = b[j]; b[j] = t; } return b; }
+  function range(n) { var r = []; for (var i = 0; i < n; i++) r.push(i); return r; }
+  function unique(a) { return a.filter(function (x, i) { return a.indexOf(x) === i; }); }
+  function moduleById(id) { return THEORIE.filter(function (m) { return m.id === id; })[0]; }
+  function noteSuisse(p, max) { return Math.max(1, Math.round((1 + p / max * 5) * 2) / 2); }
+
+  var TYPE_LABEL = { qcm: "Choix multiple", vf: "Vrai ou faux", assoc: "Associer", classer: "Classer", trous: "Texte à trous", situation: "Situation à analyser", libre: "Réponse rédigée, auto-évaluée" };
+
+  // identifiants et maîtrise des exercices
+  var ALL = [];
+  SERIES.forEach(function (s, si) { s.ex.forEach(function (e, i) { e.id = s.id + "-" + i; e.serie = si; ALL.push(e); }); });
+  function rec(id) { return ST.ex[id] || (ST.ex[id] = { ok: [], last: "", n: 0 }); }
+  function acquis(id) { var r = ST.ex[id]; return !!r && r.ok.length >= 3; }
+  function maitrise(s) { var a = s.ex.filter(function (e) { return acquis(e.id); }).length; return { a: a, t: s.ex.length }; }
+  function record(e, good) {
+    var r = rec(e.id); r.n++; r.last = today();
+    if (good && r.ok.indexOf(today()) < 0) r.ok.push(today());
+    if (!good) r.ok = r.ok.slice(0, Math.max(0, r.ok.length - 1));
+    markDay(); save();
+  }
+
+  // ------------------------------------------------------------ routage
+  var VIEWS = { accueil: vAccueil, theorie: vTheorie, exercices: vExercices, quiz: vQuiz, defis: vDefis, flashcards: vCartes, projet: vProjet };
+  var S = {};
+  var timers = [];
+  function clearTimers() { timers.forEach(function (t) { clearInterval(t); clearTimeout(t); }); timers = []; }
+  function route() {
+    var h = (location.hash || "").replace("#", "");
+    if (!VIEWS[h]) h = "accueil";
+    if (S.tab !== h) S = { tab: h };
+    document.querySelectorAll("#tabs a").forEach(function (a) { if (a.getAttribute("href") === "#" + h) { a.setAttribute("aria-current", "page"); try { var nv = a.parentNode; nv.scrollLeft = a.offsetLeft - (nv.clientWidth - a.offsetWidth) / 2; } catch (e) {} } else a.removeAttribute("aria-current"); });
+    render();
+  }
+  function go(tab, state) { S = Object.assign({ tab: tab }, state || {}); if (location.hash !== "#" + tab) location.hash = tab; else render(); }
+  function render() {
+    clearTimers();
+    app.textContent = "";
+    VIEWS[S.tab]();
+    var f = app.querySelector("[data-focus]"); if (f) f.focus({ preventScroll: true });
+  }
+  window.addEventListener("hashchange", route);
+  document.querySelectorAll("#tabs a").forEach(function (a) {
+    a.addEventListener("click", function () { var h = a.getAttribute("href").slice(1); S = { tab: h }; if (location.hash === "#" + h) route(); });
+  });
+  document.addEventListener("keydown", function (ev) {
+    if (S.tab === "theorie" && S.mod !== undefined && !ev.target.closest("select,textarea,input")) {
+      if (ev.key === "ArrowRight" && S.step < moduleById(S.mod).etapes.length) { S.step++; render(); }
+      if (ev.key === "ArrowLeft" && S.step > 0) { S.step--; render(); }
+    }
+  });
+  function head(title, lead) { return [el("h2", { class: "view", tabindex: "-1", "data-focus": true, text: title }), lead ? el("p", { class: "lead", text: lead }) : null]; }
+  function topbar(label, back) { return el("div", { class: "topbar" }, el("div", { class: "crumb" }, el("strong", { text: label })), el("button", { class: "linkbtn", type: "button", onclick: back }, "Retour")); }
+  function stage(pct, kids) { return el("section", { class: "stage" }, el("div", { class: "progress" }, el("div", { style: "width:" + Math.round(pct * 100) + "%" })), el("div", { class: "stage-body" }, kids)); }
+
+  // ------------------------------------------------------------ accueil
+  function badges() {
+    var b = [];
+    var mods = THEORIE.filter(function (m) { return ST.theo[m.id]; }).length;
+    b.push(["Premiers pas", "Un module de théorie lu", mods >= 1]);
+    b.push(["Théorie complète", "Les quatre modules lus", mods === THEORIE.length]);
+    SERIES.forEach(function (s) { var m = maitrise(s); b.push([s.titre, "80 % des exercices acquis", m.a / m.t >= .8]); });
+    b.push(["Quiz parfait", "10 sur 10 au quiz express", (ST.best.quiz || 0) >= 10]);
+    b.push(["Rapide", "15 bonnes réponses dans un défi chrono", CHRONO.some(function (c) { return (ST.best[c.id] || 0) >= 15; })]);
+    b.push(["Détective", "15 points au Qui suis-je ?", (ST.best.qs || 0) >= 15]);
+    b.push(["Mémoire", "20 flashcards maîtrisées", Object.keys(ST.cards).filter(function (k) { return ST.cards[k] >= 3; }).length >= 20]);
+    b.push(["As des dates", "8 sur 8 au défi rétroplanning", (ST.best.retro || 0) >= 8]);
+    b.push(["Tâches claires", "Le tri des tâches sans erreur", (ST.best.taches || 0) >= TACHES_EX.items.length]);
+    b.push(["Régularité", "Actif trois jours différents", ST.days.length >= 3]);
+    return b;
+  }
+  function revisionQueue() {
+    var pend = ALL.filter(function (e) { return !acquis(e.id); });
+    pend.sort(function (a, b) { var ra = ST.ex[a.id], rb = ST.ex[b.id]; return (ra ? ra.n : 0) - (rb ? rb.n : 0) || (ra && rb ? (ra.last < rb.last ? -1 : 1) : 0); });
+    var q = pend.slice(0, 10);
+    if (q.length < 10) q = q.concat(shuffle(ALL.filter(function (e) { return acquis(e.id); })).slice(0, 10 - q.length));
+    return q;
+  }
+  function vAccueil() {
+    add(app, head("Votre atelier", "Lisez la théorie, entraînez-vous, puis testez-vous par le jeu. Les outils du projet vous aident pour la liste des tâches et le budget. Un exercice est acquis quand vous l’avez réussi lors de trois journées différentes. Vos résultats restent sur cet appareil."));
+    add(app, el("div", { class: "actions" },
+      el("button", { class: "btn accent", type: "button", onclick: function () { go("exercices"); } }, "Passer aux exercices"),
+      el("button", { class: "btn ghost", type: "button", onclick: function () { startSerie(revisionQueue(), "Révision du jour"); } }, "Révision du jour, 10 exercices"),
+      el("button", { class: "btn ghost", type: "button", onclick: function () { go("theorie"); } }, "Commencer par la théorie")));
+    var acq = ALL.filter(function (e) { return acquis(e.id); }).length;
+    var pli = el("details", { class: "replie" }, el("summary", null, "Ma progression et mes badges · " + acq + " / " + ALL.length + " exercices acquis"));
+    add(app, pli);
+    add(pli, el("div", { class: "section" }, el("h3", { text: "Ma progression, " + acq + " exercices acquis sur " + ALL.length }),
+      el("div", { class: "bars" }, SERIES.map(function (s) {
+        var m = maitrise(s);
+        return el("div", { class: "bar" }, el("span", { text: s.titre }), el("div", { class: "track" }, el("div", { style: "width:" + Math.round(m.a / m.t * 100) + "%" })), el("span", { class: "chip" + (m.a === m.t ? " ok" : ""), text: m.a + " / " + m.t }));
+      }))));
+    add(pli, el("div", { class: "section" }, el("h3", { text: "Mes badges" }),
+      el("div", { class: "badges" }, badges().map(function (b) {
+        return el("div", { class: "badge" + (b[2] ? " on" : "") }, el("div", { class: "seal", text: b[2] ? "OK" : "…" }), el("b", { text: b[0] }), el("span", { text: b[1] }));
+      }))));
+    add(pli, el("div", { class: "section" }, el("h3", { text: "Pendant le projet de groupe" }),
+      el("div", { class: "plan" },
+        el("div", null, el("b", { text: "12 novembre" }), "Module 2, puis les outils Tâches et Budget"),
+        el("div", null, el("b", { text: "19 novembre" }), "Pour aller plus loin, PV et questionnaire"),
+        el("div", null, el("b", { text: "26 novembre" }), "Module 3, journal de temps et réflexion"),
+        el("div", null, el("b", { text: "3 décembre" }), "Révision du jour, quiz et flashcards"))));
+    add(app, el("div", { class: "section" }, el("h3", { text: "Remettre à zéro" }),
+      el("p", { class: "lead", text: "Efface votre progression sur cet appareil." }),
+      S.reset ? el("div", { class: "actions" }, el("span", { text: "Tout effacer vraiment ?" }),
+        el("button", { class: "btn accent", type: "button", onclick: function () { ST = { ex: {}, theo: {}, best: {}, cards: {}, projet: {}, days: [] }; save(); S.reset = false; render(); } }, "Oui, effacer"),
+        el("button", { class: "btn ghost", type: "button", onclick: function () { S.reset = false; render(); } }, "Annuler"))
+        : el("div", null, el("button", { class: "btn ghost", type: "button", onclick: function () { S.reset = true; render(); } }, "Effacer ma progression"))));
+  }
+
+  // ------------------------------------------------------------ théorie
+  function vTheorie() {
+    if (S.mod === undefined) {
+      add(app, head("Théorie", "Trois modules et une partie Pour aller plus loin, une idée par écran. Chaque étape se termine par une question de vérification. Au clavier, les flèches gauche et droite font défiler les étapes."));
+      add(app, el("div", { class: "grid" }, THEORIE.map(function (m) {
+        return el("article", { class: "tile" }, el("span", { class: "num", text: m.label + " · " + m.cs }), el("h3", { text: m.titre }), el("p", { text: m.resume }),
+          el("div", { class: "meta" }, el("span", { text: m.etapes.length + " étapes" }), el("span", { class: "chip" + (ST.theo[m.id] ? " ok" : ""), text: ST.theo[m.id] ? "Lu" : "À lire" })),
+          el("button", { class: "btn", type: "button", onclick: function () { S.mod = m.id; S.step = 0; render(); } }, ST.theo[m.id] ? "Relire" : "Commencer"));
+      })));
+      return;
+    }
+    var m = moduleById(S.mod), n = m.etapes.length;
+    var back = function () { S.mod = undefined; render(); };
+    add(app, topbar(m.label + " · " + m.titre, back));
+    if (S.step >= n) {
+      ST.theo[m.id] = true; markDay(); save();
+      var si = SERIES.map(function (s, i) { return s.module === m.id ? i : -1; }).filter(function (i) { return i >= 0; });
+      add(app, stage(1, [el("div", { class: "step", text: "Synthèse" }), el("h3", { tabindex: "-1", "data-focus": true, text: "À retenir" }),
+        el("ul", { class: "misses" }, m.synthese.map(function (t) { return el("li", { text: t }); })),
+        el("div", { class: "actions" }, el("button", { class: "btn ghost", type: "button", onclick: function () { S.step = n - 1; render(); } }, "Précédent"), el("span", { class: "spacer" }),
+          si.map(function (i) { return el("button", { class: "btn accent", type: "button", onclick: function () { startSerieIdx(i); } }, "S’entraîner, " + SERIES[i].titre); }))]));
+      return;
+    }
+    var e = m.etapes[S.step];
+    var kids = [el("div", { class: "step" }, "Étape " + (S.step + 1) + " sur " + n, e.src === "E" ? el("span", { class: "chip acc", text: "Règle réelle, source indiquée" }) : null),
+      el("h3", { tabindex: "-1", "data-focus": true, text: e.titre })];
+    e.texte.forEach(function (t) { kids.push(el("p", { text: t })); });
+    if (e.liste) kids.push(el("dl", { class: "recall" }, e.liste.map(function (it) { return el("div", null, el("dt", { text: it[0] }), el("dd", { text: it[1] })); })));
+    if (e.exemple) kids.push(el("div", { class: "example" }, el("strong", { text: e.exemple.titre }), el("span", { text: e.exemple.texte })));
+    if (e.source) kids.push(el("p", { class: "source", text: "Source. " + e.source }));
+    var c = e.check, box = el("div", { class: "check" }, el("div", { class: "type", text: "Vérifiez" }), el("h4", { text: c.q }));
+    var g = optionButtons(c.options, shuffle(range(c.options.length)), function () {
+      var good = g.mark(c.answer);
+      box.append(el("div", { class: "feedback " + (good ? "ok" : "ko") }, el("strong", { text: good ? "Juste" : "Pas tout à fait" }), el("p", { text: c.expl })));
+    });
+    box.append(g.node); kids.push(box);
+    kids.push(el("div", { class: "actions" }, el("button", { class: "btn ghost", type: "button", disabled: S.step === 0, onclick: function () { S.step--; render(); } }, "Précédent"), el("span", { class: "spacer" }),
+      el("button", { class: "btn", type: "button", onclick: function () { S.step++; render(); } }, S.step === n - 1 ? "Voir la synthèse" : "Suivant")));
+    add(app, stage((S.step + 1) / n, kids));
+  }
+
+  // ------------------------------------------------------------ widgets d’exercice
+  function optionButtons(labels, order, onPick, extra) {
+    var st = { selected: null, buttons: [], done: false };
+    var box = el("div", { class: "opts" + (extra ? " " + extra : ""), role: "group" });
+    order.forEach(function (oi) {
+      var b = el("button", { class: "opt", type: "button", "aria-pressed": "false", onclick: function () {
+        if (st.done) return;
+        st.selected = oi; st.buttons.forEach(function (x) { x.b.setAttribute("aria-pressed", x.i === oi ? "true" : "false"); }); onPick();
+      } }, el("span", { class: "mark", "aria-hidden": "true" }), el("span", { text: labels[oi] }));
+      st.buttons.push({ i: oi, b: b }); box.append(b);
+    });
+    st.node = box;
+    st.mark = function (ans) { st.done = true; st.buttons.forEach(function (x) { x.b.disabled = true; if (x.i === ans) x.b.classList.add("is-ok"); else if (x.i === st.selected) x.b.classList.add("is-ko"); }); return st.selected === ans; };
+    return st;
+  }
+  function widget(ex, onChange) {
+    if (ex.type === "qcm") { var q = optionButtons(ex.options, shuffle(range(ex.options.length)), onChange); return { node: q.node, complete: function () { return q.selected !== null; }, check: function () { return q.mark(ex.answer); } }; }
+    if (ex.type === "vf") { var v = optionButtons(["Vrai", "Faux"], [0, 1], onChange, "vf"); return { node: v.node, complete: function () { return v.selected !== null; }, check: function () { return v.mark(ex.answer ? 0 : 1); } }; }
+    if (ex.type === "situation") {
+      var parts = ex.parts.map(function (p) { return { p: p, g: optionButtons(p.options, shuffle(range(p.options.length)), onChange) }; });
+      var box = el("div", { class: "rows" }, el("p", { class: "scenario", text: ex.scenario }), parts.map(function (x) { return el("div", { class: "part" }, el("p", { text: x.p.q }), x.g.node); }));
+      return { node: box, complete: function () { return parts.every(function (x) { return x.g.selected !== null; }); }, check: function () { var ok = true; parts.forEach(function (x) { if (!x.g.mark(x.p.answer)) ok = false; }); return ok; } };
+    }
+    if (ex.type === "assoc") {
+      var rights = shuffle(ex.pairs.map(function (p) { return p[1]; }));
+      var rows = shuffle(ex.pairs).map(function (p) {
+        var sel = el("select", { "aria-label": p[0], onchange: onChange }, el("option", { value: "", text: "Choisir…" }), rights.map(function (r) { return el("option", { value: r, text: r }); }));
+        return { p: p, sel: sel, row: el("div", { class: "row" }, el("span", { class: "lbl" }, el("strong", { text: p[0] })), sel) };
+      });
+      return { node: el("div", { class: "rows" }, rows.map(function (r) { return r.row; })), complete: function () { return rows.every(function (r) { return r.sel.value !== ""; }); },
+        check: function () { var ok = true; rows.forEach(function (r) { r.sel.disabled = true; var g = r.sel.value === r.p[1]; r.row.classList.add(g ? "is-ok" : "is-ko"); if (!g) { ok = false; r.row.append(el("div", { class: "fix", text: "Bonne réponse, " + r.p[1] })); } }); return ok; } };
+    }
+    if (ex.type === "classer") {
+      var its = shuffle(ex.items).map(function (it) {
+        var st = { it: it, sel: null, btns: [] };
+        var seg = el("div", { class: "seg", role: "group" });
+        ex.categories.forEach(function (c, ci) {
+          var b = el("button", { type: "button", "aria-pressed": "false", onclick: function () { st.sel = ci; st.btns.forEach(function (x, xi) { x.setAttribute("aria-pressed", xi === ci ? "true" : "false"); }); onChange(); } }, c);
+          st.btns.push(b); seg.append(b);
+        });
+        st.row = el("div", { class: "row" }, el("span", { class: "lbl", text: it[0] }), seg);
+        return st;
+      });
+      return { node: el("div", { class: "rows" }, its.map(function (s) { return s.row; })), complete: function () { return its.every(function (s) { return s.sel !== null; }); },
+        check: function () { var ok = true; its.forEach(function (s) { s.btns.forEach(function (b) { b.disabled = true; }); var g = s.sel === s.it[1]; s.row.classList.add(g ? "is-ok" : "is-ko"); if (!g) { ok = false; s.row.append(el("div", { class: "fix", text: "Bonne réponse, " + ex.categories[s.it[1]] })); } }); return ok; } };
+    }
+    if (ex.type === "trous") {
+      var bank = shuffle(unique(ex.answers.concat(ex.bank || []))), sels = [], parts2 = ex.texte.split("{}");
+      var p = el("p", { class: "gaps" });
+      parts2.forEach(function (t, i) { p.append(t); if (i < ex.answers.length) { var s = el("select", { "aria-label": "Trou " + (i + 1), onchange: onChange }, el("option", { value: "", text: "…" }), bank.map(function (w) { return el("option", { value: w, text: w }); })); sels.push(s); p.append(s); } });
+      var fixes = el("div");
+      return { node: el("div", null, p, fixes), complete: function () { return sels.every(function (s) { return s.value !== ""; }); },
+        check: function () { var ok = true, miss = []; sels.forEach(function (s, i) { s.disabled = true; var g = s.value === ex.answers[i]; s.classList.add(g ? "is-ok" : "is-ko"); if (!g) { ok = false; miss.push(ex.answers[i]); } }); if (!ok) fixes.append(el("div", { class: "fix", text: "Mots attendus, " + ex.answers.join(", ") })); return ok; } };
+    }
+    if (ex.type === "libre") {
+      var ta = el("textarea", { "aria-label": "Votre réponse", placeholder: "Écrivez votre réponse ici", oninput: onChange });
+      return { node: ta, libre: true, complete: function () { return ta.value.trim().length >= 15; }, check: function () { ta.readOnly = true; return null; } };
+    }
+  }
+
+  // ------------------------------------------------------------ séries
+  function startSerieIdx(i) { startSerie(shuffle(SERIES[i].ex), SERIES[i].titre, i); }
+  function startSerie(list, titre, serie) { go("exercices", { run: { list: list, pos: 0, res: {}, titre: titre, serie: serie, streak: 0 } }); }
+  function vExercices() {
+    if (S.run) return vRun();
+    add(app, head("Exercices", "Six séries corrigées au fur et à mesure. La dernière, Pour aller plus loin, dépasse le cours. Les trois premiers exercices d’une série proposent un indice. Avant de valider, dites si vous êtes sûr de vous."));
+    add(app, el("div", { class: "grid" }, SERIES.map(function (s, i) {
+      var m = maitrise(s), mod = moduleById(s.module);
+      return el("article", { class: "tile" }, el("span", { class: "num", text: mod.cs }), el("h3", { text: s.titre }),
+        el("div", { class: "meta" }, el("span", { text: s.ex.length + " exercices" }), el("span", { class: "chip" + (m.a === m.t ? " ok" : ""), text: m.a + " acquis" })),
+        el("button", { class: "btn", type: "button", onclick: function () { startSerieIdx(i); } }, "Commencer"));
+    })));
+  }
+  function vRun() {
+    var R = S.run;
+    var back = function () { S.run = null; render(); };
+    if (R.pos >= R.list.length) return vResult();
+    var ex = R.list[R.pos];
+    add(app, topbar(R.titre, back));
+    var kids = [el("div", { class: "step" }, "Exercice " + (R.pos + 1) + " sur " + R.list.length, el("span", { class: "type", text: TYPE_LABEL[ex.type] }), ex.src === "E" ? el("span", { class: "chip acc", text: "Pour aller plus loin" }) : null),
+      el("h3", { tabindex: "-1", "data-focus": true, text: ex.q })];
+    var sure = null, validated = false;
+    var bValid = el("button", { class: "btn", type: "button", disabled: true }, ex.type === "libre" ? "Voir le corrigé" : "Valider");
+    var w = widget(ex, function () { refresh(); });
+    function refresh() { bValid.disabled = validated || !w.complete() || (ex.type !== "libre" && sure === null); }
+    if (ex.indice) {
+      var hintZone = el("div");
+      hintZone.append(el("button", { class: "linkbtn", type: "button", onclick: function () { hintZone.textContent = ""; hintZone.append(el("div", { class: "hint", text: "Indice. " + ex.indice })); } }, "Voir l’indice"));
+      kids.push(hintZone);
+    }
+    kids.push(w.node);
+    var sureBox = null;
+    if (ex.type !== "libre") {
+      var sb = [];
+      sureBox = el("div", { class: "sure" }, el("span", { text: "Avant de valider, je suis" }), el("div", { class: "seg" }, ["sûr", "pas sûr"].map(function (t, i) {
+        var b = el("button", { type: "button", "aria-pressed": "false", onclick: function () { sure = i === 0; sb.forEach(function (x, xi) { x.setAttribute("aria-pressed", xi === i ? "true" : "false"); }); refresh(); } }, t); sb.push(b); return b;
+      })));
+      kids.push(sureBox);
+    }
+    var fbZone = el("div", { class: "rows" });
+    var nav = el("div", { class: "actions" }, el("span", { class: "spacer" }), bValid);
+    kids.push(fbZone, nav);
+    bValid.addEventListener("click", function () {
+      validated = true; refresh();
+      if (sureBox) sureBox.querySelectorAll("button").forEach(function (b) { b.disabled = true; });
+      var good = w.check();
+      if (w.libre) {
+        var checks = ex.criteres.map(function (c) { return el("input", { type: "checkbox" }); });
+        fbZone.append(el("div", { class: "model" }, el("strong", { text: "Réponse attendue" }), el("p", { text: ex.modele })),
+          el("div", { class: "checks" }, el("strong", { text: "Comparez votre réponse et cochez ce qui est présent" }), ex.criteres.map(function (c, i) { return el("label", null, checks[i], el("span", { text: c })); })));
+        nav.textContent = ""; nav.append(el("span", { class: "spacer" }), el("button", { class: "btn accent", type: "button", onclick: function () {
+          var ok = checks.every(function (c) { return c.checked; }); finish(ok);
+        } }, "Continuer"));
+        return;
+      }
+      var msg = good ? "Juste" : "Pas tout à fait";
+      if (!good && sure) msg = "Vous étiez sûr, mais la réponse est fausse. Lisez bien l’explication";
+      if (good && sure === false) msg = "Juste, et c’est mieux que vous ne pensiez";
+      fbZone.append(el("div", { class: "feedback " + (good ? "ok" : "ko") }, el("strong", { text: msg }), el("p", { text: ex.expl })));
+      finish(good, true);
+    });
+    function finish(good, show) {
+      R.res[ex.id] = good; record(ex, good);
+      R.streak = good ? 0 : R.streak + 1;
+      nav.textContent = "";
+      if (R.streak >= 2) {
+        var mod = moduleById(SERIES[ex.serie].module);
+        fbZone.append(el("div", { class: "hint", text: "Deux erreurs de suite. Revoyez l’étape de théorie liée, puis revenez à la série." }));
+        nav.append(el("button", { class: "btn ghost", type: "button", onclick: function () { go("theorie", { mod: mod.id, step: 0 }); } }, "Revoir la théorie"));
+        R.streak = 0;
+      }
+      nav.append(el("span", { class: "spacer" }), el("button", { class: "btn accent", type: "button", onclick: function () { R.pos++; render(); } }, R.pos === R.list.length - 1 ? "Voir le résultat" : "Exercice suivant"));
+      if (!show) { R.pos++; render(); }
+    }
+    add(app, stage(R.pos / R.list.length, kids));
+  }
+  function vResult() {
+    var R = S.run;
+    var ids = Object.keys(R.res), ok = ids.filter(function (k) { return R.res[k]; }).length, wrong = R.list.filter(function (e) { return R.res[e.id] === false; });
+    add(app, topbar(R.titre, function () { S.run = null; render(); }));
+    add(app, stage(1, [el("div", { class: "step", text: "Résultat" }), el("div", { class: "score", tabindex: "-1", "data-focus": true, text: ok + " / " + R.list.length }),
+      el("p", { text: wrong.length ? "À retravailler" : "Toute la série est juste. Revenez un autre jour pour la consolider." }),
+      R.serie !== undefined ? SuiviEC.bouton({ ex: "atelier-d1-" + SERIES[R.serie].id, titre: "Atelier Évènements D1 · " + SERIES[R.serie].titre, score: ok, sur: R.list.length }) : SuiviEC.aide("Pour envoyer votre résultat à votre enseignant, faites une série ou un thème complet. Le bouton n’apparaît pas en révision du jour ni quand vous refaites vos erreurs."),
+      wrong.length ? el("ul", { class: "misses" }, wrong.map(function (e) { return el("li", { text: e.q }); })) : null,
+      el("div", { class: "actions" }, wrong.length ? el("button", { class: "btn accent", type: "button", onclick: function () { startSerie(shuffle(wrong), "Mes erreurs, " + R.titre); } }, "Refaire seulement mes erreurs") : null,
+        R.serie !== undefined ? el("button", { class: "btn ghost", type: "button", onclick: function () { startSerieIdx(R.serie); } }, "Refaire la série") : null,
+        el("button", { class: "btn ghost", type: "button", onclick: function () { S.run = null; render(); } }, "Toutes les séries"))]));
+  }
+
+  // ------------------------------------------------------------ quiz
+  function vQuiz() {
+    if (!S.q) {
+      add(app, head("Quiz express", "Dix questions tirées au hasard, une note indicative sur 6 à la fin, calculée avec 1 plus les points divisés par 10, fois 5, arrondie au demi-point."));
+      add(app, el("div", { class: "filters" }, [["all", "Tout le D1"]].concat(THEORIE.map(function (m) { return [m.id, m.titre]; })).map(function (f) {
+        return el("button", { class: "btn" + (f[0] === "all" ? "" : " ghost"), type: "button", onclick: function () {
+          var pool = QUIZ.filter(function (x) { return f[0] === "all" || x.m === f[0]; });
+          S.q = { list: shuffle(pool).slice(0, 10), pos: 0, pts: 0, full: f[0] === "all" }; render();
+        } }, f[1]);
+      })));
+      add(app, el("p", { class: "lead", text: "Meilleur score au quiz complet, " + (ST.best.quiz || 0) + " sur 10." }));
+      return;
+    }
+    var Q = S.q, back = function () { S.q = null; render(); };
+    add(app, topbar("Quiz express", back));
+    if (Q.pos >= Q.list.length) {
+      if (Q.full && Q.pts > (ST.best.quiz || 0)) { ST.best.quiz = Q.pts; save(); }
+      markDay();
+      add(app, stage(1, [el("div", { class: "step", text: "Résultat" }), el("div", { class: "score", tabindex: "-1", "data-focus": true, text: Q.pts + " / " + Q.list.length }),
+        el("p", { text: "Note indicative, " + String(noteSuisse(Q.pts, Q.list.length)).replace(".", ",") }),
+        Q.full ? SuiviEC.bouton({ ex: "atelier-d1-quiz", titre: "Atelier Évènements D1 · Quiz express", score: Q.pts, sur: Q.list.length }) : SuiviEC.aide("Pour envoyer votre résultat à votre enseignant, faites le quiz complet (premier choix de la liste). Le bouton n’apparaît pas pour le quiz d’un seul module."),
+        el("div", { class: "actions" }, el("button", { class: "btn accent", type: "button", onclick: function () { S.q = null; render(); } }, "Nouveau quiz"))]));
+      return;
+    }
+    var x = Q.list[Q.pos];
+    var kids = [el("div", { class: "step", text: "Question " + (Q.pos + 1) + " sur " + Q.list.length + " · " + Q.pts + " point" + (Q.pts > 1 ? "s" : "") }), el("h3", { tabindex: "-1", "data-focus": true, text: x.q })];
+    var nav = el("div", { class: "actions" });
+    var g = optionButtons(x.options, shuffle(range(x.options.length)), function () {
+      var good = g.mark(x.answer); if (good) Q.pts++;
+      nav.before(el("div", { class: "feedback " + (good ? "ok" : "ko") }, el("strong", { text: good ? "Juste" : "Pas tout à fait" }), el("p", { text: x.expl })));
+      nav.append(el("span", { class: "spacer" }), el("button", { class: "btn accent", type: "button", onclick: function () { Q.pos++; render(); } }, "Suivante"));
+    });
+    kids.push(g.node, nav);
+    add(app, stage(Q.pos / Q.list.length, kids));
+  }
+
+  // ------------------------------------------------------------ défis
+  function vDefis() {
+    if (S.game === "chrono") return vChrono();
+    if (S.game === "qs") return vQS();
+    if (S.game === "memo") return vMemo();
+    if (S.game === "retro") return vRetro();
+    add(app, head("Défis", "Des jeux courts pour s’entraîner autrement. Battez votre meilleur score."));
+    var tiles = CHRONO.map(function (c) {
+      return el("article", { class: "tile" }, el("span", { class: "num", text: "Chrono, 60 secondes" }), el("h3", { text: c.titre }), el("p", { text: c.consigne }),
+        el("div", { class: "meta" }, el("span", { class: "chip", text: "Record " + (ST.best[c.id] || 0) })),
+        el("button", { class: "btn", type: "button", onclick: function () { S.game = "chrono"; S.c = { set: c, phase: "ready" }; render(); } }, "Jouer"));
+    });
+    tiles.push(el("article", { class: "tile" }, el("span", { class: "num", text: "Énigmes" }), el("h3", { text: "Qui suis-je ?" }), el("p", { text: "Trouvez la notion avec le moins d’indices possible. Trois points au premier indice." }),
+      el("div", { class: "meta" }, el("span", { class: "chip", text: "Record " + (ST.best.qs || 0) + " sur 18" })),
+      el("button", { class: "btn", type: "button", onclick: function () { S.game = "qs"; S.z = { list: shuffle(QUISUIS).slice(0, 6), pos: 0, pts: 0, clue: 1, done: false }; render(); } }, "Jouer")));
+    tiles.push(el("article", { class: "tile" }, el("span", { class: "num", text: "Mémoire" }), el("h3", { text: "Mémory des notions" }), el("p", { text: "Retournez les cartes et associez chaque notion à sa définition, en un minimum de coups." }),
+      el("div", { class: "meta" }, el("span", { class: "chip", text: ST.best.memo ? "Record " + ST.best.memo + " coups" : "Pas encore joué" })),
+      el("button", { class: "btn", type: "button", onclick: function () { newMemo(); } }, "Jouer")));
+    tiles.unshift(el("article", { class: "tile" }, el("span", { class: "num", text: "Calcul de dates" }), el("h3", { text: "Défi rétroplanning" }), el("p", { text: "Huit tâches à placer. Trouvez la date limite en remontant le temps depuis le jour J." }),
+      el("div", { class: "meta" }, el("span", { class: "chip", text: "Record " + (ST.best.retro || 0) + " sur 8" })),
+      el("button", { class: "btn", type: "button", onclick: function () { S.game = "retro"; S.rt = newRetro(); render(); } }, "Jouer")));
+    add(app, el("div", { class: "grid" }, tiles));
+  }
+  function vChrono() {
+    var C = S.c, set = C.set, back = function () { S.game = null; render(); };
+    add(app, topbar("Défi chrono · " + set.titre, back));
+    if (C.phase === "ready") {
+      add(app, stage(0, [el("h3", { tabindex: "-1", "data-focus": true, text: set.consigne }), el("p", { text: "Vous avez 60 secondes. Chaque bonne réponse rapporte un point. Les erreurs sont corrigées à la fin." }),
+        el("div", { class: "actions" }, el("button", { class: "btn accent", type: "button", onclick: function () { C.phase = "play"; C.deck = shuffle(set.items); C.i = 0; C.pts = 0; C.err = []; C.end = Date.now() + 60000; render(); } }, "Lancer le chrono"))]));
+      return;
+    }
+    if (C.phase === "end") {
+      var rec2 = C.pts > (ST.best[set.id] || 0); if (rec2) { ST.best[set.id] = C.pts; save(); } markDay();
+      add(app, stage(1, [el("div", { class: "step", text: "Temps écoulé" }), el("div", { class: "score", tabindex: "-1", "data-focus": true, text: C.pts + " point" + (C.pts > 1 ? "s" : "") }), rec2 ? el("p", { class: "chip acc", text: "Nouveau record" }) : null,
+        C.err.length ? el("div", { class: "rows" }, el("strong", { text: "Vos erreurs" }), C.err.map(function (it) { return el("div", { class: "row is-ko" }, el("span", { class: "lbl", text: it[0] }), el("strong", { text: set.cats[it[1]] })); })) : el("p", { text: "Aucune erreur." }),
+        el("div", { class: "actions" }, el("button", { class: "btn accent", type: "button", onclick: function () { C.phase = "ready"; render(); } }, "Rejouer"))]));
+      return;
+    }
+    var timer = el("div", { class: "timer" }), item = el("div", { class: "bigitem", "aria-live": "polite" }), pts = el("span", { class: "chip" });
+    function show() { if (C.i >= C.deck.length) { C.deck = C.deck.concat(shuffle(set.items)); } item.textContent = C.deck[C.i][0]; pts.textContent = C.pts + " point" + (C.pts > 1 ? "s" : ""); }
+    var btns = el("div", { class: "catbtns" }, set.cats.map(function (c, ci) {
+      return el("button", { class: "btn", type: "button", onclick: function () {
+        var it = C.deck[C.i], good = it[1] === ci;
+        if (good) C.pts++; else if (C.err.indexOf(it) < 0) C.err.push(it);
+        item.classList.remove("flash-ok", "flash-ko"); void item.offsetWidth; item.classList.add(good ? "flash-ok" : "flash-ko");
+        C.i++; show();
+      } }, c);
+    }));
+    function tick() { var left = Math.max(0, Math.ceil((C.end - Date.now()) / 1000)); timer.textContent = left + " s"; if (left <= 0) { C.phase = "end"; render(); } }
+    add(app, stage(0, [el("div", { class: "actions" }, timer, el("span", { class: "spacer" }), pts), item, btns]));
+    show(); tick(); timers.push(setInterval(tick, 250));
+  }
+  function vQS() {
+    var Z = S.z, back = function () { S.game = null; render(); };
+    add(app, topbar("Qui suis-je ?", back));
+    if (Z.pos >= Z.list.length) {
+      var rec3 = Z.pts > (ST.best.qs || 0); if (rec3) { ST.best.qs = Z.pts; save(); } markDay();
+      add(app, stage(1, [el("div", { class: "step", text: "Résultat" }), el("div", { class: "score", tabindex: "-1", "data-focus": true, text: Z.pts + " / 18" }), rec3 ? el("p", { class: "chip acc", text: "Nouveau record" }) : null,
+        el("div", { class: "actions" }, el("button", { class: "btn accent", type: "button", onclick: function () { S.z = { list: shuffle(QUISUIS).slice(0, 6), pos: 0, pts: 0, clue: 1, done: false }; render(); } }, "Rejouer"))]));
+      return;
+    }
+    var x = Z.list[Z.pos];
+    if (!Z.order) Z.order = shuffle([x.answer].concat(x.leurres));
+    var kids = [el("div", { class: "step", text: "Énigme " + (Z.pos + 1) + " sur " + Z.list.length + " · " + Z.pts + " points" }), el("h3", { tabindex: "-1", "data-focus": true, text: "Qui suis-je ?" })];
+    for (var i = 0; i < Z.clue; i++) kids.push(el("div", { class: "clue", text: x.indices[i] }));
+    var nav = el("div", { class: "actions" });
+    var g = optionButtons(Z.order, range(Z.order.length), function () {
+      var good = g.mark(0 + Z.order.indexOf(x.answer)), gain = good ? 4 - Z.clue : 0;
+      Z.pts += gain; Z.done = true;
+      nav.textContent = "";
+      nav.before(el("div", { class: "feedback " + (good ? "ok" : "ko") }, el("strong", { text: good ? "Juste, " + gain + " point" + (gain > 1 ? "s" : "") : "La réponse était, " + x.answer.charAt(0).toLowerCase() + x.answer.slice(1) }), el("p", { text: "Les indices. " + x.indices.join(" ") })));
+      nav.append(el("span", { class: "spacer" }), el("button", { class: "btn accent", type: "button", onclick: function () { Z.pos++; Z.clue = 1; Z.done = false; Z.order = null; render(); } }, "Énigme suivante"));
+    });
+    kids.push(g.node);
+    if (Z.clue < 3) nav.append(el("button", { class: "btn ghost", type: "button", onclick: function () { Z.clue++; render(); } }, "Indice suivant, un point de moins"));
+    kids.push(nav);
+    add(app, stage(Z.pos / Z.list.length, kids));
+  }
+  function newMemo() {
+    var pool = shuffle(CARTES.filter(function (c) { return c.v.length <= 95 && c.r.length <= 40; })).slice(0, 6);
+    var tiles = [];
+    pool.forEach(function (c, i) { tiles.push({ k: i, t: c.r, term: true }); tiles.push({ k: i, t: c.v, term: false }); });
+    S.game = "memo"; S.mm = { tiles: shuffle(tiles), open: [], found: {}, moves: 0, lock: false }; go("defis", { game: "memo", mm: S.mm });
+  }
+  function vMemo() {
+    var M = S.mm, back = function () { S.game = null; render(); };
+    add(app, topbar("Mémory des notions", back));
+    var done = Object.keys(M.found).length === M.tiles.length / 2;
+    if (done) {
+      var rec4 = !ST.best.memo || M.moves < ST.best.memo; if (rec4) { ST.best.memo = M.moves; save(); } markDay();
+      add(app, stage(1, [el("div", { class: "step", text: "Toutes les paires trouvées" }), el("div", { class: "score", tabindex: "-1", "data-focus": true, text: M.moves + " coups" }), rec4 ? el("p", { class: "chip acc", text: "Nouveau record" }) : null,
+        el("div", { class: "actions" }, el("button", { class: "btn accent", type: "button", onclick: newMemo }, "Rejouer"))]));
+      return;
+    }
+    var grid = el("div", { class: "memo" }, M.tiles.map(function (t, i) {
+      var up = M.open.indexOf(i) >= 0, f = M.found[t.k];
+      return el("button", { class: "mcard" + (t.term ? " term" : "") + (up || f ? " up" : "") + (f ? " done" : ""), type: "button", "aria-label": up || f ? t.t : "Carte cachée", onclick: function () {
+        if (M.lock || f || up) return;
+        M.open.push(i);
+        if (M.open.length === 2) {
+          M.moves++;
+          var a = M.tiles[M.open[0]], b = M.tiles[M.open[1]];
+          if (a.k === b.k && a.term !== b.term) { M.found[a.k] = true; M.open = []; render(); }
+          else { M.lock = true; render(); timers.push(setTimeout(function () { M.open = []; M.lock = false; render(); }, 1100)); }
+        } else render();
+      } }, up || f ? t.t : "?");
+    }));
+    add(app, stage(Object.keys(M.found).length / (M.tiles.length / 2), [el("div", { class: "step", text: M.moves + " coups · " + Object.keys(M.found).length + " paires sur " + M.tiles.length / 2 }), el("p", { tabindex: "-1", "data-focus": true, text: "Associez chaque notion, en gras, à sa définition." }), grid]));
+  }
+
+  // ------------------------------------------------------------ flashcards
+  function vCartes() {
+    if (!S.fc) {
+      var mast = Object.keys(ST.cards).filter(function (k) { return ST.cards[k] >= 3; }).length;
+      add(app, head("Flashcards", "Lisez la question, répondez dans votre tête, puis retournez la carte. Une carte réussie trois fois est maîtrisée. Les cartes à revoir reviennent en premier."));
+      add(app, el("p", { class: "lead", text: mast + " cartes maîtrisées sur " + CARTES.length + "." }));
+      var decks = [["all", "Tout le paquet"]].concat(THEORIE.map(function (m) { return [m.id, m.titre]; })).concat([["rev", "Mes cartes à revoir"]]);
+      add(app, el("div", { class: "grid" }, decks.map(function (d) {
+        var list = CARTES.map(function (c, i) { return i; }).filter(function (i) { return d[0] === "all" || CARTES[i].m === d[0] || (d[0] === "rev" && (ST.cards[i] || 0) < 3); });
+        return el("article", { class: "tile" }, el("h3", { text: d[1] }), el("div", { class: "meta" }, el("span", { text: list.length + " cartes" })),
+          el("button", { class: "btn", type: "button", disabled: !list.length, onclick: function () {
+            list = shuffle(list).sort(function (a, b) { return (ST.cards[a] || 0) - (ST.cards[b] || 0); });
+            S.fc = { list: list.slice(0, 15), pos: 0, flip: false, know: 0 }; render();
+          } }, "Réviser"));
+      })));
+      return;
+    }
+    var F = S.fc, back = function () { S.fc = null; render(); };
+    add(app, topbar("Flashcards", back));
+    if (F.pos >= F.list.length) {
+      markDay();
+      add(app, stage(1, [el("div", { class: "step", text: "Paquet terminé" }), el("div", { class: "score", tabindex: "-1", "data-focus": true, text: F.know + " / " + F.list.length }), el("p", { text: "cartes que vous saviez" }),
+        el("div", { class: "actions" }, el("button", { class: "btn accent", type: "button", onclick: function () { S.fc = null; render(); } }, "Choisir un autre paquet"))]));
+      return;
+    }
+    var idx = F.list[F.pos], c = CARTES[idx], box = ST.cards[idx] || 0;
+    var card = el("button", { class: "card3d" + (F.flip ? " back" : ""), type: "button", "data-focus": true, onclick: function () { F.flip = !F.flip; render(); } },
+      el("span", null, F.flip ? c.v : c.r, el("small", { text: F.flip ? "Réponse" : "Touchez pour retourner · niveau " + box + " sur 3" })));
+    var nav = el("div", { class: "actions" });
+    if (F.flip) {
+      nav.append(el("button", { class: "btn ghost", type: "button", onclick: function () { ST.cards[idx] = 0; save(); F.pos++; F.flip = false; render(); } }, "À revoir"), el("span", { class: "spacer" }),
+        el("button", { class: "btn accent", type: "button", onclick: function () { ST.cards[idx] = Math.min(3, box + 1); F.know++; save(); F.pos++; F.flip = false; render(); } }, "Je savais"));
+    }
+    add(app, stage(F.pos / F.list.length, [el("div", { class: "step", text: "Carte " + (F.pos + 1) + " sur " + F.list.length + " · " + moduleById(c.m).titre }), card, nav]));
+  }
+
+  // ------------------------------------------------------------ dates
+  var JOURS = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"];
+  var MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
+  function fmtD(d) { return JOURS[d.getDay()] + " " + (d.getDate() === 1 ? "1er" : d.getDate()) + " " + MOIS[d.getMonth()] + " " + d.getFullYear(); }
+  function addDays(d, n) { var x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() + n); return x; }
+  function parseISO(v) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || ""); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; }
+  function cap1(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
+
+  // ------------------------------------------------------------ défi rétroplanning
+  var RETRO_EVTS = [["Apéritif de fin d’année", 2026, 11, 18], ["Soirée clients", 2027, 2, 18], ["Matinée d’accueil des apprentis", 2027, 7, 23], ["Stand sur un marché", 2027, 2, 13], ["Petit-déjeuner de présentation", 2027, 3, 15], ["Sortie du personnel", 2027, 5, 12], ["Séance d’information", 2027, 8, 16], ["Portes ouvertes du magasin", 2027, 9, 2]];
+  var RETRO_TACHES = ["Fixer le budget avec la direction", "Réserver la salle", "Envoyer les invitations", "Commander le traiteur", "Clôturer les inscriptions", "Confirmer le nombre de personnes", "Imprimer les badges", "Envoyer un rappel aux invités", "Comparer deux offres", "Préparer la check-list"];
+  function newRetro() {
+    var list = [];
+    for (var i = 0; i < 8; i++) {
+      var e = RETRO_EVTS[Math.floor(Math.random() * RETRO_EVTS.length)], j = new Date(e[1], e[2], e[3]);
+      var k = 1 + Math.floor(Math.random() * 6), ok = addDays(j, -7 * k);
+      var opts = [ok, addDays(ok, 7), addDays(ok, -7), addDays(ok, Math.random() < .5 ? 1 : -1)];
+      list.push({ evt: e[0], j: j, k: k, tache: RETRO_TACHES[Math.floor(Math.random() * RETRO_TACHES.length)], opts: opts.map(fmtD), order: shuffle(range(4)) });
+    }
+    return { list: list, pos: 0, pts: 0 };
+  }
+  function vRetro() {
+    var Z = S.rt, back = function () { S.game = null; render(); };
+    add(app, topbar("Défi rétroplanning", back));
+    if (Z.pos >= Z.list.length) {
+      var rec5 = Z.pts > (ST.best.retro || 0); if (rec5) { ST.best.retro = Z.pts; save(); } markDay();
+      add(app, stage(1, [el("div", { class: "step", text: "Résultat" }), el("div", { class: "score", tabindex: "-1", "data-focus": true, text: Z.pts + " / 8" }), rec5 ? el("p", { class: "chip acc", text: "Nouveau record" }) : null,
+        el("div", { class: "actions" }, el("button", { class: "btn accent", type: "button", onclick: function () { S.rt = newRetro(); render(); } }, "Rejouer"))]));
+      return;
+    }
+    var x = Z.list[Z.pos];
+    var kids = [el("div", { class: "step", text: "Tâche " + (Z.pos + 1) + " sur 8 · " + Z.pts + " point" + (Z.pts > 1 ? "s" : "") }),
+      el("p", { class: "scenario", text: x.evt + ", le " + fmtD(x.j) + ". Tâche, " + x.tache.charAt(0).toLowerCase() + x.tache.slice(1) + "." }),
+      el("h3", { tabindex: "-1", "data-focus": true, text: "La tâche est à faire " + x.k + " semaine" + (x.k > 1 ? "s" : "") + " avant. Quelle date limite ?" })];
+    var nav = el("div", { class: "actions" });
+    var g = optionButtons(x.opts.map(cap1), x.order, function () {
+      var good = g.mark(0); if (good) Z.pts++;
+      nav.before(el("div", { class: "feedback " + (good ? "ok" : "ko") }, el("strong", { text: good ? "Juste" : "Pas tout à fait" }),
+        el("p", { text: x.k + " semaine" + (x.k > 1 ? "s" : "") + " avant, c’est " + (7 * x.k) + " jours avant. On obtient le " + x.opts[0] + ". Le jour de la semaine reste le même que le jour J." })));
+      nav.append(el("span", { class: "spacer" }), el("button", { class: "btn accent", type: "button", onclick: function () { Z.pos++; render(); } }, Z.pos === 7 ? "Voir le résultat" : "Tâche suivante"));
+    });
+    kids.push(g.node, nav);
+    add(app, stage(Z.pos / 8, kids));
+  }
+
+  // ------------------------------------------------------------ outils du projet
+  function P() { if (!ST.projet || typeof ST.projet !== "object") ST.projet = {}; if (!Array.isArray(ST.projet.taches)) ST.projet.taches = []; if (!Array.isArray(ST.projet.budget)) ST.projet.budget = []; return ST.projet; }
+  function num(v) { var n = parseFloat(String(v || "").replace(/['’\s]/g, "").replace(",", ".")); return isNaN(n) ? 0 : n; }
+  function chf(n) { var neg = n < 0, s = Math.abs(n).toFixed(2), p = s.split("."); p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, "’"); return (neg ? "moins " : "") + "CHF " + p[0] + "." + p[1]; }
+  function dCH(v) { var d = parseISO(v); return d ? ("0" + d.getDate()).slice(-2) + "." + ("0" + (d.getMonth() + 1)).slice(-2) + "." + d.getFullYear() : ""; }
+  function copyBox(text) {
+    var ta = el("textarea", { class: "copy", readonly: true, "aria-label": "Texte à copier" }); ta.value = text;
+    var msg = el("span", { class: "lead" });
+    var b = el("button", { class: "btn ghost", type: "button", onclick: function () {
+      ta.focus(); ta.select();
+      var done = false;
+      try { done = document.execCommand("copy"); } catch (e) { done = false; }
+      try { if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () { msg.textContent = "Copié. Collez dans Excel ou dans Word."; }, function () {}); } catch (e) {}
+      msg.textContent = done ? "Copié. Collez dans Excel ou dans Word." : "Le texte est sélectionné. Copiez-le avec Ctrl+C.";
+    } }, "Copier");
+    return el("div", { class: "rows" }, el("p", { class: "lead", text: "Copiez ce tableau, puis collez-le dans Excel. Chaque colonne arrive dans sa propre colonne." }), ta, el("div", { class: "actions" }, b, msg));
+  }
+  function vProjet() {
+    if (!S.pj) {
+      add(app, head("Outils du projet", "Trois aides pour le mandat de groupe. Elles vérifient votre travail, mais ne remplacent pas le dossier Word et le fichier Excel du groupe. Ce que vous saisissez reste sur cet appareil."));
+      add(app, el("div", { class: "grid" },
+        el("article", { class: "tile" }, el("span", { class: "num", text: "Entraînement · Livrable 3" }), el("h3", { text: "Trier des tâches" }), el("p", { text: "Neuf tâches à juger. Sont-elles complètes, ou que leur manque-t-il ?" }),
+          el("div", { class: "meta" }, el("span", { class: "chip" + ((ST.best.taches || 0) >= TACHES_EX.items.length ? " ok" : ""), text: "Record " + (ST.best.taches || 0) + " sur " + TACHES_EX.items.length })),
+          el("button", { class: "btn", type: "button", onclick: function () { S.pj = "tri"; render(); } }, "Commencer")),
+        el("article", { class: "tile" }, el("span", { class: "num", text: "Outil · Livrable 3" }), el("h3", { text: "Ma liste des tâches" }), el("p", { text: "Saisissez vos tâches. L’outil vérifie le verbe, le responsable et le délai, puis trie la liste par date." }),
+          el("div", { class: "meta" }, el("span", { class: "chip", text: P().taches.length + " tâche" + (P().taches.length > 1 ? "s" : "") })),
+          el("button", { class: "btn", type: "button", onclick: function () { S.pj = "taches"; render(); } }, "Ouvrir")),
+        el("article", { class: "tile" }, el("span", { class: "num", text: "Outil · Livrable 5" }), el("h3", { text: "Contrôle du budget" }), el("p", { text: "Saisissez vos dépenses. L’outil calcule le total, vérifie le budget du cas et repère les prix sans source." }),
+          el("div", { class: "meta" }, el("span", { class: "chip", text: P().budget.length + " poste" + (P().budget.length > 1 ? "s" : "") })),
+          el("button", { class: "btn", type: "button", onclick: function () { S.pj = "budget"; render(); } }, "Ouvrir"))));
+      return;
+    }
+    var back = function () { S.pj = null; render(); };
+    if (S.pj === "tri") return vTri(back);
+    if (S.pj === "taches") return vTaches(back);
+    return vBudget(back);
+  }
+  function vTri(back) {
+    add(app, topbar("Trier des tâches", back));
+    var ex = { type: "classer", categories: TACHES_EX.categories, items: TACHES_EX.items };
+    var bV = el("button", { class: "btn", type: "button", disabled: true }, "Valider");
+    var w = widget(ex, function () { bV.disabled = !w.complete(); });
+    var fb = el("div", { class: "rows" }), nav = el("div", { class: "actions" }, el("span", { class: "spacer" }), bV);
+    bV.addEventListener("click", function () {
+      bV.disabled = true; var all = w.check();
+      var n = w.node.querySelectorAll(".row.is-ok").length;
+      if (n > (ST.best.taches || 0)) { ST.best.taches = n; save(); } markDay();
+      fb.append(el("div", { class: "feedback " + (all ? "ok" : "ko") }, el("strong", { text: n + " sur " + TACHES_EX.items.length }), el("p", { text: TACHES_EX.expl })));
+      nav.textContent = ""; nav.append(el("span", { class: "spacer" }), el("button", { class: "btn accent", type: "button", onclick: function () { render(); } }, "Recommencer"));
+    });
+    add(app, stage(0, [el("div", { class: "step", text: "Entraînement" }), el("h3", { tabindex: "-1", "data-focus": true, text: TACHES_EX.q }), w.node, fb, nav]));
+  }
+  function verbeOK(t) {
+    var w = t.trim().split(/\s+/)[0] || "";
+    w = w.toLowerCase().replace(/[.,;!?«»"]/g, "");
+    if (VERBES.indexOf(w) >= 0) return "ok";
+    if (/^(s’|s')/.test(w)) return "ok";
+    if (/(er|ir|re|oir)$/.test(w) && w.length > 3) return "doute";
+    return "non";
+  }
+  function vTaches(back) {
+    var PJ = P();
+    add(app, topbar("Ma liste des tâches", back));
+    var iT = el("input", { type: "text", id: "t-tache", placeholder: "Par exemple, Réserver la salle de conférence" });
+    var iR = el("input", { type: "text", id: "t-resp", placeholder: "Par exemple, Nora" });
+    var iD = el("input", { type: "date", id: "t-delai" });
+    var iJ = el("input", { type: "date", id: "t-jourj", value: PJ.jourJ || "", onchange: function () { PJ.jourJ = iJ.value; save(); render(); } });
+    var out = el("div", { class: "rows" });
+    var bAdd = el("button", { class: "btn accent", type: "button", onclick: function () {
+      out.textContent = "";
+      var t = iT.value.trim(), r = iR.value.trim(), d = iD.value, msgs = [], bad = false;
+      var v = verbeOK(t);
+      if (!t) { msgs.push(["ko", "Écrivez la tâche."]); bad = true; }
+      else if (v === "non") { msgs.push(["ko", "La tâche doit commencer par un verbe à l’infinitif, par exemple réserver, commander, envoyer."]); bad = true; }
+      else if (v === "doute") msgs.push(["warn", "Vérifiez que le premier mot est bien un verbe à l’infinitif."]);
+      else msgs.push(["ok", "La tâche commence par un verbe."]);
+      if (t && t.split(/\s+/).length < 3) msgs.push(["warn", "La tâche est courte. Précisez ce que vous faites, par exemple « Commander les boissons sans alcool »."]);
+      if (!r) { msgs.push(["ko", "Indiquez un responsable."]); bad = true; }
+      else if (/^(tous|toutes|le groupe|nous|on|groupe)$/i.test(r)) msgs.push(["warn", "Un prénom précis évite qu’une tâche soit oubliée. « Tous » convient seulement le jour même, par exemple pour tenir le stand."]);
+      else msgs.push(["ok", "La tâche a un responsable."]);
+      if (!d) { msgs.push(["ko", "Indiquez un délai."]); bad = true; } else msgs.push(["ok", "La tâche a un délai."]);
+      msgs.forEach(function (m) { out.append(el("div", { class: "feedback " + (m[0] === "ok" ? "ok" : m[0] === "ko" ? "ko" : "warn") }, el("p", { text: m[1] }))); });
+      if (bad) return;
+      PJ.taches.push({ t: t, r: r, d: d }); save(); markDay();
+      iT.value = ""; iD.value = "";
+      S.added = true; render();
+    } }, "Vérifier et ajouter");
+    var form = el("div", { class: "form" },
+      el("label", { class: "field" }, el("span", { text: "Date de l’évènement, le jour J" }), iJ),
+      el("label", { class: "field wide" }, el("span", { text: "Tâche, elle commence par un verbe" }), iT),
+      el("label", { class: "field" }, el("span", { text: "Responsable" }), iR),
+      el("label", { class: "field" }, el("span", { text: "Délai" }), iD));
+    var kids = [el("div", { class: "step", text: "Livrable 3, la liste des tâches" }), el("h3", { tabindex: "-1", "data-focus": true, text: "Ajoutez une tâche" }), form, el("div", { class: "actions" }, el("span", { class: "spacer" }), bAdd), out];
+    if (S.added) { out.append(el("div", { class: "feedback ok" }, el("p", { text: "Tâche ajoutée à la liste." }))); S.added = false; }
+    var J = parseISO(PJ.jourJ);
+    var list = PJ.taches.map(function (x, i) { return { x: x, i: i }; }).sort(function (a, b) { return a.x.d < b.x.d ? -1 : a.x.d > b.x.d ? 1 : a.i - b.i; });
+    if (list.length) {
+      var tb = el("tbody", null, list.map(function (o, n) {
+        var d = parseISO(o.x.d), rem = "";
+        if (J && d) { var diff = Math.round((J - d) / 86400000); rem = diff > 0 ? "J moins " + diff + " jours" : diff === 0 ? "Jour J" : "Après le jour J, normal seulement pour le bilan"; }
+        return el("tr", null, el("td", { text: String(n + 1) }), el("td", { text: o.x.t }), el("td", { text: o.x.r }), el("td", null, d ? cap1(fmtD(d)) : "", rem ? el("small", { class: "sub", text: rem }) : null),
+          el("td", null, el("button", { class: "linkbtn", type: "button", "aria-label": "Supprimer la tâche " + o.x.t, title: "Supprimer", onclick: function () { PJ.taches.splice(o.i, 1); save(); render(); } }, "✕")));
+      }));
+      kids.push(el("h4", { text: "Ma liste, triée par date" }), el("div", { class: "tablewrap" }, el("table", { class: "list" }, el("thead", null, el("tr", null, ["N°", "Tâche", "Responsable", "Délai", ""].map(function (h) { return el("th", { text: h }); }))), tb)));
+      var tsv = "N°\tTâche\tResponsable\tDélai\n" + list.map(function (o, n) { return (n + 1) + "\t" + o.x.t + "\t" + o.x.r + "\t" + dCH(o.x.d); }).join("\n");
+      kids.push(copyBox(tsv));
+      if (!J) kids.push(el("p", { class: "hint", text: "Indiquez la date de l’évènement en haut. L’outil affichera combien de jours avant le jour J tombe chaque délai." }));
+      kids.push(S.clr ? el("div", { class: "actions" }, el("span", { text: "Effacer toute la liste ?" }), el("button", { class: "btn accent", type: "button", onclick: function () { PJ.taches = []; save(); S.clr = false; render(); } }, "Oui, effacer"), el("button", { class: "btn ghost", type: "button", onclick: function () { S.clr = false; render(); } }, "Annuler"))
+        : el("div", null, el("button", { class: "btn ghost", type: "button", onclick: function () { S.clr = true; render(); } }, "Effacer la liste")));
+    }
+    add(app, stage(0, kids));
+  }
+  function vBudget(back) {
+    var PJ = P();
+    add(app, topbar("Contrôle du budget", back));
+    var selCas = el("select", { id: "b-cas", onchange: function () { PJ.cas = selCas.value; save(); summary(); } }, el("option", { value: "", text: "Choisir l’évènement du groupe" }),
+      CAS.map(function (c) { return el("option", { value: String(c.n), text: c.n + ". " + c.nom + ", " + c.ent + ", " + chf(c.budget) }); }));
+    selCas.value = PJ.cas || "";
+    var sum = el("div", { class: "sumbox", "aria-live": "polite" });
+    var rowsBox = el("div", { class: "rows" }), tots = [];
+    function field(lbl, inp, cls) { return el("label", { class: "field" + (cls ? " " + cls : "") }, el("span", { text: lbl }), inp); }
+    PJ.budget.forEach(function (r, i) {
+      function bind(inp, k) { inp.value = r[k] || ""; inp.addEventListener("input", function () { r[k] = inp.value; save(); summary(); }); return inp; }
+      var tot = el("strong", { class: "rtot" });
+      tots[i] = tot;
+      rowsBox.append(el("div", { class: "brow" },
+        el("div", { class: "brow-head" }, el("strong", { text: "Poste " + (i + 1) }), el("span", { class: "spacer" }), tot,
+          el("button", { class: "linkbtn", type: "button", "aria-label": "Supprimer le poste " + (i + 1), onclick: function () { PJ.budget.splice(i, 1); save(); render(); } }, "Supprimer")),
+        el("div", { class: "form" },
+          field("Poste", bind(el("input", { type: "text", placeholder: "Par exemple, Boissons" }), "poste")),
+          field("Détail", bind(el("input", { type: "text", placeholder: "Par exemple, Jus de pomme 1 litre" }), "detail"), "wide"),
+          field("Quantité", bind(el("input", { type: "text", inputmode: "decimal", placeholder: "10" }), "qte")),
+          field("Prix unitaire en CHF", bind(el("input", { type: "text", inputmode: "decimal", placeholder: "2.50" }), "pu")),
+          field("Source, lien ou offre", bind(el("input", { type: "text", placeholder: "Par exemple, migros.ch" }), "src"), "wide"),
+          field("Date de consultation", bind(el("input", { type: "date" }), "date")))));
+    });
+    function summary() {
+      sum.textContent = "";
+      var cas = CAS.filter(function (c) { return String(c.n) === String(PJ.cas); })[0];
+      var total = 0, noSrc = 0, noDate = 0, empty = 0, res = false;
+      PJ.budget.forEach(function (r, i) {
+        var t = num(r.qte) * num(r.pu); total += t;
+        if (tots[i]) tots[i].textContent = chf(t);
+        if (!num(r.qte) || !num(r.pu)) empty++;
+        var isRes = /r[ée]serve|impr[ée]vu/i.test((r.poste || "") + " " + (r.detail || ""));
+        if (isRes) res = true;
+        else { if (!(r.src || "").trim()) noSrc++; if (!r.date) noDate++; }
+      });
+      sum.append(el("div", { class: "kpis" },
+        el("div", null, el("span", { text: "Total prévu" }), el("b", { text: chf(total) })),
+        el("div", null, el("span", { text: "Budget du cas" }), el("b", { text: cas ? chf(cas.budget) : "à choisir" })),
+        el("div", null, el("span", { text: "Reste disponible" }), el("b", { text: cas ? chf(cas.budget - total) : "…" }))));
+      var msgs = [];
+      if (!cas) msgs.push(["warn", "Choisissez l’évènement du groupe pour comparer avec son budget."]);
+      else if (total > cas.budget) msgs.push(["ko", "Le budget est dépassé de " + chf(total - cas.budget) + ". Il faut changer une offre, une quantité ou supprimer un poste."]);
+      else if (PJ.budget.length) msgs.push(["ok", "Le budget du cas est respecté."]);
+      if (PJ.budget.length && empty) msgs.push(["warn", empty + " poste" + (empty > 1 ? "s n’ont" : " n’a") + " pas de quantité ou de prix."]);
+      if (noSrc) msgs.push(["ko", noSrc + " poste" + (noSrc > 1 ? "s n’ont" : " n’a") + " pas de source. Chaque prix doit avoir une source vérifiable."]);
+      if (noDate) msgs.push(["ko", noDate + " poste" + (noDate > 1 ? "s n’ont" : " n’a") + " pas de date de consultation."]);
+      if (PJ.budget.length && !noSrc && !noDate) msgs.push(["ok", "Chaque prix a une source et une date."]);
+      if (PJ.budget.length && !res) msgs.push(["warn", "Pensez à une petite réserve pour les imprévus, comme dans l’exemple de rendu."]);
+      if (!PJ.budget.length) msgs.push(["warn", "Ajoutez votre premier poste de dépense."]);
+      msgs.forEach(function (m) { sum.append(el("div", { class: "feedback " + m[0] }, el("p", { text: m[1] }))); });
+      var tsv = "Poste\tDétail\tQuantité\tPrix unitaire CHF\tTotal CHF\tSource\tDate de consultation\n" + PJ.budget.map(function (r) { return [r.poste || "", r.detail || "", num(r.qte), num(r.pu).toFixed(2), (num(r.qte) * num(r.pu)).toFixed(2), r.src || "", dCH(r.date)].join("\t"); }).join("\n") + "\nTotal\t\t\t\t" + total.toFixed(2);
+      copyZone.textContent = ""; if (PJ.budget.length) copyZone.append(copyBox(tsv));
+    }
+    var copyZone = el("div");
+    var addB = el("button", { class: "btn", type: "button", onclick: function () { PJ.budget.push({}); save(); render(); var ins = app.querySelectorAll(".brow input"); if (ins.length) ins[ins.length - 6].focus(); } }, "Ajouter un poste");
+    add(app, stage(0, [el("div", { class: "step", text: "Livrable 5, le budget prévisionnel" }), el("h3", { tabindex: "-1", "data-focus": true, text: "Vérifiez votre budget" }),
+      field("Évènement du groupe", selCas, "wide"), sum, rowsBox, el("div", { class: "actions" }, addB), copyZone,
+      el("p", { class: "hint", text: "Une IA invente souvent des prix. Vérifiez chaque montant sur le site ou dans l’offre, et notez le lien et la date." })]));
+    summary();
+  }
+
+  route();
+})();
+
+</script>
+
+</body></html>

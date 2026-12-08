@@ -1,0 +1,365 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Révisions, conjoncture</title>
+<script id="suivi-ec">
+// ---------------------------------------------------------------- suivi des exercices (Espace cours)
+// Bouton « Envoyer mon résultat à l'enseignant » : ouvre le Google Form de l'enseignant (compte eduge), déjà rempli.
+// Rien n'est envoyé sans ce clic, puis le clic sur « Envoyer » dans le formulaire.
+(function(){
+  var FORM = {"url":"https://docs.google.com/forms/d/e/1FAIpQLSfslOOOdaTYM58H3aXUpuOAjlAvKFBimegRlKyQglnJKoMLvQ/viewform","champs":{"ex":"entry.1931998358","titre":"entry.1982676462","cours":"entry.1709187195","classe":"entry.1860396507","score":"entry.56671771","sur":"entry.641575250","points":"entry.1004497509","c":"entry.1943095132"}};
+  var COURS = "B4 Économie", CLASSE = "3e CFC";
+  function controle(ex, score, sur){ var s=String(ex)+"|"+score+"|"+sur+"|espace-cours-suivi-2026", x=0x811c9dc5; for(var i=0;i<s.length;i++){ x^=s.charCodeAt(i); x=Math.imul(x,0x01000193)>>>0; } return (x>>>0).toString(36); }
+  function enc(v){ return encodeURIComponent(String(v)).replace(/[!'()*]/g,function(c){ return "%"+c.charCodeAt(0).toString(16).toUpperCase(); }); }
+  function slug(t){ return String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40); }
+  function style(){
+    if(document.getElementById("suivi-ec-style")) return;
+    var s=document.createElement("style"); s.id="suivi-ec-style";
+    s.textContent=".suivi-ec{margin:16px 0 6px;display:grid;justify-items:center;gap:6px;text-align:center}"+
+      ".suivi-ec a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border-radius:12px;background:#E8601C;color:#fff;font:700 17px/1.2 Arial,Helvetica,sans-serif;text-decoration:none;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18);-webkit-tap-highlight-color:transparent;touch-action:manipulation}"+
+      "@media (hover:hover){.suivi-ec a:hover{background:#C4501A}}.suivi-ec a:focus-visible{outline:3px solid #1F4E78;outline-offset:3px}"+
+      ".suivi-ec p{margin:0;max-width:56ch;font-size:13px;line-height:1.45;opacity:.85}"+
+      ".suivi-ec-aide{margin:14px auto 6px;max-width:56ch;font-size:14px;line-height:1.45;text-align:center;opacity:.85}";
+    (document.head||document.documentElement).appendChild(s);
+  }
+  window.SuiviEC = {
+    slug: slug,
+    // o = { ex, titre, score, sur, points?, tu? } ; renvoie un élément à placer sous le résultat
+    bouton: function(o){
+      style();
+      var v={ ex:o.ex, titre:o.titre, cours:COURS, classe:CLASSE, score:o.score, sur:o.sur, points:o.points==null?"":o.points, c:controle(o.ex,o.score,o.sur) };
+      var q=["usp=pp_url"].concat(Object.keys(FORM.champs).map(function(k){ return FORM.champs[k]+"="+enc(v[k]); })).join("&");
+      var d=document.createElement("div"); d.className="suivi-ec";
+      var a=document.createElement("a"); a.href=FORM.url+"?"+q; a.target="_blank"; a.rel="noopener"; a.id="envoyer-resultat";
+      a.textContent="Envoyer mon résultat à l’enseignant";
+      var p=document.createElement("p");
+      p.textContent= o.tu
+        ? "Un formulaire s’ouvre, déjà rempli. Connecte-toi avec ton adresse eduge (pas ton adresse personnelle), coche « Enregistrer mon adresse e-mail », puis appuie sur « Envoyer »."
+        : "Un formulaire s’ouvre, déjà rempli. Connectez-vous avec votre adresse eduge (pas votre adresse personnelle), cochez « Enregistrer mon adresse e-mail », puis appuyez sur « Envoyer ».";
+      d.appendChild(a); d.appendChild(p); return d;
+    },
+    // phrase affichée à la place du bouton quand l'envoi n'est pas proposé
+    aide: function(texte){ style(); var p=document.createElement("p"); p.className="suivi-ec-aide"; p.textContent=texte; return p; }
+  };
+})();
+</script>
+<style>
+:root{--bg:#F3F6FA;--sf:#FFFFFF;--ink:#14263B;--mu:#526579;--li:#CFDDEA;--he:#1F4E78;--pr:#1F4E78;--pi:#FFFFFF;--so:#D6E4F0;--ac:#E8601C;--ok:#1D7447;--oks:#E3F2E9;--ko:#B3261E;--kos:#FBE8E6;color-scheme:light}
+:root[data-theme=dark]{--bg:#0D1824;--sf:#152538;--ink:#E6EDF5;--mu:#9DB0C4;--li:#2A4059;--he:#9CC3E8;--pr:#3A77AD;--pi:#FFFFFF;--so:#1B3149;--ac:#F0793C;--ok:#5CC18C;--oks:#16362A;--ko:#F07A72;--kos:#3B1D1D;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+header{background:var(--pr);color:var(--pi);padding:14px 18px;display:flex;align-items:center;gap:12px}
+header .t{flex:1;min-width:0}header h1{font-size:19px;margin:0;line-height:1.25}header .s{font-size:13px;opacity:.85}
+header button{background:transparent;border:1px solid rgba(255,255,255,.5);color:var(--pi);border-radius:8px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer}
+main{max-width:760px;margin:0 auto;padding:18px 14px 60px}
+h2{color:var(--he);font-size:21px;margin:8px 0 12px}h3{color:var(--he);font-size:17px;margin:0 0 6px}
+.card{background:var(--sf);border:1px solid var(--li);border-radius:12px;padding:16px;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.btn{display:inline-block;background:var(--pr);color:var(--pi);border:0;border-radius:10px;padding:11px 16px;font:inherit;font-weight:600;cursor:pointer;margin:4px 6px 4px 0}
+.btn.ac{background:var(--ac)}.btn.gh{background:transparent;color:var(--he);border:1px solid var(--li)}.btn:disabled{opacity:.45;cursor:default}
+.bar{height:8px;background:var(--so);border-radius:6px;overflow:hidden;margin:8px 0 4px}.bar i{display:block;height:100%;background:var(--ac)}
+.mu{color:var(--mu);font-size:14px}.tag{display:inline-block;font-size:12px;font-weight:700;color:var(--ac);text-transform:uppercase;letter-spacing:.06em}
+.opt{display:block;width:100%;text-align:left;background:var(--sf);color:var(--ink);border:2px solid var(--li);border-radius:10px;padding:12px 14px;margin:8px 0;font:inherit;cursor:pointer}
+.opt.sel{border-color:var(--pr);background:var(--so)}.opt.ok{border-color:var(--ok);background:var(--oks)}.opt.ko{border-color:var(--ko);background:var(--kos)}
+.ctx{background:var(--so);border-left:4px solid var(--pr);padding:10px 14px;border-radius:0 8px 8px 0;margin:0 0 12px}
+.q{font-size:18px;font-weight:600;margin:0 0 10px}
+.fb{margin-top:12px;padding:12px 14px;border-radius:10px}.fb.ok{background:var(--oks);border:1px solid var(--ok)}.fb.ko{background:var(--kos);border:1px solid var(--ko)}.fb.ne{background:var(--so);border:1px solid var(--li)}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--li)}.row:last-child{border-bottom:0}.row .l{flex:1 1 220px}
+.chip{border:2px solid var(--li);background:var(--sf);color:var(--ink);border-radius:20px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}.chip.sel{border-color:var(--pr);background:var(--so);font-weight:600}
+.chip.ok{border-color:var(--ok);background:var(--oks)}.chip.ko{border-color:var(--ko);background:var(--kos)}
+select{font:inherit;padding:6px 8px;border-radius:8px;border:2px solid var(--li);background:var(--sf);color:var(--ink);max-width:100%}
+select.ok{border-color:var(--ok)}select.ko{border-color:var(--ko)}
+textarea{width:100%;min-height:110px;font:inherit;padding:10px;border-radius:10px;border:2px solid var(--li);background:var(--sf);color:var(--ink)}
+.top .btn{white-space:nowrap;margin:0}.sure{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.flash{min-height:200px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:21px;font-weight:600;cursor:pointer;background:var(--sf);border:2px solid var(--li);border-radius:14px;padding:24px}
+.flash.back{background:var(--so);font-weight:400;font-size:18px}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{border:1px solid var(--li);padding:6px 8px;text-align:left}th{background:var(--pr);color:var(--pi)}
+ul{padding-left:20px;margin:6px 0}.plus{border-left:4px solid var(--ac)}
+</style></head><body>
+<header><div class="t"><h1>Révisions, conjoncture</h1><div class="s">B4 Économie · Chapitre 20 · Employé·e de commerce CFC, 3e année</div></div><button id="th" type="button">Thème</button></header>
+<main id="m"></main>
+<script>
+(function(){
+var D={"code":"B4_Ch20","title":"Révisions, conjoncture","sub":"B4 Économie · Chapitre 20 · Employé·e de commerce CFC, 3e année","welcome":{"title":"Réviser le chapitre 20","text":"Commencez par le cycle interactif. Pour chaque situation, placez-la sur le cycle puis choisissez les mesures de la BNS et de l’État. Travaillez ensuite les trois thèmes et la série des notions à ne pas confondre."},"special":{"kind":"cycle","tag":"Méthode du chapitre","title":"Placer sur le cycle","text":"Huit situations tirées au hasard. Touchez la bonne zone du cycle, puis choisissez ce que devraient faire la BNS et l’État.","scenarios":[{"t":"Les commandes repartent après une crise, les entreprises réembauchent prudemment et les prix augmentent un peu.","ph":0,"why":"Expansion. Pour éviter la surchauffe, la BNS relève modérément ses taux et l’État réduit son déficit."},{"t":"Le chômage recule, le moral des ménages est bon et les entreprises investissent dans de nouvelles machines.","ph":0,"why":"Expansion. La BNS relève modérément ses taux, l’État réduit ses dépenses pour ne pas attiser la demande."},{"t":"Les usines tournent au maximum, les entreprises ne trouvent plus de personnel et les prix montent fortement.","ph":1,"why":"Surchauffe. Il faut freiner, la BNS relève son taux directeur et l’État constitue des excédents."},{"t":"Les délais de livraison s’allongent, les salaires sont au plus haut et l’inflation dépasse 3 %.","ph":1,"why":"Surchauffe, tendances inflationnistes. On freine la demande."},{"t":"Les consommateurs sont euphoriques, achètent à crédit et les importations dépassent les exportations.","ph":1,"why":"Surchauffe. La BNS relève ses taux pour rendre le crédit plus cher, l’État réduit ses dépenses."},{"t":"Le PIB recule depuis deux trimestres, les stocks sont trop élevés et le chômage partiel augmente.","ph":2,"why":"Récession. Il faut relancer, la BNS baisse ses taux et l’État augmente ses contrats publics."},{"t":"Les ménages reportent leurs achats et épargnent par précaution, les entreprises reportent leurs investissements.","ph":2,"why":"Récession, tendances déflationnistes. On relance la demande."},{"t":"Les exportations reculent fortement à cause d’une crise mondiale et plusieurs usines introduisent la réduction de l’horaire de travail.","ph":2,"why":"Récession. La BNS baisse ses taux, l’État soutient l’activité, par exemple par la RHT et des investissements."},{"t":"Le chômage est élevé depuis deux ans, les prix baissent et le moral est au plus bas.","ph":3,"why":"Dépression. Relance forte, taux au plus bas et déficits budgétaires acceptés."},{"t":"La production est très inférieure aux capacités, l’épargne de précaution est élevée et les faillites se multiplient.","ph":3,"why":"Dépression. La BNS injecte beaucoup de monnaie et l’État multiplie les contrats publics."}],"extraTable":{"title":"Placer sur le cycle, réponses attendues","head":["Situation","Phase","BNS","État"],"w":[52,16,16,16],"rows":[["Les commandes repartent après une crise, les entreprises réembauchent prudemment et les prix augmentent un peu.","Expansion","Relever le taux","Réduire les dépenses"],["Le chômage recule, le moral des ménages est bon et les entreprises investissent dans de nouvelles machines.","Expansion","Relever le taux","Réduire les dépenses"],["Les usines tournent au maximum, les entreprises ne trouvent plus de personnel et les prix montent fortement.","Surchauffe","Relever le taux","Réduire les dépenses"],["Les délais de livraison s’allongent, les salaires sont au plus haut et l’inflation dépasse 3 %.","Surchauffe","Relever le taux","Réduire les dépenses"],["Les consommateurs sont euphoriques, achètent à crédit et les importations dépassent les exportations.","Surchauffe","Relever le taux","Réduire les dépenses"],["Le PIB recule depuis deux trimestres, les stocks sont trop élevés et le chômage partiel augmente.","Récession","Baisser le taux","Augmenter les dépenses"],["Les ménages reportent leurs achats et épargnent par précaution, les entreprises reportent leurs investissements.","Récession","Baisser le taux","Augmenter les dépenses"],["Les exportations reculent fortement à cause d’une crise mondiale et plusieurs usines introduisent la réduction de l’horaire de travail.","Récession","Baisser le taux","Augmenter les dépenses"],["Le chômage est élevé depuis deux ans, les prix baissent et le moral est au plus bas.","Dépression","Baisser le taux","Augmenter les dépenses"],["La production est très inférieure aux capacités, l’épargne de précaution est élevée et les faillites se multiplient.","Dépression","Baisser le taux","Augmenter les dépenses"]]}},"themes":[{"id":"t1","name":"Indicateurs et cycle conjoncturel","rappel":"\u003cul>\u003cli>La \u003cb>conjoncture\u003c/b> est la situation générale de l’économie.\u003c/li>\u003cli>Indicateurs \u003cb>avancés\u003c/b> (baromètre du KOF, commandes, moral), \u003cb>coïncidents\u003c/b> (PIB), \u003cb>retardés\u003c/b> (chômage, faillites).\u003c/li>\u003cli>Le cycle, \u003cb>expansion\u003c/b>, \u003cb>surchauffe\u003c/b>, \u003cb>récession\u003c/b>, \u003cb>dépression\u003c/b>.\u003c/li>\u003cli>\u003cb>Point culminant\u003c/b>, début de la crise. \u003cb>Plancher\u003c/b>, début de la reprise.\u003c/li>\u003c/ul>","qs":[{"id":"a1","t":"cls","q":"Quel type d’indicateur ?","cats":["Avancé","Coïncident","Retardé"],"items":[["Baromètre conjoncturel du KOF",0],["PIB du dernier trimestre",1],["Taux de chômage",2],["Entrées de commandes",0],["Nombre de faillites",2]],"why":"Un indicateur avancé annonce, un coïncident décrit, un retardé suit.","src":"d"},{"id":"a2","t":"qcm","q":"Le PIB réel recule pendant deux trimestres de suite. Quelle phase ?","opts":["Récession","Expansion","Surchauffe","Point culminant"],"a":0,"why":"C’est la définition courante de la récession.","src":"d"},{"id":"a3","t":"qcm","q":"Comment appelle-t-on le point le plus bas du cycle ?","opts":["Le plancher","Le point culminant","La surchauffe","La tendance"],"a":0,"why":"Il marque le début de la reprise.","src":"d"},{"id":"a4","t":"vf","q":"Sur le long terme, l’économie progresse de façon parfaitement régulière.","a":false,"why":"Faux. Elle ondule autour d’une tendance de croissance.","src":"d"},{"id":"a5","t":"qcm","q":"Pourquoi une entreprise suit-elle surtout les indicateurs avancés ?","opts":["Pour anticiper et s’adapter à temps","Parce qu’ils sont obligatoires","Parce qu’ils mesurent le passé","Parce qu’ils remplacent le PIB"],"a":0,"why":"Ils annoncent les prochains mois.","src":"d"},{"id":"a6","t":"match","q":"Associez chaque période à sa phase.","pairs":[["1975, choc pétrolier","Récession profonde"],["2e trimestre 2020, pandémie","Récession brutale"],["2022, pénuries et forte inflation","Haute conjoncture"],["Années 1930","Dépression"]],"why":"Exemples historiques du cycle.","src":"d"},{"id":"a7","t":"gap","q":"Complétez.","text":"Le cycle commence par l’[0], atteint la [1] au point culminant, puis passe par la [2] et la [3].","gaps":[{"opts":["expansion","dépression"],"a":"expansion"},{"opts":["surchauffe","récession"],"a":"surchauffe"},{"opts":["récession","expansion"],"a":"récession"},{"opts":["dépression","surchauffe"],"a":"dépression"}],"why":"Ordre des quatre phases.","src":"d"},{"id":"a8","t":"free","q":"Citez trois indicateurs de la conjoncture et dites pour chacun ce qu’il indique.","model":"Le PIB mesure la production. Le taux d’inflation mesure la hausse des prix. Le taux de chômage mesure la part des actifs sans emploi. Le baromètre du KOF annonce l’évolution des prochains mois.","crit":["trois indicateurs","ce que chacun indique"],"src":"d"}]},{"id":"t2","name":"Caractéristiques des phases et entreprises","rappel":"\u003cul>\u003cli>\u003cb>Expansion\u003c/b>, production et emploi en hausse, prix en hausse modérée.\u003c/li>\u003cli>\u003cb>Surchauffe\u003c/b>, capacités au maximum, chômage très faible, forte hausse des prix, épargne faible.\u003c/li>\u003cli>\u003cb>Récession\u003c/b>, production en baisse, chômage en hausse, épargne de précaution en hausse.\u003c/li>\u003cli>\u003cb>Dépression\u003c/b>, chômage élevé, prix en baisse, moral pessimiste.\u003c/li>\u003c/ul>","qs":[{"id":"b1","t":"qcm","q":"Capacités au maximum, chômage très bas, prix en forte hausse. Quelle phase ?","opts":["Surchauffe","Expansion","Récession","Dépression"],"a":0,"no":{"1":"Attention, en expansion il reste des capacités libres et les prix montent modérément."},"why":"Ce sont les signes de la haute conjoncture.","src":"d"},{"id":"b2","t":"qcm","q":"En récession, que devient l’épargne de précaution ?","opts":["Elle augmente","Elle diminue","Elle disparaît","Elle ne change pas"],"a":0,"why":"Les ménages sont inquiets et mettent de l’argent de côté.","src":"d"},{"id":"b3","t":"cls","q":"Tendance inflationniste ou déflationniste ?","cats":["Inflationniste","Déflationniste"],"items":[["Expansion",0],["Surchauffe",0],["Récession",1],["Dépression",1]],"why":"En haut du cycle la demande dépasse l’offre, en bas c’est l’inverse.","src":"d"},{"id":"b4","t":"qcm","q":"Une entreprise a des stocks trop élevés et ses ventes baissent. Quelle phase ?","opts":["Récession","Surchauffe","Expansion","Point culminant"],"a":0,"why":"La demande recule.","src":"d"},{"id":"b5","t":"qcm","q":"Une entreprise ne trouve pas de personnel et ses fournisseurs livrent avec six mois de retard. Quelle phase ?","opts":["Surchauffe","Récession","Dépression","Plancher"],"a":0,"why":"Les capacités et le marché du travail sont saturés.","src":"d"},{"id":"b6","t":"vf","q":"En dépression, les exportations dépassent souvent les importations.","a":true,"why":"Vrai. La demande intérieure est faible, on importe peu.","src":"d"},{"id":"b7","t":"qcm","q":"Quelle mesure est adaptée à une baisse d’activité temporaire ?","opts":["La réduction de l’horaire de travail (RHT)","Doubler les stocks","Augmenter fortement les prix","Recruter massivement"],"a":0,"why":"La RHT évite des licenciements pendant un creux conjoncturel.","src":"d"},{"id":"b8","t":"free","q":"Décrivez la situation d’une entreprise de votre choix en surchauffe, puis en récession.","model":"En surchauffe, les commandes sont nombreuses, mais le personnel est difficile à trouver, les coûts et les délais augmentent. En récession, les ventes baissent, les stocks s’accumulent, l’entreprise réduit ses investissements et peut recourir à la RHT.","crit":["surchauffe décrite","récession décrite","au moins deux éléments par phase"],"src":"d"}]},{"id":"t3","name":"L’intervention de l’État et de la BNS","rappel":"\u003cul>\u003cli>Approche \u003cb>libérale\u003c/b>, intervention minimale de l’État. Approche \u003cb>keynésienne\u003c/b>, l’État soutient la demande.\u003c/li>\u003cli>Haute conjoncture, on freine, taux en hausse, excédents budgétaires.\u003c/li>\u003cli>Basse conjoncture, on relance, taux en baisse, contrats publics, déficits.\u003c/li>\u003cli>Taux directeur en hausse, crédits plus chers, demande en baisse, inflation en baisse.\u003c/li>\u003c/ul>","qs":[{"id":"c1","t":"qcm","q":"La BNS relève son taux directeur. Que devient la demande ?","opts":["Elle diminue","Elle augmente","Elle ne change pas","Elle double"],"a":0,"why":"Le crédit plus cher freine la consommation et les investissements.","src":"d"},{"id":"c2","t":"cls","q":"Libéral ou keynésien ?","cats":["Libéral","Keynésien"],"items":[["L’État lance de grands chantiers en crise",1],["On laisse le marché s’ajuster seul",0],["Un déficit public est acceptable en récession",1],["Les aides publiques faussent la concurrence",0]],"why":"Deux visions du rôle de l’État.","src":"d"},{"id":"c3","t":"qcm","q":"En surchauffe, quelle mesure de l’État est adaptée ?","opts":["Constituer des excédents budgétaires","Multiplier les contrats publics","Baisser fortement les impôts","Créer des déficits"],"a":0,"why":"L’État retire de la demande de l’économie.","src":"d"},{"id":"c4","t":"qcm","q":"En récession, quelle mesure de la BNS est adaptée ?","opts":["Baisser le taux directeur","Relever le taux directeur","Retirer de la monnaie","Ne rien faire, par principe"],"a":0,"why":"Le crédit moins cher soutient la demande.","src":"d"},{"id":"c5","t":"gap","q":"Complétez la chaîne.","text":"La BNS baisse son taux directeur, le coût du crédit [0], les investissements [1] et la demande [2].","gaps":[{"opts":["diminue","augmente"],"a":"diminue"},{"opts":["augmentent","diminuent"],"a":"augmentent"},{"opts":["augmente","diminue"],"a":"augmente"}],"why":"Chaîne de transmission du taux directeur.","src":"d"},{"id":"c6","t":"qcm","q":"Pourquoi une hausse des taux pénalise-t-elle une entreprise de construction ?","opts":["Les prêts hypothécaires coûtent plus cher, la demande de logements baisse","Les ouvriers gagnent moins","Le béton devient gratuit","Les permis de construire sont interdits"],"a":0,"why":"La construction dépend fortement du crédit.","src":"d"},{"id":"c7","t":"vf","q":"Une même mesure de la BNS peut aider certains agents et en pénaliser d’autres.","a":true,"why":"Vrai. Une hausse des taux protège le pouvoir d’achat contre l’inflation, mais freine la construction. C’est un conflit d’intérêts.","src":"d"},{"id":"c8","t":"free","q":"Expliquez la différence entre l’approche libérale et l’approche keynésienne face à une récession.","model":"L’approche libérale estime que l’État doit intervenir le moins possible, le marché s’ajuste par la baisse des prix et des salaires. L’approche keynésienne veut que l’État soutienne la demande en augmentant ses dépenses, quitte à accepter un déficit.","crit":["approche libérale","approche keynésienne","lien avec la récession"],"src":"d"}]}],"mix":[{"id":"m1","t":"qcm","q":"Expansion ou surchauffe ? « Les prix montent modérément, il reste des capacités libres. »","opts":["Expansion","Surchauffe","Récession","Dépression"],"a":0,"why":"En surchauffe, les capacités sont au maximum et les prix montent fortement.","src":"d"},{"id":"m2","t":"qcm","q":"Récession ou dépression ? « Le chômage est élevé depuis longtemps et les prix baissent. »","opts":["Dépression","Récession","Expansion","Surchauffe"],"a":0,"why":"La dépression est un recul profond et durable.","src":"d"},{"id":"m3","t":"qcm","q":"Avancé ou retardé ? « Le chômage continue d’augmenter alors que la production repart. »","opts":["Retardé","Avancé","Coïncident","Aucun"],"a":0,"why":"Le chômage réagit avec retard.","src":"d"},{"id":"m4","t":"qcm","q":"Conjoncturel ou structurel ? « Les commandes reculent pendant une crise mondiale de six mois. »","opts":["Conjoncturel","Structurel","Saisonnier","Frictionnel"],"a":0,"why":"La baisse est temporaire, liée au cycle.","src":"d"},{"id":"m5","t":"qcm","q":"État ou BNS ? « Relever le taux directeur. »","opts":["BNS","État","Syndicats","Cantons"],"a":0,"why":"La politique monétaire relève de la BNS.","src":"d"},{"id":"m6","t":"qcm","q":"Point culminant ou plancher ? « Début de la reprise. »","opts":["Plancher","Point culminant","Surchauffe","Tendance"],"a":0,"why":"Le point culminant marque le début de la crise.","src":"d"}],"repriseTitle":"Questions de reprise des chapitres 18 et 19","reprise":[{"id":"r1","t":"qcm","q":"Quelle mesure de l’assurance chômage évite des licenciements lors d’une baisse temporaire ?","opts":["La réduction de l’horaire de travail","La 13e rente AVS","Les APG","Le salaire minimum"],"a":0,"why":"Chapitre 18.","src":"d"},{"id":"r2","t":"qcm","q":"PIB nominal +2 %, prix +2,5 %. La production réelle","opts":["recule d’environ 0,5 %","augmente de 4,5 %","augmente de 2 %","ne change pas"],"a":0,"why":"Croissance réelle ≈ nominale − inflation (chapitre 19).","src":"d"}],"plus":[{"id":"p1","t":"qcm","ctx":"En octobre 2026, le renchérissement a atteint 1,5 % en Suisse, surtout à cause du mazout, de l’essence et du diesel liés à la guerre au Moyen-Orient. L’inflation sous-jacente n’était que de 0,5 % (OFS, 03.11.2026).","q":"Que montre la faible inflation sous-jacente ?","opts":["La hausse vient surtout de l’énergie, pas d’une demande trop forte","L’économie est en dépression","Les salaires baissent","La BNS a relevé ses taux"],"a":0,"why":"L’inflation sous-jacente exclut les produits les plus volatils.","src":"e"},{"id":"p2","t":"qcm","ctx":"Le 24 septembre 2026, la BNS a maintenu son taux directeur à 0 %. Fin septembre, le KOF s’attendait à une hausse de 0,25 point à l’examen suivant.","q":"Pourquoi la BNS pourrait-elle relever son taux ?","opts":["Pour éviter que l’inflation s’installe","Pour relancer une économie en dépression","Pour faire baisser le franc à tout prix","Pour réduire les impôts"],"a":0,"why":"Sources, BNS (24.09.2026) et KOF (30.09.2026).","src":"e"},{"id":"p3","t":"qcm","ctx":"Au 2e trimestre 2026, le PIB suisse corrigé des événements sportifs a progressé de 1,5 %, sa plus forte hausse depuis 2021. Près de la moitié venait de la chimie et de la pharmacie (SECO).","q":"Pourquoi les experts s’attendent-ils à un recul au trimestre suivant ?","opts":["La valeur ajoutée de la pharmacie fluctue fortement","La pandémie revient","Le chômage atteint 10 %","La BNS a fermé"],"a":0,"why":"Un secteur très volatil peut créer des hausses puis des baisses passagères.","src":"e"}]};
+var KEY='rev_'+D.code, st={q:{},f:{}};
+try{var raw=localStorage.getItem(KEY); if(raw) st=JSON.parse(raw); if(!st.f) st.f={}; if(!st.q) st.q={};}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
+try{var tm=localStorage.getItem('rev_theme'); if(tm) document.documentElement.setAttribute('data-theme',tm); else if(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.setAttribute('data-theme','dark');}catch(e){}
+document.getElementById('th').onclick=function(){var r=document.documentElement,n=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('rev_theme',n);}catch(e){}};
+var M=document.getElementById('m');
+var today=function(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();};
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function h(s){return String(s);}
+var ALL=[];D.themes.forEach(function(t){t.qs.forEach(function(q){q.th=t.id;ALL.push(q);});});
+(D.mix||[]).forEach(function(q){q.th='mix';ALL.push(q);});(D.reprise||[]).forEach(function(q){q.th='rep';ALL.push(q);});(D.plus||[]).forEach(function(q){q.th='plus';ALL.push(q);});
+function rec(id){return st.q[id]||(st.q[id]={d:[],n:0,last:0,err:false});}
+function acquired(id){return rec(id).d.length>=3;}
+function core(){return ALL.filter(function(q){return q.th!=='plus';});}
+function pct(list){if(!list.length)return 0;return Math.round(100*list.filter(function(q){return acquired(q.id);}).length/list.length);}
+function bar(p){return '<div class="bar"><i style="width:'+p+'%"></i></div>';}
+
+function home(){
+  var c=core(), errs=ALL.filter(function(q){return st.q[q.id]&&st.q[q.id].err;});
+  var s='<div class="card"><h2>'+D.welcome.title+'</h2><p>'+D.welcome.text+'</p>'+bar(pct(c))+'<div class="mu">'+pct(c)+' % des questions acquises. Une question est acquise après trois réussites, lors de trois jours différents.</div>'
+   +'<p><button class="btn ac" id="day">Révision du jour</button><button class="btn gh" id="err"'+(errs.length?'':' disabled')+'>Refaire mes erreurs ('+errs.length+')</button></p></div>';
+  if(D.special) s+='<div class="card"><span class="tag">'+D.special.tag+'</span><h3>'+D.special.title+'</h3><p class="mu">'+D.special.text+'</p><button class="btn" id="sp">Commencer</button></div>';
+  s+='<h2>Les thèmes</h2><div class="grid">';
+  D.themes.forEach(function(t,i){s+='<div class="card"><span class="tag">Thème '+(i+1)+'</span><h3>'+t.name+'</h3>'+bar(pct(t.qs))+'<div class="mu">'+pct(t.qs)+' % acquis, '+t.qs.length+' questions</div><button class="btn" data-t="'+t.id+'">Rappel et série</button></div>';});
+  s+='</div>';
+  if(D.mix&&D.mix.length) s+='<div class="card"><span class="tag">Série finale</span><h3>Les notions à ne pas confondre</h3><p class="mu">Uniquement des questions qui mélangent des notions proches. À faire en dernier.</p><button class="btn" id="mix">Commencer</button></div>';
+  if(D.reprise&&D.reprise.length) s+='<div class="card"><span class="tag">Reprise</span><h3>'+D.repriseTitle+'</h3><button class="btn gh" id="rep">Commencer</button></div>';
+  if(D.plus&&D.plus.length) s+='<div class="card plus"><span class="tag">Pour aller plus loin</span><h3>Au-delà du dossier</h3><p class="mu">Ces questions élargissent le cours avec l’actualité. Elles ne font pas partie de l’évaluation.</p><button class="btn gh" id="plus">Commencer</button></div>';
+  s+='<div class="card"><h3>Plan conseillé avant l’évaluation</h3><table><tr><th>Quand</th><th>Quoi</th></tr><tr><td>J-7</td><td>Chaque thème, rappel puis série complète.</td></tr><tr><td>J-4</td><td>Révision du jour, puis vos erreurs.</td></tr><tr><td>J-2</td><td>Révision du jour, puis les notions à ne pas confondre.</td></tr><tr><td>J-1</td><td>Révision du jour seulement. Relisez les rappels des thèmes les moins acquis.</td></tr></table>'
+   +'<p><button class="btn gh" id="rs">Effacer ma progression</button></p></div>';
+  M.innerHTML=s; scrollTo(0,0);
+  document.getElementById('day').onclick=function(){var c2=core();var na=shuf(c2.filter(function(q){return !acquired(q.id);}));var ac=c2.filter(function(q){return acquired(q.id);}).sort(function(a,b){return rec(a.id).last-rec(b.id).last;});run(na.concat(ac).slice(0,10),'Révision du jour',false);};
+  document.getElementById('err').onclick=function(){run(shuf(errs),'Mes erreurs',false);};
+  [].forEach.call(document.querySelectorAll('[data-t]'),function(b){b.onclick=function(){theme(b.getAttribute('data-t'));};});
+  var x;
+  if(x=document.getElementById('mix')) x.onclick=function(){run(shuf(D.mix),'Notions à ne pas confondre',false);};
+  if(x=document.getElementById('rep')) x.onclick=function(){run(shuf(D.reprise),'Reprise',false);};
+  if(x=document.getElementById('plus')) x.onclick=function(){run(shuf(D.plus),'Pour aller plus loin',false);};
+  if(x=document.getElementById('sp')) x.onclick=function(){SPECIAL[D.special.kind]();};
+  document.getElementById('rs').onclick=function(){if(confirmBox()){st={q:{},f:{}};save();home();}};
+}
+var askReset=false;
+function confirmBox(){ if(askReset){askReset=false;return true;} askReset=true; var b=document.getElementById('rs'); b.textContent='Cliquez encore pour confirmer'; return false; }
+
+function theme(id){
+  var t=D.themes.filter(function(x){return x.id===id;})[0];
+  M.innerHTML='<div class="top"><button class="btn gh" id="bk">← Accueil</button></div><div class="card"><span class="tag">Rappel</span><h2>'+t.name+'</h2>'+t.rappel+'</div><button class="btn ac" id="go">Lancer la série ('+t.qs.length+' questions)</button>';
+  scrollTo(0,0);
+  document.getElementById('bk').onclick=home;
+  document.getElementById('go').onclick=function(){run(shuf(t.qs),t.name,true);};
+}
+
+function run(list,title,full){
+  var i=0, res=[];
+  function next(){ if(i>=list.length) return end(); show(list[i]); }
+  function show(q){
+    var s='<div class="top"><button class="btn gh" id="bk">← Accueil</button><span class="mu">'+title+', '+(i+1)+' / '+list.length+'</span></div><div class="card">';
+    if(q.ctx) s+='<div class="ctx">'+q.ctx+'</div>';
+    s+='<p class="q">'+q.q+'</p><div id="zone"></div><div class="sure" id="sure"><button class="btn" data-s="1">Valider, je suis sûr</button><button class="btn gh" data-s="0">Valider, pas sûr</button></div><div id="fb"></div></div>';
+    M.innerHTML=s; scrollTo(0,0);
+    document.getElementById('bk').onclick=home;
+    var Z=document.getElementById('zone'), get=RENDER[q.t](q,Z);
+    [].forEach.call(document.querySelectorAll('[data-s]'),function(b){b.onclick=function(){
+      var r=get(); if(r===null) return;
+      document.getElementById('sure').style.display='none';
+      var sure=b.getAttribute('data-s')==='1';
+      if(q.t==='free'){ selfEval(q,function(ok){finish(q,ok,sure);}); return; }
+      feedback(q,r.ok,r.msg,sure); finish(q,r.ok,sure,true);
+    };});
+  }
+  function feedback(q,ok,msg,sure){
+    var t=ok?(sure?'Juste.':'Juste, même si vous n’étiez pas sûr. Relisez l’explication pour consolider.'):(sure?'Pas juste, alors que vous étiez sûr. Lisez bien l’explication, c’est une confusion à corriger.':'Pas juste.');
+    document.getElementById('fb').innerHTML='<div class="fb '+(ok?'ok':'ko')+'"><b>'+t+'</b>'+(msg?'<br>'+msg:'')+'<br>'+q.why+(q.src==='e'?'<div class="mu">Enrichissement, au-delà du dossier.</div>':'')+'</div>';
+  }
+  function finish(q,ok,sure,showNext){
+    var r=rec(q.id); r.n++; r.last=Date.now(); r.err=!ok;
+    if(ok&&r.d.indexOf(today())<0) r.d.push(today());
+    if(!ok) r.d=r.d.slice(0, Math.max(0, r.d.length-1));
+    save(); res.push({q:q,ok:ok});
+    var fb=document.getElementById('fb'); var b=document.createElement('button'); b.className='btn ac'; b.textContent=i+1<list.length?'Question suivante':'Voir le bilan'; b.onclick=function(){i++;next();}; fb.appendChild(b);
+  }
+  function selfEval(q,cb){
+    var fb=document.getElementById('fb');
+    fb.innerHTML='<div class="fb ne"><b>Réponse modèle</b><br>'+q.model+'<br><b>Vérifiez votre réponse</b><ul>'+q.crit.map(function(c){return '<li>'+c+'</li>';}).join('')+'</ul><button class="btn" data-e="1">J’ai tous les éléments</button><button class="btn gh" data-e="0">Il me manque des éléments</button></div>';
+    [].forEach.call(fb.querySelectorAll('[data-e]'),function(b){b.onclick=function(){var ok=b.getAttribute('data-e')==='1';fb.innerHTML='<div class="fb ne">'+q.model+'</div>';cb(ok);};});
+  }
+  function end(){
+    var ok=res.filter(function(r){return r.ok;}).length, ko=res.filter(function(r){return !r.ok;});
+    var s='<div class="card"><h2>Bilan, '+title+'</h2><p class="q">'+ok+' réponses justes sur '+res.length+'</p>'+bar(Math.round(100*ok/Math.max(1,res.length)));
+    if(ko.length) s+='<p>À revoir</p><ul>'+ko.map(function(r){return '<li>'+r.q.q+'</li>';}).join('')+'</ul><button class="btn ac" id="redo">Refaire seulement ces erreurs</button>';
+    else s+='<p>Toutes les réponses sont justes. Revenez un autre jour, une question n’est acquise qu’après trois réussites lors de jours différents.</p>';
+    s+='<button class="btn gh" id="bk">Retour à l’accueil</button></div>';
+    M.innerHTML=s; scrollTo(0,0);
+    if(full||/^(Notions à ne pas confondre|Reprise|Pour aller plus loin)$/.test(title)){ var bq=M.querySelector('.card .bar'); if(bq) bq.parentNode.insertBefore(SuiviEC.bouton({ ex: "b4-ch20-" + SuiviEC.slug(title), titre: "Révisions, conjoncture · " + title, score: ok, sur: res.length }), bq.nextSibling); } else { var bq2=M.querySelector('.card .bar'); if(bq2) bq2.parentNode.insertBefore(SuiviEC.aide("Pour envoyer votre résultat à votre enseignant, faites une série ou un thème complet. Le bouton n’apparaît pas en révision du jour ni quand vous refaites vos erreurs."), bq2.nextSibling); }
+    document.getElementById('bk').onclick=home;
+    var r=document.getElementById('redo'); if(r) r.onclick=function(){run(shuf(ko.map(function(x){return x.q;})),'Mes erreurs',false);};
+  }
+  next();
+}
+
+var RENDER={
+  qcm:function(q,Z){var order=shuf(q.opts.map(function(o,k){return k;})),sel=null;
+    Z.innerHTML=order.map(function(k){return '<button class="opt" data-k="'+k+'">'+q.opts[k]+'</button>';}).join('');
+    var bs=Z.querySelectorAll('.opt');[].forEach.call(bs,function(b){b.onclick=function(){if(Z.dataset.done)return;[].forEach.call(bs,function(x){x.classList.remove('sel');});b.classList.add('sel');sel=+b.getAttribute('data-k');};});
+    return function(){if(sel===null)return null;Z.dataset.done=1;[].forEach.call(bs,function(b){var k=+b.getAttribute('data-k');if(k===q.a)b.classList.add('ok');else if(k===sel)b.classList.add('ko');});
+      return {ok:sel===q.a,msg:sel!==q.a&&q.no&&q.no[sel]?q.no[sel]:''};};},
+  vf:function(q,Z){var sel=null;Z.innerHTML='<button class="opt" data-v="1">Vrai</button><button class="opt" data-v="0">Faux</button>';var bs=Z.querySelectorAll('.opt');
+    [].forEach.call(bs,function(b){b.onclick=function(){if(Z.dataset.done)return;[].forEach.call(bs,function(x){x.classList.remove('sel');});b.classList.add('sel');sel=b.getAttribute('data-v')==='1';};});
+    return function(){if(sel===null)return null;Z.dataset.done=1;[].forEach.call(bs,function(b){var v=b.getAttribute('data-v')==='1';if(v===q.a)b.classList.add('ok');else if(v===sel)b.classList.add('ko');});return {ok:sel===q.a,msg:''};};},
+  cls:function(q,Z){var items=shuf(q.items.map(function(it,k){return k;})),ch={};
+    Z.innerHTML=items.map(function(k){return '<div class="row"><div class="l">'+q.items[k][0]+'</div><div>'+q.cats.map(function(c,ci){return '<button class="chip" data-i="'+k+'" data-c="'+ci+'">'+c+'</button>';}).join(' ')+'</div></div>';}).join('');
+    var bs=Z.querySelectorAll('.chip');[].forEach.call(bs,function(b){b.onclick=function(){if(Z.dataset.done)return;var k=b.getAttribute('data-i');[].forEach.call(Z.querySelectorAll('[data-i="'+k+'"]'),function(x){x.classList.remove('sel');});b.classList.add('sel');ch[k]=+b.getAttribute('data-c');};});
+    return function(){if(Object.keys(ch).length<q.items.length)return null;Z.dataset.done=1;var bad=[];
+      [].forEach.call(bs,function(b){var k=+b.getAttribute('data-i'),c=+b.getAttribute('data-c');if(c===q.items[k][1])b.classList.add('ok');else if(ch[k]===c)b.classList.add('ko');});
+      q.items.forEach(function(it,k){if(ch[k]!==it[1])bad.push(it[0]+', '+q.cats[it[1]]);});
+      return {ok:!bad.length,msg:bad.length?'À corriger, '+bad.join(' ; ')+'.':''};};},
+  match:function(q,Z){var rights=shuf(q.pairs.map(function(p){return p[1];}).filter(function(v,i,a){return a.indexOf(v)===i;}));
+    Z.innerHTML=q.pairs.map(function(p,k){return '<div class="row"><div class="l">'+p[0]+'</div><select data-k="'+k+'"><option value="">Choisir</option>'+rights.map(function(r){return '<option>'+r+'</option>';}).join('')+'</select></div>';}).join('');
+    var ss=Z.querySelectorAll('select');
+    return function(){var miss=[].some.call(ss,function(s){return !s.value;});if(miss)return null;Z.dataset.done=1;var bad=0;
+      [].forEach.call(ss,function(s){var k=+s.getAttribute('data-k'),ok=s.value===q.pairs[k][1];s.classList.add(ok?'ok':'ko');s.disabled=true;if(!ok){bad++;s.insertAdjacentHTML('afterend','<span class="mu"> → '+q.pairs[k][1]+'</span>');}});
+      return {ok:!bad,msg:''};};},
+  gap:function(q,Z){var html=q.text.replace(/\[(\d+)\]/g,function(m,k){var g=q.gaps[+k];return '<select data-k="'+k+'"><option value="">...</option>'+shuf(g.opts).map(function(o){return '<option>'+o+'</option>';}).join('')+'</select>';});
+    Z.innerHTML='<p style="line-height:2.2">'+html+'</p>';var ss=Z.querySelectorAll('select');
+    return function(){if([].some.call(ss,function(s){return !s.value;}))return null;Z.dataset.done=1;var bad=0;
+      [].forEach.call(ss,function(s){var g=q.gaps[+s.getAttribute('data-k')],ok=s.value===g.a;s.classList.add(ok?'ok':'ko');s.disabled=true;if(!ok){bad++;s.insertAdjacentHTML('afterend','<span class="mu"> → '+g.a+'</span>');}});
+      return {ok:!bad,msg:''};};},
+  free:function(q,Z){Z.innerHTML='<textarea placeholder="Écrivez votre réponse avant de comparer"></textarea>';var ta=Z.querySelector('textarea');
+    return function(){if(ta.value.trim().length<10)return null;ta.disabled=true;return {ok:null};};}
+};
+
+// Activités signatures, une par chapitre
+var SPECIAL={
+  flash:function(){
+    var cards=D.special.cards; if(!st.f) st.f={};
+    var box=function(id){return st.f[id]||1;};
+    var queue=shuf(cards.filter(function(c){return box(c.id)<3;})).concat(shuf(cards.filter(function(c){return box(c.id)>=3;}))).slice(0,15), i=0;
+    function draw(){
+      if(i>=queue.length){ var b3=cards.filter(function(c){return box(c.id)>=3;}).length;
+        M.innerHTML='<div class="card"><h2>Bilan des cartes</h2><p>'+b3+' cartes sur '+cards.length+' sont dans la boîte 3 (bien sues).</p>'+bar(Math.round(100*b3/cards.length))+'<p class="mu">Boîte 1, à revoir à chaque fois. Boîte 2, presque su. Boîte 3, su. Une erreur renvoie la carte en boîte 1.</p><button class="btn ac" id="again">Nouvelle série</button><button class="btn gh" id="bk">Accueil</button></div>';
+        document.getElementById('again').onclick=SPECIAL.flash;document.getElementById('bk').onclick=home;return;}
+      var c=queue[i];
+      M.innerHTML='<div class="top"><button class="btn gh" id="bk">← Accueil</button><span class="mu">Carte '+(i+1)+' / '+queue.length+', boîte '+box(c.id)+'</span></div><div class="flash" id="fc">'+c.f+'</div><p class="mu" style="text-align:center">Dites la réponse à voix haute ou dans votre tête, puis touchez la carte.</p><div id="ev"></div>';
+      document.getElementById('bk').onclick=home;
+      document.getElementById('fc').onclick=function(){var fc=this;if(fc.classList.contains('back'))return;fc.classList.add('back');fc.innerHTML=c.b;
+        document.getElementById('ev').innerHTML='<button class="btn" data-k="1">Je savais</button><button class="btn gh" data-k="0">Je ne savais pas</button>';
+        [].forEach.call(document.querySelectorAll('[data-k]'),function(b){b.onclick=function(){st.f[c.id]=b.getAttribute('data-k')==='1'?Math.min(3,box(c.id)+1):1;save();i++;draw();};});};
+    }
+    draw();
+  }
+  ,sim:function(){
+    var sc=shuf(D.special.scenarios).slice(0,8), i=0, ok=0;
+    function line(x1,y1,x2,y2,c,dash){return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" stroke-width="3"'+(dash?' stroke-dasharray="8 6"':'')+'/>';}
+    function svg(c,s){ // espace 0..100, D p=80-0.6q, O p=10+0.6q
+      var X=function(q){return 40+q*3.2;}, Y=function(p){return 300-p*2.8;};
+      var dq=c==='D'?(s==='+'?20:-20):0, oq=c==='O'?(s==='+'?20:-20):0;
+      var g='<svg viewBox="0 0 380 330" style="width:100%;max-width:440px;display:block;margin:0 auto" role="img" aria-label="Graphique offre et demande">';
+      g+=line(40,20,40,300,'var(--mu)')+line(40,300,370,300,'var(--mu)')+'<text x="44" y="16" font-size="13" fill="var(--mu)">Prix</text><text x="300" y="320" font-size="13" fill="var(--mu)">Quantité</text>';
+      g+=line(X(0),Y(80),X(100),Y(20),'#1F4E78')+line(X(0),Y(10),X(100),Y(70),'#E8601C');
+      var q0=70/1.2,p0=10+0.6*q0; g+='<circle cx="'+X(q0)+'" cy="'+Y(p0)+'" r="6" fill="var(--mu)"/>';
+      if(c){ if(c==='D') g+=line(X(0+dq<0?0:dq),Y(80-0.6*(Math.max(0,dq)-dq)),X(100),Y(80-0.6*(100-dq)),'#1F4E78',1);
+        else g+=line(X(Math.max(0,oq)),Y(10+0.6*(Math.max(0,oq)-oq)),X(100),Y(10+0.6*(100-oq)),'#E8601C',1);
+        var q1=c==='D'?(70+0.6*dq)/1.2:(70+0.6*oq)/1.2, p1=c==='D'?80-0.6*(q1-dq):10+0.6*(q1-oq);
+        g+='<line x1="40" y1="'+Y(p1)+'" x2="'+X(q1)+'" y2="'+Y(p1)+'" stroke="#1D7447" stroke-dasharray="3 4"/><line x1="'+X(q1)+'" y1="'+Y(p1)+'" x2="'+X(q1)+'" y2="300" stroke="#1D7447" stroke-dasharray="3 4"/><circle cx="'+X(q1)+'" cy="'+Y(p1)+'" r="7" fill="#1D7447"/>';}
+      g+='<text x="330" y="'+(Y(20)-8)+'" font-size="14" fill="#1F4E78" font-weight="700">D</text><text x="330" y="'+(Y(70)-8)+'" font-size="14" fill="#E8601C" font-weight="700">O</text></svg>';
+      return g;}
+    function draw(){
+      if(i>=sc.length){M.innerHTML='<div class="card"><h2>Bilan du simulateur</h2><p class="q">'+ok+' analyses complètes justes sur '+sc.length+'</p>'+bar(Math.round(100*ok/sc.length))+'<p class="mu">Une analyse est juste si les quatre étapes sont justes.</p><button class="btn ac" id="again">Nouvelle série</button><button class="btn gh" id="bk">Accueil</button></div>';document.getElementById('again').onclick=SPECIAL.sim;document.getElementById('bk').onclick=home;return;}
+      var s=sc[i], ch={};
+      var Q=[['c','1. Quelle courbe ?',['Demande','Offre']],['s','2. Dans quel sens ?',['À droite','À gauche']],['p','3. Prix d’équilibre ?',['Hausse','Baisse']],['q','4. Quantité d’équilibre ?',['Hausse','Baisse']]];
+      M.innerHTML='<div class="top"><button class="btn gh" id="bk">← Accueil</button><span class="mu">Situation '+(i+1)+' / '+sc.length+'</span></div><div class="card"><div class="ctx">'+s.t+'</div><div id="g">'+svg(null)+'</div>'+Q.map(function(x){return '<div class="row"><div class="l"><b>'+x[1]+'</b></div><div>'+x[2].map(function(o,k){return '<button class="chip" data-g="'+x[0]+'" data-v="'+k+'">'+o+'</button>';}).join(' ')+'</div></div>';}).join('')+'<p><button class="btn" id="val">Valider et voir le graphique</button></p><div id="fb"></div></div>';
+      document.getElementById('bk').onclick=home;
+      [].forEach.call(M.querySelectorAll('.chip'),function(b){b.onclick=function(){if(M.dataset.done==='1')return;var g=b.getAttribute('data-g');[].forEach.call(M.querySelectorAll('[data-g="'+g+'"]'),function(x){x.classList.remove('sel');});b.classList.add('sel');ch[g]=+b.getAttribute('data-v');};});
+      M.dataset.done='0';
+      document.getElementById('val').onclick=function(){ if(Object.keys(ch).length<4) return; M.dataset.done='1';
+        var good={c:s.c==='D'?0:1,s:s.s==='+'?0:1}; good.p=(s.c==='D')===(s.s==='+')?0:1; good.q=s.s==='+'?0:1;
+        var all=true; Object.keys(good).forEach(function(k){[].forEach.call(M.querySelectorAll('[data-g="'+k+'"]'),function(x){var v=+x.getAttribute('data-v');if(v===good[k])x.classList.add('ok');else if(v===ch[k])x.classList.add('ko');});if(ch[k]!==good[k])all=false;});
+        if(all)ok++;
+        document.getElementById('g').innerHTML=svg(s.c,s.s);
+        document.getElementById('fb').innerHTML='<div class="fb '+(all?'ok':'ko')+'"><b>'+(all?'Analyse complète juste.':'Analyse à corriger.')+'</b><br>'+s.why+'</div><button class="btn ac" id="nx">Situation suivante</button>';
+        document.getElementById('nx').onclick=function(){i++;draw();};
+        this.style.display='none';};
+    }
+    draw();
+  }
+
+  ,path:function(){
+    var st2=D.special.steps, i=0, ok=0, log=[];
+    function draw(){
+      if(i>=st2.length){M.innerHTML='<div class="card"><h2>Fin du parcours</h2><p class="q">'+ok+' bonnes réponses sur '+st2.length+'</p>'+bar(Math.round(100*ok/st2.length))+'<table><tr><th>Âge</th><th>Ce qui protège</th></tr>'+log.map(function(l){return '<tr><td>'+l[0]+'</td><td>'+l[1]+'</td></tr>';}).join('')+'</table><p><button class="btn ac" id="again">Recommencer</button><button class="btn gh" id="bk">Accueil</button></p></div>';document.getElementById('again').onclick=SPECIAL.path;document.getElementById('bk').onclick=home;return;}
+      var s=st2[i], order=shuf(s.opts.map(function(o,k){return k;})), sel=null;
+      M.innerHTML='<div class="top"><button class="btn gh" id="bk">← Accueil</button><span class="mu">Étape '+(i+1)+' / '+st2.length+'</span></div>'+bar(Math.round(100*i/st2.length))+'<div class="card"><span class="tag">'+s.age+'</span><div class="ctx">'+s.t+'</div><p class="q">'+s.q+'</p><div id="z">'+order.map(function(k){return '<button class="opt" data-k="'+k+'">'+s.opts[k]+'</button>';}).join('')+'</div><button class="btn" id="val">Valider</button><div id="fb"></div></div>';
+      document.getElementById('bk').onclick=home;
+      var bs=M.querySelectorAll('.opt');[].forEach.call(bs,function(b){b.onclick=function(){if(M.dataset.d==='1')return;[].forEach.call(bs,function(x){x.classList.remove('sel');});b.classList.add('sel');sel=+b.getAttribute('data-k');};});
+      M.dataset.d='0';
+      document.getElementById('val').onclick=function(){if(sel===null)return;M.dataset.d='1';this.style.display='none';var good=sel===s.a;if(good)ok++;log.push([s.age,s.opts[s.a]]);
+        [].forEach.call(bs,function(b){var k=+b.getAttribute('data-k');if(k===s.a)b.classList.add('ok');else if(k===sel)b.classList.add('ko');});
+        document.getElementById('fb').innerHTML='<div class="fb '+(good?'ok':'ko')+'"><b>'+(good?'Juste.':'Pas juste.')+'</b><br>'+s.why+'</div><button class="btn ac" id="nx">Étape suivante</button>';
+        document.getElementById('nx').onclick=function(){i++;draw();};};
+    }
+    draw();
+  }
+  ,calc:function(){
+    var P=['Alpia','Lacustre','Montanie','Rivière','Vallonie','Pinède','Glacia','Bornia'];
+    function rnd(a,b,st){var n=Math.round((b-a)/st);return Math.round((a+st*Math.floor(Math.random()*(n+1)))*100)/100;}
+    function pick(a){return a[Math.floor(Math.random()*a.length)];}
+    function fr(x,d){var s=(Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toFixed(d).replace('-','−');var p=s.split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,' ');return p.join(',');}
+    var G={
+      taux:function(){var c=pick(P),a=rnd(200,900,1),g=rnd(-1.5,4.5,0.5);if(g===0)g=1.5;var b=Math.round(a*(1+g/100)*10)/10,r=(b-a)/a*100;
+        return {t:'Le PIB de '+c+' passe de '+fr(a,0)+' à '+fr(b,1)+' milliards de francs.',q:'Calculez le taux de croissance, en %, à une décimale.',u:'%',r:r,tol:0.15,
+          sol:'('+fr(b,1)+' − '+fr(a,0)+') / '+fr(a,0)+' × 100 = <b>'+fr(r,1)+' %</b>'};},
+      reel:function(){var c=pick(P),gn=rnd(1,6,0.5),pi=rnd(0,4,0.5),r=gn-pi;
+        return {t:'À '+c+', le PIB nominal augmente de '+fr(gn,1)+' % et les prix de '+fr(pi,1)+' %.',q:'Quelle est la croissance réelle, en %, environ ?',u:'%',r:r,tol:0.15,
+          sol:'Croissance réelle ≈ croissance nominale − inflation = '+fr(gn,1)+' − '+fr(pi,1)+' = <b>'+fr(r,1)+' %</b>'+(r<0?'. La production réelle recule.':'')};},
+      hab:function(){var c=pick(P),pop=rnd(0.5,12,0.5),ph=rnd(20,110,1),pib=Math.round(pop*ph),r=pib*1e9/(pop*1e6);
+        return {t:c+' a un PIB de '+fr(pib,0)+' milliards de francs et '+fr(pop,1)+' millions d’habitants.',q:'Calculez le PIB par habitant, en francs (arrondi au franc).',u:'CHF',r:r,tol:Math.max(2,r*0.005),
+          sol:fr(pib,0)+' 000 000 000 / '+fr(pop*1e6,0)+' = <b>CHF '+fr(r,0)+'.-</b>'};},
+      parhab:function(){var c=pick(P),g=rnd(0.5,3,0.1),p=rnd(0.2,1.8,0.1),r=g-p;
+        return {t:'À '+c+', le PIB réel augmente de '+fr(g,1)+' % et la population de '+fr(p,1)+' %.',q:'De combien le PIB par habitant varie-t-il, en %, environ ?',u:'%',r:r,tol:0.15,
+          sol:'Croissance par habitant ≈ croissance du PIB − croissance de la population = '+fr(g,1)+' − '+fr(p,1)+' = <b>'+fr(r,1)+' %</b>'};},
+      futur:function(){var c=pick(P),a=rnd(100,800,10),g=rnd(0.5,3.5,0.5),r=a*(1+g/100);
+        return {t:'Le PIB de '+c+' est de '+fr(a,0)+' milliards de francs. Les experts prévoient une croissance de '+fr(g,1)+' %.',q:'Quel sera le PIB l’an prochain, en milliards, à une décimale ?',u:'mia',r:r,tol:0.15,
+          sol:fr(a,0)+' × (1 + '+fr(g,1)+' / 100) = <b>'+fr(r,1)+' milliards</b>'};}
+    };
+    var keys=D.special.gens, list=[], i=0, ok=0;
+    for(var k=0;k<8;k++) list.push(G[keys[k%keys.length]]());
+    list=shuf(list);
+    function parse(v){v=v.replace(/CHF|%|mia|\.-/gi,'').replace(/[\s'’ ]/g,'').replace('−','-').replace(',','.');if(!/^-?\d+(\.\d+)?$/.test(v))return null;return parseFloat(v);}
+    function draw(){
+      if(i>=list.length){M.innerHTML='<div class="card"><h2>Bilan de l’atelier</h2><p class="q">'+ok+' calculs justes sur '+list.length+'</p>'+bar(Math.round(100*ok/list.length))+'<p class="mu">Les chiffres changent à chaque série. Recommencez jusqu’à réussir sept calculs sur huit.</p><button class="btn ac" id="again">Nouvelle série</button><button class="btn gh" id="bk">Accueil</button></div>';document.getElementById('again').onclick=SPECIAL.calc;document.getElementById('bk').onclick=home;return;}
+      var c=list[i];
+      M.innerHTML='<div class="top"><button class="btn gh" id="bk">← Accueil</button><span class="mu">Calcul '+(i+1)+' / '+list.length+'</span></div>'+bar(Math.round(100*i/list.length))+'<div class="card"><div class="ctx">'+c.t+'</div><p class="q">'+c.q+'</p><div class="row"><input id="in" type="text" inputmode="decimal" autocomplete="off" aria-label="Votre réponse" style="font:inherit;font-size:20px;padding:10px 12px;border:2px solid var(--li);border-radius:8px;width:180px;max-width:60%;background:var(--sf);color:var(--ink)"> <span class="mu">'+c.u+'</span></div><p class="mu">Utilisez la virgule ou le point pour les décimales.</p><button class="btn" id="val">Valider</button><div id="fb"></div></div>';
+      document.getElementById('bk').onclick=home;
+      var inp=document.getElementById('in');inp.focus();
+      function val(){var v=parse(inp.value);if(v===null){document.getElementById('fb').innerHTML='<p class="mu">Écrivez un nombre.</p>';return;}
+        var good=Math.abs(v-c.r)<=c.tol;if(good)ok++;inp.disabled=true;document.getElementById('val').style.display='none';
+        document.getElementById('fb').innerHTML='<div class="fb '+(good?'ok':'ko')+'"><b>'+(good?'Juste.':'Pas juste.')+'</b><br>'+c.sol+'</div><button class="btn ac" id="nx">Calcul suivant</button>';
+        document.getElementById('nx').onclick=function(){i++;draw();};}
+      document.getElementById('val').onclick=val;
+      inp.onkeydown=function(e){if(e.key==='Enter'&&!inp.disabled)val();};
+    }
+    draw();
+  }
+
+  ,cycle:function(){
+    var sc=shuf(D.special.scenarios).slice(0,8), i=0, ok=0;
+    var Z=[[30,115,'Expansion'],[115,190,'Surchauffe'],[190,265,'Récession'],[265,345,'Dépression']];
+    function curve(){var pts=[];for(var x=20;x<=380;x+=4){var y=150-0.12*(x-20)-55*Math.sin((x-65)*Math.PI/150);pts.push(x+','+y.toFixed(1));}return pts.join(' ');}
+    function svg(sel,good,done){
+      var g='<svg viewBox="0 0 400 220" style="width:100%;max-width:520px;display:block;margin:8px auto" role="img" aria-label="Cycle conjoncturel, touchez une zone">';
+      Z.forEach(function(z,k){var f='transparent';if(done&&k===good)f='var(--oks)';else if(done&&k===sel)f='var(--kos)';else if(k===sel)f='var(--so)';
+        g+='<rect data-z="'+k+'" x="'+z[0]+'" y="22" width="'+(z[1]-z[0])+'" height="173" fill="'+f+'" stroke="var(--li)" stroke-dasharray="4 4" style="cursor:pointer"/>';
+        if(done) g+='<text x="'+((z[0]+z[1])/2)+'" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="var(--he)">'+z[2]+'</text>';});
+      g+='<line x1="20" y1="150" x2="380" y2="107" stroke="var(--mu)" stroke-dasharray="6 5"/>';
+      g+='<polyline points="'+curve()+'" fill="none" stroke="#1F4E78" stroke-width="3" style="pointer-events:none"/>';
+      g+='<line x1="20" y1="195" x2="385" y2="195" stroke="var(--mu)"/><line x1="20" y1="10" x2="20" y2="195" stroke="var(--mu)"/><text x="24" y="14" font-size="11" fill="var(--mu)">PIB réel</text><text x="380" y="212" text-anchor="end" font-size="11" fill="var(--mu)">Temps</text></svg>';
+      return g;}
+    function draw(){
+      if(i>=sc.length){M.innerHTML='<div class="card"><h2>Bilan du cycle</h2><p class="q">'+ok+' analyses complètes justes sur '+sc.length+'</p>'+bar(Math.round(100*ok/sc.length))+'<p class="mu">Une analyse est juste si la phase, la mesure de la BNS et la mesure de l’État sont justes.</p><button class="btn ac" id="again">Nouvelle série</button><button class="btn gh" id="bk">Accueil</button></div>';document.getElementById('again').onclick=SPECIAL.cycle;document.getElementById('bk').onclick=home;return;}
+      var s=sc[i], ch={z:null};
+      var Q=[['b','Mesure de la BNS',['Relever le taux directeur','Baisser le taux directeur']],['e','Mesure de l’État',['Réduire les dépenses publiques','Augmenter les dépenses publiques']]];
+      M.innerHTML='<div class="top"><button class="btn gh" id="bk">← Accueil</button><span class="mu">Situation '+(i+1)+' / '+sc.length+'</span></div>'+bar(Math.round(100*i/sc.length))+'<div class="card"><div class="ctx">'+s.t+'</div><p class="q">1. Touchez la zone du cycle qui correspond à la situation.</p><div id="g">'+svg(null,null,false)+'</div>'+Q.map(function(x,n){return '<div class="row"><div class="l"><b>'+(n+2)+'. '+x[1]+'</b></div><div>'+x[2].map(function(o,k){return '<button class="chip" data-g="'+x[0]+'" data-v="'+k+'">'+o+'</button>';}).join(' ')+'</div></div>';}).join('')+'<p><button class="btn" id="val">Valider</button></p><div id="fb"></div></div>';
+      document.getElementById('bk').onclick=home;M.dataset.done='0';
+      function bindZ(){[].forEach.call(M.querySelectorAll('[data-z]'),function(r){r.onclick=function(){if(M.dataset.done==='1')return;ch.z=+r.getAttribute('data-z');document.getElementById('g').innerHTML=svg(ch.z,null,false);bindZ();};});}
+      bindZ();
+      [].forEach.call(M.querySelectorAll('.chip'),function(b){b.onclick=function(){if(M.dataset.done==='1')return;var g=b.getAttribute('data-g');[].forEach.call(M.querySelectorAll('[data-g="'+g+'"]'),function(x){x.classList.remove('sel');});b.classList.add('sel');ch[g]=+b.getAttribute('data-v');};});
+      document.getElementById('val').onclick=function(){if(ch.z===null||ch.b===undefined||ch.e===undefined){document.getElementById('fb').innerHTML='<p class="mu">Répondez aux trois étapes.</p>';return;}
+        M.dataset.done='1';var high=s.ph<2,good={b:high?0:1,e:high?0:1};var all=ch.z===s.ph&&ch.b===good.b&&ch.e===good.e;if(all)ok++;
+        document.getElementById('g').innerHTML=svg(ch.z,s.ph,true);
+        ['b','e'].forEach(function(k){[].forEach.call(M.querySelectorAll('[data-g="'+k+'"]'),function(x){var v=+x.getAttribute('data-v');if(v===good[k])x.classList.add('ok');else if(v===ch[k])x.classList.add('ko');});});
+        document.getElementById('fb').innerHTML='<div class="fb '+(all?'ok':'ko')+'"><b>'+(all?'Analyse complète juste.':'Analyse à corriger.')+'</b><br>'+s.why+'</div><button class="btn ac" id="nx">Situation suivante</button>';
+        document.getElementById('nx').onclick=function(){i++;draw();};this.style.display='none';};
+    }
+    draw();
+  }
+
+};
+home();
+})();
+</script></body></html>
+</body></html>

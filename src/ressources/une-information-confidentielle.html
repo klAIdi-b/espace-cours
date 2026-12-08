@@ -1,0 +1,600 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Une information confidentielle</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Mise en page : une colonne étroite, une étape par écran, la situation en haut, les choix en dessous */
+:root{
+  --bleu:#1F4E78; --orange:#E8601C; --orange-fonce:#C4501A; --bleu-clair:#D6E4F0;
+  --fond:#F5F8FB; --surface:#FFFFFF; --texte:#14222F; --doux:#4A5B6B; --ligne:#C9D6E3;
+  --vert:#1D6B3A; --vert-fond:#E3F1E8; --jaune:#7A5300; --jaune-fond:#FBF0D9; --rouge:#A3321C; --rouge-fond:#F8E3DD;
+  --bulle:#EAF1F8; --police:Arial, Helvetica, sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bleu:#8DB8E0; --orange:#F08A50; --orange-fonce:#E0743A; --bleu-clair:#1E3A55;
+  --fond:#0F1A24; --surface:#172634; --texte:#E6EEF5; --doux:#A8B8C8; --ligne:#2E4459;
+  --vert:#7FD19C; --vert-fond:#16352A; --jaune:#F0C870; --jaune-fond:#3A2F14; --rouge:#F29A85; --rouge-fond:#3E2019;
+  --bulle:#1E3346; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bleu:#8DB8E0; --orange:#F08A50; --orange-fonce:#E0743A; --bleu-clair:#1E3A55;
+  --fond:#0F1A24; --surface:#172634; --texte:#E6EEF5; --doux:#A8B8C8; --ligne:#2E4459;
+  --vert:#7FD19C; --vert-fond:#16352A; --jaune:#F0C870; --jaune-fond:#3A2F14; --rouge:#F29A85; --rouge-fond:#3E2019;
+  --bulle:#1E3346; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--fond);color:var(--texte);font-family:var(--police);font-size:17px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+.page{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+header.tete{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;border-bottom:3px solid var(--orange);padding-bottom:10px}
+.marque{color:var(--bleu);font-weight:bold;font-size:15px;letter-spacing:.02em}
+.marque span{color:var(--doux);font-weight:normal}
+.pastilles{display:flex;gap:8px;flex-wrap:wrap}
+.pastille{font-size:13px;padding:3px 10px;border-radius:999px;border:1px solid var(--ligne);background:var(--surface);color:var(--doux)}
+.pastille.niveau{background:var(--bleu);color:var(--surface);border-color:var(--bleu)}
+h1{font-size:28px;line-height:1.2;color:var(--bleu);margin:0;text-wrap:balance}
+h2{font-size:21px;line-height:1.25;color:var(--bleu);margin:0;text-wrap:balance}
+p{margin:0}
+.carte{background:var(--surface);border:1px solid var(--ligne);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.etiquette{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--doux);font-weight:bold}
+.suivi{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.barre{display:flex;gap:4px;flex:1;min-width:160px;max-width:300px}
+.barre i{flex:1;height:6px;border-radius:3px;background:var(--ligne)}
+.barre i.fait{background:var(--bleu)}
+.barre i.encours{background:var(--orange)}
+.humeur{font-size:14px;padding:4px 10px;border-radius:999px;font-weight:bold}
+.humeur.h0{background:var(--rouge-fond);color:var(--rouge)}
+.humeur.h1{background:var(--jaune-fond);color:var(--jaune)}
+.humeur.h2{background:var(--vert-fond);color:var(--vert)}
+.bulle{background:var(--bulle);border-radius:4px 14px 14px 14px;padding:12px 14px;border-left:4px solid var(--bleu)}
+.bulle .qui{font-size:13px;color:var(--doux);font-weight:bold;margin-bottom:4px}
+.ecran{border:2px solid var(--bleu);border-radius:8px;overflow:hidden}
+.ecran .barre-ecran{background:var(--bleu);color:var(--surface);font-size:13px;padding:6px 12px;font-weight:bold}
+.ecran .corps{padding:12px;display:flex;flex-direction:column;gap:8px;font-size:15px}
+.ecran dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0}
+.ecran dt{color:var(--doux)}
+.ecran dd{margin:0;font-weight:bold}
+.table-defile{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--ligne);vertical-align:top}
+th{background:var(--bleu-clair);color:var(--texte);font-size:13px}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+.statut-rupture{color:var(--rouge);font-weight:bold}
+.statut-stock{color:var(--vert);font-weight:bold}
+.note-interne{background:var(--jaune-fond);color:var(--jaune);padding:6px 10px;border-radius:6px;font-size:14px}
+.question{font-weight:bold;font-size:18px}
+.choix{display:flex;flex-direction:column;gap:10px}
+.choix button{display:flex;gap:12px;align-items:flex-start;text-align:left;font:inherit;color:var(--texte);background:var(--surface);
+  border:2px solid var(--ligne);border-radius:10px;padding:12px 14px;cursor:pointer;width:100%}
+.choix button:hover{border-color:var(--bleu)}
+.choix button .lettre{flex:none;width:28px;height:28px;border-radius:50%;background:var(--bleu-clair);color:var(--bleu);font-weight:bold;display:grid;place-items:center;font-size:15px}
+.choix button[disabled]{cursor:default;opacity:.55}
+.choix button.choisi{opacity:1;border-color:var(--orange)}
+.consequence{border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.consequence.n2{background:var(--vert-fond)}
+.consequence.n1{background:var(--jaune-fond)}
+.consequence.n0{background:var(--rouge-fond)}
+.consequence .verdict{font-weight:bold}
+.n2 .verdict{color:var(--vert)} .n1 .verdict{color:var(--jaune)} .n0 .verdict{color:var(--rouge)}
+.reflexe{border-top:1px solid var(--ligne);padding-top:8px}
+.reflexe b{color:var(--bleu)}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.btn{font:inherit;font-weight:bold;border-radius:8px;padding:11px 18px;cursor:pointer;border:2px solid var(--bleu);background:var(--surface);color:var(--bleu)}
+.btn.principal{background:var(--orange-fonce);border-color:var(--orange-fonce);color:#FFFFFF}
+.btn:disabled{opacity:.5;cursor:default}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.fin{border-left:6px solid var(--bleu)}
+.fin.f2{border-left-color:var(--vert)} .fin.f1{border-left-color:var(--jaune)} .fin.f0{border-left-color:var(--rouge)}
+label{font-weight:bold;font-size:15px;display:block;margin-bottom:4px}
+input[type=text],textarea{width:100%;font:inherit;color:var(--texte);background:var(--surface);border:2px solid var(--ligne);border-radius:8px;padding:10px 12px}
+textarea{min-height:260px;resize:vertical}
+.champs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.infos{background:var(--bleu-clair);border-radius:8px;padding:12px 14px;font-size:15px}
+.infos ul,.criteres ul{margin:6px 0 0;padding-left:20px}
+.criteres{display:grid;gap:10px}
+.critere{border:1px solid var(--ligne);border-radius:8px;padding:10px 12px}
+.critere b{color:var(--bleu)}
+.critere .trois{font-size:14px;color:var(--doux);margin-top:4px}
+.coche{display:flex;gap:10px;align-items:flex-start;font-weight:normal;font-size:15px;margin:0}
+.coche input{width:20px;height:20px;margin-top:2px;flex:none}
+.recap{white-space:pre-wrap;font-family:var(--police);font-size:14px;width:100%;min-height:220px;background:var(--fond)}
+.message{font-size:14px;color:var(--doux);min-height:1.2em}
+.petit{font-size:14px;color:var(--doux)}
+.mail-entete{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:15px}
+.mail-entete span:nth-child(odd){color:var(--doux)}
+@media (max-width:480px){h1{font-size:24px} body{font-size:16px}}
+@media (prefers-reduced-motion:no-preference){.apparait{animation:apparait .25s ease-out}@keyframes apparait{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}}
+</style>
+
+<div class="page">
+  <header class="tete">
+    <div class="marque">Au bureau <span>· situations de travail</span></div>
+    <div class="pastilles"><span class="pastille niveau">CFC 2–3</span><span class="pastille">Scénario 9 · exemple guidé</span><span class="pastille">20 à 25 min</span></div>
+  </header>
+  <main id="app" aria-live="polite"></main>
+</div>
+
+<script>
+"use strict";
+const CLE = "au-bureau-09-guide-v1";
+
+const S = {
+  nn: "09", numero: 9, niveau: "CFC 2–3", duree: "20 à 25 min",
+  fichier: "Au_bureau_09_Information_confidentielle_CFC23",
+  titre: "Une information confidentielle",
+  titreExercice: "Information confidentielle, exercice",
+  entreprise: "Logistique Cornavin SA",
+  interlocuteur: "M. Bühler",
+  humeurs: ["Données exposées", "Données à risque", "Données protégées"],
+  aRetenir: "Salaires, adresses privées et informations médicales sont confidentielles. Refuser clairement, expliquer pourquoi et proposer une autre voie. Verrouiller son écran dès qu'on quitte son poste ou qu'on n'est pas seul. Ne jamais se fier à une autorisation orale invoquée par un tiers. En cas de doute, demander à sa responsable.",
+  contexte: [
+    "Vous êtes en 2e année d'apprentissage au service des ressources humaines (RH) de Logistique Cornavin SA, une entreprise de transport de 140 personnes.",
+    "Nous sommes le mardi 8 décembre 2026. Il est 10 h. Votre responsable est Mme Gerber, responsable RH.",
+    "Vous saisissez des certificats médicaux et des changements de salaire dans le logiciel RH."
+  ],
+  documents: {
+    dossier: {
+      barre: "Logiciel RH · dossier ouvert à l'écran",
+      champs: [["Collaboratrice", "Ana Ferreira, assistante commerciale"], ["Salaire mensuel brut", "CHF 6'150.00"], ["Adresse privée", "chemin des Ouches 14, 1203 Genève"], ["Absence", "Congé de maternité du 02.11.2026 au 21.02.2027"]],
+      note: "Écran visible depuis le couloir. M. Bühler s'approche de votre bureau."
+    },
+    directive: {
+      barre: "Directive interne · protection des données du personnel (extrait)",
+      colonnes: ["Règle", "Détail"],
+      lignes: [
+        { cellules: ["Accès", "Seules les personnes qui en ont besoin pour leur travail consultent les données du personnel"] },
+        { cellules: ["Données sensibles", "La loi sur la protection des données (LPD) classe les données sur la santé parmi les données sensibles. Elles ne sont jamais communiquées aux collègues"] },
+        { cellules: ["Salaires et adresses privées", "Confidentiels. Aucune communication sans accord écrit de la personne concernée ou de la responsable RH"] },
+        { cellules: ["Poste de travail", "Verrouiller l'écran (touche Windows + L) dès qu'on s'éloigne ou qu'une personne non autorisée s'approche"] },
+        { cellules: ["En cas de doute", "S'adresser à la responsable RH"] }
+      ]
+    }
+  },
+  etapes: [
+    {
+      titre: "Un écran bien visible",
+      situation: "Le dossier de Mme Ferreira est ouvert sur votre écran. M. Bühler, du service commercial, arrive vers votre bureau.",
+      ecran: "dossier",
+      question: "Que faites-vous ?",
+      choix: [
+        { texte: "Vous tournez un peu l'écran vers le mur.", points: 1,
+          suite: "M. Bühler voit encore une partie de l'écran en se penchant.",
+          reflexe: "Tourner l'écran ne suffit pas. Verrouiller est le seul geste sûr." },
+        { texte: "Vous fermez seulement la fenêtre du salaire.", points: 1,
+          suite: "L'adresse privée et le congé restent visibles.",
+          reflexe: "Toutes les données du dossier sont confidentielles, pas seulement le salaire." },
+        { texte: "Vous verrouillez votre écran avec Windows + L avant qu'il arrive.", points: 2,
+          suite: "L'écran affiche la page de connexion. M. Bühler arrive. « Salut, tu as deux minutes ? »",
+          reflexe: "Dès qu'une personne non autorisée s'approche, on verrouille. Un geste, une seconde." },
+        { texte: "Vous laissez l'écran tel quel, M. Bühler est un collègue.", points: 0,
+          suite: "M. Bühler lit le salaire de Mme Ferreira par-dessus votre épaule.",
+          reflexe: "Être collègue ne donne pas accès aux données du personnel." }
+      ]
+    },
+    {
+      titre: "La question du salaire",
+      situation: "M. Bühler s'assied en face de vous.",
+      parole: "Dis, tu peux me dire combien gagne Ana Ferreira ? Je vais demander une augmentation et je veux savoir où j'en suis.",
+      question: "Que répondez-vous ?",
+      choix: [
+        { texte: "« Je te le dis, mais tu ne le répètes à personne. »", points: 0,
+          suite: "Le salaire circule dans le service commercial dès le lendemain. Mme Ferreira l'apprend.",
+          reflexe: "Une information confidentielle ne se partage pas, même « juste entre nous »." },
+        { texte: "« Les salaires sont confidentiels, je ne peux pas te le dire. Pour ton augmentation, parles-en à ta cheffe ou prends rendez-vous avec Mme Gerber. »", points: 2,
+          suite: "M. Bühler soupire, mais il comprend. « D'accord. Autre chose alors… »",
+          reflexe: "Refuser clairement, donner la raison et indiquer la bonne voie." },
+        { texte: "« Je n'ai pas accès aux salaires. »", points: 1,
+          suite: "C'est faux. M. Bühler a vu votre écran la semaine passée et sait que vous y avez accès.",
+          reflexe: "Mieux vaut un refus honnête qu'une excuse inventée." },
+        { texte: "« Elle gagne à peu près comme toi. »", points: 0,
+          suite: "Même approximative, c'est une information sur le salaire d'une collègue.",
+          reflexe: "Une indication approximative reste une divulgation." }
+      ]
+    },
+    {
+      titre: "Une bonne intention",
+      situation: "M. Bühler change de sujet.",
+      parole: "Ana a eu son bébé ! Je voudrais lui envoyer une carte chez elle. Tu peux me donner son adresse ?",
+      question: "Que répondez-vous ?",
+      choix: [
+        { texte: "« C'est pour une carte, alors d'accord. » Vous lui donnez l'adresse.", points: 0,
+          suite: "L'intention est gentille, mais Mme Ferreira n'a pas donné son accord pour qu'on communique son adresse.",
+          reflexe: "Une bonne intention ne change pas la règle. L'adresse privée est confidentielle." },
+        { texte: "« Je ne peux pas. »", points: 1,
+          suite: "M. Bühler repart déçu, sans solution pour sa carte.",
+          reflexe: "Un refus sans solution laisse le collègue frustré. Proposez une alternative." },
+        { texte: "« Cherche dans l'annuaire en ligne. »", points: 0,
+          suite: "Vous l'encouragez à contourner la règle.",
+          reflexe: "Ne suggérez pas de contourner la confidentialité." },
+        { texte: "« Je ne peux pas te donner son adresse. Mais les RH peuvent lui faire suivre ta carte, ou on organise une carte collective de l'équipe. »", points: 2,
+          suite: "M. Bühler est ravi. « Une carte collective, bonne idée ! Je fais passer une enveloppe. »",
+          reflexe: "Refuser l'information, mais proposer une autre façon d'atteindre le but." }
+      ]
+    },
+    {
+      titre: "Une absence",
+      situation: "M. Bühler parle maintenant d'un autre collègue.",
+      parole: "Et Paulo Ramos, ça fait trois semaines qu'il n'est pas là. Il est malade ? C'est grave ?",
+      question: "Que répondez-vous ?",
+      choix: [
+        { texte: "« Il est absent pour l'instant. Je ne peux rien dire de plus, c'est confidentiel. »", points: 2,
+          suite: "M. Bühler hoche la tête. « Je comprends. Je lui enverrai un message. »",
+          reflexe: "Les informations sur la santé sont des données sensibles. On confirme au plus l'absence, jamais la raison." },
+        { texte: "« Je crois que c'est le dos, mais ne dis rien. »", points: 0,
+          suite: "La rumeur fait le tour de l'entreprise. M. Ramos en est blessé à son retour.",
+          reflexe: "Une donnée de santé ne se communique jamais, même partiellement." },
+        { texte: "« Demande-lui directement. »", points: 1,
+          suite: "M. Bühler écrit à M. Ramos, qui se sent obligé de se justifier.",
+          reflexe: "Mieux vaut ne pas pousser un collègue à questionner quelqu'un sur sa santé." },
+        { texte: "Vous lisez le certificat médical pour lui répondre précisément.", points: 0,
+          suite: "Vous révélez un diagnostic. C'est une faute grave.",
+          reflexe: "Le contenu d'un certificat médical est strictement confidentiel." }
+      ]
+    },
+    {
+      titre: "Une autorisation douteuse",
+      situation: "M. Bühler revient l'après-midi et vous montre la directive affichée au mur.",
+      ecran: "directive",
+      parole: "Ma cheffe m'a dit que tu pouvais me donner la liste des salaires du service commercial. C'est pour un budget.",
+      question: "Que faites-vous ?",
+      choix: [
+        { texte: "Vous lui donnez la liste, puisque sa cheffe est d'accord.", points: 0,
+          suite: "Sa cheffe n'avait rien autorisé. Mme Gerber doit gérer une fuite de données.",
+          reflexe: "Une autorisation orale rapportée par un tiers ne vaut rien. Vérifiez par écrit." },
+        { texte: "Vous refusez sans explication.", points: 1,
+          suite: "M. Bühler se fâche. Le malentendu dure.",
+          reflexe: "Expliquez la règle et la marche à suivre." },
+        { texte: "Vous racontez dans l'équipe que M. Bühler cherche des informations confidentielles.", points: 0,
+          suite: "M. Bühler est mis à l'écart à cause d'une rumeur. Le climat se dégrade.",
+          reflexe: "Signalez un problème à la bonne personne, jamais à toute l'équipe." },
+        { texte: "« La directive exige un accord écrit de Mme Gerber. Je lui transmets ta demande, elle verra avec ta cheffe. »", points: 2,
+          suite: "Mme Gerber appelle la cheffe de M. Bühler. Elle voulait seulement le total du service, pas les salaires un par un.",
+          reflexe: "Appliquer la directive, transmettre à la responsable et ne pas décider seul·e." }
+      ]
+    }
+  ],
+  fins: [
+    { min: 8, niveau: 2, titre: "Les données sont protégées",
+      texte: "Aucune information n'a fuité. M. Bühler a organisé une carte collective et Mme Gerber vous demande de présenter les bons réflexes aux nouveaux apprentis." },
+    { min: 5, niveau: 1, titre: "Pas de fuite, mais des maladresses",
+      texte: "Les données importantes sont restées protégées, mais certaines réponses ont laissé place au doute. Mme Gerber vous rappelle la directive." },
+    { min: 0, niveau: 0, titre: "Une fuite de données",
+      texte: "Des informations confidentielles ont circulé. Mme Gerber doit informer les personnes concernées et revoir les accès au logiciel RH." }
+  ],
+  production: {
+    nom: "la réponse écrite au collègue", libelle: "Réponse écrite au collègue",
+    annonce: "À la fin, vous répondez par écrit à votre collègue.",
+    bouton: "Rédiger la réponse à M. Bühler",
+    consigne: "Le soir, M. Bühler vous renvoie par e-mail ses trois demandes (salaire de Mme Ferreira, adresse de Mme Ferreira, raison de l'absence de M. Ramos). Répondez-lui par écrit.",
+    de: "apprenti.rh@logistique-cornavin (adresse fictive)", a: "M. Lukas Bühler, service commercial",
+    debut: "Bonjour Lukas,\n\n...",
+    coches: ["J'ai répondu aux trois demandes", "J'ai expliqué pourquoi je ne peux pas donner ces informations", "J'ai proposé une solution pour la carte", "J'ai indiqué à qui s'adresser pour l'augmentation", "Je n'ai donné aucune information confidentielle", "J'ai gardé un ton amical et professionnel"]
+  },
+  infosMail: [
+    "Salaire de Mme Ferreira, confidentiel, voir sa cheffe ou Mme Gerber pour une demande d'augmentation",
+    "Adresse privée, confidentielle, mais les RH peuvent faire suivre une carte, ou carte collective de l'équipe",
+    "Absence de M. Ramos, aucune information sur la santé, seulement qu'il est absent",
+    "Règle, directive interne sur la protection des données du personnel",
+    "Ton, collègue que vous tutoyez, mais message écrit et professionnel"
+  ],
+  criteres: [
+    { nom: "Refus justifiés", trois: "Les trois demandes reçoivent un refus clair, avec la bonne raison (confidentialité, données sensibles, directive)." },
+    { nom: "Solutions proposées", trois: "Carte transmise par les RH ou carte collective, rendez-vous avec la cheffe ou Mme Gerber pour l'augmentation." },
+    { nom: "Forme du message", trois: "Objet clair, une réponse par demande, message court, signature." },
+    { nom: "Ton collégial", trois: "Ton amical et respectueux, sans reproche ni leçon de morale, aucune information confidentielle." }
+  ]
+};
+const MAX = S.etapes.length * 2;
+
+/* ---------- état ---------- */
+function etatVide(){ return { ecran: "intro", etape: 0, reponses: [], jokerUtilise: false, prenom: "", nom: "", classe: "", objet: "", message: S.production.prerempli ? S.production.debut : "", coches: [] }; }
+let E = etatVide();
+try { const t = localStorage.getItem(CLE); if (t) E = Object.assign(etatVide(), JSON.parse(t)); } catch (e) {}
+function sauver(){ try { localStorage.setItem(CLE, JSON.stringify(E)); } catch (e) {} }
+
+const app = document.getElementById("app");
+function h(tag, attrs, ...enfants){
+  const el = document.createElement(tag);
+  if (attrs) for (const k in attrs){
+    if (k === "class") el.className = attrs[k];
+    else if (k.startsWith("on")) el.addEventListener(k.slice(2), attrs[k]);
+    else if (attrs[k] !== false && attrs[k] != null) el.setAttribute(k, attrs[k] === true ? "" : attrs[k]);
+  }
+  for (const c of enfants.flat()){ if (c == null || c === false) continue; el.append(c.nodeType ? c : document.createTextNode(c)); }
+  return el;
+}
+function repondu(r){ return r && !r.attente; }
+function points(){ return E.reponses.reduce((s, r) => s + (repondu(r) ? S.etapes[r.etape].choix[r.final].points : 0), 0); }
+function humeur(){
+  const faits = E.reponses.filter(repondu).length;
+  if (!faits) return 0;
+  const taux = points() / (faits * 2);
+  return taux >= 0.8 ? 2 : taux >= 0.5 ? 1 : 0;
+}
+const HUMEURS = S.humeurs;
+const VERDICTS = ["Réaction à éviter", "Réaction acceptable, mais incomplète", "Réaction professionnelle"];
+function fin(){ const p = points(); return S.fins.find(f => p >= f.min); }
+function lettre(i){ return "ABCD"[i]; }
+
+function aller(ecran){ E.ecran = ecran; sauver(); rendre(); window.scrollTo({ top: 0 }); const t = app.querySelector("h1,h2"); if (t){ t.setAttribute("tabindex","-1"); t.focus({ preventScroll: true }); } }
+
+/* ---------- écrans ---------- */
+function ecranIntro(){
+  const enCours = E.reponses.length > 0;
+  return h("div", { class: "page apparait", style: "padding:0" },
+    h("h1", null, S.titre),
+    h("div", { class: "carte" },
+      h("div", { class: "etiquette" }, "Votre situation"),
+      ...S.contexte.map(t => h("p", null, t))
+    ),
+    h("div", { class: "carte" },
+      h("div", { class: "etiquette" }, "Comment ça marche"),
+      h("p", null, "Cinq moments de la journée. À chaque fois, vous choisissez votre réaction et vous voyez ce qui se passe."),
+      h("p", null, "Une seule fois dans le scénario, vous pourrez essayer une autre réponse."),
+      h("p", null, S.production.annonce + " Votre enseignant l'évaluera avec une grille.")
+    ),
+    h("div", { class: "actions" },
+      h("button", { class: "btn principal", onclick: () => { if (!enCours){ E.etape = 0; } aller(enCours && E.ecran !== "intro" ? E.ecran : (E.etape < S.etapes.length ? "etape" : "fin")); } }, enCours ? "Reprendre" : "Commencer"),
+      enCours ? h("button", { class: "btn", onclick: recommencer }, "Tout recommencer") : null
+    )
+  );
+}
+
+function suivi(){
+  const barre = h("div", { class: "barre", "aria-hidden": "true" },
+    S.etapes.map((_, i) => h("i", { class: i < E.etape || (i === E.etape && repondu(E.reponses[i])) ? "fait" : i === E.etape ? "encours" : "" })));
+  const hm = humeur();
+  return h("div", { class: "suivi" },
+    h("div", { class: "petit" }, `Étape ${E.etape + 1} sur ${S.etapes.length}`), barre,
+    E.reponses.length ? h("span", { class: "humeur h" + hm }, HUMEURS[hm]) : (S.humeurDepart ? h("span", { class: "humeur h0" }, S.humeurDepart) : null));
+}
+
+function ecranLogiciel(cle){
+  const d = S.documents[cle];
+  const corps = h("div", { class: "corps" });
+  if (d.champs) corps.append(h("dl", null, d.champs.flatMap(([a, b]) => [h("dt", null, a), h("dd", null, b)])));
+  if (d.colonnes) corps.append(h("div", { class: "table-defile" }, h("table", null,
+    h("thead", null, h("tr", null, d.colonnes.map(c => h("th", null, c)))),
+    h("tbody", null, d.lignes.map(l => h("tr", { class: l.classe || null }, l.cellules.map((c, k) => {
+      const cl = [(d.nombres || []).includes(k) ? "num" : "", (l.statut && k === l.statut.col) ? l.statut.classe : ""].join(" ").trim();
+      return h("td", cl ? { class: cl } : null, c);
+    }))))
+  )));
+  if (d.note) corps.append(h("div", { class: "note-interne" }, d.note));
+  return h("div", { class: "ecran" }, h("div", { class: "barre-ecran" }, d.barre), corps);
+}
+
+function ecranEtape(){
+  const i = E.etape, et = S.etapes[i], rep = E.reponses[i];
+  const bloc = h("div", { class: "page apparait", style: "padding:0" }, suivi(), h("h2", null, et.titre));
+  const carte = h("div", { class: "carte" }, h("p", null, et.situation));
+  if (et.parole) carte.append(h("div", { class: "bulle" }, h("div", { class: "qui" }, et.qui || S.interlocuteur), h("p", null, et.parole)));
+  if (et.ecran) carte.append(ecranLogiciel(et.ecran));
+  bloc.append(carte);
+  bloc.append(h("p", { class: "question" }, et.question));
+  const liste = h("div", { class: "choix" });
+  et.choix.forEach((c, j) => {
+    const choisi = rep && (rep.final === j || rep.premier === j);
+    const bloque = rep && (!rep.attente || rep.premier === j);
+    liste.append(h("button", { class: choisi ? "choisi" : "", disabled: !!bloque, onclick: () => choisir(j), "aria-pressed": choisi ? "true" : "false" },
+      h("span", { class: "lettre" }, lettre(j)), h("span", null, c.texte)));
+  });
+  bloc.append(liste);
+  if (rep && rep.attente) bloc.append(h("p", { class: "petit" }, "Choisissez une autre réponse."));
+  if (repondu(rep)){
+    const c = et.choix[rep.final];
+    bloc.append(h("div", { class: "consequence n" + c.points },
+      h("div", { class: "verdict" }, VERDICTS[c.points]),
+      h("p", null, c.suite),
+      h("p", { class: "reflexe" }, h("b", null, "Le bon réflexe. "), c.reflexe)));
+    const act = h("div", { class: "actions" });
+    if (c.points < 2 && !E.jokerUtilise && rep.premier === undefined){
+      act.append(h("button", { class: "btn", onclick: reessayer }, "Essayer une autre réponse (une seule fois)"));
+    }
+    act.append(h("button", { class: "btn principal", onclick: suivant }, i < S.etapes.length - 1 ? "Étape suivante" : "Voir la fin"));
+    bloc.append(act);
+  }
+  return bloc;
+}
+
+function choisir(j){
+  const i = E.etape, rep = E.reponses[i];
+  if (rep && rep.attente){ E.reponses[i] = { etape: i, premier: rep.premier, final: j }; }
+  else if (!rep){ E.reponses[i] = { etape: i, final: j }; }
+  sauver(); rendre();
+  const cons = app.querySelector(".consequence"); if (cons) cons.scrollIntoView({ block: "nearest", behavior: "smooth" });
+}
+function reessayer(){
+  const i = E.etape, rep = E.reponses[i];
+  E.jokerUtilise = true;
+  E.reponses[i] = { etape: i, premier: rep.final, attente: true };
+  sauver(); rendre();
+}
+function suivant(){
+  if (E.etape < S.etapes.length - 1){ E.etape++; aller("etape"); }
+  else aller("fin");
+}
+
+function ecranFin(){
+  const f = fin();
+  return h("div", { class: "page apparait", style: "padding:0" },
+    h("h2", null, "Fin du scénario"),
+    h("div", { class: "carte fin f" + f.niveau },
+      h("div", { class: "etiquette" }, "Ce qui s'est passé ensuite"),
+      h("p", { style: "font-weight:bold;font-size:19px" }, f.titre),
+      h("p", null, f.texte)),
+    h("div", { class: "carte" },
+      h("div", { class: "etiquette" }, "Votre parcours"),
+      h("div", { class: "table-defile" }, h("table", null,
+        h("thead", null, h("tr", null, h("th", null, "Étape"), h("th", null, "Votre réaction"))),
+        h("tbody", null, S.etapes.map((et, i) => {
+          const r = repondu(E.reponses[i]) ? E.reponses[i] : null; const c = r ? et.choix[r.final] : null;
+          return h("tr", null, h("td", null, et.titre), h("td", null, c ? VERDICTS[c.points] + (r.premier !== undefined ? " (2e essai)" : "") : "Pas de réponse"));
+        }))
+      ))),
+    h("div", { class: "carte" },
+      h("div", { class: "etiquette" }, "À retenir"),
+      h("p", null, S.aRetenir)
+    ),
+    h("div", { class: "actions" },
+      h("button", { class: "btn principal", onclick: () => aller("production") }, S.production.bouton),
+      h("button", { class: "btn", onclick: recommencer }, "Rejouer le scénario"))
+  );
+}
+
+function champ(id, etiquette, cle, attrs){
+  const el = h(attrs && attrs.multi ? "textarea" : "input", Object.assign({ id, type: attrs && attrs.multi ? null : "text", autocomplete: "off" }, attrs && attrs.placeholder ? { placeholder: attrs.placeholder } : {}));
+  el.value = E[cle] || "";
+  el.addEventListener("input", () => { E[cle] = el.value; sauver(); });
+  return h("div", { style: "min-width:0" }, h("label", { for: id }, etiquette), el);
+}
+
+function ecranProduction(){
+  const coches = S.production.coches;
+  return h("div", { class: "page apparait", style: "padding:0" },
+    h("h2", null, "Votre production · " + S.production.nom),
+    h("div", { class: "carte" },
+      h("p", null, S.production.consigne),
+      h("div", { class: "infos" }, h("b", null, "Les informations à utiliser"), h("ul", null, S.infosMail.map(t => h("li", null, t))))
+    ),
+    h("div", { class: "carte" },
+      h("div", { class: "etiquette" }, "Ce qui sera évalué (chaque critère de 0 à 3)"),
+      h("div", { class: "criteres" }, S.criteres.map((c, i) => h("div", { class: "critere" }, h("b", null, `${i + 1}. ${c.nom}`), h("div", { class: "trois" }, "Pour obtenir 3 · " + c.trois))))
+    ),
+    h("div", { class: "carte" },
+      h("div", { class: "champs" }, champ("prenom", "Prénom", "prenom"), champ("nom", "Nom", "nom"), champ("classe", "Classe", "classe")),
+      S.production.de ? h("div", { class: "mail-entete" }, h("span", null, "De"), h("span", null, S.production.de), h("span", null, "À"), h("span", null, S.production.a)) : null,
+      champ("objet", S.production.champObjet || "Objet", "objet"),
+      champ("message", "Message", "message", { multi: true, placeholder: S.production.debut }),
+    ),
+    h("div", { class: "carte" },
+      h("div", { class: "etiquette" }, "Avant d'envoyer, vérifiez"),
+      ...coches.map((t, i) => {
+        const cb = h("input", { type: "checkbox", id: "coche" + i });
+        cb.checked = !!E.coches[i];
+        cb.addEventListener("change", () => { E.coches[i] = cb.checked; sauver(); });
+        return h("label", { class: "coche", for: "coche" + i }, cb, h("span", null, t));
+      })
+    ),
+    h("div", { class: "actions" },
+      h("button", { class: "btn principal", onclick: () => {
+        const manque = [];
+        if (!E.prenom.trim() || !E.nom.trim()) manque.push("votre prénom et votre nom");
+        if (!E.classe.trim()) manque.push("votre classe");
+        if (E.message.trim().length < 40 || E.message.trim() === S.production.debut.trim()) manque.push("le texte de votre " + S.production.libelle.toLowerCase());
+        const m = document.getElementById("msg-prod");
+        if (manque.length){ m.textContent = "Il manque encore " + manque.join(", ") + "."; return; }
+        aller("recap");
+      } }, "Terminer et voir mon récapitulatif"),
+      h("button", { class: "btn", onclick: () => aller("fin") }, "Retour")),
+    h("p", { class: "message", id: "msg-prod", role: "status" })
+  );
+}
+
+function texteRecap(){
+  const f = fin(), l = [];
+  l.push(`AU BUREAU · Scénario ${S.numero} · ${S.titre}, exemple guidé (${S.niveau})`);
+  l.push(`Élève · ${E.prenom} ${E.nom} · Classe ${E.classe}`);
+  l.push("Date · " + new Date().toLocaleDateString("fr-CH"));
+  l.push("");
+  l.push("PARCOURS");
+  S.etapes.forEach((et, i) => {
+    const r = repondu(E.reponses[i]) ? E.reponses[i] : null; if (!r) { l.push(`${i + 1}. ${et.titre} · pas de réponse`); return; }
+    const c = et.choix[r.final];
+    let t = `${i + 1}. ${et.titre} · choix ${lettre(r.final)} · ${VERDICTS[c.points]}`;
+    if (r.premier !== undefined) t += ` (2e essai, 1er choix ${lettre(r.premier)} · ${VERDICTS[et.choix[r.premier].points]})`;
+    l.push(t);
+  });
+  l.push(`Fin obtenue · ${f.titre}`);
+  l.push("");
+  l.push("PRODUCTION · " + S.production.libelle);
+  l.push((S.production.champObjet || "Objet") + " · " + (E.objet || "(vide)"));
+  l.push("");
+  l.push(E.message);
+  l.push("");
+  l.push("Grille OCO (à remplir par l'enseignant, 0 à 3)");
+  S.criteres.forEach((c, i) => l.push(`${i + 1}. ${c.nom} · ...`));
+  return l.join("\n");
+}
+function echapper(s){ return s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+function htmlRecap(){
+  const f = fin();
+  const lignes = S.etapes.map((et, i) => {
+    const r = repondu(E.reponses[i]) ? E.reponses[i] : null; if (!r) return `<tr><td>${i + 1}. ${echapper(et.titre)}</td><td>Pas de réponse</td></tr>`;
+    const c = et.choix[r.final];
+    let t = `Choix ${lettre(r.final)} · ${VERDICTS[c.points]}`;
+    if (r.premier !== undefined) t += `<br><small>2e essai, 1er choix ${lettre(r.premier)} · ${VERDICTS[et.choix[r.premier].points]}</small>`;
+    return `<tr><td>${i + 1}. ${echapper(et.titre)}</td><td>${t}</td></tr>`;
+  }).join("");
+  const grille = S.criteres.map((c, i) => `<tr><td>${i + 1}. ${echapper(c.nom)}<br><small>${echapper(c.trois)}</small></td><td>0 · 1 · 2 · 3</td></tr>`).join("");
+  return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Récapitulatif ${echapper(E.prenom + " " + E.nom)}</title>
+<style>body{font-family:Arial,Helvetica,sans-serif;color:#14222F;max-width:720px;margin:24px auto;padding:0 16px;line-height:1.45}
+h1{color:#1F4E78;font-size:22px;border-bottom:3px solid #E8601C;padding-bottom:6px}h2{color:#1F4E78;font-size:17px;margin-top:22px}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #C9D6E3;padding:6px 8px;text-align:left;vertical-align:top}th{background:#D6E4F0}
+.mail{border:1px solid #C9D6E3;padding:12px;white-space:pre-wrap}small{color:#4A5B6B}</style></head><body>
+<h1>Au bureau · ${echapper(S.titre)}, exemple guidé (${S.niveau})</h1>
+<p><b>${echapper(E.prenom)} ${echapper(E.nom)}</b> · classe ${echapper(E.classe)} · ${new Date().toLocaleDateString("fr-CH")}</p>
+<h2>Parcours</h2><table><tr><th>Étape</th><th>Réaction</th></tr>${lignes}</table>
+<p>Fin obtenue · <b>${echapper(f.titre)}</b></p>
+<h2>${echapper(S.production.libelle)}</h2><p><b>${echapper(S.production.champObjet || "Objet")}</b> · ${echapper(E.objet || "(vide)")}</p><div class="mail">${echapper(E.message)}</div>
+<h2>Grille OCO (enseignant)</h2><table><tr><th>Critère</th><th>Niveau</th></tr>${grille}</table>
+</body></html>`;
+}
+
+function ecranRecap(){
+  const texte = texteRecap();
+  const zone = h("textarea", { class: "recap", id: "recap", readonly: true, "aria-label": "Texte du récapitulatif" }); zone.value = texte;
+  const msg = h("p", { class: "message", id: "msg-recap", role: "status" });
+  const btnTel = h("button", { class: "btn principal", hidden: true, onclick: async () => {
+    const dl = await outilTelechargement;
+    if (!dl) return;
+    try {
+      const nomFichier = `Au_bureau_${S.nn}_${(E.nom || "eleve").replace(/[^\p{L}\p{N}-]+/gu, "_")}_${(E.prenom || "").replace(/[^\p{L}\p{N}-]+/gu, "_")}.html`;
+      await dl.save({ filename: nomFichier, data: htmlRecap() });
+      msg.textContent = "Fichier enregistré. Joignez-le au devoir dans Google Classroom.";
+    } catch (e) {
+      msg.textContent = e && e.code === "declined" ? "Téléchargement annulé." : "Le téléchargement n'est pas possible ici. Utilisez le bouton Copier.";
+    }
+  } }, "Télécharger le récapitulatif");
+  outilTelechargement.then(dl => { if (dl) btnTel.hidden = false; });
+  return h("div", { class: "page apparait", style: "padding:0" },
+    h("h2", null, "Votre récapitulatif"),
+    h("div", { class: "carte" },
+      h("p", null, "Rendez ce récapitulatif dans Google Classroom. Téléchargez-le et joignez le fichier au devoir, ou copiez le texte et collez-le dans le devoir."),
+      zone,
+      h("div", { class: "actions" }, btnTel,
+        h("button", { class: "btn", onclick: () => {
+          const fallback = () => { zone.focus(); zone.select(); msg.textContent = "Le texte est sélectionné. Copiez-le avec Ctrl + C (ou un appui long sur téléphone)."; };
+          try { navigator.clipboard.writeText(texte).then(() => { msg.textContent = "Récapitulatif copié. Collez-le dans le devoir Google Classroom."; }, fallback); } catch (e) { fallback(); }
+        } }, "Copier le texte")),
+      msg),
+    h("div", { class: "actions" },
+      h("button", { class: "btn", onclick: () => aller("production") }, "Modifier mon e-mail"),
+      h("button", { class: "btn", onclick: recommencer }, "Rejouer le scénario"))
+  );
+}
+
+let confirmeRaz = 0;
+function recommencer(ev){
+  const b = ev && ev.currentTarget;
+  if (b && confirmeRaz < Date.now() - 5000){
+    confirmeRaz = Date.now(); const t = b.textContent; b.textContent = "Confirmer, tout effacer";
+    setTimeout(() => { if (b.isConnected) b.textContent = t; confirmeRaz = 0; }, 5000); return;
+  }
+  confirmeRaz = 0;
+  const garde = { prenom: E.prenom, nom: E.nom, classe: E.classe };
+  E = Object.assign(etatVide(), garde); sauver(); aller("intro");
+}
+
+const outilTelechargement = (async () => {
+  try { return (window.claude && window.claude.use) ? await window.claude.use("downloads") : null; } catch (e) { return null; }
+})();
+
+function rendre(){
+  app.replaceChildren();
+  const vue = { intro: ecranIntro, etape: ecranEtape, fin: ecranFin, production: ecranProduction, recap: ecranRecap }[E.ecran] || ecranIntro;
+  app.append(vue());
+}
+rendre();
+</script>
+
+</body></html>

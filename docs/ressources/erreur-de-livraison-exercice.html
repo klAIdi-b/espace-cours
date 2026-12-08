@@ -1,0 +1,601 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<nav id="ec-retour" aria-label="Espace cours"><a href="../#bureau-cfc">&larr; Espace cours</a></nav>
+<style>
+#ec-retour{all:initial;display:block;box-sizing:border-box;background:#1F4E78;padding:6px 16px;padding-left:max(16px,env(safe-area-inset-left,0px));font:600 15px/1.3 "Source Sans 3","Segoe UI",Roboto,system-ui,sans-serif}
+#ec-retour a{all:initial;display:inline-flex;align-items:center;min-height:32px;color:#FFFFFF;font:inherit;cursor:pointer}
+#ec-retour a:hover{text-decoration:underline}
+#ec-retour a:focus-visible{outline:2px solid #FFFFFF;outline-offset:2px;border-radius:4px}
+@media (pointer:coarse){#ec-retour a{min-height:44px}}
+@media print{#ec-retour{display:none}}
+</style>
+<script>
+(function(){
+  var nav = document.getElementById("ec-retour"), a = nav.querySelector("a");
+  /* Barre sur toute la largeur, quelle que soit la marge de la page */
+  /* Calcul après chargement des styles de la page, qui peuvent venir après la barre */
+  function ajuster(){
+    try {
+      var b = getComputedStyle(document.body), px = function(v){ return parseFloat(v) || 0; };
+      var haut = px(b.paddingTop) + px(b.marginTop), g = px(b.paddingLeft) + px(b.marginLeft), d = px(b.paddingRight) + px(b.marginRight);
+      if (g > 64 || d > 64) g = d = 0; /* page centrée par ses marges : on laisse la barre dans la colonne */
+      nav.style.margin = (-haut) + "px " + (-d) + "px " + haut + "px " + (-g) + "px";
+    } catch(x){}
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ajuster); else ajuster();
+  addEventListener("load", ajuster); addEventListener("resize", ajuster);
+  a.addEventListener("click", function(e){
+    try {
+      var r = document.referrer;
+      if (r && new URL(r).origin === location.origin && history.length > 1){ e.preventDefault(); history.back(); }
+    } catch(x){}
+  });
+})();
+</script>
+
+<title>Erreur de livraison, exercice</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Mise en page : une colonne étroite, une étape par écran, la situation en haut, les choix en dessous */
+:root{
+  --bleu:#1F4E78; --orange:#E8601C; --orange-fonce:#C4501A; --bleu-clair:#D6E4F0;
+  --fond:#F5F8FB; --surface:#FFFFFF; --texte:#14222F; --doux:#4A5B6B; --ligne:#C9D6E3;
+  --vert:#1D6B3A; --vert-fond:#E3F1E8; --jaune:#7A5300; --jaune-fond:#FBF0D9; --rouge:#A3321C; --rouge-fond:#F8E3DD;
+  --bulle:#EAF1F8; --police:Arial, Helvetica, sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bleu:#8DB8E0; --orange:#F08A50; --orange-fonce:#E0743A; --bleu-clair:#1E3A55;
+  --fond:#0F1A24; --surface:#172634; --texte:#E6EEF5; --doux:#A8B8C8; --ligne:#2E4459;
+  --vert:#7FD19C; --vert-fond:#16352A; --jaune:#F0C870; --jaune-fond:#3A2F14; --rouge:#F29A85; --rouge-fond:#3E2019;
+  --bulle:#1E3346; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bleu:#8DB8E0; --orange:#F08A50; --orange-fonce:#E0743A; --bleu-clair:#1E3A55;
+  --fond:#0F1A24; --surface:#172634; --texte:#E6EEF5; --doux:#A8B8C8; --ligne:#2E4459;
+  --vert:#7FD19C; --vert-fond:#16352A; --jaune:#F0C870; --jaune-fond:#3A2F14; --rouge:#F29A85; --rouge-fond:#3E2019;
+  --bulle:#1E3346; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--fond);color:var(--texte);font-family:var(--police);font-size:17px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+.page{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+header.tete{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;border-bottom:3px solid var(--orange);padding-bottom:10px}
+.marque{color:var(--bleu);font-weight:bold;font-size:15px;letter-spacing:.02em}
+.marque span{color:var(--doux);font-weight:normal}
+.pastilles{display:flex;gap:8px;flex-wrap:wrap}
+.pastille{font-size:13px;padding:3px 10px;border-radius:999px;border:1px solid var(--ligne);background:var(--surface);color:var(--doux)}
+.pastille.niveau{background:var(--bleu);color:var(--surface);border-color:var(--bleu)}
+h1{font-size:28px;line-height:1.2;color:var(--bleu);margin:0;text-wrap:balance}
+h2{font-size:21px;line-height:1.25;color:var(--bleu);margin:0;text-wrap:balance}
+p{margin:0}
+.carte{background:var(--surface);border:1px solid var(--ligne);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.etiquette{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--doux);font-weight:bold}
+.suivi{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.barre{display:flex;gap:4px;flex:1;min-width:160px;max-width:300px}
+.barre i{flex:1;height:6px;border-radius:3px;background:var(--ligne)}
+.barre i.fait{background:var(--bleu)}
+.barre i.encours{background:var(--orange)}
+.humeur{font-size:14px;padding:4px 10px;border-radius:999px;font-weight:bold}
+.humeur.h0{background:var(--rouge-fond);color:var(--rouge)}
+.humeur.h1{background:var(--jaune-fond);color:var(--jaune)}
+.humeur.h2{background:var(--vert-fond);color:var(--vert)}
+.bulle{background:var(--bulle);border-radius:4px 14px 14px 14px;padding:12px 14px;border-left:4px solid var(--bleu)}
+.bulle .qui{font-size:13px;color:var(--doux);font-weight:bold;margin-bottom:4px}
+.ecran{border:2px solid var(--bleu);border-radius:8px;overflow:hidden}
+.ecran .barre-ecran{background:var(--bleu);color:var(--surface);font-size:13px;padding:6px 12px;font-weight:bold}
+.ecran .corps{padding:12px;display:flex;flex-direction:column;gap:8px;font-size:15px}
+.ecran dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0}
+.ecran dt{color:var(--doux)}
+.ecran dd{margin:0;font-weight:bold}
+.table-defile{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--ligne);vertical-align:top}
+th{background:var(--bleu-clair);color:var(--texte);font-size:13px}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+.statut-rupture{color:var(--rouge);font-weight:bold}
+.statut-stock{color:var(--vert);font-weight:bold}
+.note-interne{background:var(--jaune-fond);color:var(--jaune);padding:6px 10px;border-radius:6px;font-size:14px}
+.question{font-weight:bold;font-size:18px}
+.choix{display:flex;flex-direction:column;gap:10px}
+.choix button{display:flex;gap:12px;align-items:flex-start;text-align:left;font:inherit;color:var(--texte);background:var(--surface);
+  border:2px solid var(--ligne);border-radius:10px;padding:12px 14px;cursor:pointer;width:100%}
+.choix button:hover{border-color:var(--bleu)}
+.choix button .lettre{flex:none;width:28px;height:28px;border-radius:50%;background:var(--bleu-clair);color:var(--bleu);font-weight:bold;display:grid;place-items:center;font-size:15px}
+.choix button[disabled]{cursor:default;opacity:.55}
+.choix button.choisi{opacity:1;border-color:var(--orange)}
+.consequence{border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.consequence.n2{background:var(--vert-fond)}
+.consequence.n1{background:var(--jaune-fond)}
+.consequence.n0{background:var(--rouge-fond)}
+.consequence .verdict{font-weight:bold}
+.n2 .verdict{color:var(--vert)} .n1 .verdict{color:var(--jaune)} .n0 .verdict{color:var(--rouge)}
+.reflexe{border-top:1px solid var(--ligne);padding-top:8px}
+.reflexe b{color:var(--bleu)}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.btn{font:inherit;font-weight:bold;border-radius:8px;padding:11px 18px;cursor:pointer;border:2px solid var(--bleu);background:var(--surface);color:var(--bleu)}
+.btn.principal{background:var(--orange-fonce);border-color:var(--orange-fonce);color:#FFFFFF}
+.btn:disabled{opacity:.5;cursor:default}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.fin{border-left:6px solid var(--bleu)}
+.fin.f2{border-left-color:var(--vert)} .fin.f1{border-left-color:var(--jaune)} .fin.f0{border-left-color:var(--rouge)}
+label{font-weight:bold;font-size:15px;display:block;margin-bottom:4px}
+input[type=text],textarea{width:100%;font:inherit;color:var(--texte);background:var(--surface);border:2px solid var(--ligne);border-radius:8px;padding:10px 12px}
+textarea{min-height:260px;resize:vertical}
+.champs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.infos{background:var(--bleu-clair);border-radius:8px;padding:12px 14px;font-size:15px}
+.infos ul,.criteres ul{margin:6px 0 0;padding-left:20px}
+.criteres{display:grid;gap:10px}
+.critere{border:1px solid var(--ligne);border-radius:8px;padding:10px 12px}
+.critere b{color:var(--bleu)}
+.critere .trois{font-size:14px;color:var(--doux);margin-top:4px}
+.coche{display:flex;gap:10px;align-items:flex-start;font-weight:normal;font-size:15px;margin:0}
+.coche input{width:20px;height:20px;margin-top:2px;flex:none}
+.recap{white-space:pre-wrap;font-family:var(--police);font-size:14px;width:100%;min-height:220px;background:var(--fond)}
+.message{font-size:14px;color:var(--doux);min-height:1.2em}
+.petit{font-size:14px;color:var(--doux)}
+.mail-entete{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:15px}
+.mail-entete span:nth-child(odd){color:var(--doux)}
+@media (max-width:480px){h1{font-size:24px} body{font-size:16px}}
+@media (prefers-reduced-motion:no-preference){.apparait{animation:apparait .25s ease-out}@keyframes apparait{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}}
+.ecrit{width:100%;font:inherit;color:var(--texte);background:var(--surface);border:2px solid var(--ligne);border-radius:8px;padding:10px 12px;min-height:90px;resize:vertical}
+.ecrit[readonly]{background:var(--fond)}
+.eviter{border-left:3px solid var(--rouge);padding:4px 0 4px 12px;display:flex;flex-direction:column;gap:2px}
+</style>
+
+<div class="page">
+  <header class="tete">
+    <div class="marque">Au bureau <span>· situations de travail</span></div>
+    <div class="pastilles"><span class="pastille niveau">CFC 2–3</span><span class="pastille">Scénario 12 · exercice</span><span class="pastille">20 à 25 min</span></div>
+  </header>
+  <main id="app" aria-live="polite"></main>
+</div>
+
+<script>
+"use strict";
+const CLE = "au-bureau-12-exercice-v1";
+
+const S = {
+  nn: "12", numero: 12, niveau: "CFC 2–3", duree: "20 à 25 min",
+  fichier: "Au_bureau_12_Erreur_de_livraison_CFC23",
+  titre: "Erreur de livraison",
+  titreExercice: "Erreur de livraison, exercice",
+  entreprise: "Fournitures Hôtelières Rhône SA",
+  interlocuteur: "Mme Ortiz",
+  humeurs: ["La cliente est furieuse", "La cliente attend des preuves", "La cliente est rassurée"],
+  humeurDepart: "La cliente est fâchée",
+  aRetenir: "S'excuser et relever les faits avant de promettre. Comparer commande, bon de livraison et stock. Proposer des solutions réalistes et laisser le client choisir. Corriger une facture par une note de crédit, TVA comprise. Analyser la cause pour éviter que l'erreur se répète.",
+  contexte: [
+    "Vous êtes en 3e année d'apprentissage au service clients de Fournitures Hôtelières Rhône SA, qui livre du linge et des produits d'accueil aux hôtels genevois.",
+    "Nous sommes le jeudi 10 décembre 2026. Il est 9 h. Votre responsable est M. Favre, chef du service clients.",
+    "Les prix sont hors taxe. La TVA est de 8,1 %."
+  ],
+  documents: {
+    controle: {
+      barre: "Commande n° 5512 · Hôtel Lumière, Plainpalais",
+      colonnes: ["Article", "Commandé", "Livré le 9.12", "Stock aujourd'hui"], nombres: [1, 2, 3],
+      lignes: [
+        { cellules: ["SB-70 Serviette de bain blanche, CHF 12.50 HT", "200", "160", "0, réassort mercredi 16.12"], statut: { col: 3, classe: "statut-rupture" } },
+        { cellules: ["SB-70G Serviette de bain grise", "0", "40", "350"], statut: { col: 2, classe: "statut-rupture" } }
+      ],
+      note: "Facture n° F-26-3307 du 9.12.2026 envoyée avec la livraison · 200 × SB-70 à CHF 12.50 = CHF 2'500.00 HT, TVA 8,1 % CHF 202.50, total CHF 2'702.50."
+    }
+  },
+  etapes: [
+    {
+      titre: "L'appel de l'hôtel",
+      situation: "Mme Ortiz, gouvernante générale de l'Hôtel Lumière, appelle.",
+      parole: "Vous m'avez livré 40 serviettes grises au lieu de blanches ! Nous rouvrons l'aile rénovée samedi, tout doit être blanc. C'est inadmissible.",
+      question: "Que répondez-vous ?",
+      choix: [
+        { texte: "« Je suis désolé·e pour cette erreur. Je note, commande 5512, 40 serviettes grises au lieu de blanches. Je vérifie et je vous rappelle avant 10 h. »", points: 2,
+          suite: "Mme Ortiz se calme un peu. « D'accord, mais vite. »",
+          reflexe: "S'excuser, reformuler les faits, annoncer un délai de rappel court que l'on peut tenir." },
+        { texte: "« Ce n'est pas possible, notre entrepôt contrôle toutes les livraisons. »", points: 0,
+          suite: "Mme Ortiz s'énerve. « Vous me traitez de menteuse ? »",
+          reflexe: "Ne contestez pas avant d'avoir vérifié. Le client voit les serviettes devant lui." },
+        { texte: "« Je vous livre 40 blanches demain sans faute. »", points: 0,
+          suite: "Vous découvrez ensuite qu'il n'y a plus aucune serviette blanche en stock.",
+          reflexe: "Ne promettez rien avant d'avoir vérifié le stock." },
+        { texte: "« Envoyez-nous des photos, nous traiterons la demande ensuite. »", points: 1,
+          suite: "Les photos peuvent servir, mais Mme Ortiz a l'impression de devoir prouver sa bonne foi.",
+          reflexe: "Les preuves viennent après l'écoute et les excuses, pas à la place." }
+      ]
+    },
+    {
+      titre: "Comprendre ce qui s'est passé",
+      situation: "Vous comparez la commande, le bon de livraison et le stock.",
+      ecran: "controle",
+      question: "Que pouvez-vous proposer à Mme Ortiz ?",
+      choix: [
+        { texte: "Lui livrer 40 serviettes blanches demain.", points: 0,
+          suite: "Le stock de serviettes blanches est à zéro jusqu'à mercredi.",
+          reflexe: "Lisez la colonne du stock avant de proposer une solution." },
+        { texte: "Lui proposer de garder les grises avec 10 % de rabais.", points: 1,
+          suite: "L'idée peut convenir, mais vous n'avez pas le droit d'accorder un rabais seul·e, et l'hôtel veut du blanc.",
+          reflexe: "Une solution doit répondre au besoin du client et rester dans vos compétences." },
+        { texte: "Reprendre les 40 grises, puis au choix de la cliente, livrer 40 blanches mercredi 16.12 ou annuler ces 40 serviettes.", points: 2,
+          suite: "Vous rappelez Mme Ortiz à 9 h 45. Elle choisit d'annuler les 40, l'hôtel en empruntera à son autre établissement pour samedi.",
+          reflexe: "Proposer des solutions réalistes, d'après le stock, et laisser le client choisir." },
+        { texte: "Lui dire d'attendre mercredi, il n'y a pas d'autre solution.", points: 1,
+          suite: "C'est possible, mais Mme Ortiz a l'impression qu'on lui impose une solution.",
+          reflexe: "Quand plusieurs options existent, présentez-les toutes." }
+      ]
+    },
+    {
+      titre: "La facture déjà envoyée",
+      situation: "La facture de 200 serviettes est déjà partie. Mme Ortiz garde 160 serviettes blanches et annule les 40 autres.",
+      question: "Comment corrigez-vous la facture ?",
+      choix: [
+        { texte: "Vous modifiez la facture F-26-3307 et vous la renvoyez avec le même numéro.", points: 0,
+          suite: "La comptabilité refuse. Une facture envoyée ne se modifie pas, cela fausse les écritures et la TVA.",
+          reflexe: "Une facture émise ne se modifie pas. On la corrige par un nouveau document." },
+        { texte: "Vous demandez à la comptabilité d'établir une note de crédit pour les 40 serviettes annulées.", points: 2,
+          suite: "La comptabilité vous demande le montant exact de la note de crédit, TVA comprise.",
+          reflexe: "La note de crédit corrige la facture et la TVA, et laisse une trace claire." },
+        { texte: "Vous dites à Mme Ortiz de payer seulement le bon montant, sans autre document.", points: 1,
+          suite: "Le paiement ne correspond pas à la facture. La comptabilité devra chercher pourquoi.",
+          reflexe: "Toute correction de montant doit être documentée." },
+        { texte: "Vous ne faites rien. L'hôtel paiera la facture et on remboursera plus tard.", points: 0,
+          suite: "Mme Ortiz refuse de payer 40 serviettes qu'elle n'a pas.",
+          reflexe: "Le client ne paie que ce qu'il reçoit. Corrigez tout de suite." }
+      ]
+    },
+    {
+      titre: "Le montant de la note de crédit",
+      situation: "40 serviettes à CHF 12.50 HT ont été annulées. La TVA est de 8,1 %.",
+      question: "Quel est le montant de la note de crédit, TVA comprise ?",
+      choix: [
+        { texte: "CHF 500.00", points: 1,
+          suite: "C'est le montant hors taxe. Il manque la TVA de CHF 40.50.",
+          reflexe: "La facture comprenait la TVA. La note de crédit doit la reprendre aussi." },
+        { texte: "CHF 2'162.00", points: 0,
+          suite: "C'est le nouveau total à payer par l'hôtel, pas le montant de la note de crédit.",
+          reflexe: "La note de crédit porte sur ce qu'on annule, pas sur ce qui reste dû." },
+        { texte: "CHF 459.50", points: 0,
+          suite: "Vous avez soustrait la TVA au lieu de l'ajouter.",
+          reflexe: "Montant TTC = montant HT + TVA, soit 500.00 + 8,1 %." },
+        { texte: "CHF 540.50", points: 2,
+          suite: "Juste. 500.00 HT + TVA 40.50 = 540.50. L'hôtel paiera 2'702.50 − 540.50 = 2'162.00.",
+          reflexe: "40 × 12.50 = 500.00 HT, TVA 8,1 % = 40.50, total 540.50. Nouveau solde 2'162.00." }
+      ]
+    },
+    {
+      titre: "Éviter que cela se répète",
+      situation: "Le problème du client est réglé. Vous savez maintenant que l'entrepôt a pris l'article SB-70G au lieu de SB-70, rangé juste à côté.",
+      question: "Que faites-vous ?",
+      choix: [
+        { texte: "Vous en parlez à la pause, pour que tout le monde soit au courant.", points: 1,
+          suite: "L'information circule, mais rien n'est décidé ni écrit.",
+          reflexe: "Une amélioration se propose par écrit à la personne qui peut décider." },
+        { texte: "Vous écrivez une courte note interne à M. Favre et au chef d'entrepôt, les faits, la cause probable et une proposition, séparer les deux articles et scanner le code à la préparation.", points: 2,
+          suite: "Le chef d'entrepôt déplace les serviettes grises et active le contrôle par scan. L'erreur ne se reproduit plus.",
+          reflexe: "Décrire les faits sans accuser, chercher la cause et proposer une mesure concrète." },
+        { texte: "Vous envoyez un e-mail à toute l'entreprise en nommant le magasinier fautif.", points: 0,
+          suite: "Le magasinier est humilié. Le chef d'entrepôt défend son équipe et le dialogue se bloque.",
+          reflexe: "On analyse une erreur pour l'éviter, pas pour désigner un coupable." },
+        { texte: "Rien. Les erreurs arrivent.", points: 0,
+          suite: "Deux semaines plus tard, un autre hôtel reçoit des serviettes grises.",
+          reflexe: "Une erreur non analysée se répète." }
+      ]
+    }
+  ],
+  fins: [
+    { min: 8, niveau: 2, titre: "La confiance est rétablie",
+      texte: "L'aile rénovée ouvre samedi avec du linge blanc. Mme Ortiz écrit à M. Favre pour saluer la rapidité du service clients et confirme la commande de janvier." },
+    { min: 5, niveau: 1, titre: "L'erreur est corrigée, mais lentement",
+      texte: "La situation est réglée, mais avec des allers-retours. Mme Ortiz demande désormais un contrôle à chaque livraison." },
+    { min: 0, niveau: 0, titre: "La cliente envisage de changer de fournisseur",
+      texte: "Entre promesses non tenues et facture fausse, Mme Ortiz demande des offres à un concurrent. M. Favre doit se rendre à l'hôtel pour s'excuser." }
+  ],
+  production: {
+    nom: "l'e-mail de confirmation au client", libelle: "E-mail de confirmation au client",
+    annonce: "À la fin, vous rédigez l'e-mail qui confirme la solution au client.",
+    bouton: "Rédiger l'e-mail à Mme Ortiz",
+    consigne: "Rédigez l'e-mail à Mme Ortiz qui confirme ce qui a été convenu par téléphone, avec les montants corrigés.",
+    de: "service.clients@fournitures-rhone (adresse fictive)", a: "Mme Ortiz, gouvernante générale, Hôtel Lumière",
+    debut: "Madame Ortiz,\n\n...",
+    coches: ["Je me suis excusé·e pour l'erreur", "J'ai rappelé la commande et ce qui a été livré", "J'ai confirmé la reprise des 40 serviettes grises et quand", "J'ai indiqué la note de crédit (montant TTC) et le nouveau total", "J'ai expliqué ce que nous faisons pour éviter que cela se répète", "J'ai terminé par une formule de politesse et ma signature"]
+  },
+  infosMail: [
+    "Commande n° 5512, livrée le 9 décembre, 160 serviettes blanches SB-70 et 40 grises SB-70G au lieu de 200 blanches",
+    "Choix de la cliente, annuler les 40 serviettes manquantes",
+    "Reprise des 40 serviettes grises par notre chauffeur, vendredi 11 décembre dans la matinée",
+    "Note de crédit sur la facture F-26-3307, CHF 540.50 (CHF 500.00 HT + TVA 8,1 % CHF 40.50), nouveau total CHF 2'162.00",
+    "Mesure prise, articles séparés à l'entrepôt et contrôle par scan",
+    "Votre signature, prénom, nom, service clients, Fournitures Hôtelières Rhône SA"
+  ],
+  criteres: [
+    { nom: "Faits et excuses", trois: "Excuses claires et rappel exact de l'erreur (commande 5512, 40 grises au lieu de blanches)." },
+    { nom: "Solution et montants exacts", trois: "Reprise des 40 grises vendredi 11.12, note de crédit CHF 540.50 TTC (500.00 + 40.50), nouveau total CHF 2'162.00." },
+    { nom: "Forme du message", trois: "Objet précis, paragraphes dans un ordre logique (excuses, faits, solution, montants, mesure), signature complète." },
+    { nom: "Relation avec la cliente", trois: "Ton professionnel et chaleureux, sans rejeter la faute sur l'entrepôt, mesure de prévention présentée pour rassurer." }
+  ]
+};
+const MAX = S.etapes.length * 2;
+
+/* ---------- état ---------- */
+function etatVide(){ return { ecran: "intro", etape: 0, ecrits: [], compare: [], auto: [], prenom: "", nom: "", classe: "", objet: "", message: S.production.prerempli ? S.production.debut : "", coches: [] }; }
+let E = etatVide();
+try { const t = localStorage.getItem(CLE); if (t) E = Object.assign(etatVide(), JSON.parse(t)); } catch (e) {}
+function sauver(){ try { localStorage.setItem(CLE, JSON.stringify(E)); } catch (e) {} }
+
+const app = document.getElementById("app");
+function h(tag, attrs, ...enfants){
+  const el = document.createElement(tag);
+  if (attrs) for (const k in attrs){
+    if (k === "class") el.className = attrs[k];
+    else if (k.startsWith("on")) el.addEventListener(k.slice(2), attrs[k]);
+    else if (attrs[k] !== false && attrs[k] != null) el.setAttribute(k, attrs[k] === true ? "" : attrs[k]);
+  }
+  for (const c of enfants.flat()){ if (c == null || c === false) continue; el.append(c.nodeType ? c : document.createTextNode(c)); }
+  return el;
+}
+const AUTO = ["Oui, j'avais le bon réflexe", "En partie", "Non, je n'y avais pas pensé"];
+function meilleur(et){ return et.choix.find(c => c.points === 2); }
+function aller(ecran){ E.ecran = ecran; sauver(); rendre(); window.scrollTo({ top: 0 }); const t = app.querySelector("h1,h2"); if (t){ t.setAttribute("tabindex","-1"); t.focus({ preventScroll: true }); } }
+
+/* ---------- écrans ---------- */
+function ecranIntro(){
+  const enCours = E.ecrits.some(Boolean);
+  return h("div", { class: "page apparait", style: "padding:0" },
+    h("h1", null, S.titre),
+    h("div", { class: "carte" },
+      h("div", { class: "etiquette" }, "Votre situation"),
+      ...S.contexte.map(t => h("p", null, t))
+    ),
+    h("div", { class: "carte" },
+      h("div", { class: "etiquette" }, "Comment ça marche"),
+      h("p", null, "Cinq moments de la journée. À chaque fois, vous écrivez vous-même ce que vous dites ou faites, en une ou deux phrases."),
+      h("p", null, "Ensuite seulement, vous voyez ce qu'un professionnel ferait et les réactions à éviter. Vous comparez honnêtement avec votre réponse."),
+      h("p", null, S.production.annonce + " Votre enseignant lit vos réponses et évalue votre texte avec une grille.")
+    ),
+    h("div", { class: "actions" },
+      h("button", { class: "btn principal", onclick: () => aller(enCours && E.ecran !== "intro" ? E.ecran : "etape") }, enCours ? "Reprendre" : "Commencer"),
+      enCours ? h("button", { class: "btn", onclick: recommencer }, "Tout recommencer") : null
+    )
+  );
+}
+
+function suivi(){
+  const barre = h("div", { class: "barre", "aria-hidden": "true" },
+    S.etapes.map((_, i) => h("i", { class: i < E.etape || (i === E.etape && E.auto[i] != null) ? "fait" : i === E.etape ? "encours" : "" })));
+  return h("div", { class: "suivi" }, h("div", { class: "petit" }, `Étape ${E.etape + 1} sur ${S.etapes.length}`), barre);
+}
+
+function ecranLogiciel(cle){
+  const d = S.documents[cle];
+  const corps = h("div", { class: "corps" });
+  if (d.champs) corps.append(h("dl", null, d.champs.flatMap(([a, b]) => [h("dt", null, a), h("dd", null, b)])));
+  if (d.colonnes) corps.append(h("div", { class: "table-defile" }, h("table", null,
+    h("thead", null, h("tr", null, d.colonnes.map(c => h("th", null, c)))),
+    h("tbody", null, d.lignes.map(l => h("tr", { class: l.classe || null }, l.cellules.map((c, k) => {
+      const cl = [(d.nombres || []).includes(k) ? "num" : "", (l.statut && k === l.statut.col) ? l.statut.classe : ""].join(" ").trim();
+      return h("td", cl ? { class: cl } : null, c);
+    }))))
+  )));
+  if (d.note) corps.append(h("div", { class: "note-interne" }, d.note));
+  return h("div", { class: "ecran" }, h("div", { class: "barre-ecran" }, d.barre), corps);
+}
+
+function ecranEtape(){
+  const i = E.etape, et = S.etapes[i];
+  const bloc = h("div", { class: "page apparait", style: "padding:0" }, suivi(), h("h2", null, et.titre));
+  const carte = h("div", { class: "carte" }, h("p", null, et.situation));
+  if (et.parole) carte.append(h("div", { class: "bulle" }, h("div", { class: "qui" }, et.qui || S.interlocuteur), h("p", null, et.parole)));
+  if (et.ecran) carte.append(ecranLogiciel(et.ecran));
+  bloc.append(carte);
+  bloc.append(h("p", { class: "question" }, et.question));
+
+  const zone = h("textarea", { id: "ecrit" + i, class: "ecrit", placeholder: "Écrivez ici ce que vous dites ou faites, en une ou deux phrases." });
+  zone.value = E.ecrits[i] || "";
+  if (E.compare[i]) zone.readOnly = true;
+  zone.addEventListener("input", () => { E.ecrits[i] = zone.value; sauver(); });
+  const msg = h("p", { class: "message", role: "status" });
+  bloc.append(h("div", { class: "carte" }, h("label", { for: "ecrit" + i }, "Votre réponse"), zone,
+    E.compare[i] ? h("p", { class: "petit" }, "Votre réponse est enregistrée. Elle n'est plus modifiable.") :
+      h("div", { class: "actions" }, h("button", { class: "btn principal", onclick: () => {
+        if ((E.ecrits[i] || "").trim().length < 15){ msg.textContent = "Écrivez au moins une phrase complète avant de comparer."; zone.focus(); return; }
+        E.compare[i] = true; sauver(); rendre();
+        const c = app.querySelector(".comparaison"); if (c) c.scrollIntoView({ block: "start", behavior: "smooth" });
+      } }, "Comparer avec un professionnel")),
+    msg));
+
+  if (E.compare[i]){
+    const bon = meilleur(et);
+    const autres = et.choix.filter(c => c !== bon);
+    bloc.append(h("div", { class: "comparaison consequence n2" },
+      h("div", { class: "verdict" }, "Ce qu'un professionnel ferait"),
+      h("p", null, bon.texte),
+      h("p", { class: "reflexe" }, h("b", null, "Le bon réflexe. "), bon.reflexe)));
+    bloc.append(h("div", { class: "carte" },
+      h("div", { class: "etiquette" }, "Réactions à éviter"),
+      ...autres.map(c => h("div", { class: "eviter" }, h("p", null, c.texte), h("p", { class: "petit" }, c.reflexe)))));
+    const auto = h("div", { class: "carte" }, h("p", { class: "question" }, "Votre réponse contenait-elle le bon réflexe ?"));
+    const choix = h("div", { class: "choix" });
+    AUTO.forEach((t, k) => choix.append(h("button", { class: E.auto[i] === k ? "choisi" : "", "aria-pressed": E.auto[i] === k ? "true" : "false", onclick: () => {
+        E.auto[i] = k; sauver(); rendre();
+        const s = app.querySelector(".suite-recit"); if (s) s.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      } }, h("span", null, t))));
+    auto.append(choix);
+    bloc.append(auto);
+    if (E.auto[i] != null){
+      bloc.append(h("div", { class: "carte suite-recit" }, h("div", { class: "etiquette" }, "La suite de l'histoire"), h("p", null, bon.suite)));
+      bloc.append(h("div", { class: "actions" }, h("button", { class: "btn principal", onclick: suivant }, i < S.etapes.length - 1 ? "Étape suivante" : "Voir le bilan")));
+    }
+  }
+  return bloc;
+}
+function suivant(){
+  if (E.etape < S.etapes.length - 1){ E.etape++; aller("etape"); }
+  else aller("fin");
+}
+
+function ecranFin(){
+  const nb = [0, 0, 0]; E.auto.forEach(a => { if (a != null) nb[a]++; });
+  return h("div", { class: "page apparait", style: "padding:0" },
+    h("h2", null, "Bilan du scénario"),
+    h("div", { class: "carte" },
+      h("div", { class: "etiquette" }, "Votre auto-évaluation"),
+      h("p", null, `Bon réflexe ${nb[0]} fois, en partie ${nb[1]} fois, pas encore ${nb[2]} fois, sur ${S.etapes.length} moments.`),
+      h("div", { class: "table-defile" }, h("table", null,
+        h("thead", null, h("tr", null, h("th", null, "Étape"), h("th", null, "Votre réponse"), h("th", null, "Auto-évaluation"))),
+        h("tbody", null, S.etapes.map((et, i) => h("tr", null, h("td", null, et.titre), h("td", null, E.ecrits[i] || ""), h("td", null, E.auto[i] != null ? AUTO[E.auto[i]] : "")))))
+      )),
+    h("div", { class: "carte" },
+      h("div", { class: "etiquette" }, "À retenir"),
+      h("p", null, S.aRetenir)
+    ),
+    h("div", { class: "actions" },
+      h("button", { class: "btn principal", onclick: () => aller("production") }, S.production.bouton),
+      h("button", { class: "btn", onclick: recommencer }, "Tout recommencer"))
+  );
+}
+
+function champ(id, etiquette, cle, attrs){
+  const el = h(attrs && attrs.multi ? "textarea" : "input", Object.assign({ id, type: attrs && attrs.multi ? null : "text", autocomplete: "off" }, attrs && attrs.placeholder ? { placeholder: attrs.placeholder } : {}));
+  el.value = E[cle] || "";
+  el.addEventListener("input", () => { E[cle] = el.value; sauver(); });
+  return h("div", { style: "min-width:0" }, h("label", { for: id }, etiquette), el);
+}
+
+function ecranProduction(){
+  const coches = S.production.coches;
+  return h("div", { class: "page apparait", style: "padding:0" },
+    h("h2", null, "Votre production · " + S.production.nom),
+    h("div", { class: "carte" },
+      h("p", null, S.production.consigne),
+      h("div", { class: "infos" }, h("b", null, "Les informations à utiliser"), h("ul", null, S.infosMail.map(t => h("li", null, t))))
+    ),
+    h("div", { class: "carte" },
+      h("div", { class: "etiquette" }, "Ce qui sera évalué (chaque critère de 0 à 3)"),
+      h("div", { class: "criteres" }, S.criteres.map((c, i) => h("div", { class: "critere" }, h("b", null, `${i + 1}. ${c.nom}`), h("div", { class: "trois" }, "Pour obtenir 3 · " + c.trois))))
+    ),
+    h("div", { class: "carte" },
+      h("div", { class: "champs" }, champ("prenom", "Prénom", "prenom"), champ("nom", "Nom", "nom"), champ("classe", "Classe", "classe")),
+      S.production.de ? h("div", { class: "mail-entete" }, h("span", null, "De"), h("span", null, S.production.de), h("span", null, "À"), h("span", null, S.production.a)) : null,
+      champ("objet", S.production.champObjet || "Objet", "objet"),
+      champ("message", "Message", "message", { multi: true, placeholder: S.production.debut }),
+    ),
+    h("div", { class: "carte" },
+      h("div", { class: "etiquette" }, "Avant d'envoyer, vérifiez"),
+      ...coches.map((t, i) => {
+        const cb = h("input", { type: "checkbox", id: "coche" + i });
+        cb.checked = !!E.coches[i];
+        cb.addEventListener("change", () => { E.coches[i] = cb.checked; sauver(); });
+        return h("label", { class: "coche", for: "coche" + i }, cb, h("span", null, t));
+      })
+    ),
+    h("div", { class: "actions" },
+      h("button", { class: "btn principal", onclick: () => {
+        const manque = [];
+        if (!E.prenom.trim() || !E.nom.trim()) manque.push("votre prénom et votre nom");
+        if (!E.classe.trim()) manque.push("votre classe");
+        if (E.message.trim().length < 40 || E.message.trim() === S.production.debut.trim()) manque.push("le texte de votre " + S.production.libelle.toLowerCase());
+        const m = document.getElementById("msg-prod");
+        if (manque.length){ m.textContent = "Il manque encore " + manque.join(", ") + "."; return; }
+        aller("recap");
+      } }, "Terminer et voir mon récapitulatif"),
+      h("button", { class: "btn", onclick: () => aller("fin") }, "Retour")),
+    h("p", { class: "message", id: "msg-prod", role: "status" })
+  );
+}
+
+function texteRecap(){
+  const l = [];
+  l.push(`AU BUREAU · Scénario ${S.numero} · ${S.titre}, exercice (${S.niveau})`);
+  l.push(`Élève · ${E.prenom} ${E.nom} · Classe ${E.classe}`);
+  l.push("Date · " + new Date().toLocaleDateString("fr-CH"));
+  l.push("");
+  l.push("MES RÉPONSES ÉCRITES");
+  S.etapes.forEach((et, i) => {
+    l.push(`${i + 1}. ${et.titre}`);
+    l.push("   Ma réponse · " + (E.ecrits[i] || "(pas de réponse)"));
+    l.push("   Auto-évaluation · " + (E.auto[i] != null ? AUTO[E.auto[i]] : "(non faite)"));
+  });
+  l.push("");
+  l.push("PRODUCTION · " + S.production.libelle);
+  l.push((S.production.champObjet || "Objet") + " · " + (E.objet || "(vide)"));
+  l.push("");
+  l.push(E.message);
+  l.push("");
+  l.push("Grille OCO (à remplir par l'enseignant, 0 à 3)");
+  S.criteres.forEach((c, i) => l.push(`${i + 1}. ${c.nom} · ...`));
+  return l.join("\n");
+}
+function echapper(s){ return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+function htmlRecap(){
+  const lignes = S.etapes.map((et, i) => `<tr><td>${i + 1}. ${echapper(et.titre)}</td><td>${echapper(E.ecrits[i] || "(pas de réponse)")}</td><td>${E.auto[i] != null ? echapper(AUTO[E.auto[i]]) : ""}</td></tr>`).join("");
+  const grille = S.criteres.map((c, i) => `<tr><td>${i + 1}. ${echapper(c.nom)}<br><small>${echapper(c.trois)}</small></td><td>0 · 1 · 2 · 3</td></tr>`).join("");
+  return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Récapitulatif ${echapper(E.prenom + " " + E.nom)}</title>
+<style>body{font-family:Arial,Helvetica,sans-serif;color:#14222F;max-width:760px;margin:24px auto;padding:0 16px;line-height:1.45}
+h1{color:#1F4E78;font-size:22px;border-bottom:3px solid #E8601C;padding-bottom:6px}h2{color:#1F4E78;font-size:17px;margin-top:22px}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #C9D6E3;padding:6px 8px;text-align:left;vertical-align:top}th{background:#D6E4F0}
+.mail{border:1px solid #C9D6E3;padding:12px;white-space:pre-wrap}small{color:#4A5B6B}.ecrit{width:100%;font:inherit;color:var(--texte);background:var(--surface);border:2px solid var(--ligne);border-radius:8px;padding:10px 12px;min-height:90px;resize:vertical}
+.ecrit[readonly]{background:var(--fond)}
+.eviter{border-left:3px solid var(--rouge);padding:4px 0 4px 12px;display:flex;flex-direction:column;gap:2px}
+</style></head><body>
+<h1>Au bureau · ${echapper(S.titre)}, exercice (${S.niveau})</h1>
+<p><b>${echapper(E.prenom)} ${echapper(E.nom)}</b> · classe ${echapper(E.classe)} · ${new Date().toLocaleDateString("fr-CH")}</p>
+<h2>Réponses écrites</h2><table><tr><th>Étape</th><th>Réponse de l'élève</th><th>Auto-évaluation</th></tr>${lignes}</table>
+<h2>${echapper(S.production.libelle)}</h2><p><b>${echapper(S.production.champObjet || "Objet")}</b> · ${echapper(E.objet || "(vide)")}</p><div class="mail">${echapper(E.message)}</div>
+<h2>Grille OCO (enseignant)</h2><table><tr><th>Critère</th><th>Niveau</th></tr>${grille}</table>
+</body></html>`;
+}
+
+function ecranRecap(){
+  const texte = texteRecap();
+  const zone = h("textarea", { class: "recap", id: "recap", readonly: true, "aria-label": "Texte du récapitulatif" }); zone.value = texte;
+  const msg = h("p", { class: "message", id: "msg-recap", role: "status" });
+  const btnTel = h("button", { class: "btn principal", hidden: true, onclick: async () => {
+    const dl = await outilTelechargement;
+    if (!dl) return;
+    try {
+      const nomFichier = `Au_bureau_${S.nn}_exercice_${(E.nom || "eleve").replace(/[^\p{L}\p{N}-]+/gu, "_")}_${(E.prenom || "").replace(/[^\p{L}\p{N}-]+/gu, "_")}.html`;
+      await dl.save({ filename: nomFichier, data: htmlRecap() });
+      msg.textContent = "Fichier enregistré. Joignez-le au devoir dans Google Classroom.";
+    } catch (e) {
+      msg.textContent = e && e.code === "declined" ? "Téléchargement annulé." : "Le téléchargement n'est pas possible ici. Utilisez le bouton Copier.";
+    }
+  } }, "Télécharger le récapitulatif");
+  outilTelechargement.then(dl => { if (dl) btnTel.hidden = false; });
+  return h("div", { class: "page apparait", style: "padding:0" },
+    h("h2", null, "Votre récapitulatif"),
+    h("div", { class: "carte" },
+      h("p", null, "Rendez ce récapitulatif dans Google Classroom. Téléchargez-le et joignez le fichier au devoir, ou copiez le texte et collez-le dans le devoir."),
+      zone,
+      h("div", { class: "actions" }, btnTel,
+        h("button", { class: "btn", onclick: () => {
+          const fallback = () => { zone.focus(); zone.select(); msg.textContent = "Le texte est sélectionné. Copiez-le avec Ctrl + C (ou un appui long sur téléphone)."; };
+          try { navigator.clipboard.writeText(texte).then(() => { msg.textContent = "Récapitulatif copié. Collez-le dans le devoir Google Classroom."; }, fallback); } catch (e) { fallback(); }
+        } }, "Copier le texte")),
+      msg),
+    h("div", { class: "actions" },
+      h("button", { class: "btn", onclick: () => aller("production") }, "Modifier mon e-mail"),
+      h("button", { class: "btn", onclick: recommencer }, "Rejouer le scénario"))
+  );
+}
+
+let confirmeRaz = 0;
+function recommencer(ev){
+  const b = ev && ev.currentTarget;
+  if (b && confirmeRaz < Date.now() - 5000){
+    confirmeRaz = Date.now(); const t = b.textContent; b.textContent = "Confirmer, tout effacer";
+    setTimeout(() => { if (b.isConnected) b.textContent = t; confirmeRaz = 0; }, 5000); return;
+  }
+  confirmeRaz = 0;
+  const garde = { prenom: E.prenom, nom: E.nom, classe: E.classe };
+  E = Object.assign(etatVide(), garde); sauver(); aller("intro");
+}
+
+const outilTelechargement = (async () => {
+  try { return (window.claude && window.claude.use) ? await window.claude.use("downloads") : null; } catch (e) { return null; }
+})();
+
+function rendre(){
+  app.replaceChildren();
+  const vue = { intro: ecranIntro, etape: ecranEtape, fin: ecranFin, production: ecranProduction, recap: ecranRecap }[E.ecran] || ecranIntro;
+  app.append(vue());
+}
+rendre();
+</script>
+
+</body></html>

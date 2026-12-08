@@ -1,0 +1,2024 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Révisions Gérer les changements</title>
+<script id="suivi-ec">
+// ---------------------------------------------------------------- suivi des exercices (Espace cours)
+// Bouton « Envoyer mon résultat à l'enseignant » : ouvre le Google Form de l'enseignant (compte eduge), déjà rempli.
+// Rien n'est envoyé sans ce clic, puis le clic sur « Envoyer » dans le formulaire.
+(function(){
+  var FORM = {"url":"https://docs.google.com/forms/d/e/1FAIpQLSfslOOOdaTYM58H3aXUpuOAjlAvKFBimegRlKyQglnJKoMLvQ/viewform","champs":{"ex":"entry.1931998358","titre":"entry.1982676462","cours":"entry.1709187195","classe":"entry.1860396507","score":"entry.56671771","sur":"entry.641575250","points":"entry.1004497509","c":"entry.1943095132"}};
+  var COURS = "A1, Gestion du développement professionnel et personnel", CLASSE = "1re AFP";
+  function controle(ex, score, sur){ var s=String(ex)+"|"+score+"|"+sur+"|espace-cours-suivi-2026", x=0x811c9dc5; for(var i=0;i<s.length;i++){ x^=s.charCodeAt(i); x=Math.imul(x,0x01000193)>>>0; } return (x>>>0).toString(36); }
+  function enc(v){ return encodeURIComponent(String(v)).replace(/[!'()*]/g,function(c){ return "%"+c.charCodeAt(0).toString(16).toUpperCase(); }); }
+  function slug(t){ return String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40); }
+  function style(){
+    if(document.getElementById("suivi-ec-style")) return;
+    var s=document.createElement("style"); s.id="suivi-ec-style";
+    s.textContent=".suivi-ec{margin:16px 0 6px;display:grid;justify-items:center;gap:6px;text-align:center}"+
+      ".suivi-ec a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border-radius:12px;background:#E8601C;color:#fff;font:700 17px/1.2 Arial,Helvetica,sans-serif;text-decoration:none;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18);-webkit-tap-highlight-color:transparent;touch-action:manipulation}"+
+      "@media (hover:hover){.suivi-ec a:hover{background:#C4501A}}.suivi-ec a:focus-visible{outline:3px solid #1F4E78;outline-offset:3px}"+
+      ".suivi-ec p{margin:0;max-width:56ch;font-size:13px;line-height:1.45;opacity:.85}"+
+      ".suivi-ec-aide{margin:14px auto 6px;max-width:56ch;font-size:14px;line-height:1.45;text-align:center;opacity:.85}";
+    (document.head||document.documentElement).appendChild(s);
+  }
+  window.SuiviEC = {
+    slug: slug,
+    // o = { ex, titre, score, sur, points?, tu? } ; renvoie un élément à placer sous le résultat
+    bouton: function(o){
+      style();
+      var v={ ex:o.ex, titre:o.titre, cours:COURS, classe:CLASSE, score:o.score, sur:o.sur, points:o.points==null?"":o.points, c:controle(o.ex,o.score,o.sur) };
+      var q=["usp=pp_url"].concat(Object.keys(FORM.champs).map(function(k){ return FORM.champs[k]+"="+enc(v[k]); })).join("&");
+      var d=document.createElement("div"); d.className="suivi-ec";
+      var a=document.createElement("a"); a.href=FORM.url+"?"+q; a.target="_blank"; a.rel="noopener"; a.id="envoyer-resultat";
+      a.textContent="Envoyer mon résultat à l’enseignant";
+      var p=document.createElement("p");
+      p.textContent= o.tu
+        ? "Un formulaire s’ouvre, déjà rempli. Connecte-toi avec ton adresse eduge (pas ton adresse personnelle), coche « Enregistrer mon adresse e-mail », puis appuie sur « Envoyer »."
+        : "Un formulaire s’ouvre, déjà rempli. Connectez-vous avec votre adresse eduge (pas votre adresse personnelle), cochez « Enregistrer mon adresse e-mail », puis appuyez sur « Envoyer ».";
+      d.appendChild(a); d.appendChild(p); return d;
+    },
+    // phrase affichée à la place du bouton quand l'envoi n'est pas proposé
+    aide: function(texte){ style(); var p=document.createElement("p"); p.className="suivi-ec-aide"; p.textContent=texte; return p; }
+  };
+})();
+</script>
+<style>
+:root {
+  --bg: #F3F6FA;
+  --surface: #FFFFFF;
+  --ink: #14263B;
+  --muted: #526579;
+  --line: #CFDDEA;
+  --heading: #1F4E78;
+  --primary: #1F4E78;
+  --primary-ink: #FFFFFF;
+  --soft: #D6E4F0;
+  --accent: #E8601C;
+  --ok: #1D7447;
+  --ok-soft: #E3F2E9;
+  --ko: #B3261E;
+  --ko-soft: #FBE8E6;
+  --track: #D6E4F0;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0D1824;
+    --surface: #152538;
+    --ink: #E6EDF5;
+    --muted: #9DB0C4;
+    --line: #2A4059;
+    --heading: #9CC3E8;
+    --primary: #3A77AD;
+    --primary-ink: #FFFFFF;
+    --soft: #1B3149;
+    --accent: #F0793C;
+    --ok: #5CC18C;
+    --ok-soft: #16362A;
+    --ko: #F07A72;
+    --ko-soft: #3B1D1D;
+    --track: #24405C;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0D1824;
+  --surface: #152538;
+  --ink: #E6EDF5;
+  --muted: #9DB0C4;
+  --line: #2A4059;
+  --heading: #9CC3E8;
+  --primary: #3A77AD;
+  --primary-ink: #FFFFFF;
+  --soft: #1B3149;
+  --accent: #F0793C;
+  --ok: #5CC18C;
+  --ok-soft: #16362A;
+  --ko: #F07A72;
+  --ko-soft: #3B1D1D;
+  --track: #24405C;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.wrap {
+  max-width: 800px;
+  margin: 0 auto;
+  padding-inline: 16px;
+  padding-block: 28px 40px;
+}
+
+/* ---------- en-tête ---------- */
+.site-head { display: grid; gap: 4px; margin-bottom: 24px; }
+.kicker {
+  font-size: 12px;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.site-head h1 {
+  margin: 0;
+  font-size: 1.9rem;
+  line-height: 1.15;
+  color: var(--heading);
+  text-wrap: balance;
+}
+.site-head .sub { margin: 0; color: var(--muted); }
+.rule { height: 3px; width: 56px; background: var(--accent); border-radius: 2px; margin-top: 10px; }
+
+/* ---------- accueil ---------- */
+.intro { margin: 0 0 18px; max-width: 62ch; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.tile {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.tile .num {
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.tile h2 { margin: 0; font-size: 1.15rem; color: var(--heading); text-wrap: balance; }
+.tile p { margin: 0; color: var(--muted); font-size: .94rem; }
+.tile .meta {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  margin-top: auto; padding-top: 8px; font-size: .88rem; color: var(--muted);
+}
+.chip {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: .8rem;
+  font-weight: bold;
+  background: var(--soft);
+  color: var(--heading);
+  font-variant-numeric: tabular-nums;
+}
+.chip.ok { background: var(--ok-soft); color: var(--ok); }
+.tile .btn { align-self: flex-start; margin-top: 6px; }
+
+/* ---------- boutons ---------- */
+.btn {
+  font: inherit;
+  font-weight: bold;
+  font-size: .95rem;
+  border-radius: 8px;
+  padding: 10px 18px;
+  cursor: pointer;
+  border: 2px solid var(--primary);
+  background: var(--primary);
+  color: var(--primary-ink);
+}
+.btn:hover { filter: brightness(1.08); }
+.btn.ghost { background: transparent; color: var(--heading); border-color: var(--line); }
+.btn.ghost:hover { border-color: var(--heading); filter: none; }
+.btn.accent { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn:disabled { opacity: .45; cursor: not-allowed; filter: none; }
+.linkbtn {
+  font: inherit; font-size: .92rem; background: none; border: 0; padding: 4px 0;
+  color: var(--heading); text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+}
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+[tabindex="-1"]:focus { outline: none; }
+
+/* ---------- scène ---------- */
+.topbar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 8px 16px; margin-bottom: 12px;
+}
+.crumb { font-size: .9rem; color: var(--muted); }
+.crumb strong { color: var(--heading); }
+.stage {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.progress { height: 5px; background: var(--track); }
+.progress > div { height: 100%; width: 0; background: var(--accent); transition: width .25s ease; }
+.stage-body { padding: 22px 20px 20px; display: grid; gap: 16px; }
+.step { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: bold; }
+.stage h2 { margin: 0; font-size: 1.35rem; color: var(--heading); text-wrap: balance; }
+.stage h3 { margin: 0; font-size: 1.08rem; line-height: 1.4; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.actions .spacer { flex: 1 1 auto; }
+
+/* rappel */
+.recall { display: grid; gap: 12px; margin: 0; }
+.recall div { display: grid; grid-template-columns: minmax(140px, 190px) 1fr; gap: 4px 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.recall div:last-child { border-bottom: 0; padding-bottom: 0; }
+.recall dt { font-weight: bold; color: var(--heading); }
+.recall dd { margin: 0; }
+@media (max-width: 560px) { .recall div { grid-template-columns: 1fr; } }
+.tablewrap { overflow-x: auto; }
+table.recap { border-collapse: collapse; width: 100%; min-width: 520px; font-size: .93rem; }
+table.recap th, table.recap td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+table.recap thead th { background: var(--primary); color: var(--primary-ink); }
+table.recap tbody th { background: var(--soft); color: var(--heading); }
+
+/* exercices */
+.type { font-size: .82rem; color: var(--accent); font-weight: bold; }
+.scenario { background: var(--soft); border-radius: 8px; padding: 14px 16px; margin: 0; }
+.opts { display: grid; gap: 8px; }
+.opt {
+  font: inherit; text-align: left; width: 100%;
+  background: var(--surface); color: var(--ink);
+  border: 1.5px solid var(--line); border-radius: 8px;
+  padding: 11px 14px; cursor: pointer;
+  display: flex; gap: 10px; align-items: flex-start;
+}
+.opt .mark {
+  flex: 0 0 auto; width: 20px; height: 20px; margin-top: 1px;
+  border: 2px solid var(--line); border-radius: 50%;
+}
+.opt:hover:not(:disabled) { border-color: var(--heading); }
+.opt[aria-pressed="true"] { border-color: var(--primary); background: var(--soft); }
+.opt[aria-pressed="true"] .mark { border-color: var(--primary); background: var(--primary); box-shadow: inset 0 0 0 3px var(--surface); }
+.opt:disabled { cursor: default; }
+.opt.is-ok { border-color: var(--ok); background: var(--ok-soft); }
+.opt.is-ko { border-color: var(--ko); background: var(--ko-soft); }
+.vf { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.part { display: grid; gap: 8px; }
+.part + .part { margin-top: 6px; }
+.part > p { margin: 0; font-weight: bold; }
+
+.rows { display: grid; gap: 10px; }
+.row {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px;
+  padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px;
+}
+.row .lbl { flex: 1 1 220px; }
+.row.is-ok { border-color: var(--ok); background: var(--ok-soft); }
+.row.is-ko { border-color: var(--ko); background: var(--ko-soft); }
+.seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.seg button {
+  font: inherit; font-size: .88rem; cursor: pointer;
+  padding: 6px 12px; border-radius: 999px;
+  border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
+}
+.seg button[aria-pressed="true"] { border-color: var(--primary); background: var(--primary); color: var(--primary-ink); }
+.seg button:disabled { cursor: default; }
+.fix { flex: 1 1 100%; font-size: .88rem; color: var(--ko); font-weight: bold; }
+
+select {
+  font: inherit; font-size: .95rem; max-width: 100%;
+  padding: 6px 8px; border-radius: 6px;
+  border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
+}
+select.is-ok { border-color: var(--ok); background: var(--ok-soft); }
+select.is-ko { border-color: var(--ko); background: var(--ko-soft); }
+.gaps { line-height: 2.5; margin: 0; }
+.gaps select { margin-inline: 2px; }
+
+.feedback {
+  border-left: 4px solid var(--ok);
+  background: var(--ok-soft);
+  border-radius: 6px;
+  padding: 12px 14px;
+}
+.feedback.ko { border-left-color: var(--ko); background: var(--ko-soft); }
+.feedback strong { display: block; margin-bottom: 2px; }
+.feedback.ok strong { color: var(--ok); }
+.feedback.ko strong { color: var(--ko); }
+.feedback p { margin: 0; }
+
+/* résultat */
+.score { font-size: 2.6rem; font-weight: bold; color: var(--heading); font-variant-numeric: tabular-nums; line-height: 1; }
+.misses { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+
+.site-foot { margin-top: 28px; font-size: .8rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 12px; }
+
+@media (prefers-reduced-motion: reduce) { .progress > div { transition: none; } }
+@media (max-width: 480px) {
+  .site-head h1 { font-size: 1.55rem; }
+  .stage-body { padding: 18px 14px 16px; }
+  .vf { grid-template-columns: 1fr; }
+}
+
+/* ---------- tableau de bord ---------- */
+.dash, .plan {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+  padding: 16px; display: grid; gap: 14px; margin-bottom: 14px;
+}
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.stats.small { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.stat { background: var(--soft); border-radius: 8px; padding: 10px 8px; text-align: center; display: grid; gap: 2px; }
+.stat .v { font-size: 1.35rem; font-weight: bold; color: var(--heading); font-variant-numeric: tabular-nums; line-height: 1.1; }
+.stat .l { font-size: .75rem; color: var(--muted); line-height: 1.25; }
+@media (max-width: 480px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.badge { display: flex; gap: 12px; align-items: flex-start; border: 1.5px dashed var(--line); border-radius: 10px; padding: 12px 14px; }
+.badge.won { border: 2px solid var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--surface)); }
+.badge .medal { font-size: 1.8rem; line-height: 1; color: var(--muted); }
+.badge.won .medal { color: var(--accent); }
+.badge strong { color: var(--heading); }
+.badge p { margin: 2px 0 0; font-size: .9rem; color: var(--muted); }
+.jour { display: grid; gap: 6px; }
+.jour .btn { justify-self: start; font-size: 1.02rem; padding: 12px 22px; }
+.jour p { margin: 0; font-size: .88rem; color: var(--muted); }
+.plan h2 { margin: 0; font-size: 1.1rem; color: var(--heading); }
+.datefield { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.datefield label { font-weight: bold; font-size: .92rem; }
+input[type="date"] {
+  font: inherit; font-size: .95rem; padding: 6px 8px; border-radius: 6px;
+  border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
+}
+.muted { margin: 0; color: var(--muted); font-size: .9rem; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.steps li { display: flex; gap: 10px; align-items: baseline; padding: 6px 8px; border-radius: 6px; font-size: .94rem; }
+.steps li.here { background: var(--soft); }
+.steps .j { flex: 0 0 auto; font-weight: bold; color: var(--accent); min-width: 2.6em; font-variant-numeric: tabular-nums; }
+.steps .now { color: var(--heading); }
+.tilehead { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.stars { letter-spacing: 1px; font-size: 1.05rem; color: var(--muted); white-space: nowrap; }
+.stars .on { color: var(--accent); }
+.tile.final { border-color: var(--accent); }
+.tile.bonus { border-style: dashed; }
+.tile.cas { border-color: var(--primary); border-width: 2px; }
+.chip.warn { background: transparent; border: 1px solid var(--line); color: var(--muted); }
+.resetzone { margin-top: 18px; text-align: right; }
+.linkbtn.danger { color: var(--muted); font-size: .85rem; }
+
+/* ---------- série ---------- */
+.qhead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+.pills { display: flex; gap: 6px; }
+.pill { font-size: .8rem; font-weight: bold; padding: 3px 10px; border-radius: 999px; background: var(--soft); color: var(--heading); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pill.hot { background: var(--accent); color: #fff; }
+.from { font-size: .85rem; color: var(--muted); margin-top: -8px; }
+.parts { display: grid; gap: 14px; }
+.hint { margin: 0 0 8px; font-size: .9rem; color: var(--muted); }
+.gain { display: inline-block; font-weight: bold; color: var(--accent); margin-bottom: 4px; }
+.mnote { font-size: .85rem; color: var(--muted); margin-top: 6px !important; }
+.sol { margin: 4px 0 8px; padding-left: 22px; }
+textarea {
+  font: inherit; width: 100%; padding: 10px 12px; border-radius: 8px; resize: vertical;
+  border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
+}
+textarea:read-only { background: var(--soft); }
+.model { border-left: 4px solid var(--primary); background: var(--soft); border-radius: 6px; padding: 12px 14px; }
+.model strong { color: var(--heading); }
+.model p { margin: 4px 0 0; }
+.model .crit-t { font-weight: bold; margin-top: 10px; }
+.crit { margin: 4px 0 0; padding-left: 20px; }
+.model.done { margin-bottom: 12px; }
+.selfq { flex: 1 1 100%; font-weight: bold; }
+.starline { display: flex; gap: 10px; align-items: center; }
+.starline .stars { font-size: 1.5rem; }
+
+/* ---------- organigramme ---------- */
+.orga { overflow-x: auto; margin: 0; border: 1px solid var(--line); border-radius: 10px; padding: 12px 8px 10px; background: var(--surface); }
+.orga figcaption { font-size: .82rem; color: var(--muted); text-align: center; margin-bottom: 10px; }
+.o-box {
+  border: 1.5px solid var(--primary); border-radius: 6px; background: var(--surface);
+  padding: 5px 4px; text-align: center; display: grid; gap: 1px; position: relative;
+  font-size: .78rem; line-height: 1.2;
+}
+.o-f { font-weight: bold; color: var(--heading); }
+.o-n { color: var(--ink); }
+.o-dir { background: var(--primary); }
+.o-dir .o-f, .o-dir .o-n { color: var(--primary-ink); }
+.o-head { background: var(--soft); }
+.o-top { display: flex; justify-content: center; }
+.o-top .o-box { min-width: 110px; }
+.o-mid { position: relative; height: 62px; }
+.o-mid::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; border-left: 2px solid var(--primary); }
+.o-staff { position: absolute; left: calc(50% + 18px); top: 8px; width: min(46%, 190px); }
+.o-staff::before { content: ""; position: absolute; right: 100%; top: 50%; width: 18px; border-top: 2px dashed var(--primary); }
+.o-conseil { border-style: dashed; }
+.o-depts { display: grid; gap: 6px; position: relative; padding-top: 14px; }
+.o-bar { position: absolute; top: 0; border-top: 2px solid var(--primary); }
+.o-col { display: grid; gap: 12px; align-content: start; position: relative; }
+.o-col::before { content: ""; position: absolute; left: 50%; top: -14px; height: 14px; border-left: 2px solid var(--primary); }
+.o-sub::before { content: ""; position: absolute; left: 50%; top: -14px; height: 12px; border-left: 2px solid var(--primary); }
+.o-legend { margin: 10px 0 0; font-size: .78rem; color: var(--muted); text-align: center; }
+@media (max-width: 480px) {
+  .orga { padding: 10px 4px 8px; }
+  .o-box { font-size: .7rem; padding: 4px 2px; }
+  .o-depts { gap: 4px; }
+}
+
+/* ---------- courbe ---------- */
+svg.courbe { width: 100%; height: auto; display: block; }
+.c-line { fill: none; stroke: var(--accent); stroke-width: 3; }
+.c-axis { stroke: var(--line); stroke-width: 1.5; }
+.c-dot { fill: var(--primary); }
+.c-dot.low { fill: var(--accent); }
+.c-lbl { fill: var(--heading); font: bold 15px Arial, sans-serif; }
+.c-small { fill: var(--muted); font: 13px Arial, sans-serif; }
+
+
+/* vision phase 3 AFP : accueil allégé */
+.demarrer { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 6px 0 16px; }
+.demarrer p { flex-basis: 100%; margin: 0; font-size: .9rem; color: var(--muted); }
+details.replie { border: 1px solid var(--line); border-radius: 10px; padding: 0 14px; margin: 0 0 16px; background: var(--surface); }
+details.replie > summary { min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; font-weight: 700; color: var(--heading); list-style: none; }
+details.replie > summary::-webkit-details-marker { display: none; }
+details.replie > summary::after { content: "Afficher"; flex: none; font-weight: 400; font-size: .85rem; color: var(--muted); text-decoration: underline; }
+details.replie[open] > summary::after { content: "Masquer"; }
+details.replie > summary:focus-visible { outline: 3px solid var(--heading); outline-offset: 2px; border-radius: 6px; }
+details.replie[open] { padding-bottom: 14px; }
+.exos-t { scroll-margin-top: 12px; margin: 8px 0 12px; }
+.maitrise { color: var(--muted); font-size: .9rem; margin: 8px 0 0; }
+</style>
+<div class="wrap">
+  <header class="site-head">
+    <div class="kicker">ECCG Aimée-Stitelmann · Employé·e de commerce AFP, 1re année · DCO A</div>
+    <h1>Gérer les changements</h1>
+    <p class="sub">Révision du chapitre 10, cours 1 à 3 et études de cas (A1)</p>
+    <div class="rule"></div>
+  </header>
+  <main id="app"></main>
+  <footer class="site-foot">Révisions Gérer les changements · Autocorrection, les résultats restent sur cet appareil et ne sont transmis que par le bouton « Envoyer mon résultat »</footer>
+</div>
+<script>
+const ORGAS = {};
+const POMOC = ["Produit", "Outil", "Métier", "Organisation", "Culture"];
+const ACTEURS = ["Clients", "Concurrents", "Fournisseurs", "Fournisseurs de capitaux", "Syndicats et patronat"];
+const PESTEL = ["Politique", "Économique", "Socio-culturel", "Technologique", "Écologique", "Légal"];
+const PHASES = ["Déni", "Colère", "Marchandage", "Découragement", "Acceptation"];
+const RESIST = ["Refuser de s’investir", "Exagérer les risques", "Être indisponible", "Critiquer les responsables", "Cacher des informations", "Faire passer d’autres tâches avant"];
+
+const THEMES = [
+  // ------------------------------------------------------------------ Thème 1
+  {
+    id: "types",
+    label: "Thème 1",
+    titre: "Les types de changements",
+    resume: "Changement interne ou externe, le modèle POMOC",
+    rappel: [
+      {
+        titre: "Qu’est-ce qu’un changement ?",
+        items: [
+          ["Définition", "Le passage d’une situation à une autre. Dans une entreprise, il modifie la manière de travailler, les outils, l’organisation ou l’environnement de l’entreprise."],
+          ["Dans la société", "La société évolue sans cesse. Hier, on payait en espèces. Aujourd’hui, on paie avec une carte sans contact ou avec son téléphone."],
+          ["Au travail", "Un nouveau logiciel, l’arrivée ou le départ d’un collègue, un nouvel horaire, un concurrent qui s’installe, le télétravail."],
+        ],
+      },
+      {
+        titre: "Interne ou externe ?",
+        items: [
+          ["Changement interne", "Il découle d’une décision ou d’une action de l’entreprise elle-même. Par exemple la mise en place du télétravail ou un nouveau responsable d’équipe."],
+          ["Changement externe", "Il vient de l’environnement de l’entreprise et s’impose à elle. Par exemple une crise économique, une nouvelle technologie ou une nouvelle loi."],
+          ["Pourquoi classer ?", "Pour ne pas oublier un changement important, pour mieux évaluer ses causes et ses impacts, et pour choisir les bonnes mesures."],
+        ],
+      },
+      {
+        titre: "Le modèle POMOC",
+        items: [
+          ["Produit", "Quels nouveaux produits ou services apparaissent ? Lesquels doivent évoluer ? Exemple, une nouvelle gamme ou le retrait d’un produit."],
+          ["Outil", "Quels outils faut-il ? Exemple, un nouveau logiciel, une nouvelle machine, un déménagement."],
+          ["Métier", "Quelles nouvelles compétences faut-il acquérir ? Exemple, une formation à un nouvel outil."],
+          ["Organisation", "Quels structures, processus et ressources évoluent ? Exemple, un nouvel organigramme, un nouveau processus."],
+          ["Culture", "Quelles valeurs, quels comportements et quelles priorités changent ? Exemple, un engagement pour le développement durable."],
+        ],
+      },
+      {
+        titre: "À retenir",
+        items: [
+          ["Plusieurs types à la fois", "Un même changement peut toucher plusieurs types. Le télétravail touche les outils, le métier, l’organisation et la culture."],
+          ["Externe, puis interne", "Un changement externe entraîne souvent un changement interne. Les clients veulent être livrés, l’entreprise crée un service de livraison."],
+        ],
+      },
+    ],
+    exercices: [
+      {
+        type: "qcm", src: "dossier",
+        q: "Qu’est-ce qu’un changement ?",
+        options: ["Le passage d’une situation à une autre", "Une décision prise par la direction", "Un problème qui touche l’entreprise", "Une nouvelle loi"],
+        answer: 0,
+        expl: "Un changement est le passage d’une situation à une autre. Une décision de la direction ou une nouvelle loi sont des exemples de changements, pas la définition.",
+      },
+      {
+        type: "classer", src: "dossier",
+        q: "Changement interne ou externe ?",
+        categories: ["Interne", "Externe"],
+        items: [
+          ["La direction décide d’ouvrir le magasin le dimanche.", 0],
+          ["L’entreprise achète un nouveau logiciel de facturation.", 0],
+          ["Une nouvelle responsable d’équipe est nommée.", 0],
+          ["Un concurrent s’installe dans la même rue.", 1],
+          ["Le prix de l’électricité augmente fortement.", 1],
+          ["Le canton impose de nouvelles règles d’hygiène.", 1],
+        ],
+        expl: "Un changement est interne quand il vient d’une décision de l’entreprise. Il est externe quand il vient de son environnement et s’impose à elle.",
+      },
+      {
+        type: "classer", src: "dossier",
+        q: "Chez Léman Voyages, classez chaque changement interne avec le modèle POMOC.",
+        categories: POMOC,
+        items: [
+          ["L’agence lance une offre de voyages en train.", 0],
+          ["L’agence installe un nouveau logiciel de réservation.", 1],
+          ["Les conseillers suivent une formation pour répondre au chat.", 2],
+          ["Le guichet ferme le lundi, les clients sont reçus en visioconférence.", 3],
+          ["La directrice encourage chacun à proposer ses idées.", 4],
+        ],
+        expl: "Nouvelle offre, Produit. Nouveau logiciel, Outil. Nouvelles compétences, Métier. Nouvelle répartition du travail, Organisation. Nouveaux comportements attendus, Culture.",
+      },
+      {
+        type: "qcm", src: "dossier",
+        q: "Quel type POMOC répond à la question « Quelles nouvelles compétences faut-il acquérir ? »",
+        options: ["Métier", "Outil", "Organisation", "Culture"],
+        answer: 0,
+        expl: "Le type Métier concerne les compétences. Le type Outil concerne le matériel et les logiciels, pas ce que les personnes doivent apprendre.",
+      },
+      {
+        type: "qcm", src: "dossier",
+        q: "La direction veut que les erreurs soient discutées ouvertement, sans chercher de coupable. Quel type POMOC ?",
+        options: ["Culture", "Organisation", "Métier", "Produit"],
+        answer: 0,
+        expl: "On change les comportements et les valeurs attendus, c’est la Culture. L’Organisation concerne les structures et les processus, comme un organigramme.",
+      },
+      {
+        type: "vf", src: "dossier",
+        q: "Un changement externe peut entraîner un changement interne.",
+        answer: true,
+        expl: "Vrai. Les clients demandent à être livrés (externe), l’entreprise crée un service de livraison (interne).",
+      },
+      {
+        type: "vf", src: "dossier",
+        q: "Un changement touche toujours un seul type du modèle POMOC.",
+        answer: false,
+        expl: "Faux. Le télétravail touche à la fois les outils, le métier, l’organisation et la culture.",
+      },
+      {
+        type: "situation", src: "dossier",
+        q: "Léman Voyages SA, agence de voyages à Genève.",
+        scenario: "De plus en plus de clients réservent eux-mêmes leurs vols sur internet. Pour rester présente en ligne, l’agence installe un chat sur son site.",
+        parts: [
+          { q: "Les clients réservent eux-mêmes sur internet. Ce changement est…", options: ["Interne", "Externe"], answer: 1 },
+          { q: "L’agence installe un chat sur son site. Ce changement est…", options: ["Interne", "Externe"], answer: 0 },
+          { q: "Quel type POMOC pour le chat ?", options: ["Outil", "Produit", "Culture"], answer: 0 },
+        ],
+        expl: "Le comportement des clients vient de l’environnement, il est externe. L’agence décide d’installer le chat, c’est un changement interne de type Outil.",
+      },
+      {
+        type: "qcm", src: "dossier",
+        q: "Votre entreprise passe au télétravail un jour par semaine. Quel type POMOC n’est pas concerné ?",
+        options: ["Produit", "Outil", "Organisation", "Métier"],
+        answer: 0,
+        expl: "Les produits et services vendus restent les mêmes. Il faut en revanche un ordinateur portable (Outil), de l’autonomie (Métier) et un planning (Organisation).",
+      },
+      {
+        type: "trous", src: "dossier",
+        q: "Complétez le texte.",
+        texte: "Un changement {} découle d’une décision de l’entreprise. Un changement {} vient de son environnement. Le modèle {} classe les changements internes en cinq types.",
+        answers: ["interne", "externe", "POMOC"],
+        bank: ["PESTEL", "SMART", "stratégique"],
+        expl: "Interne, décision de l’entreprise. Externe, environnement. POMOC classe les changements internes. PESTEL sert au macro-environnement.",
+      },
+      {
+        type: "libre", src: "dossier",
+        q: "Décrivez un changement vécu dans votre entreprise formatrice. Est-il interne ou externe ? S’il est interne, donnez son type POMOC et justifiez.",
+        modele: "Par exemple, mon entreprise a remplacé ses classeurs par un logiciel de gestion des documents. C’est un changement interne, car la direction l’a décidé. Type Outil, car c’est un nouveau logiciel.",
+        criteres: ["Un changement concret", "Interne ou externe juste", "Type POMOC justifié par sa question clé"],
+        expl: "Pour justifier, reprenez la question clé du type choisi, par exemple « Quels outils faut-il ? » pour le type Outil.",
+      },
+    ],
+  },
+
+  // ------------------------------------------------------------------ Thème 2
+  {
+    id: "externes",
+    label: "Thème 2",
+    titre: "Les changements externes",
+    resume: "Micro et macro-environnement, PESTEL, causes et impacts",
+    rappel: [
+      {
+        titre: "Micro et macro-environnement",
+        items: [
+          ["Micro-environnement", "Les acteurs qui influencent l’entreprise et que l’entreprise peut elle-même influencer."],
+          ["Macro-environnement", "Les éléments externes qui influencent l’entreprise, mais sur lesquels elle n’a pas de pouvoir."],
+          ["Exemple", "Si un concurrent baisse ses prix, l’entreprise peut réagir. Une PME de 150 employés ne peut pas influencer la conjoncture mondiale."],
+        ],
+      },
+      {
+        titre: "Les cinq acteurs du micro-environnement",
+        items: [
+          ["Clients ou bénéficiaires", "Les clients exigent des délais de livraison plus courts. Dans un hôpital ou une école, on parle de bénéficiaires."],
+          ["Concurrents", "Un concurrent ouvre un magasin à proximité."],
+          ["Fournisseurs", "Un fournisseur augmente ses prix de 10 %."],
+          ["Fournisseurs de capitaux", "La banque refuse un nouveau crédit, les propriétaires demandent plus de dividendes."],
+          ["Syndicats et patronat", "Un syndicat négocie avec l’employeur."],
+        ],
+      },
+      {
+        titre: "Le macro-environnement, PESTEL",
+        items: [
+          ["P, Politique", "Les décisions politiques. Les autorités augmentent les subventions pour les véhicules électriques."],
+          ["E, Économique", "Les évolutions économiques. Le franc suisse se renforce par rapport à l’euro."],
+          ["S, Socio-culturel", "Les tendances de la société et de la population. Le nombre de retraités augmente."],
+          ["T, Technologique", "Les nouvelles technologies. De nombreuses tâches administratives sont automatisées."],
+          ["E, Écologique", "La pollution, le recyclage, le climat. Les voyageurs préfèrent le train à l’avion."],
+          ["L, Légal", "Les lois et les règlements. Une loi oblige à mieux protéger les données des clients."],
+        ],
+      },
+      {
+        titre: "Causes, impacts et trois principes",
+        items: [
+          ["Causes", "D’où vient le changement ? Quels facteurs l’ont entraîné ? Pourquoi a-t-il été introduit ?"],
+          ["Impacts", "Impact positif, une opportunité. Impact négatif, un risque ou une menace."],
+          ["Principe 1", "Les changements sont interdépendants, un changement en entraîne un autre."],
+          ["Principe 2", "Un même changement peut être positif pour les uns et négatif pour les autres."],
+          ["Principe 3", "Un changement a souvent plusieurs causes et plusieurs conséquences."],
+        ],
+      },
+    ],
+    exercices: [
+      {
+        type: "qcm", src: "dossier",
+        q: "Qu’est-ce qui caractérise les acteurs du micro-environnement ?",
+        options: [
+          "L’entreprise peut les influencer, et ils l’influencent",
+          "L’entreprise n’a aucun pouvoir sur eux",
+          "Ils font partie de l’entreprise",
+          "Ce sont uniquement les clients",
+        ],
+        answer: 0,
+        expl: "Le micro-environnement regroupe des acteurs que l’entreprise peut influencer. Le macro-environnement, lui, échappe à son pouvoir.",
+      },
+      {
+        type: "assoc", src: "dossier",
+        q: "Quel acteur du micro-environnement est à l’origine de chaque changement ?",
+        choices: ACTEURS,
+        pairs: [
+          ["La banque refuse d’accorder un crédit.", "Fournisseurs de capitaux"],
+          ["Un grossiste double ses délais de livraison.", "Fournisseurs"],
+          ["Une entreprise voisine baisse ses prix de 20 %.", "Concurrents"],
+          ["Les clients veulent être livrés le jour même.", "Clients"],
+          ["Un syndicat demande une hausse des salaires.", "Syndicats et patronat"],
+        ],
+        expl: "La banque fournit de l’argent, le grossiste fournit des marchandises, l’entreprise voisine est une concurrente, et les attentes viennent des clients ou du syndicat.",
+      },
+      {
+        type: "assoc", src: "dossier",
+        q: "Quel facteur PESTEL est concerné ?",
+        choices: PESTEL,
+        pairs: [
+          ["Le chômage augmente et les ménages dépensent moins.", "Économique"],
+          ["Un règlement interdit la publicité pour l’alcool lors d’un festival.", "Légal"],
+          ["De plus en plus de jeunes achètent en ligne.", "Socio-culturel"],
+          ["Le paiement par smartphone se généralise.", "Technologique"],
+          ["Les canicules obligent un restaurant à revoir sa terrasse.", "Écologique"],
+          ["Le Grand Conseil débat d’une aide aux commerces du centre-ville.", "Politique"],
+        ],
+        expl: "Économie et dépenses, Économique. Règlement, Légal. Habitudes de la population, Socio-culturel. Nouvelle technologie, Technologique. Climat, Écologique. Débat des autorités, Politique.",
+      },
+      {
+        type: "vf", src: "dossier",
+        q: "Une PME de 150 employés peut influencer la conjoncture économique mondiale.",
+        answer: false,
+        expl: "Faux. La conjoncture fait partie du macro-environnement. Seuls de très grands acteurs, comme une multinationale, peuvent parfois peser sur certains éléments.",
+      },
+      {
+        type: "vf", src: "dossier",
+        q: "Un impact négatif est un risque ou une menace pour l’entreprise.",
+        answer: true,
+        expl: "Vrai. Un impact négatif peut faire baisser la performance, voire mettre en danger l’entreprise. Un impact positif est une opportunité.",
+      },
+      {
+        type: "situation", src: "dossier",
+        q: "La boulangerie Pain d’Or et la nouvelle règle du canton.",
+        scenario: "Le canton interdit les livraisons en camion à moteur thermique au centre-ville. Pain d’Or achète un vélo-cargo électrique. Ses livreurs suivent une formation pour le conduire.",
+        parts: [
+          { q: "L’interdiction du canton relève de quel facteur PESTEL ?", options: ["Légal", "Technologique", "Socio-culturel"], answer: 0 },
+          { q: "L’achat du vélo-cargo est un changement interne de type…", options: ["Outil", "Métier", "Produit"], answer: 0 },
+          { q: "La formation des livreurs est de type…", options: ["Métier", "Outil", "Culture"], answer: 0 },
+        ],
+        expl: "Une interdiction est une règle, donc Légal. Le vélo-cargo est un nouvel outil. La formation développe une compétence, c’est le Métier. Chaque changement en entraîne un autre, ils sont interdépendants.",
+      },
+      {
+        type: "classer", src: "dossier",
+        q: "Une entreprise de logistique installe des robots qui trient les colis. Impact plutôt positif ou plutôt négatif ?",
+        categories: ["Positif", "Négatif"],
+        items: [
+          ["Pour l’entreprise, le tri devient plus rapide et plus fiable.", 0],
+          ["Pour les employés du tri, leur poste est menacé.", 1],
+          ["Pour les clients, les colis arrivent plus vite.", 0],
+          ["Pour les techniciens de maintenance, le travail augmente.", 0],
+        ],
+        expl: "Le même changement est positif pour l’entreprise, les clients et les techniciens, mais négatif pour les employés du tri, sauf s’ils sont formés à un nouveau travail.",
+      },
+      {
+        type: "qcm", src: "dossier",
+        q: "Pendant le Covid, les restaurants ont dû fermer alors que la livraison à domicile a connu une forte croissance. Quel principe cela illustre-t-il ?",
+        options: [
+          "Un même changement peut être positif pour les uns et négatif pour les autres",
+          "Un changement n’a qu’une seule cause",
+          "Les changements internes sont plus importants que les changements externes",
+          "Le macro-environnement peut être influencé par l’entreprise",
+        ],
+        answer: 0,
+        expl: "La même crise a été une menace pour les restaurants et une opportunité pour les services de livraison.",
+      },
+      {
+        type: "situation", src: "dossier",
+        q: "Léman Voyages lance une offre de voyages en train. Pourquoi ?",
+        scenario: "Le prix du kérosène augmente et les billets d’avion deviennent plus chers. Les clients veulent aussi réduire leur impact sur le climat.",
+        parts: [
+          { q: "La hausse du prix du kérosène relève du facteur…", options: ["Économique", "Écologique", "Politique"], answer: 0 },
+          { q: "Les clients veulent réduire leur impact sur le climat. Facteur ?", options: ["Écologique", "Technologique", "Légal"], answer: 0 },
+          { q: "Quel principe montre le lien entre ces changements et la nouvelle offre ?", options: ["Les changements sont interdépendants", "Un changement n’a qu’une conséquence", "Un changement est toujours négatif"], answer: 0 },
+        ],
+        expl: "Deux changements externes, l’un économique et l’autre écologique, entraînent un changement interne de type Produit. Les changements sont interdépendants.",
+      },
+      {
+        type: "libre", src: "dossier",
+        q: "Le prix du carburant augmente fortement. Indiquez le facteur PESTEL, puis un impact négatif pour une entreprise de transport et une mesure qu’elle pourrait prendre.",
+        modele: "Facteur économique. Impact négatif, les coûts augmentent et la marge baisse. Mesure, optimiser les tournées ou passer progressivement à des véhicules électriques.",
+        criteres: ["Facteur économique", "Un impact négatif réaliste", "Une mesure en lien avec l’impact"],
+        expl: "D’autres mesures sont justes, par exemple augmenter légèrement les prix ou former les chauffeurs à une conduite plus économe.",
+      },
+    ],
+  },
+
+  // ------------------------------------------------------------------ Thème 3
+  {
+    id: "organisations",
+    label: "Thème 3",
+    titre: "La réponse des organisations",
+    resume: "Stratégie, mission, vision, objectifs SMART",
+    rappel: [
+      {
+        titre: "La stratégie",
+        items: [
+          ["Stratégie", "L’orientation à long terme de l’organisation. Des décisions qui ont des effets sur plusieurs années, par exemple s’installer à l’étranger, lancer une gamme ou fusionner."],
+          ["Opérationnel", "Les tâches quotidiennes, comme relever le courrier, répondre au téléphone ou transmettre un dossier."],
+        ],
+      },
+      {
+        titre: "Mission, vision et objectifs",
+        items: [
+          ["Mission", "La raison d’être et les activités principales. Pourquoi existe-t-on ? Quel est notre métier ?"],
+          ["Vision", "Le futur que l’organisation veut créer. Que sera-t-elle dans vingt ou trente ans ?"],
+          ["Objectifs", "Les moyens et les résultats concrets pour réaliser la mission et la vision."],
+          ["Exemple, LémanVélo SA", "Mission, « Nous vendons et entretenons des vélos à Genève. » Vision, « Devenir la référence du vélo dans le canton. » Objectif, « Vendre 15 % de vélos électriques en plus d’ici fin 2027. »"],
+        ],
+      },
+      {
+        titre: "Les objectifs SMART",
+        items: [
+          ["S, Spécifique", "Précis et clair pour tout le monde. Que veut-on obtenir exactement ?"],
+          ["M, Mesurable", "On peut vérifier avec un chiffre s’il est atteint."],
+          ["A, Atteignable", "Ambitieux, mais possible avec les efforts prévus."],
+          ["R, Réaliste", "L’organisation a les moyens nécessaires, personnel, budget, temps."],
+          ["T, Temporel", "Il a une échéance précise. Pour quand ?"],
+          ["Exemple", "« Améliorer les ventes » n’est pas SMART. « Augmenter de 10 % les ventes de vélos électriques en 2027 » est SMART."],
+        ],
+      },
+    ],
+    exercices: [
+      {
+        type: "classer", src: "dossier",
+        q: "Décision stratégique ou activité opérationnelle ?",
+        categories: ["Stratégique", "Opérationnel"],
+        items: [
+          ["Ouvrir une succursale à Zurich d’ici trois ans.", 0],
+          ["Lancer une gamme de produits bio.", 0],
+          ["Ne plus vendre qu’en ligne.", 0],
+          ["Classer les factures du jour.", 1],
+          ["Répondre au téléphone.", 1],
+          ["Envoyer les rappels de paiement de la semaine.", 1],
+        ],
+        expl: "Une décision stratégique engage l’entreprise sur plusieurs années. Une activité opérationnelle fait partie du travail de tous les jours.",
+      },
+      {
+        type: "qcm", src: "dossier",
+        q: "Qu’est-ce que la mission d’une organisation ?",
+        options: ["Sa raison d’être et ses activités principales", "Le futur qu’elle veut créer dans vingt ans", "Un résultat chiffré à atteindre", "Les tâches de la journée"],
+        answer: 0,
+        expl: "La mission répond à « Pourquoi existe-t-on ? ». Le futur souhaité, c’est la vision. Un résultat chiffré, c’est un objectif.",
+      },
+      {
+        type: "situation", src: "dossier",
+        q: "La Fiduciaire Arve SA, à Carouge, publie trois phrases sur son site.",
+        scenario: "A. « Nous tenons la comptabilité et préparons les déclarations d’impôts des PME genevoises. » B. « Nous voulons devenir la fiduciaire la plus moderne de Suisse romande. » C. « D’ici le 30 juin 2027, 100 % de nos dossiers clients seront numériques. »",
+        parts: [
+          { q: "La phrase A décrit…", options: ["La mission", "La vision", "Un objectif"], answer: 0 },
+          { q: "La phrase B décrit…", options: ["La mission", "La vision", "Un objectif"], answer: 1 },
+          { q: "La phrase C décrit…", options: ["La mission", "La vision", "Un objectif"], answer: 2 },
+        ],
+        expl: "A dit ce que fait la fiduciaire aujourd’hui, c’est sa mission. B décrit ce qu’elle veut devenir, c’est sa vision. C fixe un résultat chiffré avec une date, c’est un objectif.",
+      },
+      {
+        type: "classer", src: "dossier",
+        q: "La Boulangerie du Rhône. Mission, vision ou objectif ?",
+        categories: ["Mission", "Vision", "Objectif"],
+        items: [
+          ["« Nous fabriquons du pain artisanal pour les habitants du quartier. »", 0],
+          ["« Dans quinze ans, être la boulangerie préférée des Genevois. »", 1],
+          ["« Ouvrir une deuxième boutique d’ici septembre 2027. »", 2],
+        ],
+        expl: "Ce qu’on fait, la mission. Ce qu’on rêve de devenir, la vision. Un résultat concret avec une échéance, un objectif.",
+      },
+      {
+        type: "qcm", src: "dossier",
+        q: "« Augmenter les ventes de 10 %. » Quel critère SMART manque ?",
+        options: ["Temporel", "Mesurable", "Spécifique", "Aucun, il est SMART"],
+        answer: 0,
+        expl: "Le chiffre de 10 % le rend mesurable, mais il n’y a pas d’échéance. Il manque le critère temporel.",
+      },
+      {
+        type: "qcm", src: "dossier",
+        q: "Que signifie le R de SMART ?",
+        options: ["Réaliste, l’organisation a les moyens nécessaires", "Rapide, l’objectif est atteint vite", "Rentable, l’objectif rapporte de l’argent", "Responsable, une personne en est chargée"],
+        answer: 0,
+        expl: "R signifie Réaliste. L’organisation dispose du personnel, du budget et du temps nécessaires.",
+      },
+      {
+        type: "qcm", src: "dossier",
+        q: "Lequel de ces objectifs est SMART ?",
+        options: [
+          "« Gagner 50 nouveaux clients réguliers d’ici le 30 juin 2027. »",
+          "« Avoir plus de clients. »",
+          "« Devenir le meilleur magasin du canton. »",
+          "« Former nos 40 employés en une journée, sans budget. »",
+        ],
+        answer: 0,
+        expl: "Il est précis, chiffré, possible et daté. « Avoir plus de clients » n’est ni chiffré ni daté, et la formation en une journée sans budget n’est ni atteignable ni réaliste.",
+      },
+      {
+        type: "vf", src: "dossier",
+        q: "« Former les 40 employés à un nouveau logiciel en une semaine, sans budget de formation » est un objectif atteignable et réaliste.",
+        answer: false,
+        expl: "Faux. Le délai est trop court et il n’y a pas de moyens. Il manque les critères atteignable et réaliste.",
+      },
+      {
+        type: "vf", src: "dossier",
+        q: "La vision décrit le futur que l’organisation veut créer.",
+        answer: true,
+        expl: "Vrai. La vision répond à « Que sera l’organisation dans vingt ou trente ans ? ».",
+      },
+      {
+        type: "libre", src: "dossier",
+        q: "« Notre magasin veut vendre plus. » Réécrivez cet objectif pour qu’il soit SMART.",
+        modele: "Par exemple, « Augmenter de 10 % le chiffre d’affaires du magasin d’ici le 31 décembre 2027. »",
+        criteres: ["Un résultat précis", "Un chiffre", "Une échéance", "Un objectif possible"],
+        expl: "Vérifiez chaque lettre. Votre objectif dit-il quoi, combien et pour quand ? Est-il possible avec les moyens du magasin ?",
+      },
+    ],
+  },
+
+  // ------------------------------------------------------------------ Thème 4
+  {
+    id: "individus",
+    label: "Thème 4",
+    titre: "La réponse des individus",
+    resume: "Résistances, courbe du changement, attitude favorable",
+    rappel: [
+      {
+        titre: "Les formes de résistance",
+        items: [
+          ["Au début", "Les personnes voient souvent le changement de manière négative. Elles résistent."],
+          ["1", "Accepter qu’il faut changer, mais refuser de s’investir."],
+          ["2", "Exagérer les risques et les menaces, sans parler des opportunités."],
+          ["3", "Se montrer indisponible pour contribuer au changement."],
+          ["4", "Critiquer les personnes chargées du changement."],
+          ["5", "Cacher des informations utiles."],
+          ["6", "Faire passer d’autres tâches avant, contrairement aux consignes."],
+        ],
+      },
+      {
+        titre: "Pourquoi résiste-t-on ?",
+        items: [
+          ["Peur de l’inconnu", "On ne sait pas ce qui va se passer."],
+          ["Perte des habitudes", "Il faut réapprendre sa façon de travailler."],
+          ["Manque d’information", "On ne comprend pas pourquoi le changement est nécessaire."],
+          ["Peur de perdre", "Son poste, un avantage ou une certaine liberté."],
+          ["Manque de confiance", "Le sentiment de ne pas avoir les compétences."],
+        ],
+      },
+      {
+        titre: "La courbe du changement",
+        figure: "courbe",
+        items: [
+          ["1. Déni", "La personne refuse de croire au changement."],
+          ["2. Colère", "Elle exprime son mécontentement et cherche un responsable."],
+          ["3. Marchandage", "Elle négocie pour limiter ou retarder le changement."],
+          ["4. Découragement", "Elle se sent dépassée. C’est le point le plus bas."],
+          ["5. Acceptation", "Elle admet le changement et y trouve des avantages."],
+          ["Engagement", "On ajoute parfois cette phase, quand la personne aide ses collègues à adopter le changement."],
+        ],
+      },
+      {
+        titre: "L’attitude à adopter",
+        items: [
+          ["Attitude favorable", "Accueillir le changement favorablement, sans perdre son esprit critique."],
+          ["Question 1", "De quel type de changement s’agit-il ? Quelles en sont les causes ?"],
+          ["Question 2", "Quel est son impact sur mon activité ? Quels risques et quelles opportunités ?"],
+          ["Question 3", "Quelles ressources et compétences dois-je développer ?"],
+          ["Question 4", "Comment les développer ? À qui m’adresser ? Quelles formations suivre ?"],
+          ["Question 5", "Quelles améliorations puis-je proposer ?"],
+        ],
+      },
+    ],
+    exercices: [
+      {
+        type: "assoc", src: "dossier",
+        q: "Quelle forme de résistance reconnaissez-vous ?",
+        choices: RESIST,
+        pairs: [
+          ["« Oui, il faut un nouveau logiciel, mais je ne participerai pas aux tests. »", "Refuser de s’investir"],
+          ["« Ce nouveau système va faire fuir tous nos clients. »", "Exagérer les risques"],
+          ["« Je n’ai pas le temps cette semaine pour la séance d’information. »", "Être indisponible"],
+          ["« Le chef de projet ne connaît rien à notre métier. »", "Critiquer les responsables"],
+          ["Un employé a trouvé une astuce utile, mais il la garde pour lui.", "Cacher des informations"],
+          ["« Je finis d’abord mes anciens dossiers, on verra après. »", "Faire passer d’autres tâches avant"],
+        ],
+        expl: "Chaque témoignage correspond à une des six formes de résistance du cours.",
+      },
+      {
+        type: "qcm", src: "dossier",
+        q: "« Je ne comprends pas pourquoi on change, tout marchait très bien. » Quelle est la cause de cette résistance ?",
+        options: ["Le manque d’information", "La peur de perdre son poste", "Le manque de compétences", "La peur de l’inconnu"],
+        answer: 0,
+        expl: "La personne ne connaît pas les raisons du changement. L’entreprise peut expliquer pourquoi elle change.",
+      },
+      {
+        type: "qcm", src: "dossier",
+        q: "« J’ai peur de ne jamais savoir utiliser ce nouveau logiciel. » Quelle est la cause de cette résistance ?",
+        options: ["Le sentiment de ne pas avoir les compétences", "Le manque d’information", "La perte des habitudes", "La peur de perdre un avantage"],
+        answer: 0,
+        expl: "La personne doute de ses capacités. Une formation et l’aide d’un collègue peuvent la rassurer.",
+      },
+      {
+        type: "assoc", src: "dossier",
+        q: "Fiduciaire Arve. À quelle phase de la courbe se trouve chaque collaborateur ?",
+        contexte: "La fiduciaire annonce que les classeurs papier vont disparaître. Les factures seront scannées et saisies par un logiciel d’intelligence artificielle.",
+        choices: PHASES,
+        pairs: [
+          ["Mme Duc, « Dans six mois, plus personne ne parlera de ce projet. »", "Déni"],
+          ["M. Keller, « Personne ne nous a demandé notre avis, c’est inadmissible ! »", "Colère"],
+          ["Inès demande si elle peut garder ses classeurs papier pour ses clients habituels.", "Marchandage"],
+          ["M. Pinto, « À mon âge, je n’arriverai jamais à apprendre ce logiciel. »", "Découragement"],
+          ["Mme Amar, « On gagne vraiment du temps, je peux montrer aux autres comment faire. »", "Acceptation"],
+        ],
+        expl: "Refuser d’y croire, le déni. S’énerver, la colère. Négocier une exception, le marchandage. Se sentir dépassé, le découragement. Y trouver des avantages, l’acceptation. Comme Mme Amar propose d’aider ses collègues, on peut aussi parler d’engagement.",
+      },
+      {
+        type: "ordre", src: "dossier",
+        q: "Remettez dans l’ordre les phases de la courbe du changement.",
+        items: PHASES,
+        expl: "Déni, colère, marchandage, découragement, puis acceptation. Le découragement est le point le plus bas, juste avant la remontée.",
+      },
+      {
+        type: "qcm", src: "dossier",
+        q: "Quelle phase est le point le plus bas de la courbe ?",
+        options: ["Le découragement", "La colère", "Le déni", "Le marchandage"],
+        answer: 0,
+        expl: "Au découragement, la personne se sent dépassée et perd sa motivation. Ensuite vient l’acceptation.",
+      },
+      {
+        type: "vf", src: "dossier",
+        q: "Les réactions négatives au début d’un changement sont normales et passagères.",
+        answer: true,
+        expl: "Vrai. C’est ce que montre la courbe du changement. Un bon accompagnement aide à passer plus vite les phases difficiles.",
+      },
+      {
+        type: "qcm", src: "dossier",
+        q: "Pourquoi est-il utile pour un responsable d’équipe de connaître la courbe du changement ?",
+        options: [
+          "Pour adapter son accompagnement à la phase de chaque personne",
+          "Pour sanctionner les personnes en colère",
+          "Pour éviter tout changement dans l’équipe",
+          "Pour savoir qui va quitter l’entreprise",
+        ],
+        answer: 0,
+        expl: "Il sait que ces réactions sont normales. Il peut écouter pendant la colère, encourager et former pendant le découragement.",
+      },
+      {
+        type: "qcm", src: "dossier",
+        q: "Quelle est la meilleure attitude face à un changement ?",
+        options: [
+          "L’accueillir favorablement, sans perdre son esprit critique",
+          "Tout accepter sans poser de questions",
+          "S’y opposer jusqu’au bout",
+          "Attendre que les autres s’adaptent d’abord",
+        ],
+        answer: 0,
+        expl: "Le changement est souvent imposé. Il vaut mieux l’accueillir positivement tout en gardant un regard critique sur ses risques.",
+      },
+      {
+        type: "situation", src: "dossier",
+        q: "Inès prépare son attitude face au nouveau logiciel. À quelle question de l’attitude favorable correspond chaque phrase ?",
+        scenario: "Inès, apprentie de 2e année à la Fiduciaire Arve, répond aux cinq questions.",
+        parts: [
+          { q: "« Je contrôlerai les saisies au lieu de les taper. »", options: ["Question 2, l’impact sur mon activité", "Question 3, les compétences", "Question 5, les améliorations"], answer: 0 },
+          { q: "« Je dois apprendre à utiliser le scanner et le logiciel. »", options: ["Question 2, l’impact sur mon activité", "Question 3, les compétences", "Question 5, les améliorations"], answer: 1 },
+          { q: "« Je propose une liste des erreurs fréquentes du logiciel. »", options: ["Question 2, l’impact sur mon activité", "Question 3, les compétences", "Question 5, les améliorations"], answer: 2 },
+        ],
+        expl: "Ce qui change dans ses tâches, c’est l’impact. Ce qu’elle doit apprendre, ce sont les compétences. Ce qu’elle propose, c’est une amélioration.",
+      },
+      {
+        type: "libre", src: "dossier",
+        q: "Pensez à un changement que vous avez vécu, par exemple le passage à l’apprentissage. Par quelles phases de la courbe êtes-vous passé·e ? Donnez un exemple pour deux phases.",
+        modele: "Par exemple, au début de l’apprentissage, je pensais que ce serait comme à l’école (déni). Après quelques semaines, je me sentais dépassé·e par le rythme (découragement). Aujourd’hui, j’apprécie d’être autonome (acceptation).",
+        criteres: ["Un changement concret", "Deux phases nommées", "Un exemple de pensée ou d’émotion pour chaque phase"],
+        expl: "C’est l’exercice 8 du dossier. Il n’y a pas de bonne réponse unique, l’important est de relier chaque phase à ce que vous avez vécu.",
+      },
+    ],
+  },
+
+  // ------------------------------------------------------------------ Cas complet
+  {
+    id: "cas",
+    label: "Cas complet",
+    titre: "La Librairie du Rhône passe en ligne",
+    resume: "Un seul cas qui relie les quatre thèmes, étape par étape",
+    cas: true,
+    rappel: [
+      {
+        titre: "La situation",
+        items: [
+          ["L’entreprise", "La Librairie du Rhône SA vend des livres à Genève. Elle compte 18 employés, dont deux apprentis."],
+          ["Ce qui se passe", "De plus en plus de clients achètent leurs livres sur internet. Les ventes au magasin baissent."],
+          ["La décision", "La direction ouvre une boutique en ligne. Les clients pourront retirer leurs livres au magasin ou se les faire livrer à vélo."],
+          ["L’équipe", "Les employés réagissent de manières très différentes à l’annonce."],
+        ],
+      },
+      {
+        titre: "La démarche en cinq étapes",
+        items: [
+          ["Étape 1", "Classer le changement. Interne ou externe ? Quel facteur PESTEL ? Quels types POMOC ?"],
+          ["Étape 2", "Mesurer les impacts. Positifs pour qui, négatifs pour qui ?"],
+          ["Étape 3", "Relier à la stratégie. Mission, vision, objectif SMART."],
+          ["Étape 4", "Comprendre l’équipe. Phases de la courbe et formes de résistance."],
+          ["Étape 5", "Adopter une attitude favorable et proposer une amélioration."],
+        ],
+      },
+    ],
+    exercices: [
+      {
+        type: "situation", src: "dossier",
+        q: "Étape 1. Classer le changement.",
+        scenario: "Librairie du Rhône SA. De plus en plus de clients achètent leurs livres sur internet. La direction décide d’ouvrir une boutique en ligne.",
+        parts: [
+          { q: "Les clients achètent de plus en plus sur internet. Pour la librairie, ce changement est…", options: ["Interne", "Externe"], answer: 1 },
+          { q: "Ce changement relève surtout de quel facteur PESTEL ?", options: ["Socio-culturel", "Politique", "Légal"], answer: 0 },
+          { q: "La direction ouvre une boutique en ligne. Ce changement est…", options: ["Interne", "Externe"], answer: 0 },
+        ],
+        expl: "Les habitudes d’achat de la population viennent de l’environnement, c’est un changement externe, facteur Socio-culturel. La boutique en ligne est une décision de la librairie, donc un changement interne. Le premier changement a entraîné le second.",
+      },
+      {
+        type: "classer", src: "dossier",
+        q: "Étape 1, suite. La boutique en ligne entraîne plusieurs changements internes. Classez-les avec le modèle POMOC.",
+        categories: POMOC,
+        items: [
+          ["La librairie propose la livraison des livres à vélo.", 0],
+          ["Elle achète un logiciel de boutique en ligne.", 1],
+          ["Les libraires apprennent à préparer les commandes et à répondre aux messages.", 2],
+          ["Un poste de responsable des commandes en ligne est créé.", 3],
+          ["La direction veut que le client en ligne compte autant que le client du magasin.", 4],
+        ],
+        expl: "Un nouveau service, Produit. Un logiciel, Outil. De nouvelles compétences, Métier. Un nouveau poste, Organisation. Une nouvelle priorité pour toute l’équipe, Culture. Un seul changement touche donc les cinq types.",
+      },
+      {
+        type: "classer", src: "dossier",
+        q: "Étape 2. Pour chaque personne concernée, l’impact de la boutique en ligne est-il plutôt positif ou plutôt négatif ?",
+        categories: ["Positif", "Négatif"],
+        items: [
+          ["Pour la librairie, des clients qui habitent loin du magasin.", 0],
+          ["Pour les clients pressés, commander le soir et retirer le livre le lendemain.", 0],
+          ["Pour les libraires, du travail en plus pour préparer les colis.", 1],
+          ["Pour la librairie, le coût du logiciel et de la livraison.", 1],
+          ["Pour la coursière à vélo du quartier, de nouvelles commandes.", 0],
+        ],
+        expl: "Le même changement est positif pour les uns et négatif pour les autres. Un impact négatif n’empêche pas le changement, il demande des mesures, par exemple former l’équipe ou mieux répartir le travail.",
+      },
+      {
+        type: "situation", src: "dossier",
+        q: "Étape 3. Relier le changement à la stratégie.",
+        scenario: "La librairie publie trois phrases. A. « Nous conseillons nos lecteurs et vendons des livres à Genève depuis 1985. » B. « Devenir la librairie préférée des Genevois, au magasin comme en ligne. » C. « Réaliser 15 % de nos ventes en ligne d’ici le 31 décembre 2027. »",
+        parts: [
+          { q: "Ouvrir une boutique en ligne est une décision…", options: ["Stratégique", "Opérationnelle"], answer: 0 },
+          { q: "La phrase A décrit…", options: ["La mission", "La vision", "Un objectif"], answer: 0 },
+          { q: "La phrase B décrit…", options: ["La mission", "La vision", "Un objectif"], answer: 1 },
+          { q: "La phrase C est-elle un objectif SMART ?", options: ["Oui, elle est précise, chiffrée et datée", "Non, il manque une échéance", "Non, on ne peut pas la mesurer"], answer: 0 },
+        ],
+        expl: "La boutique en ligne engage la librairie pour plusieurs années, c’est une décision stratégique. A dit ce que fait la librairie, c’est sa mission. B dit ce qu’elle veut devenir, c’est sa vision. C fixe un résultat chiffré avec une date, c’est un objectif SMART.",
+      },
+      {
+        type: "assoc", src: "dossier",
+        q: "Étape 4. À quelle phase de la courbe se trouve chaque employé ?",
+        contexte: "La direction vient d’annoncer l’ouverture de la boutique en ligne à toute l’équipe.",
+        choices: PHASES,
+        pairs: [
+          ["M. Rochat, « Les Genevois aiment trop leur librairie, personne n’achètera chez nous en ligne. »", "Déni"],
+          ["Mme Berset, « On nous impose ça sans nous demander notre avis, c’est inadmissible ! »", "Colère"],
+          ["M. Da Silva demande s’il peut continuer à servir seulement les clients du magasin.", "Marchandage"],
+          ["Mme Leclerc, « Ces commandes en ligne, je n’y arriverai jamais. »", "Découragement"],
+          ["Noé, apprenti, « Les commandes arrivent bien, je peux montrer à l’équipe comment les préparer. »", "Acceptation"],
+        ],
+        expl: "Ne pas y croire, le déni. S’énerver, la colère. Négocier une exception, le marchandage. Se sentir dépassé, le découragement. Y trouver des avantages, l’acceptation. Comme Noé aide ses collègues, on peut aussi parler d’engagement.",
+      },
+      {
+        type: "situation", src: "dossier",
+        q: "Étape 4, suite. Repérer les résistances et aider.",
+        scenario: "Une semaine plus tard, M. Rochat dit qu’il n’a pas le temps de suivre la formation au logiciel. Mme Leclerc répète qu’elle ne saura jamais l’utiliser.",
+        parts: [
+          { q: "Quelle forme de résistance montre M. Rochat ?", options: ["Être indisponible", "Cacher des informations", "Critiquer les responsables"], answer: 0 },
+          { q: "Quelle est la cause probable de la résistance de Mme Leclerc ?", options: ["Le sentiment de ne pas avoir les compétences", "Le manque d’information", "La peur de perdre son poste"], answer: 0 },
+          { q: "Quelle aide convient le mieux à Mme Leclerc ?", options: ["Une formation et l’aide d’un collègue", "Une remarque devant toute l’équipe", "Attendre qu’elle s’habitue seule"], answer: 0 },
+        ],
+        expl: "Ne pas trouver de temps pour contribuer, c’est se montrer indisponible. Mme Leclerc doute de ses capacités. Une formation et l’accompagnement d’un collègue, par exemple Noé, l’aident à passer le découragement.",
+      },
+      {
+        type: "libre", src: "dossier",
+        q: "Étape 5. Vous êtes apprenti·e à la Librairie du Rhône. Dites quel est l’impact du changement sur votre activité, quelle compétence vous devez développer, puis proposez une amélioration.",
+        modele: "Par exemple, je prépare maintenant aussi les commandes en ligne et je réponds aux messages des clients (impact). Je dois apprendre à utiliser le logiciel de la boutique (compétence). Je propose une liste de contrôle pour ne rien oublier dans les colis (amélioration).",
+        criteres: ["Un impact concret sur mon travail", "Une compétence à développer", "Une amélioration réaliste"],
+        expl: "Ce sont les questions 2, 3 et 5 de l’attitude favorable. Il n’y a pas une seule bonne réponse, l’important est que chaque partie soit concrète et liée au cas.",
+      },
+    ],
+  },
+
+  // ------------------------------------------------------------------ Série finale
+  {
+    id: "finale",
+    label: "Série finale",
+    titre: "Ne pas confondre",
+    resume: "Uniquement les notions faciles à confondre, à faire juste avant l’évaluation",
+    final: true,
+    rappel: [
+      {
+        titre: "Les pièges les plus fréquents",
+        items: [
+          ["Interne ou externe", "Qui décide ? L’entreprise, c’est interne. L’environnement, c’est externe."],
+          ["Micro ou macro", "L’entreprise peut-elle l’influencer ? Oui, micro. Non, macro."],
+          ["Outil ou Métier", "Le matériel ou le logiciel, c’est Outil. Ce qu’il faut apprendre, c’est Métier."],
+          ["Organisation ou Culture", "Les structures et les processus, Organisation. Les valeurs et les comportements, Culture."],
+          ["Politique ou Légal", "Une décision ou un débat des autorités, Politique. Une loi ou un règlement, Légal."],
+          ["Mission ou vision", "Ce qu’on fait aujourd’hui, mission. Ce qu’on veut devenir, vision."],
+          ["Phases de la courbe", "Déni, on n’y croit pas. Colère, on s’énerve. Marchandage, on négocie. Découragement, on baisse les bras."],
+        ],
+      },
+    ],
+    exercices: [
+      {
+        type: "classer", src: "dossier",
+        q: "Interne ou externe ?",
+        categories: ["Interne", "Externe"],
+        items: [
+          ["Les clients demandent à être livrés à domicile.", 1],
+          ["L’entreprise crée un service de livraison.", 0],
+          ["Une collègue part à la retraite et n’est pas remplacée.", 0],
+          ["L’entreprise obtient un label de développement durable.", 0],
+          ["Une nouvelle technologie de paiement apparaît.", 1],
+        ],
+        expl: "Ce que l’entreprise décide est interne, même si la décision répond à un changement externe.",
+      },
+      {
+        type: "classer", src: "dossier",
+        q: "Micro ou macro-environnement ?",
+        categories: ["Micro", "Macro"],
+        items: [
+          ["Un concurrent baisse ses prix.", 0],
+          ["La banque refuse un crédit.", 0],
+          ["Un fournisseur allonge ses délais.", 0],
+          ["Le franc suisse se renforce.", 1],
+          ["Les canicules deviennent plus fréquentes.", 1],
+          ["Le nombre de retraités augmente.", 1],
+        ],
+        expl: "Concurrents, banques et fournisseurs sont des acteurs que l’entreprise peut influencer. La monnaie, le climat et la population lui échappent.",
+      },
+      {
+        type: "classer", src: "dossier",
+        q: "Outil ou Métier ?",
+        categories: ["Outil", "Métier"],
+        items: [
+          ["Le bureau achète un logiciel de gestion des commandes.", 0],
+          ["L’entreprise déménage dans de nouveaux locaux.", 0],
+          ["Une nouvelle machine est installée à l’atelier.", 0],
+          ["Les comptables apprennent à analyser des données avec un tableur.", 1],
+          ["La réception doit accueillir les clients en anglais.", 1],
+        ],
+        expl: "Ce que l’on achète ou installe relève de l’Outil. Ce que les personnes doivent apprendre relève du Métier.",
+      },
+      {
+        type: "classer", src: "dossier",
+        q: "Organisation ou Culture ?",
+        categories: ["Organisation", "Culture"],
+        items: [
+          ["Deux services fusionnent sous un seul responsable.", 0],
+          ["Un nouveau processus de commande est mis en place.", 0],
+          ["L’organigramme est modifié.", 0],
+          ["La direction veut un management plus participatif.", 1],
+          ["L’entreprise s’engage pour le développement durable.", 1],
+        ],
+        expl: "Structures, processus et organigramme relèvent de l’Organisation. Valeurs, priorités et comportements relèvent de la Culture.",
+      },
+      {
+        type: "classer", src: "dossier",
+        q: "Politique ou Légal ?",
+        categories: ["Politique", "Légal"],
+        items: [
+          ["Les autorités augmentent les subventions pour les véhicules électriques.", 0],
+          ["Le Grand Conseil débat d’un programme d’aide aux commerces.", 0],
+          ["Un règlement interdit la publicité pour l’alcool lors d’un festival.", 1],
+          ["Une loi oblige les entreprises à mieux protéger les données de leurs clients.", 1],
+        ],
+        expl: "Les décisions et les débats des autorités relèvent du facteur Politique. Les lois et les règlements à respecter relèvent du facteur Légal.",
+      },
+      {
+        type: "qcm", src: "dossier",
+        q: "« Les voyageurs préfèrent le train à l’avion pour les courts trajets, pour protéger le climat. » Quel facteur PESTEL ?",
+        options: ["Écologique", "Socio-culturel", "Économique", "Technologique"],
+        answer: 0,
+        expl: "La préoccupation pour le climat relève du facteur Écologique. Le facteur Socio-culturel concerne par exemple l’âge de la population ou les habitudes d’achat.",
+      },
+      {
+        type: "classer", src: "dossier",
+        q: "Mission ou vision ?",
+        categories: ["Mission", "Vision"],
+        items: [
+          ["« Nous réparons et vendons des vélos à Genève. »", 0],
+          ["« Notre raison d’être est de rendre le vélo accessible à tous. »", 0],
+          ["« Devenir la référence de la mobilité à vélo dans le canton. »", 1],
+          ["« Dans vingt ans, un trajet sur deux en ville se fera à vélo grâce à nous. »", 1],
+        ],
+        expl: "La mission décrit ce que l’on fait et pourquoi. La vision décrit le futur que l’on veut atteindre.",
+      },
+      {
+        type: "qcm", src: "dossier",
+        q: "« D’accord pour le télétravail, mais seulement si je peux choisir mon jour. » Quelle phase ?",
+        options: ["Le marchandage", "La colère", "L’acceptation", "Le déni"],
+        answer: 0,
+        expl: "La personne négocie une condition, c’est le marchandage. En colère, elle s’énerverait. En acceptation, elle n’imposerait pas de condition.",
+      },
+      {
+        type: "qcm", src: "dossier",
+        q: "« Ils peuvent annoncer ce qu’ils veulent, dans six mois on travaillera encore comme avant. » Quelle phase ?",
+        options: ["Le déni", "Le découragement", "La colère", "Le marchandage"],
+        answer: 0,
+        expl: "La personne refuse de croire au changement, c’est le déni. Au découragement, elle y croit mais se sent dépassée.",
+      },
+      {
+        type: "qcm", src: "dossier",
+        q: "« Je n’arriverai jamais à travailler seul à la maison, c’est trop difficile. » Quelle phase ?",
+        options: ["Le découragement", "Le déni", "La colère", "Le marchandage"],
+        answer: 0,
+        expl: "La personne admet le changement mais perd confiance, c’est le découragement, le point le plus bas de la courbe.",
+      },
+    ],
+  },
+
+  // ------------------------------------------------------------------ Pour aller plus loin
+  {
+    id: "plusloin",
+    label: "Pour aller plus loin",
+    titre: "Des changements dans des entreprises suisses",
+    resume: "Hors évaluation. La Poste et Migros face au changement",
+    bonus: true,
+    rappel: [
+      {
+        titre: "Hors évaluation",
+        items: [
+          ["À savoir", "Cette série dépasse le dossier. Elle n’est pas demandée à l’évaluation, elle montre les notions dans des entreprises réelles."],
+          ["La Poste", "Les opérations au guichet ont baissé de 49 % depuis 2010. La Poste prévoit de passer de 765 à 600 filiales exploitées par elle-même et de confier davantage de points de service à des partenaires, par exemple des commerces, d’ici 2028 (La Poste, 2025)."],
+          ["Migros", "En 2024, le groupe Migros a annoncé vouloir se séparer de plusieurs enseignes spécialisées, par exemple Melectronics, SportX et Hotelplan, pour se recentrer sur ses activités principales (swissinfo.ch, juin 2024)."],
+        ],
+      },
+    ],
+    exercices: [
+      {
+        type: "qcm", src: "enrichissement",
+        q: "Les clients de La Poste font de moins en moins d’opérations au guichet. Pour La Poste, ce changement est…",
+        options: ["Externe, il vient des clients", "Interne, il vient d’une décision de La Poste", "Un objectif SMART", "Une décision opérationnelle"],
+        answer: 0,
+        expl: "Le comportement des clients vient de l’environnement de La Poste. C’est un changement externe, lié à l’acteur Clients.",
+      },
+      {
+        type: "qcm", src: "enrichissement",
+        q: "La Poste confie des points de service à des commerces partenaires. Quel type POMOC ?",
+        options: ["Organisation", "Produit", "Culture", "Métier"],
+        answer: 0,
+        expl: "La Poste modifie la structure de son réseau et la répartition du travail. C’est un changement d’Organisation.",
+      },
+      {
+        type: "qcm", src: "enrichissement",
+        q: "Migros décide de vendre plusieurs enseignes pour se recentrer sur ses activités principales. C’est une décision…",
+        options: ["Stratégique", "Opérationnelle", "Légale", "Personnelle"],
+        answer: 0,
+        expl: "Cette décision engage le groupe pour de nombreuses années. C’est une décision stratégique.",
+      },
+      {
+        type: "vf", src: "enrichissement",
+        q: "La vente d’une enseigne peut être négative pour certains employés et positive pour l’entreprise qui la rachète.",
+        answer: true,
+        expl: "Vrai. C’est le principe « positif pour les uns, négatif pour les autres ». Les employés peuvent craindre pour leur poste, l’acheteur y voit une occasion de grandir.",
+      },
+      {
+        type: "qcm", src: "enrichissement",
+        q: "Un employé de La Poste dit « Ces filiales en partenariat, ça ne marchera jamais, on reviendra en arrière. » Quelle phase de la courbe ?",
+        options: ["Le déni", "L’acceptation", "Le marchandage", "Le découragement"],
+        answer: 0,
+        expl: "Il refuse de croire que le changement va durer, c’est le déni.",
+      },
+    ],
+  },
+];
+
+</script>
+<script>
+(function () {
+  "use strict";
+
+  // ---------------------------------------------------------------- stockage
+  var STORE_KEY = "a1-changements-revision-v1";
+  function loadStore() {
+    var s;
+    try { s = JSON.parse(localStorage.getItem(STORE_KEY)); } catch (e) { s = null; }
+    s = s && typeof s === "object" ? s : {};
+    s.th = s.th || {}; s.m = s.m || {}; s.pts = s.pts || 0; s.streakBest = s.streakBest || 0;
+    return s;
+  }
+  function saveStore() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (e) { /* stockage indisponible */ }
+  }
+  var store = loadStore();
+
+  var app = document.getElementById("app");
+  var ACQUIS = 3, BONUS_DES = 3, PTS = 10, PTS_BONUS = 5, JOUR_N = 10;
+
+  // ---------------------------------------------------------------- outils
+  function el(tag, attrs) {
+    var n = document.createElement(tag);
+    if (attrs) {
+      Object.keys(attrs).forEach(function (k) {
+        var v = attrs[k];
+        if (v === null || v === undefined || v === false) return;
+        if (k === "class") n.className = v;
+        else if (k === "text") n.textContent = v;
+        else if (k.indexOf("on") === 0) n.addEventListener(k.slice(2), v);
+        else n.setAttribute(k, v === true ? "" : v);
+      });
+    }
+    for (var i = 2; i < arguments.length; i++) {
+      var c = arguments[i];
+      if (c === null || c === undefined || c === false) continue;
+      if (Array.isArray(c)) c.forEach(function (x) { if (x) n.append(x.nodeType ? x : document.createTextNode(x)); });
+      else n.append(c.nodeType ? c : document.createTextNode(c));
+    }
+    return n;
+  }
+  function shuffle(a) {
+    var b = a.slice();
+    for (var i = b.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = b[i]; b[i] = b[j]; b[j] = t;
+    }
+    return b;
+  }
+  function range(n) { var r = []; for (var i = 0; i < n; i++) r.push(i); return r; }
+  function unique(a) { return a.filter(function (x, i) { return a.indexOf(x) === i; }); }
+  function today() {
+    var d = new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+  function plural(n, s, p) { return n + " " + (n > 1 ? p : s); }
+
+  var TYPE_LABEL = {
+    qcm: "Choix multiple", vf: "Vrai ou faux", assoc: "Associer", classer: "Classer",
+    trous: "Texte à trous", situation: "Situation à analyser", ordre: "Remettre en ordre", libre: "Réponse libre",
+  };
+
+  // ---------------------------------------------------------------- maîtrise et étoiles
+  function qid(th, ex) { return THEMES[th].id + "-" + ex; }
+  function mastery(th, ex) { return store.m[qid(th, ex)] || { d: [], t: 0 }; }
+  function isAcquired(th, ex) { return mastery(th, ex).d.length >= ACQUIS; }
+  function recordAnswer(th, ex, ok) {
+    var k = qid(th, ex), m = store.m[k] || { d: [], t: 0 };
+    var before = m.d.length >= ACQUIS;
+    if (ok) { if (m.d.indexOf(today()) < 0) m.d.push(today()); }
+    else m.d = m.d.slice(0, Math.max(0, Math.min(m.d.length, ACQUIS) - 1)); /* vision, point 4 : on retire un jour, pas de remise à zéro */
+    m.t = Date.now();
+    store.m[k] = m;
+    return !before && m.d.length >= ACQUIS;
+  }
+  function scored(th) { return !THEMES[th].bonus; }
+  function acquiredCount(th) {
+    return THEMES[th].exercices.filter(function (_, i) { return isAcquired(th, i); }).length;
+  }
+  function stars(th) {
+    var t = THEMES[th], rec = store.th[t.id], s = 0;
+    if (rec && rec.best / rec.total >= 0.8) s++;
+    if (rec && rec.best === rec.total) s++;
+    if (acquiredCount(th) === t.exercices.length) s++;
+    return s;
+  }
+  function starNode(n) {
+    return el("span", { class: "stars", "aria-label": n + " étoile" + (n > 1 ? "s" : "") + " sur 3" },
+      range(3).map(function (i) { return el("span", { class: i < n ? "on" : "", "aria-hidden": "true", text: i < n ? "★" : "☆" }); }));
+  }
+  function totals() {
+    var acq = 0, all = 0, st = 0, stMax = 0;
+    THEMES.forEach(function (t, i) {
+      if (!scored(i)) return;
+      acq += acquiredCount(i); all += t.exercices.length; st += stars(i); stMax += 3;
+    });
+    return { acq: acq, all: all, st: st, stMax: stMax };
+  }
+  function badgeReady() {
+    var ok = true;
+    THEMES.forEach(function (t, i) {
+      if (!scored(i) || t.cas) return;
+      if (t.final) { var r = store.th[t.id]; if (!r || r.best / r.total < 0.8) ok = false; }
+      else if (stars(i) < 2) ok = false;
+    });
+    return ok;
+  }
+
+  // ---------------------------------------------------------------- navigation
+  var S = { view: "home" };
+  function go(s) { S = s; render(); }
+  function render() {
+    app.textContent = "";
+    ({ home: viewHome, rappel: viewRappel, serie: viewSerie, resultat: viewResultat })[S.view]();
+    window.scrollTo(0, 0);
+    var h = app.querySelector("[data-focus]");
+    if (h) h.focus({ preventScroll: true });
+  }
+  function topbar(label, titre, extra) {
+    return el("div", { class: "topbar" },
+      el("div", { class: "crumb" }, el("strong", { text: label }), titre ? " · " + titre : ""),
+      el("div", { class: "actions" },
+        extra || null,
+        el("button", { class: "linkbtn", type: "button", onclick: function () { go({ view: "home" }); } }, "Retour à l’accueil")
+      )
+    );
+  }
+
+  // ---------------------------------------------------------------- organigramme
+  function box(c, cls) {
+    return el("div", { class: "o-box" + (cls ? " " + cls : "") }, el("span", { class: "o-f", text: c[0] }), el("span", { class: "o-n", text: c[1] }));
+  }
+  function orga(o) {
+    var n = o.depts.length;
+    var depts = el("div", { class: "o-depts", style: "grid-template-columns:repeat(" + n + ",minmax(0,1fr))" },
+      el("div", { class: "o-bar", style: "left:" + (50 / n) + "%;right:" + (50 / n) + "%" }),
+      o.depts.map(function (d) {
+        return el("div", { class: "o-col" }, box(d[0], "o-head"), d[1].map(function (s) { return box(s, "o-sub"); }));
+      })
+    );
+    return el("figure", { class: "orga" },
+      el("figcaption", { text: o.nom }),
+      el("div", { class: "o-top" }, box(o.top, "o-dir")),
+      el("div", { class: "o-mid" }, o.conseil ? el("div", { class: "o-staff" }, box(o.conseil, "o-conseil")) : null),
+      depts,
+      el("p", { class: "o-legend", text: "Trait plein, subordination. Pointillé, conseil. Même ligne, collaboration." })
+    );
+  }
+
+  // ---------------------------------------------------------------- courbe du changement
+  var SVGNS = "http://www.w3.org/2000/svg";
+  function sv(tag, attrs, text) {
+    var n = document.createElementNS(SVGNS, tag);
+    Object.keys(attrs || {}).forEach(function (k) { n.setAttribute(k, attrs[k]); });
+    if (text) n.textContent = text;
+    return n;
+  }
+  function courbe() {
+    var pts = [[30, 70], [100, 92], [175, 140], [250, 118], [325, 170], [405, 70]];
+    var labels = [null, ["1. Déni", 100, 72], ["2. Colère", 175, 166], ["3. Marchandage", 250, 98], ["4. Découragement", 300, 197], ["5. Acceptation", 432, 50]];
+    var d = "M" + pts[0].join(" ");
+    for (var i = 1; i < pts.length; i++) {
+      var a = pts[i - 1], b = pts[i], mx = (a[0] + b[0]) / 2;
+      d += " C" + mx + " " + a[1] + " " + mx + " " + b[1] + " " + b[0] + " " + b[1];
+    }
+    var svg = sv("svg", { viewBox: "0 0 440 210", class: "courbe", role: "img", "aria-label": "Courbe du changement en cinq phases, de l’annonce à l’acceptation" });
+    svg.append(sv("line", { x1: 20, y1: 205, x2: 430, y2: 205, class: "c-axis" }));
+    svg.append(sv("text", { x: 432, y: 197, "text-anchor": "end", class: "c-small" }, "temps"));
+    svg.append(sv("text", { x: 30, y: 58, "text-anchor": "start", class: "c-small" }, "Annonce"));
+    svg.append(sv("path", { d: d, class: "c-line" }));
+    pts.slice(1).forEach(function (p, i) {
+      svg.append(sv("circle", { cx: p[0], cy: p[1], r: 5, class: i === 3 ? "c-dot low" : "c-dot" }));
+      var l = labels[i + 1];
+      svg.append(sv("text", { x: l[1], y: l[2], "text-anchor": i === 4 ? "end" : "middle", class: "c-lbl" }, l[0]));
+    });
+    return el("figure", { class: "orga" }, svg, el("p", { class: "o-legend", text: "Le découragement est le point le plus bas, avant la remontée vers l’acceptation." }));
+  }
+  function fig(key) { return key === "courbe" ? courbe() : orga(ORGAS[key]); }
+
+  // ---------------------------------------------------------------- accueil
+  function stat(v, l) { return el("div", { class: "stat" }, el("span", { class: "v", text: String(v) }), el("span", { class: "l", text: l })); }
+
+  var PLAN = [
+    [7, "Parcourir les quatre thèmes, rappel puis série."],
+    [4, "Faire la révision du jour, puis refaire ses erreurs."],
+    [2, "Faire le cas complet, puis la série finale."],
+    [1, "Relire les rappels et refaire la série finale."],
+  ];
+  function daysLeft() {
+    if (!store.evalDate) return null;
+    var p = store.evalDate.split("-").map(Number);
+    var t = new Date(p[0], p[1] - 1, p[2]), n = new Date();
+    var n0 = new Date(n.getFullYear(), n.getMonth(), n.getDate());
+    return Math.round((t - n0) / 86400000);
+  }
+
+  function viewHome() {
+    var T = totals(), ready = badgeReady();
+    var allerExos = function () { var c = document.getElementById("exos"); if (c) { var doux = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches; c.scrollIntoView({ behavior: doux ? "auto" : "smooth", block: "start" }); c.focus({ preventScroll: true }); } };
+    app.append(el("div", { class: "demarrer" },
+      el("button", { class: "btn accent", type: "button", "data-focus": true, onclick: allerExos }, "Passer aux exercices"),
+      el("button", { class: "btn ghost", type: "button", onclick: startJour }, "Révision du jour"),
+      el("p", { text: JOUR_N + " questions mélangées, d’abord celles qui ne sont pas encore acquises, puis les plus anciennes." })
+    ));
+    var pli = el("details", { class: "replie" }, el("summary", null, "Ma progression · " + T.acq + " / " + T.all + " questions acquises"));
+    app.append(pli);
+    pli.append(el("p", { class: "intro" },
+      "Révisez en plusieurs petites séances, sur plusieurs jours. Chaque bonne réponse rapporte des points, et trois bonnes réponses de suite donnent un bonus. Une question est acquise quand vous la réussissez trois jours différents."));
+
+    pli.append(el("section", { class: "dash", "aria-label": "Ma progression" },
+      el("div", { class: "stats" },
+        stat(store.pts, "points"),
+        stat(store.streakBest, "meilleure série"),
+        stat(T.acq + " / " + T.all, "questions acquises"),
+        stat(T.st + " / " + T.stMax, "étoiles")
+      ),
+      el("div", { class: "badge" + (ready ? " won" : "") },
+        el("span", { class: "medal", "aria-hidden": "true", text: ready ? "★" : "☆" }),
+        el("div", null,
+          el("strong", { text: ready ? "Badge obtenu, prêt·e pour l’évaluation" : "Badge « Prêt·e pour l’évaluation »" }),
+          el("p", { text: ready ? "Continuez la révision du jour pour garder vos acquis." : "Obtenez au moins deux étoiles dans chacun des quatre thèmes et 80 % à la série finale." })
+        )
+      ),
+      null
+    ));
+
+    // plan conseillé
+    var d = daysLeft();
+    var cur = null;
+    if (d !== null && d > 0) {
+      PLAN.forEach(function (p) { if (cur === null && p[0] <= d) cur = p[0]; });
+      if (cur === null) cur = 1;
+    }
+    var input = el("input", {
+      type: "date", id: "evaldate", value: store.evalDate || "",
+      onchange: function (e) { store.evalDate = e.target.value || null; saveStore(); render(); },
+    });
+    var info = d === null ? "Indiquez la date de l’évaluation pour savoir où vous en êtes."
+      : d > 0 ? "Évaluation dans " + plural(d, "jour", "jours") + "."
+      : d === 0 ? "L’évaluation a lieu aujourd’hui. Relisez les rappels, et bonne chance." : "La date indiquée est passée.";
+    app.append(el("details", { class: "replie", open: window.__planOuvert ? true : null, ontoggle: function () { window.__planOuvert = this.open; } }, el("summary", null, "Plan avant l’évaluation" + (d !== null && d > 0 ? " · dans " + plural(d, "jour", "jours") : "")), el("section", { class: "plan", "aria-labelledby": "plan-t" },
+      el("h2", { id: "plan-t", text: "Plan conseillé" }),
+      el("div", { class: "datefield" }, el("label", { for: "evaldate", text: "Date de l’évaluation" }), input),
+      el("p", { class: "muted", text: info }),
+      el("ol", { class: "steps" }, PLAN.map(function (p) {
+        var here = cur === p[0];
+        return el("li", { class: here ? "here" : "" },
+          el("span", { class: "j", text: "J-" + p[0] }),
+          el("span", null, p[1], here ? el("strong", { class: "now", text: d === p[0] ? " Aujourd’hui" : " Prochaine étape" }) : null));
+      }))
+    )));
+
+    app.append(el("h2", { id: "exos", class: "exos-t", tabindex: "-1", text: "Exercices" }));
+    var tiles = el("div", { class: "tiles" });
+    THEMES.forEach(function (t, i) {
+      var rec = store.th[t.id];
+      var chip = rec
+        ? el("span", { class: "chip" + (rec.best === rec.total ? " ok" : "") }, "Meilleur score " + rec.best + " / " + rec.total)
+        : el("span", { class: "chip" }, "Pas encore commencé");
+      tiles.append(el("article", { class: "tile" + (t.final ? " final" : "") + (t.bonus ? " bonus" : "") + (t.cas ? " cas" : "") },
+        el("div", { class: "tilehead" }, el("span", { class: "num", text: t.label }), scored(i) ? starNode(stars(i)) : el("span", { class: "chip warn", text: "Hors évaluation" })),
+        el("h2", { text: t.titre }),
+        el("p", { text: t.resume }),
+        el("div", { class: "meta" },
+          el("span", { text: t.exercices.length + " exercices" }),
+          scored(i) ? el("span", { text: acquiredCount(i) + " acquis" }) : null,
+          chip),
+        el("button", { class: "btn" + (t.bonus ? " ghost" : ""), type: "button", onclick: function () { go({ view: "rappel", theme: i, slide: 0 }); } }, rec ? "Reprendre" : "Commencer")
+      ));
+    });
+    app.append(tiles);
+
+    var armed = false;
+    var reset = el("button", { class: "linkbtn danger", type: "button", onclick: function () {
+      if (!armed) { armed = true; reset.textContent = "Confirmer l’effacement de toute ma progression"; return; }
+      store = { th: {}, m: {}, pts: 0, streakBest: 0, evalDate: store.evalDate }; saveStore(); render();
+    } }, "Effacer ma progression");
+    app.append(el("div", { class: "resetzone" }, reset));
+  }
+
+  // ---------------------------------------------------------------- rappel
+  function viewRappel() {
+    var t = THEMES[S.theme];
+    var n = t.rappel.length;
+    var s = t.rappel[S.slide];
+    var last = S.slide === n - 1;
+    var content = el("dl", { class: "recall" }, s.items.map(function (it) {
+      return el("div", null, el("dt", { text: it[0] }), el("dd", { text: it[1] }));
+    }));
+    app.append(
+      topbar(t.label, t.titre),
+      el("section", { class: "stage", "aria-labelledby": "slide-title" },
+        el("div", { class: "progress" }, el("div", { style: "width:" + ((S.slide + 1) / n * 100) + "%" })),
+        el("div", { class: "stage-body" },
+          el("div", { class: "step", text: "Rappel " + (S.slide + 1) + " sur " + n }),
+          el("h2", { id: "slide-title", tabindex: "-1", "data-focus": true, text: s.titre }),
+          s.figure ? fig(s.figure) : null,
+          content,
+          el("div", { class: "actions" },
+            el("button", { class: "btn ghost", type: "button", disabled: S.slide === 0, onclick: function () { S.slide--; render(); } }, "Précédent"),
+            el("span", { class: "spacer" }),
+            last ? null : el("button", { class: "linkbtn", type: "button", onclick: function () { startTheme(S.theme); } }, "Passer aux exercices"),
+            last
+              ? el("button", { class: "btn accent", type: "button", onclick: function () { startTheme(S.theme); } }, "Commencer les exercices")
+              : el("button", { class: "btn", type: "button", onclick: function () { S.slide++; render(); } }, "Suivant")
+          )
+        )
+      )
+    );
+  }
+
+  // ---------------------------------------------------------------- séries
+  function startQueue(kind, theme, refs, mode) {
+    go({ view: "serie", kind: kind, theme: theme, queue: (kind === "theme" && mode === "full" && THEMES[theme].cas) ? refs.slice() : shuffle(refs), pos: 0, results: {}, mode: mode, streak: 0, streakMax: 0, gained: 0, acquired: 0 });
+  }
+  function startTheme(th, onlyRefs) {
+    var refs = onlyRefs || range(THEMES[th].exercices.length).map(function (i) { return [th, i]; });
+    startQueue("theme", th, refs, onlyRefs ? "errors" : "full");
+  }
+  function startJour() {
+    var pool = [];
+    THEMES.forEach(function (t, th) {
+      if (!scored(th)) return;
+      t.exercices.forEach(function (_, ex) { pool.push([th, ex]); });
+    });
+    pool = shuffle(pool);
+    pool.sort(function (a, b) {
+      var ma = mastery(a[0], a[1]), mb = mastery(b[0], b[1]);
+      var aa = ma.d.length >= ACQUIS ? 1 : 0, ab = mb.d.length >= ACQUIS ? 1 : 0;
+      if (aa !== ab) return aa - ab;
+      return ma.t - mb.t;
+    });
+    startQueue("jour", null, pool.slice(0, JOUR_N), "full");
+  }
+  function key(r) { return r[0] + "-" + r[1]; }
+
+  function optionButtons(labels, order, onPick, extraClass) {
+    var state = { selected: null, buttons: [] };
+    var boxEl = el("div", { class: "opts" + (extraClass ? " " + extraClass : ""), role: "group" });
+    order.forEach(function (oi) {
+      var b = el("button", {
+        class: "opt", type: "button", "aria-pressed": "false",
+        onclick: function () {
+          state.selected = oi;
+          state.buttons.forEach(function (x) { x.btn.setAttribute("aria-pressed", x.idx === oi ? "true" : "false"); });
+          onPick();
+        },
+      }, el("span", { class: "mark", "aria-hidden": "true" }), el("span", { text: labels[oi] }));
+      state.buttons.push({ idx: oi, btn: b });
+      boxEl.append(b);
+    });
+    state.node = boxEl;
+    state.mark = function (answer) {
+      state.buttons.forEach(function (x) {
+        x.btn.disabled = true;
+        if (x.idx === answer) x.btn.classList.add("is-ok");
+        else if (x.idx === state.selected) x.btn.classList.add("is-ko");
+      });
+      return state.selected === answer;
+    };
+    return state;
+  }
+
+  function selectRows(entries, choices, onChange) {
+    // entries = [[label, bonne valeur]]
+    var rows = entries.map(function (p) {
+      var sel = el("select", { "aria-label": p[0], onchange: onChange },
+        el("option", { value: "", text: "Choisir…" }),
+        choices.map(function (r) { return el("option", { value: r, text: r }); })
+      );
+      var row = el("div", { class: "row" }, el("span", { class: "lbl" }, el("strong", { text: p[0] })), sel);
+      return { p: p, sel: sel, row: row };
+    });
+    return {
+      node: el("div", { class: "rows" }, rows.map(function (r) { return r.row; })),
+      complete: function () { return rows.every(function (r) { return r.sel.value !== ""; }); },
+      check: function (fixLabel) {
+        var ok = true;
+        rows.forEach(function (r) {
+          r.sel.disabled = true;
+          var good = r.sel.value === r.p[1];
+          r.row.classList.add(good ? "is-ok" : "is-ko");
+          if (!good) { ok = false; r.row.append(el("div", { class: "fix", text: fixLabel + r.p[1] })); }
+        });
+        return ok;
+      },
+    };
+  }
+
+  function widget(ex, onChange) {
+    var w;
+    if (ex.type === "qcm") {
+      var q = optionButtons(ex.options, shuffle(range(ex.options.length)), onChange);
+      w = { node: q.node, complete: function () { return q.selected !== null; }, check: function () { return q.mark(ex.answer); } };
+    } else if (ex.type === "vf") {
+      var v = optionButtons(["Vrai", "Faux"], [0, 1], onChange, "vf");
+      w = { node: v.node, complete: function () { return v.selected !== null; }, check: function () { return v.mark(ex.answer ? 0 : 1); } };
+    } else if (ex.type === "situation") {
+      var parts = ex.parts.map(function (p) {
+        var ord = p.options.length > 2 ? shuffle(range(p.options.length)) : range(p.options.length);
+        return { p: p, g: optionButtons(p.options, ord, onChange) };
+      });
+      w = {
+        node: el("div", { class: "parts" },
+          el("p", { class: "scenario", text: ex.scenario }),
+          parts.map(function (x) { return el("div", { class: "part" }, el("p", { text: x.p.q }), x.g.node); })),
+        complete: function () { return parts.every(function (x) { return x.g.selected !== null; }); },
+        check: function () {
+          var ok = true;
+          parts.forEach(function (x) { if (!x.g.mark(x.p.answer)) ok = false; });
+          return ok;
+        },
+      };
+    } else if (ex.type === "assoc") {
+      var choices = ex.choices ? ex.choices.slice() : shuffle(unique(ex.pairs.map(function (p) { return p[1]; })));
+      var sr = selectRows(shuffle(ex.pairs), choices, onChange);
+      w = { node: sr.node, complete: sr.complete, check: function () { return sr.check("Bonne réponse, "); } };
+    } else if (ex.type === "ordre") {
+      var pos = range(ex.items.length).map(function (i) { return String(i + 1); });
+      var so = selectRows(shuffle(ex.items.map(function (it, i) { return [it, String(i + 1)]; })), pos, onChange);
+      w = {
+        node: el("div", null, el("p", { class: "hint", text: "Pour chaque étape, choisissez sa place, de 1 (la première) à " + ex.items.length + " (la dernière)." }), so.node),
+        complete: so.complete,
+        check: function () { return so.check("Bonne place, "); },
+        solution: function () { return el("ol", { class: "sol" }, ex.items.map(function (it) { return el("li", { text: it }); })); },
+      };
+    } else if (ex.type === "classer") {
+      var items = shuffle(ex.items).map(function (it) {
+        var st = { it: it, selected: null, btns: [] };
+        var seg = el("div", { class: "seg", role: "group", "aria-label": it[0] });
+        ex.categories.forEach(function (c, ci) {
+          var b = el("button", {
+            type: "button", "aria-pressed": "false",
+            onclick: function () {
+              st.selected = ci;
+              st.btns.forEach(function (x, xi) { x.setAttribute("aria-pressed", xi === ci ? "true" : "false"); });
+              onChange();
+            },
+          }, c);
+          st.btns.push(b);
+          seg.append(b);
+        });
+        st.row = el("div", { class: "row" }, el("span", { class: "lbl", text: it[0] }), seg);
+        return st;
+      });
+      w = {
+        node: el("div", { class: "rows" }, items.map(function (s) { return s.row; })),
+        complete: function () { return items.every(function (s) { return s.selected !== null; }); },
+        check: function () {
+          var ok = true;
+          items.forEach(function (s) {
+            s.btns.forEach(function (b) { b.disabled = true; });
+            var good = s.selected === s.it[1];
+            s.row.classList.add(good ? "is-ok" : "is-ko");
+            if (!good) { ok = false; s.row.append(el("div", { class: "fix", text: "Bonne réponse, " + ex.categories[s.it[1]] })); }
+          });
+          return ok;
+        },
+      };
+    } else if (ex.type === "trous") {
+      var bank = shuffle(unique(ex.answers.concat(ex.bank)));
+      var segs = ex.texte.split("{}");
+      var sels = [];
+      var p = el("p", { class: "gaps" });
+      segs.forEach(function (sg, i) {
+        p.append(document.createTextNode(sg));
+        if (i < segs.length - 1) {
+          var s = el("select", { "aria-label": "Mot manquant " + (i + 1), onchange: onChange },
+            el("option", { value: "", text: "…" }),
+            bank.map(function (b) { return el("option", { value: b, text: b }); }));
+          sels.push(s);
+          p.append(s);
+        }
+      });
+      w = {
+        node: p,
+        complete: function () { return sels.every(function (s) { return s.value !== ""; }); },
+        check: function () {
+          var ok = true;
+          sels.forEach(function (s, i) {
+            s.disabled = true;
+            var good = s.value === ex.answers[i];
+            s.classList.add(good ? "is-ok" : "is-ko");
+            if (!good) ok = false;
+          });
+          return ok;
+        },
+        solution: function () {
+          var out = el("p");
+          segs.forEach(function (sg, i) {
+            out.append(document.createTextNode(sg));
+            if (i < segs.length - 1) out.append(el("strong", { text: ex.answers[i] }));
+          });
+          return out;
+        },
+      };
+    } else if (ex.type === "libre") {
+      var ta = el("textarea", { rows: "5", "aria-label": "Votre réponse", placeholder: "Écrivez votre réponse ici, puis comparez avec la réponse attendue.", oninput: onChange });
+      w = {
+        node: ta,
+        selfEval: true,
+        complete: function () { return ta.value.trim().length >= 3; },
+        reveal: function () {
+          ta.readOnly = true;
+          return el("div", { class: "model" },
+            el("strong", { text: "Réponse attendue" }),
+            el("p", { text: ex.modele }),
+            el("p", { class: "crit-t", text: "Votre réponse contient-elle ces éléments ?" }),
+            el("ul", { class: "crit" }, ex.criteres.map(function (c) { return el("li", { text: c }); })));
+        },
+      };
+    }
+    return w;
+  }
+
+  function serieLabel() {
+    return S.kind === "jour" ? ["Révision du jour", null] : [THEMES[S.theme].label, THEMES[S.theme].titre];
+  }
+
+  function viewSerie() {
+    var len = S.queue.length;
+    var ref = S.queue[S.pos];
+    var th = ref[0], exIdx = ref[1];
+    var ex = THEMES[th].exercices[exIdx];
+
+    var fill = el("div", { style: "width:" + (S.pos / len * 100) + "%" });
+    var validate = el("button", { class: "btn", type: "button", disabled: true }, "Valider");
+    var w = widget(ex, function () { validate.disabled = !w.complete(); });
+    var fb = el("div", { "aria-live": "polite" });
+    var actions = el("div", { class: "actions" }, validate);
+    var ptsNode = el("span", { class: "pill", text: store.pts + " points" });
+    var streakNode = el("span", { class: "pill" + (S.streak >= BONUS_DES ? " hot" : ""), text: "Série de " + S.streak });
+
+    function conclude(ok) {
+      S.results[key(ref)] = ok;
+      var gain = 0, bonus = false;
+      if (ok) {
+        S.streak++;
+        gain = PTS;
+        if (S.streak >= BONUS_DES) { gain += PTS_BONUS; bonus = true; }
+        S.gained += gain;
+        store.pts += gain;
+        if (S.streak > S.streakMax) S.streakMax = S.streak;
+        if (S.streak > store.streakBest) store.streakBest = S.streak;
+      } else {
+        S.streak = 0;
+      }
+      var newly = recordAnswer(th, exIdx, ok);
+      if (newly) S.acquired++;
+      saveStore();
+      ptsNode.textContent = store.pts + " points";
+      streakNode.textContent = "Série de " + S.streak;
+      streakNode.className = "pill" + (S.streak >= BONUS_DES ? " hot" : "");
+      fill.style.width = ((S.pos + 1) / len * 100) + "%";
+
+      var m = mastery(th, exIdx);
+      var mtxt = ok
+        ? (m.d.length >= ACQUIS ? (newly ? "Question acquise." : "Question déjà acquise.") : "Réussie " + plural(m.d.length, "jour", "jours") + " sur " + ACQUIS + " pour être acquise.")
+        : (ACQUIS - m.d.length > 1 ? "Encore " + (ACQUIS - m.d.length) + " réussites, à des jours différents, pour acquérir cette question." : "Encore 1 réussite, un autre jour, pour acquérir cette question.");
+      var boxEl = el("div", { class: "feedback " + (ok ? "ok" : "ko"), tabindex: "-1" },
+        el("strong", { text: ok ? "Bonne réponse" : "À revoir" }),
+        ok ? el("span", { class: "gain", text: "+" + gain + " points" + (bonus ? ", bonus de série" : "") }) : null,
+        !ok && w.solution ? w.solution() : null,
+        el("p", { text: ex.expl }),
+        el("p", { class: "mnote", text: mtxt })
+      );
+      fb.append(boxEl);
+      var lastQ = S.pos === len - 1;
+      actions.textContent = "";
+      var next = el("button", {
+        class: "btn " + (lastQ ? "accent" : ""), type: "button",
+        onclick: function () { if (lastQ) finish(); else { S.pos++; render(); } },
+      }, lastQ ? "Voir le résultat" : "Question suivante");
+      actions.append(next);
+      next.focus({ preventScroll: true });
+      boxEl.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    }
+
+    validate.addEventListener("click", function () {
+      if (!w.complete()) return;
+      if (w.selfEval) {
+        var model = w.reveal();
+        fb.append(model);
+        actions.textContent = "";
+        actions.append(
+          el("span", { class: "selfq", text: "Votre réponse est-elle juste ?" }),
+          el("button", { class: "btn", type: "button", onclick: function () { model.classList.add("done"); conclude(true); } }, "Oui, j’ai réussi"),
+          el("button", { class: "btn ghost", type: "button", onclick: function () { model.classList.add("done"); conclude(false); } }, "Non, à revoir")
+        );
+        model.scrollIntoView({ block: "nearest", behavior: "smooth" });
+        return;
+      }
+      conclude(w.check());
+    });
+
+    var lab = serieLabel();
+    app.append(
+      topbar(lab[0], lab[1], S.kind === "theme" ? el("button", { class: "linkbtn", type: "button", onclick: function () { go({ view: "rappel", theme: S.theme, slide: 0 }); } }, "Revoir le rappel") : null),
+      el("section", { class: "stage", "aria-labelledby": "q-title" },
+        el("div", { class: "progress" }, fill),
+        el("div", { class: "stage-body" },
+          el("div", { class: "qhead" },
+            el("div", { class: "step" },
+              (S.mode === "errors" ? "Reprise des erreurs · " : "") + "Question " + (S.pos + 1) + " sur " + len,
+              "  ", el("span", { class: "type", text: TYPE_LABEL[ex.type] })),
+            el("div", { class: "pills" }, ptsNode, streakNode)
+          ),
+          S.kind === "jour" ? el("div", { class: "from", text: THEMES[th].label + " · " + THEMES[th].titre }) : null,
+          el("h3", { id: "q-title", tabindex: "-1", "data-focus": true, text: ex.type === "vf" ? "« " + ex.q + " »" : ex.q }),
+          ex.contexte ? el("p", { class: "scenario", text: ex.contexte }) : null,
+          ex.figure ? fig(ex.figure) : null,
+          w.node,
+          fb,
+          actions
+        )
+      )
+    );
+  }
+
+  function finish() {
+    var ok = 0;
+    S.queue.forEach(function (r) { if (S.results[key(r)]) ok++; });
+    var misses = S.queue.filter(function (r) { return !S.results[key(r)]; });
+    var hadBadge = badgeReady();
+    var starsBefore = S.kind === "theme" ? stars(S.theme) : 0;
+    if (S.kind === "theme" && S.mode === "full") {
+      var t = THEMES[S.theme], prev = store.th[t.id];
+      store.th[t.id] = { best: Math.max(prev ? prev.best : 0, ok), total: S.queue.length, last: ok };
+    }
+    if (S.kind === "jour") store.lastJour = today();
+    saveStore();
+    go({
+      view: "resultat", kind: S.kind, theme: S.theme, ok: ok, total: S.queue.length, misses: misses, mode: S.mode,
+      gained: S.gained, streakMax: S.streakMax, acquired: S.acquired,
+      newBadge: !hadBadge && badgeReady(), starsBefore: starsBefore,
+    });
+  }
+
+  // ---------------------------------------------------------------- résultat
+  function viewResultat() {
+    var ratio = S.ok / S.total;
+    var msg = S.ok === S.total ? "Série réussie sans erreur."
+      : ratio >= 0.7 ? "Bonne série. Reprenez les questions manquées pour consolider."
+      : "Relisez le rappel, puis refaites la série.";
+    var lab = serieLabel();
+    var kind = S.kind, th = S.theme, misses = S.misses;
+    var nextTheme = kind === "theme" && th < THEMES.length - 1 ? th + 1 : null;
+    var st = kind === "theme" && scored(th) ? stars(th) : null;
+
+    app.append(
+      topbar(lab[0], lab[1]),
+      el("section", { class: "stage", "aria-labelledby": "r-title" },
+        el("div", { class: "progress" }, el("div", { style: "width:100%" })),
+        el("div", { class: "stage-body" },
+          el("div", { class: "step", text: S.mode === "errors" ? "Résultat de la reprise" : "Résultat de la série" }),
+          el("h2", { id: "r-title", tabindex: "-1", "data-focus": true, text: lab[1] || lab[0] }),
+          el("div", { class: "score", text: S.ok + " / " + S.total }),
+          el("p", { style: "margin:0", text: msg }),
+          kind === "theme" && S.mode === "full" ? SuiviEC.bouton({ ex: "afp-gerer-changements-" + THEMES[th].id, titre: "Révisions Gérer les changements · " + THEMES[th].titre, score: S.ok, sur: S.total }) : SuiviEC.aide("Pour envoyer votre résultat à votre enseignant, faites une série ou un thème complet. Le bouton n’apparaît pas en révision du jour ni quand vous refaites vos erreurs."),
+          el("div", { class: "stats small" },
+            stat("+" + S.gained, "points gagnés"),
+            stat(S.streakMax, "meilleure série"),
+            stat(S.acquired, S.acquired > 1 ? "nouvelles questions acquises" : "nouvelle question acquise")),
+          st !== null ? el("div", { class: "starline" }, starNode(st), el("span", { text: st > S.starsBefore ? "Nouvelle étoile pour ce thème." : "Étoiles de ce thème." })) : null,
+          st !== null && st < 3 ? el("p", { class: "muted", text: "Une étoile à 80 %, une pour une série sans faute, une quand toutes les questions du thème sont acquises." }) : null,
+          S.newBadge ? el("div", { class: "badge won" }, el("span", { class: "medal", "aria-hidden": "true", text: "★" }),
+            el("div", null, el("strong", { text: "Badge obtenu, prêt·e pour l’évaluation" }), el("p", { text: "Vous avez atteint l’objectif. Gardez le rythme avec la révision du jour." }))) : null,
+          misses.length ? el("div", null,
+            el("h3", { style: "margin:0 0 6px", text: "Questions à revoir" }),
+            el("ol", { class: "misses" }, misses.map(function (r) { return el("li", { text: THEMES[r[0]].exercices[r[1]].q }); }))
+          ) : null,
+          el("div", { class: "actions" },
+            misses.length ? el("button", { class: "btn accent", type: "button", onclick: function () { startQueue(kind, th, misses, "errors"); } }, "Refaire mes erreurs (" + misses.length + ")") : null,
+            kind === "theme"
+              ? el("button", { class: "btn", type: "button", onclick: function () { startTheme(th); } }, "Refaire toute la série")
+              : el("button", { class: "btn", type: "button", onclick: startJour }, "Nouvelle révision du jour"),
+            kind === "theme" ? el("button", { class: "btn ghost", type: "button", onclick: function () { go({ view: "rappel", theme: th, slide: 0 }); } }, "Revoir le rappel") : null,
+            nextTheme !== null ? el("button", { class: "btn ghost", type: "button", onclick: function () { go({ view: "rappel", theme: nextTheme, slide: 0 }); } }, THEMES[nextTheme].final ? "Série finale" : THEMES[nextTheme].bonus ? "Pour aller plus loin" : THEMES[nextTheme].cas ? "Cas complet" : "Thème suivant") : null
+          )
+        )
+      )
+    );
+  }
+
+  render();
+})();
+
+</script>
+
+</body></html>

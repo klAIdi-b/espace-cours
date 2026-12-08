@@ -1,0 +1,388 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Révisions, modérateur de feed</title>
+<script id="suivi-ec">
+// ---------------------------------------------------------------- suivi des exercices (Espace cours)
+// Bouton « Envoyer mon résultat à l'enseignant » : ouvre le Google Form de l'enseignant (compte eduge), déjà rempli.
+// Rien n'est envoyé sans ce clic, puis le clic sur « Envoyer » dans le formulaire.
+(function(){
+  var FORM = {"url":"https://docs.google.com/forms/d/e/1FAIpQLSfslOOOdaTYM58H3aXUpuOAjlAvKFBimegRlKyQglnJKoMLvQ/viewform","champs":{"ex":"entry.1931998358","titre":"entry.1982676462","cours":"entry.1709187195","classe":"entry.1860396507","score":"entry.56671771","sur":"entry.641575250","points":"entry.1004497509","c":"entry.1943095132"}};
+  var COURS = "C6 Marketing", CLASSE = "3e CFC";
+  function controle(ex, score, sur){ var s=String(ex)+"|"+score+"|"+sur+"|espace-cours-suivi-2026", x=0x811c9dc5; for(var i=0;i<s.length;i++){ x^=s.charCodeAt(i); x=Math.imul(x,0x01000193)>>>0; } return (x>>>0).toString(36); }
+  function enc(v){ return encodeURIComponent(String(v)).replace(/[!'()*]/g,function(c){ return "%"+c.charCodeAt(0).toString(16).toUpperCase(); }); }
+  function slug(t){ return String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40); }
+  function style(){
+    if(document.getElementById("suivi-ec-style")) return;
+    var s=document.createElement("style"); s.id="suivi-ec-style";
+    s.textContent=".suivi-ec{margin:16px 0 6px;display:grid;justify-items:center;gap:6px;text-align:center}"+
+      ".suivi-ec a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border-radius:12px;background:#E8601C;color:#fff;font:700 17px/1.2 Arial,Helvetica,sans-serif;text-decoration:none;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18);-webkit-tap-highlight-color:transparent;touch-action:manipulation}"+
+      "@media (hover:hover){.suivi-ec a:hover{background:#C4501A}}.suivi-ec a:focus-visible{outline:3px solid #1F4E78;outline-offset:3px}"+
+      ".suivi-ec p{margin:0;max-width:56ch;font-size:13px;line-height:1.45;opacity:.85}"+
+      ".suivi-ec-aide{margin:14px auto 6px;max-width:56ch;font-size:14px;line-height:1.45;text-align:center;opacity:.85}";
+    (document.head||document.documentElement).appendChild(s);
+  }
+  window.SuiviEC = {
+    slug: slug,
+    // o = { ex, titre, score, sur, points?, tu? } ; renvoie un élément à placer sous le résultat
+    bouton: function(o){
+      style();
+      var v={ ex:o.ex, titre:o.titre, cours:COURS, classe:CLASSE, score:o.score, sur:o.sur, points:o.points==null?"":o.points, c:controle(o.ex,o.score,o.sur) };
+      var q=["usp=pp_url"].concat(Object.keys(FORM.champs).map(function(k){ return FORM.champs[k]+"="+enc(v[k]); })).join("&");
+      var d=document.createElement("div"); d.className="suivi-ec";
+      var a=document.createElement("a"); a.href=FORM.url+"?"+q; a.target="_blank"; a.rel="noopener"; a.id="envoyer-resultat";
+      a.textContent="Envoyer mon résultat à l’enseignant";
+      var p=document.createElement("p");
+      p.textContent= o.tu
+        ? "Un formulaire s’ouvre, déjà rempli. Connecte-toi avec ton adresse eduge (pas ton adresse personnelle), coche « Enregistrer mon adresse e-mail », puis appuie sur « Envoyer »."
+        : "Un formulaire s’ouvre, déjà rempli. Connectez-vous avec votre adresse eduge (pas votre adresse personnelle), cochez « Enregistrer mon adresse e-mail », puis appuyez sur « Envoyer ».";
+      d.appendChild(a); d.appendChild(p); return d;
+    },
+    // phrase affichée à la place du bouton quand l'envoi n'est pas proposé
+    aide: function(texte){ style(); var p=document.createElement("p"); p.className="suivi-ec-aide"; p.textContent=texte; return p; }
+  };
+})();
+</script>
+<style>
+:root{--bg:#F3F6FA;--sf:#FFFFFF;--ink:#14263B;--mu:#526579;--li:#CFDDEA;--he:#1F4E78;--pr:#1F4E78;--pi:#FFFFFF;--so:#D6E4F0;--ac:#E8601C;--ok:#1D7447;--oks:#E3F2E9;--ko:#B3261E;--kos:#FBE8E6;color-scheme:light}
+:root[data-theme=dark]{--bg:#0D1824;--sf:#152538;--ink:#E6EDF5;--mu:#9DB0C4;--li:#2A4059;--he:#9CC3E8;--pr:#3A77AD;--pi:#FFFFFF;--so:#1B3149;--ac:#F0793C;--ok:#5CC18C;--oks:#16362A;--ko:#F07A72;--kos:#3B1D1D;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+header{background:var(--pr);color:var(--pi);padding:14px 18px;display:flex;align-items:center;gap:12px}
+header .t{flex:1;min-width:0}header h1{font-size:19px;margin:0;line-height:1.25}header .s{font-size:13px;opacity:.85}
+header button{background:transparent;border:1px solid rgba(255,255,255,.5);color:var(--pi);border-radius:8px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer}
+main{max-width:760px;margin:0 auto;padding:18px 14px 60px}
+h2{color:var(--he);font-size:21px;margin:8px 0 12px}h3{color:var(--he);font-size:17px;margin:0 0 6px}
+.card{background:var(--sf);border:1px solid var(--li);border-radius:12px;padding:16px;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.btn{display:inline-block;background:var(--pr);color:var(--pi);border:0;border-radius:10px;padding:11px 16px;font:inherit;font-weight:600;cursor:pointer;margin:4px 6px 4px 0}
+.btn.ac{background:var(--ac)}.btn.gh{background:transparent;color:var(--he);border:1px solid var(--li)}.btn:disabled{opacity:.45;cursor:default}
+.bar{height:8px;background:var(--so);border-radius:6px;overflow:hidden;margin:8px 0 4px}.bar i{display:block;height:100%;background:var(--ac)}
+.mu{color:var(--mu);font-size:14px}.tag{display:inline-block;font-size:12px;font-weight:700;color:var(--ac);text-transform:uppercase;letter-spacing:.06em}
+.opt{display:block;width:100%;text-align:left;background:var(--sf);color:var(--ink);border:2px solid var(--li);border-radius:10px;padding:12px 14px;margin:8px 0;font:inherit;cursor:pointer}
+.opt.sel{border-color:var(--pr);background:var(--so)}.opt.ok{border-color:var(--ok);background:var(--oks)}.opt.ko{border-color:var(--ko);background:var(--kos)}
+.ctx{background:var(--so);border-left:4px solid var(--pr);padding:10px 14px;border-radius:0 8px 8px 0;margin:0 0 12px}
+.q{font-size:18px;font-weight:600;margin:0 0 10px}
+.fb{margin-top:12px;padding:12px 14px;border-radius:10px}.fb.ok{background:var(--oks);border:1px solid var(--ok)}.fb.ko{background:var(--kos);border:1px solid var(--ko)}.fb.ne{background:var(--so);border:1px solid var(--li)}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--li)}.row:last-child{border-bottom:0}.row .l{flex:1 1 220px}
+.chip{border:2px solid var(--li);background:var(--sf);color:var(--ink);border-radius:20px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}.chip.sel{border-color:var(--pr);background:var(--so);font-weight:600}
+.chip.ok{border-color:var(--ok);background:var(--oks)}.chip.ko{border-color:var(--ko);background:var(--kos)}
+select{font:inherit;padding:6px 8px;border-radius:8px;border:2px solid var(--li);background:var(--sf);color:var(--ink);max-width:100%}
+select.ok{border-color:var(--ok)}select.ko{border-color:var(--ko)}
+textarea{width:100%;min-height:110px;font:inherit;padding:10px;border-radius:10px;border:2px solid var(--li);background:var(--sf);color:var(--ink)}
+.top .btn{white-space:nowrap;margin:0}.sure{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.flash{min-height:200px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:21px;font-weight:600;cursor:pointer;background:var(--sf);border:2px solid var(--li);border-radius:14px;padding:24px}
+.flash.back{background:var(--so);font-weight:400;font-size:18px}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{border:1px solid var(--li);padding:6px 8px;text-align:left}th{background:var(--pr);color:var(--pi)}
+ul{padding-left:20px;margin:6px 0}.plus{border-left:4px solid var(--ac)}
+.mem{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.mem button{min-height:92px;border:2px solid var(--li);border-radius:10px;background:var(--pr);color:var(--pi);font:inherit;font-size:14px;line-height:1.3;padding:6px;cursor:pointer}
+.mem button.up{background:var(--sf);color:var(--ink);border-color:var(--he)}
+.mem button.done{background:var(--oks);color:var(--ink);border-color:var(--ok);cursor:default}
+.mem button.bad{background:var(--kos);color:var(--ink);border-color:var(--ko)}
+@media(min-width:700px){.mem{grid-template-columns:repeat(4,1fr)}}
+.post{border:1px solid var(--li);border-radius:14px;overflow:hidden;background:var(--sf);max-width:420px;margin:10px auto}
+.post .ph{display:flex;align-items:center;gap:8px;padding:8px 10px;font-weight:700;font-size:14px}
+.post .av{width:30px;height:30px;border-radius:50%;background:var(--ac);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px}
+.post .vis{aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;text-align:center;padding:18px;font-size:19px;font-weight:700;line-height:1.3}
+.post .vis.st{aspect-ratio:9/12}
+.post .cap{padding:8px 10px 12px;font-size:14px;line-height:1.4}
+.post .fmt{font-size:12px;color:var(--mu);padding:0 10px 8px}
+.fbtn{display:flex;gap:10px;justify-content:center;margin:10px 0}
+</style></head><body>
+<header><div class="t"><h1>Révisions, modérateur de feed</h1><div class="s">C6 Marketing · Chapitre 32 · Employé·e de commerce CFC, 3e année</div></div><button id="th" type="button">Thème</button></header>
+<main id="m"></main>
+<script>
+(function(){
+var D={"code": "C6_Ch32", "title": "Révisions, modérateur de feed", "sub": "C6 Marketing · Chapitre 32 · Employé·e de commerce CFC, 3e année", "welcome": {"title": "Réviser le chapitre 32", "text": "Devenez responsable de la modération. Décidez si chaque publication peut partir, et trouvez le problème quand il y en a un. Travaillez ensuite les quatre thèmes."}, "special": {"kind": "feed", "tag": "Méthode du chapitre", "title": "Modérateur de feed", "text": "Dix publications tirées au hasard. Publier ou corriger ? Une bonne décision avec le bon motif rapporte 2 points, une bonne décision avec un motif inexact 1 point. Battez votre record.", "n": 10, "posts": [{"acct": "@gelateria.jonction", "fmt": "Publication 4:5", "visual": "Il fait 2 °C.<br>Parfait.", "bg": "#1F4E78", "caption": "Il fait 2 °C. Parfait pour une glace au marron. Code HIVER en caisse jusqu’au 31 janvier. #glacegenève #jonction", "ok": true, "reasons": [], "a": 0, "why": "Accroche, appel à l’action, hashtags pertinents, contraste fort."}, {"acct": "@le.de.carouge", "fmt": "Reel 9:16", "visual": "TOURNOI DU MARDI", "bg": "#E8601C", "caption": "Bonjour à tous ! Nous sommes très heureux de vous annoncer que… #jeux #fun #love #instagood #happy #game #friday #genève", "ok": false, "reasons": ["La légende commence sans accroche et les hashtags sont trop nombreux et vagues", "Le format est faux", "Il manque la mention #pub", "La musique n’est pas autorisée"], "a": 0, "why": "Une légende accroche dès la première ligne et garde trois à cinq hashtags précis."}, {"acct": "@seconde.vie.ge", "fmt": "Publication 4:5", "visual": "Nouvelle sélection", "bg": "#ffffff", "fg": "#F4E04D", "caption": "La sélection du jeudi est en ligne. Réservez par message. #secondemain #plainpalais", "ok": false, "reasons": ["Le texte jaune clair sur fond blanc manque de contraste", "La légende est trop longue", "Le format est faux", "Il faut sponsoriser"], "a": 0, "why": "Contraste minimum de 4,5 pour 1 pour un texte courant (WCAG)."}, {"acct": "@petit.torrefacteur", "fmt": "Reel 9:16, tube d’un artiste connu en fond sonore", "visual": "Café en 2 minutes", "bg": "#4E2A1E", "caption": "Un vrai café en 2 minutes. Code ETUDIANT. #cafégenève", "ok": false, "reasons": ["Un compte professionnel ne peut pas utiliser ce tube sans licence", "La légende est trop courte", "Il manque un logo", "Le format 9:16 est faux"], "a": 0, "why": "Usage commercial, utiliser la Sound Collection ou une musique autorisée."}, {"acct": "@ferme.des.pousses", "fmt": "Story 9:16", "story": true, "visual": "Quel légume pour vos enfants ?<br>Carotte · Courgette", "bg": "#2E7D32", "caption": "Sondage du jour", "ok": true, "reasons": [], "a": 0, "why": "Format story, contenu divertissant qui fait participer, lisible."}, {"acct": "@lea.genevelife", "fmt": "Publication 4:5", "visual": "Mon nouveau spot préféré", "bg": "#8E44AD", "caption": "Mon nouveau spot préféré à Carouge 😍 (soirée offerte par le bar)", "ok": false, "reasons": ["La collaboration n’est pas signalée clairement au début, par exemple #pub", "Il y a un emoji", "Le format est faux", "Il manque un sondage"], "a": 0, "why": "Une contrepartie (soirée offerte) impose une mention claire et visible au début (principe B.15)."}, {"acct": "@escape.rhone", "fmt": "Publication 4:5, photo de clients reconnaissables, sans leur accord", "visual": "Équipe gagnante du jour", "bg": "#1F4E78", "caption": "Bravo à l’équipe de ce midi, sortie en 42 minutes ! Réservez vos sorties d’équipe, lien en bio.", "ok": false, "reasons": ["Les personnes reconnaissables n’ont pas donné leur accord", "La légende manque d’appel à l’action", "Le format est faux", "Il faut plus de hashtags"], "a": 0, "why": "Droit à l’image, on demande l’accord avant de publier."}, {"acct": "@gelateria.jonction", "fmt": "Publication 4:5", "visual": "CONCOURS", "bg": "#E8601C", "caption": "Concours gratuit, commentez votre parfum préféré et identifiez un ami. Tirage le 10 mars. Conditions en bio. #concoursgenève", "ok": true, "reasons": [], "a": 0, "why": "Jeu gratuit à but promotionnel, avec des conditions claires."}, {"acct": "@fabrique.pates", "fmt": "Reel en format paysage 16:9", "visual": "Recette en 5 minutes", "bg": "#C0392B", "caption": "5 minutes chrono. Kit 8.90 à Plainpalais, code RENTRÉE. #pâtesfraîches #étudiantgenève", "ok": false, "reasons": ["Un Reel se tourne en vertical 9:16", "La légende est mauvaise", "Le prix ne doit pas apparaître", "Il manque #pub"], "a": 0, "why": "En paysage, la vidéo n’occupe qu’une petite bande de l’écran."}, {"acct": "@le.de.carouge", "fmt": "Carrousel 4:5", "visual": "5 jeux pour une soirée à 4", "bg": "#1F4E78", "caption": "5 jeux testés pour une soirée à 4, du plus simple au plus fou. Lequel vous tente ? #jeuxdesociété #carouge", "ok": true, "reasons": [], "a": 0, "why": "Contenu informatif, format adapté, question qui fait réagir."}, {"acct": "@seconde.vie.ge", "fmt": "Publication 4:5", "visual": "-50 % -50 % -50 %", "bg": "#E8601C", "caption": "Promo ! Promo ! Promo ! (8e promotion sur les 10 dernières publications)", "ok": false, "reasons": ["Trop de contenus promotionnels, le compte lasse son public", "Le format est faux", "Il manque un logo", "La couleur est interdite"], "a": 0, "why": "Viser environ 80 % de contenus utiles ou divertissants et 20 % promotionnels."}, {"acct": "@ferme.des.pousses", "fmt": "Reel 9:16, sous-titré, musique de la Sound Collection", "visual": "La récolte de 6 h", "bg": "#2E7D32", "caption": "Cueillis ce matin, chez vous ce soir. Panier d’essai avec le code ESSAI. #local #meyrin", "ok": true, "reasons": [], "a": 0, "why": "Vertical, sous-titres, musique autorisée, appel à l’action."}, {"acct": "@petit.torrefacteur", "fmt": "Logo de 40 pixels collé au bord, étiré en largeur", "visual": "Mélange de rentrée", "bg": "#4E2A1E", "caption": "Notre mélange de rentrée est arrivé. Lien en bio. #cafégenève", "ok": false, "reasons": ["Le logo est déformé et sans zone de protection", "La légende est trop courte", "Il faut un sondage", "Le format est faux"], "a": 0, "why": "La charte interdit de déformer le logo et impose un espace autour."}, {"acct": "@escape.rhone", "fmt": "Publication LinkedIn", "visual": "Sortie d’équipe, 90 minutes", "bg": "#1F4E78", "caption": "Une sortie d’équipe qui se raconte encore le lundi. Devis en 24 h pour les entreprises genevoises. Lien en commentaire.", "ok": true, "reasons": [], "a": 0, "why": "Réseau adapté aux entreprises, bénéfice clair, appel à l’action."}]}, "themes": [{"id": "t1", "name": "Campagne 360, parcours, réseaux", "rappel": "<ul><li>Médias <b>possédés</b>, <b>payés</b>, <b>gagnés</b>, combinés dans une campagne 360.</li><li>Parcours client, découvrir, s’intéresser, agir, revenir.</li><li>Choisir <b>deux réseaux</b> selon la cible, le format, les ressources et l’objectif.</li><li>Veille, observer sans copier. Sponsoriser un contenu qui marche déjà.</li></ul>", "qs": [{"id": "a1", "t": "cls", "q": "Payé, possédé ou gagné ?", "cats": ["Possédé", "Payé", "Gagné"], "items": [["La newsletter de la marque", 0], ["Une story sponsorisée", 1], ["Un avis Google spontané", 2], ["Le compte Instagram de la marque", 0]], "why": "Ce que l’on contrôle, ce que l’on paie, ce que les autres disent.", "src": "d"}, {"id": "a2", "t": "match", "q": "Associez l’étape du parcours à son indicateur.", "pairs": [["Découvrir", "Personnes touchées"], ["S’intéresser", "Interactions"], ["Agir", "Ventes avec le code"], ["Revenir", "Achats répétés"]], "why": "Un indicateur par étape.", "src": "d"}, {"id": "a3", "t": "qcm", "q": "20 000 vues, aucune vente. Où agir ?", "opts": ["Au passage de l’intérêt à l’action", "Sur la découverte", "Nulle part, c’est un succès", "Sur la fidélité"], "a": 0, "why": "Les gens voient, mais n’agissent pas.", "src": "d"}, {"id": "a4", "t": "qcm", "q": "Vendre des sorties d’équipe aux entreprises, premier réseau ?", "opts": ["LinkedIn", "Snapchat", "Aucun", "Un réseau au hasard"], "a": 0, "why": "Les décideurs en entreprise y sont.", "src": "d"}, {"id": "a5", "t": "vf", "q": "Mieux vaut cinq comptes peu actifs que deux comptes bien tenus.", "a": false, "why": "Faux. Deux réseaux bien tenus valent mieux.", "src": "d"}, {"id": "a6", "t": "qcm", "q": "Selon le Digimonitor 2025, quelle plateforme est la plus utilisée par les internautes suisses de 15 à 75 ans ?", "opts": ["Instagram", "LinkedIn", "Snapchat", "X"], "a": 0, "why": "63 %, devant Facebook et LinkedIn.", "src": "e"}, {"id": "a7", "t": "qcm", "q": "Aucun concurrent n’affiche ses prix. Vous…", "opts": ["y voyez une occasion de vous différencier", "cachez aussi vos prix", "copiez leurs publications", "ignorez l’observation"], "a": 0, "why": "Ce qui manque est souvent une opportunité.", "src": "d"}, {"id": "a8", "t": "free", "q": "Avec 100.–, comment sponsoriser intelligemment ?", "model": "Sponsoriser une semaine le contenu qui a déjà le plus de partages, ciblé sur les 18 à 25 ans de Genève, avec un objectif précis.", "crit": ["contenu qui marche déjà", "cible précise", "durée courte", "objectif"], "src": "d"}]}, {"id": "t2", "name": "Charte, logo, accessibilité, formats", "rappel": "<ul><li><b>Charte graphique</b>, logo, couleurs, typographies, iconographie, règles d’utilisation.</li><li>Logo simple, lisible en petit, déclinable en noir et blanc.</li><li>Contraste d’au moins <b>4,5 pour 1</b> (WCAG), sous-titres, texte alternatif.</li><li>Formats, <b>4:5</b> (1080 × 1350) pour le fil, <b>9:16</b> (1080 × 1920) pour stories et Reels.</li></ul>", "qs": [{"id": "b1", "t": "qcm", "q": "Trois stagiaires, trois styles différents. Quel avantage de la charte manque ?", "opts": ["La cohérence", "Le ciblage", "La viralité", "Le prix"], "a": 0, "why": "La charte unifie l’apparence de la marque.", "src": "d"}, {"id": "b2", "t": "match", "q": "Associez le type de logo.", "pairs": [["Le nom dans une police particulière", "Typographique"], ["Une image seule", "Symbole"], ["Symbole et nom ensemble", "Combiné"], ["Le nom dans une forme de badge", "Emblème"]], "why": "Quatre types.", "src": "d"}, {"id": "b3", "t": "vf", "q": "Un bon logo peut contenir six couleurs et un slogan, cela le rend plus riche.", "a": false, "why": "Faux. Il doit rester simple et lisible en petit.", "src": "d"}, {"id": "b4", "t": "gap", "q": "Complétez.", "text": "Le contraste minimum pour un texte courant est de [0] pour 1. Une story se crée au format [1].", "gaps": [{"opts": ["4,5", "1,5", "10"], "a": "4,5"}, {"opts": ["9:16", "1:1", "16:9"], "a": "9:16"}], "why": "WCAG et formats Instagram.", "src": "e"}, {"id": "b5", "t": "cls", "q": "Règle de la charte respectée ?", "cats": ["Oui", "Non"], "items": [["Logo étiré en largeur", 1], ["Espace vide autour du logo", 0], ["Logo dans une autre couleur « pour changer »", 1], ["Logo blanc sur bleu foncé, fond autorisé", 0]], "why": "Ne jamais déformer ni recolorer le logo.", "src": "d"}, {"id": "b6", "t": "qcm", "q": "Format recommandé pour une publication du fil Instagram ?", "opts": ["4:5, 1080 × 1350", "16:9, 1920 × 1080", "9:16, 1080 × 1920", "2:1"], "a": 0, "why": "Le portrait occupe plus d’écran.", "src": "e"}, {"id": "b7", "t": "qcm", "q": "Pourquoi des sous-titres dans une vidéo ?", "opts": ["Beaucoup regardent sans le son, et c’est plus accessible", "C’est obligatoire par la loi", "Pour remplacer la musique", "Pour allonger la vidéo"], "a": 0, "why": "Compréhension sans le son et accessibilité.", "src": "d"}, {"id": "b8", "t": "free", "q": "Rédigez le texte alternatif d’une photo de trois étudiants qui rient autour d’un jeu.", "model": "« Trois étudiants rient autour d’une table de jeu de société dans un bar à Carouge. »", "crit": ["qui", "quoi", "où, si utile"], "src": "d"}]}, {"id": "t3", "name": "Contenus, légendes, vidéo", "rappel": "<ul><li>Contenus <b>informatifs</b>, <b>divertissants</b>, <b>promotionnels</b>, environ 80/20.</li><li>Légende, accroche, corps, appel à l’action, trois à cinq hashtags.</li><li>Vidéo courte, vertical, accroche immédiate, sous-titres, musique autorisée, appel à l’action. Storyboard.</li></ul>", "qs": [{"id": "c1", "t": "cls", "q": "Quel type de contenu ?", "cats": ["Informatif", "Divertissant", "Promotionnel"], "items": [["Tutoriel recette", 0], ["Mème du lundi", 1], ["-20 % ce week-end", 2], ["Témoignage client", 2]], "why": "Le témoignage sert à convaincre d’acheter.", "src": "d"}, {"id": "c2", "t": "qcm", "q": "6 promotions sur 10 publications. Part de promotion ?", "opts": ["60 %", "6 %", "16 %", "40 %"], "a": 0, "why": "6 ÷ 10 × 100.", "src": "d"}, {"id": "c3", "t": "qcm", "q": "Meilleure première ligne de légende ?", "opts": ["« Il fait 2 degrés. Parfait pour une glace. »", "« Bonjour à tous ! »", "« Nouvelle publication. »", "« Voici une photo. »"], "a": 0, "why": "Elle surprend et donne envie de lire.", "src": "d"}, {"id": "c4", "t": "gap", "q": "Complétez.", "text": "Une légende se termine par un [0] et trois à [1] hashtags.", "gaps": [{"opts": ["appel à l’action", "remerciement", "slogan"], "a": "appel à l’action"}, {"opts": ["cinq", "trente", "un"], "a": "cinq"}], "why": "Dire quoi faire, peu de hashtags pertinents.", "src": "d"}, {"id": "c5", "t": "vf", "q": "Une musique connue devient libre si la vidéo dure moins de 30 secondes.", "a": false, "why": "Faux. Aucune durée ne rend une musique libre.", "src": "e"}, {"id": "c6", "t": "qcm", "q": "Musique sûre pour le Reel publicitaire d’un compte professionnel ?", "opts": ["La Sound Collection de Meta", "Le dernier tube à la mode", "Une chanson de film", "N’importe quelle musique si on cite l’artiste"], "a": 0, "why": "Libre de droits, utilisable à des fins commerciales selon l’aide Instagram.", "src": "e"}, {"id": "c7", "t": "match", "q": "Associez la règle de la vidéo à sa raison.", "pairs": [["Vertical", "Plein écran sur téléphone"], ["Accroche immédiate", "Les premières secondes décident"], ["Sous-titres", "Compréhensible sans le son"], ["Appel à l’action", "Dire quoi faire à la fin"]], "why": "Cinq règles de la vidéo courte.", "src": "d"}, {"id": "c8", "t": "free", "q": "Réécrivez « Nouveau produit disponible ! #food #love ».", "model": "« Des pâtes fraîches prêtes en 5 minutes. Kit étudiant à Plainpalais, code RENTRÉE. #pâtesfraîches #étudiantgenève »", "crit": ["accroche", "bénéfice", "appel à l’action", "hashtags précis"], "src": "d"}]}, {"id": "t4", "name": "Règles, calendrier, budget, indicateurs", "rappel": "<ul><li>Accord des personnes reconnaissables. Concours gratuit avec conditions (LJAr). E-mails publicitaires avec consentement, expéditeur clair, désinscription (LCD).</li><li>Calendrier, objectif, fréquence, dates clés, calendrier, variété.</li><li>Page de destination, une page, un objectif, un bouton.</li><li>Budget, production, sponsorisation, influence, outils, réserve. Taux d’engagement = interactions ÷ personnes touchées × 100.</li></ul>", "qs": [{"id": "d1", "t": "cls", "q": "Conforme ou non ?", "cats": ["Conforme", "Non conforme"], "items": [["Concours gratuit avec conditions publiées", 0], ["Newsletter à une liste achetée", 1], ["Photo d’un client sans son accord", 1], ["Newsletter avec opt-in et lien de désinscription", 0]], "why": "Consentement, accord, conditions claires.", "src": "d"}, {"id": "d2", "t": "qcm", "q": "Quelle loi règle la publicité de masse par e-mail ?", "opts": ["La LCD", "La LPM", "La loi sur les jeux d’argent", "Le Code des obligations sur le bail"], "a": 0, "why": "LCD, art. 3 al. 1 let. o.", "src": "e"}, {"id": "d3", "t": "qcm", "q": "Douze publications la première semaine puis plus rien. Problème ?", "opts": ["La fréquence n’est pas régulière", "Le contraste", "Le logo", "Le droit à l’image"], "a": 0, "why": "Un calendrier garde un rythme régulier.", "src": "d"}, {"id": "d4", "t": "qcm", "q": "Le lien d’une story mène à la page d’accueil générale. Mieux vaut…", "opts": ["une page de destination avec un seul bouton", "plus de liens", "un formulaire de vingt champs", "aucun lien"], "a": 0, "why": "Une page, un objectif, un bouton.", "src": "d"}, {"id": "d5", "t": "gap", "q": "Complétez.", "text": "400.– de sponsorisation sur 1 000.– représentent [0]. 200 interactions pour 4 000 personnes donnent un taux de [1].", "gaps": [{"opts": ["40 %", "4 %", "25 %"], "a": "40 %"}, {"opts": ["5 %", "20 %", "0,5 %"], "a": "5 %"}], "why": "Part = poste ÷ total × 100. Taux = interactions ÷ personnes touchées × 100.", "src": "d"}, {"id": "d6", "t": "match", "q": "Associez la date clé à la période.", "pairs": [["Rentrée", "Fin août, septembre"], ["Escalade", "Décembre"], ["Saint-Valentin", "14 février"], ["Fin des examens", "Juin"]], "why": "Dates utiles pour une cible de 18 à 25 ans à Genève.", "src": "d"}, {"id": "d7", "t": "qcm", "q": "Pourquoi garder une réserve dans le budget ?", "opts": ["Pour sponsoriser ce qui marche le mieux", "Pour la rendre au client", "Pour acheter des abonnés", "Par obligation légale"], "a": 0, "why": "On renforce le contenu qui fonctionne.", "src": "d"}, {"id": "d8", "t": "free", "q": "Proposez un indicateur et une valeur visée pour l’étape « agir » d’une campagne de kits pâtes.", "model": "150 kits vendus avec le code RENTRÉE entre le 1er et le 28 septembre, comptés en caisse.", "crit": ["indicateur mesurable", "valeur et échéance", "moyen de mesure"], "src": "d"}]}], "mix": [{"id": "m1", "t": "qcm", "q": "Organique ou sponsorisé ? « Mention Sponsorisé. »", "opts": ["Sponsorisé", "Organique", "Gagné", "Possédé uniquement"], "a": 0, "why": "La plateforme l’ajoute aux contenus payés.", "src": "d"}, {"id": "m2", "t": "qcm", "q": "Story ou publication du fil ? « 1080 × 1920. »", "opts": ["Story", "Publication du fil", "Logo", "Bannière"], "a": 0, "why": "9:16.", "src": "d"}, {"id": "m3", "t": "qcm", "q": "Informatif ou promotionnel ? « Astuce pour garder les pâtes fraîches. »", "opts": ["Informatif", "Promotionnel", "Divertissant", "Gagné"], "a": 0, "why": "Utile, sans vente directe.", "src": "d"}, {"id": "m4", "t": "qcm", "q": "Charte ou calendrier ? « Une police pour les titres, une pour le texte. »", "opts": ["Charte", "Calendrier", "Budget", "Veille"], "a": 0, "why": "Règles visuelles.", "src": "d"}, {"id": "m5", "t": "qcm", "q": "LCD ou LJAr ? « Concours gratuit pour promouvoir un produit. »", "opts": ["LJAr, qui l’exclut de son champ s’il est gratuit", "LCD uniquement", "Aucune loi", "Loi sur les marques"], "a": 0, "why": "Art. 1 al. 2 let. d LJAr.", "src": "e"}, {"id": "m6", "t": "qcm", "q": "Visibilité ou conversion ? « Ventes avec le code. »", "opts": ["Conversion", "Visibilité", "Engagement", "Fidélité"], "a": 0, "why": "La personne a agi.", "src": "d"}, {"id": "m7", "t": "qcm", "q": "Veille ou copie ? « S’inspirer du format recette en 15 secondes. »", "opts": ["Veille, s’inspirer d’un format est permis", "Copie interdite", "Publicité cachée", "Concours"], "a": 0, "why": "On s’inspire d’un format, on ne copie pas un visuel.", "src": "d"}, {"id": "m8", "t": "qcm", "q": "Possédé ou gagné ? « Article d’un journal local sur la marque. »", "opts": ["Gagné", "Possédé", "Payé", "Aucun"], "a": 0, "why": "Les autres parlent de la marque.", "src": "d"}], "repriseTitle": "Questions de reprise des chapitres précédents", "reprise": [{"id": "r1", "t": "qcm", "q": "La méthode CAB va de…", "opts": ["la caractéristique au bénéfice", "le budget au calendrier", "la cible à la concurrence", "l’avis au blog"], "a": 0, "why": "Chapitre 31.", "src": "d"}, {"id": "r2", "t": "qcm", "q": "Un insight se formule souvent…", "opts": ["« Je… mais… »", "« Nous sommes les meilleurs »", "en chiffres", "en hashtags"], "a": 0, "why": "Chapitre 30.", "src": "d"}], "plus": [{"id": "p1", "t": "qcm", "ctx": "Depuis 2025, Instagram affiche la grille du profil au format 3:4. Les publications 4:5 y sont légèrement recadrées sur les côtés.", "q": "Où placer texte et logo dans une publication 4:5 ?", "opts": ["Au centre", "Collés au bord gauche", "Tout en haut à droite", "Peu importe"], "a": 0, "why": "Le centre reste visible dans le fil et dans la grille.", "src": "e"}, {"id": "p2", "t": "vf", "ctx": "Selon l’aide Instagram, la Sound Collection de Meta propose plus de 14 000 musiques et sons libres de droits, utilisables à des fins commerciales comme la publicité.", "q": "Un compte professionnel peut utiliser ces musiques dans une publicité.", "a": true, "why": "Vrai, c’est leur intérêt.", "src": "e"}, {"id": "p3", "t": "qcm", "ctx": "Le Digimonitor 2025 a interrogé 1 959 internautes de 15 à 75 ans en Suisse en mars et avril 2025.", "q": "Pourquoi préciser l’âge et la date de l’enquête ?", "opts": ["Parce que les usages changent selon l’âge et dans le temps", "Pour faire sérieux", "Par obligation légale", "Ce n’est pas utile"], "a": 0, "why": "Un chiffre sans population ni date peut tromper.", "src": "e"}]};
+var KEY='rev_'+D.code, st={q:{},f:{}};
+try{var raw=localStorage.getItem(KEY); if(raw) st=JSON.parse(raw); if(!st.f) st.f={}; if(!st.q) st.q={};}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
+try{var tm=localStorage.getItem('rev_theme'); if(tm) document.documentElement.setAttribute('data-theme',tm); else if(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.setAttribute('data-theme','dark');}catch(e){}
+document.getElementById('th').onclick=function(){var r=document.documentElement,n=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('rev_theme',n);}catch(e){}};
+var M=document.getElementById('m');
+var today=function(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();};
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function h(s){return String(s);}
+var ALL=[];D.themes.forEach(function(t){t.qs.forEach(function(q){q.th=t.id;ALL.push(q);});});
+(D.mix||[]).forEach(function(q){q.th='mix';ALL.push(q);});(D.reprise||[]).forEach(function(q){q.th='rep';ALL.push(q);});(D.plus||[]).forEach(function(q){q.th='plus';ALL.push(q);});
+function rec(id){return st.q[id]||(st.q[id]={d:[],n:0,last:0,err:false});}
+function acquired(id){return rec(id).d.length>=3;}
+function core(){return ALL.filter(function(q){return q.th!=='plus';});}
+function pct(list){if(!list.length)return 0;return Math.round(100*list.filter(function(q){return acquired(q.id);}).length/list.length);}
+function bar(p){return '<div class="bar"><i style="width:'+p+'%"></i></div>';}
+
+function home(){
+  var c=core(), errs=ALL.filter(function(q){return st.q[q.id]&&st.q[q.id].err;});
+  var s='<div class="card"><h2>'+D.welcome.title+'</h2><p>'+D.welcome.text+'</p>'+bar(pct(c))+'<div class="mu">'+pct(c)+' % des questions acquises. Une question est acquise après trois réussites, lors de trois jours différents.</div>'
+   +'<p><button class="btn ac" id="day">Révision du jour</button><button class="btn gh" id="err"'+(errs.length?'':' disabled')+'>Refaire mes erreurs ('+errs.length+')</button></p></div>';
+  if(D.special) s+='<div class="card"><span class="tag">'+D.special.tag+'</span><h3>'+D.special.title+'</h3><p class="mu">'+D.special.text+'</p><button class="btn" id="sp">Commencer</button></div>';
+  s+='<h2>Les thèmes</h2><div class="grid">';
+  D.themes.forEach(function(t,i){s+='<div class="card"><span class="tag">Thème '+(i+1)+'</span><h3>'+t.name+'</h3>'+bar(pct(t.qs))+'<div class="mu">'+pct(t.qs)+' % acquis, '+t.qs.length+' questions</div><button class="btn" data-t="'+t.id+'">Rappel et série</button></div>';});
+  s+='</div>';
+  if(D.mix&&D.mix.length) s+='<div class="card"><span class="tag">Série finale</span><h3>Les notions à ne pas confondre</h3><p class="mu">Uniquement des questions qui mélangent des notions proches. À faire en dernier.</p><button class="btn" id="mix">Commencer</button></div>';
+  if(D.reprise&&D.reprise.length) s+='<div class="card"><span class="tag">Reprise</span><h3>'+D.repriseTitle+'</h3><button class="btn gh" id="rep">Commencer</button></div>';
+  if(D.plus&&D.plus.length) s+='<div class="card plus"><span class="tag">Pour aller plus loin</span><h3>Au-delà du dossier</h3><p class="mu">Ces questions élargissent le cours avec l’actualité. Elles ne font pas partie de l’évaluation.</p><button class="btn gh" id="plus">Commencer</button></div>';
+  s+='<div class="card"><h3>Plan conseillé avant l’évaluation</h3><table><tr><th>Quand</th><th>Quoi</th></tr><tr><td>J-7</td><td>Chaque thème, rappel puis série complète.</td></tr><tr><td>J-4</td><td>Révision du jour, puis vos erreurs.</td></tr><tr><td>J-2</td><td>Révision du jour, puis les notions à ne pas confondre.</td></tr><tr><td>J-1</td><td>Révision du jour seulement. Relisez les rappels des thèmes les moins acquis.</td></tr></table>'
+   +'<p><button class="btn gh" id="rs">Effacer ma progression</button></p></div>';
+  M.innerHTML=s; scrollTo(0,0);
+  document.getElementById('day').onclick=function(){var c2=core();var na=shuf(c2.filter(function(q){return !acquired(q.id);}));var ac=c2.filter(function(q){return acquired(q.id);}).sort(function(a,b){return rec(a.id).last-rec(b.id).last;});run(na.concat(ac).slice(0,10),'Révision du jour',false);};
+  document.getElementById('err').onclick=function(){run(shuf(errs),'Mes erreurs',false);};
+  [].forEach.call(document.querySelectorAll('[data-t]'),function(b){b.onclick=function(){theme(b.getAttribute('data-t'));};});
+  var x;
+  if(x=document.getElementById('mix')) x.onclick=function(){run(shuf(D.mix),'Notions à ne pas confondre',false);};
+  if(x=document.getElementById('rep')) x.onclick=function(){run(shuf(D.reprise),'Reprise',false);};
+  if(x=document.getElementById('plus')) x.onclick=function(){run(shuf(D.plus),'Pour aller plus loin',false);};
+  if(x=document.getElementById('sp')) x.onclick=function(){SPECIAL[D.special.kind]();};
+  document.getElementById('rs').onclick=function(){if(confirmBox()){st={q:{},f:{}};save();home();}};
+}
+var askReset=false;
+function confirmBox(){ if(askReset){askReset=false;return true;} askReset=true; var b=document.getElementById('rs'); b.textContent='Cliquez encore pour confirmer'; return false; }
+
+function theme(id){
+  var t=D.themes.filter(function(x){return x.id===id;})[0];
+  M.innerHTML='<div class="top"><button class="btn gh" id="bk">← Accueil</button></div><div class="card"><span class="tag">Rappel</span><h2>'+t.name+'</h2>'+t.rappel+'</div><button class="btn ac" id="go">Lancer la série ('+t.qs.length+' questions)</button>';
+  scrollTo(0,0);
+  document.getElementById('bk').onclick=home;
+  document.getElementById('go').onclick=function(){run(shuf(t.qs),t.name,true);};
+}
+
+function run(list,title,full){
+  var i=0, res=[];
+  function next(){ if(i>=list.length) return end(); show(list[i]); }
+  function show(q){
+    var s='<div class="top"><button class="btn gh" id="bk">← Accueil</button><span class="mu">'+title+', '+(i+1)+' / '+list.length+'</span></div><div class="card">';
+    if(q.ctx) s+='<div class="ctx">'+q.ctx+'</div>';
+    s+='<p class="q">'+q.q+'</p><div id="zone"></div><div class="sure" id="sure"><button class="btn" data-s="1">Valider, je suis sûr</button><button class="btn gh" data-s="0">Valider, pas sûr</button></div><div id="fb"></div></div>';
+    M.innerHTML=s; scrollTo(0,0);
+    document.getElementById('bk').onclick=home;
+    var Z=document.getElementById('zone'), get=RENDER[q.t](q,Z);
+    [].forEach.call(document.querySelectorAll('[data-s]'),function(b){b.onclick=function(){
+      var r=get(); if(r===null) return;
+      document.getElementById('sure').style.display='none';
+      var sure=b.getAttribute('data-s')==='1';
+      if(q.t==='free'){ selfEval(q,function(ok){finish(q,ok,sure);}); return; }
+      feedback(q,r.ok,r.msg,sure); finish(q,r.ok,sure,true);
+    };});
+  }
+  function feedback(q,ok,msg,sure){
+    var t=ok?(sure?'Juste.':'Juste, même si vous n’étiez pas sûr. Relisez l’explication pour consolider.'):(sure?'Pas juste, alors que vous étiez sûr. Lisez bien l’explication, c’est une confusion à corriger.':'Pas juste.');
+    document.getElementById('fb').innerHTML='<div class="fb '+(ok?'ok':'ko')+'"><b>'+t+'</b>'+(msg?'<br>'+msg:'')+'<br>'+q.why+(q.src==='e'?'<div class="mu">Enrichissement, au-delà du dossier.</div>':'')+'</div>';
+  }
+  function finish(q,ok,sure,showNext){
+    var r=rec(q.id); r.n++; r.last=Date.now(); r.err=!ok;
+    if(ok&&r.d.indexOf(today())<0) r.d.push(today());
+    if(!ok) r.d=r.d.slice(0, Math.max(0, r.d.length-1));
+    save(); res.push({q:q,ok:ok});
+    var fb=document.getElementById('fb'); var b=document.createElement('button'); b.className='btn ac'; b.textContent=i+1<list.length?'Question suivante':'Voir le bilan'; b.onclick=function(){i++;next();}; fb.appendChild(b);
+  }
+  function selfEval(q,cb){
+    var fb=document.getElementById('fb');
+    fb.innerHTML='<div class="fb ne"><b>Réponse modèle</b><br>'+q.model+'<br><b>Vérifiez votre réponse</b><ul>'+q.crit.map(function(c){return '<li>'+c+'</li>';}).join('')+'</ul><button class="btn" data-e="1">J’ai tous les éléments</button><button class="btn gh" data-e="0">Il me manque des éléments</button></div>';
+    [].forEach.call(fb.querySelectorAll('[data-e]'),function(b){b.onclick=function(){var ok=b.getAttribute('data-e')==='1';fb.innerHTML='<div class="fb ne">'+q.model+'</div>';cb(ok);};});
+  }
+  function end(){
+    var ok=res.filter(function(r){return r.ok;}).length, ko=res.filter(function(r){return !r.ok;});
+    var s='<div class="card"><h2>Bilan, '+title+'</h2><p class="q">'+ok+' réponses justes sur '+res.length+'</p>'+bar(Math.round(100*ok/Math.max(1,res.length)));
+    if(ko.length) s+='<p>À revoir</p><ul>'+ko.map(function(r){return '<li>'+r.q.q+'</li>';}).join('')+'</ul><button class="btn ac" id="redo">Refaire seulement ces erreurs</button>';
+    else s+='<p>Toutes les réponses sont justes. Revenez un autre jour, une question n’est acquise qu’après trois réussites lors de jours différents.</p>';
+    s+='<button class="btn gh" id="bk">Retour à l’accueil</button></div>';
+    M.innerHTML=s; scrollTo(0,0);
+    if(full||/^(Notions à ne pas confondre|Reprise|Pour aller plus loin)$/.test(title)){ var bq=M.querySelector('.card .bar'); if(bq) bq.parentNode.insertBefore(SuiviEC.bouton({ ex: "c6-ch32-" + SuiviEC.slug(title), titre: "Révisions, modérateur de feed · " + title, score: ok, sur: res.length }), bq.nextSibling); } else { var bq2=M.querySelector('.card .bar'); if(bq2) bq2.parentNode.insertBefore(SuiviEC.aide("Pour envoyer votre résultat à votre enseignant, faites une série ou un thème complet. Le bouton n’apparaît pas en révision du jour ni quand vous refaites vos erreurs."), bq2.nextSibling); }
+    document.getElementById('bk').onclick=home;
+    var r=document.getElementById('redo'); if(r) r.onclick=function(){run(shuf(ko.map(function(x){return x.q;})),'Mes erreurs',false);};
+  }
+  next();
+}
+
+var RENDER={
+  qcm:function(q,Z){var order=shuf(q.opts.map(function(o,k){return k;})),sel=null;
+    Z.innerHTML=order.map(function(k){return '<button class="opt" data-k="'+k+'">'+q.opts[k]+'</button>';}).join('');
+    var bs=Z.querySelectorAll('.opt');[].forEach.call(bs,function(b){b.onclick=function(){if(Z.dataset.done)return;[].forEach.call(bs,function(x){x.classList.remove('sel');});b.classList.add('sel');sel=+b.getAttribute('data-k');};});
+    return function(){if(sel===null)return null;Z.dataset.done=1;[].forEach.call(bs,function(b){var k=+b.getAttribute('data-k');if(k===q.a)b.classList.add('ok');else if(k===sel)b.classList.add('ko');});
+      return {ok:sel===q.a,msg:sel!==q.a&&q.no&&q.no[sel]?q.no[sel]:''};};},
+  vf:function(q,Z){var sel=null;Z.innerHTML='<button class="opt" data-v="1">Vrai</button><button class="opt" data-v="0">Faux</button>';var bs=Z.querySelectorAll('.opt');
+    [].forEach.call(bs,function(b){b.onclick=function(){if(Z.dataset.done)return;[].forEach.call(bs,function(x){x.classList.remove('sel');});b.classList.add('sel');sel=b.getAttribute('data-v')==='1';};});
+    return function(){if(sel===null)return null;Z.dataset.done=1;[].forEach.call(bs,function(b){var v=b.getAttribute('data-v')==='1';if(v===q.a)b.classList.add('ok');else if(v===sel)b.classList.add('ko');});return {ok:sel===q.a,msg:''};};},
+  cls:function(q,Z){var items=shuf(q.items.map(function(it,k){return k;})),ch={};
+    Z.innerHTML=items.map(function(k){return '<div class="row"><div class="l">'+q.items[k][0]+'</div><div>'+q.cats.map(function(c,ci){return '<button class="chip" data-i="'+k+'" data-c="'+ci+'">'+c+'</button>';}).join(' ')+'</div></div>';}).join('');
+    var bs=Z.querySelectorAll('.chip');[].forEach.call(bs,function(b){b.onclick=function(){if(Z.dataset.done)return;var k=b.getAttribute('data-i');[].forEach.call(Z.querySelectorAll('[data-i="'+k+'"]'),function(x){x.classList.remove('sel');});b.classList.add('sel');ch[k]=+b.getAttribute('data-c');};});
+    return function(){if(Object.keys(ch).length<q.items.length)return null;Z.dataset.done=1;var bad=[];
+      [].forEach.call(bs,function(b){var k=+b.getAttribute('data-i'),c=+b.getAttribute('data-c');if(c===q.items[k][1])b.classList.add('ok');else if(ch[k]===c)b.classList.add('ko');});
+      q.items.forEach(function(it,k){if(ch[k]!==it[1])bad.push(it[0]+', '+q.cats[it[1]]);});
+      return {ok:!bad.length,msg:bad.length?'À corriger, '+bad.join(' ; ')+'.':''};};},
+  match:function(q,Z){var rights=shuf(q.pairs.map(function(p){return p[1];}).filter(function(v,i,a){return a.indexOf(v)===i;}));
+    Z.innerHTML=q.pairs.map(function(p,k){return '<div class="row"><div class="l">'+p[0]+'</div><select data-k="'+k+'"><option value="">Choisir</option>'+rights.map(function(r){return '<option>'+r+'</option>';}).join('')+'</select></div>';}).join('');
+    var ss=Z.querySelectorAll('select');
+    return function(){var miss=[].some.call(ss,function(s){return !s.value;});if(miss)return null;Z.dataset.done=1;var bad=0;
+      [].forEach.call(ss,function(s){var k=+s.getAttribute('data-k'),ok=s.value===q.pairs[k][1];s.classList.add(ok?'ok':'ko');s.disabled=true;if(!ok){bad++;s.insertAdjacentHTML('afterend','<span class="mu"> → '+q.pairs[k][1]+'</span>');}});
+      return {ok:!bad,msg:''};};},
+  gap:function(q,Z){var html=q.text.replace(/\[(\d+)\]/g,function(m,k){var g=q.gaps[+k];return '<select data-k="'+k+'"><option value="">...</option>'+shuf(g.opts).map(function(o){return '<option>'+o+'</option>';}).join('')+'</select>';});
+    Z.innerHTML='<p style="line-height:2.2">'+html+'</p>';var ss=Z.querySelectorAll('select');
+    return function(){if([].some.call(ss,function(s){return !s.value;}))return null;Z.dataset.done=1;var bad=0;
+      [].forEach.call(ss,function(s){var g=q.gaps[+s.getAttribute('data-k')],ok=s.value===g.a;s.classList.add(ok?'ok':'ko');s.disabled=true;if(!ok){bad++;s.insertAdjacentHTML('afterend','<span class="mu"> → '+g.a+'</span>');}});
+      return {ok:!bad,msg:''};};},
+  free:function(q,Z){Z.innerHTML='<textarea placeholder="Écrivez votre réponse avant de comparer"></textarea>';var ta=Z.querySelector('textarea');
+    return function(){if(ta.value.trim().length<10)return null;ta.disabled=true;return {ok:null};};}
+};
+
+// Activités signatures, une par chapitre
+var SPECIAL={
+  flash:function(){
+    var cards=D.special.cards; if(!st.f) st.f={};
+    var box=function(id){return st.f[id]||1;};
+    var queue=shuf(cards.filter(function(c){return box(c.id)<3;})).concat(shuf(cards.filter(function(c){return box(c.id)>=3;}))).slice(0,15), i=0;
+    function draw(){
+      if(i>=queue.length){ var b3=cards.filter(function(c){return box(c.id)>=3;}).length;
+        M.innerHTML='<div class="card"><h2>Bilan des cartes</h2><p>'+b3+' cartes sur '+cards.length+' sont dans la boîte 3 (bien sues).</p>'+bar(Math.round(100*b3/cards.length))+'<p class="mu">Boîte 1, à revoir à chaque fois. Boîte 2, presque su. Boîte 3, su. Une erreur renvoie la carte en boîte 1.</p><button class="btn ac" id="again">Nouvelle série</button><button class="btn gh" id="bk">Accueil</button></div>';
+        document.getElementById('again').onclick=SPECIAL.flash;document.getElementById('bk').onclick=home;return;}
+      var c=queue[i];
+      M.innerHTML='<div class="top"><button class="btn gh" id="bk">← Accueil</button><span class="mu">Carte '+(i+1)+' / '+queue.length+', boîte '+box(c.id)+'</span></div><div class="flash" id="fc">'+c.f+'</div><p class="mu" style="text-align:center">Dites la réponse à voix haute ou dans votre tête, puis touchez la carte.</p><div id="ev"></div>';
+      document.getElementById('bk').onclick=home;
+      document.getElementById('fc').onclick=function(){var fc=this;if(fc.classList.contains('back'))return;fc.classList.add('back');fc.innerHTML=c.b;
+        document.getElementById('ev').innerHTML='<button class="btn" data-k="1">Je savais</button><button class="btn gh" data-k="0">Je ne savais pas</button>';
+        [].forEach.call(document.querySelectorAll('[data-k]'),function(b){b.onclick=function(){st.f[c.id]=b.getAttribute('data-k')==='1'?Math.min(3,box(c.id)+1):1;save();i++;draw();};});};
+    }
+    draw();
+  }
+  ,sim:function(){
+    var sc=shuf(D.special.scenarios).slice(0,8), i=0, ok=0;
+    function line(x1,y1,x2,y2,c,dash){return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" stroke-width="3"'+(dash?' stroke-dasharray="8 6"':'')+'/>';}
+    function svg(c,s){ // espace 0..100, D p=80-0.6q, O p=10+0.6q
+      var X=function(q){return 40+q*3.2;}, Y=function(p){return 300-p*2.8;};
+      var dq=c==='D'?(s==='+'?20:-20):0, oq=c==='O'?(s==='+'?20:-20):0;
+      var g='<svg viewBox="0 0 380 330" style="width:100%;max-width:440px;display:block;margin:0 auto" role="img" aria-label="Graphique offre et demande">';
+      g+=line(40,20,40,300,'var(--mu)')+line(40,300,370,300,'var(--mu)')+'<text x="44" y="16" font-size="13" fill="var(--mu)">Prix</text><text x="300" y="320" font-size="13" fill="var(--mu)">Quantité</text>';
+      g+=line(X(0),Y(80),X(100),Y(20),'#1F4E78')+line(X(0),Y(10),X(100),Y(70),'#E8601C');
+      var q0=70/1.2,p0=10+0.6*q0; g+='<circle cx="'+X(q0)+'" cy="'+Y(p0)+'" r="6" fill="var(--mu)"/>';
+      if(c){ if(c==='D') g+=line(X(0+dq<0?0:dq),Y(80-0.6*(Math.max(0,dq)-dq)),X(100),Y(80-0.6*(100-dq)),'#1F4E78',1);
+        else g+=line(X(Math.max(0,oq)),Y(10+0.6*(Math.max(0,oq)-oq)),X(100),Y(10+0.6*(100-oq)),'#E8601C',1);
+        var q1=c==='D'?(70+0.6*dq)/1.2:(70+0.6*oq)/1.2, p1=c==='D'?80-0.6*(q1-dq):10+0.6*(q1-oq);
+        g+='<line x1="40" y1="'+Y(p1)+'" x2="'+X(q1)+'" y2="'+Y(p1)+'" stroke="#1D7447" stroke-dasharray="3 4"/><line x1="'+X(q1)+'" y1="'+Y(p1)+'" x2="'+X(q1)+'" y2="300" stroke="#1D7447" stroke-dasharray="3 4"/><circle cx="'+X(q1)+'" cy="'+Y(p1)+'" r="7" fill="#1D7447"/>';}
+      g+='<text x="330" y="'+(Y(20)-8)+'" font-size="14" fill="#1F4E78" font-weight="700">D</text><text x="330" y="'+(Y(70)-8)+'" font-size="14" fill="#E8601C" font-weight="700">O</text></svg>';
+      return g;}
+    function draw(){
+      if(i>=sc.length){M.innerHTML='<div class="card"><h2>Bilan du simulateur</h2><p class="q">'+ok+' analyses complètes justes sur '+sc.length+'</p>'+bar(Math.round(100*ok/sc.length))+'<p class="mu">Une analyse est juste si les quatre étapes sont justes.</p><button class="btn ac" id="again">Nouvelle série</button><button class="btn gh" id="bk">Accueil</button></div>';document.getElementById('again').onclick=SPECIAL.sim;document.getElementById('bk').onclick=home;return;}
+      var s=sc[i], ch={};
+      var Q=[['c','1. Quelle courbe ?',['Demande','Offre']],['s','2. Dans quel sens ?',['À droite','À gauche']],['p','3. Prix d’équilibre ?',['Hausse','Baisse']],['q','4. Quantité d’équilibre ?',['Hausse','Baisse']]];
+      M.innerHTML='<div class="top"><button class="btn gh" id="bk">← Accueil</button><span class="mu">Situation '+(i+1)+' / '+sc.length+'</span></div><div class="card"><div class="ctx">'+s.t+'</div><div id="g">'+svg(null)+'</div>'+Q.map(function(x){return '<div class="row"><div class="l"><b>'+x[1]+'</b></div><div>'+x[2].map(function(o,k){return '<button class="chip" data-g="'+x[0]+'" data-v="'+k+'">'+o+'</button>';}).join(' ')+'</div></div>';}).join('')+'<p><button class="btn" id="val">Valider et voir le graphique</button></p><div id="fb"></div></div>';
+      document.getElementById('bk').onclick=home;
+      [].forEach.call(M.querySelectorAll('.chip'),function(b){b.onclick=function(){if(M.dataset.done==='1')return;var g=b.getAttribute('data-g');[].forEach.call(M.querySelectorAll('[data-g="'+g+'"]'),function(x){x.classList.remove('sel');});b.classList.add('sel');ch[g]=+b.getAttribute('data-v');};});
+      M.dataset.done='0';
+      document.getElementById('val').onclick=function(){ if(Object.keys(ch).length<4) return; M.dataset.done='1';
+        var good={c:s.c==='D'?0:1,s:s.s==='+'?0:1}; good.p=(s.c==='D')===(s.s==='+')?0:1; good.q=s.s==='+'?0:1;
+        var all=true; Object.keys(good).forEach(function(k){[].forEach.call(M.querySelectorAll('[data-g="'+k+'"]'),function(x){var v=+x.getAttribute('data-v');if(v===good[k])x.classList.add('ok');else if(v===ch[k])x.classList.add('ko');});if(ch[k]!==good[k])all=false;});
+        if(all)ok++;
+        document.getElementById('g').innerHTML=svg(s.c,s.s);
+        document.getElementById('fb').innerHTML='<div class="fb '+(all?'ok':'ko')+'"><b>'+(all?'Analyse complète juste.':'Analyse à corriger.')+'</b><br>'+s.why+'</div><button class="btn ac" id="nx">Situation suivante</button>';
+        document.getElementById('nx').onclick=function(){i++;draw();};
+        this.style.display='none';};
+    }
+    draw();
+  }
+
+  ,path:function(){
+    var st2=D.special.steps, i=0, ok=0, log=[];
+    function draw(){
+      if(i>=st2.length){M.innerHTML='<div class="card"><h2>Fin du parcours</h2><p class="q">'+ok+' bonnes réponses sur '+st2.length+'</p>'+bar(Math.round(100*ok/st2.length))+'<table><tr><th>Âge</th><th>Ce qui protège</th></tr>'+log.map(function(l){return '<tr><td>'+l[0]+'</td><td>'+l[1]+'</td></tr>';}).join('')+'</table><p><button class="btn ac" id="again">Recommencer</button><button class="btn gh" id="bk">Accueil</button></p></div>';document.getElementById('again').onclick=SPECIAL.path;document.getElementById('bk').onclick=home;return;}
+      var s=st2[i], order=shuf(s.opts.map(function(o,k){return k;})), sel=null;
+      M.innerHTML='<div class="top"><button class="btn gh" id="bk">← Accueil</button><span class="mu">Étape '+(i+1)+' / '+st2.length+'</span></div>'+bar(Math.round(100*i/st2.length))+'<div class="card"><span class="tag">'+s.age+'</span><div class="ctx">'+s.t+'</div><p class="q">'+s.q+'</p><div id="z">'+order.map(function(k){return '<button class="opt" data-k="'+k+'">'+s.opts[k]+'</button>';}).join('')+'</div><button class="btn" id="val">Valider</button><div id="fb"></div></div>';
+      document.getElementById('bk').onclick=home;
+      var bs=M.querySelectorAll('.opt');[].forEach.call(bs,function(b){b.onclick=function(){if(M.dataset.d==='1')return;[].forEach.call(bs,function(x){x.classList.remove('sel');});b.classList.add('sel');sel=+b.getAttribute('data-k');};});
+      M.dataset.d='0';
+      document.getElementById('val').onclick=function(){if(sel===null)return;M.dataset.d='1';this.style.display='none';var good=sel===s.a;if(good)ok++;log.push([s.age,s.opts[s.a]]);
+        [].forEach.call(bs,function(b){var k=+b.getAttribute('data-k');if(k===s.a)b.classList.add('ok');else if(k===sel)b.classList.add('ko');});
+        document.getElementById('fb').innerHTML='<div class="fb '+(good?'ok':'ko')+'"><b>'+(good?'Juste.':'Pas juste.')+'</b><br>'+s.why+'</div><button class="btn ac" id="nx">Étape suivante</button>';
+        document.getElementById('nx').onclick=function(){i++;draw();};};
+    }
+    draw();
+  }
+  ,agence:function(){
+    var C=D.special.clients, ci=0, si=0, pts=0, max=0, log=[];
+    function stars(p,m){var r=m?p/m:0;return r>=.85?3:r>=.6?2:r>=.35?1:0;}
+    function draw(){
+      if(ci>=C.length){var s=stars(pts,max);try{var best=+localStorage.getItem(KEY+'_agence')||0;if(pts>best)localStorage.setItem(KEY+'_agence',pts);}catch(e){}
+        M.innerHTML='<div class="card"><span class="tag">Bilan de l’agence</span><h2>'+['Mandats perdus','Clients mitigés','Clients satisfaits','Clients enthousiastes'][s]+'</h2><p class="q">'+pts+' points sur '+max+'</p>'+bar(Math.round(100*pts/max))+'<p style="font-size:30px;margin:6px 0">'+'★'.repeat(s)+'☆'.repeat(3-s)+'</p><table><tr><th>Décision</th><th>Meilleur choix</th></tr>'+log.map(function(l){return '<tr><td>'+l[0]+'</td><td>'+l[1]+'</td></tr>';}).join('')+'</table><p><button class="btn ac" id="again">Nouvelle partie</button><button class="btn gh" id="bk">Accueil</button></p></div>';
+        document.getElementById('again').onclick=SPECIAL.agence;document.getElementById('bk').onclick=home;return;}
+      var c=C[ci], st=c.steps[si], order=shuf(st.opts.map(function(o,k){return k;})), sel=null;
+      M.innerHTML='<div class="top"><button class="btn gh" id="bk">← Accueil</button><span class="mu">Client '+(ci+1)+' / '+C.length+' · décision '+(si+1)+' / '+c.steps.length+' · '+pts+' pts</span></div>'+bar(Math.round(100*(ci+si/c.steps.length)/C.length))+'<div class="card"><span class="tag">'+c.nom+'</span>'+(si===0?'<div class="ctx">'+c.brief+'</div>':'')+'<h3>'+st.label+'</h3><p class="q">'+st.q+'</p><div id="z">'+order.map(function(k){return '<button class="opt" data-k="'+k+'">'+st.opts[k].t+'</button>';}).join('')+'</div><button class="btn" id="val">Proposer au client</button><div id="fb"></div></div>';
+      document.getElementById('bk').onclick=home;
+      var bs=M.querySelectorAll('.opt');[].forEach.call(bs,function(b){b.onclick=function(){if(M.dataset.d==='1')return;[].forEach.call(bs,function(x){x.classList.remove('sel');});b.classList.add('sel');sel=+b.getAttribute('data-k');};});
+      M.dataset.d='0';
+      document.getElementById('val').onclick=function(){if(sel===null)return;M.dataset.d='1';this.style.display='none';
+        var o=st.opts[sel], best=0;st.opts.forEach(function(x,k){if(x.pts>st.opts[best].pts)best=k;});pts+=o.pts;max+=st.opts[best].pts;log.push([c.nom+', '+st.label,st.opts[best].t]);
+        [].forEach.call(bs,function(b){var k=+b.getAttribute('data-k');if(k===best)b.classList.add('ok');else if(k===sel)b.classList.add('ko');});
+        var lab=o.pts===st.opts[best].pts?'Le client est convaincu.':o.pts>0?'Le client hésite.':'Le client refuse.';
+        document.getElementById('fb').innerHTML='<div class="fb '+(o.pts===st.opts[best].pts?'ok':'ko')+'"><b>'+lab+' +'+o.pts+' pt</b><br>'+o.fb+(sel!==best?'<br><span class="mu">Meilleur choix, '+st.opts[best].t+'</span>':'')+'</div><button class="btn ac" id="nx">Continuer</button>';
+        document.getElementById('nx').onclick=function(){si++;if(si>=c.steps.length){si=0;ci++;}draw();};};
+    }
+    draw();
+  }
+  ,defi:function(){
+    var pool=shuf(D.special.qs), i=0, score=0, streak=0, bestStreak=0, errs=[], T=D.special.seconds||75, left=T, timer=null, done=false;
+    function end(){done=true;clearInterval(timer);var best=0;try{best=+localStorage.getItem(KEY+'_defi')||0;if(score>best)localStorage.setItem(KEY+'_defi',score);}catch(e){}
+      M.innerHTML='<div class="card"><span class="tag">Fin du défi</span><h2>'+score+' points</h2><p class="mu">Meilleure série, '+bestStreak+' bonnes réponses d’affilée. Record personnel, '+Math.max(best,score)+' points.</p>'+(errs.length?'<h3>À revoir</h3><table><tr><th>Question</th><th>Bonne réponse</th></tr>'+errs.map(function(e){return '<tr><td>'+e.q+'</td><td>'+e.opts[e.a]+'<br><span class="mu">'+e.why+'</span></td></tr>';}).join('')+'</table>':'<p>Aucune erreur, bravo.</p>')+'<p><button class="btn ac" id="again">Rejouer</button><button class="btn gh" id="bk">Accueil</button></p></div>';
+      document.getElementById('again').onclick=SPECIAL.defi;document.getElementById('bk').onclick=home;}
+    function draw(){
+      if(done)return; if(i>=pool.length){pool=pool.concat(shuf(D.special.qs));}
+      var q=pool[i], order=shuf(q.opts.map(function(o,k){return k;}));
+      M.innerHTML='<div class="top"><button class="btn gh" id="bk">← Accueil</button><span class="mu" id="tm">'+left+' s · '+score+' pts'+(streak>1?' · série x'+streak:'')+'</span></div>'+bar(Math.round(100*left/T))+'<div class="card"><p class="q">'+q.q+'</p>'+order.map(function(k){return '<button class="opt" data-k="'+k+'">'+q.opts[k]+'</button>';}).join('')+'</div>';
+      document.getElementById('bk').onclick=function(){done=true;clearInterval(timer);home();};
+      [].forEach.call(M.querySelectorAll('.opt'),function(b){b.onclick=function(){if(done)return;var k=+b.getAttribute('data-k');if(k===q.a){streak++;bestStreak=Math.max(bestStreak,streak);score+=10+Math.min(streak-1,4)*2;b.classList.add('ok');}else{streak=0;errs.push(q);b.classList.add('ko');left=Math.max(0,left-3);}
+        i++;setTimeout(draw,k===q.a?250:700);};});
+    }
+    M.innerHTML='<div class="card"><span class="tag">Défi chronométré</span><h2>'+D.special.title+'</h2><p>'+T+' secondes pour répondre juste au plus grand nombre de questions. Une série de bonnes réponses rapporte des points bonus. Une erreur coûte 3 secondes.</p><button class="btn ac" id="go">Démarrer</button> <button class="btn gh" id="bk">Accueil</button></div>';
+    document.getElementById('bk').onclick=home;
+    document.getElementById('go').onclick=function(){draw();timer=setInterval(function(){left--;var t=document.getElementById('tm');if(t)t.textContent=left+' s · '+score+' pts'+(streak>1?' · série x'+streak:'');var b=M.querySelector('.bar i');if(b)b.style.width=Math.round(100*left/T)+'%';if(left<=0)end();},1000);};
+  }
+
+  ,memory:function(){
+    var P=shuf(D.special.pairs).slice(0,D.special.n||6), cards=[], moves=0, found=0, open=[], lock=false, t0=Date.now();
+    P.forEach(function(p,k){cards.push({k:k,t:p[0],side:0});cards.push({k:k,t:p[1],side:1});});
+    cards=shuf(cards);
+    function end(){var sec=Math.round((Date.now()-t0)/1000),best=0;try{best=+localStorage.getItem(KEY+'_memory')||0;if(!best||moves<best)localStorage.setItem(KEY+'_memory',moves);}catch(e){}
+      M.innerHTML='<div class="card"><span class="tag">Memory terminé</span><h2>'+moves+' coups</h2><p class="mu">'+sec+' secondes. Meilleur score personnel, '+(best&&best<moves?best:moves)+' coups (moins, c’est mieux).</p><table><tr><th>Notion</th><th>Correspond à</th></tr>'+P.map(function(p){return '<tr><td><b>'+p[0]+'</b></td><td>'+p[1]+'</td></tr>';}).join('')+'</table><p><button class="btn ac" id="again">Nouvelle partie</button><button class="btn gh" id="bk">Accueil</button></p></div>';
+      document.getElementById('again').onclick=SPECIAL.memory;document.getElementById('bk').onclick=home;}
+    function draw(){
+      M.innerHTML='<div class="top"><button class="btn gh" id="bk">← Accueil</button><span class="mu">'+found+' / '+P.length+' paires · '+moves+(moves>1?' coups':' coup')+'</span></div>'+bar(Math.round(100*found/P.length))+'<div class="card"><p class="q">Retournez deux cartes. Trouvez chaque notion et ce qui lui correspond.</p><div class="mem">'+cards.map(function(c,i){var cl=c.done?'done':(open.indexOf(i)>=0?(c.bad?'up bad':'up'):'');return '<button data-i="'+i+'" class="'+cl+'" aria-label="Carte '+(i+1)+'">'+(c.done||open.indexOf(i)>=0?c.t:'?')+'</button>';}).join('')+'</div></div>';
+      document.getElementById('bk').onclick=home;
+      [].forEach.call(M.querySelectorAll('.mem button'),function(b){b.onclick=function(){var i=+b.getAttribute('data-i');if(lock||cards[i].done||open.indexOf(i)>=0)return;open.push(i);
+        if(open.length===2){moves++;var a=cards[open[0]],c=cards[open[1]];
+          if(a.k===c.k&&a.side!==c.side){a.done=c.done=true;found++;open=[];draw();if(found===P.length)setTimeout(end,500);}
+          else{a.bad=c.bad=true;lock=true;draw();setTimeout(function(){a.bad=c.bad=false;open=[];lock=false;draw();},1100);}
+        }else draw();};});
+    }
+    M.innerHTML='<div class="card"><span class="tag">Memory</span><h2>'+D.special.title+'</h2><p>'+D.special.text+'</p><button class="btn ac" id="go">Commencer</button> <button class="btn gh" id="bk">Accueil</button></div>';
+    document.getElementById('bk').onclick=home;document.getElementById('go').onclick=function(){t0=Date.now();draw();};
+  }
+
+  ,feed:function(){
+    var Q=shuf(D.special.posts).slice(0,D.special.n||10), k=0, pts=0, log=[];
+    function vis(p){return '<div class="post"><div class="ph"><span class="av">'+p.acct.charAt(1).toUpperCase()+'</span>'+p.acct+'</div><div class="vis'+(p.story?' st':'')+'" style="background:'+(p.bg||'#1F4E78')+';color:'+(p.fg||'#fff')+'">'+p.visual+'</div><div class="cap">'+p.caption+'</div><div class="fmt">'+p.fmt+'</div></div>';}
+    function end(){var best=0;try{best=+localStorage.getItem(KEY+'_feed')||0;if(pts>best)localStorage.setItem(KEY+'_feed',pts);}catch(e){}
+      M.innerHTML='<div class="card"><span class="tag">Fin de la modération</span><h2>'+pts+' / '+(Q.length*2)+' points</h2><p class="mu">Record personnel, '+Math.max(best,pts)+' points.</p><table><tr><th>Compte</th><th>Verdict</th></tr>'+log.map(function(l){return '<tr><td>'+l[0]+'</td><td>'+l[1]+'</td></tr>';}).join('')+'</table><p><button class="btn ac" id="again">Nouvelle partie</button><button class="btn gh" id="bk">Accueil</button></p></div>';
+      document.getElementById('again').onclick=SPECIAL.feed;document.getElementById('bk').onclick=home;}
+    function next(){k++;if(k>=Q.length)end();else show();}
+    function fb(ok,txt,p){var z=document.getElementById('fbz');z.innerHTML='<div class="fb '+(ok?'ok':'ko')+'">'+txt+' '+p.why+'</div><p><button class="btn ac" id="nx">'+(k+1<Q.length?'Publication suivante':'Voir le bilan')+'</button></p>';document.getElementById('nx').onclick=next;}
+    function show(){var p=Q[k];
+      M.innerHTML='<div class="top"><button class="btn gh" id="bk">← Accueil</button><span class="mu">Publication '+(k+1)+' / '+Q.length+' · '+pts+' points</span></div>'+bar(Math.round(100*k/Q.length))+'<div class="card"><p class="q">Ce contenu peut-il être publié tel quel ?</p>'+vis(p)+'<div class="fbtn" id="dec"><button class="btn ac" id="pub">Publier</button><button class="btn" id="cor">À corriger</button></div><div id="why"></div><div id="fbz"></div></div>';
+      document.getElementById('bk').onclick=home;
+      document.getElementById('pub').onclick=function(){document.getElementById('dec').style.display='none';
+        if(p.ok){pts+=2;log.push([p.acct,'publié, juste']);fb(true,'Juste, cette publication respecte les règles.',p);}
+        else{log.push([p.acct,'publié à tort']);fb(false,'Non, il fallait la corriger. Problème, '+p.reasons[p.a].toLowerCase()+'.',p);}};
+      document.getElementById('cor').onclick=function(){document.getElementById('dec').style.display='none';
+        if(p.ok){log.push([p.acct,'bloqué à tort']);fb(false,'Non, cette publication pouvait partir.',p);return;}
+        var w=document.getElementById('why');w.innerHTML='<p class="q">Quel est le problème principal ?</p>'+shuf(p.reasons.map(function(r,i){return [r,i];})).map(function(r){return '<button class="opt" data-i="'+r[1]+'">'+r[0]+'</button>';}).join('');
+        [].forEach.call(w.querySelectorAll('.opt'),function(b){b.onclick=function(){var i=+b.getAttribute('data-i');[].forEach.call(w.querySelectorAll('.opt'),function(x){x.disabled=true;if(+x.getAttribute('data-i')===p.a)x.classList.add('ok');});
+          if(i===p.a){pts+=2;log.push([p.acct,'corrigé, bon motif']);fb(true,'Bien vu.',p);}else{pts+=1;b.classList.add('ko');log.push([p.acct,'corrigé, motif inexact']);fb(false,'Bonne décision, mais le problème principal est ailleurs.',p);}};});};
+    }
+    M.innerHTML='<div class="card"><span class="tag">Modérateur de feed</span><h2>'+D.special.title+'</h2><p>'+D.special.text+'</p><button class="btn ac" id="go">Commencer</button> <button class="btn gh" id="bk">Accueil</button></div>';
+    document.getElementById('bk').onclick=home;document.getElementById('go').onclick=show;
+  }
+
+};
+home();
+})();
+</script></body></html>
+</body></html>

@@ -1,0 +1,1120 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<nav id="ec-retour" aria-label="Espace cours"><a href="../#prequalifiant-cg3">&larr; Espace cours</a></nav>
+<style>
+#ec-retour{all:initial;display:block;box-sizing:border-box;background:#1F4E78;padding:6px 16px;padding-left:max(16px,env(safe-area-inset-left,0px));font:600 15px/1.3 "Source Sans 3","Segoe UI",Roboto,system-ui,sans-serif}
+#ec-retour a{all:initial;display:inline-flex;align-items:center;min-height:32px;color:#FFFFFF;font:inherit;cursor:pointer}
+#ec-retour a:hover{text-decoration:underline}
+#ec-retour a:focus-visible{outline:2px solid #FFFFFF;outline-offset:2px;border-radius:4px}
+@media (pointer:coarse){#ec-retour a{min-height:44px}}
+@media print{#ec-retour{display:none}}
+</style>
+<script>
+(function(){
+  var nav = document.getElementById("ec-retour"), a = nav.querySelector("a");
+  /* Barre sur toute la largeur, quelle que soit la marge de la page */
+  /* Calcul après chargement des styles de la page, qui peuvent venir après la barre */
+  function ajuster(){
+    try {
+      var b = getComputedStyle(document.body), px = function(v){ return parseFloat(v) || 0; };
+      var haut = px(b.paddingTop) + px(b.marginTop), g = px(b.paddingLeft) + px(b.marginLeft), d = px(b.paddingRight) + px(b.marginRight);
+      if (g > 64 || d > 64) g = d = 0; /* page centrée par ses marges : on laisse la barre dans la colonne */
+      nav.style.margin = (-haut) + "px " + (-d) + "px " + haut + "px " + (-g) + "px";
+    } catch(x){}
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ajuster); else ajuster();
+  addEventListener("load", ajuster); addEventListener("resize", ajuster);
+  a.addEventListener("click", function(e){
+    try {
+      var r = document.referrer;
+      if (r && new URL(r).origin === location.origin && history.length > 1){ e.preventDefault(); history.back(); }
+    } catch(x){}
+  });
+})();
+</script>
+
+<title>Entraînement Environnement proche</title>
+<script id="suivi-ec">
+// ---------------------------------------------------------------- suivi des exercices (Espace cours)
+// Bouton « Envoyer mon résultat à l'enseignant » : ouvre le Google Form de l'enseignant (compte eduge), déjà rempli.
+// Rien n'est envoyé sans ce clic, puis le clic sur « Envoyer » dans le formulaire.
+(function(){
+  var FORM = {"url":"https://docs.google.com/forms/d/e/1FAIpQLSfslOOOdaTYM58H3aXUpuOAjlAvKFBimegRlKyQglnJKoMLvQ/viewform","champs":{"ex":"entry.1931998358","titre":"entry.1982676462","cours":"entry.1709187195","classe":"entry.1860396507","score":"entry.56671771","sur":"entry.641575250","points":"entry.1004497509","c":"entry.1943095132"}};
+  var COURS = "CG3, l'environnement proche", CLASSE = "Préqualifiant (DC)";
+  function controle(ex, score, sur){ var s=String(ex)+"|"+score+"|"+sur+"|espace-cours-suivi-2026", x=0x811c9dc5; for(var i=0;i<s.length;i++){ x^=s.charCodeAt(i); x=Math.imul(x,0x01000193)>>>0; } return (x>>>0).toString(36); }
+  function enc(v){ return encodeURIComponent(String(v)).replace(/[!'()*]/g,function(c){ return "%"+c.charCodeAt(0).toString(16).toUpperCase(); }); }
+  function slug(t){ return String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40); }
+  function style(){
+    if(document.getElementById("suivi-ec-style")) return;
+    var s=document.createElement("style"); s.id="suivi-ec-style";
+    s.textContent=".suivi-ec{margin:16px 0 6px;display:grid;justify-items:center;gap:6px;text-align:center}"+
+      ".suivi-ec a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border-radius:12px;background:#E8601C;color:#fff;font:700 17px/1.2 Arial,Helvetica,sans-serif;text-decoration:none;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18);-webkit-tap-highlight-color:transparent;touch-action:manipulation}"+
+      "@media (hover:hover){.suivi-ec a:hover{background:#C4501A}}.suivi-ec a:focus-visible{outline:3px solid #1F4E78;outline-offset:3px}"+
+      ".suivi-ec p{margin:0;max-width:56ch;font-size:13px;line-height:1.45;opacity:.85}"+
+      ".suivi-ec-aide{margin:14px auto 6px;max-width:56ch;font-size:14px;line-height:1.45;text-align:center;opacity:.85}";
+    (document.head||document.documentElement).appendChild(s);
+  }
+  window.SuiviEC = {
+    slug: slug,
+    // o = { ex, titre, score, sur, points?, tu? } ; renvoie un élément à placer sous le résultat
+    bouton: function(o){
+      style();
+      var v={ ex:o.ex, titre:o.titre, cours:COURS, classe:CLASSE, score:o.score, sur:o.sur, points:o.points==null?"":o.points, c:controle(o.ex,o.score,o.sur) };
+      var q=["usp=pp_url"].concat(Object.keys(FORM.champs).map(function(k){ return FORM.champs[k]+"="+enc(v[k]); })).join("&");
+      var d=document.createElement("div"); d.className="suivi-ec";
+      var a=document.createElement("a"); a.href=FORM.url+"?"+q; a.target="_blank"; a.rel="noopener"; a.id="envoyer-resultat";
+      a.textContent="Envoyer mon résultat à l’enseignant";
+      var p=document.createElement("p");
+      p.textContent= o.tu
+        ? "Un formulaire s’ouvre, déjà rempli. Connecte-toi avec ton adresse eduge (pas ton adresse personnelle), coche « Enregistrer mon adresse e-mail », puis appuie sur « Envoyer »."
+        : "Un formulaire s’ouvre, déjà rempli. Connectez-vous avec votre adresse eduge (pas votre adresse personnelle), cochez « Enregistrer mon adresse e-mail », puis appuyez sur « Envoyer ».";
+      d.appendChild(a); d.appendChild(p); return d;
+    },
+    // phrase affichée à la place du bouton quand l'envoi n'est pas proposé
+    aide: function(texte){ style(); var p=document.createElement("p"); p.className="suivi-ec-aide"; p.textContent=texte; return p; }
+  };
+})();
+</script>
+<style>
+:root {
+  --bg: #F3F6FA; --surface: #FFFFFF; --ink: #14263B; --muted: #526579; --line: #CFDDEA;
+  --heading: #1F4E78; --primary: #1F4E78; --primary-ink: #FFFFFF; --soft: #D6E4F0;
+  --accent: #E8601C; --ok: #1D7447; --ok-soft: #E3F2E9; --ko: #B3261E; --ko-soft: #FBE8E6;
+  --warn: #9A5B00; --warn-soft: #FFF1D6; --track: #D6E4F0;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0D1824; --surface: #152538; --ink: #E6EDF5; --muted: #9DB0C4; --line: #2A4059;
+    --heading: #9CC3E8; --primary: #3A77AD; --primary-ink: #FFFFFF; --soft: #1B3149;
+    --accent: #F0793C; --ok: #5CC18C; --ok-soft: #16362A; --ko: #F07A72; --ko-soft: #3B1D1D;
+    --warn: #F2B55C; --warn-soft: #3A2C12; --track: #24405C;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0D1824; --surface: #152538; --ink: #E6EDF5; --muted: #9DB0C4; --line: #2A4059;
+  --heading: #9CC3E8; --primary: #3A77AD; --primary-ink: #FFFFFF; --soft: #1B3149;
+  --accent: #F0793C; --ok: #5CC18C; --ok-soft: #16362A; --ko: #F07A72; --ko-soft: #3B1D1D;
+  --warn: #F2B55C; --warn-soft: #3A2C12; --track: #24405C;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 1.5; }
+.wrap { max-width: 800px; margin: 0 auto; padding-inline: 16px; padding-block: 28px 40px; }
+.site-head { display: grid; gap: 4px; margin-bottom: 24px; }
+.kicker { font-size: 12px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.site-head h1 { margin: 0; font-size: 1.9rem; line-height: 1.15; color: var(--heading); text-wrap: balance; }
+.site-head .sub { margin: 0; color: var(--muted); }
+.rule { height: 3px; width: 56px; background: var(--accent); border-radius: 2px; margin-top: 10px; }
+.intro { margin: 0 0 18px; max-width: 62ch; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.tile { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 8px; }
+.tile .num { font-size: 12px; font-weight: bold; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+.tile h2 { margin: 0; font-size: 1.15rem; color: var(--heading); text-wrap: balance; }
+.tile p { margin: 0; color: var(--muted); font-size: .94rem; }
+.tile .meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: auto; padding-top: 8px; font-size: .88rem; color: var(--muted); }
+.tile .actions { margin-top: 6px; }
+.chip { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: .8rem; font-weight: bold; background: var(--soft); color: var(--heading); font-variant-numeric: tabular-nums; }
+.chip.ok { background: var(--ok-soft); color: var(--ok); }
+.chip.ko { background: var(--ko-soft); color: var(--ko); }
+.chip.warn { background: var(--warn-soft); color: var(--warn); }
+.btn { font: inherit; font-weight: bold; font-size: .95rem; border-radius: 8px; padding: 10px 18px; cursor: pointer; border: 2px solid var(--primary); background: var(--primary); color: var(--primary-ink); }
+.btn:hover { filter: brightness(1.08); }
+.btn.ghost { background: transparent; color: var(--heading); border-color: var(--line); }
+.btn.ghost:hover { border-color: var(--heading); filter: none; }
+.btn.accent { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn:disabled { opacity: .45; cursor: not-allowed; filter: none; }
+.linkbtn { font: inherit; font-size: .92rem; background: none; border: 0; padding: 4px 0; color: var(--heading); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+[tabindex="-1"]:focus { outline: none; }
+.topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-bottom: 12px; }
+.crumb { font-size: .9rem; color: var(--muted); }
+.crumb strong { color: var(--heading); }
+.stage { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.progress { height: 5px; background: var(--track); }
+.progress > div { height: 100%; width: 0; background: var(--accent); transition: width .25s ease; }
+.stage-body { padding: 22px 20px 20px; display: grid; gap: 16px; }
+.step { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: bold; display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }
+.stage h2 { margin: 0; font-size: 1.35rem; color: var(--heading); text-wrap: balance; }
+.stage h3 { margin: 0; font-size: 1.08rem; line-height: 1.4; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.actions .spacer { flex: 1 1 auto; }
+.recall { display: grid; gap: 12px; margin: 0; }
+.recall div { display: grid; grid-template-columns: minmax(140px, 190px) 1fr; gap: 4px 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.recall div:last-child { border-bottom: 0; padding-bottom: 0; }
+.recall dt { font-weight: bold; color: var(--heading); }
+.recall dd { margin: 0; }
+@media (max-width: 560px) { .recall div { grid-template-columns: 1fr; } }
+.type { font-size: .82rem; color: var(--accent); font-weight: bold; letter-spacing: 0; text-transform: none; }
+.badge-guide { font-size: .78rem; padding: 2px 8px; border-radius: 999px; background: var(--warn-soft); color: var(--warn); letter-spacing: 0; text-transform: none; }
+.scenario { background: var(--soft); border-radius: 8px; padding: 14px 16px; margin: 0; }
+.opts { display: grid; gap: 8px; }
+.opt { font: inherit; text-align: left; width: 100%; background: var(--surface); color: var(--ink); border: 1.5px solid var(--line); border-radius: 8px; padding: 11px 14px; cursor: pointer; display: flex; gap: 10px; align-items: flex-start; }
+.opt .mark { flex: 0 0 auto; width: 20px; height: 20px; margin-top: 1px; border: 2px solid var(--line); border-radius: 50%; }
+.opt:hover:not(:disabled) { border-color: var(--heading); }
+.opt[aria-pressed="true"] { border-color: var(--primary); background: var(--soft); }
+.opt[aria-pressed="true"] .mark { border-color: var(--primary); background: var(--primary); box-shadow: inset 0 0 0 3px var(--surface); }
+.opt:disabled { cursor: default; }
+.opt.is-ok { border-color: var(--ok); background: var(--ok-soft); }
+.opt.is-ko { border-color: var(--ko); background: var(--ko-soft); }
+.vf { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.part { display: grid; gap: 8px; }
+.part > p { margin: 0; font-weight: bold; }
+.rows { display: grid; gap: 10px; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; }
+.row .lbl { flex: 1 1 200px; }
+.row.is-ok { border-color: var(--ok); background: var(--ok-soft); }
+.row.is-ko { border-color: var(--ko); background: var(--ko-soft); }
+.seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.seg button { font: inherit; font-size: .88rem; cursor: pointer; padding: 6px 12px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); }
+.seg button[aria-pressed="true"] { border-color: var(--primary); background: var(--primary); color: var(--primary-ink); }
+.seg button:disabled { cursor: default; }
+.fix { flex: 1 1 100%; font-size: .88rem; color: var(--ko); font-weight: bold; }
+select { font: inherit; font-size: .95rem; max-width: 100%; padding: 6px 8px; border-radius: 6px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); }
+select.is-ok { border-color: var(--ok); background: var(--ok-soft); }
+select.is-ko { border-color: var(--ko); background: var(--ko-soft); }
+.gaps { line-height: 2.5; margin: 0; }
+.gaps select { margin-inline: 2px; }
+textarea, input[type="text"] { font: inherit; width: 100%; padding: 10px 12px; border-radius: 8px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); }
+textarea { min-height: 120px; resize: vertical; }
+.hintbox { border: 1.5px dashed var(--accent); border-radius: 8px; padding: 10px 14px; background: var(--surface); }
+.hintbox strong { color: var(--accent); }
+.hintbox p { margin: 0; }
+.conf { display: grid; gap: 8px; padding-top: 4px; border-top: 1px solid var(--line); }
+.conf > p { margin: 0; font-size: .92rem; color: var(--muted); }
+.feedback { border-left: 4px solid var(--ok); background: var(--ok-soft); border-radius: 6px; padding: 12px 14px; display: grid; gap: 6px; }
+.feedback.ko { border-left-color: var(--ko); background: var(--ko-soft); }
+.feedback strong { display: block; }
+.feedback.ok > strong { color: var(--ok); }
+.feedback.ko > strong { color: var(--ko); }
+.feedback p { margin: 0; }
+.feedback .why { font-style: italic; }
+.model { background: var(--soft); border-radius: 8px; padding: 12px 14px; display: grid; gap: 8px; }
+.model p { margin: 0; }
+.crit { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+.score { font-size: 2.6rem; font-weight: bold; color: var(--heading); font-variant-numeric: tabular-nums; line-height: 1; }
+.misses { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+.matrix { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.cell { border-radius: 8px; padding: 12px; border: 1px solid var(--line); display: grid; gap: 2px; }
+.cell b { font-size: 1.6rem; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.cell span { font-size: .88rem; }
+.cell.ok { background: var(--ok-soft); color: var(--ok); border-color: transparent; }
+.cell.warn { background: var(--warn-soft); color: var(--warn); border-color: transparent; }
+.cell.ko { background: var(--ko-soft); color: var(--ko); border-color: transparent; }
+.cell.soft { background: var(--soft); color: var(--heading); border-color: transparent; }
+.ticket { border: 2px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--surface); }
+.ticket .band { padding: 16px 18px; color: #fff; font-weight: bold; font-size: 1.25rem; }
+.ticket .band.ok { background: var(--ok); }
+.ticket .band.warn { background: #B06A00; }
+.ticket .band.ko { background: var(--ko); }
+.ticket .body { padding: 16px 18px; display: grid; gap: 12px; }
+.ticket dl { margin: 0; display: grid; gap: 10px; }
+.ticket dl div { display: grid; grid-template-columns: 120px 1fr; gap: 10px; align-items: start; }
+.ticket dt { color: var(--muted); font-size: .9rem; }
+.ticket dd { margin: 0; }
+@media (max-width: 480px) { .ticket dl div { grid-template-columns: 1fr; gap: 2px; } }
+.themes { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; }
+.themes .opt { align-items: center; }
+.site-foot { margin-top: 28px; font-size: .8rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 12px; }
+@media (prefers-reduced-motion: reduce) { .progress > div { transition: none; } }
+@media (max-width: 480px) {
+  .site-head h1 { font-size: 1.55rem; }
+  .stage-body { padding: 18px 14px 16px; }
+  .vf, .matrix { grid-template-columns: 1fr; }
+}
+
+</style>
+<div class="wrap">
+  <header class="site-head">
+    <div class="kicker">ECCG Aimée-Stitelmann · Classe préqualifiante, option C · Dynamiques commerciales</div>
+    <h1>L’environnement proche de l’entreprise</h1>
+    <p class="sub">Entraînement sur les parties prenantes, la clientèle visée et les fournisseurs (CG3)</p>
+    <div class="rule"></div>
+  </header>
+  <main id="app"></main>
+  <footer class="site-foot">Entraînement Environnement proche · Autocorrection, les réponses restent sur cet appareil et ne sont transmises que si tu appuies sur « Envoyer mon résultat »</footer>
+</div>
+<script>
+const THEMES = [
+  // =============================================================== THEME 1
+  {
+    id: "acteurs", label: "Thème 1", titre: "Parties prenantes internes et externes",
+    resume: "Qui entoure l’entreprise, à l’intérieur et à l’extérieur",
+    rappel: [
+      ["Partie prenante", "Toute personne ou tout groupe qui a un intérêt dans l’entreprise, ou qui est concerné par son activité."],
+      ["Interne", "Elle fait partie de l’entreprise et y travaille. La direction, les employés, les apprentis."],
+      ["Externe", "Elle est à l’extérieur, mais en lien avec l’entreprise. Les clients, les fournisseurs, les banques, l’État, les concurrents, les syndicats."],
+      ["La question à se poser", "Cette personne fait-elle partie de l’entreprise et y travaille-t-elle ? Si oui, elle est interne. Sinon, elle est externe."],
+    ],
+    exercices: [
+      { id: "a1", niveau: 1, origine: "dossier", type: "qcm",
+        q: "Qu’est-ce qu’une partie prenante ?",
+        options: ["Une personne ou un groupe qui a un intérêt dans l’entreprise, ou qui est concerné par son activité", "Uniquement une personne qui possède une part de l’entreprise", "Uniquement un client qui achète régulièrement", "Un produit que l’entreprise vend à ses clients"],
+        answer: 0,
+        pourquoi: [null, "Les propriétaires sont des parties prenantes, mais ils ne sont pas les seuls. Les employés, les clients ou l’État en sont aussi.", "Les clients sont des parties prenantes, mais la notion est beaucoup plus large.", "Une partie prenante est une personne ou un groupe, jamais un produit."],
+        hint: "Le mot prenante vient de prendre part. Qui prend part à la vie de l’entreprise ?",
+        expl: "Une partie prenante est toute personne ou tout groupe qui a un intérêt dans l’entreprise, ou qui est concerné par son activité." },
+      { id: "a2", niveau: 1, origine: "dossier", type: "vf",
+        q: "Les employés d’une entreprise sont des parties prenantes externes.",
+        answer: false, hint: "Demande-toi si les employés travaillent dans l’entreprise.",
+        expl: "Faux. Les employés font partie de l’entreprise et y travaillent. Ce sont des parties prenantes internes." },
+      { id: "a3", niveau: 2, origine: "dossier", type: "classer",
+        q: "Pour une boulangerie, interne ou externe ?", categories: ["Interne", "Externe"],
+        items: [["Le patron de la boulangerie", 0], ["Le meunier qui livre la farine", 1], ["L’apprentie boulangère", 0], ["La banque qui a prêté de l’argent", 1], ["Le vendeur au comptoir", 0], ["La boulangerie concurrente de la rue voisine", 1]],
+        hint: "Pour chaque acteur, pose la question. Travaille-t-il dans la boulangerie ?",
+        expl: "Le patron, l’apprentie et le vendeur travaillent dans la boulangerie, ils sont internes. Le meunier, la banque et le concurrent sont à l’extérieur, ils sont externes." },
+      { id: "a4", niveau: 2, origine: "dossier", type: "qcm",
+        q: "Dans un garage, lequel de ces acteurs est une partie prenante interne ?",
+        options: ["Le mécanicien salarié du garage", "Le client qui fait réparer sa voiture", "L’importateur qui livre les pièces détachées", "Le garage concurrent du quartier"],
+        answer: 0,
+        pourquoi: [null, "Le client est en lien avec le garage, mais il n’y travaille pas. Il est externe.", "L’importateur est un fournisseur, il reste à l’extérieur du garage.", "Le concurrent est une autre entreprise, donc une partie prenante externe."],
+        expl: "Le mécanicien fait partie du garage et y travaille chaque jour. C’est une partie prenante interne, comme le patron et l’apprenti." },
+      { id: "a5", niveau: 2, origine: "enrichissement", type: "qcm",
+        q: "Unia est un syndicat présent à Genève. Il défend les salariés du secteur privé et négocie des conventions collectives de travail. Pour un magasin genevois, Unia est…",
+        options: ["une partie prenante externe", "une partie prenante interne, car il défend les employés du magasin", "un fournisseur du magasin", "un concurrent du magasin"],
+        answer: 0,
+        pourquoi: [null, "Unia défend les employés, mais il ne fait pas partie du magasin et n’y travaille pas.", "Un fournisseur livre des biens ou des services. Un syndicat défend les intérêts des salariés.", "Un concurrent propose une offre semblable aux mêmes clients. Ce n’est pas le rôle d’un syndicat."],
+        expl: "Comme tous les syndicats, Unia est une partie prenante externe. Il se présente comme le premier syndicat ouvrier de Genève et s’adresse aux salariés du privé, dans la construction, l’industrie et les services (Unia Genève).",
+        sources: ["unia"] },
+      { id: "a6", niveau: 3, origine: "dossier", type: "situation",
+        q: "Le magasin de fleurs",
+        scenario: "Sofia dirige un magasin de fleurs. Elle emploie deux fleuristes et forme un apprenti. Chaque matin, un grossiste livre les fleurs. Le magasin a emprunté de l’argent à une banque pour refaire sa vitrine.",
+        parts: [
+          { q: "Le grossiste en fleurs est une partie prenante…", options: ["Interne", "Externe"], answer: 1 },
+          { q: "L’apprenti est une partie prenante…", options: ["Interne", "Externe"], answer: 0 },
+          { q: "La banque est une partie prenante…", options: ["Interne", "Externe"], answer: 1 },
+        ],
+        expl: "L’apprenti travaille dans le magasin, il est interne. Le grossiste et la banque sont en lien avec le magasin, mais ils restent à l’extérieur. Ils sont externes." },
+      { id: "a7", niveau: 3, origine: "dossier", type: "qcm",
+        q: "Un client vient boire son café au même endroit tous les matins depuis dix ans. Pour ce café, est-il une partie prenante interne ?",
+        options: ["Non, il est externe, car il ne travaille pas dans le café", "Oui, car il vient depuis très longtemps", "Oui, car il connaît tout le personnel", "Non, car un client n’est pas une partie prenante"],
+        answer: 0,
+        pourquoi: [null, "La fidélité ne change rien. Ce qui compte, c’est de faire partie de l’entreprise et d’y travailler.", "Connaître le personnel ne fait pas de lui un membre de l’entreprise.", "Le client est bien une partie prenante, il est même l’une des plus importantes."],
+        expl: "Même très fidèle, un client reste une partie prenante externe. Il est en lien avec le café, mais il n’y travaille pas." },
+      { id: "a8", niveau: 3, origine: "dossier", type: "libre",
+        q: "Choisis une entreprise que tu connais. Cite une partie prenante interne et deux parties prenantes externes, et explique pour chacune pourquoi elle est interne ou externe.",
+        modele: "Une pharmacie. La pharmacienne qui y travaille est interne, car elle fait partie de l’entreprise. Le grossiste qui livre les médicaments est externe, il est à l’extérieur mais il fournit la pharmacie. Les clients sont externes, ils achètent sans travailler dans la pharmacie.",
+        criteres: ["J’ai nommé une entreprise précise", "J’ai cité une partie prenante interne et deux externes", "Pour chacune, j’ai expliqué si elle travaille ou non dans l’entreprise"],
+        expl: "Le critère est toujours le même. Faire partie de l’entreprise et y travailler, c’est être interne. Tous les autres acteurs en lien avec elle sont externes." },
+    ],
+    guidees: [
+      { id: "ag1", niveau: 0, origine: "dossier", type: "qcm",
+        q: "Une vendeuse travaille dans un magasin. Pour ce magasin, elle est une partie prenante…",
+        options: ["interne, car elle travaille dans l’entreprise", "externe, car elle sert les clients", "externe, car elle reçoit un salaire", "ce n’est pas une partie prenante"], answer: 0,
+        pourquoi: [null, "Servir les clients ne la place pas à l’extérieur. Elle travaille dans le magasin.", "Recevoir un salaire montre justement qu’elle travaille pour l’entreprise.", "Toute personne qui a un intérêt dans l’entreprise est une partie prenante."],
+        hint: "Pose la question. Travaille-t-elle dans le magasin ?",
+        expl: "La vendeuse fait partie du magasin et y travaille, elle est interne." },
+      { id: "ag2", niveau: 0, origine: "dossier", type: "vf",
+        q: "Un fournisseur est une partie prenante externe.",
+        answer: true, hint: "Le fournisseur travaille-t-il dans l’entreprise qu’il livre ?",
+        expl: "Vrai. Le fournisseur est une autre entreprise. Il est en lien avec l’entreprise qu’il livre, mais il reste à l’extérieur." },
+    ],
+  },
+
+  // =============================================================== THEME 2
+  {
+    id: "roles", label: "Thème 2", titre: "Rôles et attentes des parties prenantes",
+    resume: "Ce que chaque acteur apporte et ce qu’il attend en retour",
+    rappel: [
+      ["Décrire une partie prenante", "Répondre à deux questions. Qu’apporte-t-elle à l’entreprise ? Qu’attend-elle en retour ?"],
+      ["Le client", "Il apporte de l’argent en achetant. Il attend un bon produit à un prix juste."],
+      ["L’employé", "Il apporte son travail et ses compétences. Il attend un salaire et de bonnes conditions."],
+      ["Le fournisseur", "Il apporte des matières et du matériel. Il attend d’être payé à temps et régulièrement."],
+      ["L’État", "Il apporte des routes, des règles et la sécurité. Il attend le paiement des impôts et le respect des lois."],
+      ["Aider, encadrer, mettre sous pression", "Les clients, les fournisseurs et les banques aident l’entreprise. L’État l’encadre. Les concurrents la mettent sous pression."],
+    ],
+    exercices: [
+      { id: "r1", niveau: 1, origine: "dossier", type: "qcm",
+        q: "Qu’attend un employé de son entreprise ?",
+        options: ["Un salaire et de bonnes conditions de travail", "Un bon produit à un prix juste", "Le paiement des impôts et le respect des lois", "Des commandes régulières et un paiement à temps"],
+        answer: 0,
+        pourquoi: [null, "C’est ce qu’attend un client.", "C’est ce qu’attend l’État.", "C’est ce qu’attend un fournisseur."],
+        hint: "L’employé donne son travail. Que reçoit-il en échange ?",
+        expl: "L’employé apporte son travail et ses compétences. En retour, il attend un salaire, de bonnes conditions et la sécurité de l’emploi." },
+      { id: "r2", niveau: 1, origine: "dossier", type: "qcm",
+        q: "Qu’apporte un client à l’entreprise ?",
+        options: ["De l’argent, en achetant ses produits ou ses services", "Son travail et ses compétences", "Des matières et du matériel", "Des règles à respecter"],
+        answer: 0,
+        pourquoi: [null, "C’est l’apport d’un employé.", "C’est l’apport d’un fournisseur.", "C’est l’apport de l’État."],
+        hint: "Sans lui, l’entreprise n’aurait aucune recette.",
+        expl: "Le client fait vivre l’entreprise en achetant. En retour, il attend un bon produit à un prix juste." },
+      { id: "r3", niveau: 2, origine: "dossier", type: "assoc",
+        q: "Associe chaque partie prenante à ce qu’elle attend de l’entreprise.",
+        pairs: [["Le client", "Un bon produit à un prix juste"], ["Le fournisseur", "Être payé à temps et régulièrement"], ["L’État", "Le paiement des impôts et le respect des lois"], ["L’apprenti", "Une bonne formation et un encadrement"]],
+        extra: ["Un prêt remboursé avec intérêts"],
+        hint: "Pense d’abord à ce que chacun donne, puis à ce qu’il reçoit en échange.",
+        expl: "Chaque partie prenante attend quelque chose de différent. Le client un bon produit, le fournisseur son paiement, l’État les impôts et le respect des lois, l’apprenti une bonne formation." },
+      { id: "r4", niveau: 2, origine: "dossier", type: "classer",
+        q: "Cette partie prenante aide, encadre ou met sous pression l’entreprise ?", categories: ["Aide", "Encadre", "Met sous pression"],
+        items: [["Les clients", 0], ["L’État", 1], ["Les concurrents", 2], ["Les fournisseurs", 0], ["La banque", 0]],
+        expl: "Les clients, les fournisseurs et la banque aident l’entreprise à fonctionner. L’État l’encadre par ses règles. Les concurrents la mettent sous pression en visant les mêmes clients." },
+      { id: "r5", niveau: 2, origine: "enrichissement", type: "qcm",
+        q: "Les Services industriels de Genève (SIG) livrent l’eau et l’électricité dans le canton. Pour un restaurant genevois, qu’apportent les SIG et qu’attendent-ils en retour ?",
+        options: ["Ils apportent l’eau et l’énergie, et attendent le paiement de leurs factures", "Ils apportent de l’argent, et attendent un bon repas", "Ils apportent des règles, et attendent le paiement des impôts", "Ils apportent du travail, et attendent un salaire"],
+        answer: 0,
+        pourquoi: [null, "C’est la relation d’un client avec le restaurant.", "C’est la relation de l’État avec le restaurant. Les SIG facturent un service, ils ne perçoivent pas d’impôts.", "C’est la relation d’un employé avec le restaurant."],
+        expl: "Pour le restaurant, les SIG jouent le rôle d’un fournisseur. La loi en fait un établissement de droit public genevois chargé de fournir l’eau, le gaz, l’électricité et l’énergie thermique dans le canton (LSIG). Comme tout fournisseur, ils attendent d’être payés.",
+        sources: ["lsig"] },
+      { id: "r6", niveau: 3, origine: "dossier", type: "situation",
+        q: "Une hausse de salaire",
+        scenario: "Une entreprise de nettoyage augmente les salaires de ses employés. Pour garder son bénéfice, elle augmente aussi les prix facturés à ses clients.",
+        parts: [
+          { q: "Quelle partie prenante est satisfaite ?", options: ["Les employés", "Les clients", "Les concurrents"], answer: 0 },
+          { q: "Quelle partie prenante risque d’être mécontente ?", options: ["Les employés", "Les clients", "L’État"], answer: 1 },
+        ],
+        expl: "Les attentes des parties prenantes peuvent s’opposer. Les employés gagnent plus, mais les clients paient plus cher et pourraient partir chez un concurrent. L’entreprise doit trouver un équilibre." },
+      { id: "r7", niveau: 3, origine: "dossier", type: "qcm",
+        q: "Une entreprise paie toujours ses fournisseurs en retard. Quel risque prend-elle ?",
+        options: ["Le fournisseur ne la servira plus en priorité, et pourrait cesser de la livrer", "Ses clients paieront leurs achats plus cher", "L’État lui demandera moins d’impôts", "Ses employés deviendront des parties prenantes externes"],
+        answer: 0,
+        pourquoi: [null, "Les clients ne sont pas directement touchés par les retards de paiement aux fournisseurs.", "Les impôts ne dépendent pas des délais de paiement aux fournisseurs.", "Les employés restent internes, quoi qu’il arrive avec les fournisseurs."],
+        expl: "Le fournisseur attend d’être payé à temps. Si cette attente n’est pas respectée, la relation se dégrade et l’entreprise risque de manquer de marchandises." },
+      { id: "r8", niveau: 3, origine: "dossier", type: "libre",
+        q: "Choisis une partie prenante d’une entreprise de ton choix. Décris ce qu’elle apporte à l’entreprise et ce qu’elle attend en retour.",
+        modele: "Pour une boulangerie, le meunier est un fournisseur. Il apporte la farine nécessaire pour faire le pain. En retour, il attend d’être payé à temps et de recevoir des commandes régulières.",
+        criteres: ["J’ai nommé une entreprise et une partie prenante précises", "J’ai dit ce que cette partie prenante apporte", "J’ai dit ce qu’elle attend en retour"],
+        expl: "Ces deux flux, dans les deux sens, résument la relation entre l’entreprise et chacune de ses parties prenantes." },
+    ],
+    guidees: [
+      { id: "rg1", niveau: 0, origine: "dossier", type: "qcm",
+        q: "Le fournisseur attend surtout…",
+        options: ["d’être payé à temps et régulièrement", "un bon produit à un prix juste", "une bonne formation", "le respect des lois"], answer: 0,
+        pourquoi: [null, "C’est l’attente du client.", "C’est l’attente de l’apprenti.", "C’est l’attente de l’État."],
+        hint: "Il a livré la marchandise. Que veut-il recevoir ?",
+        expl: "Le fournisseur livre des matières et du matériel, et attend d’être payé à temps." },
+      { id: "rg2", niveau: 0, origine: "dossier", type: "vf",
+        q: "Décrire une partie prenante, c’est dire ce qu’elle apporte à l’entreprise et ce qu’elle attend en retour.",
+        answer: true, hint: "Pense aux deux questions du cours.",
+        expl: "Vrai. Ces deux questions suffisent pour décrire le rôle de n’importe quelle partie prenante." },
+    ],
+  },
+
+  // =============================================================== THEME 3
+  {
+    id: "cible", label: "Thème 3", titre: "La clientèle visée",
+    resume: "À qui s’adresse l’offre, décrit avec des éléments concrets",
+    rappel: [
+      ["Clientèle visée ou cible", "Le groupe de personnes à qui une entreprise destine son offre en priorité. On la décrit par des caractéristiques concrètes."],
+      ["Quatre éléments", "L’âge, le budget, le mode de vie et le lieu."],
+      ["Tout le monde", "Ce n’est jamais une cible. Sans cible, l’entreprise ne sait ni quel prix fixer, ni quels horaires ouvrir, ni où faire sa publicité."],
+      ["La question à se poser", "Si je devais reconnaître ce client dans la rue, ma description m’aiderait-elle ? Sinon, elle est trop vague."],
+    ],
+    exercices: [
+      { id: "c1", niveau: 1, origine: "dossier", type: "qcm",
+        q: "Qu’est-ce que la clientèle visée ?",
+        options: ["Le groupe de personnes à qui l’entreprise destine son offre en priorité", "Toutes les personnes qui passent devant le magasin", "Les clients qui ont déjà acheté au moins une fois", "Les entreprises qui livrent le magasin"],
+        answer: 0,
+        pourquoi: [null, "Les passants ne sont pas tous visés. L’entreprise choisit à qui elle s’adresse.", "La cible est choisie avant la vente, elle ne se limite pas aux clients déjà servis.", "Ce sont des fournisseurs, pas des clients."],
+        hint: "On l’appelle aussi la cible. Qui l’entreprise vise-t-elle ?",
+        expl: "La clientèle visée, ou cible, est le groupe de personnes que l’entreprise choisit de servir en priorité." },
+      { id: "c2", niveau: 1, origine: "dossier", type: "vf",
+        q: "Pour une nouvelle boutique, « tout le monde » est une bonne description de la clientèle visée.",
+        answer: false, hint: "Une boutique qui vise tout le monde saurait-elle quel prix fixer ?",
+        expl: "Faux. Une entreprise qui vise tout le monde ne sait ni quel prix fixer, ni quels horaires ouvrir, ni où faire sa publicité." },
+      { id: "c3", niveau: 2, origine: "dossier", type: "classer",
+        q: "Cette description de cible est-elle concrète ou trop vague ?", categories: ["Concrète", "Trop vague"],
+        items: [["Des jeunes de 15 à 20 ans", 0], ["Des gens sympas", 1], ["Un budget de moins de 15 francs par repas", 0], ["Des personnes normales", 1], ["Des employés de bureau qui ont une courte pause de midi", 0], ["Tout le monde", 1]],
+        hint: "Une description concrète se vérifie. Une impression ne se vérifie pas.",
+        expl: "L’âge, le budget et le mode de vie se vérifient. Sympas, normales ou tout le monde sont des impressions qui n’aident pas l’entreprise." },
+      { id: "c4", niveau: 2, origine: "dossier", type: "assoc",
+        q: "Associe chaque élément de description à l’exemple correspondant.",
+        pairs: [["L’âge", "De 25 à 40 ans"], ["Le budget", "Moins de 20 francs par repas"], ["Le mode de vie", "Pressés, avec une pause de midi courte"], ["Le lieu", "À pied, à moins de dix minutes"]],
+        extra: ["Des clients agréables"],
+        expl: "Les quatre éléments répondent à quatre questions. Quelle tranche d’âge, combien peuvent-ils dépenser, comment vivent-ils, où se trouvent-ils." },
+      { id: "c5", niveau: 2, origine: "enrichissement", type: "qcm",
+        q: "Le groupe Migros possède aussi l’enseigne Denner, un discounter. Pourquoi un même groupe exploite-t-il deux enseignes différentes ?",
+        options: ["Pour viser deux clientèles différentes, dont une très attentive aux prix bas", "Pour vendre exactement la même chose aux mêmes clients", "Parce qu’un groupe doit viser tout le monde avec un seul type de magasin", "Pour ne plus avoir besoin de fournisseurs"],
+        answer: 0,
+        pourquoi: [null, "Deux enseignes identiques pour les mêmes clients n’auraient aucun intérêt.", "C’est l’inverse. Deux enseignes permettent justement de ne pas viser tout le monde de la même façon.", "Les deux enseignes ont besoin de fournisseurs pour remplir leurs rayons."],
+        expl: "Migros a racheté Denner en 2007 (swissinfo.ch). Denner est un discounter, il vise les clients pour qui le prix bas compte avant tout. Deux enseignes permettent de servir deux cibles sans brouiller le message de chacune.",
+        sources: ["denner1", "denner2"] },
+      { id: "c6", niveau: 3, origine: "dossier", type: "situation",
+        q: "Deux magasins d’alimentation",
+        scenario: "Un grand magasin vise les familles qui font une grande course une fois par semaine, en voiture. Une petite épicerie de quartier vise les habitants qui achètent à pied, en petite quantité, souvent tard le soir.",
+        parts: [
+          { q: "Qui a intérêt à proposer de grands emballages ?", options: ["Le grand magasin", "L’épicerie"], answer: 0 },
+          { q: "Qui a intérêt à rester ouvert tard le soir ?", options: ["Le grand magasin", "L’épicerie"], answer: 1 },
+        ],
+        expl: "Même produit, cibles différentes. La cible décide des horaires, des prix et de la taille des emballages." },
+      { id: "c7", niveau: 3, origine: "dossier", type: "qcm",
+        q: "Un food truck s’installe chaque midi devant une école professionnelle. Quelle description de sa cible est la plus utile ?",
+        options: ["Des apprentis de 16 à 20 ans, petit budget, pause courte, à deux minutes à pied", "Des personnes qui aiment bien manger", "Tout le monde, car tout le monde mange à midi", "Des clients fidèles et sympathiques"],
+        answer: 0,
+        pourquoi: [null, "C’est trop vague, on ne reconnaîtrait pas ce client dans la rue.", "Tout le monde n’est jamais une cible.", "Fidèles et sympathiques sont des souhaits, pas des éléments vérifiables."],
+        expl: "La bonne description réunit l’âge, le budget, le mode de vie et le lieu. Elle aide le food truck à fixer ses prix, ses portions et ses horaires." },
+      { id: "c8", niveau: 3, origine: "dossier", type: "libre",
+        q: "Décris la clientèle visée d’un commerce de ton quartier avec trois éléments concrets différents.",
+        modele: "Le kebab près de la gare vise des jeunes de 16 à 25 ans, avec un petit budget d’environ 12 francs par repas, souvent pressés entre deux trains ou deux cours, et qui passent à pied devant la gare.",
+        criteres: ["J’ai cité au moins trois éléments différents parmi l’âge, le budget, le mode de vie et le lieu", "Chaque élément est concret et vérifiable", "Je n’ai écrit ni « tout le monde » ni un jugement de valeur"],
+        expl: "Une bonne description permettrait de reconnaître ce client dans la rue." },
+    ],
+    guidees: [
+      { id: "cg1", niveau: 0, origine: "dossier", type: "qcm",
+        q: "Lequel de ces éléments sert à décrire une cible ?",
+        options: ["L’âge des clients", "La couleur de la façade", "Le nom du directeur", "Le montant du loyer du magasin"], answer: 0,
+        pourquoi: [null, "La façade décrit le magasin, pas le client.", "Le directeur est une partie prenante interne, pas un client.", "Le loyer est un coût de l’entreprise, il ne décrit pas le client."],
+        hint: "On décrit le client, pas le magasin.",
+        expl: "L’âge est l’un des quatre éléments, avec le budget, le mode de vie et le lieu." },
+      { id: "cg2", niveau: 0, origine: "dossier", type: "vf",
+        q: "On décrit une cible avec des éléments concrets, comme l’âge, le budget, le mode de vie et le lieu.",
+        answer: true, hint: "Relis le rappel du thème.",
+        expl: "Vrai. Ces quatre éléments suffisent la plupart du temps." },
+    ],
+  },
+
+  // =============================================================== THEME 4
+  {
+    id: "attentes", label: "Thème 4", titre: "Attentes et comparaison de clients",
+    resume: "Du besoin à l’attente, cinq familles, deux clients comparés",
+    rappel: [
+      ["Besoin", "Ce qui manque au client, par exemple manger à midi."],
+      ["Attente", "La façon dont il veut que ce besoin soit satisfait, par exemple manger vite, près de son travail, pour moins de 15 francs."],
+      ["Cinq familles d’attentes", "Le prix, la qualité, le choix, l’accueil et le conseil, la proximité et les horaires."],
+      ["Comparer deux clients", "Les décrire sur les mêmes lignes, repérer la ligne où ils s’opposent le plus, puis en tirer une conséquence pour l’offre et une limite."],
+    ],
+    exercices: [
+      { id: "t1", niveau: 1, origine: "dossier", type: "qcm",
+        q: "Quelle est la différence entre un besoin et une attente ?",
+        options: ["Le besoin est ce qui manque, l’attente est la façon dont le client veut qu’il soit satisfait", "Le besoin est une marque précise, l’attente est un manque", "Il n’y a aucune différence entre les deux", "L’attente concerne toujours le prix, jamais le reste"],
+        answer: 0,
+        pourquoi: [null, "C’est l’inverse, et la marque relève plutôt de l’envie.", "Deux clients peuvent avoir le même besoin et des attentes très différentes.", "Le prix n’est qu’une des cinq familles d’attentes."],
+        hint: "Le besoin répond à la question quoi, l’attente à la question comment.",
+        expl: "Le besoin est ce qui manque au client. L’attente est la façon dont il veut que ce besoin soit satisfait." },
+      { id: "t2", niveau: 1, origine: "dossier", type: "assoc",
+        q: "Associe chaque phrase de client à sa famille d’attente.",
+        pairs: [["« Je n’ai pas un gros budget ce mois-ci. »", "Le prix"], ["« Il me faut quelque chose de solide, qui dure. »", "La qualité"], ["« J’aimerais qu’on m’explique, je n’y connais rien. »", "L’accueil et le conseil"], ["« Je passe toujours en vitesse entre deux cours. »", "La proximité et les horaires"]],
+        extra: ["Le choix"],
+        hint: "Cherche dans chaque phrase le mot qui trahit ce que le client veut.",
+        expl: "Budget renvoie au prix, solide à la qualité, expliquer au conseil, en vitesse à la proximité et aux horaires." },
+      { id: "t3", niveau: 2, origine: "dossier", type: "qcm",
+        q: "« J’aimerais pouvoir comparer plusieurs modèles avant de décider. » Quelle attente exprime ce client ?",
+        options: ["Le choix", "La qualité", "Le prix", "L’accueil et le conseil"],
+        answer: 0,
+        pourquoi: [null, "Il ne parle pas de solidité ni de durée.", "Il ne parle pas de son budget.", "Il ne demande pas d’aide, il veut plusieurs possibilités."],
+        hint: "Plusieurs modèles, c’est plusieurs possibilités.",
+        expl: "Vouloir plusieurs modèles ou plusieurs formules, c’est l’attente de choix." },
+      { id: "t4", niveau: 2, origine: "dossier", type: "vf",
+        q: "Deux clients qui ont le même besoin ont toujours les mêmes attentes.",
+        answer: false,
+        expl: "Faux. Deux clients peuvent avoir le même besoin et des attentes opposées. C’est pour cela qu’une entreprise propose souvent plusieurs formules." },
+      { id: "t5", niveau: 2, origine: "enrichissement", type: "qcm",
+        q: "Coop Pronto installe ses magasins dans les gares, près des entrées d’autoroute et sur les aires d’autoroute. À quelle famille d’attentes répond surtout ce choix ?",
+        options: ["La proximité et les horaires", "Le choix", "La qualité", "L’accueil et le conseil"],
+        answer: 0,
+        pourquoi: [null, "Un petit magasin de passage offre moins de choix qu’un grand supermarché.", "L’emplacement ne dit rien de la qualité des produits.", "Le client de passage veut surtout aller vite, pas être conseillé longuement."],
+        expl: "Ces emplacements se trouvent sur le trajet des voyageurs et des automobilistes. Le magasin répond d’abord à l’attente de proximité, acheter vite, là où l’on passe (coop-pronto.ch).",
+        sources: ["pronto"] },
+      { id: "t6", niveau: 3, origine: "dossier", type: "situation",
+        q: "Deux clients dans une papeterie",
+        scenario: "Yanis, 17 ans, apprenti, cherche des cahiers et des stylos au prix le plus bas. Madame Rochat, 60 ans, veut offrir un stylo plume, mais elle ne sait pas quel modèle choisir et demande qu’on l’aide.",
+        parts: [
+          { q: "Quelle est l’attente principale de Yanis ?", options: ["Le prix", "La proximité et les horaires", "L’accueil et le conseil"], answer: 0 },
+          { q: "Quelle est l’attente principale de Madame Rochat ?", options: ["Le prix", "La proximité et les horaires", "L’accueil et le conseil"], answer: 2 },
+          { q: "Que peut en conclure la papeterie ?", options: ["Proposer deux offres, un rayon à petits prix et du conseil en magasin", "Proposer une seule offre au prix le plus bas", "Supprimer le conseil pour baisser tous les prix"], answer: 0 },
+        ],
+        expl: "Même magasin, deux attentes opposées. La papeterie a intérêt à répondre aux deux, avec une limite. Le conseil demande du personnel et du temps, il ne peut pas être offert au prix le plus bas." },
+      { id: "t7", niveau: 3, origine: "dossier", type: "qcm",
+        q: "Dans un tableau qui compare deux clients, sur quelle ligne l’entreprise doit-elle surtout prévoir deux offres différentes ?",
+        options: ["Sur la ligne où les deux clients s’opposent le plus", "Sur la ligne où ils se ressemblent le plus", "Toujours sur la première ligne du tableau", "Sur aucune ligne, une seule offre suffit toujours"],
+        answer: 0,
+        pourquoi: [null, "Là où ils se ressemblent, une même offre convient aux deux.", "L’ordre des lignes ne compte pas, c’est le contenu qui décide.", "Si deux clients s’opposent fortement, une seule offre en laissera un insatisfait."],
+        expl: "C’est la divergence la plus forte qui justifie de proposer plusieurs offres. Une bonne comparaison se termine par une conséquence et une limite." },
+      { id: "t8", niveau: 3, origine: "dossier", type: "libre",
+        q: "Un cinéma accueille des familles le dimanche après-midi et des étudiants le mardi soir. Compare leurs attentes, dis ce que le cinéma pourrait proposer à chacun, puis cite une limite.",
+        modele: "Les familles attendent un prix raisonnable pour plusieurs personnes et des films adaptés aux enfants, le dimanche après-midi. Les étudiants attendent un prix bas et des séances en soirée. Le cinéma peut proposer un tarif famille le dimanche et un tarif étudiant le mardi soir. La limite est que chaque réduction diminue la recette de chaque billet.",
+        criteres: ["J’ai décrit une attente pour chaque type de client", "J’ai proposé une offre adaptée à chacun", "J’ai cité une limite de ce choix"],
+        expl: "Comparer ne sert que si l’on en tire une décision. Toute offre a un coût, et servir mieux un client signifie souvent servir moins bien un autre." },
+    ],
+    guidees: [
+      { id: "tg1", niveau: 0, origine: "dossier", type: "qcm",
+        q: "« Je veux un magasin ouvert tôt, tout près de mon travail. » Cette cliente attend surtout…",
+        options: ["la proximité et les horaires", "la qualité", "le choix", "l’accueil et le conseil"], answer: 0,
+        pourquoi: [null, "Elle ne parle pas de solidité des produits.", "Elle ne demande pas plusieurs modèles.", "Elle ne demande pas d’aide."],
+        hint: "Tôt, c’est une heure. Tout près, c’est un lieu.",
+        expl: "Un horaire et un lieu, c’est l’attente de proximité et d’horaires." },
+      { id: "tg2", niveau: 0, origine: "dossier", type: "vf",
+        q: "L’attente est la façon dont le client veut que son besoin soit satisfait.",
+        answer: true, hint: "Le besoin dit quoi, l’attente dit comment.",
+        expl: "Vrai. Le besoin est ce qui manque, l’attente est la manière dont le client veut le combler." },
+    ],
+  },
+
+  // =============================================================== THEME 5
+  {
+    id: "fournisseur", label: "Thème 5", titre: "Le fournisseur et la dépendance",
+    resume: "Rôle du fournisseur, chaîne, dépendance et relation",
+    rappel: [
+      ["Fournisseur", "Une entreprise qui livre à une autre les biens, les matières premières, le matériel ou les services dont elle a besoin pour travailler. C’est une partie prenante externe."],
+      ["Amont et aval", "Le fournisseur se situe en amont de l’entreprise, avant elle. Le client se situe en aval, après elle."],
+      ["Une chaîne", "Chaque entreprise est à la fois cliente de ses fournisseurs et fournisseuse de ses clients."],
+      ["Dépendance", "Dépendre d’un seul fournisseur est un risque. Pour le réduire, on travaille avec deux ou trois fournisseurs, on garde un stock de sécurité et on écrit les conditions dans un contrat."],
+      ["Une relation", "Le fournisseur attend un paiement dans les délais et des commandes régulières. L’entreprise attend la qualité annoncée, des délais respectés et un prix tenu."],
+    ],
+    exercices: [
+      { id: "f1", niveau: 1, origine: "dossier", type: "qcm",
+        q: "Qu’est-ce qu’un fournisseur ?",
+        options: ["Une entreprise qui livre à une autre ce dont elle a besoin pour travailler", "Une personne qui achète les produits de l’entreprise", "Un employé chargé des achats dans l’entreprise", "Une entreprise qui vend les mêmes produits aux mêmes clients"],
+        answer: 0,
+        pourquoi: [null, "C’est un client.", "Un employé est une partie prenante interne. Le fournisseur est une autre entreprise.", "C’est un concurrent."],
+        hint: "Pense à celui qui livre la farine à la boulangerie.",
+        expl: "Le fournisseur livre à l’entreprise les biens, les matières, le matériel ou les services dont elle a besoin. C’est une partie prenante externe." },
+      { id: "f2", niveau: 1, origine: "dossier", type: "trous",
+        q: "Complète la position du fournisseur et du client.",
+        texte: "Le fournisseur se situe en {} de l’entreprise. Le client se situe en {}.",
+        answers: ["amont", "aval"], bank: ["interne"],
+        hint: "L’amont d’une rivière, c’est avant. L’aval, c’est après.",
+        expl: "Le fournisseur est en amont, avant l’entreprise. Le client est en aval, après elle. L’entreprise est au milieu, elle achète d’un côté et vend de l’autre." },
+      { id: "f3", niveau: 2, origine: "dossier", type: "assoc",
+        q: "Associe chaque entreprise à l’un de ses fournisseurs.",
+        pairs: [["Une boulangerie", "Un meunier"], ["Un garage", "Un importateur de pièces détachées"], ["Un salon de coiffure", "Un grossiste en produits capillaires"], ["Une pizzeria", "Un fromager"]],
+        extra: ["Un client fidèle"],
+        hint: "Demande-toi ce que chaque entreprise doit acheter pour travailler.",
+        expl: "Aucune entreprise ne produit tout elle-même. La boulangerie achète la farine, le garage les pièces, le salon les produits capillaires, la pizzeria le fromage." },
+      { id: "f4", niveau: 2, origine: "dossier", type: "vf",
+        q: "Une boulangerie qui vend son pain à un restaurant est le fournisseur de ce restaurant.",
+        answer: true,
+        expl: "Vrai. La boulangerie est cliente du meunier et fournisseuse du restaurant. Chaque entreprise est à la fois cliente et fournisseuse, c’est la chaîne des fournisseurs." },
+      { id: "f5", niveau: 2, origine: "dossier", type: "qcm",
+        q: "Une pizzeria n’a qu’un seul fournisseur de mozzarella. Un matin, il ne livre pas. Que se passe-t-il ?",
+        options: ["Elle ne peut plus préparer la plupart de ses pizzas et perd des clients", "Rien, elle attend la livraison suivante sans aucune conséquence", "Elle devient elle-même fournisseur de fromage", "Ses clients deviennent des parties prenantes internes"],
+        answer: 0,
+        pourquoi: [null, "Sans fromage, l’activité s’arrête en grande partie. Il y a donc une conséquence.", "Elle n’a ni le lait ni le savoir-faire pour produire son fromage du jour au lendemain.", "Les clients restent externes, quoi qu’il arrive."],
+        expl: "C’est la dépendance envers un seul fournisseur. Si un maillon de la chaîne s’arrête, les suivants s’arrêtent aussi." },
+      { id: "f6", niveau: 3, origine: "dossier", type: "classer",
+        q: "Cette mesure réduit-elle la dépendance envers un fournisseur ?", categories: ["Oui", "Non"],
+        items: [["Travailler avec deux ou trois fournisseurs", 0], ["Garder un stock de sécurité", 0], ["Tout commander chez un seul fournisseur pour simplifier", 1], ["Écrire les conditions dans un contrat", 0], ["Payer toujours ses factures en retard", 1]],
+        expl: "Plusieurs fournisseurs, un stock de sécurité et un contrat réduisent le risque. Un fournisseur unique l’augmente, et payer en retard dégrade la relation." },
+      { id: "f7", niveau: 3, origine: "dossier", type: "situation",
+        q: "Du lait au restaurant",
+        scenario: "Un paysan livre son lait à une fromagerie. La fromagerie vend ses fromages à un restaurant du quartier.",
+        parts: [
+          { q: "Pour la fromagerie, le paysan est…", options: ["Un fournisseur", "Un client", "Un concurrent"], answer: 0 },
+          { q: "Pour le restaurant, la fromagerie est…", options: ["Un fournisseur", "Un client", "Un concurrent"], answer: 0 },
+          { q: "Pour la fromagerie, le restaurant est…", options: ["Un fournisseur", "Un client", "Un concurrent"], answer: 1 },
+        ],
+        expl: "La fromagerie est au milieu de la chaîne. Elle est cliente du paysan et fournisseuse du restaurant." },
+      { id: "f8", niveau: 3, origine: "dossier", type: "qcm",
+        q: "Pourquoi une entreprise a-t-elle intérêt à payer ses fournisseurs à temps et à commander régulièrement ?",
+        options: ["Elle obtient de meilleures conditions et elle est servie en priorité en cas de pénurie", "Parce que le fournisseur devient alors une partie prenante interne", "Parce que cela supprime tout risque de dépendance", "Parce que la loi interdit de changer de fournisseur"],
+        answer: 0,
+        pourquoi: [null, "Le fournisseur reste une entreprise extérieure, donc externe.", "Une bonne relation aide, mais elle ne remplace pas plusieurs fournisseurs ou un stock de sécurité.", "Une entreprise est libre de changer de fournisseur."],
+        expl: "Une bonne relation se construit dans la durée. Elle donne de meilleurs prix, une priorité en cas de pénurie et des problèmes réglés plus vite." },
+    ],
+    guidees: [
+      { id: "fg1", niveau: 0, origine: "dossier", type: "qcm",
+        q: "Le meunier qui livre la farine à une boulangerie est…",
+        options: ["un fournisseur", "un client", "un concurrent", "un employé"], answer: 0,
+        pourquoi: [null, "Il n’achète pas le pain, il livre la farine.", "Il ne vend pas de pain aux mêmes clients.", "Il ne travaille pas dans la boulangerie."],
+        hint: "Il livre ce dont la boulangerie a besoin pour travailler.",
+        expl: "Le meunier livre la farine, il est le fournisseur de la boulangerie." },
+      { id: "fg2", niveau: 0, origine: "dossier", type: "vf",
+        q: "Dépendre d’un seul fournisseur est un risque pour l’entreprise.",
+        answer: true, hint: "Que se passe-t-il si ce fournisseur ne livre plus ?",
+        expl: "Vrai. Si ce fournisseur s’arrête, toute l’activité de l’entreprise peut s’arrêter." },
+    ],
+  },
+
+  // =============================================================== THEME 6
+  {
+    id: "criteres", label: "Thème 6", titre: "Choisir un fournisseur",
+    resume: "Critères de choix, coût total et critère prioritaire",
+    rappel: [
+      ["Critère de sélection", "Un point précis que l’entreprise examine pour comparer des fournisseurs."],
+      ["Trois critères de base", "Le prix, la qualité et le délai de livraison."],
+      ["Autres critères", "La fiabilité, le service après-vente, la proximité, les conditions de paiement, l’engagement écologique et social."],
+      ["Coût total", "Quantité × prix unitaire, plus la livraison et les autres frais. On compare toujours le coût total, jamais le prix affiché seul."],
+      ["Critère prioritaire", "Celui dont le manquement coûterait le plus cher à l’entreprise."],
+      ["Méthode en trois étapes", "Calculer le coût total, comparer ce qui ne se chiffre pas, décider et justifier avec une limite."],
+    ],
+    exercices: [
+      { id: "k1", niveau: 1, origine: "dossier", type: "qcm",
+        q: "Quels sont les trois critères de base pour choisir un fournisseur ?",
+        options: ["Le prix, la qualité et le délai", "La fiabilité, la proximité et le service après-vente", "Le prix, la proximité et les conditions de paiement", "La qualité, le choix et le conseil"],
+        answer: 0,
+        pourquoi: [null, "Ce sont des critères qui complètent les trois critères de base.", "Seul le prix fait partie des critères de base. Les deux autres les complètent.", "Le choix et le conseil sont des attentes de clients, pas des critères pour choisir un fournisseur."],
+        hint: "Combien, comment et quand.",
+        expl: "Le prix, la qualité et le délai suffisent dans la plupart des situations. Les autres critères viennent les compléter." },
+      { id: "k2", niveau: 1, origine: "dossier", type: "vf",
+        q: "Pour comparer deux fournisseurs, il suffit de comparer le prix affiché par unité.",
+        answer: false, hint: "Pense aux frais qui s’ajoutent au prix affiché.",
+        expl: "Faux. Il faut ajouter la livraison, les frais de commande et le coût des retours. C’est le coût total qui se compare." },
+      { id: "k3", niveau: 2, origine: "dossier", type: "assoc",
+        q: "Associe chaque entreprise à son critère prioritaire.",
+        pairs: [["Un fleuriste qui vend des fleurs fraîches", "Le délai"], ["Une pharmacie qui commande des médicaments", "La qualité"], ["Un magasin de discount", "Le prix"]],
+        extra: ["Les conditions de paiement"],
+        hint: "Qu’est-ce qui ferait le plus de dégâts pour chacune ?",
+        expl: "Les fleurs fanent vite, le délai compte d’abord. Un médicament non conforme met la santé en danger, la qualité compte d’abord. Un discounter vit de ses prix bas." },
+      { id: "k4", niveau: 2, origine: "dossier", type: "qcm",
+        q: "Un café commande 200 gobelets. Le fournisseur demande 0.20 franc par gobelet, plus 15 francs de livraison. Quel est le coût total ?",
+        options: ["55 francs", "40 francs", "15.20 francs", "25 francs"],
+        answer: 0,
+        pourquoi: [null, "40 francs est le prix des gobelets seuls. La livraison manque.", "15.20 francs additionne le prix d’un seul gobelet et la livraison.", "25 francs soustrait la livraison au lieu de l’ajouter."],
+        hint: "Quantité × prix unitaire, puis on ajoute la livraison.",
+        expl: "200 × 0.20 = 40 francs, plus 15 francs de livraison, soit 55 francs." },
+      { id: "k5", niveau: 2, origine: "enrichissement", type: "qcm",
+        q: "Un restaurant scolaire genevois choisit des produits de la marque GRTA, garantie par l’État de Genève. Quels critères de choix met-il en avant ?",
+        options: ["La proximité et l’engagement écologique et social", "Le prix le plus bas possible", "Uniquement le délai de livraison", "Les conditions de paiement"],
+        answer: 0,
+        pourquoi: [null, "La marque GRTA ne garantit pas le prix le plus bas, elle garantit l’origine et les conditions de production.", "Le délai n’est pas ce que la marque garantit.", "La marque ne dit rien des conditions de paiement."],
+        expl: "La marque de garantie Genève Région Terre Avenir, créée en 2004 et portée par l’État de Genève, garantit la qualité, la proximité, la traçabilité et l’équité, notamment des conditions de travail justes (ge.ch). Elle touche donc la proximité et l’engagement écologique et social.",
+        sources: ["grta"] },
+      { id: "k6", niveau: 3, origine: "dossier", type: "situation",
+        q: "Deux traiteurs pour un apéritif",
+        scenario: "Une entreprise commande un apéritif pour 40 personnes. Le traiteur A demande 12 francs par personne, plus 50 francs de livraison. Le traiteur B demande 11 francs par personne, plus 100 francs de livraison.",
+        parts: [
+          { q: "Quel est le coût total du traiteur A ?", options: ["530 francs", "480 francs", "62 francs"], answer: 0 },
+          { q: "Quel est le coût total du traiteur B ?", options: ["540 francs", "440 francs", "111 francs"], answer: 0 },
+          { q: "Lequel est le moins cher au total ?", options: ["Le traiteur A", "Le traiteur B"], answer: 0 },
+        ],
+        expl: "A coûte 40 × 12 = 480 francs, plus 50 francs, soit 530 francs. B coûte 40 × 11 = 440 francs, plus 100 francs, soit 540 francs. B est moins cher par personne, mais A est moins cher au total." },
+      { id: "k7", niveau: 3, origine: "dossier", type: "qcm",
+        q: "Un chantier doit recevoir ses matériaux à une date fixe. Le fournisseur le moins cher livre souvent en retard. Que faire ?",
+        options: ["Choisir un fournisseur ponctuel, même un peu plus cher, car un retard bloque le chantier", "Choisir le moins cher, car le prix est toujours le critère prioritaire", "Choisir le fournisseur le plus proche, quel que soit son délai", "Choisir celui qui propose le plus long délai de paiement"],
+        answer: 0,
+        pourquoi: [null, "Le critère prioritaire dépend de la situation. Ici, un retard coûterait plus cher que la différence de prix.", "Être proche ne garantit pas de livrer à temps. C’est le délai qui compte ici.", "Les conditions de paiement sont utiles, mais elles ne règlent pas le problème des retards."],
+        expl: "Le critère prioritaire est celui dont le manquement coûte le plus. Pour un chantier à date fixe, c’est le délai." },
+      { id: "k8", niveau: 3, origine: "dossier", type: "libre",
+        q: "Un salon de coiffure commande 30 flacons de shampoing. Le fournisseur A demande 6 francs le flacon, livraison gratuite, en trois jours. Le fournisseur B demande 5 francs le flacon, plus 40 francs de livraison, en deux semaines. Applique la méthode en trois étapes et recommande un fournisseur.",
+        modele: "Étape 1. A coûte 30 × 6 = 180 francs. B coûte 30 × 5 = 150 francs, plus 40 francs, soit 190 francs. A est moins cher de 10 francs. Étape 2. A livre en trois jours, B en deux semaines. Étape 3. Je recommande A, moins cher au total et plus rapide. La limite est qu’il faut vérifier que la qualité du shampoing A convient aux clientes.",
+        criteres: ["J’ai calculé le coût total des deux offres, livraison comprise", "J’ai comparé au moins un critère qui ne se chiffre pas", "J’ai nommé un fournisseur et cité une limite"],
+        expl: "Le moins cher par unité n’est pas toujours le moins cher au total. La décision s’appuie sur le coût total et sur ce qui ne se chiffre pas." },
+    ],
+    guidees: [
+      { id: "kg1", niveau: 0, origine: "dossier", type: "qcm",
+        q: "Pour calculer le coût total d’une commande, on fait…",
+        options: ["quantité × prix unitaire, plus la livraison et les autres frais", "le prix d’une seule unité, plus la livraison", "la quantité multipliée par les frais de livraison", "le prix affiché sur le catalogue"], answer: 0,
+        pourquoi: [null, "Il faut multiplier le prix unitaire par la quantité commandée.", "La livraison s’ajoute une fois, elle ne se multiplie pas par la quantité.", "Le prix affiché oublie la livraison et les autres frais."],
+        hint: "D’abord le prix de toute la marchandise, ensuite les frais.",
+        expl: "Coût total = quantité × prix unitaire, plus la livraison et les autres frais." },
+      { id: "kg2", niveau: 0, origine: "dossier", type: "vf",
+        q: "Le fournisseur le moins cher par unité est toujours le moins cher au total.",
+        answer: false, hint: "Pense à une livraison très chère.",
+        expl: "Faux. Une livraison chère peut rendre le fournisseur le moins cher par unité plus cher au total." },
+    ],
+  },
+];
+
+const SOURCES = {
+  unia: "Unia Genève, page d’accueil du syndicat, geneve.unia.ch",
+  lsig: "Loi sur l’organisation des Services industriels de Genève (LSIG), rsGE L 2 35, art. 1, silgeneve.ch",
+  denner1: "swissinfo.ch, Migros gets green light to buy discount chain, 2007",
+  denner2: "Wikipédia, Denner (entreprise), fr.wikipedia.org",
+  pronto: "Coop Pronto, Sites et heures d’ouverture, coop-pronto.ch",
+  grta: "République et canton de Genève, La marque de garantie GRTA, ge.ch",
+};
+if (typeof module !== "undefined") module.exports = { THEMES, SOURCES };
+
+</script>
+<script>
+function el(tag, attrs) {
+  var n = document.createElement(tag);
+  if (attrs) {
+    Object.keys(attrs).forEach(function (k) {
+      var v = attrs[k];
+      if (v === null || v === undefined || v === false) return;
+      if (k === "class") n.className = v;
+      else if (k === "text") n.textContent = v;
+      else if (k.indexOf("on") === 0) n.addEventListener(k.slice(2), v);
+      else n.setAttribute(k, v === true ? "" : v);
+    });
+  }
+  for (var i = 2; i < arguments.length; i++) {
+    var c = arguments[i];
+    if (c === null || c === undefined || c === false) continue;
+    if (Array.isArray(c)) c.forEach(function (x) { if (x) n.append(x.nodeType ? x : document.createTextNode(x)); });
+    else n.append(c.nodeType ? c : document.createTextNode(c));
+  }
+  return n;
+}
+function shuffle(a) {
+  var b = a.slice();
+  for (var i = b.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = b[i]; b[i] = b[j]; b[j] = t; }
+  return b;
+}
+function range(n) { var r = []; for (var i = 0; i < n; i++) r.push(i); return r; }
+function unique(a) { return a.filter(function (x, i) { return a.indexOf(x) === i; }); }
+
+var TYPE_LABEL = {
+  qcm: "Choix multiple", vf: "Vrai ou faux", assoc: "Associer", classer: "Classer",
+  trous: "Texte à trous", situation: "Situation à analyser", libre: "Réponse libre",
+};
+
+function optionButtons(labels, order, onPick, extraClass, groupLabel) {
+  var state = { selected: null, buttons: [] };
+  var box = el("div", { class: "opts" + (extraClass ? " " + extraClass : ""), role: "group", "aria-label": groupLabel || null });
+  order.forEach(function (oi) {
+    var b = el("button", {
+      class: "opt", type: "button", "aria-pressed": "false",
+      onclick: function () {
+        state.selected = oi;
+        state.buttons.forEach(function (x) { x.btn.setAttribute("aria-pressed", x.idx === oi ? "true" : "false"); });
+        onPick();
+      },
+    }, el("span", { class: "mark", "aria-hidden": "true" }), el("span", { text: labels[oi] }));
+    state.buttons.push({ idx: oi, btn: b });
+    box.append(b);
+  });
+  state.node = box;
+  state.mark = function (answer) {
+    state.buttons.forEach(function (x) {
+      x.btn.disabled = true;
+      if (x.idx === answer) x.btn.classList.add("is-ok");
+      else if (x.idx === state.selected) x.btn.classList.add("is-ko");
+    });
+    return state.selected === answer;
+  };
+  return state;
+}
+
+function widget(ex, onChange) {
+  var w;
+  if (ex.type === "qcm") {
+    var q = optionButtons(ex.options, shuffle(range(ex.options.length)), onChange, null, ex.q);
+    w = { node: q.node, complete: function () { return q.selected !== null; }, check: function () { return q.mark(ex.answer); },
+          why: function () { return ex.pourquoi && q.selected !== ex.answer ? ex.pourquoi[q.selected] : null; } };
+  } else if (ex.type === "vf") {
+    var v = optionButtons(["Vrai", "Faux"], [0, 1], onChange, "vf", "Vrai ou faux");
+    w = { node: v.node, complete: function () { return v.selected !== null; }, check: function () { return v.mark(ex.answer ? 0 : 1); } };
+  } else if (ex.type === "situation") {
+    var parts = ex.parts.map(function (p) {
+      var ord = p.options.length > 2 ? shuffle(range(p.options.length)) : range(p.options.length);
+      return { p: p, g: optionButtons(p.options, ord, onChange, null, p.q) };
+    });
+    var box = el("div", { class: "rows" },
+      el("p", { class: "scenario", text: ex.scenario }),
+      parts.map(function (x) { return el("div", { class: "part" }, el("p", { text: x.p.q }), x.g.node); })
+    );
+    w = {
+      node: box,
+      complete: function () { return parts.every(function (x) { return x.g.selected !== null; }); },
+      check: function () { var ok = true; parts.forEach(function (x) { if (!x.g.mark(x.p.answer)) ok = false; }); return ok; },
+    };
+  } else if (ex.type === "assoc") {
+    var rights = shuffle(unique(ex.pairs.map(function (p) { return p[1]; }).concat(ex.extra || [])));
+    var rows = shuffle(ex.pairs).map(function (p, i) {
+      var sel = el("select", { id: "assoc-" + i, "aria-label": p[0], onchange: onChange },
+        el("option", { value: "", text: "Choisir…" }),
+        rights.map(function (r) { return el("option", { value: r, text: r }); })
+      );
+      var row = el("div", { class: "row" }, el("span", { class: "lbl" }, el("strong", { text: p[0] })), sel);
+      return { p: p, sel: sel, row: row };
+    });
+    w = {
+      node: el("div", { class: "rows" }, rows.map(function (r) { return r.row; })),
+      complete: function () { return rows.every(function (r) { return r.sel.value !== ""; }); },
+      check: function () {
+        var ok = true;
+        rows.forEach(function (r) {
+          r.sel.disabled = true;
+          var good = r.sel.value === r.p[1];
+          r.row.classList.add(good ? "is-ok" : "is-ko");
+          if (!good) { ok = false; r.row.append(el("div", { class: "fix", text: "Bonne réponse, " + r.p[1] })); }
+        });
+        return ok;
+      },
+    };
+  } else if (ex.type === "classer") {
+    var items = shuffle(ex.items).map(function (it) {
+      var st = { it: it, selected: null, btns: [] };
+      var seg = el("div", { class: "seg", role: "group", "aria-label": it[0] });
+      ex.categories.forEach(function (c, ci) {
+        var b = el("button", {
+          type: "button", "aria-pressed": "false",
+          onclick: function () {
+            st.selected = ci;
+            st.btns.forEach(function (x, xi) { x.setAttribute("aria-pressed", xi === ci ? "true" : "false"); });
+            onChange();
+          },
+        }, c);
+        st.btns.push(b); seg.append(b);
+      });
+      st.row = el("div", { class: "row" }, el("span", { class: "lbl", text: it[0] }), seg);
+      return st;
+    });
+    w = {
+      node: el("div", { class: "rows" }, items.map(function (s) { return s.row; })),
+      complete: function () { return items.every(function (s) { return s.selected !== null; }); },
+      check: function () {
+        var ok = true;
+        items.forEach(function (s) {
+          s.btns.forEach(function (b) { b.disabled = true; });
+          var good = s.selected === s.it[1];
+          s.row.classList.add(good ? "is-ok" : "is-ko");
+          if (!good) { ok = false; s.row.append(el("div", { class: "fix", text: "Bonne réponse, " + ex.categories[s.it[1]] })); }
+        });
+        return ok;
+      },
+    };
+  } else if (ex.type === "trous") {
+    var bank = shuffle(unique(ex.answers.concat(ex.bank || [])));
+    var segs = ex.texte.split("{}");
+    var sels = [];
+    var p = el("p", { class: "gaps" });
+    segs.forEach(function (sg, i) {
+      p.append(document.createTextNode(sg));
+      if (i < segs.length - 1) {
+        var s = el("select", { id: "trou-" + i, "aria-label": "Mot manquant " + (i + 1), onchange: onChange },
+          el("option", { value: "", text: "…" }),
+          bank.map(function (b) { return el("option", { value: b, text: b }); })
+        );
+        sels.push(s); p.append(s);
+      }
+    });
+    w = {
+      node: p,
+      complete: function () { return sels.every(function (s) { return s.value !== ""; }); },
+      check: function () {
+        var ok = true;
+        sels.forEach(function (s, i) { s.disabled = true; var good = s.value === ex.answers[i]; s.classList.add(good ? "is-ok" : "is-ko"); if (!good) ok = false; });
+        return ok;
+      },
+      solution: function () {
+        var out = el("p");
+        segs.forEach(function (sg, i) { out.append(document.createTextNode(sg)); if (i < segs.length - 1) out.append(el("strong", { text: ex.answers[i] })); });
+        return out;
+      },
+    };
+  } else if (ex.type === "libre") {
+    var ta = el("textarea", { id: "libre-" + (ex.id || "x"), "aria-label": "Ta réponse", placeholder: "Écris ta réponse ici…", oninput: onChange });
+    w = { node: ta, libre: true, complete: function () { return ta.value.trim().length >= 15; }, check: function () { ta.readOnly = true; return null; } };
+  }
+  return w;
+}
+
+</script>
+<script>
+(function () {
+  "use strict";
+  var STORE_KEY = "dc-eval1-entrainement-environnement-v1";
+  function loadStore() { try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch (e) { return {}; } }
+  function saveStore(s) { try { localStorage.setItem(STORE_KEY, JSON.stringify(s)); } catch (e) { /* stockage indisponible */ } }
+  var store = loadStore();
+  var app = document.getElementById("app");
+  var S = { view: "home" };
+  var NB_INDICES = 3;
+
+  function render() {
+    app.textContent = "";
+    ({ home: viewHome, rappel: viewRappel, serie: viewSerie, resultat: viewResultat })[S.view]();
+    window.scrollTo(0, 0);
+    var h = app.querySelector("[data-focus]");
+    if (h) h.focus({ preventScroll: true });
+  }
+  function goHome() { S = { view: "home" }; render(); }
+  function topbar(t, extra) {
+    return el("div", { class: "topbar" },
+      el("div", { class: "crumb" }, el("strong", { text: t.label }), " · " + t.titre),
+      el("div", { class: "actions" }, extra || null,
+        el("button", { class: "linkbtn", type: "button", onclick: goHome }, "Retour aux thèmes")));
+  }
+
+  // ------------------------------------------------------------------ accueil
+  function viewHome() {
+    app.append(el("p", { class: "intro", tabindex: "-1", "data-focus": true },
+      "Choisis un thème. La série commence par des questions simples et devient plus exigeante. Des indices t’aident au début. Avant chaque validation, indique si tu es sûr·e de ta réponse."));
+    var tiles = el("div", { class: "tiles" });
+    THEMES.forEach(function (t, i) {
+      var rec = store[t.id];
+      var chip = rec
+        ? el("span", { class: "chip" + (rec.best === rec.total ? " ok" : "") }, "Meilleur score " + rec.best + " / " + rec.total)
+        : el("span", { class: "chip" }, "Pas encore fait");
+      tiles.append(el("article", { class: "tile" },
+        el("span", { class: "num", text: t.label }),
+        el("h2", { text: t.titre }),
+        el("p", { text: t.resume }),
+        el("div", { class: "meta" }, el("span", { text: t.exercices.length + " questions" }), chip),
+        el("div", { class: "actions" },
+          el("button", { class: "btn", type: "button", onclick: function () { startSerie(i); } }, rec ? "Recommencer" : "Commencer"),
+          el("button", { class: "linkbtn", type: "button", onclick: function () { S = { view: "rappel", theme: i }; render(); } }, "Revoir l’essentiel"))
+      ));
+    });
+    app.append(tiles);
+  }
+
+  // ------------------------------------------------------------------ rappel
+  function viewRappel() {
+    var t = THEMES[S.theme], ti = S.theme;
+    app.append(topbar(t),
+      el("section", { class: "stage", "aria-labelledby": "r-title" },
+        el("div", { class: "progress" }, el("div", { style: "width:100%" })),
+        el("div", { class: "stage-body" },
+          el("div", { class: "step", text: "L’essentiel du cours" }),
+          el("h2", { id: "r-title", tabindex: "-1", "data-focus": true, text: t.titre }),
+          el("dl", { class: "recall" }, t.rappel.map(function (it) { return el("div", null, el("dt", { text: it[0] }), el("dd", { text: it[1] })); })),
+          el("div", { class: "actions" }, el("button", { class: "btn accent", type: "button", onclick: function () { startSerie(ti); } }, "Commencer l’entraînement")))));
+  }
+
+  // ------------------------------------------------------------------ série
+  function ordreProgressif(t) {
+    var parNiveau = {};
+    t.exercices.forEach(function (e, i) { (parNiveau[e.niveau] = parNiveau[e.niveau] || []).push(i); });
+    return Object.keys(parNiveau).sort().reduce(function (acc, n) { return acc.concat(shuffle(parNiveau[n])); }, []);
+  }
+  function startSerie(themeIdx, onlyIdx) {
+    var t = THEMES[themeIdx];
+    var q = (onlyIdx ? shuffle(onlyIdx) : ordreProgressif(t)).map(function (i) { return { kind: "main", idx: i }; });
+    S = { view: "serie", theme: themeIdx, queue: q, pos: 0, results: {}, conf: {}, guideRes: [],
+          echecs: 0, guidesUtilisees: 0, mode: onlyIdx ? "errors" : "full", mainVus: 0 };
+    render();
+  }
+
+  function viewSerie() {
+    var t = THEMES[S.theme];
+    var item = S.queue[S.pos];
+    var guided = item.kind === "guide";
+    var ex = guided ? t.guidees[item.idx] : t.exercices[item.idx];
+    var nbMain = S.queue.filter(function (x) { return x.kind === "main"; }).length;
+    var mainPos = S.queue.slice(0, S.pos).filter(function (x) { return x.kind === "main"; }).length;
+    var confiance = null;
+
+    var fill = el("div", { style: "width:" + (mainPos / nbMain * 100) + "%" });
+    var validate = el("button", { class: "btn", type: "button", disabled: true }, "Valider");
+    function maj() { validate.disabled = !(w.complete() && confiance !== null); }
+    var w = widget(ex, maj);
+
+    var conf = optionButtons(["Je suis sûr·e", "Je ne suis pas sûr·e"], [0, 1], function () { confiance = conf.selected === 0; maj(); }, "vf", "Degré de certitude");
+    var confBox = el("div", { class: "conf" }, el("p", { text: "Avant de valider, es-tu sûr·e de ta réponse ?" }), conf.node);
+
+    var hintZone = el("div");
+    var montrerIndice = ex.hint && (guided || (S.mode === "full" && mainPos < NB_INDICES));
+    if (montrerIndice) {
+      if (guided) hintZone.append(el("div", { class: "hintbox" }, el("strong", { text: "Indice" }), el("p", { text: ex.hint })));
+      else hintZone.append(el("button", { class: "linkbtn", type: "button", onclick: function () {
+        hintZone.textContent = "";
+        hintZone.append(el("div", { class: "hintbox" }, el("strong", { text: "Indice" }), el("p", { text: ex.hint })));
+      } }, "Voir un indice"));
+    }
+
+    var fb = el("div", { "aria-live": "polite" });
+    var actions = el("div", { class: "actions" }, validate);
+
+    function terminer(ok) {
+      if (guided) S.guideRes.push(ok);
+      else {
+        S.results[item.idx] = ok; S.conf[item.idx] = confiance;
+        S.echecs = ok ? 0 : S.echecs + 1;
+        if (S.echecs >= 2 && S.guidesUtilisees < t.guidees.length) {
+          S.queue.splice(S.pos + 1, 0, { kind: "guide", idx: S.guidesUtilisees });
+          S.guidesUtilisees++; S.echecs = 0;
+        }
+      }
+      if (!guided) fill.style.width = ((mainPos + 1) / nbMain * 100) + "%";
+      var why = w.why ? w.why() : null;
+      var box = el("div", { class: "feedback " + (ok ? "ok" : "ko"), tabindex: "-1" },
+        el("strong", { text: ok ? "Bonne réponse" : "À revoir" }),
+        why ? el("p", { class: "why", text: why }) : null,
+        !ok && w.solution ? w.solution() : null,
+        el("p", { text: ex.expl }));
+      fb.append(box);
+      var lastQ = S.pos === S.queue.length - 1;
+      actions.textContent = "";
+      var next = el("button", { class: "btn " + (lastQ ? "accent" : ""), type: "button",
+        onclick: function () { if (lastQ) finish(); else { S.pos++; render(); } } }, lastQ ? "Voir le résultat" : "Question suivante");
+      actions.append(next);
+      if (!ok && !guided && S.queue[S.pos + 1] && S.queue[S.pos + 1].kind === "guide") {
+        box.append(el("p", null, el("strong", { text: "La prochaine question est guidée, pour reprendre la notion pas à pas." })));
+      }
+      next.focus({ preventScroll: true });
+      box.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    }
+
+    validate.addEventListener("click", function () {
+      if (!w.complete() || confiance === null) return;
+      conf.buttons.forEach(function (x) { x.btn.disabled = true; });
+      hintZone.textContent = "";
+      var ok = w.check();
+      if (w.libre) {
+        actions.textContent = "";
+        var coches = ex.criteres.map(function (c, i) { return el("li", null, el("label", null, el("input", { type: "checkbox", id: "crit-" + i }), " " + c)); });
+        var model = el("div", { class: "model", tabindex: "-1" },
+          el("strong", { text: "Réponse modèle" }), el("p", { text: ex.modele }),
+          el("strong", { text: "Compare avec ta réponse et coche ce que tu as fait" }), el("ul", { class: "crit", style: "list-style:none;padding-left:0" }, coches),
+          el("div", { class: "actions" },
+            el("button", { class: "btn", type: "button", onclick: function () { model.querySelectorAll("button").forEach(function (b) { b.disabled = true; }); terminer(true); } }, "Ma réponse contient tout"),
+            el("button", { class: "btn ghost", type: "button", onclick: function () { model.querySelectorAll("button").forEach(function (b) { b.disabled = true; }); terminer(false); } }, "Il me manque des éléments")));
+        fb.append(model);
+        model.focus({ preventScroll: true });
+        model.scrollIntoView({ block: "nearest", behavior: "smooth" });
+        return;
+      }
+      terminer(ok);
+    });
+
+    var qTexte = ex.type === "vf" ? "« " + ex.q + " »" : ex.q;
+    app.append(
+      topbar(t, el("button", { class: "linkbtn", type: "button", onclick: function () { S = { view: "rappel", theme: S.theme }; render(); } }, "Revoir l’essentiel")),
+      el("section", { class: "stage", "aria-labelledby": "q-title" },
+        el("div", { class: "progress" }, fill),
+        el("div", { class: "stage-body" },
+          el("div", { class: "step" },
+            guided ? el("span", { class: "badge-guide", text: "Question guidée" }) : (S.mode === "errors" ? "Reprise des erreurs · " : "") + "Question " + (mainPos + 1) + " sur " + nbMain,
+            el("span", { class: "type", text: TYPE_LABEL[ex.type] })),
+          el("h3", { id: "q-title", tabindex: "-1", "data-focus": true, text: qTexte }),
+          hintZone, w.node, confBox, fb, actions)));
+  }
+
+  function finish() {
+    var t = THEMES[S.theme];
+    var mains = S.queue.filter(function (x) { return x.kind === "main"; }).map(function (x) { return x.idx; });
+    var ok = mains.filter(function (i) { return S.results[i]; }).length;
+    var m = { okSur: 0, okDoute: 0, koSur: 0, koDoute: 0 };
+    mains.forEach(function (i) {
+      var r = S.results[i], c = S.conf[i];
+      if (r && c) m.okSur++; else if (r) m.okDoute++; else if (c) m.koSur++; else m.koDoute++;
+    });
+    var misses = mains.filter(function (i) { return !S.results[i]; }).sort(function (a, b) { return a - b; });
+    var surEtFaux = mains.filter(function (i) { return !S.results[i] && S.conf[i]; });
+    if (S.mode === "full") {
+      var prev = store[t.id];
+      store[t.id] = { best: Math.max(prev ? prev.best : 0, ok), total: mains.length };
+      saveStore(store);
+    }
+    S = { view: "resultat", theme: S.theme, ok: ok, total: mains.length, misses: misses, m: m, surEtFaux: surEtFaux,
+          guideRes: S.guideRes, mode: S.mode };
+    render();
+  }
+
+  function viewResultat() {
+    var t = THEMES[S.theme], ti = S.theme, misses = S.misses;
+    var ratio = S.ok / S.total;
+    var msg = S.ok === S.total ? "Série réussie sans erreur. Passe au thème suivant."
+      : ratio >= 0.75 ? "Bonne série. Reprends les questions manquées pour consolider."
+      : "Relis l’essentiel du cours, puis refais la série.";
+    var nextTheme = ti < THEMES.length - 1 ? ti + 1 : null;
+    var guides = S.guideRes.length
+      ? el("p", { style: "margin:0", text: "Questions guidées réussies, " + S.guideRes.filter(Boolean).length + " sur " + S.guideRes.length + "." })
+      : null;
+    app.append(topbar(t),
+      el("section", { class: "stage", "aria-labelledby": "res-title" },
+        el("div", { class: "progress" }, el("div", { style: "width:100%" })),
+        el("div", { class: "stage-body" },
+          el("div", { class: "step", text: S.mode === "errors" ? "Résultat de la reprise" : "Résultat de la série" }),
+          el("h2", { id: "res-title", tabindex: "-1", "data-focus": true, text: t.titre }),
+          el("div", { class: "score", text: S.ok + " / " + S.total }),
+          el("p", { style: "margin:0", text: msg }),
+          S.mode === "full" ? SuiviEC.bouton({ ex: "environnement-proche-" + t.id, titre: "Entraînement Environnement proche · " + t.titre, score: S.ok, sur: S.total, tu: true }) : SuiviEC.aide("Pour envoyer ton résultat à ton enseignant, fais une série ou un thème complet. Le bouton n’apparaît pas en révision du jour ni quand tu refais tes erreurs."),
+          guides,
+          el("h3", { text: "Ta réponse et ta certitude" }),
+          el("div", { class: "matrix" },
+            el("div", { class: "cell ok" }, el("b", { text: String(S.m.okSur) }), el("span", { text: "Juste et sûr·e, c’est acquis" })),
+            el("div", { class: "cell warn" }, el("b", { text: String(S.m.okDoute) }), el("span", { text: "Juste mais pas sûr·e, à consolider" })),
+            el("div", { class: "cell ko" }, el("b", { text: String(S.m.koSur) }), el("span", { text: "Faux alors que tu étais sûr·e, à reprendre en priorité" })),
+            el("div", { class: "cell soft" }, el("b", { text: String(S.m.koDoute) }), el("span", { text: "Faux et pas sûr·e, à retravailler" }))),
+          S.surEtFaux.length ? el("div", null,
+            el("h3", { style: "margin:0 0 6px", text: "À reprendre en priorité" }),
+            el("ol", { class: "misses" }, S.surEtFaux.map(function (i) { return el("li", { text: t.exercices[i].q }); }))) : null,
+          misses.length ? el("div", null,
+            el("h3", { style: "margin:0 0 6px", text: "Toutes les questions manquées" }),
+            el("ol", { class: "misses" }, misses.map(function (i) { return el("li", { text: t.exercices[i].q }); }))) : null,
+          el("div", { class: "actions" },
+            misses.length ? el("button", { class: "btn accent", type: "button", onclick: function () { startSerie(ti, misses); } }, "Refaire mes erreurs (" + misses.length + ")") : null,
+            el("button", { class: "btn", type: "button", onclick: function () { startSerie(ti); } }, "Refaire la série"),
+            el("button", { class: "btn ghost", type: "button", onclick: function () { S = { view: "rappel", theme: ti }; render(); } }, "Revoir l’essentiel"),
+            nextTheme !== null ? el("button", { class: "btn ghost", type: "button", onclick: function () { startSerie(nextTheme); } }, "Thème suivant") : null))));
+  }
+
+  render();
+})();
+
+</script>
+
+</body></html>
