@@ -36,7 +36,7 @@ def a_plat(data):
 
 def main():
     en_ligne = extraire(Path(sys.argv[1]).read_text(encoding="utf8"))
-    gabarit = (construire.SRC / "portail.html").read_text(encoding="utf8")
+    gabarit = construire.gabarit_artefact()
     depot = construire.version_artefact(gabarit, json.loads((construire.SRC / "donnees" / "site.json").read_text(encoding="utf8")))
     a, b = a_plat(en_ligne), a_plat(depot)
     diff = False

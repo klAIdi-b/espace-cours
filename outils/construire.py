@@ -5,6 +5,9 @@
 docs/                  site GitHub Pages (portail + ressources, navigation dans le même onglet)
 artefact/index.html    page à republier dans l'artefact claude.ai « Espace cours commerce »
 
+src/portail.html             gabarit du site GitHub, libre d'évoluer
+src/portail_artefact.html    gabarit de l'artefact, figé (même contenu, ancien design)
+
 Réglage « liens_dans_artefact » de outils/config.json
   "claude"  l'artefact garde ses liens vers les artefacts claude.ai d'origine (les ressources
             nouvelles, qui n'existent que sur GitHub, pointent vers GitHub)
@@ -161,13 +164,19 @@ def version_artefact(gabarit, data):
     return d
 
 
+def gabarit_artefact():
+    """L'artefact garde son propre gabarit, figé : le portail GitHub peut évoluer librement."""
+    p = SRC / "portail_artefact.html"
+    return (p if p.exists() else SRC / "portail.html").read_text(encoding="utf8")
+
+
 def main():
     gabarit = (SRC / "portail.html").read_text(encoding="utf8")
     if gabarit.count("__SITE_DATA__") != 1: erreur("la marque __SITE_DATA__ doit apparaître une fois dans src/portail.html")
     data = json.loads((SRC / "donnees" / "site.json").read_text(encoding="utf8"))
     noms = verifier(data)
     n = version_github(gabarit, data, noms)
-    version_artefact(gabarit, data)
+    version_artefact(gabarit_artefact(), data)
     print(f"docs/ construit ({n} ressources), artefact/index.html construit (liens {CONFIG['liens_dans_artefact']})")
 
 

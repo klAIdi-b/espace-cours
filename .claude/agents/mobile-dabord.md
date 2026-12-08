@@ -40,5 +40,5 @@ Au format commun, avec des captures avant et après sur 360 × 740 et 390 × 844
 
 - Une seule navigation principale. Tu n'ajoutes pas une barre basse sans retirer ou alléger ce qui fait double emploi.
 - Pas de mécanismes d'application conçus pour retenir l'attention (défilement infini, notifications, pastilles rouges de compteur).
-- Pas de service worker ni de manifeste d'application sans avoir vérifié que la plateforme des artefacts les accepte, et sans l'accord de Le K.
+- L'installation sur l'écran d'accueil et le fonctionnement hors ligne (manifeste, service worker) sont permis sur le site GitHub. Coordonne-toi avec `createur-web`, qui mène la direction visuelle et technique.
 - Les règles intouchables du contexte s'appliquent, en particulier la charte, le thème sombre et les clés localStorage.

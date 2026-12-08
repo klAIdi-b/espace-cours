@@ -7,7 +7,8 @@ Répondre en français, vouvoiement sur le site, jamais de tiret cadratin, deux-
 ## Ce que contient le dépôt
 
 ```
-src/portail.html            gabarit du portail (code et style), contenu remplacé par __SITE_DATA__
+src/portail.html            gabarit du site GitHub (code et style), libre d'évoluer, contenu remplacé par __SITE_DATA__
+src/portail_artefact.html   gabarit de l'artefact claude.ai, figé, ne pas modifier sans demande
 src/donnees/site.json       tout le contenu, SOURCE UNIQUE (filières, cours, chapitres, ressources)
 src/ressources/*.html       une page par ressource (entraînement, quiz, révision, mini-jeux...)
 outils/construire.py        construit docs/ et artefact/index.html

@@ -58,11 +58,11 @@ Avant de proposer une fonction, vérifier dans le code qu'elle n'existe pas déj
 ## 4. Règles intouchables
 
 1. Ce qui est caché aux élèves le reste. Chapitres `visible: false` (par exemple les quiz Kahoot réservés à l'enseignant), cours `archive: true`, chapitre « Corrections en vidéo » vide, outils de l'enseignant.
-2. Le mode édition et la publication continuent de fonctionner. Le tableau `SESSION` ne change pas sans demande explicite.
+2. Le gabarit de l'artefact (`src/portail_artefact.html`) ne change pas sans demande explicite. Le gabarit du site GitHub (`src/portail.html`) peut évoluer librement.
 3. Aucune clé localStorage n'est renommée ni supprimée sans migration, sur le modèle de `migrerFaits()`. La progression des élèves ne doit jamais se perdre.
-4. Aucune donnée d'élève ne quitte son appareil. Aucun traceur, aucune mesure d'audience, aucune nouvelle ressource externe (script, police, image) sans l'accord de Le K.
+4. Aucune donnée d'élève ne quitte son appareil. Aucun traceur, pixel publicitaire ni mesure d'audience. Les bibliothèques et polices externes sont permises si elles ne collectent rien, de préférence hébergées dans le dépôt.
 5. Le contenu pédagogique (titres de cours, objectifs, codes du plan d'études, liens) appartient à Le K. Un agent le signale, il ne le réécrit pas.
-6. Sobriété. Pas d'encadrés d'aide multipliés, pas d'explications que personne n'a demandées, pas d'effets décoratifs. Les élèves savent réfléchir.
+6. Dans les contenus pédagogiques, sobriété. Pas d'encadrés d'aide multipliés ni d'explications que personne n'a demandées. Les élèves savent réfléchir. Pour l'apparence du site, Le K veut au contraire le meilleur site possible pour la jeune génération, sans limite de design (voir l'agent `createur-web`).
 7. Textes en français, vouvoiement (comme sur tout le site), jamais de tiret cadratin, deux-points seulement quand ils sont indispensables.
 8. Aucun agent ne publie. Seule la session principale publie, après l'accord explicite de Le K et après avoir relu la version en ligne, puisqu'un collègue peut l'avoir modifiée entre-temps.
 9. Modifications petites et ciblées, une intention par lot, chaque lot signalé par un commentaire daté dans le code.
