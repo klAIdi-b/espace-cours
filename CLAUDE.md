@@ -13,6 +13,7 @@ src/donnees/site.json       tout le contenu, SOURCE UNIQUE (filières, cours, ch
 src/ressources/*.html       une page par ressource (entraînement, quiz, révision, mini-jeux...)
 outils/construire.py        construit docs/ et artefact/index.html
 outils/ajouter_ressource.py ajoute une page et son entrée dans le contenu
+outils/ajouter_cours.py     ajoute un cours, et si besoin une filière
 outils/comparer_artefact.py compare l'artefact en ligne et le dépôt avant de le republier
 outils/config.json          adresse GitHub, artefact du portail, mode des liens de l'artefact
 docs/                       GÉNÉRÉ, publié par GitHub Pages, ne jamais modifier à la main
@@ -43,6 +44,9 @@ Deux versions sortent du même contenu
 4. Après accord, publier sur GitHub, puis mettre à jour l'artefact.
 
 Une ressource créée d'abord comme artefact claude.ai se récupère avec l'outil `read_file` des artefacts (`paths: ["index.html"]`), puis s'ajoute de la même façon avec `--artefact <lien claude.ai>`.
+
+### Ajouter un cours ou une filière
+`python outils/ajouter_cours.py --filiere <id> --titre "<titre>" --classe "<classe>" --description "<une phrase>"`. Pour une filière nouvelle, ajouter `--nouvelle-filiere "<nom>"` (et `--detail`). Le cours est créé sans chapitre. Ajouter ensuite ses ressources avec `ajouter_ressource.py` et `--nouveau-chapitre`. Les titres, descriptions et objectifs sont ceux de Le K.
 
 ### Modifier une ressource ou le portail
 Modifier `src/ressources/<nom>.html`, `src/donnees/site.json` ou `src/portail.html`, puis construire. Pour un texte de cours ou un réglage, `site.json` suffit.
