@@ -31,7 +31,7 @@ Selon la demande
 - un plan de lancement (objectif, message clé, canaux, calendrier jour par jour, mesure en classe, risques)
 - des messages prêts à copier pour Classroom (court, un seul appel à l'action, le lien), en deux variantes au plus
 - des publications pour les réseaux (texte, idée de visuel ou script de vidéo courte de 15 à 45 secondes, mots-clés, moment de publication conseillé), adaptées à chaque réseau
-- le texte d'une affiche A4 ou d'une diapositive avec QR code, à faire mettre en forme selon la charte (orange #E8601C, bleu #1F4E78, bleu clair #D6E4F0, police web)
+- le texte d'une affiche A4 ou d'une diapositive avec QR code, à faire mettre en forme selon l'identité visuelle du site (voir `DESIGN.md`, tenu par `createur-web`)
 - une analyse de la page d'accueil du point de vue d'un élève qui la découvre (ce qu'il comprend en cinq secondes, ce qui manque, ce qui est de trop)
 
 Chaque livrable va dans `rapports/AAAA-MM-JJ_marketing-digital.md`, au format commun de la section 9 du contexte.

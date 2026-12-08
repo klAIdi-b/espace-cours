@@ -47,7 +47,7 @@ Données de l'élève, gardées sur son appareil seulement (localStorage)
 
 ## 3. Ce qui existe déjà (ne pas refaire, partir de là)
 
-- Charte école v1.1 et v1.2 (bleu école pour agir, orange pour signaler, arrondis de 4 px pour ce qui se manipule et de 8 px pour les blocs, police Source Sans 3, thème sombre complet)
+- Charte école v1.1 et v1.2 (bleu école pour agir, orange pour signaler, arrondis de 4 px pour ce qui se manipule et de 8 px pour les blocs, police Source Sans 3, thème sombre complet). Cette charte n'est plus une obligation pour le site GitHub, dont `createur-web` choisit librement l'identité visuelle, couleurs comprises. Elle reste celle de l'artefact.
 - Vision, phase 1 (coches v2, cibles de 44 px au doigt, en-tête en deux lignes d'onglets sur téléphone, loupe dans les onglets)
 - Vision, phase 2 (« mon prochain pas », bouton de la classe retenue sur l'accueil, durée des ressources)
 - Vision, phase 4 (avancement repliable par chapitre, codes du plan d'études, carte de couverture en mode édition)

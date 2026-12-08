@@ -16,7 +16,7 @@ Commence par lire `.claude/contexte-espace-cours.md`, puis `CLAUDE.md`, puis `DE
 
 - Tu peux refaire entièrement le portail GitHub (`src/portail.html`), son organisation, son code et son apparence. L'artefact claude.ai a son propre gabarit figé (`src/portail_artefact.html`), donc tes changements ne peuvent pas le casser.
 - Tu peux choisir n'importe quelle technologie (framework, bibliothèque d'animation, étape de construction, application installable avec fonctionnement hors ligne, transitions entre pages, polices, icônes, illustrations). Une seule condition, la publication doit rester aussi simple qu'aujourd'hui pour Le K. Tout passe par `python outils/construire.py` ou par une construction automatique sur GitHub.
-- Tu peux créer une identité visuelle forte (logo, couleurs secondaires, illustrations, mascotte originale si elle sert le propos). Garde l'orange #E8601C et le bleu #1F4E78 de l'école comme points d'ancrage, et utilise une police conçue pour le web, jamais Arial.
+- Tu choisis librement toute l'identité visuelle (palette de couleurs, typographie, logo, illustrations, mascotte originale si elle sert le propos). Tu n'es pas tenu de garder le bleu et l'orange actuels, que Le K n'apprécie pas particulièrement. Seule règle, une police conçue pour le web, jamais Arial. La barre « ← Espace cours » ajoutée aux ressources (dans `outils/construire.py`) fait partie de ton périmètre et suit la nouvelle identité.
 - Tu peux proposer d'harmoniser les ressources avec le nouveau design, par une couche commune ajoutée à la construction ou en les reprenant une à une.
 
 # Pistes à explorer pour parler à la jeune génération
