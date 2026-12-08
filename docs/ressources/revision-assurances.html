@@ -1,4 +1,4 @@
-<!doctype html><html><head>
+<!doctype html><html lang="fr"><head>
 <script id="ec-theme">
 (function(){try{
   var L = localStorage, d = document.documentElement, K = "espace-cours-theme-v1", ANCIENNES = ["rev_theme", "revisions-espacees:theme"], t = null;
@@ -21,7 +21,73 @@
 @font-face{font-family:"Bricolage Grotesque";src:url("../polices/bricolage-grotesque-latin.woff2") format("woff2");font-weight:200 800;font-stretch:75% 100%;font-display:swap}
 body :is(button,input,select,textarea){font-family:inherit}
 </style>
-<meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px "Atkinson Hyperlegible Next",-apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px "Atkinson Hyperlegible Next",-apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style id="ec-carnet">
+/* ===== Carnet vif, étape 6 (08.12.2026) : couleurs du carnet pour la famille « revisions-a-themes » ===== */
+html:root{--bg:#F7F4EE;--surface:#FFFFFF;--ink:#16151C;--muted:#5C5A66;--line:#D9D3C7;--heading:#16151C;--primary:#16151C;--primary-ink:#F7F4EE;--soft:#EFEBE3;--accent:#16151C;--accent-soft:#EFEBE3;--track:#EFEBE3;--ok:#1F6B45;--ok-soft:#DDF5E6;--ko:#B3261E;--ko-soft:#FCE8E6;--ec-sur-action:#F7F4EE;--ec-action:#16151C;--ec-focus:#16151C;--ec-titre:#16151C}
+@media (prefers-color-scheme:dark){html:root:not([data-theme="light"]){--bg:#121116;--surface:#1C1B22;--ink:#F4F2EC;--muted:#A8A6B2;--line:#3A3944;--heading:#F4F2EC;--primary:#C8F23C;--primary-ink:#121116;--soft:#26252E;--accent:#C8F23C;--accent-soft:#26252E;--track:#26252E;--ok:#B4F5CB;--ok-soft:#173A27;--ko:#F2A099;--ko-soft:#3A1F1D;--ec-sur-action:#121116;--ec-action:#C8F23C;--ec-focus:#C8F23C;--ec-titre:#F4F2EC}}
+html:root[data-theme="dark"]{--bg:#121116;--surface:#1C1B22;--ink:#F4F2EC;--muted:#A8A6B2;--line:#3A3944;--heading:#F4F2EC;--primary:#C8F23C;--primary-ink:#121116;--soft:#26252E;--accent:#C8F23C;--accent-soft:#26252E;--track:#26252E;--ok:#B4F5CB;--ok-soft:#173A27;--ko:#F2A099;--ko-soft:#3A1F1D;--ec-sur-action:#121116;--ec-action:#C8F23C;--ec-focus:#C8F23C;--ec-titre:#F4F2EC}
+body h1,body h2{font-family:"Bricolage Grotesque","Atkinson Hyperlegible Next",system-ui,sans-serif;letter-spacing:-.015em}
+:focus-visible{outline-color:var(--ec-focus)}
+.suivi-ec a{background:var(--ec-action)!important;color:var(--ec-sur-action)!important;border-radius:999px!important;font-family:"Atkinson Hyperlegible Next",Arial,sans-serif!important}
+.btn.accent{color:var(--ec-sur-action)!important}
+
+/* Moteur des révisions à thèmes : repères */
+body:has(#app .stage) .site-head .kicker,body:has(#app .stage) .site-head .rule,body:has(#app .stage) .site-head .sub{display:none}
+body:has(#app .stage) .site-head{margin-bottom:8px}
+body:has(#app .stage) .site-head h1{font-size:1.25rem}
+#app .topbar{position:sticky;top:0;z-index:5;background:var(--bg);padding-top:8px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+#app .linkbtn{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);text-decoration:none;display:inline-flex;align-items:center}
+#app .progress{height:10px;border-radius:99px}
+#app .progress>div{background:#B4F5CB;box-shadow:inset 0 0 0 1.5px #16151C;border-radius:99px}
+#app .btn{border-radius:999px;min-height:48px}
+@media (max-width:620px){#app .stage .actions{position:sticky;bottom:0;z-index:4;background:var(--surface);padding:10px 0;margin-bottom:-10px}}
+.ec-bilan{display:grid;gap:8px;margin:0 0 16px;padding:14px 16px;border-radius:18px;background:var(--surface);border:1.5px solid var(--line)}
+.ec-bilan b{font-size:1.1rem;color:var(--ink)}
+.ec-bilan .ec-segs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
+.ec-bilan .ec-segs i{height:10px;border-radius:99px;background:var(--soft);box-shadow:inset 0 0 0 1px var(--muted)}
+.ec-bilan .ec-segs i.ok{background:#B4F5CB;box-shadow:inset 0 0 0 1.5px #16151C}
+.ec-bilan .ec-segs i.part{background:linear-gradient(90deg,#B4F5CB var(--p),var(--soft) 0);box-shadow:inset 0 0 0 1.5px #16151C}
+.ec-bilan small{color:var(--muted)}
+</style>
+<script id="ec-reperes">
+/* Carnet vif (08.12.2026) : noms explicites des boutons de thème et bilan des thèmes réussis, sans toucher au moteur de la page */
+(function(){
+  var D = {"cle": "2afp-assurances-revision-v1", "mode": "best", "themes": [{"id": "voc", "titre": "Le rôle de l’assurance et son vocabulaire", "n": 10}, {"id": "dom", "titre": "Sociales ou privées, obligatoires ou facultatives", "n": 9}, {"id": "types", "titre": "Les trois types d’assurances", "n": 9}, {"id": "piliers", "titre": "Le système des trois piliers", "n": 10}, {"id": "autres", "titre": "Les autres assurances de personnes", "n": 10}, {"id": "patri", "titre": "Les assurances de patrimoine", "n": 10}, {"id": "choses", "titre": "Les assurances de choses", "n": 10}]};
+  function ecAvancement(d){
+  try {
+    var o = JSON.parse(localStorage.getItem(d.cle) || "null"); if (!o || typeof o !== "object") o = {};
+    var src = d.mode === "th" ? (o.th || {}) : d.mode === "best" ? (o.best || {}) : o;
+    return d.themes.map(function(t){
+      var r = src[t.id];
+      if (d.mode === "best") return typeof r === "number" ? {best:r, total:t.n} : null;
+      return r && typeof r.best === "number" && r.total ? {best:r.best, total:r.total} : null;
+    });
+  } catch(e){ return null; }
+}
+  function bilan(app){
+    if (!D || app.querySelector(".ec-bilan")) return;
+    var tiles = app.querySelector(".tiles"); if (!tiles) return;
+    var a = ecAvancement(D); if (!a) return;
+    var ok = a.filter(function(x){ return x && x.best >= x.total; }).length, n = a.length;
+    var box = document.createElement("section"); box.className = "ec-bilan"; box.setAttribute("aria-label", "Votre avancement");
+    var b = document.createElement("b"); b.textContent = ok + (ok > 1 ? " thèmes réussis sur " : " thème réussi sur ") + n; box.appendChild(b);
+    var s = document.createElement("div"); s.className = "ec-segs"; s.setAttribute("aria-hidden", "true");
+    a.forEach(function(x){ var i = document.createElement("i"); if (x){ if (x.best >= x.total) i.className = "ok"; else { i.className = "part"; i.style.setProperty("--p", Math.round(100 * x.best / x.total) + "%"); } } s.appendChild(i); });
+    box.appendChild(s);
+    var p = document.createElement("small"); p.textContent = "Un thème est réussi quand toutes ses questions sont justes. Résultats gardés sur cet appareil."; box.appendChild(p);
+    tiles.parentNode.insertBefore(box, tiles);
+  }
+  function noms(app){
+    app.querySelectorAll(".tile").forEach(function(t){
+      var h = t.querySelector("h2,h3"), b = t.querySelector("button");
+      if (h && b && !b.hasAttribute("aria-label")) b.setAttribute("aria-label", b.textContent.trim() + " : " + h.textContent.trim());
+    });
+  }
+  function go(){ var app = document.getElementById("app"); if (!app) return; var f = function(){ try { noms(app); bilan(app); } catch(e){} }; f(); new MutationObserver(f).observe(app, {childList:true}); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
+})();
+</script>
+</head><body>
 <nav id="ec-retour" aria-label="Espace cours"><a href="../#afp2-a"><span class="ec-fleche" aria-hidden="true">&larr;</span><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="8" y="4" width="32" height="40" rx="9" fill="var(--ec-encre)"/><path d="M26 4h9v19l-4.5-4-4.5 4z" fill="#B4F5CB"/><rect x="14" y="28" width="18" height="4" rx="2" fill="var(--ec-fond)"/><rect x="14" y="35" width="11" height="4" rx="2" fill="var(--ec-fond)"/></svg><span>Espace cours</span></a><button type="button" id="ec-theme-btn" aria-label="Changer de thème (clair ou sombre)" title="Thème clair ou sombre"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 1 0 9 9A7 7 0 0 1 12 3z"/></svg></button></nav>
 <style>
 #ec-retour{all:initial;--ec-fond:#F7F4EE;--ec-encre:#16151C;--ec-trait:#E4DFD5;--ec-focus:#16151C;display:flex;align-items:center;justify-content:space-between;gap:12px;box-sizing:border-box;background:var(--ec-fond);color:var(--ec-encre);border-bottom:1px solid var(--ec-trait);padding:4px 12px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px));font:700 15px/1.3 "Atkinson Hyperlegible Next","Segoe UI",Roboto,system-ui,sans-serif}

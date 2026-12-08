@@ -68,12 +68,36 @@ Piste A, le carnet à signet. Carnet d'encre arrondi, signet menthe, deux lignes
 - Cartes de cours : fond pâle de la filière, étiquette de classe en pilule vive.
 - Coche « fait » : rond cerclé, menthe et trait d'encre une fois fait.
 
+## Page de cours (08.12.2026)
+
+- Carte « Votre prochain pas » sous le titre : anneau d'avancement (caché sous 480 px), titre de la prochaine ressource, « Chapitre N sur M · titre · type », bouton d'encre « Continuer » ou « Commencer ». Tout fait : carte blanche cerclée « Tout est fait ». Mention « Coches gardées sur cet appareil seulement ».
+- Chapitres : cartes blanches avec, dans l'en-tête, un rond d'état (vide, à moitié, menthe coché), « Chapitre N sur M », le titre et le compte (« 1 sur 3 » ou « Fait »). L'en-tête est un bouton qui replie ou rouvre le chapitre. Un chapitre fait est replié d'office quand le cours en a plus de deux ; celui qu'on vient de finir reste ouvert tant qu'on reste sur le cours. Le chapitre en cours est cerclé d'encre et porte « Vous en êtes ici ».
+- Ressource suivante : contour d'encre et étiquette « Prochain ». Chaque type a une icône en plus de son libellé (cours, exercice, ticket, quiz, révision, remédiation, document, lien, vidéo).
+- Révisions à thèmes : sous le titre, une rangée de segments (menthe plein = thème réussi, menthe partiel = meilleur score) et « N thèmes réussis sur M ». Lecture seule de la clé de la page, jamais d'écriture. Les clés et formats sont relevés à la construction (`outils/couche_ressources.py`, fonction `descripteur`).
+- Sommaire (≥ 1180 px) : même rond d'état, titre et compte, chapitre visible cerclé. En dessous de 1180 px : bandeau collant de pilules « Ch. N » avec le rond d'état, sous l'en-tête (ou tout en haut sur téléphone), l'actif en couleur d'action.
+- Mode édition et cours archivés : inchangés.
+
 ## Ressources
 
 Les pages de `src/ressources/` gardent leur propre design. `outils/construire.py` leur ajoute une couche commune, sans toucher leur logique ni leurs clés d'enregistrement :
 - la barre « ← Espace cours » aux couleurs du carnet, avec un bouton de thème quand la page sait passer en sombre et n'a pas déjà le sien ;
 - les polices du site à la place des polices sans empattement de la page ;
 - le thème choisi sur le portail (`espace-cours-theme-v1`), repris des anciens réglages `rev_theme` et `revisions-espacees:theme` s'il n'existe pas encore, puis tenu à jour dans les trois clés.
+
+Depuis le 08.12.2026, `outils/couche_ressources.py` ajoute aussi une couche de couleurs par famille de gabarit. La famille se reconnaît aux variables de la page ; chacune de ses variables reçoit le rôle correspondant du carnet, en clair et en sombre.
+
+| Famille | Pages | Reconnue à |
+|---|---|---|
+| Au bureau | 24 | `--bleu --bulle --ligne` |
+| Révisions compactes | 13 | `--he --pr --so` |
+| Révisions à thèmes, ateliers, fonctions Excel | 15 | `--heading --primary --soft` |
+| Mini-jeux | 3 | `--juste --faux --segment` |
+
+Rôles : fond papier, surfaces blanches, encre et texte doux, action d'encre (citron en sombre) avec son texte, juste en vert (`#1F6B45` sur `#DDF5E6`, 5,6:1), faux en rouge (`#B3261E` sur `#FCE8E6`, 5,6:1), en sombre `#B4F5CB` et `#F2A099`. Titres en Bricolage. Un texte blanc posé en dur sur une couleur d'action prend la couleur prévue sur l'action. Le bouton de suivi (Google Forms, ouvert seulement au clic) passe de blanc sur orange (3,4:1) à l'encre du carnet. Toutes les pages déclarent `lang="fr"`.
+
+Révisions à thèmes, en plus : en-tête réduit pendant une série, barre « Thèmes » collante, boutons en pilule de 48 px, actions collées en bas sur téléphone, bouton « Commencer » nommé avec son thème pour les lecteurs d'écran, bilan « N thèmes réussis sur M » au-dessus des tuiles (lecture seule).
+
+Pages uniques (sans famille) : `lang="fr"`, bouton de suivi lisible, barre du diaporama « Planifier un petit événement » qui ne dépasse plus à 320 px. Le reste de leur design est inchangé.
 
 ## Ce qu'on s'interdit
 

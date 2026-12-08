@@ -20,3 +20,24 @@ Joué par l'agent création web en suivant la fiche `eleve-testeur.md`, dans le 
 | T8 faute de frappe | non joué | non joué | non joué | non joué | réussie (« elasticiter », « bilen » trouvent les bonnes révisions) |
 
 T2, T3, T4 et T7 n'ont pas été rejoués en détail, la refonte ne change pas les pages de cours. Non testé : vrais appareils, lecteur d'écran, réseau lent réel.
+
+---
+
+## Deuxième passage : nouvelle page de cours (08.12.2026, soir)
+
+Observé dans le navigateur, téléphone 390 px et ordinateur 1366 px, avec une progression partielle préparée (B4 : chapitres 16 et 17 faits, 18 à moitié ; A1 : chapitre 1 fait, un thème réussi dans la révision Démocratie).
+
+| Tâche | Avant | Après |
+|---|---|---|
+| Savoir où j'en suis | barre « 5 sur 13 » et « Voir le détail » à ouvrir | carte « Votre prochain pas » : titre, chapitre, type, 1 toucher pour continuer |
+| Trouver le chapitre en cours | défiler les 7 chapitres, tous ouverts | chapitres faits repliés, chapitre en cours cerclé « Vous en êtes ici », bandeau « Ch. 16 … Ch. 21 » collé en haut |
+| Voir ce qui reste dans une révision à thèmes | ouvrir la révision | « 1 thème réussi sur 4 » et segments, sur la carte et sous la ressource |
+| Rouvrir un chapitre fait | sans objet | 1 toucher sur l'en-tête ; un chapitre qu'on vient de finir reste ouvert |
+| Distinguer cours, révision, exercice | pastille de type | inchangé (pastille avec icône), plus l'étiquette « Prochain » |
+
+Points encore faibles
+1. Le compte de la carte (« 5/13 ») et celui des révisions (« thèmes réussis ») mesurent deux choses différentes : la coche manuelle et le score réel. Une élève peut cocher une révision sans l'avoir réussie. Piste : expliquer en une ligne sous la carte, ou laisser tel quel et observer en classe.
+2. Sur téléphone, la carte, les autres cours et le bandeau occupent le premier écran ; le premier chapitre arrive au deuxième écran. Piste : à mesurer avec de vrais élèves avant de compacter.
+3. Les révisions espacées (« Révisions, … » du B4) n'ont pas encore de bilan réel sur la page de cours ; seules les 7 révisions à thèmes en ont un.
+
+Non testé : vrais appareils, lecteur d'écran réel, élèves réels.

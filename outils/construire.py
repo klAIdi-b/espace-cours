@@ -16,6 +16,9 @@ Réglage « liens_dans_artefact » de outils/config.json
 import copy, json, re, shutil, sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import couche_ressources  # Carnet vif, étape 6 (08.12.2026)
+
 RACINE = Path(__file__).resolve().parent.parent
 SRC, DOCS, ARTEFACT = RACINE / "src", RACINE / "docs", RACINE / "artefact"
 CONFIG = json.loads((RACINE / "outils" / "config.json").read_text(encoding="utf8"))
@@ -196,8 +199,20 @@ def verifier(data):
     return noms
 
 
+def avancements(noms):
+    """Carnet vif, étape 6 (08.12.2026) : où chaque révision à thèmes garde ses résultats, pour les afficher en lecture seule sur la page de cours."""
+    a = {}
+    for nom in sorted(noms):
+        t = (SRC / "ressources" / f"{nom}.html").read_text(encoding="utf8")
+        if couche_ressources.famille(t) == "revisions-a-themes":
+            d = couche_ressources.descripteur(t)
+            if d: a[f"ressources/{nom}.html"] = d
+    return a
+
+
 def version_github(gabarit, data, noms):
     page = gabarit.replace("__SITE_DATA__", json_dans_html(data)).replace("__LIEN_SITE__", BASE)
+    page = page.replace("__AVANCEMENT_DATA__", json_dans_html(avancements(noms)))
     page = page.replace("<html>", '<html lang="fr">', 1)
     k = page.rfind("</body>")  # la dernière : le code du portail contient lui-même « </body> » dans une chaîne
     page = page[:k] + CLIC_MEME_ONGLET + page[k:] if k >= 0 else page + CLIC_MEME_ONGLET
@@ -213,6 +228,7 @@ def version_github(gabarit, data, noms):
         # Bouton thème dans la barre seulement si la page sait passer en sombre et n'a pas déjà son propre bouton
         bouton = BOUTON_THEME if ('data-theme="dark"' in t or "data-theme=dark" in t) and not re.search(r"rev_theme|revisions-espacees:theme", t) else ""
         t = couche_commune(t)
+        t, _, _ = couche_ressources.appliquer(t)
         barre = (BARRE_RETOUR.replace("__CIBLE__", "#" + cours[nom] if nom in cours else "").replace("__LOGO__", LOGO)
                  .replace("__BOUTON_THEME__", bouton) + SCRIPT_BARRE)
         m = re.search(r"<body[^>]*>", t, re.I)

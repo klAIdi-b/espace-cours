@@ -786,11 +786,80 @@ h1,h2,h3{font-family:var(--f-titre);font-weight:800;letter-spacing:-.02em;line-h
   .barre .onglets a:last-of-type{margin-right:28px}
 }
 @media (max-width:620px) and (prefers-reduced-motion:reduce){ .barre-bas a,.barre-bas button{transition:none} .barre-bas a:active,.barre-bas button:active{transform:none} }
+/* ===== Carnet vif, étape 7 (08.12.2026) : page de cours. Une carte « Votre prochain pas », chapitres avec leur état et repliables une fois faits, avancement réel des révisions (lecture seule), sommaire avec état, bandeau collant des chapitres sur téléphone. Voir DESIGN.md. ===== */
+.point{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;align-items:center;padding:20px 22px;border-radius:var(--r-feuille);background:var(--signal);color:#16151C;box-shadow:inset 0 0 0 2px var(--contour-signal);max-width:760px}
+.point.fini{background:var(--surface);color:var(--encre);box-shadow:inset 0 0 0 2px var(--trait)}
+.point .anneau{--p:0;width:76px;height:76px;border-radius:50%;background:conic-gradient(#16151C calc(var(--p)*1%),rgba(22,21,28,.16) 0);display:grid;place-items:center;grid-row:span 2}
+.point.fini .anneau{background:conic-gradient(var(--signal-texte) calc(var(--p)*1%),var(--surface-2) 0)}
+.point .anneau span{width:58px;height:58px;border-radius:50%;background:var(--signal);display:grid;place-items:center;font:800 17px/1 var(--f-titre);color:#16151C}
+.point.fini .anneau span{background:var(--surface);color:var(--encre)}
+.point .lab{font-size:13.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.point .suite{display:grid;gap:4px;min-width:0}
+.point .suite b{font-family:var(--f-titre);font-size:clamp(20px,3.6vw,26px);font-weight:800;letter-spacing:-.02em;line-height:1.15;overflow-wrap:anywhere}
+.point .ou{font-size:15px}
+.point .go{grid-column:1/-1;justify-self:start;margin-top:8px;display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;background:#16151C;color:#F7F4EE;font-weight:700;text-decoration:none;font-size:17px}
+.point .go svg.ic{width:18px;height:18px}
+.point .note-appareil{grid-column:1/-1;font-size:13px;opacity:.85;margin:0}
+@media (max-width:480px){.point{grid-template-columns:minmax(0,1fr)}.point .anneau{display:none}.point .go{justify-self:stretch;justify-content:center}}
+.av-reel{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:14px;color:var(--doux);font-weight:400}
+.point .av-reel{color:#16151C}
+.av-reel .segs{display:inline-flex;gap:3px}
+.av-reel .segs i{width:18px;height:8px;border-radius:99px;background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--trait-champ)}
+.av-reel .segs i.ok{background:var(--signal);box-shadow:inset 0 0 0 1.5px var(--contour-signal)}
+.av-reel .segs i.part{background:linear-gradient(90deg,var(--signal) var(--p),var(--surface-2) 0);box-shadow:inset 0 0 0 1.5px var(--contour-signal)}
+.point .av-reel .segs i{background:rgba(255,255,255,.6)}
+.point .av-reel .segs i.ok{background:#16151C}
+.point .av-reel .segs i.part{background:linear-gradient(90deg,#16151C var(--p),rgba(255,255,255,.6) 0)}
+.ress-titre .av-reel{display:flex;margin-top:4px}
+/* Chapitres */
+.chapitres{gap:16px}
+.chapitre.carnet{display:block;background:var(--surface);border-radius:var(--r-bloc);box-shadow:inset 0 0 0 1.5px var(--trait)}
+.chapitre.carnet.ici{box-shadow:inset 0 0 0 2px var(--encre)}
+.chapitre.carnet>h2{margin:0;font-size:inherit}
+.chap-tete{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 14px;align-items:center;padding:16px 18px;border-radius:var(--r-bloc);cursor:pointer;text-align:left}
+.chap-tete:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.chap-etat{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 2px var(--trait-champ);grid-row:span 2;color:#16151C}
+.chap-etat.fait{background:var(--signal);box-shadow:inset 0 0 0 2px var(--contour-signal)}
+.chap-etat.encours{background:conic-gradient(var(--encre) 50%,transparent 0);box-shadow:inset 0 0 0 2px var(--encre)}
+.chap-etat svg.ic{width:17px;height:17px;stroke-width:2.6}
+.chap-num{font:700 13.5px/1.3 var(--f-texte);color:var(--doux);letter-spacing:0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.chap-titre{font:800 clamp(19px,2.6vw,22px)/1.15 var(--f-titre);letter-spacing:-.02em;color:var(--encre);overflow-wrap:anywhere}
+.chap-compte{grid-row:1/span 2;grid-column:3;font:700 14px/1.2 var(--f-texte);white-space:nowrap;display:flex;align-items:center;gap:6px;color:var(--encre)}
+.chap-compte svg.ic{width:18px;height:18px;transform:rotate(90deg);transition:transform var(--d-moyen) var(--sortie)}
+.chap-tete[aria-expanded="true"] .chap-compte svg.ic{transform:rotate(-90deg)}
+.ici-tag{display:inline-flex;font-size:12.5px;font-weight:700;padding:1px 9px;border-radius:999px;background:var(--action);color:var(--sur-action)}
+.chap-corps{display:grid;gap:12px;padding:0 18px 18px}
+.chap-corps .resume,.chap-corps .objectif{margin:0;max-width:68ch}
+.chap-corps .objectif{color:var(--doux)}
+.chapitre.carnet .liste{background:var(--fond);border-radius:14px}
+.ress.prochain{box-shadow:inset 0 0 0 2px var(--encre);border-radius:14px;background:var(--surface)}
+.tag-prochain{display:inline-flex;margin-left:8px;font-size:12.5px;font-weight:700;padding:1px 9px;border-radius:999px;background:var(--action);color:var(--sur-action);vertical-align:middle}
+/* Sommaire avec état */
+.sommaire a.som-carnet{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:8px;align-items:center;border-left:0;border-radius:12px;padding:7px 10px;color:var(--encre)}
+.sommaire a.som-carnet[aria-current="true"]{background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--encre);font-weight:700}
+.som-pt{width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--trait-champ);display:grid;place-items:center;color:#16151C}
+.som-pt.fait{background:var(--signal);box-shadow:inset 0 0 0 2px var(--contour-signal)}
+.som-pt.encours{background:conic-gradient(var(--encre) 50%,transparent 0);box-shadow:inset 0 0 0 2px var(--encre)}
+.som-pt svg.ic{width:11px;height:11px;stroke-width:3.2}
+.som-nb{font-size:12.5px;font-weight:700;color:var(--doux)}
+/* Bandeau des chapitres (téléphone et tablette, là où le sommaire n'est pas affiché) */
+.bande-chap{display:none}
+@media (max-width:1179px){
+  .bande-chap{display:flex;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;position:sticky;top:var(--haut-barre,0px);z-index:7;margin-inline:calc(-1 * 16px);padding:8px 16px;background:color-mix(in srgb,var(--fond) 94%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--trait)}
+  .bande-chap::-webkit-scrollbar{display:none}
+  .bande-chap a{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 13px;border-radius:999px;background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--trait);font-weight:700;font-size:14.5px;text-decoration:none;color:var(--encre)}
+  .bande-chap a[aria-current="true"]{background:var(--action);color:var(--sur-action);box-shadow:none}
+  .bande-chap .som-pt{width:16px;height:16px;box-shadow:inset 0 0 0 2px currentColor;color:inherit}
+  .bande-chap .som-pt.fait{background:var(--signal);color:#16151C;box-shadow:inset 0 0 0 2px var(--contour-signal)}
+}
+@media (max-width:620px){ .bande-chap{top:env(safe-area-inset-top,0px)} }
+@media (prefers-reduced-motion:reduce){ .chap-compte svg.ic{transition:none} }
 </style>
 
 <div id="app"></div>
 
 <script type="application/json" id="site-data">__SITE_DATA__</script>
+<script type="application/json" id="avancement-data">__AVANCEMENT_DATA__</script>
 
 <script id="app-code">
 (function(){
@@ -845,6 +914,7 @@ var IC = {
   livre:'<path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4Z"/><path d="M5 17a3 3 0 0 1 3-3h10"/>',
   dossier:'<path d="M4 7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7Z"/>',
   coche:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+  fleche:'<path d="M5 12h14M13 6l6 6-6 6"/>',
   manette:'<rect x="3" y="7" width="18" height="11" rx="5.5"/><path d="M8 10.5v4M6 12.5h4"/><circle cx="15.5" cy="11.5" r=".6"/><circle cx="17.5" cy="13.5" r=".6"/>',
   mallette:'<rect x="4" y="8" width="16" height="11" rx="2.5"/><path d="M9 8V6.5A1.5 1.5 0 0 1 10.5 5h3A1.5 1.5 0 0 1 15 6.5V8M4 13h16"/>',
   oeil:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
@@ -1202,7 +1272,12 @@ var SEL_FOCUS = "a[href],button,input,select,textarea", focusApres = null, sansF
 function reperer(el){ if (!el || !app.contains(el)) return null; var i = Array.prototype.indexOf.call(app.querySelectorAll(SEL_FOCUS), el); return i < 0 ? null : {i:i, tag:el.tagName}; }
 function retrouver(r){ var el = r && app.querySelectorAll(SEL_FOCUS)[r.i]; if (el && el.tagName === r.tag){ try { el.focus({preventScroll:true}); } catch(e){} } }
 /* L'en-tête collant ne doit pas recouvrir l'élément actif ni les titres visés par le sommaire */
-function majMargeDefilement(){ var b = app.querySelector(".barre"); if (b) document.documentElement.style.scrollPaddingTop = "calc(env(safe-area-inset-top,0px) + " + (b.offsetHeight + 12) + "px)"; }
+function majMargeDefilement(){ var b = app.querySelector(".barre"); if (!b) return;
+  /* Carnet vif, étape 7 : le bandeau des chapitres se place sous l'en-tête quand celui-ci reste en haut, et la marge de défilement compte ce qui reste collé en haut */
+  var fixe = getComputedStyle(b).position === "sticky", bd = app.querySelector(".bande-chap"), hb = bd && bd.offsetHeight ? bd.offsetHeight : 0;
+  document.documentElement.style.setProperty("--haut-barre", fixe ? b.offsetHeight + "px" : "0px");
+  document.documentElement.style.scrollPaddingTop = "calc(env(safe-area-inset-top,0px) + " + ((fixe ? b.offsetHeight : 0) + hb + 12) + "px)";
+}
 function lienEvitement(){ return h("a",{class:"evitement",href:"#contenu",onclick:function(e){ e.preventDefault(); var m = document.getElementById("contenu"); if (m){ m.focus(); m.scrollIntoView(); } },text:"Aller au contenu"}); }
 
 /* Rendu général */
@@ -1997,6 +2072,79 @@ function pageBureau(w, f){
 }
 
 /* Cours */
+
+/* ===== Carnet vif, étape 7 (08.12.2026) : page de cours en mode lecture ===== */
+/* Avancement réel des révisions à thèmes : lu dans l'enregistrement de la ressource, jamais écrit (voir outils/couche_ressources.py) */
+var AVANCEMENT = (function(){ try { var o = JSON.parse(document.getElementById("avancement-data").textContent); return o && typeof o === "object" ? o : {}; } catch(e){ return {}; } })();
+function ecAvancement(d){
+  try {
+    var o = JSON.parse(localStorage.getItem(d.cle) || "null"); if (!o || typeof o !== "object") o = {};
+    var src = d.mode === "th" ? (o.th || {}) : d.mode === "best" ? (o.best || {}) : o;
+    return d.themes.map(function(t){
+      var r = src[t.id];
+      if (d.mode === "best") return typeof r === "number" ? {best:r, total:t.n} : null;
+      return r && typeof r.best === "number" && r.total ? {best:r.best, total:r.total} : null;
+    });
+  } catch(e){ return null; }
+}
+function avancementReel(r){
+  var d = AVANCEMENT[(r.url || "").split("#")[0]]; if (!d) return null;
+  var a = ecAvancement(d); if (!a || !a.length) return null;
+  return {a:a, ok:a.filter(function(x){ return x && x.best >= x.total; }).length, n:a.length};
+}
+function ligneAvancementReel(v){
+  if (!v) return null;
+  var s = h("span",{class:"segs","aria-hidden":"true"});
+  v.a.forEach(function(x){ s.appendChild(h("i",{class:x ? (x.best >= x.total ? "ok" : "part") : null, style:x && x.best < x.total ? "--p:" + Math.round(100 * x.best / x.total) + "%" : null})); });
+  return h("span",{class:"av-reel"},[s, h("span",{text:v.ok + (v.ok > 1 ? " thèmes réussis sur " : " thème réussi sur ") + v.n})]);
+}
+function etatChapitre(c, ch){
+  var t = 0, n = 0, o = faits();
+  ch.ressources.forEach(function(r){ if (!lienSur(r.url)) return; t++; if (o[cleRess(c, r)]) n++; });
+  return {total:t, faits:n, cle:t && n === t ? "fait" : n ? "encours" : "afaire"};
+}
+function numChap(ch, i, n){ var m = /^chapitre\s+(\d+)/i.exec(ch.titre || ""); return {court:"Ch. " + (m ? m[1] : i + 1), long:(m ? "Partie " : "Chapitre ") + (i + 1) + " sur " + n}; }
+function pointEtat(e, cls){ return h("span",{class:cls + " " + e.cle,"aria-hidden":"true"},[e.cle === "fait" ? ic("coche") : null]); }
+var chapOuvert = {}, observateurChap = null;
+function carteProchainPas(c, chs, suite){
+  var p = progression(c); if (!p.total) return null;
+  var pct = Math.round(100 * p.faits / p.total);
+  var anneau = h("span",{class:"anneau",style:"--p:" + pct,"aria-hidden":"true"},[h("span",{text:p.faits + "/" + p.total})]);
+  if (!suite) return h("section",{class:"point fini","aria-labelledby":"point-t"},[anneau,
+    h("span",{class:"lab",id:"point-t",text:"Tout est fait"}),
+    h("div",{class:"suite"},[h("b",{text:"Bravo, " + (p.total > 1 ? "les " + p.total + " ressources sont faites." : "la ressource est faite.")}), h("span",{class:"ou",text:"Avant l'évaluation, reprenez une révision ci-dessous."})]),
+    h("p",{class:"note-appareil",text:"Coches gardées sur cet appareil seulement."})]);
+  var chS = null, iS = 0;
+  chs.forEach(function(ch, i){ if (!chS && ch.ressources.indexOf(suite) !== -1){ chS = ch; iS = i; } });
+  var ou = (chS ? (/^chapitre\s/i.test(chS.titre) ? "" : numChap(chS, iS, chs.length).long + " · ") + chS.titre + " · " : "") + (TYPES[suite.type] || "Document");
+  var continuer = libelleSuite(c) === "Continuer : ";
+  return h("section",{class:"point","aria-labelledby":"point-t"},[anneau,
+    h("span",{class:"lab",id:"point-t",text:continuer ? "Votre prochain pas" : "Pour commencer"}),
+    h("div",{class:"suite"},[h("b",{text:suite.titre}), h("span",{class:"ou",text:ou}), ligneAvancementReel(avancementReel(suite)),
+      h("span",{class:"lecteur-seul",text:p.faits + (p.faits > 1 ? " ressources faites sur " : " ressource faite sur ") + p.total})]),
+    h("a",{class:"go",href:lienSur(suite.url),target:"_blank",rel:"noopener",onclick:function(){ noterRecent(suite.url, {c:c, r:suite}); }},[continuer ? "Continuer" : "Commencer", ic("fleche")]),
+    h("p",{class:"note-appareil",text:"Coches gardées sur cet appareil seulement."})]);
+}
+function allerChapitre(id){
+  var el = document.getElementById(id); if (!el) return;
+  var b = el.querySelector(".chap-tete"); if (b && b.getAttribute("aria-expanded") === "false") b.click();
+  el = document.getElementById(id);
+  el.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+  var t = el.querySelector(".chap-tete"); if (t) t.focus({preventScroll:true});
+}
+function suivreChapitres(){
+  if (observateurChap){ observateurChap.disconnect(); observateurChap = null; }
+  if (!("IntersectionObserver" in window)) return;
+  var secs = app.querySelectorAll(".chapitre.carnet"); if (secs.length < 2) return;
+  observateurChap = new IntersectionObserver(function(es){ es.forEach(function(e){
+    if (!e.isIntersecting) return;
+    app.querySelectorAll("[data-chap]").forEach(function(a){ a.setAttribute("aria-current", a.getAttribute("data-chap") === e.target.id ? "true" : "false"); });
+    var b = app.querySelector('.bande-chap [aria-current="true"]');
+    if (b && !document.hidden) b.parentNode.scrollTo({left:b.offsetLeft - 16, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+  }); },{rootMargin:"-30% 0px -65% 0px"});
+  secs.forEach(function(s){ observateurChap.observe(s); });
+}
+
 function pageCours(w, f, c){
   var chs = chapitresVisibles(c);
   var tete = h("section",{class:"tete"},[
@@ -2004,7 +2152,7 @@ function pageCours(w, f, c){
     h("h1",{text:c.titre}),
     c.accroche ? h("p",{class:"accroche",text:c.accroche}) : null,
     c.description ? h("p",{class:"chapeau",text:c.description}) : null,
-    h("p",{class:"meta-ligne"},[h("span",{text:f.nom}),h("span",{text:chapitresPublics(c).length ? pluriel(chapitresPublics(c).length,"chapitre","chapitres") : "Contenu à venir"}),h("span",{text:pluriel(nbRessources(c),"ressource","ressources")})])
+    etat.edition || !progression(c).total ? h("p",{class:"meta-ligne"},[h("span",{text:f.nom}),h("span",{text:chapitresPublics(c).length ? pluriel(chapitresPublics(c).length,"chapitre","chapitres") : "Contenu à venir"}),h("span",{text:pluriel(nbRessources(c),"ressource","ressources")})]) : null
   ]);
   var clc = c.classe ? classeParId(idClasse(c.classe)) : null;
   if (clc && clc.cours.length > 1){
@@ -2021,9 +2169,10 @@ function pageCours(w, f, c){
   if (c.archive) tete.appendChild(h("span",{class:"badge-brouillon",text:"Cours archivé, invisible pour les élèves"}));
   if (etat.edition && (estJeux(c) || estBureau(c))) tete.appendChild(h("p",{class:"aide-edition"},[estJeux(c) ? "Ces jeux s'affichent dans la case « Mini-jeux » de la filière " : "Ces scénarios s'affichent dans la case « Au bureau » de la filière ", h("a",{href:"#"+(estJeux(c) ? "jeux-" : "bureau-")+f.id,text:f.nom}), (c.classe ? " et sur la page de la classe " + c.classe : "") + ", pas dans la liste des cours."]));
   /* C1 : sur téléphone, « Commencer / Continuer » vient juste sous le titre, puis la progression, puis les autres cours */
-  var prog = blocProgression(c);
+  var prog = etat.edition ? blocProgression(c) : null;
   var suite = etat.edition ? null : prochaine(c);
-  if (suite) tete.appendChild(h("div",{class:"outils"},[h("a",{class:"btn primaire continuer",href:lienSur(suite.url),target:"_blank",rel:"noopener",onclick:function(){ noterRecent(suite.url, {c:c, r:suite}); }},[h("span",{text:libelleSuite(c) + suite.titre}), ic("externe")])]));
+  if (!etat.edition){ var pp = carteProchainPas(c, chs, suite); if (pp) tete.appendChild(pp); }
+  else if (suite) tete.appendChild(h("div",{class:"outils"},[h("a",{class:"btn primaire continuer",href:lienSur(suite.url),target:"_blank",rel:"noopener",onclick:function(){ noterRecent(suite.url, {c:c, r:suite}); }},[h("span",{text:libelleSuite(c) + suite.titre}), ic("externe")])]));
   if (prog) tete.appendChild(prog);
   if (etat.edition) tete.appendChild(h("div",{class:"outils"},[
     h("button",{class:"btn petit",onclick:function(){ editerCours(f,c); },text:"Modifier le cours"}),
@@ -2033,18 +2182,40 @@ function pageCours(w, f, c){
   ]));
   if (voisins) tete.appendChild(voisins);
   w.appendChild(tete);
+  var lecture = !etat.edition;
+  if (lecture && chs.length > 1){
+    var bande = h("nav",{class:"bande-chap","aria-label":"Chapitres du cours"});
+    chs.forEach(function(ch, i){ var e = etatChapitre(c, ch); bande.appendChild(h("a",{href:"#"+c.id,"data-chap":"chap-" + ch.id,onclick:function(ev){ ev.preventDefault(); allerChapitre("chap-" + ch.id); }},[pointEtat(e, "som-pt"), numChap(ch, i, chs.length).court, h("span",{class:"lecteur-seul",text:" " + ch.titre + ", " + (e.cle === "fait" ? "fait" : e.faits + " fait sur " + e.total)})])); });
+    w.appendChild(bande);
+  }
   var grille = h("div",{class:"cours-grille"+(chs.length>1?"":" seul")});
   var col = h("div",{class:"chapitres"});
   var som = h("nav",{class:"sommaire","aria-label":"Dans ce cours"},[h("span",{class:"arbre-titre",text:"Dans ce cours"})]);
   if (!chs.length) col.appendChild(h("p",{class:"vide-texte",text:"Les chapitres de ce cours seront publiés prochainement."}));
   chs.forEach(function(ch){
     var i = c.chapitres.indexOf(ch), idSec = "chap-" + ch.id;
-    som.appendChild(h("a",{href:"#"+c.id,onclick:function(e){ e.preventDefault(); var el=document.getElementById(idSec); if (el) el.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); },text:ch.titre}));
-    var sec = h("section",{class:"chapitre"+(ch.visible?"":" brouillon"),id:idSec},[h("h2",{text:ch.titre})]);
+    var ec = etatChapitre(c, ch), ici = lecture && suite && ch.ressources.indexOf(suite) !== -1;
+    if (lecture) som.appendChild(h("a",{class:"som-carnet",href:"#"+c.id,"data-chap":idSec,onclick:function(e){ e.preventDefault(); allerChapitre(idSec); }},[pointEtat(ec, "som-pt"), h("span",{text:ch.titre}), ec.total ? h("span",{class:"som-nb",text:ec.cle === "fait" ? "fait" : ec.faits + "/" + ec.total}) : null]));
+    else som.appendChild(h("a",{href:"#"+c.id,onclick:function(e){ e.preventDefault(); var el=document.getElementById(idSec); if (el) el.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); },text:ch.titre}));
+    var sec, corpsChap;
+    if (lecture){
+      /* Chapitre fait : replié (le titre et le compte restent visibles, un toucher le rouvre) */
+      if (chapOuvert.__cours !== c.id) chapOuvert = {__cours:c.id};  /* un chapitre qu'on vient de finir reste ouvert tant qu'on reste sur ce cours */
+      var cleOuv = c.id + ":" + ch.id, ouvert = cleOuv in chapOuvert ? chapOuvert[cleOuv] : !(ec.cle === "fait" && chs.length > 2);
+      chapOuvert[cleOuv] = ouvert;
+      corpsChap = h("div",{class:"chap-corps",id:idSec + "-corps",hidden:ouvert ? null : true});
+      var bt = h("button",{type:"button",class:"chap-tete","aria-expanded":ouvert ? "true" : "false","aria-controls":idSec + "-corps",onclick:function(){ var o = bt.getAttribute("aria-expanded") !== "true"; chapOuvert[cleOuv] = o; bt.setAttribute("aria-expanded", o ? "true" : "false"); corpsChap.hidden = !o; }},[
+        pointEtat(ec, "chap-etat"),
+        h("span",{class:"chap-num"},[numChap(ch, chs.indexOf(ch), chs.length).long, ici ? h("span",{class:"ici-tag",text:"Vous en êtes ici"}) : null]),
+        h("span",{class:"chap-titre",text:ch.titre}),
+        h("span",{class:"chap-compte"},[ec.total ? (ec.cle === "fait" ? "Fait" : ec.faits + " sur " + ec.total) : "", ic("chevron")])
+      ]);
+      sec = h("section",{class:"chapitre carnet"+(ici?" ici":""),id:idSec},[h("h2",null,[bt]), corpsChap]);
+    } else sec = corpsChap = h("section",{class:"chapitre"+(ch.visible?"":" brouillon"),id:idSec},[h("h2",{text:ch.titre})]);
     if (!ch.visible) sec.appendChild(h("span",{class:"badge-brouillon",text:"Brouillon, invisible pour les élèves"}));
     else if (!chapitrePublic(ch)) sec.appendChild(h("span",{class:"badge-brouillon",text:"Encore vide : les élèves le verront dès que vous y ajouterez un lien (« + Ressource », type Vidéo)."}));
-    if (ch.resume) sec.appendChild(h("p",{class:"resume",text:ch.resume}));
-    if (ch.objectif) sec.appendChild(h("p",{class:"objectif",text:ch.objectif}));
+    if (ch.resume) corpsChap.appendChild(h("p",{class:"resume",text:ch.resume}));
+    if (ch.objectif) corpsChap.appendChild(h("p",{class:"objectif",text:ch.objectif}));
     if (etat.edition) sec.appendChild(h("p",{class:"code-pe"},[h("span",{class:"etiquette",text:"Plan d'études : " + (ch.code || "code à compléter")})]));
     if (ch.ressources.length){
       var l = h("div",{class:"liste"});
@@ -2054,10 +2225,16 @@ function pageCours(w, f, c){
           h("button",{class:"btn petit",onclick:function(){ editerRessource(ch,r); },text:"Modifier"}),
           r.par ? h("span",{class:"par",text:"Ajouté par " + nomDe(r.par)}) : null
         ]) : null;
-        l.appendChild(ligneRessource({r:r,ch:ch,c:c,f:f}, false, outils));
+        var ligne = ligneRessource({r:r,ch:ch,c:c,f:f}, false, outils);
+        if (lecture){
+          var tt = ligne.querySelector(".ress-titre");
+          if (r === suite){ ligne.classList.add("prochain"); if (tt) tt.insertBefore(h("span",{class:"tag-prochain",text:"Prochain"}), tt.childNodes[1] || null); }
+          var av = ligneAvancementReel(avancementReel(r)); if (av && tt) tt.appendChild(av);
+        }
+        l.appendChild(ligne);
       });
-      sec.appendChild(l);
-    } else sec.appendChild(h("p",{class:"vide-texte",text:"Supports à venir."}));
+      corpsChap.appendChild(l);
+    } else corpsChap.appendChild(h("p",{class:"vide-texte",text:"Supports à venir."}));
     if (etat.edition) sec.appendChild(h("div",{class:"outils"},[
       h("button",{class:"btn petit",onclick:function(){ editerRessource(ch,null); },text:"+ Ressource"}),
       h("button",{class:"btn petit",onclick:function(){ fenetreFichiers(c.id, ch.id); },text:"+ Fichiers"}),
@@ -2069,6 +2246,7 @@ function pageCours(w, f, c){
   });
   grille.appendChild(col); if (chs.length > 1) grille.appendChild(som);
   w.appendChild(grille);
+  if (lecture) setTimeout(function(){ majMargeDefilement(); suivreChapitres(); }, 0);
 }
 
 /* Copier un lien */

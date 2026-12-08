@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Maquette, page de cours (Carnet vif)</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='8' y='4' width='32' height='40' rx='9' fill='%2316151C'/%3E%3Cpath d='M26 4h9v19l-4.5-4-4.5 4z' fill='%23B4F5CB'/%3E%3Crect x='14' y='28' width='18' height='4' rx='2' fill='%23F7F4EE'/%3E%3Crect x='14' y='35' width='11' height='4' rx='2' fill='%23F7F4EE'/%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem("maquette-cours-carnet-vif-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<style>
+/* Maquette (08.12.2026), page de cours « Carnet vif ». Données réelles de site.json (contenu visible seulement), progression simulée. Rien n'est envoyé, rien n'est lu des vraies clés. */
+@font-face{font-family:"Atkinson Hyperlegible Next";src:url("../../src/polices/atkinson-hyperlegible-next-latin.woff2") format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Bricolage Grotesque";src:url("../../src/polices/bricolage-grotesque-latin.woff2") format("woff2");font-weight:200 800;font-display:swap}
+:root{--fond:#F7F4EE;--surface:#FFFFFF;--surface-2:#EFEBE3;--encre:#16151C;--doux:#5C5A66;--trait:#E4DFD5;--trait-fort:#8A8794;--signal:#B4F5CB;--contour:#16151C;--signal-texte:#1F6B45;--action:#16151C;--sur-action:#F7F4EE;--focus:#16151C;--ombre:0 10px 30px rgba(22,21,28,.12);
+  --f-pre:#FF9466;--f-afp:#A99BFF;--f-cfc:#3FD0B0;--f-mat:#FFC94A;--f-res:#6CC4FF;--p-pre:#FFE7DB;--p-afp:#EDEAFF;--p-cfc:#DDF7F0;--p-mat:#FFF2CC;--p-res:#E1F2FF;
+  --f-titre:"Bricolage Grotesque",ui-rounded,"Segoe UI",system-ui,sans-serif;--f-texte:"Atkinson Hyperlegible Next",system-ui,"Segoe UI",Roboto,sans-serif;--sortie:cubic-bezier(.2,.8,.2,1);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--fond:#121116;--surface:#1C1B22;--surface-2:#26252E;--encre:#F4F2EC;--doux:#A8A6B2;--trait:#2E2D37;--trait-fort:#6E6C78;--signal-texte:#B4F5CB;--action:#C8F23C;--sur-action:#121116;--focus:#C8F23C;--ombre:0 10px 30px rgba(0,0,0,.5);--p-pre:#33261F;--p-afp:#2A2640;--p-cfc:#1D332E;--p-mat:#352E1A;--p-res:#1D2C3A;color-scheme:dark}}
+:root[data-theme="dark"]{--fond:#121116;--surface:#1C1B22;--surface-2:#26252E;--encre:#F4F2EC;--doux:#A8A6B2;--trait:#2E2D37;--trait-fort:#6E6C78;--signal-texte:#B4F5CB;--action:#C8F23C;--sur-action:#121116;--focus:#C8F23C;--ombre:0 10px 30px rgba(0,0,0,.5);--p-pre:#33261F;--p-afp:#2A2640;--p-cfc:#1D332E;--p-mat:#352E1A;--p-res:#1D2C3A;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fond);color:var(--encre);font:17px/1.5 var(--f-texte);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--f-titre);letter-spacing:-.02em;line-height:1.12;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:8px}
+svg.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.visuel-cache{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* Bandeau de la maquette */
+.maquette{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:8px 16px;background:var(--surface-2);font-size:14px;border-bottom:1px solid var(--trait)}
+.maquette strong{font-weight:700}
+.maquette label{display:inline-flex;gap:6px;align-items:center}
+.maquette select,.maquette button{font:inherit;font-size:14px;min-height:36px;border-radius:999px;border:1.5px solid var(--trait-fort);background:var(--surface);color:var(--encre);padding:0 12px}
+/* En-tête du site (simplifié) */
+.barre{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:10px 20px;background:color-mix(in srgb,var(--fond) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--trait)}
+.barre .logo{width:34px;height:34px}
+.barre strong{font-family:var(--f-titre);font-size:18px}
+.barre .esp{flex:1}
+.pill{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--trait);font-weight:700;font-size:15px;text-decoration:none;color:var(--encre)}
+/* Mise en page */
+.page{max-width:1240px;margin:0 auto;padding:20px 20px 120px;display:grid;gap:28px}
+@media (min-width:1100px){.page{grid-template-columns:minmax(0,1fr) 300px;gap:48px;align-items:start;padding-top:28px}}
+.page>main{min-width:0;display:grid;gap:18px;align-content:start}
+.maquette select{max-width:100%}.maquette label{max-width:100%;flex-wrap:wrap}
+.fil{font-size:14px;color:var(--doux);display:flex;flex-wrap:wrap;gap:6px}
+.fil a{color:var(--doux)}
+.tete{display:grid;gap:10px;margin-bottom:6px}
+.classe{justify-self:start;font-weight:700;font-size:13.5px;padding:3px 12px;border-radius:999px;background:var(--vif);color:#16151C;text-decoration:none}
+.tete h1{font-size:clamp(30px,5vw,44px);font-weight:800;max-width:22ch}
+.tete p{margin:0;color:var(--doux);max-width:60ch}
+/* Où j'en suis */
+.point{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-items:center;padding:20px 22px;border-radius:28px;background:var(--signal);color:#16151C;box-shadow:inset 0 0 0 2px var(--contour)}
+.point.fini{background:var(--surface);color:var(--encre);box-shadow:inset 0 0 0 2px var(--trait)}
+.anneau{--p:0;width:76px;height:76px;border-radius:50%;background:conic-gradient(#16151C calc(var(--p)*1%),rgba(22,21,28,.14) 0);display:grid;place-items:center;grid-row:span 2}
+.point.fini .anneau{background:conic-gradient(var(--signal-texte) calc(var(--p)*1%),var(--surface-2) 0)}
+.anneau span{width:58px;height:58px;border-radius:50%;background:var(--signal);display:grid;place-items:center;font:800 17px/1 var(--f-titre)}
+.point.fini .anneau span{background:var(--surface)}
+.point .lab{font-size:13.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.point .suite{display:grid;gap:4px}
+.point .suite b{font-family:var(--f-titre);font-size:clamp(20px,3.6vw,26px);font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.point .ou{font-size:15px}
+.point .go{grid-column:1/-1;justify-self:start;margin-top:8px;display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;background:#16151C;color:#F7F4EE;font-weight:700;text-decoration:none;font-size:17px}
+.point.fini .go{background:var(--action);color:var(--sur-action)}
+@media (max-width:480px){.point{grid-template-columns:1fr}.anneau{display:none}.point .go{justify-self:stretch;justify-content:center}}
+/* Chapitres */
+.chapitres{display:grid;gap:18px}
+.chap{background:var(--surface);border-radius:20px;box-shadow:inset 0 0 0 1.5px var(--trait);scroll-margin-top:120px}
+.chap.ici{box-shadow:inset 0 0 0 2px var(--encre)}
+.chap summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;gap:4px 14px;align-items:center;padding:18px 20px;border-radius:20px}
+.chap summary::-webkit-details-marker{display:none}
+.etat{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 2px var(--trait-fort);grid-row:span 2;color:#16151C}
+.etat.fait{background:var(--signal);box-shadow:inset 0 0 0 2px var(--contour)}
+.etat.encours{background:conic-gradient(var(--encre) 50%,transparent 0);box-shadow:inset 0 0 0 2px var(--encre)}
+.etat svg{width:18px;height:18px;stroke-width:2.6}
+.chap .num{font-size:13.5px;font-weight:700;color:var(--doux)}
+.chap h2{font-size:clamp(19px,2.6vw,23px);font-weight:800}
+.chap .compte{grid-row:1/span 2;grid-column:3;font-size:14px;font-weight:700;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.chap .compte svg{transition:transform 220ms var(--sortie)}
+.chap[open] .compte svg{transform:rotate(180deg)}
+.chap .corps{padding:0 20px 18px;display:grid;gap:12px}
+.chap .obj{margin:0;font-size:15.5px;color:var(--doux);max-width:65ch}
+.chap .obj b{color:var(--encre)}
+.ici-tag{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--action);color:var(--sur-action);margin-left:8px;vertical-align:middle}
+.liste{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.ress{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;padding:12px 12px 12px 14px;border-radius:14px;background:var(--fond)}
+.ress.prochain{background:var(--surface);box-shadow:inset 0 0 0 2px var(--encre)}
+.ress a.lien{display:grid;gap:4px;text-decoration:none;min-width:0}
+.ress .t{font-weight:700;font-size:16.5px;line-height:1.3}
+.ress .m{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;font-size:14px;color:var(--doux)}
+.type{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:13px;padding:2px 10px 2px 8px;border-radius:999px;color:#16151C}
+.type svg{width:15px;height:15px;stroke-width:2.2}
+.type.cours{background:#E1F2FF}.type.entrainement{background:#FFE7DB}.type.revision{background:#EDEAFF}.type.ticket,.type.quiz{background:#FFF2CC}.type.remediation{background:#DDF7F0}
+.sous{display:flex;gap:4px;align-items:center}
+.sous i{width:22px;height:8px;border-radius:99px;background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--trait-fort)}
+.sous i.ok{background:var(--signal);box-shadow:inset 0 0 0 1.5px var(--contour)}
+.prochain-tag{font-weight:700;color:var(--encre)}
+.coche{width:44px;height:44px;border-radius:50%;border:0;background:none;display:grid;place-items:center;cursor:pointer;color:transparent;padding:0}
+.coche span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 2px var(--trait-fort)}
+.coche[aria-pressed="true"]{color:#16151C}
+.coche[aria-pressed="true"] span{background:var(--signal);box-shadow:inset 0 0 0 2px var(--contour)}
+.coche svg{width:18px;height:18px;stroke-width:2.8}
+.ress.fait .t{color:var(--doux)}
+/* Colonne de droite */
+.rail{display:none}
+@media (min-width:1100px){.rail{display:grid;gap:22px;position:sticky;top:84px}}
+.rail h2{font:700 13.5px/1.2 var(--f-texte);text-transform:uppercase;letter-spacing:.06em;color:var(--doux);margin-bottom:8px}
+.som{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.som a{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:center;padding:8px 10px;border-radius:12px;text-decoration:none;font-size:15px;line-height:1.3}
+.som a[aria-current="true"]{background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--encre);font-weight:700}
+.som .pt{width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--trait-fort);display:grid;place-items:center;color:#16151C}
+.som .pt.fait{background:var(--signal);box-shadow:inset 0 0 0 2px var(--contour)}
+.som .pt.encours{background:conic-gradient(var(--encre) 50%,transparent 0);box-shadow:inset 0 0 0 2px var(--encre)}
+.som .pt svg{width:12px;height:12px;stroke-width:3}
+.som small{color:var(--doux);font-size:13px;font-weight:700}
+.voisins{display:flex;flex-wrap:wrap;gap:8px}
+.voisins{display:grid}.voisins a{font-size:14.5px;border-radius:14px;padding:8px 12px;min-height:44px;line-height:1.3}
+.voisins a[aria-current="page"]{background:var(--action);color:var(--sur-action);box-shadow:none}
+/* Bandeau des chapitres sur téléphone */
+.bande{display:none}
+@media (max-width:1099px){
+  .bande{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;position:sticky;top:55px;z-index:4;margin:0 -20px;padding:8px 20px;background:color-mix(in srgb,var(--fond) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--trait)}
+  .bande::-webkit-scrollbar{display:none}
+  .bande a{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:999px;background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--trait);font-weight:700;font-size:14.5px;text-decoration:none}
+  .bande a[aria-current="true"]{background:var(--action);color:var(--sur-action);box-shadow:none}
+  .bande .pt{width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 2px currentColor;display:grid;place-items:center}
+  .bande .pt.fait{background:var(--signal);color:#16151C;box-shadow:inset 0 0 0 2px var(--contour)}
+  .bande .pt svg{width:10px;height:10px;stroke-width:3.4}
+  .voisins-mobile{display:flex}
+}
+.voisins-mobile{display:none;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--doux)}
+/* Barre du bas (rappel du site) */
+.bas{display:none}
+@media (max-width:620px){.bas{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;z-index:6;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 10px);width:calc(100% - 20px);height:64px;padding:6px;background:var(--surface);border-radius:999px;box-shadow:var(--ombre),inset 0 0 0 1px var(--trait)}
+  .bas a{display:grid;justify-items:center;align-content:center;gap:2px;border-radius:999px;font:700 12.5px/1.1 var(--f-texte);text-decoration:none;color:var(--doux)}
+  .bas svg{width:22px;height:22px}}
+.note{font-size:14px;color:var(--doux);border-top:1px solid var(--trait);padding-top:14px;max-width:70ch}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="maquette" role="region" aria-label="Réglages de la maquette">
+  <strong>Maquette, page de cours</strong>
+  <label>Cours <select id="m-cours"></select></label>
+  <label>Situation simulée <select id="m-etat"><option value="debut">Rien de fait</option><option value="milieu" selected>À mi-parcours</option><option value="fin">Tout fait</option></select></label>
+  <button type="button" id="m-theme">Thème clair ou sombre</button>
+</div>
+<header class="barre">
+  <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="4" width="32" height="40" rx="9" fill="var(--encre)"/><path d="M26 4h9v19l-4.5-4-4.5 4z" fill="#B4F5CB"/><rect x="14" y="28" width="18" height="4" rx="2" fill="var(--fond)"/><rect x="14" y="35" width="11" height="4" rx="2" fill="var(--fond)"/></svg>
+  <strong>Espace cours</strong><span class="esp"></span>
+</header>
+<div class="page" id="page"></div>
+<nav class="bas" aria-label="Navigation rapide"><a href="#"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg><span>Accueil</span></a><a href="#"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5zM5 19.5A1.5 1.5 0 0 0 6.5 21H19"/></svg><span>Ma classe</span></a><a href="#"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="11" rx="5.5"/><path d="M8 10.5v4M6 12.5h4"/></svg><span>Jouer</span></a><a href="#"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg><span>Chercher</span></a></nav>
+<script>
+var COURS = {"prequalifiant-cg1-cg2": {"id": "prequalifiant-cg1-cg2", "titre": "Les besoins et l'entreprise (CG1 et CG2)", "classe": "Préqualifiant (DC)", "accroche": null, "description": "Besoins, biens et services, rareté et prix, l'entreprise et son activité.", "filiere": "prequalifiant", "filiereNom": "Préqualifiant", "chapitres": [{"id": "c1", "titre": "Biens, rareté et prix (CG1 CS2)", "resume": "", "objectif": "À la fin, vous saurez : distinguer un bien d'un service ; dire à quoi sert un bien ou un service.", "code": "CG1 CS1 ; CG1 CS2", "ressources": [{"id": "r1", "titre": "Biens, rareté et prix", "type": "cours", "url": "ressources/biens-rarete-et-prix.html", "date": "01.10.2026", "note": null, "duree": null}]}, {"id": "c2", "titre": "Besoins et entreprise", "resume": "Entraînement et ticket de sortie avant l'évaluation 1.", "objectif": "À la fin, vous saurez : classer un besoin dans la pyramide de Maslow ; dire ce qu'une entreprise produit, vend ou propose.", "code": "CG1 CS1 ; CG2 CS1", "ressources": [{"id": "r2", "titre": "Entraînement Besoins et entreprise", "type": "entrainement", "url": "ressources/entrainement-besoins-et-entreprise.html", "date": "27.09.2026", "note": null, "duree": null}, {"id": "r3", "titre": "Ticket de sortie Besoins et entreprise", "type": "ticket", "url": "ressources/ticket-de-sortie-besoins-et-entreprise.html", "date": "27.09.2026", "note": null, "duree": null}]}], "voisins": [{"id": "prequalifiant-cg1-cg2", "titre": "Les besoins et l'entreprise (CG1 et CG2)"}, {"id": "prequalifiant-cg3", "titre": "L'environnement proche (CG3)"}, {"id": "prequalifiant-cg4", "titre": "La réponse marketing (CG4)"}, {"id": "prequalifiant-cg5", "titre": "Les flux financiers (CG5)"}, {"id": "prequalifiant-revisions", "titre": "Révisions et évaluations"}]}, "prequalifiant-revisions": {"id": "prequalifiant-revisions", "titre": "Révisions et évaluations", "classe": "Préqualifiant (DC)", "accroche": null, "description": "Quiz de révision, préparation et remédiation des évaluations.", "filiere": "prequalifiant", "filiereNom": "Préqualifiant", "chapitres": [{"id": "c1", "titre": "Quiz CG1 à CG3", "resume": "", "objectif": null, "code": null, "ressources": [{"id": "r6", "titre": "Quiz CG1 à CG3", "type": "quiz", "url": "ressources/quiz-cg1-a-cg3.html", "date": "29.09.2026", "note": null, "duree": null}]}, {"id": "c2", "titre": "Évaluation 2, secteurs, fonctions, parties prenantes et clientèle", "resume": "Révisions guidées avant l'évaluation, puis remédiation après correction.", "objectif": "À la fin, vous saurez : classer une entreprise dans un secteur (primaire, secondaire, tertiaire) ; nommer les fonctions d'une entreprise ; distinguer les parties prenantes ; dire quelle clientèle une entreprise vise.", "code": "CG2 CS2 ; CG2 CS3 ; CG3 CS1 ; CG3 CS2", "ressources": [{"id": "r7", "titre": "Révisions Évaluation 2", "type": "revision", "url": "ressources/revisions-evaluation-2.html", "date": "12.10.2026", "note": null, "duree": null}, {"id": "r8", "titre": "Remédiation Évaluation 2", "type": "remediation", "url": "ressources/remediation-evaluation-2.html", "date": "22.10.2026", "note": null, "duree": null}]}], "voisins": [{"id": "prequalifiant-cg1-cg2", "titre": "Les besoins et l'entreprise (CG1 et CG2)"}, {"id": "prequalifiant-cg3", "titre": "L'environnement proche (CG3)"}, {"id": "prequalifiant-cg4", "titre": "La réponse marketing (CG4)"}, {"id": "prequalifiant-cg5", "titre": "Les flux financiers (CG5)"}, {"id": "prequalifiant-revisions", "titre": "Révisions et évaluations"}]}, "afp-a1": {"id": "afp-a1", "titre": "Gestion du développement professionnel et personnel (A1)", "classe": "1re AFP", "accroche": null, "description": "Démocratie et médias, gérer les changements.", "filiere": "afp", "filiereNom": "AFP", "chapitres": [{"id": "c1", "titre": "Démocratie et médias", "resume": "Dossiers 1 et 2 (CA4a).", "objectif": "À la fin, vous saurez : expliquer les trois niveaux de l'État suisse (Confédération, cantons, communes) ; dire à quoi sert la séparation des pouvoirs ; citer vos droits et vos devoirs de citoyen.", "code": "DCO A CA4a", "ressources": [{"id": "r1", "titre": "Révisions Démocratie et médias", "type": "revision", "url": "ressources/revisions-democratie-et-medias.html", "date": "27.09.2026", "note": null, "duree": null}]}, {"id": "c2", "titre": "Gérer les changements", "resume": "Chapitre 10, cours 1 à 3 et études de cas (DCO A). Avec un cas complet, la Librairie du Rhône passe en ligne.", "objectif": "À la fin, vous saurez : expliquer pourquoi une entreprise change et ce que cela produit ; dire ce qui change dans le travail de bureau ; parler de votre façon de vivre un changement.", "code": "DCO A CA3", "ressources": [{"id": "r2", "titre": "Révisions Gérer les changements", "type": "revision", "url": "ressources/revisions-gerer-les-changements.html", "date": "06.11.2026", "note": null, "duree": null}]}], "voisins": [{"id": "afp-a1", "titre": "Gestion du développement professionnel et personnel (A1)"}, {"id": "afp-c2", "titre": "Identifier les interfaces et les coordonner (C2)"}, {"id": "afp-d1", "titre": "Soutenir l'organisation d'évènements (D1)"}]}, "cfc-b4": {"id": "cfc-b4", "titre": "Économie (B4)", "classe": "3e CFC", "accroche": null, "description": "Mécanismes économiques, chapitres 16 à 21.", "filiere": "cfc", "filiereNom": "CFC", "chapitres": [{"id": "c1", "titre": "Chapitre 16, Décrire le contexte économique", "resume": "Cartes mémoire, besoins, facteurs de production, circuit économique.", "objectif": "À la fin, vous saurez : décrire le contexte économique (besoins, facteurs de production, circuit économique).", "code": "b3.ep1a", "ressources": [{"id": "r6afca129", "titre": "Révisions, contexte économique", "type": "revision", "url": "ressources/revisions-contexte-economique.html", "date": "17.11.2026", "note": null, "duree": null}, {"id": "r6b022149", "titre": "Révisions espacées, chapitre 16", "type": "revision", "url": "ressources/revisions-espacees.html", "date": "21.11.2026", "note": null, "duree": null}]}, {"id": "c2", "titre": "Chapitre 17, Comprendre les mécanismes du marché", "resume": "Simulateur offre et demande, élasticité, inflation.", "objectif": "À la fin, vous saurez : décrire les principes de l'économie de marché ; expliquer comment l'offre et la demande forment les prix.", "code": "b3.ep1a", "ressources": [{"id": "r6afca12a", "titre": "Révisions, mécanismes du marché", "type": "revision", "url": "ressources/revisions-mecanismes-du-marche.html", "date": "17.11.2026", "note": null, "duree": null}, {"id": "r6b022229", "titre": "Révisions espacées, chapitre 17", "type": "revision", "url": "ressources/revisions-espacees.html", "date": "21.11.2026", "note": null, "duree": null}]}, {"id": "c3", "titre": "Chapitre 18, Marché du travail et politique sociale", "resume": "Parcours de vie, chômage, assurances sociales.", "objectif": "À la fin, vous saurez : décrire le marché du travail et la politique sociale (chômage, assurances sociales).", "code": "b3.ep1a", "ressources": [{"id": "r6afca12b", "titre": "Révisions, travail et politique sociale", "type": "revision", "url": "ressources/revisions-travail-et-politique-sociale.html", "date": "17.11.2026", "note": null, "duree": null}, {"id": "r6b02234b", "titre": "Révisions espacées, chapitre 18", "type": "revision", "url": "ressources/revisions-espacees.html", "date": "22.11.2026", "note": null, "duree": null}]}, {"id": "c4", "titre": "Chapitre 19, Décrire la croissance économique", "resume": "Atelier de calcul, PIB, limites du PIB, croissance durable.", "objectif": "À la fin, vous saurez : décrire la croissance économique et ses limites ; repérer les questions d'écologie et de durabilité liées à la croissance.", "code": "b3.ep1a ; b3.ep1b", "ressources": [{"id": "r6afca12c", "titre": "Révisions, croissance économique", "type": "revision", "url": "ressources/revisions-croissance-economique.html", "date": "17.11.2026", "note": null, "duree": null}, {"id": "r6b022524", "titre": "Révisions espacées, chapitre 19", "type": "revision", "url": "ressources/revisions-espacees.html", "date": "22.11.2026", "note": null, "duree": null}]}, {"id": "c5", "titre": "Chapitre 20, Évaluer l’impact de la conjoncture", "resume": "Placer sur le cycle, phases, mesures de la BNS et de l’État.", "objectif": "À la fin, vous saurez : décrire les phases de la conjoncture ; évaluer l'effet de la conjoncture sur une entreprise ; évaluer l'effet des mesures de l'État et de la Banque nationale suisse (BNS).", "code": "b3.ep1a ; b3.ep4a", "ressources": [{"id": "r6afca12d", "titre": "Révisions, conjoncture", "type": "revision", "url": "ressources/revisions-conjoncture.html", "date": "17.11.2026", "note": null, "duree": null}, {"id": "r6b0295f5", "titre": "Révisions espacées, chapitre 20", "type": "revision", "url": "ressources/revisions-espacees.html", "date": "22.11.2026", "note": null, "duree": null}]}, {"id": "c6", "titre": "Chapitre 21, Connaître les politiques économiques", "resume": "Dans la peau des décideurs, BNS, budget, frein à l’endettement.", "objectif": "À la fin, vous saurez : décrire la politique économique, monétaire et financière ; évaluer l'effet de ces politiques sur une entreprise.", "code": "b3.ep1a ; b3.ep4a", "ressources": [{"id": "r6afca12e", "titre": "Révisions, politiques économiques", "type": "revision", "url": "ressources/revisions-politiques-economiques.html", "date": "17.11.2026", "note": null, "duree": null}, {"id": "r6b0296cf", "titre": "Révisions espacées, chapitre 21", "type": "revision", "url": "ressources/revisions-espacees.html", "date": "22.11.2026", "note": null, "duree": null}]}, {"id": "c7", "titre": "Révision générale", "resume": "Toute l’année, défi de trois minutes et révision par chapitre.", "objectif": null, "code": null, "ressources": [{"id": "r6afca12f", "titre": "Révision générale, défi chronométré", "type": "revision", "url": "ressources/revision-generale-b4-economie.html", "date": "17.11.2026", "note": null, "duree": null}]}], "voisins": [{"id": "cfc-b4", "titre": "Économie (B4)"}, {"id": "cfc-c6", "titre": "Marketing (C6)"}]}};
+var IC = {"coche": "<path d=\"m5 12.5 4.5 4.5L19 7.5\"/>", "chevron": "<path d=\"m6 9 6 6 6-6\"/>", "fleche": "<path d=\"M5 12h14M13 6l6 6-6 6\"/>", "livre": "<path d=\"M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5zM5 19.5A1.5 1.5 0 0 0 6.5 21H19\"/>", "crayon": "<path d=\"m4 20 1-4L16 5l3 3L8 19zM14 7l3 3\"/>", "ticket": "<path d=\"M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4z\"/>", "eclair": "<path d=\"M13 3 5 14h6l-1 7 8-11h-6z\"/>", "boucle": "<path d=\"M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6\"/>", "bouee": "<circle cx=\"12\" cy=\"12\" r=\"8\"/><circle cx=\"12\" cy=\"12\" r=\"3.5\"/><path d=\"m6.5 6.5 3 3M17.5 6.5l-3 3M6.5 17.5l3-3M17.5 17.5l-3-3\"/>", "doc": "<path d=\"M7 3h7l4 4v14H7zM14 3v4h4\"/>", "accueil": "<path d=\"M4 11 12 4l8 7v9h-5v-6H9v6H4z\"/>", "manette": "<rect x=\"3\" y=\"7\" width=\"18\" height=\"11\" rx=\"5.5\"/><path d=\"M8 10.5v4M6 12.5h4\"/>", "loupe": "<circle cx=\"11\" cy=\"11\" r=\"6\"/><path d=\"m20 20-4.5-4.5\"/>", "croix": "<path d=\"M7 7l10 10M17 7 7 17\"/>", "retour": "<path d=\"M19 12H5M11 6l-6 6 6 6\"/>", "grille": "<rect x=\"4\" y=\"4\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"13\" y=\"4\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"4\" y=\"13\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"13\" y=\"13\" width=\"7\" height=\"7\" rx=\"2\"/>", "ampoule": "<path d=\"M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z\"/>"};
+function ic(n){ var s = document.createElementNS("http://www.w3.org/2000/svg","svg"); s.setAttribute("viewBox","0 0 24 24"); s.setAttribute("class","ic"); s.setAttribute("aria-hidden","true"); s.innerHTML = IC[n] || ""; return s; }
+function h(t,a,k){ var e=document.createElement(t); if(a) for(var x in a){ var v=a[x]; if(v==null||v===false) continue; if(x==="text") e.textContent=v; else if(x.slice(0,2)==="on") e.addEventListener(x.slice(2),v); else e.setAttribute(x,v===true?"":v); } (k||[]).forEach(function(c){ if(c) e.appendChild(typeof c==="string"?document.createTextNode(c):c); }); return e; }
+var TYPES = {cours:["Cours","livre"],entrainement:["Exercice","crayon"],ticket:["Ticket de sortie","ticket"],quiz:["Quiz","eclair"],revision:["Révision","boucle"],remediation:["Remédiation","bouee"],document:["Document","doc"],lien:["Lien","doc"]};
+var COUL = {prequalifiant:"pre",afp:"afp",cfc:"cfc",maturite:"mat",ressources:"res"};
+/* Sous-étapes connues d'une ressource (exemple réel : les 4 thèmes de la révision Démocratie et médias) */
+var SOUS = {"ressources/revisions-democratie-et-medias.html":["La Suisse, le droit et la Constitution","Le fédéralisme","La séparation des pouvoirs","Démocratie ou dictature ?"]};
+var etat = {cours:"afp-a1", situation:"milieu", faits:{}};
+var sel = document.getElementById("m-cours");
+Object.keys(COURS).forEach(function(id){ sel.appendChild(h("option",{value:id,text:COURS[id].classe+" · "+COURS[id].titre})); });
+sel.value = etat.cours;
+function toutes(c){ var l=[]; c.chapitres.forEach(function(ch,i){ ch.ressources.forEach(function(r){ l.push({ch:ch,i:i,r:r,k:ch.id+":"+r.id}); }); }); return l; }
+function simuler(){ var l=toutes(COURS[etat.cours]); etat.faits={}; var n = etat.situation==="debut"?0:etat.situation==="fin"?l.length:Math.max(1,Math.floor(l.length*0.4)); l.slice(0,n).forEach(function(x){ etat.faits[x.k]=true; }); etat.sous = etat.situation==="milieu"?1:etat.situation==="fin"?4:0; }
+function prochaine(c){ var l=toutes(c); for(var i=0;i<l.length;i++) if(!etat.faits[l[i].k]) return l[i]; return null; }
+function etatChap(ch){ var n=ch.ressources.length, f=ch.ressources.filter(function(r){ return etat.faits[ch.id+":"+r.id]; }).length; return {n:n,f:f,cle:f===n?"fait":f>0?"encours":"afaire"}; }
+function sousEtapes(r){ var s=SOUS[r.url]; if(!s) return null; var ok = etat.faits[etat._k] ? s.length : etat.sous; return {liste:s, ok:Math.min(ok,s.length)}; }
+function rendu(){
+  var c=COURS[etat.cours], p=document.getElementById("page"), suite=prochaine(c), l=toutes(c), nf=l.filter(function(x){ return etat.faits[x.k]; }).length;
+  var cle=COUL[c.filiere]||"res";
+  p.textContent=""; p.style.setProperty("--vif","var(--f-"+cle+")");
+  var main=h("main",{id:"contenu"});
+  main.appendChild(h("nav",{class:"fil","aria-label":"Fil d'Ariane"},[h("a",{href:"#",text:"Accueil"})," / ",h("a",{href:"#",text:c.classe})," / ",h("span",{"aria-current":"page",text:c.titre})]));
+  main.appendChild(h("div",{class:"tete"},[h("a",{class:"classe",href:"#",text:c.classe}),h("h1",{text:c.titre}),c.description?h("p",{text:c.description}):null]));
+  /* Où j'en suis */
+  var pct=Math.round(nf/l.length*100);
+  var pt=h("section",{class:"point"+(suite?"":" fini"),"aria-labelledby":"point-t"},[
+    h("div",{class:"anneau",style:"--p:"+pct,"aria-hidden":"true"},[h("span",{text:nf+"/"+l.length})]),
+    h("span",{class:"lab",id:"point-t",text:suite?(nf?"Votre prochain pas":"Pour commencer"):"Tout est fait"}),
+    suite?h("div",{class:"suite"},[h("b",{text:suite.r.titre}),h("span",{class:"ou",text:"Chapitre "+(suite.i+1)+" sur "+c.chapitres.length+" · "+suite.ch.titre+" · "+(TYPES[suite.r.type]||TYPES.document)[0]}),h("span",{class:"visuel-cache",text:nf+" ressources faites sur "+l.length})])
+         :h("div",{class:"suite"},[h("b",{text:"Bravo, les "+l.length+" ressources sont faites."}),h("span",{class:"ou",text:"Pour réviser avant l'évaluation, reprenez une révision ci-dessous."})]),
+    suite?h("a",{class:"go",href:"#"+suite.ch.id},[nf?"Continuer":"Commencer",ic("fleche")]):null
+  ]);
+  main.appendChild(pt);
+  if (c.voisins.length>1){ var vm=h("nav",{class:"voisins-mobile","aria-label":"Autres cours de la classe"},["Autres cours · "+c.classe]); c.voisins.forEach(function(v){ vm.appendChild(h("a",{class:"pill",href:"#","aria-current":v.id===c.id?"page":null,text:v.titre})); }); main.appendChild(vm); }
+  /* Bandeau des chapitres (téléphone) */
+  var bande=h("nav",{class:"bande","aria-label":"Chapitres du cours"});
+  c.chapitres.forEach(function(ch,i){ var e=etatChap(ch); bande.appendChild(h("a",{href:"#"+ch.id,"data-ch":ch.id},[h("span",{class:"pt "+e.cle,"aria-hidden":"true"},[e.cle==="fait"?ic("coche"):null]),"Ch. "+(i+1),h("span",{class:"visuel-cache",text:" "+ch.titre+", "+(e.cle==="fait"?"fait":e.f+" fait sur "+e.n)})])); });
+  main.appendChild(bande);
+  /* Chapitres */
+  var chs=h("div",{class:"chapitres"});
+  c.chapitres.forEach(function(ch,i){
+    var e=etatChap(ch), ici=suite&&suite.ch===ch;
+    var d=h("details",{class:"chap"+(ici?" ici":""),id:ch.id,open:e.cle!=="fait"||c.chapitres.length<3?true:null});
+    d.appendChild(h("summary",null,[
+      h("span",{class:"etat "+e.cle,"aria-hidden":"true"},[e.cle==="fait"?ic("coche"):null]),
+      h("span",{class:"num"},["Chapitre "+(i+1)+(ch.code?" · "+ch.code:""),ici?h("span",{class:"ici-tag",text:"Vous en êtes ici"}):null]),
+      h("h2",{text:ch.titre}),
+      h("span",{class:"compte"},[e.cle==="fait"?"Fait":e.f+" sur "+e.n,ic("chevron")])
+    ]));
+    var corps=h("div",{class:"corps"});
+    if (ch.objectif) corps.appendChild(h("p",{class:"obj"},[h("b",{text:"Objectif. "}),ch.objectif.replace(/^À la fin, vous saurez : /,"À la fin, vous saurez ")]));
+    var ul=h("ul",{class:"liste"});
+    ch.ressources.forEach(function(r){
+      var k=ch.id+":"+r.id, fait=!!etat.faits[k], pro=suite&&suite.r===r, ty=TYPES[r.type]||TYPES.document; etat._k=k;
+      var se=sousEtapes(r);
+      var meta=[h("span",{class:"type "+r.type},[ic(ty[1]),ty[0]])];
+      if (se){ var bar=h("span",{class:"sous","aria-hidden":"true"}); se.liste.forEach(function(x,j){ bar.appendChild(h("i",{class:j<se.ok?"ok":null,title:x})); }); meta.push(bar); meta.push(h("span",{text:se.ok+" thème"+(se.ok>1?"s":"")+" réussi"+(se.ok>1?"s":"")+" sur "+se.liste.length})); }
+      else if (r.date) meta.push(h("span",{text:"Mis en ligne le "+r.date}));
+      if (pro) meta.push(h("span",{class:"prochain-tag",text:"Prochain"}));
+      ul.appendChild(h("li",{class:"ress"+(fait?" fait":"")+(pro?" prochain":"")},[
+        h("a",{class:"lien",href:"#"},[h("span",{class:"t",text:r.titre}),h("span",{class:"m"},meta)]),
+        h("button",{type:"button",class:"coche","aria-pressed":fait?"true":"false","aria-label":(fait?"Marquer comme pas encore fait : ":"Marquer comme fait : ")+r.titre,onclick:function(){ if(etat.faits[k]) delete etat.faits[k]; else etat.faits[k]=true; rendu(); }},[h("span",null,[ic("coche")])])
+      ]));
+    });
+    corps.appendChild(ul); d.appendChild(corps); chs.appendChild(d);
+  });
+  main.appendChild(chs);
+  main.appendChild(h("p",{class:"note",text:"Maquette. Le cercle et les chapitres se remplissent avec les coches « fait » de l'élève. La barre « thèmes réussis » montre l'avancement lu dans la ressource elle-même (proposition, à décider). Contenu réel du site, progression simulée."}));
+  p.appendChild(main);
+  /* Colonne de droite */
+  var rail=h("aside",{class:"rail","aria-label":"Repères du cours"});
+  var som=h("ol",{class:"som"});
+  c.chapitres.forEach(function(ch,i){ var e=etatChap(ch); som.appendChild(h("li",null,[h("a",{href:"#"+ch.id,"data-ch":ch.id},[h("span",{class:"pt "+e.cle,"aria-hidden":"true"},[e.cle==="fait"?ic("coche"):null]),h("span",{text:(i+1)+". "+ch.titre}),h("small",{text:e.cle==="fait"?"fait":e.f+"/"+e.n})])])); });
+  rail.appendChild(h("div",null,[h("h2",{text:"Dans ce cours"}),som]));
+  if (c.voisins.length>1){ var v=h("div",{class:"voisins"}); c.voisins.forEach(function(x){ v.appendChild(h("a",{class:"pill",href:"#","aria-current":x.id===c.id?"page":null,text:x.titre})); }); rail.appendChild(h("div",null,[h("h2",{text:"Autres cours · "+c.classe}),v])); }
+  p.appendChild(rail);
+  suivre();
+}
+var obs=null;
+function suivre(){ if(obs) obs.disconnect(); if(!("IntersectionObserver" in window)) return;
+  obs=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ document.querySelectorAll("[data-ch]").forEach(function(a){ a.setAttribute("aria-current", a.getAttribute("data-ch")===e.target.id?"true":"false"); }); var b=document.querySelector('.bande [aria-current="true"]'); if(b&&b.scrollIntoView&&!document.hidden) b.parentNode.scrollTo({left:b.offsetLeft-20,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}); } }); },{rootMargin:"-35% 0px -60% 0px"});
+  document.querySelectorAll(".chap").forEach(function(d){ obs.observe(d); });
+}
+document.addEventListener("click",function(e){ var a=e.target.closest&&e.target.closest('a[href^="#"]'); if(!a) return; var id=a.getAttribute("href").slice(1); var d=id&&document.getElementById(id); if(d&&d.tagName==="DETAILS"){ d.open=true; } if(!id||!d) e.preventDefault(); });
+sel.onchange=function(){ etat.cours=sel.value; simuler(); rendu(); };
+document.getElementById("m-etat").onchange=function(){ etat.situation=this.value; simuler(); rendu(); };
+document.getElementById("m-theme").onclick=function(){ var r=document.documentElement, v=r.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"); v=v==="dark"?"light":"dark"; r.setAttribute("data-theme",v); try{localStorage.setItem("maquette-cours-carnet-vif-theme",v);}catch(e){} };
+simuler(); rendu();
+</script>
+</body>
+</html>

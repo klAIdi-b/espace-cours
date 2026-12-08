@@ -22,3 +22,28 @@ Joué par l'agent création web en suivant la fiche `controleur-publication.md`,
 Non testable en local, `prefers-reduced-motion` émulé (règles présentes et vérifiées dans la feuille de style, pas de bascule réelle du réglage) et fonctions propres à l'artefact.
 
 Reste dans le code une chaîne vers Google Fonts dans `construireDocument` du portail, utilisée seulement par l'ancien mode édition de l'artefact, inactif sur GitHub.
+
+---
+
+## Deuxième passage : page de cours et couche des ressources (08.12.2026, soir)
+
+**FEU VERT**, sous réserve de l'accord de Le K. Rien n'est publié.
+
+| Point | Résultat | Preuve |
+|---|---|---|
+| 1 Données | conforme | `site.json` non modifié, `site-data` identique, nouveau bloc `avancement-data` en JSON valide (7 révisions décrites) |
+| 2 Console | conforme | aucune erreur sur l'accueil, les 4 filières et les 24 cours (clair et sombre), ni sur les 63 ressources chargées avec un capteur d'erreurs |
+| 3 Mode édition | conforme | `SESSION` et outils d'édition inchangés ; en édition, l'ancienne page de cours est conservée (branche `etat.edition`) |
+| 4 Contenu caché | conforme | aucune mention de Kahoot ni de « Corrections en vidéo » dans le DOM des 24 cours ; `cfc-r3` affiche seulement le message d'archive ; bandeau et sommaire ne listent que les chapitres publics |
+| 5 Progression | conforme | `espace-cours-faits-v2` lu et écrit au même format ; les clés des révisions (`ca4a-revision-v1`, `a1-changements-revision-v1`, etc.) sont seulement lues ; aucun `setItem` ajouté ; `src/ressources/` intact (git) |
+| 6 Réseau | conforme | toutes les requêtes vont vers le site lui-même (pages et polices locales) |
+| 7 Défilement horizontal | conforme | 0 page en défaut, de 320 à 1366 px, clair et sombre, portail et 63 ressources ; la page « Planifier un petit événement » qui dépassait à 320 px est corrigée |
+| 8 Thèmes | conforme | familles vérifiées par calcul : texte 15 à 18:1, texte doux 5,7 à 7,8:1, juste 5,6:1 et faux 5,6:1 sur leurs fonds en clair (10,1 et 7,4:1 en sombre) ; couleurs prises dans la charte |
+| 9 Tiret cadratin | conforme | aucun dans les ajouts |
+| 10 Tests rejoués | partiel | pas de dossier `outils/tests/` ; parcours rejoués à la main (voir rapport élève) |
+| 11 Commentaires datés | conforme | « Carnet vif, étape 7 » dans le portail, « étape 6 » dans la couche des ressources |
+| 12 Publication | rappel | relire la version en ligne et le `journal` avant de publier |
+
+Artefact : `artefact/index.html` identique octet pour octet, `src/portail_artefact.html` intact.
+
+À surveiller : juste et faux se distinguent par la teinte (vert, rouge) et par les mots des pages (« À revoir », « Juste ») ; leur luminosité est proche en clair. Non testable en local : vrais appareils, lecteur d'écran réel, réglage « réduire les animations » basculé dans le système (règles présentes et vérifiées).
