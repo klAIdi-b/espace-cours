@@ -43,6 +43,58 @@ FAMILLES = {
         "--juste": "ok", "--juste-fond": "ok_pale", "--faux": "ko", "--faux-fond": "ko_pale"}),
 }
 # Les ateliers (et fonctions-excel-e3) partagent les variables des révisions à thèmes.
+
+# Pages uniques (étape 8, 08.12.2026) : même principe, une table par page. Une valeur est un rôle du carnet
+# ou un couple (clair, sombre) de valeurs fixes. Les couleurs qui portent un sens (courbes d'offre et de demande,
+# stock et acheteurs, couleurs de réponse du quiz) ne sont pas touchées.
+PAGES_UNIQUES = {
+    "page:biens-rarete-et-prix": ({"--stock", "--buyer"}, {
+        "--bg": "fond", "--surface": "surface", "--ink": "encre", "--muted": "doux", "--line": "trait",
+        "--navy": "action", "--orange": "action", "--sky": "surface2",
+        "--ok": "ok", "--okbg": "ok_pale", "--ko": "ko", "--kobg": "ko_pale"}),
+    "page:offre-demande-et-prix": ({"--demand", "--supply"}, {
+        "--bg": "fond", "--surface": "surface", "--ink": "encre", "--muted": "doux", "--line": "trait",
+        "--soft": "surface2", "--light": "surface2", "--navy": "action", "--orange": "action", "--btn-ink": "sur_action",
+        "--good": "ok", "--good-bg": "ok_pale", "--bad": "ko", "--bad-bg": "ko_pale"}),
+    "page:histoire-economique": ({"--orange-ink", "--good-bg", "--tint"}, {
+        "--bg": "fond", "--surface": "surface", "--ink": "encre", "--muted": "doux", "--line": "trait",
+        "--orange": "action", "--orange-ink": "encre", "--navy": "action", "--sky": "surface2", "--tint": "surface2",
+        "--good": "ok", "--good-bg": "ok_pale", "--bad": "ko", "--bad-bg": "ko_pale"}),
+    "page:planifier-un-petit-evenement": ({"--paper", "--on-fill", "--peach"}, {
+        # diaporama : les grands bandeaux bleus deviennent papier, jamais un aplat vif
+        "--bg": "fond", "--paper": "surface", "--ink": "encre", "--muted": "doux", "--line": "trait",
+        "--blue": "surface2", "--on-fill": "encre", "--blue-ink": "encre", "--orange": "action", "--orange-ink": "encre",
+        "--sky": "surface2", "--sky-2": "surface2", "--peach": "surface2"}),
+    "page:revisions-espacees": ({"--blue-soft", "--rule", "--ko-soft"}, {
+        "--bg": "fond", "--surface": "surface", "--ink": "encre", "--muted": "doux", "--line": "trait", "--rule": "trait",
+        "--blue": "action", "--blue-ink": "sur_action", "--blue-soft": "surface2", "--orange": "action", "--orange-ink": "encre",
+        "--ok": "ok", "--ok-soft": "ok_pale", "--ko": "ko", "--ko-soft": "ko_pale"}),
+    "page:revision-donnees-et-securite": ({"--bandeau", "--bouton", "--vert-tc"}, {
+        "--fond": "fond", "--surface": "surface", "--surface-2": "surface2", "--blanc": "surface", "--noir": "encre",
+        "--gris": "doux", "--gris-clair": "surface2", "--orange": "action", "--orange-survol": "action_fonce",
+        "--orange-fonce": "encre", "--orange-tc": "surface2", "--bleu": "encre", "--bleu-moyen": "action",
+        "--bleu-clair": "surface2", "--bleu-tc": "surface2", "--bandeau": "action", "--bandeau-texte2": "sur_action",
+        "--bouton": "action", "--bouton-survol": "action_fonce", "--vert": "ok", "--vert-plein": "ok", "--vert-tc": "ok_pale",
+        # ces variables se citaient elles-mêmes en clair (donc sans valeur) : elles en reçoivent une
+        "--jaune": ("#7A5300", "#F0C870"), "--jaune-tc": ("#FBF0D9", "#3A2F14"), "--jaune-texte": ("#7A5300", "#F0C870"),
+        "--surligne": ("#FFF1B8", "#45380F"), "--surligne-bord": ("#B8922E", "#B8922E"),
+        "--ombre": ("rgba(22,21,28,.10)", "rgba(0,0,0,.45)")}),
+    "page:fiscalab": ({"--orange-pale", "--bleu-pale", "--jaune-pale"}, {
+        "--fond": "fond", "--blanc": "surface", "--texte": "encre", "--texte-doux": "doux", "--bord": "trait",
+        "--orange": "action", "--orange-fonce": "action_fonce", "--orange-pale": "surface2",
+        "--bleu": "action", "--bleu-fonce": "action_fonce", "--bleu-clair": "surface2", "--bleu-pale": "surface2",
+        "--vert": "ok", "--vert-pale": "ok_pale", "--rouge": "ko", "--rouge-pale": "ko_pale"}),
+}
+SANS_SOMBRE = {"page:fiscalab"}
+# Retouches propres à une page, là où un texte change de fond avec la nouvelle palette
+RETOUCHES = {
+    "page:planifier-un-petit-evenement": ".qbadge{color:var(--ec-sur-action)!important}.band .school{color:var(--ec-titre)!important}",
+    # titres en encre, pas en couleur d'action (citron en sombre)
+    "page:biens-rarete-et-prix": "body h1,body h2,body h3{color:var(--ec-titre)!important}",
+    "page:offre-demande-et-prix": "body h1,body h2,body h3{color:var(--ec-titre)!important}",
+    "page:histoire-economique": "body h1,body h2,body h3{color:var(--ec-titre)!important}",
+}  # pas de thème sombre dans la page : elle reste claire
+# quiz-cg1-a-cg3 : quiz de projection, sombre seulement, couleurs de réponse porteuses de sens : laissé tel quel.
 ROLES_FORTS = {"action", "action_fonce"}  # rôles qui servent de fond aux boutons
 BLANC = re.compile(r"^\s*(#fff|#ffffff|white)\s*(!important)?\s*$", re.I)
 
@@ -51,20 +103,26 @@ def famille(t):
     noms = set()
     for b in re.findall(r":root[^{]*\{([^}]*)\}", t):
         noms |= set(re.findall(r"(--[\w-]+)\s*:", b))
-    for nom, (signature, _) in FAMILLES.items():
+    for nom, (signature, _) in list(PAGES_UNIQUES.items()) + list(FAMILLES.items()):
         if signature <= noms:
             return nom
     return None
 
 
+def table_de(fam):
+    return (PAGES_UNIQUES.get(fam) or FAMILLES[fam])[1]
+
+
 def _bloc(table, theme):
-    return ";".join(f"{v}:{theme[r]}" for v, r in table.items()) + \
+    k = 1 if theme is SOMBRE else 0
+    val = lambda r: r[k] if isinstance(r, tuple) else theme[r]
+    return ";".join(f"{v}:{val(r)}" for v, r in table.items()) + \
         f";--ec-sur-action:{theme['sur_action']};--ec-action:{theme['action']};--ec-focus:{theme['focus']};--ec-titre:{theme['encre']}"
 
 
 def _blanc_sur_action(t, table):
     """Sélecteurs dont le texte est blanc en dur sur un fond de couleur d'action : ce texte prend --ec-sur-action."""
-    fortes = {v for v, r in table.items() if r in ROLES_FORTS}
+    fortes = {v for v, r in table.items() if isinstance(r, str) and r in ROLES_FORTS}
     sels = []
     for css in re.findall(r"<style[^>]*>(.*?)</style>", t, re.S | re.I):
         css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
@@ -140,6 +198,101 @@ SCRIPT_THEMES = """<script id="ec-reperes">
 """
 
 
+# Étape 8 (08.12.2026) : pendant une série, liste des étapes et pistes juste / faux, comme maquette-exercice.html.
+# Rien n'est lu ni écrit dans l'enregistrement : le script regarde seulement ce que la page affiche
+# (« Question N sur M », encadré .feedback.ok ou .ko). Aucune ligne des pages n'est modifiée.
+_OK_SVG = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%23B4F5CB' stroke='%2316151C' stroke-width='2'/%3E%3Cpath d='m7 12.5 3.2 3.2L17 9' fill='none' stroke='%2316151C' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+_KO_SVG = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12' fill='%23B3261E'/%3E%3Cpath d='m8 8 8 8M16 8l-8 8' fill='none' stroke='%23FFFFFF' stroke-width='2.8' stroke-linecap='round'/%3E%3C/svg%3E"
+CSS_SERIE = """
+/* Série : juste et faux se distinguent par l'icône, le trait (plein ou tireté) et la luminosité, pas seulement la couleur */
+#app .opt.is-ok,#app .row.is-ok,#app select.is-ok{border:2px solid var(--ink)!important;background:var(--ok-soft)!important}
+#app .opt.is-ko,#app .row.is-ko,#app select.is-ko{border:2px dashed var(--ko)!important;background:var(--ko-soft)!important}
+#app .opt.is-ok,#app .opt.is-ko{position:relative;padding-right:46px!important}
+#app .opt.is-ok::after,#app .opt.is-ko::after{content:"";position:absolute;right:12px;top:50%;width:24px;height:24px;margin-top:-12px;background:url("__OK__") center/contain no-repeat}
+#app .opt.is-ko::after{background-image:url("__KO__")}
+#app .feedback.ok,#app .feedback.ko{border-left-width:6px}
+#app .feedback.ok{border-left-color:var(--ink)}
+#app .feedback.ko{border-left-style:solid;border-left-color:var(--ko)}
+#app .feedback.ok strong,#app .feedback.ko strong{display:flex;align-items:center;gap:8px}
+#app .feedback.ok strong::before,#app .feedback.ko strong::before{content:"";flex:none;width:22px;height:22px;background:url("__OK__") center/contain no-repeat}
+#app .feedback.ko strong::before{background-image:url("__KO__")}
+.ec-fil{flex-basis:100%;display:grid;gap:8px;margin:2px 0 0}
+#app>.ec-fil{margin:0 0 12px}
+.ec-etapes{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0;font-size:13.5px;font-weight:700}
+.ec-etapes li{display:flex;align-items:center;gap:6px;padding:2px 10px 2px 4px;border-radius:999px;color:var(--muted)}
+.ec-etapes .n{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:12px;box-shadow:inset 0 0 0 1.5px currentColor}
+.ec-etapes li[aria-current="step"]{background:var(--primary);color:var(--primary-ink)}
+.ec-etapes li.passe{color:var(--ink)}
+.ec-etapes li.passe .n{background:#B4F5CB;color:#16151C;box-shadow:inset 0 0 0 1.5px #16151C}
+.ec-pistes{display:flex;gap:4px;align-items:center}
+.ec-pistes i{flex:1;height:10px;border-radius:99px;background:var(--soft);box-shadow:inset 0 0 0 1px var(--muted)}
+.ec-pistes i.ok{background:#B4F5CB;box-shadow:inset 0 0 0 1.5px #16151C}
+.ec-pistes i.ko{background:repeating-linear-gradient(135deg,var(--ko) 0 3px,transparent 3px 6px);box-shadow:inset 0 0 0 1.5px var(--ko)}
+.ec-pistes i.ici{height:14px}
+.ec-pistes i.ici:not(.ok):not(.ko){background:var(--ink);box-shadow:none}
+.ec-compte{margin:0;font-size:14px;color:var(--muted)}
+.ec-compte b{color:var(--ink)}
+@media (max-height:700px){.ec-etapes{display:none}}
+""".replace("__OK__", _OK_SVG).replace("__KO__", _KO_SVG)
+
+SCRIPT_SERIE = r"""<script id="ec-serie">
+/* Carnet vif, étape 8 (08.12.2026) : étapes du thème et pistes juste / faux pendant une série. Lecture de l'affichage seulement. */
+(function(){
+  var RAPPEL = __RAPPEL__, marques = [], total = 0, dernier = 0, phasePrec = -1, cle = "";
+  var COCHE = '<svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  function maj(app){
+    var stage = app.querySelector(".stage"), step = stage && stage.querySelector(".step"), tx = step ? step.textContent : "";
+    var m = /Question\s+(\d+)\s+sur\s+(\d+)/.exec(tx), guidee = /Question guidée/.test(tx);
+    var phase = (m || guidee) ? 1 : /^\s*Rappel/i.test(tx) ? 0 : app.querySelector(".tiles") ? -1 : total ? 2 : -1;
+    if (phase === 0 || phase === -1){ marques = []; total = 0; dernier = 0; }
+    if (m){
+      var n = +m[1], t = +m[2];
+      if (t !== total || (n === 1 && dernier !== 1) || phasePrec === 2){ marques = []; total = t; }
+      dernier = n;
+      var fb = stage.querySelector(".feedback.ok,.feedback.ko");
+      if (fb && !guidee) marques[n - 1] = fb.classList.contains("ok");
+    }
+    phasePrec = phase;
+    var ancien = app.querySelector(".ec-fil");
+    if (phase === -1 || (phase === 0 && !RAPPEL)){ if (ancien) ancien.remove(); cle = ""; return; }
+    var ici = m ? +m[1] - 1 : -1;
+    var k = phase + "|" + ici + "|" + total + "|" + marques.map(function(x){ return x === true ? 1 : x === false ? 0 : "-"; }).join("");
+    if (ancien && k === cle) return;
+    cle = k; if (ancien) ancien.remove();
+    var fil = document.createElement("div"); fil.className = "ec-fil";
+    var noms = RAPPEL ? ["Rappel", "Exercices", "Résultat"] : ["Exercices", "Résultat"], cour = RAPPEL ? phase : phase - 1;
+    var ol = document.createElement("ol"); ol.className = "ec-etapes"; ol.setAttribute("aria-label", "Étapes du thème");
+    noms.forEach(function(nm, i){
+      var li = document.createElement("li"); if (i < cour) li.className = "passe"; if (i === cour) li.setAttribute("aria-current", "step");
+      li.innerHTML = '<span class="n" aria-hidden="true">' + (i < cour ? COCHE : (i + 1)) + "</span>";
+      li.appendChild(document.createTextNode(nm + (i < cour ? "" : "")));
+      if (i < cour){ var s = document.createElement("span"); s.style.cssText = "position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"; s.textContent = ", fait"; li.appendChild(s); }
+      ol.appendChild(li);
+    });
+    fil.appendChild(ol);
+    if (total && phase >= 1){
+      var p = document.createElement("div"); p.className = "ec-pistes"; p.setAttribute("aria-hidden", "true");
+      for (var i = 0; i < total; i++){ var e = document.createElement("i"); e.className = (marques[i] === true ? "ok" : marques[i] === false ? "ko" : "") + (i === ici ? " ici" : ""); p.appendChild(e); }
+      fil.appendChild(p);
+      var j = marques.filter(function(x){ return x === true; }).length, f = marques.filter(function(x){ return x === false; }).length;
+      var c = document.createElement("p"); c.className = "ec-compte";
+      c.innerHTML = "<b>" + j + (j > 1 ? " justes" : " juste") + "</b>, " + f + " à revoir";
+      fil.appendChild(c);
+    }
+    var tb = app.querySelector(".topbar");
+    if (tb) tb.appendChild(fil); else if (stage) stage.parentNode.insertBefore(fil, stage); else app.insertBefore(fil, app.firstChild);
+  }
+  function go(){
+    var app = document.getElementById("app"); if (!app) return; var occupe = false;
+    var f = function(){ if (occupe) return; occupe = true; try { maj(app); } catch(e){} occupe = false; };
+    new MutationObserver(f).observe(app, {childList:true, subtree:true}); f();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
+})();
+</script>
+"""
+
+
 def descripteur(t):
     """Où une révision à thèmes garde ses résultats (lecture seule). None si le format n'est pas reconnu."""
     m = re.search(r'STORE_KEY\s*=\s*"([^"]+)"', t)
@@ -168,6 +321,26 @@ def descripteur(t):
     return {"cle": cle, "mode": mode, "themes": themes}
 
 
+def descripteur_espacees(t):
+    """Révisions compactes (répétition espacée) : où la page garde ses résultats, pour la page de cours (lecture seule).
+    La page enregistre sous 'rev_' + code un objet {q: {id: {d: [jours réussis], ...}}} ; une question est acquise
+    après trois jours réussis. Le thème « plus » ne compte pas, comme dans la page."""
+    m = re.search(r"var D=(\{.*?\});\s*\n", t, re.S)
+    if not m or "var KEY='rev_'+D.code" not in t:
+        return None
+    try:
+        D = json.loads(m.group(1))
+    except ValueError:
+        return None
+    themes = [{"titre": th.get("name", ""), "ids": [q["id"] for q in th.get("qs", [])]} for th in D.get("themes", [])]
+    autres = [q["id"] for k in ("mix", "reprise") for q in D.get(k, [])]
+    if autres:
+        themes.append({"titre": "Mélanges et reprises", "ids": autres})
+    if not themes or not D.get("code"):
+        return None
+    return {"cle": "rev_" + D["code"], "mode": "espacee", "themes": themes}
+
+
 def appliquer(t):
     """Renvoie (page transformée, nom de famille ou None, descripteur d'avancement ou None)."""
     premiere = re.search(r"<html\b[^>]*>", t, re.I)  # la première balise compte (certaines pages en ont deux)
@@ -175,11 +348,10 @@ def appliquer(t):
         t = re.sub(r"<html(?=[\s>])", '<html lang="fr"', t, count=1, flags=re.I)
     fam = famille(t)
     desc = descripteur(t) if fam == "revisions-a-themes" else None
+    sur = ""
+    if '<div id="bar">' in t and 'id="fs"' in t:  # diaporama : la barre Précédent / Suivant / Plein écran dépassait à 320 px
+        sur += "@media (max-width:360px){#bar{gap:6px!important}#bar button{padding-inline:9px!important}}\n"
     if not fam:
-        # Pages uniques : seulement des corrections sûres
-        sur = ""
-        if '<div id="bar">' in t and 'id="fs"' in t:  # diaporama : la barre Précédent / Suivant / Plein écran dépassait à 320 px
-            sur += "@media (max-width:360px){#bar{gap:6px!important}#bar button{padding-inline:9px!important}}\n"
         if "suivi-ec" in t:  # bouton de suivi : blanc sur orange (3,4:1) remplacé par l'encre du carnet (16:1)
             sur += ('.suivi-ec a{background:#16151C!important;color:#F7F4EE!important;border-radius:999px!important;'
                     'box-shadow:0 0 0 2px #F7F4EE;font-family:"Atkinson Hyperlegible Next",Arial,sans-serif!important}\n')
@@ -187,22 +359,29 @@ def appliquer(t):
             k = t.lower().find("</head>")
             t = t[:k] + '<style id="ec-carnet">\n/* ===== Carnet vif, étape 6 (08.12.2026) : page unique, corrections sûres ===== */\n' + sur + "</style>\n" + t[k:]
         return t, None, None
-    table = FAMILLES[fam][1]
-    css = ("/* ===== Carnet vif, étape 6 (08.12.2026) : couleurs du carnet pour la famille « " + fam + " » ===== */\n"
+    table = table_de(fam)
+    sombre = CLAIR if fam in SANS_SOMBRE else SOMBRE
+    css = ("/* ===== Carnet vif, étape " + ("8" if fam.startswith("page:") else "6") + " (08.12.2026) : couleurs du carnet pour « " + fam + " » ===== */\n"
            "html:root{" + _bloc(table, CLAIR) + "}\n"
-           "@media (prefers-color-scheme:dark){html:root:not([data-theme=\"light\"]){" + _bloc(table, SOMBRE) + "}}\n"
-           "html:root[data-theme=\"dark\"]{" + _bloc(table, SOMBRE) + "}\n"
+           "@media (prefers-color-scheme:dark){html:root:not([data-theme=\"light\"]){" + _bloc(table, sombre) + "}}\n"
+           "html:root[data-theme=\"dark\"]{" + _bloc(table, sombre) + "}\n" + sur +
            "body h1,body h2{font-family:\"Bricolage Grotesque\",\"Atkinson Hyperlegible Next\",system-ui,sans-serif;letter-spacing:-.015em}\n"
            ":focus-visible{outline-color:var(--ec-focus)}\n"
            ".suivi-ec a{background:var(--ec-action)!important;color:var(--ec-sur-action)!important;border-radius:999px!important;font-family:\"Atkinson Hyperlegible Next\",Arial,sans-serif!important}\n")
+    css += RETOUCHES.get(fam, "") + "\n"
     sels = _blanc_sur_action(t, table)
     if sels:
         css += ",".join(sels) + "{color:var(--ec-sur-action)!important}\n"
     if fam == "revisions-a-themes" and 'class: "topbar"' in t:
         css += CSS_THEMES
+    serie = fam == "revisions-a-themes" and re.search(r'"Question " \+', t) and 'id="app"' in t
+    if serie:
+        css += CSS_SERIE
     bloc = '<style id="ec-carnet">\n' + css + "</style>\n"
     if desc:
         bloc += SCRIPT_THEMES.replace("__DESC__", json.dumps(desc, ensure_ascii=False).replace("</", "<\\/")).replace("__LIRE__", LIRE_AVANCEMENT_JS)
+    if serie:
+        bloc += SCRIPT_SERIE.replace("__RAPPEL__", "true" if '"Rappel " +' in t else "false")
     # En fin de <head> quand il existe, sinon avant <body>
     k = t.lower().find("</head>")
     if k < 0:

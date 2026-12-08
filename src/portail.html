@@ -2080,6 +2080,8 @@ function ecAvancement(d){
   try {
     var o = JSON.parse(localStorage.getItem(d.cle) || "null"); if (!o || typeof o !== "object") o = {};
     var src = d.mode === "th" ? (o.th || {}) : d.mode === "best" ? (o.best || {}) : o;
+    /* Carnet vif, étape 8 (08.12.2026) : révisions espacées, une question est acquise après trois jours réussis (même règle que la page) */
+    if (d.mode === "espacee"){ var q = o.q || {}; return d.themes.map(function(t){ var n = 0; t.ids.forEach(function(id){ var r = q[id]; if (r && r.d && r.d.length >= 3) n++; }); return {best:n, total:t.ids.length}; }); }
     return d.themes.map(function(t){
       var r = src[t.id];
       if (d.mode === "best") return typeof r === "number" ? {best:r, total:t.n} : null;
@@ -2090,13 +2092,18 @@ function ecAvancement(d){
 function avancementReel(r){
   var d = AVANCEMENT[(r.url || "").split("#")[0]]; if (!d) return null;
   var a = ecAvancement(d); if (!a || !a.length) return null;
-  return {a:a, ok:a.filter(function(x){ return x && x.best >= x.total; }).length, n:a.length};
+  var v = {a:a, ok:a.filter(function(x){ return x && x.best >= x.total; }).length, n:a.length};
+  if (d.mode === "espacee"){
+    var acq = 0, tot = 0; a.forEach(function(x){ acq += x.best; tot += x.total; });
+    v.texte = acq + (acq > 1 ? " questions acquises sur " : " question acquise sur ") + tot;
+  } else v.texte = v.ok + (v.ok > 1 ? " thèmes réussis sur " : " thème réussi sur ") + v.n;
+  return v;
 }
 function ligneAvancementReel(v){
   if (!v) return null;
   var s = h("span",{class:"segs","aria-hidden":"true"});
   v.a.forEach(function(x){ s.appendChild(h("i",{class:x ? (x.best >= x.total ? "ok" : "part") : null, style:x && x.best < x.total ? "--p:" + Math.round(100 * x.best / x.total) + "%" : null})); });
-  return h("span",{class:"av-reel"},[s, h("span",{text:v.ok + (v.ok > 1 ? " thèmes réussis sur " : " thème réussi sur ") + v.n})]);
+  return h("span",{class:"av-reel"},[s, h("span",{text:v.texte})]);
 }
 function etatChapitre(c, ch){
   var t = 0, n = 0, o = faits();

@@ -47,3 +47,20 @@ Reste dans le code une chaîne vers Google Fonts dans `construireDocument` du po
 Artefact : `artefact/index.html` identique octet pour octet, `src/portail_artefact.html` intact.
 
 À surveiller : juste et faux se distinguent par la teinte (vert, rouge) et par les mots des pages (« À revoir », « Juste ») ; leur luminosité est proche en clair. Non testable en local : vrais appareils, lecteur d'écran réel, réglage « réduire les animations » basculé dans le système (règles présentes et vérifiées).
+
+## Phase 6, Carnet vif étape 8 (08.12.2026)
+
+**BLOQUÉ** pour une seule raison, extérieure au code : le dossier `docs/` du dépôt est vide. `construire.py` a échoué sur `shutil.rmtree(docs)` (WinError 32) parce qu'un serveur local `python -m http.server 8080` lancé dans `docs/` tient le dossier ouvert. Rien n'a été forcé. Pour lever le blocage, arrêter ce serveur puis lancer `python outils/construire.py`. Tous les contrôles ci-dessous ont été faits sur une construction identique dans un dossier de travail (sources et outils identiques au dépôt).
+
+1. Données : `site.json` non modifié. Conforme.
+2. Console : aucune erreur sur le portail (accueil, filières, cours, classes, `#au-bureau`, `#jeux-`, `#bureau-`) ni sur les 63 ressources, clair et sombre. Conforme.
+3. Mode édition : absent de GitHub, `src/portail_artefact.html` non touché, `artefact/index.html` identique octet pour octet. Conforme.
+4. Contenu caché : aucun quiz Kahoot, aucun chapitre « Corrections en vidéo », aucun cours archivé dans les pages rendues, aux 6 largeurs, clair et sombre. Conforme.
+5. Progression : aucune page de `src/ressources/` modifiée, aucune clé renommée. Lecture seule vérifiée : `rev_B4_Ch16` et `ca4a-revision-v1` identiques avant et après affichage du cours et une série jouée en cours (format `{best,total,last}` inchangé). Conforme.
+6. Réseau : aucune requête nouvelle (icônes en SVG intégré). Conforme.
+7. Défilement horizontal : aucun, portail et 63 ressources, à 320, 360, 390, 768, 844 et 1366 px, clair et sombre. Conforme.
+8. Thèmes et contrastes : texte visible des 7 pages uniques sans paire sous AA (balayage calculé, clair et sombre). Paires nouvelles : encre sur menthe 14,6, croix blanche sur rouge 6,5, rouge sur rouge pâle 5,6 (clair) et 7,4 (sombre), gris doux 6,2 à 7,8, hachures rouge clair sur fond sombre au-dessus de 3. Fiscalab reste en clair (pas de thème sombre dans la page). Conforme.
+9. Tiret cadratin : aucun dans les fichiers modifiés. Conforme.
+10. Tests élève : non rejoués en entier, noté non testé.
+11. Commentaires datés « Carnet vif, étape 8 (08.12.2026) » présents. Conforme.
+12. Avant de publier, relire l'artefact en ligne avec `comparer_artefact.py`.

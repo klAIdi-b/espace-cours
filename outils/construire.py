@@ -204,9 +204,9 @@ def avancements(noms):
     a = {}
     for nom in sorted(noms):
         t = (SRC / "ressources" / f"{nom}.html").read_text(encoding="utf8")
-        if couche_ressources.famille(t) == "revisions-a-themes":
-            d = couche_ressources.descripteur(t)
-            if d: a[f"ressources/{nom}.html"] = d
+        fam = couche_ressources.famille(t)
+        d = couche_ressources.descripteur(t) if fam == "revisions-a-themes" else             couche_ressources.descripteur_espacees(t) if fam == "revisions-compactes" else None  # étape 8 (08.12.2026)
+        if d: a[f"ressources/{nom}.html"] = d
     return a
 
 
