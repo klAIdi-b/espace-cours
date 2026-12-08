@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Espace cours, pistes de logo</title>
+<!-- Maquette seulement. Polices chargées depuis Google Fonts pour garder un seul fichier. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap">
+<style>
+:root{--clair:#F7F4EE;--sombre:#121116;--encre:#16151C;--encre-claire:#F4F2EC;--doux:#5C5A66;--trait:#E4DFD5;--signal:#B4F5CB;--f-titre:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;--f-texte:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--clair);color:var(--encre);font-family:var(--f-texte);font-size:17px;line-height:1.5}
+main{max-width:980px;margin:0 auto;padding:24px 16px 56px;display:grid;gap:28px}
+h1,h2,h3{font-family:var(--f-titre);font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-size:clamp(30px,7vw,42px)}
+p{margin:0}
+.intro{display:grid;gap:8px;color:var(--doux)}
+.intro strong{color:var(--encre)}
+.piste{background:#fff;border-radius:24px;padding:18px;display:grid;gap:16px;box-shadow:inset 0 0 0 1.5px var(--trait)}
+.piste.reco{box-shadow:inset 0 0 0 2.5px var(--encre)}
+.piste-tete{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 12px}
+.piste-tete h2{font-size:24px}
+.badge{font-size:13px;font-weight:700;border-radius:999px;padding:3px 10px;background:var(--signal);color:var(--encre);box-shadow:inset 0 0 0 1.5px var(--encre)}
+.piste p{color:var(--doux)}
+.planches{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.planche{border-radius:18px;padding:16px;display:grid;gap:16px;justify-items:start;min-width:0}
+.planche.c{background:var(--clair);color:var(--encre)}
+.planche.s{background:var(--sombre);color:var(--encre-claire)}
+.planche .nom{font-size:13px;font-weight:700;opacity:.75}
+.grand{width:min(100%,140px);height:auto}
+.petits{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap}
+.petits figure{margin:0;display:grid;justify-items:center;gap:4px;font-size:12px;opacity:.85}
+.bloc{display:flex;align-items:center;gap:10px;font-family:var(--f-titre);font-weight:800;font-size:20px;letter-spacing:-.02em;white-space:nowrap}
+.bloc svg{width:36px;height:36px;flex:none}
+.icone-app{width:64px;height:64px;border-radius:16px;display:grid;place-items:center}
+.planche.c .icone-app{background:#fff;box-shadow:0 2px 8px rgba(22,21,28,.12)}
+.planche.s .icone-app{background:#26252E}
+.icone-app svg{width:46px;height:46px}
+ul{margin:0;padding-left:20px;color:var(--doux)}
+@media (max-width:520px){.planches{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+  <div class="intro">
+    <h1>Pistes de logo</h1>
+    <p>Trois logos originaux pour Espace cours, dans l’identité « Carnet vif ». Chaque piste est montrée en clair et en sombre, en grand, en icône d’écran d’accueil, avec le nom, et aux tailles réelles d’un onglet de navigateur (16 et 32 px).</p>
+    <p><strong>Recommandation, piste A, le carnet à signet.</strong> Elle reste nette à 16 px, elle raconte le site (on reprend là où le signet est posé) et elle porte la couleur signal menthe à un seul endroit, comme dans l’interface.</p>
+  </div>
+  <div id="pistes"></div>
+</main>
+<script>
+(function(){
+"use strict";
+/* Chaque logo est dessiné sur une grille de 48 × 48. f = forme principale, l = détails, m = menthe signal. */
+var PISTES = [
+  {id:"A", nom:"Le carnet à signet", reco:true,
+   texte:"Un carnet aux coins arrondis, deux lignes d’écriture et un signet menthe en haut à droite. Le signet dit « vous vous étiez arrêté ici », ce que fait le bouton « Votre prochain pas ». Silhouette très simple, lisible même en favicon.",
+   dessin:function(f,l,m){ return '<rect x="8" y="4" width="32" height="40" rx="9" fill="'+f+'"/><path d="M26 4h9v19l-4.5-4-4.5 4z" fill="'+m+'"/><rect x="14" y="28" width="18" height="4" rx="2" fill="'+l+'"/><rect x="14" y="35" width="11" height="4" rx="2" fill="'+l+'"/>'; }},
+  {id:"B", nom:"Le e qui avance", reco:false,
+   texte:"Un e minuscule dont la barre se prolonge en flèche menthe vers la droite. Il lit « espace » et « en avant ». Plus typographique, plus proche d’une marque d’application, mais la flèche devient fine aux petites tailles.",
+   dessin:function(f,l,m){ return '<rect x="4" y="4" width="40" height="40" rx="13" fill="'+f+'"/><path d="M11 24h17.5M28.5 24A9.5 9.5 0 1 0 25.7 31" fill="none" stroke="'+l+'" stroke-width="4.5" stroke-linecap="round"/><path d="M30.5 24h5M32.5 19.5l4.5 4.5-4.5 4.5" fill="none" stroke="'+m+'" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>'; }},
+  {id:"C", nom:"Les marches", reco:false,
+   texte:"Un carré arrondi traversé par un chemin en escalier qui monte vers un point menthe. Il parle de progression pas à pas. Plus abstrait, il demande un peu d’explication et rappelle les icônes de graphique.",
+   dessin:function(f,l,m){ return '<rect x="4" y="4" width="40" height="40" rx="13" fill="'+f+'"/><path d="M11 35h8v-8h8v-8h6" fill="none" stroke="'+l+'" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="35" cy="14" r="5" fill="'+m+'"/>'; }}
+];
+var MENTHE = "#B4F5CB";
+function svg(p, sombre, taille, titre){
+  var f = sombre ? "#F4F2EC" : "#16151C", l = sombre ? "#121116" : "#F7F4EE";
+  return '<svg viewBox="0 0 48 48" width="'+taille+'" height="'+taille+'" role="img" aria-label="'+titre+'">'+p.dessin(f,l,MENTHE)+'</svg>';
+}
+function planche(p, sombre){
+  var mode = sombre ? "sombre" : "clair";
+  return '<div class="planche '+(sombre?"s":"c")+'"><span class="nom">Thème '+mode+'</span>'+
+    svg(p, sombre, 140, "Logo piste "+p.id+", grand, thème "+mode).replace('<svg','<svg class="grand"')+
+    '<div class="bloc">'+svg(p, sombre, 36, "Logo piste "+p.id)+'Espace cours</div>'+
+    '<div class="petits"><figure><span class="icone-app">'+svg(p, sombre, 46, "Icône d’écran d’accueil")+'</span><figcaption>Écran d’accueil</figcaption></figure>'+
+    '<figure>'+svg(p, sombre, 32, "Favicon 32 pixels")+'<figcaption>32 px</figcaption></figure>'+
+    '<figure>'+svg(p, sombre, 16, "Favicon 16 pixels")+'<figcaption>16 px</figcaption></figure></div></div>';
+}
+document.getElementById("pistes").innerHTML = PISTES.map(function(p){
+  return '<section class="piste'+(p.reco?" reco":"")+'" aria-labelledby="p'+p.id+'"><div class="piste-tete"><h2 id="p'+p.id+'">Piste '+p.id+', '+p.nom+'</h2>'+(p.reco?'<span class="badge">Recommandée</span>':'')+'</div><p>'+p.texte+'</p><div class="planches">'+planche(p,false)+planche(p,true)+'</div></section>';
+}).join('<div style="height:20px"></div>');
+})();
+</script>
+</body>
+</html>

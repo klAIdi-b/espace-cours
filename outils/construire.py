@@ -34,16 +34,62 @@ document.addEventListener("click", function(e){
 <style id="github-style">a[href^="ressources/"] svg.ic{display:none}</style>
 """
 
-BARRE_RETOUR = r"""<nav id="ec-retour" aria-label="Espace cours"><a href="../__CIBLE__">&larr; Espace cours</a></nav>
+# ===== Carnet vif, étape 5 (08.12.2026) : couche commune des ressources =====
+# Police, thème et barre « Espace cours » identiques partout, sans toucher la logique des pages
+# ni leurs clés d'enregistrement. Le thème choisi sur le portail (espace-cours-theme-v1) s'applique
+# aux ressources ; les anciens réglages (rev_theme, revisions-espacees:theme) sont repris puis tenus à jour.
+COUCHE_TETE = r"""<script id="ec-theme">
+(function(){try{
+  var L = localStorage, d = document.documentElement, K = "espace-cours-theme-v1", ANCIENNES = ["rev_theme", "revisions-espacees:theme"], t = null;
+  try { t = JSON.parse(L.getItem(K)); } catch(e){}
+  if (t !== "dark" && t !== "light"){
+    for (var i = 0; i < ANCIENNES.length && t === null; i++){ var a = L.getItem(ANCIENNES[i]); if (a === "dark" || a === "light") t = a; }
+    if (t) L.setItem(K, JSON.stringify(t));
+  }
+  function garder(v){ try { L.setItem(K, JSON.stringify(v)); ANCIENNES.forEach(function(c){ L.setItem(c, v); }); } catch(e){} }
+  if (t === "dark" || t === "light"){ d.setAttribute("data-theme", t); garder(t); }
+  /* Après le chargement seulement : un changement de thème vient alors de l'élève (bouton de la page ou de la barre) */
+  addEventListener("load", function(){
+    new MutationObserver(function(){ var v = d.getAttribute("data-theme"); if (v === "dark" || v === "light") garder(v); })
+      .observe(d, { attributes: true, attributeFilter: ["data-theme"] });
+  });
+}catch(e){}})();
+</script>
+<style id="ec-polices">
+@font-face{font-family:"Atkinson Hyperlegible Next";src:url("../polices/atkinson-hyperlegible-next-latin.woff2") format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Bricolage Grotesque";src:url("../polices/bricolage-grotesque-latin.woff2") format("woff2");font-weight:200 800;font-stretch:75% 100%;font-display:swap}
+body :is(button,input,select,textarea){font-family:inherit}
+</style>
+"""
+
+ICONES_QUIZ = """<style id="ec-icones">@font-face{font-family:"Material Symbols Rounded";font-style:normal;font-weight:500;font-display:block;src:url("../polices/material-symbols-rounded-quiz.woff2") format("woff2")}</style>
+"""
+
+LOGO = ('<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="8" y="4" width="32" height="40" rx="9" fill="var(--ec-encre)"/>'
+        '<path d="M26 4h9v19l-4.5-4-4.5 4z" fill="#B4F5CB"/><rect x="14" y="28" width="18" height="4" rx="2" fill="var(--ec-fond)"/>'
+        '<rect x="14" y="35" width="11" height="4" rx="2" fill="var(--ec-fond)"/></svg>')
+
+BARRE_RETOUR = r"""<nav id="ec-retour" aria-label="Espace cours"><a href="../__CIBLE__"><span class="ec-fleche" aria-hidden="true">&larr;</span>__LOGO__<span>Espace cours</span></a>__BOUTON_THEME__</nav>
 <style>
-#ec-retour{all:initial;display:block;box-sizing:border-box;background:#1F4E78;padding:6px 16px;padding-left:max(16px,env(safe-area-inset-left,0px));font:600 15px/1.3 "Source Sans 3","Segoe UI",Roboto,system-ui,sans-serif}
-#ec-retour a{all:initial;display:inline-flex;align-items:center;min-height:32px;color:#FFFFFF;font:inherit;cursor:pointer}
-#ec-retour a:hover{text-decoration:underline}
-#ec-retour a:focus-visible{outline:2px solid #FFFFFF;outline-offset:2px;border-radius:4px}
-@media (pointer:coarse){#ec-retour a{min-height:44px}}
+#ec-retour{all:initial;--ec-fond:#F7F4EE;--ec-encre:#16151C;--ec-trait:#E4DFD5;--ec-focus:#16151C;display:flex;align-items:center;justify-content:space-between;gap:12px;box-sizing:border-box;background:var(--ec-fond);color:var(--ec-encre);border-bottom:1px solid var(--ec-trait);padding:4px 12px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px));font:700 15px/1.3 "Atkinson Hyperlegible Next","Segoe UI",Roboto,system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #ec-retour{--ec-fond:#121116;--ec-encre:#F4F2EC;--ec-trait:#2E2D37;--ec-focus:#C8F23C}}
+:root[data-theme="dark"] #ec-retour{--ec-fond:#121116;--ec-encre:#F4F2EC;--ec-trait:#2E2D37;--ec-focus:#C8F23C}
+#ec-retour a,#ec-retour button{all:initial;box-sizing:border-box;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 6px;border-radius:999px;color:var(--ec-encre);font:inherit;cursor:pointer}
+#ec-retour svg{width:24px;height:24px;flex:none;display:block}
+#ec-retour .ec-fleche{font-size:18px;line-height:1}
+#ec-retour button{width:40px;justify-content:center;padding:0;box-shadow:inset 0 0 0 1.5px var(--ec-trait)}
+#ec-retour button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media (hover:hover){#ec-retour a:hover span:last-child{text-decoration:underline;text-underline-offset:3px}}
+#ec-retour a:focus-visible,#ec-retour button:focus-visible{outline:3px solid var(--ec-focus);outline-offset:2px}
+@media (pointer:coarse){#ec-retour a,#ec-retour button{min-height:44px}#ec-retour button{width:44px}}
 @media print{#ec-retour{display:none}}
 </style>
-<script>
+"""
+
+BOUTON_THEME = ('<button type="button" id="ec-theme-btn" aria-label="Changer de thème (clair ou sombre)" title="Thème clair ou sombre">'
+                '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 1 0 9 9A7 7 0 0 1 12 3z"/></svg></button>')
+
+SCRIPT_BARRE = r"""<script>
 /* Hors de claude.ai : l'enregistrement d'un fichier (capacité « downloads ») passe par un téléchargement ordinaire */
 if (!window.claude) window.claude = { use: function(nom){
   if (nom !== "downloads") return Promise.resolve(null);
@@ -70,6 +116,12 @@ if (!window.claude) window.claude = { use: function(nom){
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ajuster); else ajuster();
   addEventListener("load", ajuster); addEventListener("resize", ajuster);
+  var bt = document.getElementById("ec-theme-btn");
+  if (bt) bt.addEventListener("click", function(){
+    var d = document.documentElement, v = d.getAttribute("data-theme");
+    if (v !== "dark" && v !== "light") v = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    d.setAttribute("data-theme", v === "dark" ? "light" : "dark");
+  });
   a.addEventListener("click", function(e){
     try {
       var r = document.referrer;
@@ -79,6 +131,23 @@ if (!window.claude) window.claude = { use: function(nom){
 })();
 </script>
 """
+
+
+POLICE_SANS = re.compile(r"((?:font-family|--police|--font|--f|--f-texte)\s*:\s*)(?![^;}{]*monospace)(?=[^;}{]*sans-serif)")
+POLICE_COURTE = re.compile(r"((?<![-\w])font\s*:\s*[^;{}]*?\d(?:px|em|rem|%)(?:/[\d.]+(?:px|em|rem|%)?)?\s+)(?![^;}{]*monospace)(?=[^;}{]*sans-serif)")
+GOOGLE = re.compile(r"<link[^>]+fonts\.(?:googleapis|gstatic)\.com[^>]*>\n?", re.I)
+
+
+def couche_commune(t):
+    """Carnet vif (08.12.2026) : polices du site, thème partagé. Seuls les styles changent, jamais la logique."""
+    t = GOOGLE.sub("", t)  # plus de requête vers Google : les polices viennent de ../polices/
+    def styles(m):  # dans les blocs <style> seulement : la police sans empattement de la page devient Atkinson
+        s = POLICE_SANS.sub(lambda x: x.group(1) + '"Atkinson Hyperlegible Next",', m.group(0))
+        return POLICE_COURTE.sub(lambda x: x.group(1) + '"Atkinson Hyperlegible Next",', s)
+    t = re.sub(r"<style[^>]*>.*?</style>", styles, t, flags=re.S | re.I)
+    tete = COUCHE_TETE + (ICONES_QUIZ if "Material Symbols" in t else "")
+    m = re.search(r"<head[^>]*>", t, re.I)
+    return t[:m.end()] + "\n" + tete + t[m.end():] if m else tete + t
 
 
 def erreur(msg):
@@ -136,10 +205,16 @@ def version_github(gabarit, data, noms):
     (DOCS / "ressources").mkdir(parents=True)
     (DOCS / ".nojekyll").write_text("", encoding="utf8")
     (DOCS / "index.html").write_text(page, encoding="utf8")
+    # Carnet vif (08.12.2026) : polices servies depuis le site, plus aucune requête vers Google
+    if (SRC / "polices").is_dir(): shutil.copytree(SRC / "polices", DOCS / "polices")
     cours = ressources_par_cours(data)
     for nom in sorted(noms):
         t = (SRC / "ressources" / f"{nom}.html").read_text(encoding="utf8").replace("__BASE__", BASE)
-        barre = BARRE_RETOUR.replace("__CIBLE__", "#" + cours[nom] if nom in cours else "")
+        # Bouton thème dans la barre seulement si la page sait passer en sombre et n'a pas déjà son propre bouton
+        bouton = BOUTON_THEME if ('data-theme="dark"' in t or "data-theme=dark" in t) and not re.search(r"rev_theme|revisions-espacees:theme", t) else ""
+        t = couche_commune(t)
+        barre = (BARRE_RETOUR.replace("__CIBLE__", "#" + cours[nom] if nom in cours else "").replace("__LOGO__", LOGO)
+                 .replace("__BOUTON_THEME__", bouton) + SCRIPT_BARRE)
         m = re.search(r"<body[^>]*>", t, re.I)
         t = t[:m.end()] + "\n" + barre + t[m.end():] if m else barre + t
         (DOCS / "ressources" / f"{nom}.html").write_text(t, encoding="utf8")

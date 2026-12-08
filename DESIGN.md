@@ -1,0 +1,80 @@
+# DESIGN.md, charte « Carnet vif »
+
+Validée par Le K le 08.12.2026. Ce fichier fait foi pour la charte graphique du site Espace cours (portail et barre commune des ressources). Détails et raisons dans `rapports/maquettes/direction-artistique.md`.
+
+## Idée
+
+Un carnet de cours sur papier chaud, écrit à l'encre. Chaque filière a sa couleur. La menthe signale ce qui est fait, toujours cerclée d'encre. En sombre, le citron sert à agir.
+
+## Couleurs
+
+Toutes les couleurs passent par des variables CSS déclarées dans `src/portail.html` (couche « Carnet vif, étape 1 »). Ne pas coder une couleur en dur ailleurs.
+
+| Rôle | Variable | Clair | Sombre |
+|---|---|---|---|
+| Fond de page | `--fond` | #F7F4EE | #121116 |
+| Surface (cartes, listes) | `--surface` | #FFFFFF | #1C1B22 |
+| Surface 2 (puces, pistes) | `--surface-2` | #EFEBE3 | #26252E |
+| Texte | `--encre` | #16151C | #F4F2EC |
+| Texte secondaire | `--doux` | #5C5A66 | #A8A6B2 |
+| Filet | `--trait` | #E4DFD5 | #2E2D37 |
+| Contour des champs | `--trait-champ` | #8A8794 | #6E6C78 |
+| Action principale | `--action` / `--sur-action` | #16151C sur #F7F4EE | #C8F23C (citron) sur #121116 |
+| Fait, réussi | `--signal` + `--contour-signal` | #B4F5CB cerclé #16151C | #B4F5CB |
+| Texte « fait », « nouveau » | `--signal-texte` | #1F6B45 | #B4F5CB |
+| Focus clavier | `--focus` | #16151C | #C8F23C |
+
+Couleurs de filière (vive pour les repères et les étiquettes de classe, pâle pour le fond des cartes). Le texte posé sur une couleur vive est toujours l'encre #16151C.
+
+| Filière | Vive | Pâle clair | Pâle sombre |
+|---|---|---|---|
+| Préqualifiant | `--f-pre` #FF9466 | `--p-pre` #FFE7DB | #33261F |
+| AFP | `--f-afp` #A99BFF | `--p-afp` #EDEAFF | #2A2640 |
+| CFC | `--f-cfc` #3FD0B0 | `--p-cfc` #DDF7F0 | #1D332E |
+| Maturité | `--f-mat` #FFC94A | `--p-mat` #FFF2CC | #352E1A |
+| Ressources communes | `--f-res` #6CC4FF | `--p-res` #E1F2FF | #1D2C3A |
+
+Règles
+- La menthe signal (teinte 141°, très claire) ne se confond pas avec le vert CFC (167°, plus soutenu) parce qu'elle porte toujours un contour d'encre de 2 px et, sur les coches, un trait de validation.
+- Les liens dans le texte sont soulignés, puisqu'ils ont la couleur de l'encre.
+- Une seule couleur d'action par écran.
+
+## Typographie
+
+Polices servies par le dépôt (`src/polices/`, copiées dans `docs/polices/` à la construction). Aucune requête vers Google.
+
+- Titres : Bricolage Grotesque, 800, interlettrage −0,02 em (`--f-titre`).
+- Texte : Atkinson Hyperlegible Next, 400 et 700, corps 17 px (`--f-texte`).
+- Code : police à chasse fixe du système (`--f-code`).
+
+Licences SIL Open Font License, fichiers `OFL-*.txt` à côté des polices. L'icône du quiz CG1 à CG3 utilise un extrait de Material Symbols Rounded (11 pictogrammes, licence Apache 2.0).
+
+## Formes et mouvement
+
+- Rayons : 12 px pour les commandes (`--r-manip`), 20 px pour les cartes (`--r-bloc`), 28 px pour les grands blocs et fenêtres (`--r-feuille`), pilule pour les boutons et onglets.
+- Cibles tactiles d'au moins 44 px.
+- Durées 120, 220 et 360 ms (`--d-rapide`, `--d-moyen`, `--d-lent`). Ressort (`--ressort`) réservé au petit rebond d'une coche qu'on vient de cocher.
+- `prefers-reduced-motion` coupe rebond, pressions et transitions.
+
+## Logo
+
+Piste A, le carnet à signet. Carnet d'encre arrondi, signet menthe, deux lignes de texte couleur papier. En sombre, le carnet devient clair et les lignes sombres. Fonction `logoCarnet()` dans le portail, icône d'onglet en SVG dans l'en-tête, même dessin dans la barre des ressources.
+
+## Composants
+
+- En-tête : papier translucide, logo, onglets de filière en pilules (l'onglet actif est plein, couleur d'action).
+- Téléphone (≤ 620 px) : barre d'onglets en bas, flottante (Accueil, Ma classe, Jouer ou Au bureau, Chercher). En haut, les filières tiennent sur une ligne qu'on fait glisser.
+- Accueil : « prochain pas » de la classe sur une grande carte menthe cerclée d'encre.
+- Cartes de cours : fond pâle de la filière, étiquette de classe en pilule vive.
+- Coche « fait » : rond cerclé, menthe et trait d'encre une fois fait.
+
+## Ressources
+
+Les pages de `src/ressources/` gardent leur propre design. `outils/construire.py` leur ajoute une couche commune, sans toucher leur logique ni leurs clés d'enregistrement :
+- la barre « ← Espace cours » aux couleurs du carnet, avec un bouton de thème quand la page sait passer en sombre et n'a pas déjà le sien ;
+- les polices du site à la place des polices sans empattement de la page ;
+- le thème choisi sur le portail (`espace-cours-theme-v1`), repris des anciens réglages `rev_theme` et `revisions-espacees:theme` s'il n'existe pas encore, puis tenu à jour dans les trois clés.
+
+## Ce qu'on s'interdit
+
+Traceurs, polices ou scripts chargés d'un autre site, couleurs vives en grand aplat derrière du texte long, animations qui récompensent artificiellement, tiret cadratin.

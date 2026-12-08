@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Espace cours, maquette Carnet vif</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='8' y='4' width='32' height='40' rx='9' fill='%2316151C'/%3E%3Cpath d='M26 4h9v19l-4.5-4-4.5 4z' fill='%23B4F5CB'/%3E%3Crect x='14' y='28' width='18' height='4' rx='2' fill='%23F7F4EE'/%3E%3Crect x='14' y='35' width='11' height='4' rx='2' fill='%23F7F4EE'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#F7F4EE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121116" media="(prefers-color-scheme: dark)">
+<!-- Maquette seulement. Polices chargées depuis Google Fonts pour garder un seul fichier. Dans le site, elles seront servies depuis le dépôt. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap">
+<style>
+:root{
+  --fond:#F7F4EE;--surface:#FFFFFF;--surface-2:#EFEBE3;--encre:#16151C;--doux:#5C5A66;--trait:#E4DFD5;--trait-fort:#8A8794;
+  --signal:#B4F5CB;--sur-signal:#16151C;--signal-texte:#1F6B45;--contour-signal:#16151C;--action:#16151C;--sur-action:#F7F4EE;--focus:#16151C;--danger:#B3261E;
+  --f-pre:#FF9466;--f-afp:#A99BFF;--f-cfc:#3FD0B0;--f-mat:#FFC94A;--f-res:#6CC4FF;
+  --t-pre:#FFE7DB;--t-afp:#EDEAFF;--t-cfc:#DDF7F0;--t-mat:#FFF2CC;--t-res:#E1F2FF;
+  --sur-vif:#16151C;
+  --ombre-flottante:0 10px 30px rgba(22,21,28,.14),0 1px 0 rgba(22,21,28,.06);
+  --f-titre:"Bricolage Grotesque",ui-rounded,"Segoe UI",system-ui,sans-serif;
+  --f-texte:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,"Segoe UI",Roboto,sans-serif;
+  --r-s:12px;--r-m:20px;--r-l:28px;
+  --d-rapide:120ms;--d-moyen:220ms;--d-lent:360ms;
+  --sortie:cubic-bezier(.2,.8,.2,1);--ressort:cubic-bezier(.34,1.56,.64,1);
+  --barre:64px;
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --fond:#121116;--surface:#1C1B22;--surface-2:#26252E;--encre:#F4F2EC;--doux:#A8A6B2;--trait:#2E2D37;--trait-fort:#6E6C78;
+  --signal-texte:#B4F5CB;--action:#C8F23C;--sur-action:#121116;--focus:#C8F23C;--danger:#F2A099;
+  --t-pre:#33261F;--t-afp:#2A2640;--t-cfc:#1D332E;--t-mat:#352E1A;--t-res:#1D2C3A;
+  --ombre-flottante:0 10px 30px rgba(0,0,0,.5);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fond);color:var(--encre);font-family:var(--f-texte);font-size:17px;line-height:1.5;min-height:100dvh}
+h1,h2,h3{font-family:var(--f-titre);font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:0;text-wrap:balance}
+p{margin:0}
+button,input{font:inherit;color:inherit}
+svg[aria-hidden]{width:1.25em;height:1.25em;flex:none}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+.visuellement-cache{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.saut{position:absolute;left:12px;top:-60px;background:var(--action);color:var(--sur-action);padding:10px 16px;border-radius:999px;z-index:50;text-decoration:none;font-weight:700}
+.saut:focus{top:12px}
+
+/* En-tête */
+.entete{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 10px) 16px 10px;background:color-mix(in srgb,var(--fond) 88%,transparent);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px)}
+.marque{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto;min-height:44px}
+.marque .logo{width:38px;height:38px}
+.marque strong{font-family:var(--f-titre);font-size:19px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+@media (max-width:359px){.marque strong{display:none}}
+.puce-maquette{font-size:12px;font-weight:700;border:1.5px solid var(--trait-fort);border-radius:999px;padding:1px 8px;color:var(--doux)}
+.bouton-classe{white-space:nowrap;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px 0 10px;border-radius:999px;border:0;background:var(--surface);font-weight:700;font-size:15px;box-shadow:inset 0 0 0 1.5px var(--trait)}
+.bouton-classe .pastille{width:14px;height:14px;border-radius:50%;background:var(--vif,var(--trait-fort))}
+.icone-bouton{width:44px;height:44px;border-radius:50%;border:0;background:var(--surface);display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px var(--trait)}
+.icone-bouton svg,.onglet svg{width:22px;height:22px}
+
+/* Zone principale */
+main{padding:4px 16px calc(var(--barre) + env(safe-area-inset-bottom) + 28px);max-width:680px;margin:0 auto}
+.ecran{display:grid;gap:28px;padding-top:8px}
+.salut{display:grid;gap:4px}
+.salut p{color:var(--doux)}
+.salut h1{font-size:clamp(32px,8vw,40px)}
+.section{display:grid;gap:12px}
+.section-tete{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.section-tete h2{font-size:22px}
+.lien-discret{font-weight:700;font-size:15px;text-decoration:underline;text-underline-offset:3px;background:none;border:0;padding:10px 0;min-height:44px}
+
+/* Prochain pas */
+.prochain{background:var(--signal);color:var(--sur-signal);box-shadow:inset 0 0 0 2px var(--contour-signal);border-radius:var(--r-l);padding:20px;display:grid;gap:14px;position:relative;overflow:hidden}
+.prochain::before{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;border:22px solid rgba(22,21,28,.07)}
+.prochain .sur{font-weight:700;font-size:14px;letter-spacing:.04em;text-transform:uppercase}
+.prochain h2{font-size:clamp(24px,6.4vw,30px);max-width:18ch}
+.prochain .meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:15px}
+.prochain .meta span{display:inline-flex;align-items:center;gap:6px}
+.prochain .meta svg{width:18px;height:18px}
+.bouton{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 24px;border-radius:999px;border:0;font-weight:700;font-size:17px;text-decoration:none;transition:transform var(--d-rapide) var(--sortie),background var(--d-rapide)}
+.bouton svg{width:20px;height:20px}
+.bouton:active{transform:scale(.97)}
+.bouton-principal{background:var(--action);color:var(--sur-action)}
+.prochain .bouton-principal{background:#16151C;color:#F7F4EE;justify-self:start}
+.bouton-second{background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--trait-fort)}
+
+/* Semaine */
+.semaine{background:var(--surface);border-radius:var(--r-m);padding:16px;display:grid;gap:12px}
+.semaine ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}
+.semaine li{display:grid;gap:6px;justify-items:center;font-size:13px;color:var(--doux);font-weight:700}
+.semaine .point{width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--trait);display:grid;place-items:center}
+.semaine .fait .point{background:var(--signal);box-shadow:inset 0 0 0 2px var(--contour-signal);color:#16151C}
+.semaine .auj{color:var(--encre)}
+.semaine .auj .point{box-shadow:inset 0 0 0 2px var(--encre)}
+.semaine .point svg{width:16px;height:16px}
+
+/* Cartes de cours */
+.defile{display:grid;grid-auto-flow:column;grid-auto-columns:min(78%,280px);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:2px 16px 8px;scrollbar-width:none}
+.defile::-webkit-scrollbar{display:none}
+.grille{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.carte-cours{scroll-snap-align:start;display:grid;grid-template-rows:auto 1fr auto;gap:14px;text-align:left;border:0;border-radius:var(--r-m);padding:16px;background:var(--teinte);color:var(--encre);min-height:170px;transition:transform var(--d-rapide) var(--sortie);text-decoration:none}
+.carte-cours:active{transform:scale(.98)}
+.carte-cours .haut{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.etiquette-classe{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;background:var(--vif);color:var(--sur-vif);border-radius:999px;padding:3px 10px}
+.carte-cours h3{font-size:19px;line-height:1.15}
+.carte-cours .bas{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--doux)}
+.anneau{width:44px;height:44px;flex:none}
+.anneau circle{fill:none;stroke-width:5}
+.anneau .fond-anneau{stroke:color-mix(in srgb,var(--encre) 12%,transparent)}
+.anneau .plein{stroke:var(--encre);stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dashoffset var(--d-lent) var(--sortie)}
+.anneau text{font-family:var(--f-texte);font-size:12px;font-weight:700;fill:var(--encre)}
+
+/* Listes de ressources */
+.liste{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ligne{display:flex;align-items:center;gap:12px;background:var(--surface);border-radius:16px;padding:10px 10px 10px 12px;min-height:64px}
+.ligne .type{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--teinte,var(--surface-2));flex:none}
+.ligne .type svg{width:22px;height:22px}
+.ligne .corps{flex:1;min-width:0;display:grid;gap:2px}
+.ligne .titre{font-weight:700;text-decoration:none;line-height:1.3}
+.ligne .titre::after{content:"";position:absolute;inset:0}
+.ligne{position:relative}
+.ligne .detail{font-size:14px;color:var(--doux);display:flex;flex-wrap:wrap;gap:2px 10px}
+.nouveau{color:var(--signal-texte);font-weight:700}
+.coche{position:relative;z-index:1;width:44px;height:44px;border-radius:50%;border:0;background:none;display:grid;place-items:center;flex:none}
+.coche span{width:28px;height:28px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--trait-fort);display:grid;place-items:center;transition:background var(--d-moyen),box-shadow var(--d-moyen),transform var(--d-lent) var(--ressort)}
+.coche svg{width:16px;height:16px;opacity:0;transform:scale(.4);transition:opacity var(--d-rapide),transform var(--d-moyen) var(--ressort);color:#16151C}
+.coche[aria-pressed="true"] span{background:var(--signal);box-shadow:inset 0 0 0 2px var(--contour-signal);transform:scale(1.08)}
+.coche[aria-pressed="true"] svg{opacity:1;transform:scale(1)}
+.coche.pop span{animation:pop var(--d-lent) var(--ressort)}
+@keyframes pop{0%{transform:scale(.7)}60%{transform:scale(1.25)}100%{transform:scale(1.08)}}
+
+/* Page de cours */
+.bandeau{background:var(--teinte);border-radius:var(--r-l);padding:18px 18px 20px;display:grid;gap:14px;margin-top:4px}
+.retour{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:700;font-size:15px;background:none;border:0;padding:0;justify-self:start;text-decoration:none}
+.retour svg{width:20px;height:20px}
+.bandeau h1{font-size:clamp(30px,8vw,40px)}
+.bandeau .description{color:var(--doux)}
+.bandeau .rangee{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.bandeau .anneau{width:56px;height:56px}
+.chapitres{display:grid;gap:12px}
+details.chapitre{background:var(--surface);border-radius:var(--r-m);overflow:hidden}
+details.chapitre summary{list-style:none;display:flex;align-items:center;gap:12px;padding:16px;min-height:64px;cursor:pointer}
+details.chapitre summary::-webkit-details-marker{display:none}
+details.chapitre summary h2{font-size:18px;flex:1;line-height:1.2}
+details.chapitre summary .compte{font-size:14px;color:var(--doux);white-space:nowrap}
+details.chapitre summary .fleche{width:20px;height:20px;transition:transform var(--d-moyen) var(--sortie);flex:none}
+details.chapitre[open] summary .fleche{transform:rotate(180deg)}
+details.chapitre .contenu{padding:0 10px 12px;display:grid;gap:8px}
+details.chapitre .ligne{background:var(--fond)}
+.objectif{font-size:15px;color:var(--doux);padding:0 6px 4px}
+.bravo{position:relative;display:flex;align-items:center;gap:10px;background:var(--signal);color:#16151C;box-shadow:inset 0 0 0 2px var(--contour-signal);border-radius:14px;padding:10px 14px;font-weight:700;overflow:visible}
+.bravo svg{width:22px;height:22px}
+.gerbe{position:absolute;left:28px;top:50%;width:0;height:0}
+.gerbe i{position:absolute;width:7px;height:7px;border-radius:50%;background:var(--c);animation:gerbe 700ms var(--sortie) forwards}
+@keyframes gerbe{from{transform:translate(0,0) scale(1);opacity:1}to{transform:translate(var(--x),var(--y)) scale(.4);opacity:0}}
+
+/* Filtres et groupes */
+.filtres{display:flex;gap:8px;overflow-x:auto;margin:0 -16px;padding:2px 16px 6px;scrollbar-width:none}
+.filtres::-webkit-scrollbar{display:none}
+.filtre{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--trait);font-weight:700;font-size:15px;display:inline-flex;align-items:center;gap:8px}
+.filtre[aria-pressed="true"]{background:var(--action);color:var(--sur-action);box-shadow:none}
+.filtre .pastille{width:12px;height:12px;border-radius:50%;background:var(--vif)}
+.groupe{display:grid;gap:12px}
+.groupe-tete{display:flex;align-items:center;gap:10px}
+.groupe-tete .pastille{width:16px;height:16px;border-radius:5px;background:var(--vif)}
+.groupe-tete h2{font-size:22px}
+.groupe-tete p{color:var(--doux);font-size:15px}
+
+/* Tuiles */
+.tuiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tuile{text-decoration:none;color:inherit;display:grid;gap:10px;align-content:space-between;text-align:left;border:0;border-radius:var(--r-m);padding:16px;min-height:132px;background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--trait);transition:transform var(--d-rapide) var(--sortie)}
+.tuile:active{transform:scale(.97)}
+.tuile .ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--teinte)}
+.tuile .ic svg{width:24px;height:24px}
+.tuile strong{font-family:var(--f-titre);font-size:19px;letter-spacing:-.01em}
+.tuile span{font-size:14px;color:var(--doux)}
+.vedette{background:var(--encre);color:var(--fond);border-radius:var(--r-l);padding:20px;display:grid;gap:10px}
+.vedette .sur{font-size:14px;font-weight:700;color:var(--signal)}
+:root[data-theme="dark"] .vedette{background:var(--surface-2);color:var(--encre)}
+.vedette h2{font-size:26px}
+.vedette p{opacity:.85;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.vedette .bouton{background:var(--signal);color:#16151C;justify-self:start}
+
+/* Recherche */
+.champ{display:flex;align-items:center;gap:10px;background:var(--surface);border-radius:999px;padding:0 8px 0 16px;box-shadow:inset 0 0 0 1.5px var(--trait-fort);min-height:54px}
+.champ:focus-within{box-shadow:inset 0 0 0 2.5px var(--encre)}
+.champ svg{width:22px;height:22px;flex:none;color:var(--doux)}
+.champ input{flex:1;min-width:0;border:0;background:none;font-size:18px;padding:12px 0;outline:none}
+.suggestions{display:flex;flex-wrap:wrap;gap:8px}
+.vide{background:var(--surface);border-radius:var(--r-m);padding:20px;display:grid;gap:6px}
+.vide p:last-child{color:var(--doux)}
+mark{background:color-mix(in srgb,var(--signal) 70%,transparent);color:inherit;border-radius:3px;padding:0 1px}
+
+/* Barre d'onglets */
+.onglets{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 10px);z-index:30;display:grid;grid-template-columns:repeat(4,1fr);width:min(calc(100% - 20px),460px);height:var(--barre);background:var(--surface);border-radius:999px;box-shadow:var(--ombre-flottante),inset 0 0 0 1px var(--trait);padding:6px}
+.onglet{display:grid;justify-items:center;align-content:center;gap:2px;border-radius:999px;text-decoration:none;font-size:12.5px;font-weight:700;color:var(--doux);position:relative;transition:color var(--d-rapide)}
+.onglet[aria-current="page"]{color:var(--sur-action);background:var(--action)}
+.onglet:active{transform:scale(.95)}
+
+/* Feuilles */
+dialog.feuille{border:0;padding:0;margin:auto auto 0;width:100%;max-width:560px;max-height:88dvh;border-radius:var(--r-l) var(--r-l) 0 0;background:var(--surface);color:var(--encre);box-shadow:var(--ombre-flottante)}
+dialog.feuille::backdrop{background:rgba(10,10,14,.45)}
+dialog.feuille[open]{animation:monte var(--d-moyen) var(--sortie)}
+@keyframes monte{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+.feuille-corps{padding:10px 18px calc(env(safe-area-inset-bottom) + 22px);display:grid;gap:16px}
+.poignee{width:44px;height:5px;border-radius:99px;background:var(--trait);margin:6px auto 0}
+.feuille-tete{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.feuille-tete h2{font-size:24px}
+.choix{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.choix button{width:100%;display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 14px;border-radius:16px;border:0;background:var(--fond);text-align:left;font-weight:700}
+.choix button .pastille{width:18px;height:18px;border-radius:50%;background:var(--vif);flex:none}
+.choix button small{display:block;font-weight:400;color:var(--doux);font-size:14px}
+.choix button[aria-pressed="true"]{box-shadow:inset 0 0 0 2.5px var(--encre)}
+.choix button .ok{margin-left:auto;width:22px;height:22px;opacity:0}
+.choix button[aria-pressed="true"] .ok{opacity:1}
+.segment{display:grid;grid-template-columns:repeat(3,1fr);background:var(--fond);border-radius:999px;padding:4px;gap:4px}
+.segment button{min-height:44px;border-radius:999px;border:0;background:none;font-weight:700}
+.segment button[aria-pressed="true"]{background:var(--action);color:var(--sur-action)}
+.note{font-size:14px;color:var(--doux)}
+
+.toast{position:fixed;left:50%;bottom:calc(var(--barre) + env(safe-area-inset-bottom) + 24px);transform:translate(-50%,20px);opacity:0;background:var(--encre);color:var(--fond);padding:12px 18px;border-radius:999px;font-weight:700;font-size:15px;z-index:60;pointer-events:none;transition:opacity var(--d-moyen),transform var(--d-moyen) var(--sortie);max-width:calc(100% - 32px);text-align:center}
+.toast.visible{opacity:1;transform:translate(-50%,0)}
+
+/* Grand écran : rail à gauche */
+@media (min-width:960px){
+  body{padding-left:104px}
+  .onglets{left:16px;top:50%;bottom:auto;transform:translateY(-50%);width:76px;height:auto;grid-template-columns:1fr;grid-auto-rows:72px;border-radius:38px}
+  main{max-width:1040px;padding-bottom:48px}
+  .accueil-colonnes{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:start}
+  .defile{grid-auto-flow:row;grid-template-columns:repeat(2,1fr);overflow:visible;margin:0;padding:0}
+  .entete{padding-left:24px;padding-right:24px}
+  .toast{bottom:32px}
+  dialog.feuille{margin:auto;border-radius:var(--r-l)}
+  .poignee{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .gerbe{display:none}
+}
+::view-transition-old(root),::view-transition-new(root){animation-duration:200ms}
+</style>
+</head>
+<body>
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <a class="marque" href="#accueil" aria-label="Espace cours, accueil">
+    <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="4" width="32" height="40" rx="9" fill="var(--encre)"/><path d="M26 4h9v19l-4.5-4-4.5 4z" fill="var(--signal)"/><rect x="14" y="28" width="18" height="4" rx="2" fill="var(--fond)"/><rect x="14" y="35" width="11" height="4" rx="2" fill="var(--fond)"/></svg>
+    <strong>Espace cours</strong>
+  </a>
+  <button class="bouton-classe" id="btn-classe" type="button" aria-haspopup="dialog"><span class="pastille" aria-hidden="true"></span><span id="nom-classe">Votre classe</span></button>
+  <button class="icone-bouton" id="btn-reglages" type="button" aria-label="Réglages" aria-haspopup="dialog"></button>
+</header>
+
+<main id="contenu" tabindex="-1"></main>
+
+<nav class="onglets" aria-label="Navigation principale">
+  <a class="onglet" href="#accueil" data-onglet="accueil"></a>
+  <a class="onglet" href="#cours" data-onglet="cours"></a>
+  <a class="onglet" href="#jouer" data-onglet="jouer"></a>
+  <a class="onglet" href="#chercher" data-onglet="chercher"></a>
+</nav>
+
+<dialog class="feuille" id="feuille-classe" aria-labelledby="titre-classe">
+  <div class="poignee" aria-hidden="true"></div>
+  <div class="feuille-corps">
+    <div class="feuille-tete"><h2 id="titre-classe">Votre classe</h2><button class="icone-bouton" type="button" data-fermer aria-label="Fermer"></button></div>
+    <p class="note">Le site retient votre choix sur cet appareil seulement.</p>
+    <ul class="choix" id="liste-classes"></ul>
+  </div>
+</dialog>
+
+<dialog class="feuille" id="feuille-reglages" aria-labelledby="titre-reglages">
+  <div class="poignee" aria-hidden="true"></div>
+  <div class="feuille-corps">
+    <div class="feuille-tete"><h2 id="titre-reglages">Réglages</h2><button class="icone-bouton" type="button" data-fermer aria-label="Fermer"></button></div>
+    <div role="group" aria-labelledby="lib-theme" style="display:grid;gap:8px">
+      <strong id="lib-theme">Apparence</strong>
+      <div class="segment" id="segment-theme">
+        <button type="button" data-theme-choix="auto">Auto</button>
+        <button type="button" data-theme-choix="light">Clair</button>
+        <button type="button" data-theme-choix="dark">Sombre</button>
+      </div>
+    </div>
+    <button class="bouton bouton-second" type="button" id="btn-reinit">Effacer la progression de la maquette</button>
+    <p class="note">Maquette de la direction « Carnet vif ». Cours, chapitres et ressources viennent du site réel. La progression et la semaine sont fictives et restent sur cet appareil.</p>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script id="donnees" type="application/json">{"filieres":[{"id":"prequalifiant","nom":"Préqualifiant","detail":"Orientation commerce","enAttendant":[],"cours":[{"id":"prequalifiant-cg1-cg2","titre":"Les besoins et l'entreprise (CG1 et CG2)","classe":"Préqualifiant (DC)","description":"Besoins, biens et services, rareté et prix, l'entreprise et son activité.","jeux":false,"bureau":false,"chapitres":[{"id":"c1","titre":"Biens, rareté et prix (CG1 CS2)","objectif":"À la fin, vous saurez : distinguer un bien d'un service ; dire à quoi sert un bien ou un service.","res":[{"t":"Biens, rareté et prix","type":"cours","date":"01.10.2026","duree":null}]},{"id":"c2","titre":"Besoins et entreprise","objectif":"À la fin, vous saurez : classer un besoin dans la pyramide de Maslow ; dire ce qu'une entreprise produit, vend ou propose.","res":[{"t":"Entraînement Besoins et entreprise","type":"entrainement","date":"27.09.2026","duree":null},{"t":"Ticket de sortie Besoins et entreprise","type":"ticket","date":"27.09.2026","duree":null}]}]},{"id":"prequalifiant-cg3","titre":"L'environnement proche (CG3)","classe":"Préqualifiant (DC)","description":"Le micro-environnement de l'entreprise, ses acteurs et leur influence.","jeux":false,"bureau":false,"chapitres":[{"id":"c1","titre":"L'environnement proche de l'entreprise","objectif":"À la fin, vous saurez : distinguer les parties prenantes internes et externes d'une entreprise ; expliquer le rôle de chacune.","res":[{"t":"Entraînement Environnement proche","type":"entrainement","date":"28.09.2026","duree":null},{"t":"Ticket de sortie Environnement proche","type":"ticket","date":"28.09.2026","duree":null}]}]},{"id":"prequalifiant-cg4","titre":"La réponse marketing (CG4)","classe":"Préqualifiant (DC)","description":"Offre, cible et concurrent, les quatre P et les critères éthiques.","jeux":false,"bureau":false,"chapitres":[{"id":"c1","titre":"Tout le chapitre CG4","objectif":"À la fin, vous saurez : repérer l'offre, la cible et les concurrents d'une entreprise ; décrire les 4P d'un produit ; dire si une entreprise agit de façon responsable.","res":[{"t":"Atelier Marketing CG4","type":"cours","date":"04.11.2026","duree":null}]}]},{"id":"prequalifiant-cg5","titre":"Les flux financiers (CG5)","classe":"Préqualifiant (DC)","description":"Suivre l'argent d'une activité, recettes, dépenses, chiffre d'affaires et relevé des opérations.","jeux":false,"bureau":false,"chapitres":[{"id":"c1","titre":"Distinguer les flux financiers de base (CS1)","objectif":"À la fin, vous saurez : différencier une recette, une dépense et le chiffre d'affaires.","res":[{"t":"Atelier Flux CG5","type":"cours","date":"13.11.2026","duree":null}]}]},{"id":"prequalifiant-au-bureau","titre":"Au bureau","classe":"Préqualifiant (DC)","description":"Des situations réelles d'un bureau de PME. Choisissez vos réactions, comparez avec un professionnel, puis rédigez un court message.","jeux":false,"bureau":true,"chapitres":[{"id":"b-pre","titre":"Préqualifiant","objectif":null,"res":[{"t":"Premier jour à l'accueil","type":"entrainement","date":"21.11.2026","duree":"15 min"},{"t":"Le téléphone sonne","type":"entrainement","date":"21.11.2026","duree":"15 min"}]}]},{"id":"prequalifiant-revisions","titre":"Révisions et évaluations","classe":"Préqualifiant (DC)","description":"Quiz de révision, préparation et remédiation des évaluations.","jeux":false,"bureau":false,"chapitres":[{"id":"c1","titre":"Quiz CG1 à CG3","objectif":null,"res":[{"t":"Quiz CG1 à CG3","type":"quiz","date":"29.09.2026","duree":null}]},{"id":"c2","titre":"Évaluation 2, secteurs, fonctions, parties prenantes et clientèle","objectif":"À la fin, vous saurez : classer une entreprise dans un secteur (primaire, secondaire, tertiaire) ; nommer les fonctions d'une entreprise ; distinguer les parties prenantes ; dire quelle clientèle une entreprise vise.","res":[{"t":"Révisions Évaluation 2","type":"revision","date":"12.10.2026","duree":null},{"t":"Remédiation Évaluation 2","type":"remediation","date":"22.10.2026","duree":null}]}]},{"id":"prequalifiant-mini-jeux","titre":"Mini-jeux Préqualifiant","classe":"Préqualifiant (DC)","description":"Les mini-jeux de Dynamiques commerciales, un par chapitre.","jeux":true,"bureau":false,"chapitres":[{"id":"c1","titre":"Dynamiques commerciales","objectif":null,"res":[{"t":"Le tri des entreprises","type":"entrainement","date":"22.11.2026","duree":null},{"t":"Autour de l'entreprise","type":"entrainement","date":"22.11.2026","duree":null},{"t":"Les 4P et l'éthique","type":"entrainement","date":"22.11.2026","duree":null},{"t":"Ça entre ou ça sort ?","type":"entrainement","date":"22.11.2026","duree":null}]}]}]},{"id":"afp","nom":"AFP","detail":"Employé·e de commerce AFP","enAttendant":[],"cours":[{"id":"afp-a1","titre":"Gestion du développement professionnel et personnel (A1)","classe":"1re AFP","description":"Démocratie et médias, gérer les changements.","jeux":false,"bureau":false,"chapitres":[{"id":"c1","titre":"Démocratie et médias","objectif":"À la fin, vous saurez : expliquer les trois niveaux de l'État suisse (Confédération, cantons, communes) ; dire à quoi sert la séparation des pouvoirs ; citer vos droits et vos devoirs de citoyen.","res":[{"t":"Révisions Démocratie et médias","type":"revision","date":"27.09.2026","duree":null}]},{"id":"c2","titre":"Gérer les changements","objectif":"À la fin, vous saurez : expliquer pourquoi une entreprise change et ce que cela produit ; dire ce qui change dans le travail de bureau ; parler de votre façon de vivre un changement.","res":[{"t":"Révisions Gérer les changements","type":"revision","date":"06.11.2026","duree":null}]}]},{"id":"afp-c2","titre":"Identifier les interfaces et les coordonner (C2)","classe":"1re AFP","description":"Coordonner son travail avec les autres services, à l'aide d'applications informatiques.","jeux":false,"bureau":false,"chapitres":[{"id":"c1","titre":"Les fonctions et l'organisation en entreprise","objectif":"À la fin, vous saurez : dire ce que chaque personne ou service attend dans une tâche de l'entreprise ; repérer quels services travaillent ensemble et dépendent les uns des autres.","res":[{"t":"Révisions Fonctions et organisation","type":"revision","date":"12.10.2026","duree":null}]}]},{"id":"afp-d1","titre":"Soutenir l'organisation d'évènements (D1)","classe":"1re AFP","description":"Planifier et organiser un évènement simple.","jeux":false,"bureau":false,"chapitres":[{"id":"c1","titre":"Planifier un petit évènement","objectif":"À la fin, vous saurez : planifier un petit évènement ; rassembler les informations nécessaires pour l'organiser ; choisir les outils adaptés pour le planifier.","res":[{"t":"Planifier un petit évènement","type":"cours","date":"23.10.2026","duree":null},{"t":"Atelier Évènements D1","type":"cours","date":"06.11.2026","duree":null}]}]},{"id":"afp2-a","titre":"Finances personnelles (A1)","classe":"2e AFP","description":"Les assurances, les trois piliers et les assurances de patrimoine et de choses.","jeux":false,"bureau":false,"chapitres":[{"id":"c1","titre":"Les assurances","objectif":"À la fin, vous saurez : expliquer à quoi servent les assurances obligatoires et facultatives ; dire ce que paient l'assurance-maladie et l'assurance-accidents.","res":[{"t":"Révision Assurances","type":"revision","date":"23.11.2026","duree":null}]}]},{"id":"afp-au-bureau","titre":"Au bureau","classe":"1re AFP","description":"Des situations réelles d'un bureau de PME. Choisissez vos réactions, comparez avec un professionnel, puis rédigez un court message.","jeux":false,"bureau":true,"chapitres":[{"id":"b-afp","titre":"AFP","objectif":null,"res":[{"t":"Le client mécontent","type":"entrainement","date":"21.11.2026","duree":"15 à 20 min"},{"t":"La facture en double","type":"entrainement","date":"21.11.2026","duree":"15 à 20 min"},{"t":"Commande urgente de matériel","type":"entrainement","date":"21.11.2026","duree":"15 à 20 min"}]}]},{"id":"afp-mini-jeux","titre":"Mini-jeux AFP","classe":"1re AFP","description":"Les mini-jeux de la classe, un par notion.","jeux":true,"bureau":false,"chapitres":[{"id":"c1","titre":"Organiser un évènement (D1)","objectif":null,"res":[{"t":"Le courriel surligneur","type":"entrainement","date":"22.11.2026","duree":null},{"t":"La check-list du jour J","type":"entrainement","date":"22.11.2026","duree":null},{"t":"Le calendrier à remonter","type":"entrainement","date":"22.11.2026","duree":null}]},{"id":"c2","titre":"L'entreprise et son organisation (C2)","objectif":null,"res":[{"t":"Le tri des entreprises","type":"entrainement","date":"22.11.2026","duree":null},{"t":"L'organigramme à remplir","type":"entrainement","date":"22.11.2026","duree":null},{"t":"Qui s'en occupe ?","type":"entrainement","date":"22.11.2026","duree":null}]}]}]},{"id":"cfc","nom":"CFC","detail":"Employé·e de commerce CFC, formation duale","enAttendant":[],"cours":[{"id":"cfc-dco-e12","titre":"Protection des données et droit d'auteur (DCO E1-E2)","classe":"2e CFC","description":"Technologies numériques, protection des données et droit d'auteur.","jeux":false,"bureau":false,"chapitres":[{"id":"c1","titre":"Chapitre 16, Protéger les données","objectif":"À la fin, vous saurez : appliquer les règles de sécurité et de protection des données ; appliquer des mesures de sécurité lors de vos recherches sur Internet.","res":[{"t":"Révision données et sécurité","type":"revision","date":"27.09.2026","duree":null},{"t":"Révisions espacées, chapitre 16","type":"revision","date":"21.11.2026","duree":null}]},{"id":"c2","titre":"Chapitre 17, Le droit d'auteur","objectif":"À la fin, vous saurez : appliquer les règles du droit d'auteur quand vous recherchez et utilisez des informations.","res":[{"t":"Révisions Droit d’auteur","type":"revision","date":"25.11.2026","duree":null},{"t":"Révisions espacées, chapitre 17","type":"revision","date":"21.11.2026","duree":null}]}]},{"id":"cfc-dco-e3","titre":"Excel (DCO E3)","classe":"2e CFC","description":"Excel, chapitres 12 à 15.","jeux":false,"bureau":false,"chapitres":[{"id":"c1","titre":"Excel, les fonctions","objectif":null,"res":[{"t":"Fonctions Excel E3","type":"entrainement","date":"29.09.2026","duree":null}]}]},{"id":"cfc-b4","titre":"Économie (B4)","classe":"3e CFC","description":"Mécanismes économiques, chapitres 16 à 21.","jeux":false,"bureau":false,"chapitres":[{"id":"c1","titre":"Chapitre 16, Décrire le contexte économique","objectif":"À la fin, vous saurez : décrire le contexte économique (besoins, facteurs de production, circuit économique).","res":[{"t":"Révisions, contexte économique","type":"revision","date":"17.11.2026","duree":null},{"t":"Révisions espacées, chapitre 16","type":"revision","date":"21.11.2026","duree":null}]},{"id":"c2","titre":"Chapitre 17, Comprendre les mécanismes du marché","objectif":"À la fin, vous saurez : décrire les principes de l'économie de marché ; expliquer comment l'offre et la demande forment les prix.","res":[{"t":"Révisions, mécanismes du marché","type":"revision","date":"17.11.2026","duree":null},{"t":"Révisions espacées, chapitre 17","type":"revision","date":"21.11.2026","duree":null}]},{"id":"c3","titre":"Chapitre 18, Marché du travail et politique sociale","objectif":"À la fin, vous saurez : décrire le marché du travail et la politique sociale (chômage, assurances sociales).","res":[{"t":"Révisions, travail et politique sociale","type":"revision","date":"17.11.2026","duree":null},{"t":"Révisions espacées, chapitre 18","type":"revision","date":"22.11.2026","duree":null}]},{"id":"c4","titre":"Chapitre 19, Décrire la croissance économique","objectif":"À la fin, vous saurez : décrire la croissance économique et ses limites ; repérer les questions d'écologie et de durabilité liées à la croissance.","res":[{"t":"Révisions, croissance économique","type":"revision","date":"17.11.2026","duree":null},{"t":"Révisions espacées, chapitre 19","type":"revision","date":"22.11.2026","duree":null}]},{"id":"c5","titre":"Chapitre 20, Évaluer l’impact de la conjoncture","objectif":"À la fin, vous saurez : décrire les phases de la conjoncture ; évaluer l'effet de la conjoncture sur une entreprise ; évaluer l'effet des mesures de l'État et de la Banque nationale suisse (BNS).","res":[{"t":"Révisions, conjoncture","type":"revision","date":"17.11.2026","duree":null},{"t":"Révisions espacées, chapitre 20","type":"revision","date":"22.11.2026","duree":null}]},{"id":"c6","titre":"Chapitre 21, Connaître les politiques économiques","objectif":"À la fin, vous saurez : décrire la politique économique, monétaire et financière ; évaluer l'effet de ces politiques sur une entreprise.","res":[{"t":"Révisions, politiques économiques","type":"revision","date":"17.11.2026","duree":null},{"t":"Révisions espacées, chapitre 21","type":"revision","date":"22.11.2026","duree":null}]},{"id":"c7","titre":"Révision générale","objectif":null,"res":[{"t":"Révision générale, défi chronométré","type":"revision","date":"17.11.2026","duree":null}]}]},{"id":"cfc-c6","titre":"Marketing (C6)","classe":"3e CFC","description":"Communication, stratégies marketing, marketing digital et campagnes numériques.","jeux":false,"bureau":false,"chapitres":[{"id":"c1","titre":"Chapitre 16, Communiquer à l’intérieur de l’entreprise","objectif":"À la fin, vous saurez : décrire comment une entreprise organise son information et sa communication ; présenter les caractéristiques des canaux de communication usuels.","res":[{"t":"Révisions, communiquer dans l’entreprise","type":"revision","date":"18.11.2026","duree":null}]},{"id":"c2","titre":"Chapitre 29, Consolider ses connaissances marketing","objectif":"À la fin, vous saurez : décrire les principales stratégies de marketing et les actions qui les mettent en œuvre.","res":[{"t":"Révisions, agence marketing","type":"revision","date":"18.11.2026","duree":null}]},{"id":"c3","titre":"Chapitre 30, Développer sa créativité en marketing digital","objectif":"À la fin, vous saurez : rechercher les nouveautés de la communication ; trouver des idées de communication numérique avec des techniques de créativité.","res":[{"t":"Révisions, défi créatif","type":"revision","date":"18.11.2026","duree":null}]},{"id":"c4","titre":"Chapitre 31, Concevoir un produit ou un service","objectif":"À la fin, vous saurez : proposer une idée de produit ou de service innovant et la tester.","res":[{"t":"Révisions, memory du concepteur","type":"revision","date":"18.11.2026","duree":null}]},{"id":"c5","titre":"Chapitre 32, Réaliser une campagne de communication numérique","objectif":"À la fin, vous saurez : planifier une campagne sur plusieurs canaux en tenant compte de leurs particularités ; choisir les formats adaptés à chaque canal.","res":[{"t":"Révisions, modérateur de feed","type":"revision","date":"18.11.2026","duree":null}]},{"id":"c6","titre":"Chapitre 33, Mesurer et analyser pour optimiser sa communication","objectif":"À la fin, vous saurez : analyser une communication destinée à un groupe cible et en déduire des améliorations.","res":[{"t":"Révisions, analyste de tableau de bord","type":"revision","date":"18.11.2026","duree":null}]}]},{"id":"cfc-au-bureau-2e","titre":"Au bureau","classe":"2e CFC","description":"Des situations réelles d'un bureau de PME. Choisissez vos réactions, comparez avec un professionnel, puis rédigez un court message.","jeux":false,"bureau":true,"chapitres":[{"id":"b-cfc1","titre":"CFC 1re année","objectif":null,"res":[{"t":"Un client réclame par e-mail","type":"entrainement","date":"21.11.2026","duree":"20 à 25 min"},{"t":"Les priorités du lundi matin","type":"entrainement","date":"21.11.2026","duree":"20 à 25 min"},{"t":"Organiser une séance d'équipe","type":"entrainement","date":"21.11.2026","duree":"20 à 25 min"}]},{"id":"b-cfc23","titre":"CFC 2e et 3e années","objectif":null,"res":[{"t":"Une information confidentielle","type":"entrainement","date":"21.11.2026","duree":"20 à 25 min"},{"t":"Tension avec un collègue","type":"entrainement","date":"21.11.2026","duree":"20 à 25 min"},{"t":"Relancer un bon client","type":"entrainement","date":"21.11.2026","duree":"20 à 25 min"},{"t":"Erreur de livraison","type":"entrainement","date":"21.11.2026","duree":"20 à 25 min"}]}]},{"id":"cfc-au-bureau-3e","titre":"Au bureau","classe":"3e CFC","description":"Des situations réelles d'un bureau de PME. Choisissez vos réactions, comparez avec un professionnel, puis rédigez un court message.","jeux":false,"bureau":true,"chapitres":[{"id":"b-cfc23","titre":"CFC 2e et 3e années","objectif":null,"res":[{"t":"Une information confidentielle","type":"entrainement","date":"21.11.2026","duree":"20 à 25 min"},{"t":"Tension avec un collègue","type":"entrainement","date":"21.11.2026","duree":"20 à 25 min"},{"t":"Relancer un bon client","type":"entrainement","date":"21.11.2026","duree":"20 à 25 min"},{"t":"Erreur de livraison","type":"entrainement","date":"21.11.2026","duree":"20 à 25 min"}]}]},{"id":"cfc-comptabilite","titre":"Comptabilité","classe":"1re CFC","description":"Comptabilité en partie double, révisions espacées dix minutes par jour.","jeux":false,"bureau":false,"chapitres":[{"id":"c1","titre":"Révisions espacées","objectif":"À la fin, vous saurez : présenter la structure d'un bilan.","res":[{"t":"Révisions espacées, le bilan","type":"revision","date":"21.11.2026","duree":null}]}]},{"id":"cfc-mini-jeux-2e","titre":"Mini-jeux CFC","classe":"2e CFC","description":"Les mini-jeux de la 2e CFC, DCO E1-E2 et E3.","jeux":true,"bureau":false,"chapitres":[{"id":"c1","titre":"Technologies numériques (DCO E1-E2)","objectif":null,"res":[{"t":"Ordinaire, sensible ou hors loi ?","type":"entrainement","date":"22.11.2026","duree":null},{"t":"Ai-je le droit ?","type":"entrainement","date":"22.11.2026","duree":null},{"t":"Le bon graphique","type":"entrainement","date":"22.11.2026","duree":null},{"t":"Le bon réseau","type":"entrainement","date":"22.11.2026","duree":null}]},{"id":"c2","titre":"Excel (DCO E3)","objectif":null,"res":[{"t":"Quelle fonction ?","type":"entrainement","date":"22.11.2026","duree":null},{"t":"Le bon graphique","type":"entrainement","date":"22.11.2026","duree":null}]}]}]},{"id":"maturite","nom":"Maturité professionnelle","detail":"Maturité professionnelle","enAttendant":["cfc-b4","ressources-economie","cfc-comptabilite"],"cours":[]},{"id":"ressources","nom":"Ressources communes","detail":"Supports utiles à toutes les classes","enAttendant":[],"cours":[{"id":"ressources-economie","titre":"Économie générale","classe":"Ressources communes","description":"Repères historiques et mécanismes du marché.","jeux":false,"bureau":false,"chapitres":[{"id":"c1","titre":"Histoire économique","objectif":null,"res":[{"t":"Histoire économique","type":"cours","date":"27.09.2026","duree":null}]},{"id":"c2","titre":"Offre, demande et formation des prix","objectif":null,"res":[{"t":"Offre, demande et prix","type":"cours","date":"28.09.2026","duree":null}]},{"id":"c3","titre":"Actualité économique","objectif":null,"res":[{"t":"Le coin de l'actualité économique (Œconomia)","type":"lien","date":"21.11.2026","duree":null}]}]},{"id":"fiscalab","titre":"Fiscalab, remplir sa déclaration d'impôts","classe":"Ressources communes","description":"Un simulateur pour apprendre à remplir sa déclaration d'impôts genevoise avec un salaire et les déductions usuelles. Quatre dossiers fictifs de jeunes qui travaillent à Genève, au niveau Essentiel ou Approfondi. Simulateur pédagogique, sans valeur officielle.","jeux":false,"bureau":false,"chapitres":[{"id":"c1","titre":"Le simulateur Fiscalab","objectif":"À la fin, vous saurez : reporter votre salaire depuis le certificat de salaire ; déclarer les déductions usuelles (frais de trajet et de repas, 3e pilier A, primes d'assurance-maladie) ; contrôler votre déclaration avant de l'envoyer.","res":[{"t":"Fiscalab, simulateur de déclaration d'impôts","type":"entrainement","date":"04.12.2026","duree":null}]}]}]}]}</script>
+<script>
+(function(){
+"use strict";
+var DATA = JSON.parse(document.getElementById("donnees").textContent);
+var CLE = "maquette-carnet-vif-v1";
+var reduit = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+/* ---------- Icônes ---------- */
+var P = {
+  accueil:'<path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/>',
+  cours:'<path d="M5 4.5h9.5a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h9.5"/>',
+  jouer:'<rect x="3" y="7" width="18" height="11" rx="5.5"/><path d="M8 10.5v4M6 12.5h4"/><circle cx="15.5" cy="11.5" r=".6" fill="currentColor"/><circle cx="17.5" cy="13.5" r=".6" fill="currentColor"/>',
+  chercher:'<circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/>',
+  reglages:'<circle cx="12" cy="12" r="3"/><path d="M12 3.5v2.2M12 18.3v2.2M20.5 12h-2.2M5.7 12H3.5M18 6l-1.6 1.6M7.6 16.4 6 18M18 18l-1.6-1.6M7.6 7.6 6 6"/>',
+  fermer:'<path d="M6 6l12 12M18 6 6 18"/>',
+  coche:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+  fleche:'<path d="m6 9 6 6 6-6"/>',
+  retour:'<path d="M15 5 8 12l7 7"/>',
+  suite:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+  horloge:'<circle cx="12" cy="12" r="8"/><path d="M12 8v4.5l3 2"/>',
+  t_cours:'<path d="M4 6.5C6.5 5 9.5 5 12 6.5 14.5 5 17.5 5 20 6.5V19c-2.5-1.5-5.5-1.5-8 0-2.5-1.5-5.5-1.5-8 0z"/><path d="M12 6.5V19"/>',
+  t_entrainement:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8" fill="currentColor"/>',
+  t_ticket:'<path d="M4 8a2 2 0 0 0 0 4v0a2 2 0 0 0 0 4v2h16v-2a2 2 0 0 1 0-4 2 2 0 0 1 0-4V6H4z"/><path d="M14 6v12" stroke-dasharray="2 2.5"/>',
+  t_quiz:'<path d="M9.2 9.2a2.9 2.9 0 1 1 4 2.7c-.8.4-1.2 1-1.2 1.8v.6"/><circle cx="12" cy="17.6" r=".7" fill="currentColor"/><circle cx="12" cy="12" r="9"/>',
+  t_revision:'<rect x="7" y="4" width="12" height="15" rx="2.5"/><path d="M5 7.5v11A2.5 2.5 0 0 0 7.5 21H15"/>',
+  t_remediation:'<path d="M14.5 5.5a4 4 0 0 0-5 5L4 16v4h4l5.5-5.5a4 4 0 0 0 5-5L16 12l-4-4z"/>',
+  t_lien:'<path d="M14 5h5v5M19 5l-8 8"/><path d="M17 13.5V18a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 18V8.5A1.5 1.5 0 0 1 6 7h4.5"/>',
+  t_document:'<path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-10.5A.5.5 0 0 1 6.5 20V4a.5.5 0 0 1 .5-.5z"/><path d="M14 3.5V8h4M9.5 12.5h5M9.5 16h5"/>',
+  t_video:'<rect x="3.5" y="6" width="17" height="12" rx="3"/><path d="m10.5 9.5 4 2.5-4 2.5z"/>',
+  bureau:'<rect x="4" y="8" width="16" height="11" rx="2.5"/><path d="M9 8V6.5A1.5 1.5 0 0 1 10.5 5h3A1.5 1.5 0 0 1 15 6.5V8M4 13h16"/>',
+  etoile:'<path d="m12 4 2.4 5 5.4.7-4 3.8 1 5.4L12 16.3 7.2 18.9l1-5.4-4-3.8 5.4-.7z"/>',
+  fete:'<path d="M4 20 9 7l8 8z"/><path d="M14 4c.5 1.5 0 3-1.5 3.5M18 8.5c1-.6 2.3-.4 3 .5M17 3.5v1.5M20.5 5.5l-1 1"/>'
+};
+function ic(n){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(P[n]||"")+'</svg>'; }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+
+var TYPES = {cours:"Cours",entrainement:"Entraînement",ticket:"Ticket de sortie",quiz:"Quiz",revision:"Révision",remediation:"Remédiation",document:"Document",lien:"Lien",video:"Vidéo"};
+var COULEUR = {prequalifiant:"pre",afp:"afp",cfc:"cfc",maturite:"mat",ressources:"res"};
+
+/* ---------- Index des données ---------- */
+var COURS = {}, LISTE_COURS = [], CLASSES = [];
+DATA.filieres.forEach(function(f){
+  f.cours.forEach(function(c){
+    c.filiere = f; COURS[c.id] = c; LISTE_COURS.push(c);
+    c.chapitres.forEach(function(ch){ ch.res.forEach(function(r, i){ r.cle = c.id+"|"+ch.id+"|"+i; r.cours = c; r.chap = ch; r.jour = jour(r.date); }); });
+    if (c.classe && CLASSES.indexOf(c.classe) < 0) CLASSES.push(c.classe);
+  });
+});
+var ORDRE = ["Préqualifiant (DC)","1re AFP","2e AFP","1re CFC","2e CFC","3e CFC"];
+CLASSES = ORDRE.filter(function(c){ return CLASSES.indexOf(c) >= 0; });
+CLASSES.push("Maturité professionnelle");
+function jour(d){ if(!d) return 0; var p=d.split("."); return new Date(+p[2], +p[1]-1, +p[0]).getTime(); }
+function filiereDeClasse(cl){
+  if (cl === "Maturité professionnelle") return DATA.filieres.filter(function(f){return f.id==="maturite";})[0];
+  for (var i=0;i<LISTE_COURS.length;i++) if (LISTE_COURS[i].classe===cl) return LISTE_COURS[i].filiere;
+  return null;
+}
+function coursDeClasse(cl){
+  if (cl === "Maturité professionnelle") {
+    var m = filiereDeClasse(cl); return (m && m.enAttendant || []).map(function(id){return COURS[id];}).filter(Boolean);
+  }
+  return LISTE_COURS.filter(function(c){ return c.classe===cl; });
+}
+function varsFiliere(f){ var k = COULEUR[f && f.id] || "res"; return "--vif:var(--f-"+k+");--teinte:var(--t-"+k+")"; }
+function toutesRes(c){ var t=[]; c.chapitres.forEach(function(ch){ t = t.concat(ch.res); }); return t; }
+
+/* ---------- État (clé propre à la maquette) ---------- */
+var etat = lire();
+function lire(){
+  try { var e = JSON.parse(localStorage.getItem(CLE)); if (e && e.faits) return e; } catch(e){}
+  var faits = {};
+  /* Progression fictive de démonstration */
+  ["cfc-b4|c1|0","cfc-b4|c2|0","cfc-b4|c2|1","cfc-b4|c3|0","cfc-c6|c1|0","cfc-c6|c2|0"].forEach(function(k){ faits[k]=1; });
+  return {classe:"3e CFC", theme:"auto", faits:faits};
+}
+function ecrire(){ try { localStorage.setItem(CLE, JSON.stringify(etat)); } catch(e){} }
+function fait(r){ return !!etat.faits[r.cle]; }
+
+/* ---------- Thème ---------- */
+var mqSombre = window.matchMedia("(prefers-color-scheme: dark)");
+function appliquerTheme(){
+  var t = etat.theme === "auto" ? (mqSombre.matches ? "dark" : "light") : etat.theme;
+  document.documentElement.setAttribute("data-theme", t);
+  document.querySelectorAll("[data-theme-choix]").forEach(function(b){ b.setAttribute("aria-pressed", String(b.dataset.themeChoix===etat.theme)); });
+}
+mqSombre.addEventListener("change", appliquerTheme);
+
+/* ---------- Composants ---------- */
+function anneau(fait, total, taille){
+  var r = 18, c = 2*Math.PI*r, p = total ? fait/total : 0;
+  return '<svg class="anneau" viewBox="0 0 44 44" role="img" aria-label="'+fait+' sur '+total+' faites"><circle class="fond-anneau" cx="22" cy="22" r="'+r+'"/><circle class="plein" cx="22" cy="22" r="'+r+'" stroke-dasharray="'+c.toFixed(1)+'" stroke-dashoffset="'+(c*(1-p)).toFixed(1)+'"/><text x="22" y="26" text-anchor="middle" aria-hidden="true">'+Math.round(p*100)+'%</text></svg>';
+}
+function carteCours(c){
+  var t = toutesRes(c), f = t.filter(fait).length;
+  return '<a class="carte-cours" href="#c/'+esc(c.id)+'" style="'+varsFiliere(c.filiere)+'">'+
+    '<div class="haut"><span class="etiquette-classe">'+esc(c.classe)+'</span>'+anneau(f, t.length)+'</div>'+
+    '<h3>'+esc(c.titre)+'</h3>'+
+    '<div class="bas"><span>'+c.chapitres.length+' chapitre'+(c.chapitres.length>1?"s":"")+'</span><span>'+t.length+' ressource'+(t.length>1?"s":"")+'</span></div></a>';
+}
+var MAINTENANT = Date.now();
+function estNouveau(r){ return r.jour && (MAINTENANT - r.jour) < 14*864e5 && (MAINTENANT - r.jour) >= 0; }
+function ligneRes(r, avecCours){
+  var d = [];
+  d.push(esc(TYPES[r.type]||"Ressource"));
+  if (avecCours) d.push(esc(r.cours.titre));
+  if (r.duree) d.push(esc(r.duree));
+  if (r.date) d.push(esc(r.date));
+  if (estNouveau(r)) d.push('<span class="nouveau">Nouveau</span>');
+  var href = r.t === "Révisions, contexte économique" ? "maquette-ressource.html" : "#ouvrir";
+  return '<li class="ligne" style="'+varsFiliere(r.cours.filiere)+'">'+
+    '<span class="type">'+ic("t_"+r.type)+'</span>'+
+    '<div class="corps"><a class="titre" href="'+href+'" data-res="'+esc(r.cle)+'">'+esc(r.t)+'</a><div class="detail">'+d.join('<span aria-hidden="true">·</span>')+'</div></div>'+
+    '<button class="coche" type="button" aria-pressed="'+fait(r)+'" data-coche="'+esc(r.cle)+'" aria-label="Marquer « '+esc(r.t)+' » comme fait"><span>'+ic("coche")+'</span></button></li>';
+}
+function prochainPas(){
+  var cs = coursDeClasse(etat.classe).filter(function(c){ return !c.jeux && !c.bureau; });
+  var t = []; cs.forEach(function(c){ t = t.concat(toutesRes(c)); });
+  t.sort(function(a,b){ return b.jour - a.jour; });
+  return t.filter(function(r){ return !fait(r); })[0] || null;
+}
+
+/* ---------- Écrans ---------- */
+var ecrans = {};
+ecrans.accueil = function(){
+  var cl = etat.classe, cs = coursDeClasse(cl), pp = prochainPas();
+  var principaux = cs.filter(function(c){ return !c.jeux && !c.bureau; });
+  var jeux = cs.filter(function(c){ return c.jeux; })[0], bureau = cs.filter(function(c){ return c.bureau; })[0];
+  var recents = []; (principaux.length ? principaux : LISTE_COURS).forEach(function(c){ recents = recents.concat(toutesRes(c)); });
+  recents.sort(function(a,b){ return b.jour - a.jour; });
+  var vus = {}, parCours = {}; recents = recents.filter(function(r){ if(vus[r.t]) return false; vus[r.t]=1; parCours[r.cours.id]=(parCours[r.cours.id]||0)+1; return parCours[r.cours.id]<=2; }).slice(0,4);
+  var fisc = COURS["fiscalab"];
+  var joursFr = ["Lu","Ma","Me","Je","Ve","Sa","Di"], auj = (new Date().getDay()+6)%7, actifs = [0,1,3].filter(function(i){return i<=auj;});
+  var semaine = '<section class="semaine" aria-labelledby="t-semaine"><div class="section-tete"><h2 id="t-semaine" style="font-size:18px">Cette semaine</h2><span class="note">'+(actifs.length? actifs.length+' jour'+(actifs.length>1?"s":"")+' de travail' : 'Nouvelle semaine')+'</span></div><ol>'+
+    joursFr.map(function(j,i){ var a = actifs.indexOf(i)>=0; return '<li class="'+(a?"fait ":"")+(i===auj?"auj":"")+'"><span class="point">'+(a?ic("coche"):"")+'</span><span>'+j+'<span class="visuellement-cache">'+(a?", travaillé":"")+(i===auj?", aujourd’hui":"")+'</span></span></li>'; }).join("")+'</ol></section>';
+  var bloc_pp = pp ?
+    '<section class="prochain" aria-labelledby="t-pp"><span class="sur">Votre prochain pas</span><h2 id="t-pp">'+esc(pp.t)+'</h2>'+
+    '<div class="meta"><span>'+ic("t_"+pp.type)+esc(TYPES[pp.type])+'</span><span>'+esc(pp.cours.titre)+'</span>'+(pp.duree?'<span>'+ic("horloge")+esc(pp.duree)+'</span>':'')+'</div>'+
+    '<a class="bouton bouton-principal" href="'+(pp.t==="Révisions, contexte économique"?"maquette-ressource.html":"#ouvrir")+'" data-res="'+esc(pp.cle)+'">Commencer '+ic("suite")+'</a></section>'
+    : '<section class="prochain"><span class="sur">Tout est fait</span><h2>Bravo, vous êtes à jour.</h2><a class="bouton bouton-principal" href="#jouer">Jouer pour réviser '+ic("suite")+'</a></section>';
+  return '<div class="ecran">'+
+    '<div class="salut"><p>'+dateDuJour()+' <span class="puce-maquette">Maquette</span></p><h1>Bonjour</h1></div>'+
+    '<div class="accueil-colonnes"><div class="ecran" style="padding:0">'+bloc_pp+
+      (principaux.length ? '<section class="section" aria-labelledby="t-mes"><div class="section-tete"><h2 id="t-mes">Vos cours</h2><a class="lien-discret" href="#cours">Tout voir</a></div><div class="defile">'+principaux.map(carteCours).join("")+'</div></section>' : "")+
+      '<section class="section" aria-labelledby="t-new"><div class="section-tete"><h2 id="t-new">Mis en ligne récemment</h2></div><ul class="liste">'+recents.map(function(r){return ligneRes(r,true);}).join("")+'</ul></section>'+
+    '</div><div class="ecran" style="padding:0">'+semaine+
+      ((jeux||bureau) ? '<section class="section" aria-labelledby="t-pratique"><h2 id="t-pratique" class="visuellement-cache">S’entraîner autrement</h2><div class="tuiles">'+
+        (jeux ? '<a class="tuile" href="#c/'+esc(jeux.id)+'" style="'+varsFiliere(jeux.filiere)+'"><span class="ic">'+ic("jouer")+'</span><span><strong>Mini-jeux</strong><br><span>'+toutesRes(jeux).length+' jeux courts</span></span></a>' : "")+
+        (bureau ? '<a class="tuile" href="#c/'+esc(bureau.id)+'" style="'+varsFiliere(bureau.filiere)+'"><span class="ic">'+ic("bureau")+'</span><span><strong>Au bureau</strong><br><span>'+toutesRes(bureau).length+' situations</span></span></a>' : "")+
+      '</div></section>' : "")+
+      (fisc ? '<section class="vedette" aria-labelledby="t-fisc"><span class="sur">Pour toutes les classes</span><h2 id="t-fisc">Fiscalab</h2><p>'+esc(fisc.description||"Simulateur de déclaration d’impôts.")+'</p><a class="bouton" href="#c/fiscalab">Découvrir '+ic("suite")+'</a></section>' : "")+
+    '</div></div></div>';
+};
+ecrans.cours = function(param){
+  var filtre = param || "ma-classe";
+  var chips = [["ma-classe","Ma classe"],["tout","Toutes"]].concat(DATA.filieres.filter(function(f){return f.cours.length;}).map(function(f){return [f.id,f.nom];}));
+  var groupes = DATA.filieres.map(function(f){
+    var cs = f.cours.filter(function(c){ if(filtre==="ma-classe") return coursDeClasse(etat.classe).indexOf(c)>=0; if(filtre==="tout") return true; return f.id===filtre; });
+    if (!cs.length) return "";
+    return '<section class="groupe" style="'+varsFiliere(f)+'" aria-labelledby="g-'+f.id+'"><div class="groupe-tete"><span class="pastille" aria-hidden="true"></span><div><h2 id="g-'+f.id+'">'+esc(f.nom)+'</h2><p>'+esc(f.detail)+'</p></div></div><div class="grille">'+cs.map(carteCours).join("")+'</div></section>';
+  }).join("");
+  return '<div class="ecran"><div class="salut"><h1>Cours</h1></div><div class="filtres" role="group" aria-label="Filtrer les cours">'+
+    chips.map(function(c){ var f = DATA.filieres.filter(function(x){return x.id===c[0];})[0]; return '<button class="filtre" type="button" data-filtre="'+c[0]+'" aria-pressed="'+(filtre===c[0])+'"'+(f?' style="'+varsFiliere(f)+'"':'')+'>'+(f?'<span class="pastille" aria-hidden="true"></span>':'')+esc(c[1])+'</button>'; }).join("")+
+    '</div>'+(groupes || '<div class="vide"><p><strong>Aucun cours ici pour l’instant.</strong></p></div>')+'</div>';
+};
+ecrans.c = function(id){
+  var c = COURS[id]; if (!c) return ecrans.accueil();
+  var t = toutesRes(c), f = t.filter(fait).length, suite = t.filter(function(r){return !fait(r);})[0];
+  return '<div class="ecran" style="'+varsFiliere(c.filiere)+'">'+
+    '<section class="bandeau"><a class="retour" href="#cours">'+ic("retour")+'Cours</a>'+
+    '<span class="etiquette-classe" style="justify-self:start">'+esc(c.classe)+'</span><h1>'+esc(c.titre)+'</h1>'+
+    (c.description?'<p class="description">'+esc(c.description)+'</p>':'')+
+    '<div class="rangee">'+anneau(f,t.length)+'<span><strong>'+f+' sur '+t.length+'</strong> faites</span></div>'+
+    (suite ? '<a class="bouton bouton-principal" style="justify-self:start" href="'+(suite.t==="Révisions, contexte économique"?"maquette-ressource.html":"#ouvrir")+'" data-res="'+esc(suite.cle)+'">'+(f?"Continuer":"Commencer")+' '+ic("suite")+'</a>' : '<p class="bravo">'+ic("fete")+'Cours terminé, bravo.</p>')+
+    '</section><div class="chapitres">'+
+    c.chapitres.map(function(ch, i){
+      var fa = ch.res.filter(fait).length, tout = fa===ch.res.length;
+      var ouvert = (!tout && (i===0 || ch.res.some(function(r){return !fait(r);}) && c.chapitres.slice(0,i).every(function(x){return x.res.every(fait);}))) || c.chapitres.length===1;
+      return '<details class="chapitre" data-chap="'+esc(ch.id)+'"'+(ouvert?" open":"")+'><summary><h2>'+esc(ch.titre)+'</h2><span class="compte">'+fa+' / '+ch.res.length+'</span>'+ic("fleche").replace('<svg','<svg class="fleche"')+'</summary><div class="contenu">'+
+        (ch.objectif?'<p class="objectif">'+esc(ch.objectif)+'</p>':'')+
+        (tout?'<p class="bravo">'+ic("fete")+'Chapitre terminé</p>':'')+
+        '<ul class="liste">'+ch.res.map(function(r){return ligneRes(r,false);}).join("")+'</ul></div></details>';
+    }).join("")+'</div></div>';
+};
+ecrans.jouer = function(){
+  var cs = coursDeClasse(etat.classe), jeux = cs.filter(function(c){return c.jeux;}), bureau = cs.filter(function(c){return c.bureau;});
+  if (!jeux.length && !bureau.length) { jeux = LISTE_COURS.filter(function(c){return c.jeux;}); bureau = LISTE_COURS.filter(function(c){return c.bureau;}).slice(0,3); }
+  function bloc(titre, liste, icone){
+    if (!liste.length) return "";
+    return '<section class="section" aria-label="'+titre+'"><div class="section-tete"><h2>'+titre+'</h2></div>'+liste.map(function(c){
+      return '<div class="section" style="'+varsFiliere(c.filiere)+'"><span class="etiquette-classe" style="justify-self:start">'+esc(c.classe)+'</span>'+c.chapitres.map(function(ch){
+        return '<h3 style="font-size:17px;margin-top:4px">'+esc(ch.titre)+'</h3><ul class="liste">'+ch.res.map(function(r){return ligneRes(r,false);}).join("")+'</ul>';
+      }).join("")+'</div>';
+    }).join("")+'</section>';
+  }
+  return '<div class="ecran"><div class="salut"><h1>Jouer</h1><p>Des manches courtes pour réviser autrement.</p></div>'+bloc("Mini-jeux",jeux)+bloc("Au bureau",bureau)+'</div>';
+};
+ecrans.chercher = function(){
+  return '<div class="ecran"><div class="salut"><h1>Chercher</h1></div>'+
+    '<form class="champ" role="search" onsubmit="return false"><label class="visuellement-cache" for="q">Chercher un cours, un chapitre ou une ressource</label>'+ic("chercher")+'<input id="q" type="search" autocomplete="off" placeholder="Cours, chapitre, notion"></form>'+
+    '<div class="suggestions" aria-label="Exemples">'+["bilen","exel","assurance","conjoncture","client"].map(function(s){return '<button class="filtre" type="button" data-suggestion="'+s+'">'+s+'</button>';}).join("")+'</div>'+
+    '<p class="visuellement-cache" id="nb" role="status" aria-live="polite"></p><div id="resultats"></div></div>';
+};
+
+/* ---------- Recherche tolérante ---------- */
+function norm(s){ return String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[’']/g," "); }
+function lev(a,b){ if (Math.abs(a.length-b.length)>2) return 9; var d=[],i,j; for(i=0;i<=a.length;i++){d[i]=[i];} for(j=0;j<=b.length;j++) d[0][j]=j; for(i=1;i<=a.length;i++) for(j=1;j<=b.length;j++) d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1)); return d[a.length][b.length]; }
+function correspond(mot, mots){
+  return mots.some(function(m){
+    if (m.indexOf(mot)===0 || (mot.length>=4 && m.indexOf(mot)>=0)) return true;
+    var tol = mot.length>=7 ? 2 : mot.length>=4 ? 1 : 0;
+    return tol && (lev(mot, m) <= tol || (m.length>mot.length && lev(mot, m.slice(0,mot.length)) <= tol));
+  });
+}
+var INDEX = [];
+LISTE_COURS.forEach(function(c){ toutesRes(c).forEach(function(r){ INDEX.push({r:r, mots:norm(r.t+" "+c.titre+" "+r.chap.titre+" "+c.classe+" "+(TYPES[r.type]||"")).split(/[^a-z0-9]+/).filter(Boolean)}); }); });
+function chercher(q){
+  var mots = norm(q).split(/[^a-z0-9]+/).filter(function(m){return m.length>1;});
+  var zone = document.getElementById("resultats"), nb = document.getElementById("nb");
+  if (!mots.length){ zone.innerHTML=""; nb.textContent=""; return; }
+  var vus = {}, res = INDEX.filter(function(e){ return mots.every(function(m){ return correspond(m, e.mots); }); }).map(function(e){return e.r;}).filter(function(r){ var k=r.t+r.cours.classe; if(vus[k]) return false; vus[k]=1; return true; }).slice(0,20);
+  nb.textContent = res.length ? res.length+" résultat"+(res.length>1?"s":"") : "Aucun résultat";
+  zone.innerHTML = res.length ? '<ul class="liste">'+res.map(function(r){return ligneRes(r,true);}).join("")+'</ul>' :
+    '<div class="vide"><p><strong>Rien trouvé pour « '+esc(q)+' ».</strong></p><p>Essayez un autre mot, ou parcourez les cours de votre classe.</p></div>';
+}
+
+/* ---------- Rendu et navigation ---------- */
+var main = document.getElementById("contenu");
+function dateDuJour(){ try { var s = new Date().toLocaleDateString("fr-CH",{weekday:"long",day:"numeric",month:"long"}); return s.charAt(0).toUpperCase()+s.slice(1); } catch(e){ return ""; } }
+function route(){ var h = location.hash.replace(/^#/,"") || "accueil"; var p = h.split("/"); return {nom:p[0], param:decodeURIComponent(p.slice(1).join("/"))}; }
+function rendre(focus){
+  var r = route(); if (r.nom==="ouvrir") return;
+  var fn = ecrans[r.nom] || ecrans.accueil;
+  main.innerHTML = fn(r.param);
+  var onglet = r.nom==="c" ? (COURS[r.param] && (COURS[r.param].jeux||COURS[r.param].bureau) ? "jouer" : "cours") : (ecrans[r.nom]?r.nom:"accueil");
+  document.querySelectorAll(".onglet").forEach(function(a){ if (a.dataset.onglet===onglet) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
+  var f = filiereDeClasse(etat.classe);
+  var bc = document.getElementById("btn-classe"); bc.setAttribute("style", varsFiliere(f)); document.getElementById("nom-classe").textContent = etat.classe;
+  bc.setAttribute("aria-label","Classe "+etat.classe+", changer");
+  document.title = (r.nom==="c" && COURS[r.param] ? COURS[r.param].titre+", " : "") + "Espace cours, maquette";
+  if (r.nom==="chercher"){ var q=document.getElementById("q"); q.addEventListener("input",function(){chercher(q.value);}); if(focus) q.focus(); }
+  else if (focus) main.focus({preventScroll:true});
+}
+function transition(fn){ if (document.startViewTransition && !reduit.matches && !document.hidden) document.startViewTransition(fn); else fn(); }
+var derniere = location.hash;
+window.addEventListener("hashchange", function(){
+  if (location.hash==="#ouvrir"){ history.replaceState(null,"",derniere||"#accueil"); return; }
+  derniere = location.hash; transition(function(){ rendre(true); window.scrollTo(0,0); });
+});
+
+/* ---------- Interactions ---------- */
+var toastT;
+function toast(m){ var t=document.getElementById("toast"); t.textContent=m; t.classList.add("visible"); clearTimeout(toastT); toastT=setTimeout(function(){t.classList.remove("visible");},2400); }
+document.addEventListener("click", function(e){
+  var c = e.target.closest("[data-coche]");
+  if (c){
+    var k = c.dataset.coche, r = INDEX.filter(function(x){return x.r.cle===k;})[0].r, ch = r.chap;
+    var avant = ch.res.every(fait);
+    if (etat.faits[k]) delete etat.faits[k]; else etat.faits[k]=1; ecrire();
+    document.querySelectorAll('[data-coche="'+k.replace(/"/g,'\\"')+'"]').forEach(function(b){ b.setAttribute("aria-pressed", String(!!etat.faits[k])); if (etat.faits[k]){ b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop"); } });
+    if (!avant && ch.res.every(fait)){ celebrer(c.closest("details")); toast("Chapitre terminé, bravo."); }
+    else toast(etat.faits[k] ? "Marqué comme fait" : "Marqué comme à faire");
+    var r2 = route(); if (r2.nom!=="chercher") setTimeout(function(){ var y=window.scrollY; var ouverts=[].map.call(document.querySelectorAll("details[open]"),function(d){return d.dataset.chap;}); rendre(false); ouverts.forEach(function(id){ var d=document.querySelector('details[data-chap="'+id+'"]'); if(d) d.open=true; }); window.scrollTo(0,y); var nb=document.querySelector('[data-coche="'+k+'"]'); if(nb) nb.focus({preventScroll:true}); }, reduit.matches?0:420);
+    return;
+  }
+  var o = e.target.closest('a[href="#ouvrir"]');
+  if (o){ e.preventDefault(); toast("Dans le site, la ressource s’ouvrirait ici."); return; }
+  var fi = e.target.closest("[data-filtre]");
+  if (fi){ history.replaceState(null,"","#cours/"+fi.dataset.filtre); derniere=location.hash; rendre(false); var nf=document.querySelector('[data-filtre="'+fi.dataset.filtre+'"]'); if(nf) nf.focus(); return; }
+  var s = e.target.closest("[data-suggestion]");
+  if (s){ var q=document.getElementById("q"); q.value=s.dataset.suggestion; chercher(q.value); q.focus(); return; }
+  var tc = e.target.closest("[data-theme-choix]");
+  if (tc){ etat.theme = tc.dataset.themeChoix; ecrire(); appliquerTheme(); return; }
+  if (e.target.closest("[data-fermer]")){ e.target.closest("dialog").close(); return; }
+  var dlg = e.target.tagName==="DIALOG" ? e.target : null;
+  if (dlg){ var b = dlg.getBoundingClientRect(); if (e.clientY < b.top) dlg.close(); }
+});
+function celebrer(details){
+  if (reduit.matches || !details) return;
+  var g = document.createElement("span"); g.className="gerbe"; g.setAttribute("aria-hidden","true");
+  var cs = ["#B4F5CB","#FF9466","#A99BFF","#3FD0B0","#FFC94A","#6CC4FF"];
+  for (var i=0;i<14;i++){ var p=document.createElement("i"); var a=Math.random()*Math.PI*2, d=40+Math.random()*60; p.style.cssText="--x:"+Math.cos(a)*d+"px;--y:"+Math.sin(a)*d+"px;--c:"+cs[i%cs.length]; g.appendChild(p); }
+  var s = details.querySelector("summary"); s.style.position="relative"; s.appendChild(g); setTimeout(function(){g.remove();},800);
+}
+
+/* Feuille de classe */
+var fc = document.getElementById("feuille-classe");
+function remplirClasses(){
+  document.getElementById("liste-classes").innerHTML = CLASSES.map(function(cl){
+    var f = filiereDeClasse(cl), n = coursDeClasse(cl).length;
+    return '<li><button type="button" data-classe="'+esc(cl)+'" aria-pressed="'+(cl===etat.classe)+'" style="'+varsFiliere(f)+'"><span class="pastille" aria-hidden="true"></span><span>'+esc(cl)+'<small>'+esc(f?f.detail:"")+', '+n+' cours</small></span>'+ic("coche").replace('<svg','<svg class="ok"')+'</button></li>';
+  }).join("");
+}
+document.getElementById("btn-classe").addEventListener("click", function(){ remplirClasses(); fc.showModal(); });
+document.getElementById("liste-classes").addEventListener("click", function(e){
+  var b = e.target.closest("[data-classe]"); if (!b) return;
+  etat.classe = b.dataset.classe; ecrire(); fc.close(); transition(function(){ rendre(false); }); toast("Classe "+etat.classe);
+});
+document.getElementById("btn-reglages").addEventListener("click", function(){ appliquerTheme(); document.getElementById("feuille-reglages").showModal(); });
+document.getElementById("btn-reinit").addEventListener("click", function(){ etat.faits = {}; ecrire(); rendre(false); toast("Progression de la maquette effacée"); });
+
+/* Icônes fixes */
+document.getElementById("btn-reglages").innerHTML = ic("reglages");
+document.querySelectorAll("[data-fermer]").forEach(function(b){ b.innerHTML = ic("fermer"); });
+var NOMS = {accueil:"Accueil",cours:"Cours",jouer:"Jouer",chercher:"Chercher"};
+document.querySelectorAll(".onglet").forEach(function(a){ a.innerHTML = ic(a.dataset.onglet)+"<span>"+NOMS[a.dataset.onglet]+"</span>"; });
+
+appliquerTheme();
+rendre(false);
+})();
+</script>
+</body>
+</html>

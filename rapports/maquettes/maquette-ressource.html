@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Révisions, contexte économique, maquette Carnet vif</title>
+<meta name="theme-color" content="#F7F4EE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121116" media="(prefers-color-scheme: dark)">
+<!-- Maquette seulement. Polices chargées depuis Google Fonts pour garder un seul fichier. Dans le site, elles seront servies depuis le dépôt. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap">
+<style>
+:root{
+  --fond:#F7F4EE;--surface:#FFFFFF;--surface-2:#EFEBE3;--encre:#16151C;--doux:#5C5A66;--trait:#E4DFD5;--trait-fort:#8A8794;
+  --signal:#B4F5CB;--signal-texte:#1F6B45;--contour-signal:#16151C;--action:#16151C;--sur-action:#F7F4EE;--focus:#16151C;--danger:#B3261E;--danger-fond:#FBE4E1;
+  --vif:#3FD0B0;--teinte:#DDF7F0;
+  --f-titre:"Bricolage Grotesque",ui-rounded,"Segoe UI",system-ui,sans-serif;
+  --f-texte:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,"Segoe UI",Roboto,sans-serif;
+  --r-s:12px;--r-m:20px;--r-l:28px;--d-rapide:120ms;--d-moyen:220ms;--d-lent:360ms;
+  --sortie:cubic-bezier(.2,.8,.2,1);--ressort:cubic-bezier(.34,1.56,.64,1);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --fond:#121116;--surface:#1C1B22;--surface-2:#26252E;--encre:#F4F2EC;--doux:#A8A6B2;--trait:#2E2D37;--trait-fort:#6E6C78;
+  --signal-texte:#B4F5CB;--action:#C8F23C;--sur-action:#121116;--focus:#C8F23C;--danger:#F2A099;--danger-fond:#3A1F1D;--teinte:#1D332E;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --fond:#121116;--surface:#1C1B22;--surface-2:#26252E;--encre:#F4F2EC;--doux:#A8A6B2;--trait:#2E2D37;--trait-fort:#6E6C78;
+  --signal-texte:#B4F5CB;--action:#C8F23C;--sur-action:#121116;--focus:#C8F23C;--danger:#F2A099;--danger-fond:#3A1F1D;--teinte:#1D332E;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fond);color:var(--encre);font-family:var(--f-texte);font-size:17px;line-height:1.5}
+h1,h2,h3{font-family:var(--f-titre);font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:0;text-wrap:balance}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+svg[aria-hidden]{width:1.25em;height:1.25em;flex:none}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+
+/* Barre commune ajoutée à toutes les ressources par la construction */
+#ec-retour{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top) + 8px) 12px 8px;background:color-mix(in srgb,var(--fond) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+#ec-retour a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 6px;border-radius:999px;text-decoration:none;color:var(--encre);font-weight:700;font-size:15px}
+#ec-retour a:active{transform:scale(.97)}
+#ec-retour .logo{width:32px;height:32px}
+#ec-retour .theme{margin-left:auto;width:44px;height:44px;border-radius:50%;border:0;background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--trait);display:grid;place-items:center}
+
+main{max-width:680px;margin:0 auto;padding:4px 16px 48px;display:grid;gap:20px}
+.tete{background:var(--teinte);border-radius:var(--r-l);padding:20px;display:grid;gap:10px}
+.etiquettes{display:flex;flex-wrap:wrap;gap:6px}
+.etiquette{font-size:13px;font-weight:700;border-radius:999px;padding:3px 10px;background:var(--vif);color:#16151C}
+.etiquette.claire{background:var(--surface);color:var(--encre)}
+.tete h1{font-size:clamp(28px,7.5vw,38px)}
+.tete p{color:var(--doux)}
+.carte{background:var(--surface);border-radius:var(--r-m);padding:18px;display:grid;gap:14px}
+.carte h2{font-size:22px}
+.barre{height:12px;border-radius:99px;background:var(--surface-2);overflow:hidden}
+.barre span{display:block;height:100%;width:var(--p,0%);background:var(--signal);border-radius:99px;transition:width var(--d-lent) var(--sortie);box-shadow:inset 0 0 0 2px var(--contour-signal)}
+.note{font-size:15px;color:var(--doux)}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.bouton{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 22px;border-radius:999px;border:0;font-weight:700;font-size:17px;transition:transform var(--d-rapide) var(--sortie)}
+.bouton:active{transform:scale(.97)}
+.principal{background:var(--action);color:var(--sur-action)}
+.second{background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--trait-fort)}
+.bouton[disabled]{opacity:1;color:var(--doux);box-shadow:inset 0 0 0 1.5px var(--trait);cursor:not-allowed}
+.sur{font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--doux)}
+
+/* Carte mémoire */
+.pile{display:grid;gap:12px}
+.memo{perspective:1200px;border:0;background:none;padding:0;width:100%;text-align:left}
+.memo-int{position:relative;min-height:190px;transform-style:preserve-3d;transition:transform 420ms var(--sortie)}
+.memo[aria-pressed="true"] .memo-int{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:var(--r-m);padding:20px;display:grid;align-content:space-between;gap:12px}
+.recto{background:var(--encre);color:var(--fond)}
+.recto strong{font-family:var(--f-titre);font-size:28px;letter-spacing:-.02em;line-height:1.1}
+.recto span,.verso span{font-size:14px;opacity:.8}
+.verso{background:var(--teinte);color:var(--encre);transform:rotateY(180deg);font-size:18px}
+.compteur{display:flex;justify-content:space-between;align-items:center}
+.points{display:flex;gap:6px}
+.points i{width:10px;height:10px;border-radius:50%;background:var(--surface-2);box-shadow:inset 0 0 0 1.5px var(--trait-fort)}
+.points i.ok{background:var(--signal);box-shadow:inset 0 0 0 1.5px var(--contour-signal)}
+.points i.revoir{background:var(--trait-fort);box-shadow:none}
+.points i.ici{box-shadow:inset 0 0 0 2.5px var(--encre)}
+
+/* Question */
+.options{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.option{width:100%;display:flex;align-items:flex-start;gap:12px;text-align:left;min-height:56px;padding:14px;border-radius:16px;border:0;background:var(--fond);box-shadow:inset 0 0 0 1.5px var(--trait);transition:transform var(--d-rapide) var(--sortie),background var(--d-moyen)}
+.option:active{transform:scale(.98)}
+.option .lettre{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-weight:700;font-size:14px;background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--trait-fort);flex:none}
+.option.juste{background:var(--signal);color:#16151C;box-shadow:inset 0 0 0 2px var(--contour-signal);animation:pouls var(--d-lent) var(--ressort)}
+.option.juste .lettre{background:#16151C;color:var(--signal);box-shadow:none}
+.option.faux{background:var(--danger-fond);box-shadow:inset 0 0 0 2px var(--danger)}
+.option[disabled]{cursor:default}
+@keyframes pouls{0%{transform:scale(.97)}60%{transform:scale(1.02)}100%{transform:scale(1)}}
+.retour-q{border-radius:16px;padding:14px 16px;display:grid;gap:6px;background:var(--surface-2)}
+.retour-q strong{display:flex;align-items:center;gap:8px}
+.retour-q.bien strong{color:var(--signal-texte)}
+.retour-q.mal strong{color:var(--danger)}
+.legende{font-size:14px;color:var(--doux);text-align:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav id="ec-retour" aria-label="Espace cours">
+  <a href="maquette-portail.html#c/cfc-b4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="4" width="32" height="40" rx="9" fill="var(--encre)"/><path d="M26 4h9v19l-4.5-4-4.5 4z" fill="var(--signal)"/><rect x="14" y="28" width="18" height="4" rx="2" fill="var(--fond)"/><rect x="14" y="35" width="11" height="4" rx="2" fill="var(--fond)"/></svg>Espace cours</a>
+  <button class="theme" id="theme" type="button" aria-label="Changer de thème"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+</nav>
+<main id="contenu">
+  <header class="tete">
+    <div class="etiquettes"><span class="etiquette">3e CFC</span><span class="etiquette claire">Économie (B4)</span><span class="etiquette claire">Chapitre 16</span></div>
+    <h1>Révisions, contexte économique</h1>
+    <p>Besoins, biens, facteurs de production, circuit et politique économique.</p>
+  </header>
+
+  <section class="carte" aria-labelledby="t-acc">
+    <h2 id="t-acc">Réviser le chapitre 16</h2>
+    <p>Commencez par les cartes mémoire pour fixer le vocabulaire, puis travaillez chaque thème. Revenez plusieurs jours de suite, c’est la répétition espacée qui fait tenir les connaissances.</p>
+    <div class="barre" role="progressbar" aria-label="Questions acquises" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="barre"><span></span></div>
+    <p class="note" id="barre-texte">0 % des questions acquises. Une question est acquise après trois réussites, lors de trois jours différents.</p>
+    <div class="actions"><a class="bouton principal" href="#question" style="text-decoration:none">Révision du jour</a><button class="bouton second" type="button" disabled>Refaire mes erreurs (0)</button></div>
+  </section>
+
+  <section class="carte" aria-labelledby="t-memo">
+    <div class="compteur"><span class="sur">Cartes mémoire</span><div class="points" id="points" aria-hidden="true"></div></div>
+    <h2 id="t-memo" class="visuellement-cache" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Cartes mémoire du vocabulaire</h2>
+    <div class="pile">
+      <button class="memo" id="memo" type="button" aria-pressed="false" aria-describedby="aide-memo">
+        <div class="memo-int">
+          <div class="face recto"><span id="memo-num">Carte 1 sur 3</span><strong id="memo-recto"></strong><span>Touchez pour retourner</span></div>
+          <div class="face verso" aria-live="polite"><span>Définition</span><p id="memo-verso"></p><span></span></div>
+        </div>
+      </button>
+      <p class="visuellement-cache" id="aide-memo" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Retourne la carte pour voir la définition.</p>
+      <div class="actions" id="memo-choix" hidden><button class="bouton second" type="button" data-memo="revoir">À revoir</button><button class="bouton principal" type="button" data-memo="ok">Je savais</button></div>
+    </div>
+  </section>
+
+  <section class="carte" id="question" aria-labelledby="t-q" tabindex="-1">
+    <span class="sur">Question 1 sur 10</span>
+    <h2 id="t-q" style="font-size:20px;line-height:1.25">Quelle définition correspond à l’économie politique ?</h2>
+    <ul class="options" id="options"></ul>
+    <div id="retour-q" aria-live="polite"></div>
+  </section>
+  <p class="legende">Maquette. Contenu réel de la ressource, résultats non enregistrés.</p>
+</main>
+<script>
+(function(){
+"use strict";
+var reduit = matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* Thème partagé avec le portail (dans le site, une seule clé pour tout) */
+var racine = document.documentElement;
+document.getElementById("theme").addEventListener("click", function(){
+  var sombre = racine.dataset.theme ? racine.dataset.theme==="dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  racine.dataset.theme = sombre ? "light" : "dark";
+});
+
+/* Cartes mémoire, extraites de la ressource réelle */
+var cartes = [
+  {f:"Économie politique", b:"Science sociale qui étudie comment les êtres humains utilisent des ressources rares pour satisfaire des besoins multiples."},
+  {f:"Rareté", b:"Les ressources ne suffisent pas pour satisfaire tous les besoins, il faut donc faire des choix et renoncer à quelque chose."},
+  {f:"Besoin collectif", b:"Besoin satisfait pour tous en même temps (éclairage public, sécurité)."}
+];
+var i = 0, res = [];
+var memo = document.getElementById("memo"), choix = document.getElementById("memo-choix");
+function points(){ document.getElementById("points").innerHTML = cartes.map(function(_,k){ return '<i class="'+(res[k]||"")+(k===i?" ici":"")+'"></i>'; }).join(""); }
+function montrer(){
+  if (i >= cartes.length){ document.getElementById("memo-recto").textContent = "Série terminée"; document.getElementById("memo-num").textContent = res.filter(function(r){return r==="ok";}).length+" sur "+cartes.length+" sues"; document.getElementById("memo-verso").textContent = "Les cartes à revoir reviendront demain."; memo.setAttribute("aria-pressed","false"); choix.hidden = true; points(); return; }
+  memo.setAttribute("aria-pressed","false"); choix.hidden = true;
+  document.getElementById("memo-recto").textContent = cartes[i].f;
+  document.getElementById("memo-verso").textContent = cartes[i].b;
+  document.getElementById("memo-num").textContent = "Carte "+(i+1)+" sur "+cartes.length;
+  points();
+}
+memo.addEventListener("click", function(){ if (i>=cartes.length) return; var v = memo.getAttribute("aria-pressed")!=="true"; memo.setAttribute("aria-pressed", String(v)); if (v) choix.hidden = false; });
+choix.addEventListener("click", function(e){ var b = e.target.closest("[data-memo]"); if (!b) return; res[i] = b.dataset.memo; i++; setTimeout(montrer, reduit?0:180); memo.focus(); });
+montrer();
+
+/* Question réelle (a1) */
+var q = {opts:["La science sociale qui étudie l’usage de ressources rares pour satisfaire des besoins multiples","L’ensemble des décisions de l’État pour agir sur l’économie","La gestion des comptes d’une entreprise","L’étude des prix fixés par la Banque nationale"], a:0,
+  no:{1:"Ceci définit la politique économique, une action, pas une science.",2:"C’est la comptabilité, une branche de la gestion d’entreprise."},
+  why:"L’économie politique est une science. Elle part de la rareté des ressources face à des besoins illimités."};
+var ul = document.getElementById("options");
+ul.innerHTML = q.opts.map(function(o,k){ return '<li><button class="option" type="button" data-k="'+k+'"><span class="lettre" aria-hidden="true">'+"ABCD"[k]+'</span><span>'+o+'</span></button></li>'; }).join("");
+ul.addEventListener("click", function(e){
+  var b = e.target.closest(".option"); if (!b || b.disabled) return;
+  var k = +b.dataset.k, juste = k===q.a;
+  ul.querySelectorAll(".option").forEach(function(x){ x.disabled = true; if (+x.dataset.k===q.a) x.classList.add("juste"); });
+  if (!juste) b.classList.add("faux");
+  var z = document.getElementById("retour-q");
+  z.className = "retour-q "+(juste?"bien":"mal");
+  z.innerHTML = '<strong>'+(juste?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Juste':'Pas tout à fait')+'</strong>'+(!juste && q.no[k] ? '<p>'+q.no[k]+'</p>' : '')+'<p>'+q.why+'</p>';
+  if (juste){ var bar = document.getElementById("barre"); bar.querySelector("span").style.setProperty("--p", "4%"); bar.setAttribute("aria-valuenow", 4); document.getElementById("barre-texte").textContent = "Première réussite pour cette question. Elle sera acquise après deux autres réussites, d’autres jours."; }
+});
+})();
+</script>
+</body>
+</html>
