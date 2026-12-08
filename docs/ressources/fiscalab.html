@@ -352,6 +352,18 @@ details.aide-masquee > summary { cursor: pointer; font-weight: 600; color: var(-
 @media print{#ec-retour{display:none}}
 </style>
 <script>
+/* Hors de claude.ai : l'enregistrement d'un fichier (capacité « downloads ») passe par un téléchargement ordinaire */
+if (!window.claude) window.claude = { use: function(nom){
+  if (nom !== "downloads") return Promise.resolve(null);
+  return Promise.resolve({ save: function(o){
+    var type = /\.html?$/i.test(o.filename) ? "text/html" : /\.json$/i.test(o.filename) ? "application/json" : "text/plain";
+    var url = URL.createObjectURL(o.data instanceof Blob ? o.data : new Blob([o.data], { type: type + ";charset=utf-8" }));
+    var a = document.createElement("a"); a.href = url; a.download = o.filename || "fichier.txt";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+    return Promise.resolve();
+  } });
+} };
 (function(){
   var nav = document.getElementById("ec-retour"), a = nav.querySelector("a");
   /* Barre sur toute la largeur, quelle que soit la marge de la page */

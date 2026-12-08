@@ -31,7 +31,7 @@ document.addEventListener("click", function(e){
 <style id="github-style">a[href^="ressources/"] svg.ic{display:none}</style>
 """
 
-BARRE_RETOUR = """<nav id="ec-retour" aria-label="Espace cours"><a href="../__CIBLE__">&larr; Espace cours</a></nav>
+BARRE_RETOUR = r"""<nav id="ec-retour" aria-label="Espace cours"><a href="../__CIBLE__">&larr; Espace cours</a></nav>
 <style>
 #ec-retour{all:initial;display:block;box-sizing:border-box;background:#1F4E78;padding:6px 16px;padding-left:max(16px,env(safe-area-inset-left,0px));font:600 15px/1.3 "Source Sans 3","Segoe UI",Roboto,system-ui,sans-serif}
 #ec-retour a{all:initial;display:inline-flex;align-items:center;min-height:32px;color:#FFFFFF;font:inherit;cursor:pointer}
@@ -41,6 +41,18 @@ BARRE_RETOUR = """<nav id="ec-retour" aria-label="Espace cours"><a href="../__CI
 @media print{#ec-retour{display:none}}
 </style>
 <script>
+/* Hors de claude.ai : l'enregistrement d'un fichier (capacité « downloads ») passe par un téléchargement ordinaire */
+if (!window.claude) window.claude = { use: function(nom){
+  if (nom !== "downloads") return Promise.resolve(null);
+  return Promise.resolve({ save: function(o){
+    var type = /\.html?$/i.test(o.filename) ? "text/html" : /\.json$/i.test(o.filename) ? "application/json" : "text/plain";
+    var url = URL.createObjectURL(o.data instanceof Blob ? o.data : new Blob([o.data], { type: type + ";charset=utf-8" }));
+    var a = document.createElement("a"); a.href = url; a.download = o.filename || "fichier.txt";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+    return Promise.resolve();
+  } });
+} };
 (function(){
   var nav = document.getElementById("ec-retour"), a = nav.querySelector("a");
   /* Barre sur toute la largeur, quelle que soit la marge de la page */
