@@ -67,4 +67,4 @@ Nécessite les outils d'artefacts claude.ai (disponibles dans une conversation c
 
 ## Agents
 
-Sept agents dans `.claude/agents/` (testeur élève, architecte de navigation, mobile d'abord, rédacteur d'interface, accessibilité, motivation, contrôleur avant publication). Leur contexte commun est `.claude/contexte-espace-cours.md`. Lancer `controleur-publication` avant toute publication importante.
+Neuf agents dans `.claude/agents/` (testeur élève, architecte de navigation, mobile d'abord, rédacteur d'interface, accessibilité, motivation, marketing digital, création web, contrôleur avant publication). Leur contexte commun est `.claude/contexte-espace-cours.md`. Lancer `controleur-publication` avant toute publication importante.
