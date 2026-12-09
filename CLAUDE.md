@@ -58,6 +58,8 @@ cd docs && python -m http.server 8080
 ```
 Ouvrir http://localhost:8080 au format téléphone et ordinateur. Le mode édition de l'ancien artefact n'existe pas sur GitHub, c'est normal.
 
+`construire.py` lance ensuite le filet de sécurité (`outils/verifier.py`, relançable seul). Ne publier que si le bilan finit par « Tout est bon » ou « Rien ne bloque ». Les ajouts (page, cours, clé) s'inscrivent dans `outils/reference_publication.json`, à committer avec le reste.
+
 ### Publier sur GitHub
 ```bash
 git add -A && git commit -m "<ce qui change>" && git push

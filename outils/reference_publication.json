@@ -1,0 +1,433 @@
+{
+ "_explication": "Liste de référence du filet de sécurité (outils/verifier.py). Une page, un cours ou une clé qui disparaît bloque la publication. Un ajout y est inscrit automatiquement. Ne retirer une ligne qu'avec l'accord de Le K, après une redirection ou une migration.",
+ "pages": [
+  "atelier-evenements-d1",
+  "atelier-flux-cg5",
+  "atelier-marketing-cg4",
+  "biens-rarete-et-prix",
+  "client-mecontent-exercice",
+  "commande-urgente-de-materiel",
+  "commande-urgente-exercice",
+  "entrainement-besoins-et-entreprise",
+  "entrainement-environnement-proche",
+  "erreur-de-livraison",
+  "erreur-de-livraison-exercice",
+  "facture-en-double-exercice",
+  "fiscalab",
+  "fonctions-excel-e3",
+  "histoire-economique",
+  "information-confidentielle-exercice",
+  "la-facture-en-double",
+  "le-client-mecontent",
+  "le-telephone-sonne",
+  "le-telephone-sonne-exercice",
+  "les-priorites-du-lundi-matin",
+  "mini-jeux-afp",
+  "mini-jeux-cfc",
+  "mini-jeux-prequalifiant",
+  "offre-demande-et-prix",
+  "organiser-une-seance-d-equipe",
+  "planifier-un-petit-evenement",
+  "premier-jour-a-l-accueil",
+  "premier-jour-a-l-accueil-exercice",
+  "priorites-du-lundi-exercice",
+  "quiz-cg1-a-cg3",
+  "reclamation-client-exercice",
+  "relancer-un-bon-client",
+  "relancer-un-bon-client-exercice",
+  "remediation-evaluation-2",
+  "revision-assurances",
+  "revision-donnees-et-securite",
+  "revision-generale-b4-economie",
+  "revisions-agence-marketing",
+  "revisions-analyste-de-tableau-de-bord",
+  "revisions-communiquer-dans-l-entreprise",
+  "revisions-conjoncture",
+  "revisions-contexte-economique",
+  "revisions-croissance-economique",
+  "revisions-defi-creatif",
+  "revisions-democratie-et-medias",
+  "revisions-droit-d-auteur",
+  "revisions-espacees",
+  "revisions-evaluation-2",
+  "revisions-fonctions-et-organisation",
+  "revisions-gerer-les-changements",
+  "revisions-mecanismes-du-marche",
+  "revisions-memory-du-concepteur",
+  "revisions-moderateur-de-feed",
+  "revisions-politiques-economiques",
+  "revisions-travail-et-politique-sociale",
+  "seance-d-equipe-exercice",
+  "tension-avec-un-collegue",
+  "tension-avec-un-collegue-exercice",
+  "ticket-de-sortie-besoins-et-entreprise",
+  "ticket-de-sortie-environnement-proche",
+  "un-client-reclame-par-e-mail",
+  "une-information-confidentielle"
+ ],
+ "cours": [
+  "afp-a1",
+  "afp-au-bureau",
+  "afp-c2",
+  "afp-d1",
+  "afp-mini-jeux",
+  "afp2-a",
+  "cfc-au-bureau-2e",
+  "cfc-au-bureau-3e",
+  "cfc-b4",
+  "cfc-c6",
+  "cfc-comptabilite",
+  "cfc-dco-e12",
+  "cfc-dco-e3",
+  "cfc-mini-jeux-2e",
+  "cfc-r3",
+  "fiscalab",
+  "prequalifiant-au-bureau",
+  "prequalifiant-cg1-cg2",
+  "prequalifiant-cg3",
+  "prequalifiant-cg4",
+  "prequalifiant-cg5",
+  "prequalifiant-mini-jeux",
+  "prequalifiant-revisions",
+  "ressources-economie"
+ ],
+ "cles": {
+  "index.html": [
+   "2afp-assurances-revision-v1",
+   "2cd-e12-ch17-droit-auteur-revision-v1",
+   "a1-changements-revision-v1",
+   "atelier-evenement-d1-afp-v1",
+   "atelier-flux-cg5-cs1-v1",
+   "atelier-marketing-cg4-v1",
+   "c2-ca32-revision-v1",
+   "ca4a-revision-v1",
+   "dc-eval1-entrainement-environnement-v1",
+   "dc-eval1-entrainement-v1",
+   "dc-eval2-remediation-v1",
+   "dc-eval2-revision-v1",
+   "e3-ch12-v1",
+   "espace-cours-avant-import-v1",
+   "espace-cours-classe-v1",
+   "espace-cours-ecran-accueil-masque-v1",
+   "espace-cours-faits-v1",
+   "espace-cours-faits-v2",
+   "espace-cours-recents-v1",
+   "espace-cours-sauvegarde-v1",
+   "espace-cours-theme-v1",
+   "espace-cours-visite",
+   "espace-cours-visites-v1",
+   "fiscalab.v1",
+   "minijeux-afp:v1",
+   "minijeux-cfc:v1",
+   "minijeux-preq:v1",
+   "rev_theme",
+   "revisions-espacees:theme",
+   "revisions-espacees:v1"
+  ],
+  "ressources/atelier-evenements-d1.html": [
+   "atelier-evenement-d1-afp-v1",
+   "espace-cours-theme-v1"
+  ],
+  "ressources/atelier-flux-cg5.html": [
+   "atelier-flux-cg5-cs1-v1",
+   "espace-cours-theme-v1"
+  ],
+  "ressources/atelier-marketing-cg4.html": [
+   "atelier-marketing-cg4-v1",
+   "espace-cours-theme-v1"
+  ],
+  "ressources/biens-rarete-et-prix.html": [
+   "espace-cours-theme-v1"
+  ],
+  "ressources/client-mecontent-exercice.html": [
+   "au-bureau-03-exercice-v1",
+   "espace-cours-theme-v1"
+  ],
+  "ressources/commande-urgente-de-materiel.html": [
+   "au-bureau-05-guide-v1",
+   "espace-cours-theme-v1"
+  ],
+  "ressources/commande-urgente-exercice.html": [
+   "au-bureau-05-exercice-v1",
+   "espace-cours-theme-v1"
+  ],
+  "ressources/entrainement-besoins-et-entreprise.html": [
+   "dc-eval1-entrainement-v1",
+   "espace-cours-theme-v1"
+  ],
+  "ressources/entrainement-environnement-proche.html": [
+   "dc-eval1-entrainement-environnement-v1",
+   "espace-cours-theme-v1"
+  ],
+  "ressources/erreur-de-livraison-exercice.html": [
+   "au-bureau-12-exercice-v1",
+   "espace-cours-theme-v1"
+  ],
+  "ressources/erreur-de-livraison.html": [
+   "au-bureau-12-guide-v1",
+   "espace-cours-theme-v1"
+  ],
+  "ressources/facture-en-double-exercice.html": [
+   "au-bureau-04-exercice-v1",
+   "espace-cours-theme-v1"
+  ],
+  "ressources/fiscalab.html": [
+   "espace-cours-theme-v1",
+   "fiscalab.enseignant",
+   "fiscalab.test",
+   "fiscalab.v1"
+  ],
+  "ressources/fonctions-excel-e3.html": [
+   "e3-ch12-v1",
+   "espace-cours-theme-v1"
+  ],
+  "ressources/histoire-economique.html": [
+   "espace-cours-theme-v1",
+   "histo-eco"
+  ],
+  "ressources/information-confidentielle-exercice.html": [
+   "au-bureau-09-exercice-v1",
+   "espace-cours-theme-v1"
+  ],
+  "ressources/la-facture-en-double.html": [
+   "au-bureau-04-guide-v1",
+   "espace-cours-theme-v1"
+  ],
+  "ressources/le-client-mecontent.html": [
+   "au-bureau-03-guide-v1",
+   "espace-cours-theme-v1"
+  ],
+  "ressources/le-telephone-sonne-exercice.html": [
+   "au-bureau-02-exercice-v1",
+   "espace-cours-theme-v1"
+  ],
+  "ressources/le-telephone-sonne.html": [
+   "au-bureau-02-guide-v1",
+   "espace-cours-theme-v1"
+  ],
+  "ressources/les-priorites-du-lundi-matin.html": [
+   "au-bureau-07-guide-v1",
+   "espace-cours-theme-v1"
+  ],
+  "ressources/mini-jeux-afp.html": [
+   "espace-cours-theme-v1",
+   "minijeux-afp:v1"
+  ],
+  "ressources/mini-jeux-cfc.html": [
+   "espace-cours-theme-v1",
+   "minijeux-cfc:v1"
+  ],
+  "ressources/mini-jeux-prequalifiant.html": [
+   "espace-cours-theme-v1",
+   "minijeux-preq:v1"
+  ],
+  "ressources/offre-demande-et-prix.html": [
+   "espace-cours-theme-v1",
+   "od-tab"
+  ],
+  "ressources/organiser-une-seance-d-equipe.html": [
+   "au-bureau-08-guide-v1",
+   "espace-cours-theme-v1"
+  ],
+  "ressources/planifier-un-petit-evenement.html": [
+   "espace-cours-theme-v1"
+  ],
+  "ressources/premier-jour-a-l-accueil-exercice.html": [
+   "au-bureau-01-exercice-v1",
+   "espace-cours-theme-v1"
+  ],
+  "ressources/premier-jour-a-l-accueil.html": [
+   "au-bureau-01-guide-v1",
+   "espace-cours-theme-v1"
+  ],
+  "ressources/priorites-du-lundi-exercice.html": [
+   "au-bureau-07-exercice-v1",
+   "espace-cours-theme-v1"
+  ],
+  "ressources/quiz-cg1-a-cg3.html": [
+   "espace-cours-theme-v1",
+   "quiz-cg1-cg3-prof"
+  ],
+  "ressources/reclamation-client-exercice.html": [
+   "au-bureau-06-exercice-v1",
+   "espace-cours-theme-v1"
+  ],
+  "ressources/relancer-un-bon-client-exercice.html": [
+   "au-bureau-11-exercice-v1",
+   "espace-cours-theme-v1"
+  ],
+  "ressources/relancer-un-bon-client.html": [
+   "au-bureau-11-guide-v1",
+   "espace-cours-theme-v1"
+  ],
+  "ressources/remediation-evaluation-2.html": [
+   "dc-eval2-remediation-v1",
+   "espace-cours-theme-v1"
+  ],
+  "ressources/revision-assurances.html": [
+   "2afp-assurances-revision-v1",
+   "espace-cours-theme-v1"
+  ],
+  "ressources/revision-donnees-et-securite.html": [
+   "espace-cours-theme-v1"
+  ],
+  "ressources/revision-generale-b4-economie.html": [
+   "espace-cours-theme-v1",
+   "rev_B4_Revision",
+   "rev_theme"
+  ],
+  "ressources/revisions-agence-marketing.html": [
+   "espace-cours-theme-v1",
+   "rev_C6_Ch29",
+   "rev_C6_Ch29_agence",
+   "rev_C6_Ch29_defi",
+   "rev_theme"
+  ],
+  "ressources/revisions-analyste-de-tableau-de-bord.html": [
+   "espace-cours-theme-v1",
+   "rev_C6_Ch33",
+   "rev_C6_Ch33_agence",
+   "rev_C6_Ch33_dash",
+   "rev_C6_Ch33_defi",
+   "rev_C6_Ch33_feed",
+   "rev_C6_Ch33_memory",
+   "rev_theme"
+  ],
+  "ressources/revisions-communiquer-dans-l-entreprise.html": [
+   "espace-cours-theme-v1",
+   "rev_C6_Ch16",
+   "rev_theme"
+  ],
+  "ressources/revisions-conjoncture.html": [
+   "espace-cours-theme-v1",
+   "rev_B4_Ch20",
+   "rev_theme"
+  ],
+  "ressources/revisions-contexte-economique.html": [
+   "espace-cours-theme-v1",
+   "rev_B4_Ch16",
+   "rev_theme"
+  ],
+  "ressources/revisions-croissance-economique.html": [
+   "espace-cours-theme-v1",
+   "rev_B4_Ch19",
+   "rev_theme"
+  ],
+  "ressources/revisions-defi-creatif.html": [
+   "espace-cours-theme-v1",
+   "rev_C6_Ch30",
+   "rev_C6_Ch30_agence",
+   "rev_C6_Ch30_defi",
+   "rev_theme"
+  ],
+  "ressources/revisions-democratie-et-medias.html": [
+   "ca4a-revision-v1",
+   "espace-cours-theme-v1"
+  ],
+  "ressources/revisions-droit-d-auteur.html": [
+   "2cd-e12-ch17-droit-auteur-revision-v1",
+   "espace-cours-theme-v1"
+  ],
+  "ressources/revisions-espacees.html": [
+   "espace-cours-theme-v1",
+   "revisions-espacees:enseignant:v1",
+   "revisions-espacees:theme",
+   "revisions-espacees:v1"
+  ],
+  "ressources/revisions-evaluation-2.html": [
+   "dc-eval2-revision-v1",
+   "espace-cours-theme-v1"
+  ],
+  "ressources/revisions-fonctions-et-organisation.html": [
+   "c2-ca32-revision-v1",
+   "espace-cours-theme-v1"
+  ],
+  "ressources/revisions-gerer-les-changements.html": [
+   "a1-changements-revision-v1",
+   "espace-cours-theme-v1"
+  ],
+  "ressources/revisions-mecanismes-du-marche.html": [
+   "espace-cours-theme-v1",
+   "rev_B4_Ch17",
+   "rev_theme"
+  ],
+  "ressources/revisions-memory-du-concepteur.html": [
+   "espace-cours-theme-v1",
+   "rev_C6_Ch31",
+   "rev_C6_Ch31_agence",
+   "rev_C6_Ch31_defi",
+   "rev_C6_Ch31_memory",
+   "rev_theme"
+  ],
+  "ressources/revisions-moderateur-de-feed.html": [
+   "espace-cours-theme-v1",
+   "rev_C6_Ch32",
+   "rev_C6_Ch32_agence",
+   "rev_C6_Ch32_defi",
+   "rev_C6_Ch32_feed",
+   "rev_C6_Ch32_memory",
+   "rev_theme"
+  ],
+  "ressources/revisions-politiques-economiques.html": [
+   "espace-cours-theme-v1",
+   "rev_B4_Ch21",
+   "rev_theme"
+  ],
+  "ressources/revisions-travail-et-politique-sociale.html": [
+   "espace-cours-theme-v1",
+   "rev_B4_Ch18",
+   "rev_theme"
+  ],
+  "ressources/seance-d-equipe-exercice.html": [
+   "au-bureau-08-exercice-v1",
+   "espace-cours-theme-v1"
+  ],
+  "ressources/tension-avec-un-collegue-exercice.html": [
+   "au-bureau-10-exercice-v1",
+   "espace-cours-theme-v1"
+  ],
+  "ressources/tension-avec-un-collegue.html": [
+   "au-bureau-10-guide-v1",
+   "espace-cours-theme-v1"
+  ],
+  "ressources/ticket-de-sortie-besoins-et-entreprise.html": [
+   "dc-eval1-ticket-prenom",
+   "espace-cours-theme-v1"
+  ],
+  "ressources/ticket-de-sortie-environnement-proche.html": [
+   "dc-eval1-ticket-prenom",
+   "espace-cours-theme-v1"
+  ],
+  "ressources/un-client-reclame-par-e-mail.html": [
+   "au-bureau-06-guide-v1",
+   "espace-cours-theme-v1"
+  ],
+  "ressources/une-information-confidentielle.html": [
+   "au-bureau-09-guide-v1",
+   "espace-cours-theme-v1"
+  ]
+ },
+ "cles_enseignant": [
+  "fiscalab.enseignant",
+  "quiz-cg1-cg3-prof",
+  "revisions-espacees:enseignant:v1"
+ ],
+ "externes_a_la_demande": {
+  "_pourquoi": "Fichiers chargés depuis un autre site seulement quand on utilise une fonction précise, jamais à l'ouverture d'une page.",
+  "cdnjs.cloudflare.com": [
+   "index.html",
+   "ressources/revisions-espacees.html"
+  ],
+  "fonts.googleapis.com": [
+   "index.html"
+  ],
+  "fonts.gstatic.com": [
+   "index.html"
+  ]
+ },
+ "_externes_detail": {
+  "index.html, cdnjs.cloudflare.com": "QR code du mode projection, lecteur PDF du mode édition (artefact seulement)",
+  "index.html, fonts.googleapis.com et fonts.gstatic.com": "page exportée par le mode édition (artefact seulement)",
+  "ressources/revisions-espacees.html, cdnjs.cloudflare.com": "QR code des résultats, quand l'élève l'affiche"
+ }
+}

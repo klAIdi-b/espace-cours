@@ -132,7 +132,6 @@ footer.pied button{background:none;border:0;color:var(--muted);text-decoration:u
   </footer>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script>
 "use strict";
 // ───────── Réglages ─────────
@@ -1032,8 +1031,10 @@ function vueResultats(){
   const majQR = id => {
     const code = coder(id), url = LIEN ? LIEN + "#" + code : code;
     $("#code-txt").textContent = code;
-    try { const q = qrcode(0, "M"); q.addData(url); q.make(); $("#qr").innerHTML = q.createSvgTag({ cellSize: 4, margin: 2, scalable: true }); }
-    catch(e){ $("#qr").innerHTML = `<p class="muted" style="color:#333">QR code indisponible : donnez le code ci-dessous.</p>`; }
+    const dessiner = () => { try { const q = qrcode(0, "M"); q.addData(url); q.make(); $("#qr").innerHTML = q.createSvgTag({ cellSize: 4, margin: 2, scalable: true }); }
+    catch(e){ $("#qr").innerHTML = `<p class="muted" style="color:#333">QR code indisponible : donnez le code ci-dessous.</p>`; } };
+    if (window.qrcode) return dessiner();
+    const s = document.createElement("script"); s.src = "https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"; s.onload = s.onerror = dessiner; document.head.appendChild(s);
   };
   majQR(chap);
   const sel = $("#chap-qr"); if (sel) sel.onchange = () => majQR(sel.value);

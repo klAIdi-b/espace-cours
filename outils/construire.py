@@ -235,8 +235,20 @@ def liens_espacees(data):
     return out
 
 
+def donnees_publiques(data):
+    """Étape 12 (09.12.2026) : le site GitHub n'a pas de mode édition, il ne publie donc que ce que les élèves voient.
+    Chapitres cachés (visible: false, quiz Kahoot de l'enseignant), « Corrections en vidéo » vides et chapitres des cours
+    archivés sont retirés des données publiées. Le cours archivé garde son identifiant : son adresse affiche « cours archivé »."""
+    d = copy.deepcopy(data)
+    for f in d["filieres"]:
+        for c in f["cours"]:
+            if c.get("archive"): c["chapitres"] = []
+            else: c["chapitres"] = [ch for ch in c["chapitres"] if ch.get("visible") and not (ch.get("id") == "corrections-video" and not ch.get("ressources"))]
+    return d
+
+
 def version_github(gabarit, data, noms):
-    page = gabarit.replace("__SITE_DATA__", json_dans_html(data)).replace("__LIEN_SITE__", BASE)
+    page = gabarit.replace("__SITE_DATA__", json_dans_html(donnees_publiques(data))).replace("__LIEN_SITE__", BASE)
     page = page.replace("__AVANCEMENT_DATA__", json_dans_html(avancements(noms)))
     page = page.replace("__ESPACEES_DATA__", json_dans_html(liens_espacees(data)))
     page = page.replace("<html>", '<html lang="fr">', 1)
@@ -301,6 +313,11 @@ def main():
     n = version_github(gabarit, data, noms)
     version_artefact(gabarit_artefact(), data)
     print(f"docs/ construit ({n} ressources), artefact/index.html construit (liens {CONFIG['liens_dans_artefact']})")
+    # Étape 12 (09.12.2026) : filet de sécurité, les contrôles avant publication tournent à chaque construction
+    import verifier as filet
+    bilan = filet.controler(RACINE)
+    filet.afficher(bilan)
+    if bilan.bloquants: sys.exit(1)
 
 
 if __name__ == "__main__":
