@@ -129,6 +129,15 @@ Page `#ma-progression`, ouverte par « Transférer ma progression » en bas de c
 
 Compteur de l'accueil : « N pages d'exercices en ligne, dont X mini-jeux et Y pour Au bureau ». Chaque page compte une fois (exemple guidé et exercice d'Au bureau compris), rien de caché n'est compté.
 
+## Artefact claude.ai (09.12.2026, étape 13)
+
+L'accueil de l'artefact « Espace cours commerce » (`src/portail_artefact.html`) prend l'apparence « Carnet vif », au plus près du site GitHub. Apparence seulement : navigation, liens (`liens_dans_artefact` à `"claude"`), clés d'enregistrement et mode édition ne changent pas.
+- Feuille : le bloc « Carnet vif, étape 1 » de `src/portail.html` est repris tel quel à la fin de la feuille de l'artefact (couleurs claires et sombres, onglets en pilules, boutons, cartes aux couleurs de la filière, coche menthe, accueil, page de cours). En plus, les chapitres de la page de cours deviennent des cartes blanches au trait fin, comme sur GitHub. La navigation au pouce (barre d'onglets en bas) et la page de cours avec « Votre prochain pas » restent propres au site GitHub.
+- Polices : l'artefact est un seul fichier, Bricolage Grotesque et Atkinson Hyperlegible Next y sont intégrées en base64 (environ 150 ko). Plus aucune requête vers Google Fonts, ni à l'ouverture ni dans la page republiée depuis le mode édition (`construireDocument`).
+- Logo : le carnet à signet (`logoCarnet()`) remplace l'initiale dans l'en-tête et l'onglet « Tous les cours ».
+- Une couleur par filière (`stylesFiliere`), comme sur GitHub. Barre du navigateur couleur papier.
+- Mode édition : bandeau « Modifications non publiées » et ses boutons gardent leurs couleurs d'avant (jaune brouillon), avec la forme des boutons du carnet.
+
 ## Ce qu'on s'interdit
 
 Traceurs, polices ou scripts chargés d'un autre site, couleurs vives en grand aplat derrière du texte long, animations qui récompensent artificiellement, tiret cadratin.
