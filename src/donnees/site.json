@@ -4,7 +4,7 @@
   "soustitre": "Commerce, économie et bureautique",
   "titreAccueil": "Vos cours, vos exercices, votre rythme",
   "message": "Choisissez votre classe et commencez. Chaque exercice se corrige tout de suite, sur ordinateur comme sur téléphone.",
-  "maj": "04.12.2026",
+  "maj": "09.12.2026",
   "rev": "fiscalab041226",
   "aliasClasses": {
    "classe-3e-annee-cfc": "3e CFC",
@@ -1508,6 +1508,79 @@
        ]
       }
      ]
+    },
+    {
+     "id": "cfc-mini-jeux-3e",
+     "titre": "Mini-jeux CFC",
+     "classe": "3e CFC",
+     "jeux": true,
+     "description": "Les mini-jeux de la 3e CFC, Économie (B4) et Marketing (C6).",
+     "chapitres": [
+      {
+       "id": "c1",
+       "titre": "Économie (B4)",
+       "resume": "",
+       "visible": true,
+       "ressources": [
+        {
+         "id": "rj13",
+         "titre": "Qui paie ?",
+         "type": "entrainement",
+         "url": "ressources/mini-jeux-cfc-3e.html#qui-paie",
+         "date": "09.12.2026",
+         "note": "Chapitre 18. Assurances sociales, formes de chômage, RHT."
+        },
+        {
+         "id": "rj14",
+         "titre": "Où est l'erreur ?",
+         "type": "entrainement",
+         "url": "ressources/mini-jeux-cfc-3e.html#ou-est-l-erreur",
+         "date": "09.12.2026",
+         "note": "Chapitres 16 à 20. Biens, inflation, PIB, conjoncture."
+        },
+        {
+         "id": "rj15",
+         "titre": "Quel levier ?",
+         "type": "entrainement",
+         "url": "ressources/mini-jeux-cfc-3e.html#quel-levier",
+         "date": "09.12.2026",
+         "note": "Chapitre 21. Qui décide, quel instrument, quelle fonction de l'impôt."
+        }
+       ]
+      },
+      {
+       "id": "c2",
+       "titre": "Marketing (C6)",
+       "resume": "",
+       "visible": true,
+       "ressources": [
+        {
+         "id": "rj16",
+         "titre": "Quel indicateur ?",
+         "type": "entrainement",
+         "url": "ressources/mini-jeux-cfc-3e.html#quel-indicateur",
+         "date": "09.12.2026",
+         "note": "Chapitre 33. Visibilité, conversion, coût et rentabilité."
+        },
+        {
+         "id": "rj17",
+         "titre": "Force ou opportunité ?",
+         "type": "entrainement",
+         "url": "ressources/mini-jeux-cfc-3e.html#force-ou-opportunite",
+         "date": "09.12.2026",
+         "note": "Chapitre 31. SWOT, SWOT croisée, grille PESTEL."
+        },
+        {
+         "id": "rj18",
+         "titre": "Le brief à corriger",
+         "type": "entrainement",
+         "url": "ressources/mini-jeux-cfc-3e.html#le-brief",
+         "date": "09.12.2026",
+         "note": "Chapitres 16, 29, 30 et 32. Note interne, stratégie, brief, diffusion."
+        }
+       ]
+      }
+     ]
     }
    ]
   },
@@ -1698,6 +1771,10 @@
   {
    "quand": "2026-12-04T12:00:00.000Z",
    "resume": "1 cours ajouté, 1 ressource ajoutée (Fiscalab, avec son onglet dans l'en-tête)"
+  },
+  {
+   "quand": "2026-12-09T17:05:19.000Z",
+   "resume": "1 cours ajouté, 6 ressources ajoutées (Mini-jeux CFC de 3e)"
   }
  ]
 }

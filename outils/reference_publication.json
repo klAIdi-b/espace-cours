@@ -24,6 +24,7 @@
   "les-priorites-du-lundi-matin",
   "mini-jeux-afp",
   "mini-jeux-cfc",
+  "mini-jeux-cfc-3e",
   "mini-jeux-prequalifiant",
   "offre-demande-et-prix",
   "organiser-une-seance-d-equipe",
@@ -80,6 +81,7 @@
   "cfc-dco-e12",
   "cfc-dco-e3",
   "cfc-mini-jeux-2e",
+  "cfc-mini-jeux-3e",
   "cfc-r3",
   "fiscalab",
   "prequalifiant-au-bureau",
@@ -117,6 +119,7 @@
    "espace-cours-visite",
    "espace-cours-visites-v1",
    "fiscalab.v1",
+   "mini-jeux-cfc-3e:v1",
    "minijeux-afp:v1",
    "minijeux-cfc:v1",
    "minijeux-preq:v1",
@@ -405,6 +408,10 @@
   "ressources/une-information-confidentielle.html": [
    "au-bureau-09-guide-v1",
    "espace-cours-theme-v1"
+  ],
+  "ressources/mini-jeux-cfc-3e.html": [
+   "espace-cours-theme-v1",
+   "mini-jeux-cfc-3e:v1"
   ]
  },
  "cles_enseignant": [
