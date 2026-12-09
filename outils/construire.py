@@ -18,6 +18,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import couche_ressources  # Carnet vif, étape 6 (08.12.2026)
+import application  # application installable, étape 10 (09.12.2026)
 
 RACINE = Path(__file__).resolve().parent.parent
 SRC, DOCS, ARTEFACT = RACINE / "src", RACINE / "docs", RACINE / "artefact"
@@ -125,6 +126,8 @@ if (!window.claude) window.claude = { use: function(nom){
     if (v !== "dark" && v !== "light") v = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
     d.setAttribute("data-theme", v === "dark" ? "light" : "dark");
   });
+  /* Étape 9 (09.12.2026) : ouverte depuis un cours (?depuis=cfc-b4), la flèche ramène à ce cours */
+  try { var dp = new URLSearchParams(location.search).get("depuis"); if (dp && /^[a-z0-9-]+$/.test(dp)) a.setAttribute("href", "../#" + dp); } catch(x){}
   a.addEventListener("click", function(e){
     try {
       var r = document.referrer;
@@ -210,10 +213,38 @@ def avancements(noms):
     return a
 
 
+# Étape 9 (09.12.2026) : « Révisions espacées, chapitre N » ouvre la page sur les chapitres du cours (?chapitres=…&depuis=…)
+BRANCHES_ESPACEES = {"cfc-b4": "B4 Économie", "cfc-dco-e12": "DCO E1-E2", "cfc-comptabilite": "Comptabilité"}
+
+
+def liens_espacees(data):
+    p = SRC / "ressources" / "revisions-espacees.html"
+    if not p.exists(): return {}
+    chs = re.findall(r'\{ id: "([a-z0-9]+)", titre: "([^"]*)", branche: "([^"]*)"', p.read_text(encoding="utf8"))
+    out = {}
+    for f in data["filieres"]:
+        for c in f["cours"]:
+            br = BRANCHES_ESPACEES.get(c["id"])
+            for ch in c.get("chapitres", []):
+                for r in ch["ressources"]:
+                    if (r.get("url") or "") != "ressources/revisions-espacees.html" or not br: continue
+                    m = re.match(r"chapitre\s+(\d+)", ch.get("titre", ""), re.I)
+                    suite = r.get("titre", "").split(",", 1)[-1].strip().lower()
+                    ids = [i for i, ti, b in chs if b == br and (ti.startswith(f"Ch. {m.group(1)},") if m else ti.lower() == suite)]
+                    if ids: out[f'{c["id"]}|{r["id"]}'] = "chapitres=" + ",".join(ids) + "&depuis=" + c["id"]
+    return out
+
+
 def version_github(gabarit, data, noms):
     page = gabarit.replace("__SITE_DATA__", json_dans_html(data)).replace("__LIEN_SITE__", BASE)
     page = page.replace("__AVANCEMENT_DATA__", json_dans_html(avancements(noms)))
+    page = page.replace("__ESPACEES_DATA__", json_dans_html(liens_espacees(data)))
     page = page.replace("<html>", '<html lang="fr">', 1)
+    appli = CONFIG.get("application", False) is True  # étape 10 (09.12.2026) : interrupteur de l'application installable
+    if appli:
+        k = page.find("</head>")
+        v_appli = application.version(RACINE)
+        page = page[:k] + application.TETE_PORTAIL.replace("__VERSION__", v_appli) + page[k:]
     k = page.rfind("</body>")  # la dernière : le code du portail contient lui-même « </body> » dans une chaîne
     page = page[:k] + CLIC_MEME_ONGLET + page[k:] if k >= 0 else page + CLIC_MEME_ONGLET
     if DOCS.exists(): shutil.rmtree(DOCS)
@@ -230,10 +261,11 @@ def version_github(gabarit, data, noms):
         t = couche_commune(t)
         t, _, _ = couche_ressources.appliquer(t)
         barre = (BARRE_RETOUR.replace("__CIBLE__", "#" + cours[nom] if nom in cours else "").replace("__LOGO__", LOGO)
-                 .replace("__BOUTON_THEME__", bouton) + SCRIPT_BARRE)
+                 .replace("__BOUTON_THEME__", bouton) + SCRIPT_BARRE + (application.SCRIPT_RESSOURCE if appli else ""))
         m = re.search(r"<body[^>]*>", t, re.I)
         t = t[:m.end()] + "\n" + barre + t[m.end():] if m else barre + t
         (DOCS / "ressources" / f"{nom}.html").write_text(t, encoding="utf8")
+    application.construire(DOCS, appli, v_appli if appli else None)  # en dernier : la version du service worker est l'empreinte de tout docs/
     return len(noms)
 
 

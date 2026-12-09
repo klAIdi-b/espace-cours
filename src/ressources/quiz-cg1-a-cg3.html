@@ -249,6 +249,7 @@ function question(){
   var clock=txt("span",{class:"clock",id:"clock","aria-live":"off"},String(DUREE));
   right.appendChild(clock); top.appendChild(right); app.appendChild(top);
   var tb=h("div",{class:"timer"}), bar=h("i"); tb.appendChild(bar); app.appendChild(tb);
+  if(!S.partie){ clock.hidden=true; tb.hidden=true; } /* entraînement : sans limite de temps (09.12.2026) */
   var qb=h("div",{class:"qbox"});
   if(q.t==="image"){ var pic=h("div",{class:"pic"}); pic.appendChild(txt("span",{class:"ms","aria-hidden":"true"},q.i)); pic.appendChild(txt("small",null,q.cap)); qb.appendChild(pic); }
   qb.appendChild(txt("h2",{id:"q-title",tabindex:"-1"},q.q)); app.appendChild(qb);
@@ -266,7 +267,7 @@ function question(){
     var juste = k!==null && it.order[k]===0;
     S.parG[q.g][1]++;
     var gain=0, bonus=0, base=0;
-    if(juste){ S.serie++; S.best=Math.max(S.best,S.serie); S.justes++; S.parG[q.g][0]++; bonus=Math.min(500,100*(S.serie-1)); var el=Math.min(DUREE,(Date.now()-t0)/1000); base=Math.round(BASE*(1-el/DUREE/2)); gain=base+bonus; S.score+=gain; }
+    if(juste){ S.serie++; S.best=Math.max(S.best,S.serie); S.justes++; S.parG[q.g][0]++; bonus=Math.min(500,100*(S.serie-1)); var el=S.partie?Math.min(DUREE,(Date.now()-t0)/1000):0; base=Math.round(BASE*(1-el/DUREE/2)); gain=base+bonus; S.score+=gain; }
     else { S.serie=0; S.erreurs.push({ q:q.q, r:q.o[0] }); }
     btns.forEach(function(b,j){ b.disabled=true; if(it.order[j]===0){ b.classList.add("good"); b.appendChild(txt("span",{class:"mark ms","aria-hidden":"true"},"check_circle")); } else if(j===k){ b.appendChild(txt("span",{class:"mark ms","aria-hidden":"true"},"cancel")); } else b.classList.add("dim"); });
     if(k!==null && it.order[k]!==0) btns[k].classList.remove("dim");
@@ -275,15 +276,15 @@ function question(){
     if(juste){ big.innerHTML='<span class="ms" aria-hidden="true">celebration</span> Juste <span class="pts">+'+fmt(gain)+'</span>'; if(S.serie>=2) big.appendChild(h("span",{class:"streak"},'<span class="ms" aria-hidden="true" style="font-size:16px">bolt</span>Série de '+S.serie+(bonus?' · bonus +'+bonus:''))); }
     else big.innerHTML='<span class="ms" aria-hidden="true">'+(k===null?"hourglass_empty":"sentiment_dissatisfied")+'</span> '+(k===null?"Temps écoulé":"Raté");
     fb.appendChild(big);
-    if(juste) fb.appendChild(txt("p",{style:"font-size:14px"},"Rapidité, "+fmt(base)+" points sur 1000"+(bonus?", plus le bonus de série.":".")));
+    if(juste && S.partie) fb.appendChild(txt("p",{style:"font-size:14px"},"Rapidité, "+fmt(base)+" points sur 1000"+(bonus?", plus le bonus de série.":".")));
     fb.appendChild(txt("p",null,q.e));
     var nx=txt("button",{class:"btn",id:"suivant"},S.i<S.qs.length-1?"Question suivante":"Voir mon résultat");
     nx.addEventListener("click",function(){ S.i++; if(S.i<S.qs.length) question(); else fin(); });
     fb.appendChild(nx); app.appendChild(fb); nx.focus();
     app.querySelector(".score").innerHTML="<b>"+fmt(S.score)+"</b> pts";
   }
-  bar.style.transition="transform "+DUREE+"s linear"; requestAnimationFrame(function(){ requestAnimationFrame(function(){ bar.style.transform="scaleX(0)"; }); });
-  timerId=setInterval(function(){ var r=Math.max(0,DUREE-Math.floor((Date.now()-t0)/1000)); clock.textContent=String(r); if(r<=5) tb.classList.add("low"); if(r<=0){ repondre(null); } },250);
+  if(S.partie){ bar.style.transition="transform "+DUREE+"s linear"; requestAnimationFrame(function(){ requestAnimationFrame(function(){ bar.style.transform="scaleX(0)"; }); });
+  timerId=setInterval(function(){ var r=Math.max(0,DUREE-Math.floor((Date.now()-t0)/1000)); clock.textContent=String(r); if(r<=5) tb.classList.add("low"); if(r<=0){ repondre(null); } },250); }
   var onKey=function(e){ if(fini){ document.removeEventListener("keydown",onKey); return; } var n=parseInt(e.key,10); if(n>=1&&n<=btns.length){ document.removeEventListener("keydown",onKey); repondre(n-1); } };
   document.addEventListener("keydown",onKey);
   document.getElementById("q-title").focus({preventScroll:true});

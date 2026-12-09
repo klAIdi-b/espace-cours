@@ -603,6 +603,22 @@ body::before{background:var(--entete)}
   .fil-haut > [aria-current]{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 }
 
+/* ===== Application installable (09.12.2026) : invitation, hors connexion, nouvelle version ===== */
+.invite-appli{display:grid;grid-template-columns:56px 1fr;gap:4px 14px;border:2px solid var(--encre);border-radius:var(--r-bloc);background:var(--surface);padding:var(--e-4);margin:0 0 var(--e-4)}
+.invite-appli:empty{display:none}
+.invite-appli .ia-icone{width:56px;height:56px;border-radius:14px;background:#F7F4EE;border:1px solid var(--trait);display:grid;place-items:center}
+.invite-appli .ia-icone svg{width:40px;height:40px}
+.invite-appli h2{font-size:1.2rem;margin:0;align-self:center}
+.invite-appli p{grid-column:1/-1;margin:var(--e-2) 0 0;color:var(--doux)}
+.invite-appli ol{grid-column:1/-1;margin:var(--e-2) 0 0;padding-left:1.4em;display:grid;gap:var(--e-1)}
+.invite-appli .ia-note{grid-column:1/-1;margin-top:var(--e-2);padding:var(--e-2) var(--e-3);border-radius:12px;background:var(--surface-2);color:var(--encre)}
+.invite-appli .ia-actions{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:var(--e-2);margin-top:var(--e-3)}
+.ec-hl-bandeau{display:flex;gap:10px;align-items:flex-start;margin:0;padding:10px 16px;background:var(--surface-2);border-bottom:1px solid var(--trait);color:var(--encre)}
+.ec-hl{display:inline-flex;align-items:center;gap:4px;margin-left:8px;padding:1px 9px 1px 6px;border-radius:999px;border:1px solid var(--signal-texte);color:var(--signal-texte);background:var(--surface-2);font-size:.8rem;font-weight:700;white-space:nowrap;vertical-align:middle}
+.ec-hl svg{width:14px;height:14px}
+.ec-maj{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(88px + env(safe-area-inset-bottom,0px));width:min(528px,calc(100% - 24px));z-index:60;display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--surface);color:var(--encre);border:2px solid var(--encre);border-radius:18px;padding:12px 14px;box-shadow:0 8px 28px rgba(0,0,0,.18)}
+.ec-maj p{flex:1 1 200px;margin:0}
+
 /* ===== Aide « écran d'accueil » (25.11.2026) : seulement sur écran tactile ===== */
 .ecran-accueil{display:none}
 @media (pointer:coarse){
@@ -860,6 +876,7 @@ h1,h2,h3{font-family:var(--f-titre);font-weight:800;letter-spacing:-.02em;line-h
 
 <script type="application/json" id="site-data">__SITE_DATA__</script>
 <script type="application/json" id="avancement-data">__AVANCEMENT_DATA__</script>
+<script type="application/json" id="espacees-data">__ESPACEES_DATA__</script>
 
 <script id="app-code">
 (function(){
@@ -896,11 +913,48 @@ Object.defineProperty(etat, "publication", { get:function(){ return etat.session
 document.documentElement.setAttribute("data-session", etat.session);
 var app = document.getElementById("app");
 var TYPES = { cours:"Cours interactif", entrainement:"Entraînement", ticket:"Ticket de sortie", quiz:"Quiz", revision:"Révision", remediation:"Remédiation", document:"Document", lien:"Lien", video:"Vidéo" };
-var CLE_RECENTS = "espace-cours-recents-v1", CLE_THEME = "espace-cours-theme-v1";
+var CLE_RECENTS = "espace-cours-recents-v1", CLE_THEME = "espace-cours-theme-v1", TITRE_SITE = document.title;
+/* Étape 10 (09.12.2026) : application installable. Visites comptées sur l'appareil seulement (une par session), pour l'invitation. */
+if (window.EC_APPLI){
+  try { if (!sessionStorage.getItem("espace-cours-visite")){ sessionStorage.setItem("espace-cours-visite", "1"); localStorage.setItem("espace-cours-visites-v1", JSON.stringify((+JSON.parse(localStorage.getItem("espace-cours-visites-v1") || "0") || 0) + 1)); } } catch(e){}
+  addEventListener("online", function(){ appliEtat(); }); addEventListener("offline", function(){ appliEtat(); });
+  if ("serviceWorker" in navigator){
+    /* Bandeau seulement si la page affichée est plus ancienne que la version installée, ou servie hors connexion puis dépassée */
+    navigator.serviceWorker.addEventListener("message", function(e){ var d = e.data || {}; if (d.type === "ec-nouvelle-version" || (d.type === "ec-version" && window.EC_VERSION && d.v !== window.EC_VERSION)) bandeauMaj(); });
+  }
+}
+function appliEtat(){
+  if (!window.EC_APPLI) return;
+  var b = document.getElementById("ec-hors-ligne"), m = document.getElementById("contenu");
+  if (!navigator.onLine){
+    if (!b && m){ b = h("p",{id:"ec-hors-ligne",class:"ec-hl-bandeau",role:"status"},[h("strong",{text:"Hors connexion."})," Les ressources déjà ouvertes restent disponibles."]); m.parentNode.insertBefore(b, m); }
+  } else if (b) b.remove();
+}
+function appliPastilles(){
+  if (!window.EC_APPLI || !("caches" in window) || etat.edition) return;
+  caches.open("ec-ressources").then(function(c){ return c.keys(); }).then(function(ks){
+    var s = {}; ks.forEach(function(k){ s[new URL(k.url).pathname] = 1; });
+    Array.prototype.forEach.call(document.querySelectorAll('#app a[href^="ressources/"]'), function(a){
+      var p = new URL(a.getAttribute("href").split("?")[0], location.href).pathname;
+      if (!s[p] || a.querySelector(".ec-hl")) return;
+      var cible = a.querySelector(".ress-titre") || a;
+      cible.appendChild(h("span",{class:"ec-hl"},[ic("telecharge"), "Hors connexion", h("span",{class:"lecteur-seul",text:", disponible sans réseau"})]));
+    });
+  }).catch(function(){});
+}
+function bandeauMaj(){
+  if (document.getElementById("ec-maj")) return;
+  var d = h("div",{id:"ec-maj",class:"ec-maj",role:"status"},[
+    h("p",{},[h("strong",{text:"Nouvelle version disponible."})," Actualisez quand vous voulez, vos coches sont gardées."]),
+    h("button",{type:"button",class:"btn primaire",text:"Actualiser",onclick:function(){ location.reload(); }}),
+    h("button",{type:"button",class:"btn",text:"Plus tard",onclick:function(){ d.remove(); }})]);
+  document.body.appendChild(d);
+}
 
 /* Pictogrammes au trait */
 var IC = {
   recherche:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+  telecharge:'<path d="M12 4v10M8 10l4 4 4-4"/><path d="M5 19h14"/>',
   menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',
   soleil:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
   lune:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/>',
@@ -1113,6 +1167,12 @@ function libelleSuite(c){ return progression(c).faits || ouverteNonFaite(c) ? "C
 function prochaine(c){
   var o = faits(), t = ouverteNonFaite(c);
   if (t) return t;
+  /* Étape 9 (09.12.2026) : rien de coché dans ce cours, on propose la ressource la plus récente plutôt que la plus ancienne */
+  if (!progression(c).faits){
+    var jour = function(r){ var m = /^(\d{2})\.(\d{2})\.(\d{4})$/.exec(r.date || ""); return m ? m[3] + m[2] + m[1] : ""; }, best = "";
+    chapitresPublics(c).forEach(function(ch){ ch.ressources.forEach(function(r){ var j = jour(r); if (lienSur(r.url) && j && j > best){ best = j; t = r; } }); });
+    if (t) return t;
+  }
   chapitresPublics(c).some(function(ch){ return ch.ressources.some(function(r){ if (lienSur(r.url) && !o[cleRess(c, r)]){ t = r; return true; } return false; }); });
   return t;
 }
@@ -1241,6 +1301,15 @@ function parUrl(url){
 }
 function parIds(x){ return toutesRessources().filter(function(it){ return it.c.id === x.c && it.r.id === x.r; })[0]; }
 function recents(){ var l=lire(CLE_RECENTS); return Array.isArray(l) ? l.map(function(x){ return x && (x.c && x.r ? parIds(x) : parUrl(x.url)); }).filter(Boolean) : []; }
+/* Étape 9 (09.12.2026) : « Révisions espacées, chapitre N » s'ouvre sur ce chapitre (?chapitres=…&depuis=cours).
+   L'adresse de base reste valable ; la table est calculée par outils/construire.py. */
+var ESPACEES = (function(){ try { var o = JSON.parse((document.getElementById("espacees-data") || {}).textContent || "{}"); return o && typeof o === "object" ? o : {}; } catch(e){ return {}; } })();
+document.addEventListener("click", function(e){
+  var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+  if (!a || etat.edition || !/^ressources\/revisions-espacees\.html$/.test(a.getAttribute("href"))) return;
+  var n = (lire(CLE_RECENTS) || [])[0], q = n && n.url === "ressources/revisions-espacees.html" ? ESPACEES[n.c + "|" + n.r] : null;
+  if (q) a.setAttribute("href", "ressources/revisions-espacees.html?" + q);
+});
 function noterRecent(url, it){
   if (etat.edition) return;
   var l=lire(CLE_RECENTS); if (!Array.isArray(l)) l=[];
@@ -1322,6 +1391,11 @@ function rendre(){
   if (etat.edition) resoudreNoms(idsAuteurs());
   app.appendChild(princ);
   if (!etat.edition) app.appendChild(barreBas(cible, cl));
+  /* Étape 9 (09.12.2026) : titre de l'onglet propre à la vue, et titres sans saut de niveau pour les lecteurs d'écran */
+  var nomVue = cl ? cl.nom : cible && cible.cours ? cible.cours.titre : cible && cible.jeux ? "Mini-jeux, " + cible.filiere.nom : cible && cible.bureau ? "Au bureau, " + cible.filiere.nom : cible && cible.bureauTout ? "Au bureau" : cible && cible.filiere ? cible.filiere.nom : "";
+  document.title = nomVue ? nomVue + " · Espace cours" : TITRE_SITE;
+  appliEtat(); appliPastilles();
+  var niv = 0; Array.prototype.forEach.call(contenu.querySelectorAll("h1,h2,h3,h4,h5,h6"), function(x){ var n = +x.tagName.charAt(1), v = Math.min(n, niv + 1); if (v !== n) x.setAttribute("aria-level", String(v)); niv = v; });
   majMargeDefilement();
   if (repere && !sansFocus) retrouver(repere);
   sansFocus = false;
@@ -1839,8 +1913,41 @@ function dejaInstalle(){
   try { if (matchMedia("(display-mode: standalone)").matches || matchMedia("(display-mode: fullscreen)").matches) return true; } catch(e){}
   return false;
 }
+/* Étape 10 (09.12.2026) : invitation à installer, dès la deuxième visite, refusable une fois pour toutes (même clé que l'ancienne aide) */
+var CLE_VISITES = "espace-cours-visites-v1";
+function inviteAppli(){
+  var ua = navigator.userAgent || "", ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var safari = ios && !/CriOS|FxiOS|EdgiOS/.test(ua);
+  if ((+lire(CLE_VISITES) || 0) < 2) return null;
+  var place = h("section",{class:"invite-appli","aria-labelledby":"invite-appli-t"});
+  var icone = '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="4" width="32" height="40" rx="9" fill="#16151C"/><path d="M26 4h9v19l-4.5-4-4.5 4z" fill="#B4F5CB"/><rect x="14" y="28" width="18" height="4" rx="2" fill="#F7F4EE"/><rect x="14" y="35" width="11" height="4" rx="2" fill="#F7F4EE"/></svg>';
+  function non(){ ecrire(CLE_INSTALLER, true); place.remove(); toast("Compris, nous ne le proposerons plus sur cet appareil."); }
+  function remplir(){
+    place.textContent = "";
+    if (dejaInstalle() || lire(CLE_INSTALLER)) return;
+    if (!safari && !window.EC_INSTALL) return;
+    var ico = h("span",{class:"ia-icone"}); ico.innerHTML = icone; place.appendChild(ico);
+    place.appendChild(h("h2",{id:"invite-appli-t",text:safari ? "Espace cours sur votre iPhone" : "Espace cours sur votre écran d'accueil"}));
+    place.appendChild(h("p",{text:safari ? "En trois gestes dans Safari. Les ressources déjà ouvertes restent disponibles sans réseau." : "S'ouvre comme une application. Les ressources déjà ouvertes restent disponibles sans réseau."}));
+    if (safari){
+      place.appendChild(h("ol",{},[h("li",{text:"Touchez Partager (le carré avec une flèche vers le haut), en bas de l'écran."}), h("li",{text:"Choisissez « Sur l'écran d'accueil »."}), h("li",{text:"Touchez « Ajouter »."})]));
+      place.appendChild(h("p",{class:"ia-note",text:"Sur iPhone, l'application garde sa propre progression, séparée de Safari. Choisissez l'une ou l'autre et gardez-la."}));
+    }
+    var act = h("div",{class:"ia-actions"});
+    if (!safari) act.appendChild(h("button",{type:"button",class:"btn primaire",text:"Installer",onclick:function(){
+      var ev = window.EC_INSTALL; window.EC_INSTALL = null; if (!ev) return;
+      ev.prompt(); ev.userChoice.then(function(c){ if (c && c.outcome === "accepted"){ ecrire(CLE_INSTALLER, true); place.remove(); toast("Espace cours est sur votre écran d'accueil."); } else remplir(); }).catch(function(){});
+    }}));
+    act.appendChild(h("button",{type:"button",class:"btn",text:"Non merci",onclick:non}));
+    place.appendChild(act);
+  }
+  remplir();
+  document.addEventListener("ec-install", function(){ if (place.isConnected) remplir(); });
+  return place;
+}
 function aideEcranAccueil(){
   if (dejaInstalle() || lire(CLE_INSTALLER)) return null;
+  if (window.EC_APPLI) return inviteAppli();
   var ua = navigator.userAgent || "";
   var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
   var android = /Android/.test(ua);
@@ -2034,6 +2141,11 @@ function pageJeux(w, f){
   w.appendChild(h("section",{class:"tete"},[h("span",{class:"surtitre",text:f.nom}),h("h1",{text:"Mini-jeux"}),
     h("p",{class:"chapeau",text:"Des jeux courts pour s'entraîner. Une manche dure quelques minutes. Chaque jeu s'ouvre dans un nouvel onglet."})]));
   var sec = blocJeux(coursJeux(f), true);
+  /* Étape 9 (09.12.2026) : classe retenue sans mini-jeux propres, on dit pour quelle année sont ces jeux */
+  var cr = classeRetenue(), lesClasses = [];
+  coursJeux(f).forEach(function(c){ var k = (c.classe||"").trim(); if (k && lesClasses.indexOf(k) === -1) lesClasses.push(k); });
+  if (sec && cr && cr.cours.some(function(x){ return x.f === f; }) && lesClasses.length && lesClasses.indexOf(cr.nom) === -1)
+    w.appendChild(h("p",{class:"avis",text:"Pas encore de mini-jeux pour la " + cr.nom + ". Voici ceux de la filière " + f.nom + ", prévus pour la " + lesClasses.join(" et la ") + " : ils servent aussi à réviser."}));
   if (sec) w.appendChild(sec); else w.appendChild(h("p",{class:"vide-texte",text:"Mini-jeux à venir."}));
 }
 
@@ -2092,6 +2204,7 @@ function ecAvancement(d){
 function avancementReel(r){
   var d = AVANCEMENT[(r.url || "").split("#")[0]]; if (!d) return null;
   var a = ecAvancement(d); if (!a || !a.length) return null;
+  if (!a.some(function(x){ return x && x.best > 0; })) return null; /* étape 9 (09.12.2026) : rien de commencé, pas de « 0 sur N » sous une coche */
   var v = {a:a, ok:a.filter(function(x){ return x && x.best >= x.total; }).length, n:a.length};
   if (d.mode === "espacee"){
     var acq = 0, tot = 0; a.forEach(function(x){ acq += x.best; tot += x.total; });
@@ -2110,7 +2223,8 @@ function etatChapitre(c, ch){
   ch.ressources.forEach(function(r){ if (!lienSur(r.url)) return; t++; if (o[cleRess(c, r)]) n++; });
   return {total:t, faits:n, cle:t && n === t ? "fait" : n ? "encours" : "afaire"};
 }
-function numChap(ch, i, n){ var m = /^chapitre\s+(\d+)/i.exec(ch.titre || ""); return {court:"Ch. " + (m ? m[1] : i + 1), long:(m ? "Partie " : "Chapitre ") + (i + 1) + " sur " + n}; }
+function numChap(ch, i, n){ var m = /^chapitre\s+(\d+)/i.exec(ch.titre || ""), mot = (ch.titre || "").split(/[,:]/)[0].trim(); /* étape 9 (09.12.2026) : un chapitre sans numéro garde son nom (« Révision générale ») */
+  return {court:m ? "Ch. " + m[1] : mot && mot.length <= 22 ? mot : "Ch. " + (i + 1), long:"Partie " + (i + 1) + " sur " + n}; }
 function pointEtat(e, cls){ return h("span",{class:cls + " " + e.cle,"aria-hidden":"true"},[e.cle === "fait" ? ic("coche") : null]); }
 var chapOuvert = {}, observateurChap = null;
 function carteProchainPas(c, chs, suite){
@@ -2370,11 +2484,14 @@ function ouvrirPalette(){
       var rec = recents().slice(0,4).map(function(it){ return {groupe:"Ouvertes récemment",t:it.r.titre,s:(it.c.classe ? it.c.classe+" · " : "")+it.c.titre,href:it.r.url,externe:true,type:it.r.type,c:it.c,r:it.r}; });
       trouve = rec.concat(idx.filter(function(x){ return x.groupe==="Filières"; }));
     } else {
-      trouve = idx.map(function(x, i){
+      var essai = function(ms){ return idx.map(function(x, i){
           var p = 0, t = 0, ti = x.titre;
-          for (var k = 0; k < mots.length; k++){ var c = correspondance(mots[k], x); if (c < 0) return null; p += c; if (correspondance(mots[k], ti) < 0) t++; }
+          for (var k = 0; k < ms.length; k++){ var c = correspondance(ms[k], x); if (c < 0) return null; p += c; if (correspondance(ms[k], ti) < 0) t++; }
           return {x:x, p:p, t:t, i:i}; })
-        .filter(Boolean);
+        .filter(Boolean); };
+      trouve = essai(mots);
+      /* Étape 9 (09.12.2026) : examen, évaluation, test, épreuve, contrôle cherchent les révisions quand rien d'autre ne correspond */
+      if (!trouve.length){ var syn = mots.map(function(m){ return /^(examens?|evaluations?|tests?|epreuves?|controles?)$/.test(m) ? "revision" : m; }); if (syn.join(" ") !== mots.join(" ")) trouve = essai(syn); }
       /* Élève-testeur v91 (07.12.2026) : la pertinence d'abord ; la classe ne range que des résultats de même qualité */
       var pMin = Math.min.apply(null, trouve.map(function(o){ return o.p; }));
       trouve = trouve.filter(function(o){ return o.p === pMin; });
@@ -2384,6 +2501,11 @@ function ouvrirPalette(){
         .slice(0,30).map(function(o){ return o.x; });
     }
     annonce.textContent = mots.length ? (trouve.length ? pluriel(trouve.length, "résultat", "résultats") : "Aucun résultat") : "";
+    /* Étape 9 (09.12.2026) : les corrections en vidéo ne sont pas encore en ligne, on le dit sans rien montrer de caché */
+    if (mots.some(function(m){ return /^(correction|corrige|video)/.test(m); })){
+      var pasEncore = "Les corrections en vidéo ne sont pas encore en ligne. Demandez-les à votre enseignant.";
+      res.appendChild(h("p",{class:"palette-vide",text:pasEncore})); annonce.textContent = pasEncore + " " + annonce.textContent;
+    }
     if (!trouve.length){ res.appendChild(h("p",{class:"palette-vide",text:"Aucun résultat pour « " + champ.value.trim() + " ». Essayez un mot du titre du chapitre ou le code de la classe, par exemple E3."})); return; }
     var g = null;
     trouve.forEach(function(x){

@@ -248,11 +248,11 @@ function renderCours(){
     var qb=h("div",{class:"q"}); qb.appendChild(h("h3",null,st.q.q));
     var opts=h("div",{class:"opts"}), ex=h("div",{class:"expl"}); ex.hidden=true; ex.textContent=st.q.e;
     st.q.o.forEach(function(t,i){ var b=h("button",{class:"opt",id:"s"+cur+"o"+i},t);
-      b.addEventListener("click",function(){ Array.prototype.forEach.call(opts.children,function(c,j){ c.classList.remove("ok","ko"); if(j===st.q.a) c.classList.add("ok"); }); if(i!==st.q.a) b.classList.add("ko"); ex.hidden=false; });
+      b.addEventListener("click",function(){ Array.prototype.forEach.call(opts.children,function(c,j){ c.classList.remove("ok","ko"); if(j===st.q.a) c.classList.add("ok"); }); if(i!==st.q.a) b.classList.add("ko"); ex.textContent=(i===st.q.a?"Juste. ":"Pas tout à fait. ")+st.q.e; ex.hidden=false; });
       opts.appendChild(b); });
     qb.appendChild(opts);
     var rv=h("button",{class:"btn sec",style:"margin-top:10px",id:"reveal"+cur},"Révéler la réponse");
-    rv.addEventListener("click",function(){ opts.children[st.q.a].classList.add("ok"); ex.hidden=false; });
+    rv.addEventListener("click",function(){ opts.children[st.q.a].classList.add("ok"); ex.textContent="Réponse : "+st.q.o[st.q.a]+". "+st.q.e; ex.hidden=false; });
     qb.appendChild(rv); qb.appendChild(ex); left.appendChild(qb);
   }
   var right=h("div",{class:"chartbox"});

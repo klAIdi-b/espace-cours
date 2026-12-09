@@ -140,7 +140,7 @@ footer.pied button{background:none;border:0;color:var(--muted);text-decoration:u
 const LIEN = "__BASE__ressources/revisions-espacees.html";
 const MAX_SEANCE = 20, MAX_NOUVELLES = 8;
 const INTERVALLES = [0, 1, 2, 4, 8, 16]; // jours avant la revue, par boîte
-const CLASSES = ["1re AFP", "2e AFP", "2e CFC", "3e CFC", "MP", "Préqualifiant (DC)", "Autre"];
+const CLASSES = ["1re AFP", "2e AFP", "1re CFC", "2e CFC", "3e CFC", "MP", "Préqualifiant (DC)", "Autre"];
 const MASSES = ["Actifs circulants", "Actifs immobilisés", "Capitaux étrangers à court terme", "Capitaux étrangers à long terme", "Capitaux propres"];
 const CLE = "revisions-espacees:v1", CLE_ENS = "revisions-espacees:enseignant:v1";
 
@@ -789,9 +789,12 @@ function rendre(){
 }
 
 // ───────── Premier lancement / réglages ─────────
+// Chapitres demandés par le lien du cours (09.12.2026), lus dans l'adresse seulement
+const PRESEL = (new URLSearchParams(location.search).get("chapitres") || "").split(",").filter(id => CHAPITRES.some(c => c.id === id));
 function vueDepart(reglages){
   app.innerHTML = `
     ${reglages ? "<h1>Réglages</h1>" : `<h1>Bienvenue</h1><p class="muted">Chaque jour, l'application vous propose les cartes à revoir au bon moment. Une séance dure environ dix minutes. Votre progression reste dans ce navigateur : rien n'est envoyé.</p>`}
+    ${PRESEL.length && !E.chapitres.length ? `<p class="avis">Déjà coché pour vous : ${esc(CHAPITRES.filter(c => PRESEL.includes(c.id)).map(c => c.titre).join(", "))}. Choisissez votre année, puis « Commencer » en bas de la page.</p>` : ""}
     ${stockageOk ? "" : `<p class="avis">Ce navigateur n'enregistre pas votre progression (navigation privée ?). Vous pouvez réviser, mais tout repartira de zéro à la prochaine visite.</p>`}
     <h2>Votre année</h2>
     <div class="liste-choix" role="radiogroup" aria-label="Votre année">
@@ -799,7 +802,7 @@ function vueDepart(reglages){
     </div>
     <h2>Chapitres à réviser</h2>
     ${[...new Set(CHAPITRES.map(c => c.branche))].map(b => `<h3>${esc(b)}</h3><div class="liste-choix">
-      ${CHAPITRES.filter(c => c.branche === b).map(c => `<label><input type="checkbox" name="chap" value="${c.id}" ${E.chapitres.includes(c.id) ? "checked" : ""}> ${esc(c.titre)} <span class="muted">(${c.cartes.length} cartes)</span></label>`).join("")}
+      ${CHAPITRES.filter(c => c.branche === b).map(c => `<label><input type="checkbox" name="chap" value="${c.id}" ${E.chapitres.includes(c.id) || (!E.chapitres.length && PRESEL.includes(c.id)) ? "checked" : ""}> ${esc(c.titre)} <span class="muted">(${c.cartes.length} cartes)</span></label>`).join("")}
     </div>`).join("")}
     <p class="muted" style="margin-top:10px">D'autres chapitres s'ajouteront au fil du cours.</p>
     <p id="msg-depart" class="avis" hidden></p>
@@ -827,7 +830,7 @@ function vueAccueil(){
   const titres = CHAPITRES.filter(c => E.chapitres.includes(c.id)).map(c => c.titre).join(", ");
   $("#sous-titre").textContent = E.classe + " · " + titres;
   const branches = new Set(CHAPITRES.filter(c => E.chapitres.includes(c.id)).map(c => c.branche));
-  const neufs = CHAPITRES.filter(c => branches.has(c.branche) && !E.chapitres.includes(c.id) && !(E.ecartes || []).includes(c.id));
+  const neufs = [...CHAPITRES.filter(c => PRESEL.includes(c.id) && !E.chapitres.includes(c.id)), ...CHAPITRES.filter(c => branches.has(c.branche) && !E.chapitres.includes(c.id) && !(E.ecartes || []).includes(c.id) && !PRESEL.includes(c.id))];
   app.innerHTML = `
     ${neufs.length ? `<div class="avis"><strong>Nouveau chapitre : ${esc(neufs[0].titre)}</strong> (${neufs[0].cartes.length} cartes). <span class="rang" style="margin-top:8px"><button type="button" class="btn petit principal" id="ajout-chap">Ajouter à mes révisions</button><button type="button" class="btn petit" id="plus-tard">Pas maintenant</button></span><span class="muted" style="display:block;font-size:14px;margin-top:6px">Vous pourrez toujours l'ajouter dans Réglages.</span></div>` : ""}
     <p class="etiquette">${dateDe(aujourdhui())}</p>

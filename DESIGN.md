@@ -101,6 +101,24 @@ Pendant une série (11 pages, étape 8) : sous la barre du thème, les étapes �
 
 Pages uniques (étape 8) : sept pages reçoivent aussi les couleurs du carnet, chacune avec sa table (`PAGES_UNIQUES`) : Biens, rareté et prix ; Offre, demande et prix ; Histoire économique ; Planifier un petit événement (bandeaux en papier foncé, jamais en aplat vif) ; Révisions espacées ; Révision données et sécurité (les variables jaunes et de surlignage, vides en clair, reçoivent une valeur) ; Fiscalab (clair seulement, la page n'a pas de thème sombre). Les couleurs qui portent un sens restent : courbes d'offre et de demande, stock et acheteurs. Laissé tel quel : le quiz CG1 à CG3, quiz de projection en sombre dont les quatre couleurs de réponse servent au jeu ; il garde `lang="fr"` et la police du site.
 
+Étape 9 (09.12.2026), couche commune de toutes les ressources (`CSS_COMMUN` et `SCRIPT_COMMUN` dans `outils/couche_ressources.py`) :
+- les questions « Associer » et leurs listes ne dépassent plus l'écran (`.stage-body`, `.rows`, `select` limités à la largeur) ;
+- texte courant d'au moins 16 px, paragraphes limités à environ 70 caractères (`max-width:70ch`) ;
+- bord des champs au trait de champ (`#8A8794` en clair, `#7E7C88` en sombre, au moins 3:1) ;
+- une zone d'annonce lit à voix haute la correction qui apparaît ; le focus revient sur la correction après un clic au clavier ; les niveaux de titres sont rétablis ; les boutons identiques sont nommés avec leur carte ;
+- réponse fausse dans les révisions à thèmes : « Faux. Réponse attendue : … » ;
+- quiz CG1 à CG3 : tuiles de réponse assombries pour que le texte blanc atteigne 4,5:1 (`#C2410C`, `#1F6FAE`, `#1E7A70`, le violet ne change pas), bouton « Question suivante » en encre, pas de chronomètre en mode « S'entraîner sans code » ;
+- graphique du cycle conjoncturel : quatre vrais boutons de phase sous le dessin (`.zb`, `aria-pressed`) ;
+- offre et demande : « juste » ou « faux » écrit en plus de la couleur.
+
+## Application installable (09.12.2026)
+
+Générée par `outils/construire.py` (module `outils/application.py`), coupée par `"application": false` dans `outils/config.json` (le site publie alors un service worker qui se désinscrit et vide ses copies).
+- Icône : le carnet d'encre au signet menthe sur fond papier `#F7F4EE` (192, 512, 512 masquable, 180 pour iPhone). Écran de démarrage fond papier.
+- Invitation sur l'accueil dès la deuxième visite, carte au trait d'encre : bouton « Installer » quand le navigateur le permet, trois gestes sur iPhone avec la note sur la progression séparée, « Non merci » enregistré dans `espace-cours-ecran-accueil-masque-v1`. Visites comptées dans `espace-cours-visites-v1` (une par session, sur l'appareil seulement).
+- Hors connexion : bandeau « Hors connexion » sous l'en-tête, pastille verte « Hors connexion » sur les ressources gardées, page « Pas encore sur cet appareil » pour une ressource jamais ouverte, avec la liste de celles qui sont disponibles.
+- Nouvelle version : carte flottante « Nouvelle version disponible » avec « Actualiser » et « Plus tard », seulement si la page affichée est plus ancienne que la version installée. Le réseau passe toujours d'abord.
+
 ## Ce qu'on s'interdit
 
 Traceurs, polices ou scripts chargés d'un autre site, couleurs vives en grand aplat derrière du texte long, animations qui récompensent artificiellement, tiret cadratin.

@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Maquette, application installable (Carnet vif)</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='8' y='4' width='32' height='40' rx='9' fill='%2316151C'/%3E%3Cpath d='M26 4h9v19l-4.5-4-4.5 4z' fill='%23B4F5CB'/%3E%3Crect x='14' y='28' width='18' height='4' rx='2' fill='%23F7F4EE'/%3E%3Crect x='14' y='35' width='11' height='4' rx='2' fill='%23F7F4EE'/%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem("maquette-installation-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<style>
+/* Maquette (08.12.2026), application installable « Carnet vif ». Rien n'est installé ni envoyé : les choix sont gardés sous des clés propres à la maquette. */
+@font-face{font-family:"Atkinson Hyperlegible Next";src:url("../../src/polices/atkinson-hyperlegible-next-latin.woff2") format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Bricolage Grotesque";src:url("../../src/polices/bricolage-grotesque-latin.woff2") format("woff2");font-weight:200 800;font-display:swap}
+:root{--fond:#F7F4EE;--surface:#FFFFFF;--surface-2:#EFEBE3;--encre:#16151C;--doux:#5C5A66;--trait:#D9D3C7;--trait-fort:#8A8794;--menthe:#B4F5CB;--ok:#1F6B45;--ok-pale:#DDF5E6;--action:#16151C;--sur-action:#F7F4EE;--focus:#16151C;--signet:#B4F5CB;--carnet:#16151C;--lignes:#F7F4EE;
+  --f-titre:"Bricolage Grotesque",ui-rounded,"Segoe UI",system-ui,sans-serif;--f-texte:"Atkinson Hyperlegible Next",system-ui,"Segoe UI",Roboto,sans-serif;--sortie:cubic-bezier(.2,.8,.2,1);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--fond:#121116;--surface:#1C1B22;--surface-2:#26252E;--encre:#F4F2EC;--doux:#A8A6B2;--trait:#3A3944;--trait-fort:#6E6C78;--ok:#B4F5CB;--ok-pale:#173A27;--action:#C8F23C;--sur-action:#121116;--focus:#C8F23C;--signet:#C8F23C;--carnet:#F4F2EC;--lignes:#121116;color-scheme:dark}}
+:root[data-theme="dark"]{--fond:#121116;--surface:#1C1B22;--surface-2:#26252E;--encre:#F4F2EC;--doux:#A8A6B2;--trait:#3A3944;--trait-fort:#6E6C78;--ok:#B4F5CB;--ok-pale:#173A27;--action:#C8F23C;--sur-action:#121116;--focus:#C8F23C;--signet:#C8F23C;--carnet:#F4F2EC;--lignes:#121116;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fond);color:var(--encre);font:17px/1.55 var(--f-texte);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--f-titre);letter-spacing:-.02em;line-height:1.15;margin:0}
+p{margin:0}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:10px}
+button{font:inherit;color:inherit;cursor:pointer}
+svg.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.vc{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Barre de la maquette (pas dans le site) */
+.maquette{padding:10px 16px 12px;background:var(--surface-2);border-bottom:1px solid var(--trait);font-size:15px}
+.maquette p{color:var(--doux);margin-bottom:8px}
+.scenes{display:flex;flex-wrap:wrap;gap:6px}
+.scenes button,.outil{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--trait-fort);background:var(--surface);font-weight:700;font-size:15px}
+.scenes button[aria-pressed="true"]{background:var(--action);color:var(--sur-action);border-color:var(--action)}
+.outils{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+
+/* Application */
+.app{max-width:560px;margin:0 auto;min-height:calc(100vh - 140px);position:relative;padding-bottom:96px}
+.haut{display:flex;align-items:center;gap:10px;padding:8px 16px;border-bottom:1px solid var(--trait);background:var(--fond);position:sticky;top:0;z-index:3}
+.haut .nom{font-family:var(--f-titre);font-weight:800;font-size:19px;flex:1}
+.logo{width:30px;height:30px;flex:none}
+.logo .c{fill:var(--carnet)}.logo .s{fill:var(--signet)}.logo .l{fill:var(--lignes)}
+.rond{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--trait);background:var(--surface);display:grid;place-items:center}
+.contenu{padding:16px}
+.fil{font-size:15px;color:var(--doux);margin-bottom:6px}
+h1.titre{font-size:30px;margin-bottom:4px}
+.sous{color:var(--doux);margin-bottom:16px}
+
+/* Bandeau hors connexion */
+.bandeau{display:flex;gap:10px;align-items:flex-start;padding:10px 16px;background:var(--surface-2);border-bottom:1px solid var(--trait);font-size:15px}
+.bandeau strong{font-weight:700}
+
+/* Carte d'invitation */
+.invite{border:2px solid var(--encre);border-radius:20px;background:var(--surface);padding:16px;margin-bottom:18px;display:grid;grid-template-columns:56px 1fr;gap:4px 14px}
+.invite .icone{grid-row:span 2;width:56px;height:56px;border-radius:14px;background:#F7F4EE;display:grid;place-items:center;border:1px solid var(--trait)}
+.invite .icone svg{width:40px;height:40px}
+.invite h2{font-size:19px;align-self:end}
+.invite p{color:var(--doux);font-size:15px}
+.invite .actions{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn{min-height:48px;padding:0 20px;border-radius:999px;border:2px solid var(--action);background:var(--action);color:var(--sur-action);font-weight:700;display:inline-flex;align-items:center;gap:8px}
+.btn.sec{background:transparent;color:var(--encre);border-color:var(--trait-fort)}
+.pas{grid-column:1/-1;margin:10px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.pas li{display:flex;gap:10px;align-items:center;font-size:15px}
+.pas b.x{white-space:nowrap}.pas b.x svg{width:18px;height:18px;vertical-align:-3px;margin-right:3px}
+.pas .n{width:28px;height:28px;border-radius:50%;background:var(--encre);color:var(--fond);display:grid;place-items:center;font-weight:800;font-size:14px;flex:none}
+.note{grid-column:1/-1;font-size:14px!important;margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--surface-2);color:var(--encre)!important}
+.merci{border:1.5px dashed var(--trait-fort);border-radius:16px;padding:12px 14px;font-size:15px;color:var(--doux);margin-bottom:18px}
+
+/* Cartes de ressources */
+.ch{font-family:var(--f-titre);font-size:20px;margin:6px 0 10px}
+.liste{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.carte{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:14px;border-radius:16px;border:1.5px solid var(--trait);background:var(--surface);min-height:64px}
+.carte .t{flex:1;min-width:0}
+.carte .t b{display:block;font-size:17px}
+.carte .t span{font-size:14px;color:var(--doux)}
+.pastille{display:inline-flex;align-items:center;gap:5px;margin-top:6px;padding:2px 9px 2px 6px;border-radius:999px;background:var(--ok-pale);color:var(--ok);font-size:13px;font-weight:700;border:1px solid var(--ok)}
+.pastille svg{width:15px;height:15px}
+.carte.absente{border-style:dashed}
+.carte.absente .t b{color:var(--doux)}
+
+/* Bas de page */
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:10px;width:min(528px,calc(100% - 24px));display:flex;justify-content:space-around;background:var(--surface);border:1px solid var(--trait);border-radius:24px;padding:6px;box-shadow:0 6px 24px rgba(0,0,0,.12);z-index:4}
+.nav span{display:flex;flex-direction:column;align-items:center;font-size:13px;font-weight:700;min-width:64px;padding:4px}
+.nav span[aria-current]{color:var(--encre)}
+.nav span:not([aria-current]){color:var(--doux)}
+
+/* Nouvelle version */
+.maj{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;width:min(528px,calc(100% - 24px));background:var(--surface);color:var(--encre);border:2px solid var(--encre);border-radius:18px;padding:12px 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;z-index:5;box-shadow:0 8px 28px rgba(0,0,0,.18)}
+.maj p{flex:1 1 200px;font-size:15px}
+.maj .btn{min-height:44px}
+
+/* Boîte système simulée */
+.voile{position:fixed;inset:0;background:rgba(10,10,14,.55);display:flex;align-items:flex-end;justify-content:center;z-index:10}
+.feuille{background:var(--surface);width:min(560px,100%);border-radius:24px 24px 0 0;padding:20px 20px 28px}
+.feuille .sys{font-size:13px;color:var(--doux);margin-bottom:10px}
+.feuille .ligne{display:flex;gap:12px;align-items:center;margin-bottom:16px}
+.feuille .ligne .icone{width:48px;height:48px;border-radius:12px;background:#F7F4EE;display:grid;place-items:center;border:1px solid var(--trait)}
+.feuille .actions{display:flex;justify-content:flex-end;gap:8px}
+.toast{margin-bottom:18px;padding:12px 14px;border-radius:14px;background:var(--ok-pale);color:var(--encre);border:1.5px solid var(--ok);font-size:15px}
+
+/* Écran de démarrage */
+.demarrage{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:var(--fond-demarrage,#F7F4EE);color:var(--encre-demarrage,#16151C)}
+.demarrage svg{width:112px;height:112px}
+.demarrage .n{font-family:var(--f-titre);font-weight:800;font-size:28px;letter-spacing:-.02em}
+.demarrage.sombre{--fond-demarrage:#121116;--encre-demarrage:#F4F2EC}
+.demarrage .bas{position:absolute;bottom:24px;left:0;right:0;display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.demarrage .bas button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid currentColor;background:transparent;color:inherit;font-weight:700}
+.demarrage .legende{font-size:14px;opacity:.85}
+
+/* Page hors connexion */
+.hc{padding:24px 16px}
+.hc .grand{width:72px;height:72px;border-radius:20px;background:var(--surface-2);display:grid;place-items:center;margin-bottom:14px}
+.hc .grand svg{width:36px;height:36px}
+.hc h1{font-size:26px;margin-bottom:8px}
+.hc p{margin-bottom:14px}
+
+@media (prefers-reduced-motion:no-preference){
+  .apparait{animation:monte .32s var(--sortie) both}
+  .demarrage svg{animation:pose .5s var(--sortie) both}
+  .demarrage .n{animation:monte .5s .12s var(--sortie) both}
+  .feuille{animation:monte .28s var(--sortie) both}
+}
+@keyframes monte{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes pose{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+.maj.apparait{animation-name:monteMaj}
+@keyframes monteMaj{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translateX(-50%)}}
+</style>
+</head>
+<body>
+<div class="maquette">
+  <p>Maquette, application installable. Rien n'est installé ni envoyé. Choisissez une situation.</p>
+  <div class="scenes" role="group" aria-label="Situation à montrer">
+    <button type="button" data-scene="invite-android" aria-pressed="true">Invitation, Android</button>
+    <button type="button" data-scene="invite-iphone" aria-pressed="false">Invitation, iPhone</button>
+    <button type="button" data-scene="demarrage" aria-pressed="false">Démarrage</button>
+    <button type="button" data-scene="hors" aria-pressed="false">Hors connexion</button>
+    <button type="button" data-scene="absente" aria-pressed="false">Ressource pas encore gardée</button>
+    <button type="button" data-scene="maj" aria-pressed="false">Nouvelle version</button>
+  </div>
+  <div class="outils">
+    <button type="button" class="outil" id="theme">Thème sombre</button>
+    <button type="button" class="outil" id="raz">Remettre l'invitation</button>
+  </div>
+</div>
+
+<div id="bandeau-zone" aria-live="polite"></div>
+<div class="app" id="app"></div>
+<div id="maj-zone" aria-live="polite"></div>
+<nav class="nav" aria-label="Navigation principale (maquette)">
+  <span aria-current="page"><svg class="ic" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Accueil</span>
+  <span><svg class="ic" viewBox="0 0 24 24"><path d="M6 3h12v18H6z"/><path d="M9 8h6"/></svg>Ma classe</span>
+  <span><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="11" rx="5"/><path d="M8 11v3M6.5 12.5h3"/><circle cx="16" cy="12.5" r="1"/></svg>Jouer</span>
+  <span><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>Chercher</span>
+</nav>
+
+<script>
+(function(){
+var CLE_REFUS="maquette-installation-refus", CLE_THEME="maquette-installation-theme";
+var LOGO='<svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect class="c" x="8" y="4" width="32" height="40" rx="9"/><path class="s" d="M26 4h9v19l-4.5-4-4.5 4z"/><rect class="l" x="14" y="28" width="18" height="4" rx="2"/><rect class="l" x="14" y="35" width="11" height="4" rx="2"/></svg>';
+var ICONE_FIXE='<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="4" width="32" height="40" rx="9" fill="#16151C"/><path d="M26 4h9v19l-4.5-4-4.5 4z" fill="#B4F5CB"/><rect x="14" y="28" width="18" height="4" rx="2" fill="#F7F4EE"/><rect x="14" y="35" width="11" height="4" rx="2" fill="#F7F4EE"/></svg>';
+var IC_GARDE='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10M8 10l4 4 4-4"/><path d="M5 19h14"/></svg>';
+var IC_COCHE='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+var IC_NUAGE='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 9.5 4.3 4.3 0 0 0 7 18z"/><path d="M4 4l16 16"/></svg>';
+var IC_PARTAGE='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M6 11H5v10h14V11h-1"/></svg>';
+var IC_PLUS='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg>';
+
+var RESS=[
+  {t:"Révisions, contexte économique",d:"Révision · 10 min",g:true},
+  {t:"Biens, rareté et prix",d:"Introduction · 15 min",g:true},
+  {t:"Offre, demande et prix",d:"Entraînement · 20 min",g:false},
+  {t:"Histoire économique",d:"Lecture · 25 min",g:false}
+];
+var app=document.getElementById("app"), bz=document.getElementById("bandeau-zone"), mz=document.getElementById("maj-zone");
+var scene="invite-android";
+
+function refus(){try{return localStorage.getItem(CLE_REFUS)==="1"}catch(e){return false}}
+function haut(){return '<div class="haut">'+LOGO+'<span class="nom">Espace cours</span><span class="rond" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></span></div>';}
+function cartes(hors){
+  return '<h2 class="ch">Chapitre 16, Décrire le contexte économique</h2><ul class="liste">'+RESS.map(function(r,i){
+    var absente=hors&&!r.g;
+    return '<li><button type="button" class="carte'+(absente?' absente':'')+'" data-i="'+i+'"><span class="t"><b>'+r.t+'</b><span>'+r.d+(absente?', pas encore sur cet appareil':'')+'</span>'+
+      (r.g?'<br><span class="pastille">'+IC_GARDE.replace('class="ic"','class="ic"')+'Hors connexion<span class="vc">, disponible sans réseau</span></span>':'')+
+      '</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></li>';
+  }).join("")+'</ul>';
+}
+function entete(){return '<div class="contenu"><p class="fil">3e CFC</p><h1 class="titre">Économie (B4)</h1><p class="sous">Mécanismes économiques, chapitres 16 à 21.</p>';}
+
+function inviteAndroid(){
+  if(refus()) return '<p class="merci apparait">Compris, nous ne le proposerons plus. Le lien « Installer l\'application » reste dans Ressources.</p>';
+  return '<section class="invite apparait" aria-labelledby="inv-t"><span class="icone">'+ICONE_FIXE+'</span><h2 id="inv-t">Espace cours sur votre écran d\'accueil</h2>'+
+    '<p>S\'ouvre comme une application. Les ressources déjà ouvertes restent disponibles sans réseau.</p>'+
+    '<div class="actions"><button type="button" class="btn" id="installer">Installer</button><button type="button" class="btn sec" id="non">Non merci</button></div></section>';
+}
+function inviteIphone(){
+  if(refus()) return '<p class="merci apparait">Compris, nous ne le proposerons plus. Le lien « Installer l\'application » reste dans Ressources.</p>';
+  return '<section class="invite apparait" aria-labelledby="inv-t"><span class="icone">'+ICONE_FIXE+'</span><h2 id="inv-t">Espace cours sur votre iPhone</h2>'+
+    '<p>En trois gestes dans Safari.</p>'+
+    '<ol class="pas"><li><span class="n" aria-hidden="true">1</span><span>Touchez <b class="x">'+IC_PARTAGE+'Partager</b>, en bas de l\'écran.</span></li><li><span class="n" aria-hidden="true">2</span><span>Choisissez <b class="x">'+IC_PLUS+'Sur l\'écran d\'accueil</b>.</span></li><li><span class="n" aria-hidden="true">3</span><span>Touchez <b>Ajouter</b>.</span></li></ol>'+
+    '<p class="note">Sur iPhone, l\'application garde sa propre progression, séparée de Safari. Choisissez l\'une ou l\'autre et gardez-la.</p>'+
+    '<div class="actions"><button type="button" class="btn sec" id="non">Non merci</button></div></section>';
+}
+
+function rendre(){
+  bz.innerHTML=""; mz.innerHTML="";
+  document.querySelectorAll(".scenes button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.scene===scene))});
+  var h=haut();
+  if(scene==="invite-android"||scene==="invite-iphone"){
+    app.innerHTML=h+entete().replace('<p class="fil">3e CFC</p><h1 class="titre">Économie (B4)</h1><p class="sous">Mécanismes économiques, chapitres 16 à 21.</p>','<h1 class="titre">Bonjour</h1><p class="sous">Votre prochain pas vous attend.</p>')+(scene==="invite-android"?inviteAndroid():inviteIphone())+cartes(false)+'</div>';
+  } else if(scene==="demarrage"){
+    app.innerHTML=h+entete()+cartes(false)+'</div>';
+    demarrage(false);
+  } else if(scene==="hors"){
+    bz.innerHTML='<div class="bandeau" role="status">'+IC_NUAGE+'<p><strong>Hors connexion.</strong> Les ressources déjà ouvertes restent disponibles.</p></div>';
+    app.innerHTML=h+entete()+cartes(true)+'</div>';
+  } else if(scene==="absente"){
+    bz.innerHTML='<div class="bandeau" role="status">'+IC_NUAGE+'<p><strong>Hors connexion.</strong> Les ressources déjà ouvertes restent disponibles.</p></div>';
+    app.innerHTML=h+'<div class="hc apparait"><span class="grand">'+IC_NUAGE+'</span><h1>Pas encore sur cet appareil</h1><p>« Offre, demande et prix » n\'a jamais été ouverte ici. Ouvrez-la une fois avec du réseau, elle restera ensuite disponible.</p><h2 class="ch">Disponibles maintenant</h2><ul class="liste">'+
+      RESS.filter(function(r){return r.g}).map(function(r){return '<li><button type="button" class="carte"><span class="t"><b>'+r.t+'</b><span class="pastille">'+IC_GARDE+'Hors connexion</span></span></button></li>'}).join("")+
+      '</ul><p style="margin-top:16px"><button type="button" class="btn sec" id="retour">← Retour au cours</button></p></div>';
+  } else if(scene==="maj"){
+    app.innerHTML=h+entete()+cartes(false)+'</div>';
+    mz.innerHTML='<div class="maj apparait" role="status"><p><strong>Nouvelle version disponible.</strong> Actualisez quand vous voulez, vos réponses sont gardées.</p><button type="button" class="btn" id="actu">Actualiser</button><button type="button" class="btn sec" id="tard">Plus tard</button></div>';
+  }
+  brancher();
+}
+
+function brancher(){
+  var n=document.getElementById("non"); if(n) n.onclick=function(){try{localStorage.setItem(CLE_REFUS,"1")}catch(e){} rendre(); var m=app.querySelector(".merci"); if(m){m.tabIndex=-1;m.focus();}};
+  var i=document.getElementById("installer"); if(i) i.onclick=feuille;
+  var r=document.getElementById("retour"); if(r) r.onclick=function(){choisir("hors")};
+  var a=document.getElementById("actu"); if(a) a.onclick=function(){mz.innerHTML=""; demarrage(true)};
+  var t=document.getElementById("tard"); if(t) t.onclick=function(){mz.innerHTML='<p class="vc" role="status">D\'accord, la nouvelle version s\'ouvrira à la prochaine visite.</p>'};
+  if(scene==="hors") app.querySelectorAll(".carte.absente").forEach(function(c){c.onclick=function(){choisir("absente")}});
+}
+
+function feuille(){
+  var prec=document.activeElement;
+  var v=document.createElement("div"); v.className="voile";
+  v.innerHTML='<div class="feuille" role="dialog" aria-modal="true" aria-labelledby="f-t"><p class="sys">Boîte du navigateur (simulée)</p><div class="ligne"><span class="icone">'+ICONE_FIXE+'</span><div><h2 id="f-t" style="font-size:19px">Installer l\'application ?</h2><p style="color:var(--doux);font-size:15px">Espace cours, klaidi-b.github.io</p></div></div><div class="actions"><button type="button" class="btn sec" data-r="0">Annuler</button><button type="button" class="btn" data-r="1">Installer</button></div></div>';
+  document.body.appendChild(v);
+  var bs=v.querySelectorAll("button"); bs[1].focus();
+  function fermer(ok){v.remove(); if(ok){var inv=app.querySelector(".invite"); if(inv){inv.outerHTML='<p class="toast apparait" role="status" tabindex="-1">Espace cours est sur votre écran d\'accueil. Vous pouvez l\'ouvrir comme une application.</p>'; app.querySelector(".toast").focus();}} else if(prec) prec.focus();}
+  bs.forEach(function(b){b.onclick=function(){fermer(b.dataset.r==="1")}});
+  v.addEventListener("keydown",function(e){ if(e.key==="Escape") fermer(false); if(e.key==="Tab"){var p=bs[0],d=bs[1]; if(e.shiftKey&&document.activeElement===p){e.preventDefault();d.focus()} else if(!e.shiftKey&&document.activeElement===d){e.preventDefault();p.focus()}}});
+}
+
+function demarrage(rapide){
+  var sombre=document.documentElement.getAttribute("data-theme")==="dark"||(!document.documentElement.getAttribute("data-theme")&&matchMedia("(prefers-color-scheme:dark)").matches);
+  var d=document.createElement("div"); d.className="demarrage"+(sombre?" sombre":"");
+  d.setAttribute("role","dialog"); d.setAttribute("aria-label","Écran de démarrage (simulé)");
+  var ic=sombre?'<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="4" width="32" height="40" rx="9" fill="#F4F2EC"/><path d="M26 4h9v19l-4.5-4-4.5 4z" fill="#C8F23C"/><rect x="14" y="28" width="18" height="4" rx="2" fill="#121116"/><rect x="14" y="35" width="11" height="4" rx="2" fill="#121116"/></svg>':ICONE_FIXE;
+  d.innerHTML=ic+'<span class="n">Espace cours</span><p class="legende">'+(rapide?'Ouverture de la nouvelle version':'Écran de démarrage, '+(sombre?'variante sombre':'variante claire'))+'</p><div class="bas"><button type="button">Fermer l\'écran de démarrage</button></div>';
+  document.body.appendChild(d);
+  var b=d.querySelector("button"); b.focus();
+  function fin(){ d.remove(); var s=document.querySelector('.scenes button[aria-pressed="true"]'); if(s) s.focus(); }
+  b.onclick=fin; d.addEventListener("keydown",function(e){if(e.key==="Escape"||e.key==="Tab"){e.preventDefault(); if(e.key==="Escape") fin();}});
+  if(rapide) setTimeout(function(){ if(d.isConnected) fin(); },1200);
+}
+
+function choisir(s){scene=s; rendre();}
+document.querySelectorAll(".scenes button").forEach(function(b){b.onclick=function(){choisir(b.dataset.scene)}});
+var bt=document.getElementById("theme");
+function etiquette(){var s=document.documentElement.getAttribute("data-theme")==="dark"||(!document.documentElement.getAttribute("data-theme")&&matchMedia("(prefers-color-scheme:dark)").matches); bt.textContent=s?"Thème clair":"Thème sombre";}
+bt.onclick=function(){var s=bt.textContent==="Thème sombre"?"dark":"light"; document.documentElement.setAttribute("data-theme",s); try{localStorage.setItem(CLE_THEME,s)}catch(e){} etiquette();};
+document.getElementById("raz").onclick=function(){try{localStorage.removeItem(CLE_REFUS)}catch(e){} if(scene!=="invite-iphone") scene="invite-android"; rendre();};
+etiquette(); rendre();
+})();
+</script>
+</body>
+</html>

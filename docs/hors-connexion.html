@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pas encore sur cet appareil · Espace cours</title><meta name="robots" content="noindex">
+<style>
+@font-face{font-family:"Atkinson Hyperlegible Next";src:url("polices/atkinson-hyperlegible-next-latin.woff2") format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Bricolage Grotesque";src:url("polices/bricolage-grotesque-latin.woff2") format("woff2");font-weight:200 800;font-display:swap}
+:root{--fond:#F7F4EE;--surface:#FFFFFF;--surface-2:#EFEBE3;--encre:#16151C;--doux:#5C5A66;--trait:#D9D3C7;--ok:#1F6B45;--ok-pale:#DDF5E6;--action:#16151C;--sur-action:#F7F4EE;--focus:#16151C;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--fond:#121116;--surface:#1C1B22;--surface-2:#26252E;--encre:#F4F2EC;--doux:#A8A6B2;--trait:#3A3944;--ok:#B4F5CB;--ok-pale:#173A27;--action:#C8F23C;--sur-action:#121116;--focus:#C8F23C;color-scheme:dark}}
+:root[data-theme="dark"]{--fond:#121116;--surface:#1C1B22;--surface-2:#26252E;--encre:#F4F2EC;--doux:#A8A6B2;--trait:#3A3944;--ok:#B4F5CB;--ok-pale:#173A27;--action:#C8F23C;--sur-action:#121116;--focus:#C8F23C;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--fond);color:var(--encre);font:17px/1.55 "Atkinson Hyperlegible Next",system-ui,sans-serif}
+main{max-width:600px;margin:0 auto;padding:24px 16px 48px}h1,h2{font-family:"Bricolage Grotesque","Atkinson Hyperlegible Next",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.15}
+h1{font-size:28px;margin:12px 0 8px}h2{font-size:20px;margin:28px 0 10px}p{max-width:70ch;margin:0 0 12px}
+.ico{width:72px;height:72px;border-radius:20px;background:var(--surface-2);display:grid;place-items:center}
+.ico svg{width:36px;height:36px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+li a{display:flex;flex-direction:column;gap:4px;padding:14px;border-radius:16px;border:1.5px solid var(--trait);background:var(--surface);color:var(--encre);text-decoration:none;font-weight:700;min-height:48px}
+.pastille{align-self:flex-start;font-size:14px;font-weight:700;padding:1px 9px;border-radius:999px;background:var(--ok-pale);color:var(--ok);border:1px solid var(--ok)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:999px;background:var(--action);color:var(--sur-action);font-weight:700;text-decoration:none;margin-top:20px}
+a:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.doux{color:var(--doux)}
+</style>
+<script>try{var t=JSON.parse(localStorage.getItem("espace-cours-theme-v1"));if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+</head><body><main>
+<span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 9.5 4.3 4.3 0 0 0 7 18z"/><path d="M4 4l16 16"/></svg></span>
+<h1>Pas encore sur cet appareil</h1>
+<p>Vous êtes hors connexion et cette ressource n'a jamais été ouverte ici. Ouvrez-la une fois avec du réseau : elle restera ensuite disponible, même sans connexion.</p>
+<h2 id="dispo-t">Disponibles maintenant</h2>
+<ul id="dispo" aria-labelledby="dispo-t"><li class="doux">Recherche des ressources gardées…</li></ul>
+<a class="btn" href="./">← Retour à l'accueil</a>
+</main>
+<script>
+(function(){
+  var ul = document.getElementById("dispo");
+  function vide(){ ul.innerHTML = '<li class="doux">Aucune ressource n\'est encore gardée sur cet appareil.</li>'; }
+  if (!("caches" in window)) return vide();
+  caches.open("ec-ressources").then(function(c){ return c.keys().then(function(ks){
+    return Promise.all(ks.map(function(k){ return c.match(k).then(function(r){ return r ? r.text() : ""; }).then(function(t){ var m = /<title>([^<]*)<\/title>/i.exec(t); return {url:k.url, titre:m ? m[1].trim() : k.url.split("/").pop()}; }); }));
+  }); }).then(function(l){
+    if (!l.length) return vide();
+    ul.textContent = "";
+    l.sort(function(a, b){ return a.titre.localeCompare(b.titre, "fr"); }).forEach(function(x){
+      var li = document.createElement("li"), a = document.createElement("a"), b = document.createElement("span"), s = document.createElement("span");
+      a.href = x.url; b.textContent = x.titre; s.className = "pastille"; s.textContent = "Hors connexion";
+      a.appendChild(b); a.appendChild(s); li.appendChild(a); ul.appendChild(li);
+    });
+  }).catch(vide);
+})();
+</script>
+</body></html>
