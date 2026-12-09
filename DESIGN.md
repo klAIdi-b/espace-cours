@@ -119,6 +119,16 @@ Générée par `outils/construire.py` (module `outils/application.py`), coupée 
 - Hors connexion : bandeau « Hors connexion » sous l'en-tête, pastille verte « Hors connexion » sur les ressources gardées, page « Pas encore sur cet appareil » pour une ressource jamais ouverte, avec la liste de celles qui sont disponibles.
 - Nouvelle version : carte flottante « Nouvelle version disponible » avec « Actualiser » et « Plus tard », seulement si la page affichée est plus ancienne que la version installée. Le réseau passe toujours d'abord.
 
+## Transférer ma progression (09.12.2026, étape 11)
+
+Page `#ma-progression`, ouverte par « Transférer ma progression » en bas de chaque page et par l'invitation iPhone. Trois cartes blanches au trait fin : « 1. Créer un code sur cet appareil », « 2. Coller un code sur cet appareil », « Revenir en arrière » (seulement après un import).
+- Code `EC1.<données>.<empreinte>` : version, contrôle d'intégrité, texte seul. Copier ou enregistrer dans un fichier `.txt`.
+- Liste blanche explicite des clés (`TRANSFERT` dans `src/portail.html`) : coches, récents, classe, thème, et la progression de chaque ressource. Jamais les clés de l'enseignant, ni la sauvegarde du mode édition, ni une clé étrangère. Une nouvelle ressource qui enregistre une progression ajoute sa clé à cette liste.
+- Import : aperçu (ajouté, complété, remplacé, inchangé), puis « Confirmer l'import ». Coches et récents s'additionnent, chaque question des révisions garde son meilleur résultat, chaque carte des révisions espacées la plus travaillée, classe et thème déjà choisis sont gardés. L'état d'avant est gardé dans `espace-cours-avant-import-v1` pour « Annuler le dernier import ».
+- Code abîmé : encadré au trait rouge « Import impossible. » avec la cause et quoi faire, champ marqué `aria-invalid`.
+
+Compteur de l'accueil : « N pages d'exercices en ligne, dont X mini-jeux et Y pour Au bureau ». Chaque page compte une fois (exemple guidé et exercice d'Au bureau compris), rien de caché n'est compté.
+
 ## Ce qu'on s'interdit
 
 Traceurs, polices ou scripts chargés d'un autre site, couleurs vives en grand aplat derrière du texte long, animations qui récompensent artificiellement, tiret cadratin.

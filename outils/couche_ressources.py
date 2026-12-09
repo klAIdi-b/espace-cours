@@ -395,6 +395,7 @@ def appliquer(t):
 # le script regarde seulement ce qui est affiché (questions, encadrés de correction, boutons, titres).
 CSS_COMMUN = """
 /* ===== Carnet vif, étape 9 (09.12.2026) : corrections communes ===== */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}  /* étape 11 : M7, toutes les pages */
 :root{--ec-trait-champ:#8A8794}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ec-trait-champ:#7E7C88}}
 :root[data-theme="dark"]{--ec-trait-champ:#7E7C88}
@@ -479,7 +480,12 @@ SCRIPT_COMMUN = r"""<script id="ec-commun">
       b.setAttribute("aria-pressed", b.classList.contains("sel") ? "true" : "false"); b.setAttribute("data-ec-ap", "");
     });
   }
-  function tout(){ attente = 0; try { agrandir(); niveaux(); nommer(); choix(); } catch(e){} }
+  /* Étape 11 (09.12.2026) : étoiles des mini-jeux lues comme une image, point actif d'une suite de points annoncé */
+  function etats(){
+    Array.prototype.forEach.call(document.querySelectorAll("span.etoiles[aria-label]:not([role])"), function(s){ s.setAttribute("role", "img"); });
+    Array.prototype.forEach.call(document.querySelectorAll(".dots .dot"), function(d){ if (d.classList.contains("on")) d.setAttribute("aria-current", "step"); else d.removeAttribute("aria-current"); });
+  }
+  function tout(){ attente = 0; try { agrandir(); niveaux(); nommer(); choix(); etats(); } catch(e){} }
   function plus_tard(){ if (!attente) attente = requestAnimationFrame(tout); }
   function observer(){
     tout();
@@ -518,6 +524,10 @@ def _commun(t, fam):
     if "--c0:#E8601C" in t:  # quiz CG1 à CG3 (projection, sombre) : bouton « Question suivante » et champs lisibles
         css += ".btn:not(.sec){color:#16151C!important}.field input{border-color:#8FA8C2!important}\n"
         css += ".tile.t0{background:#C2410C}.tile.t1{background:#1F6FAE}.tile.t2{background:#1E7A70}\n"  # texte blanc des tuiles au moins 4,5:1
+    if fam == "page:offre-demande-et-prix":  # points de navigation : cible de 24 px (étape 11)
+        css += ".dots{gap:14px!important}.dot{position:relative}.dot::before{content:\"\";position:absolute;inset:-7px;border-radius:50%}\n"
+    if fam == "page:planifier-un-petit-evenement":  # diaporama mis à l'échelle : rien ne dépasse quand la fenêtre rétrécit (étape 11)
+        css += "#viewport{overflow:hidden}\n"
     if fam == "page:offre-demande-et-prix":  # juste ou faux aussi par un signe, pas seulement par la couleur
         css += ".opt.ok::after{content:\" \\2713  juste\";font-weight:800}.opt.ko::after{content:\" \\2717  faux\";font-weight:800}\n"
     return ('<style id="ec-commun-css">' + css + "</style>\n"

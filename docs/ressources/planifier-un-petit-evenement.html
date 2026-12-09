@@ -34,6 +34,7 @@ body h1,body h2{font-family:"Bricolage Grotesque","Atkinson Hyperlegible Next",s
 </style>
 <style id="ec-commun-css">
 /* ===== Carnet vif, étape 9 (09.12.2026) : corrections communes ===== */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}  /* étape 11 : M7, toutes les pages */
 :root{--ec-trait-champ:#8A8794}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ec-trait-champ:#7E7C88}}
 :root[data-theme="dark"]{--ec-trait-champ:#7E7C88}
@@ -50,6 +51,7 @@ p{max-width:70ch}
 /* Boutons de phase du cycle conjoncturel */
 .zb[aria-pressed="true"]{box-shadow:inset 0 0 0 2.5px currentColor;font-weight:800}
 .ec-vc{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;margin:-1px!important;padding:0!important;border:0!important}
+#viewport{overflow:hidden}
 </style>
 <script id="ec-commun">
 /* Carnet vif, étape 9 (09.12.2026) : texte d'au moins 16 px, correction annoncée, focus gardé après une réponse,
@@ -117,7 +119,12 @@ p{max-width:70ch}
       b.setAttribute("aria-pressed", b.classList.contains("sel") ? "true" : "false"); b.setAttribute("data-ec-ap", "");
     });
   }
-  function tout(){ attente = 0; try { agrandir(); niveaux(); nommer(); choix(); } catch(e){} }
+  /* Étape 11 (09.12.2026) : étoiles des mini-jeux lues comme une image, point actif d'une suite de points annoncé */
+  function etats(){
+    Array.prototype.forEach.call(document.querySelectorAll("span.etoiles[aria-label]:not([role])"), function(s){ s.setAttribute("role", "img"); });
+    Array.prototype.forEach.call(document.querySelectorAll(".dots .dot"), function(d){ if (d.classList.contains("on")) d.setAttribute("aria-current", "step"); else d.removeAttribute("aria-current"); });
+  }
+  function tout(){ attente = 0; try { agrandir(); niveaux(); nommer(); choix(); etats(); } catch(e){} }
   function plus_tard(){ if (!attente) attente = requestAnimationFrame(tout); }
   function observer(){
     tout();

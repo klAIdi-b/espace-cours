@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Espace cours, maquette motivation (révisions du jour, semaine, réussites)</title>
+<meta name="theme-color" content="#F7F4EE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121116" media="(prefers-color-scheme: dark)">
+<!-- Maquette de l'agent motivation-apprentissage (09.12.2026). Un seul fichier, polices du dépôt, aucune donnée enregistrée (tout reste en mémoire et disparaît au rechargement). Voir motivation.md. -->
+<style>
+@font-face{font-family:"Bricolage Grotesque";src:url("../../src/polices/bricolage-grotesque-latin.woff2") format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible Next";src:url("../../src/polices/atkinson-hyperlegible-next-latin.woff2") format("woff2");font-weight:200 800;font-display:swap}
+:root{
+  --fond:#F7F4EE;--surface:#FFFFFF;--surface-2:#EFEBE3;--encre:#16151C;--doux:#5C5A66;--trait:#E4DFD5;--trait-champ:#8A8794;
+  --signal:#B4F5CB;--sur-signal:#16151C;--signal-texte:#1F6B45;--contour-signal:#16151C;
+  --action:#16151C;--sur-action:#F7F4EE;--focus:#16151C;
+  --juste-fond:#DDF5E6;--juste:#1F6B45;--faux-fond:#FCE8E6;--faux:#B3261E;
+  --f-cfc:#3FD0B0;--p-cfc:#DDF7F0;
+  --f-titre:"Bricolage Grotesque",ui-rounded,"Segoe UI",system-ui,sans-serif;
+  --f-texte:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,"Segoe UI",Roboto,sans-serif;
+  --r-manip:12px;--r-bloc:20px;--r-feuille:28px;
+  --d-rapide:120ms;--d-moyen:220ms;--d-lent:360ms;--ressort:cubic-bezier(.34,1.56,.64,1);
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --fond:#121116;--surface:#1C1B22;--surface-2:#26252E;--encre:#F4F2EC;--doux:#A8A6B2;--trait:#2E2D37;--trait-champ:#7E7C88;
+  --signal-texte:#B4F5CB;--contour-signal:#B4F5CB;--action:#C8F23C;--sur-action:#121116;--focus:#C8F23C;
+  --juste-fond:#1D332A;--juste:#B4F5CB;--faux-fond:#3A1F1E;--faux:#F2A099;
+  --p-cfc:#1D332E;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fond);color:var(--encre);font-family:var(--f-texte);font-size:17px;line-height:1.5;min-height:100dvh}
+h1,h2,h3{font-family:var(--f-titre);font-weight:800;letter-spacing:-.02em;line-height:1.15;margin:0;text-wrap:balance}
+p{margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:8px}
+.lecteur-seul{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+svg.ic{width:20px;height:20px;flex:none}
+
+/* En-tête */
+.entete{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 8px) 16px 8px;background:color-mix(in srgb,var(--fond) 90%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.marque{display:flex;align-items:center;gap:10px;margin-right:auto;min-height:44px}
+.marque svg{width:36px;height:36px}
+.marque strong{font-family:var(--f-titre);font-size:19px;font-weight:800;letter-spacing:-.02em}
+.puce{font-size:13px;font-weight:700;border:1.5px solid var(--trait-champ);border-radius:999px;padding:1px 9px;color:var(--doux)}
+.rond{width:44px;height:44px;border-radius:50%;border:0;background:var(--surface);display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px var(--trait-champ)}
+
+main{max-width:560px;margin:0 auto;padding:8px 16px 40px;display:grid;gap:16px}
+
+/* Sélecteur de situation (outil de la maquette, pas du site) */
+.situation{border:1.5px dashed var(--trait-champ);border-radius:var(--r-bloc);padding:12px 14px;display:grid;gap:8px}
+.situation legend{font-size:14px;font-weight:700;color:var(--doux);padding:0 6px}
+.situation .choix{display:flex;flex-wrap:wrap;gap:8px}
+.situation label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--trait-champ);font-weight:700;font-size:15px;cursor:pointer}
+.situation input{width:18px;height:18px;accent-color:var(--encre);margin:0}
+.situation label:has(input:checked){background:var(--action);color:var(--sur-action);box-shadow:none}
+.situation label:has(input:checked) input{accent-color:var(--sur-action)}
+.situation label:has(input:focus-visible){outline:3px solid var(--focus);outline-offset:3px}
+
+/* Cartes */
+.carte{background:var(--surface);border-radius:var(--r-bloc);padding:18px;display:grid;gap:12px;box-shadow:inset 0 0 0 1.5px var(--trait)}
+.etiquette{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--doux)}
+.prochain{background:var(--signal);color:var(--sur-signal);box-shadow:inset 0 0 0 2px #16151C;border-radius:var(--r-feuille)}
+.prochain .etiquette{color:#16151C}
+.prochain h2{font-size:24px}
+.prochain .ou{font-size:15px}
+.classe{display:inline-block;background:var(--f-cfc);color:#16151C;font-weight:700;font-size:14px;border-radius:999px;padding:2px 10px;justify-self:start}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:999px;border:0;font-weight:700;text-decoration:none;justify-self:start;transition:transform var(--d-rapide)}
+.btn:active{transform:scale(.97)}
+.btn.encre{background:#16151C;color:#F7F4EE}
+.btn.action{background:var(--action);color:var(--sur-action)}
+.btn.trait{background:transparent;box-shadow:inset 0 0 0 1.5px var(--trait-champ)}
+.lien{background:none;border:0;padding:0;min-height:44px;text-decoration:underline;text-underline-offset:3px;font-weight:700;justify-self:start}
+
+/* À revoir aujourd'hui */
+.revoir h2{font-size:22px}
+.revoir .chiffre{font-family:var(--f-titre);font-weight:800;font-size:40px;line-height:1;letter-spacing:-.03em}
+.revoir .ligne{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.chaps{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.chaps li{background:var(--surface-2);border-radius:999px;padding:3px 10px;font-size:14px;font-weight:700}
+.doux{color:var(--doux);font-size:15px}
+.calme{display:flex;gap:12px;align-items:flex-start}
+
+/* Coche menthe cerclée */
+.pastille{width:28px;height:28px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--signal);box-shadow:inset 0 0 0 2px #16151C;color:#16151C}
+.pastille svg{width:16px;height:16px}
+
+/* Ma semaine */
+.semaine ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.semaine li{display:grid;gap:6px;justify-items:center;font-size:14px;font-weight:700;color:var(--doux)}
+.semaine .point{width:32px;height:32px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--trait-champ);display:grid;place-items:center;transition:background var(--d-moyen),box-shadow var(--d-moyen)}
+.semaine .fait .point{background:var(--signal);box-shadow:inset 0 0 0 2px #16151C;color:#16151C}
+.semaine .point svg{width:16px;height:16px}
+.semaine .auj{color:var(--encre)}
+.semaine .auj:not(.fait) .point{box-shadow:inset 0 0 0 2.5px var(--encre)}
+.semaine .avenir .point{box-shadow:inset 0 0 0 2px var(--trait-champ);opacity:.55}
+.bilan{font-weight:700}
+
+/* Réussite en une ligne */
+.reussite{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--signal-texte)}
+
+/* Liens d'accueil */
+.raccourcis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.raccourcis button{min-height:64px;border-radius:var(--r-bloc);border:0;background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--trait);display:flex;align-items:center;gap:10px;padding:0 14px;font-weight:700;text-align:left}
+.note-appareil{font-size:14px;color:var(--doux);text-align:center}
+
+/* Plan d'évaluation */
+.plan ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.plan li{display:flex;align-items:center;gap:12px;min-height:52px;padding:8px 12px;border-radius:var(--r-manip);background:var(--surface-2)}
+.plan li .quand{font-weight:700}
+.plan li .quoi{font-size:15px;color:var(--doux)}
+.plan li > span:nth-child(2){display:grid;flex:1}
+.coche-seance{width:44px;height:44px;border-radius:50%;border:0;background:transparent;display:grid;place-items:center;flex:none}
+.coche-seance span{width:28px;height:28px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--trait-champ);display:grid;place-items:center;transition:background var(--d-moyen),transform var(--d-moyen) var(--ressort)}
+.coche-seance[aria-pressed="true"] span{background:var(--signal);box-shadow:inset 0 0 0 2px #16151C;color:#16151C}
+.coche-seance svg{width:16px;height:16px;opacity:0}
+.coche-seance[aria-pressed="true"] svg{opacity:1}
+.champ{display:grid;gap:6px;font-weight:700}
+.champ input{min-height:48px;border-radius:var(--r-manip);border:1.5px solid var(--trait-champ);background:var(--surface);padding:0 12px}
+fieldset.quand-choix{border:0;padding:0;margin:0;display:grid;gap:8px}
+fieldset.quand-choix legend{font-weight:700;padding:0;margin-bottom:6px}
+.pilules{display:flex;flex-wrap:wrap;gap:8px}
+.pilules label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--trait-champ);font-weight:700;cursor:pointer}
+.pilules input{width:18px;height:18px;margin:0;accent-color:var(--encre)}
+.pilules label:has(input:checked){background:var(--signal);color:#16151C;box-shadow:inset 0 0 0 2px #16151C}
+.pilules label:has(input:checked) input{accent-color:#16151C}
+.pilules label:has(input:focus-visible){outline:3px solid var(--focus);outline-offset:3px}
+
+/* Séance */
+.retour{display:inline-flex;align-items:center;gap:6px;min-height:44px;background:none;border:0;padding:0;font-weight:700;text-decoration:underline;text-underline-offset:3px;justify-self:start}
+.pistes{display:flex;gap:6px}
+.pistes i{flex:1;height:8px;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--trait-champ)}
+.pistes i.ok{background:var(--signal);box-shadow:inset 0 0 0 1.5px #16151C}
+.pistes i.ko{background:repeating-linear-gradient(135deg,var(--faux) 0 3px,transparent 3px 6px);box-shadow:inset 0 0 0 1.5px var(--faux)}
+.pistes i.cours{background:var(--encre);height:12px;margin-top:-2px}
+.question h1{font-size:22px}
+h1{font-size:28px}
+.options{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.options button{width:100%;min-height:52px;text-align:left;padding:10px 16px;border-radius:var(--r-manip);border:0;background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--trait-champ);font-weight:700;display:flex;align-items:center;gap:10px}
+.options button:disabled{cursor:default}
+.options button.ok{background:var(--juste-fond);box-shadow:inset 0 0 0 2px var(--juste);color:var(--encre)}
+.options button.ko{background:var(--faux-fond);box-shadow:inset 0 0 0 2px var(--faux);border-style:dashed;color:var(--encre)}
+.options button .marque-rep{margin-left:auto;font-size:14px}
+.correction{border-radius:var(--r-manip);padding:12px 14px;display:grid;gap:4px}
+.correction.ok{background:var(--juste-fond);box-shadow:inset 4px 0 0 var(--juste)}
+.correction.ko{background:var(--faux-fond);box-shadow:inset 4px 0 0 var(--faux)}
+.correction strong{font-size:18px}
+.correction .ok-t{color:var(--juste)}
+.correction .ko-t{color:var(--faux)}
+.reussites-liste{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.reussites-liste li{display:flex;gap:12px;align-items:flex-start}
+.reussites-liste time{display:block;font-size:14px;color:var(--doux)}
+h3.groupe{font-size:18px;margin-top:4px}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .btn:active{transform:none}
+}
+</style>
+</head>
+<body>
+<header class="entete">
+  <span class="marque">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="4" width="32" height="40" rx="9" fill="var(--encre)"/><path d="M26 4h9v19l-4.5-4-4.5 4z" fill="var(--signal)"/><rect x="14" y="28" width="18" height="4" rx="2" fill="var(--fond)"/><rect x="14" y="35" width="11" height="4" rx="2" fill="var(--fond)"/></svg>
+    <strong>Espace cours</strong>
+  </span>
+  <span class="puce">Maquette</span>
+  <button type="button" class="rond" id="theme" aria-pressed="false" aria-label="Thème sombre">
+    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+  </button>
+</header>
+<main id="app" tabindex="-1"></main>
+<div class="lecteur-seul" aria-live="polite" id="annonce"></div>
+
+<script>
+/* Maquette seulement. Rien n'est écrit dans localStorage. Dans le site, voir les clés proposées dans motivation.md. */
+(function(){
+"use strict";
+var app = document.getElementById("app"), annonce = document.getElementById("annonce");
+var COCHE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+var FLECHE = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+var RETOUR = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H6M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+var JOURS = ["lun.","mar.","mer.","jeu.","ven.","sam.","dim."];
+var JOURS_LONGS = ["lundi","mardi","mercredi","jeudi","vendredi","samedi","dimanche"];
+var MOIS = ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+
+/* Questions d'exemple (chapitre 18 de B4). Le contenu réel reste celui de Le K. */
+var QUESTIONS = [
+  {q:"Quelle assurance verse des indemnités à une personne qui perd son emploi ?", o:["L'AVS","L'assurance-chômage (AC)","La LAMal","Les APG"], a:1, theme:"Assurances sociales"},
+  {q:"Une usine ferme parce que des machines remplacent les ouvriers. De quel chômage s'agit-il ?", o:["Conjoncturel","Structurel","Saisonnier","Frictionnel"], a:1, theme:"Types de chômage"},
+  {q:"Le 1er pilier de la prévoyance vieillesse, c'est…", o:["La caisse de pension (LPP)","L'épargne privée (3e pilier)","L'AVS et l'AI","L'assurance-accidents"], a:2, theme:"Assurances sociales"}
+];
+
+/* État de la maquette, en mémoire seulement */
+var S = {
+  situation:"ordinaire", vue:"accueil",
+  semaine:[true,false,true,false,false,false,false], /* lundi à dimanche ; aujourd'hui = mercredi 9.12 */
+  auj:2, faitsSemaine:3, questionsSemaine:14,
+  revoirFait:false, i:0, rep:[], choisi:null,
+  evalDate:"2026-12-16", quand:"tram", seances:[false,false,false],
+  reussites:[
+    {cours:"Économie (B4)", texte:"Chapitre 17 terminé", date:"2026-12-04"},
+    {cours:"Économie (B4)", texte:"Thème « Offre et demande » réussi", date:"2026-12-02"},
+    {cours:"Marketing (C6)", texte:"Thème « Le mix marketing » réussi", date:"2026-11-27"}
+  ]
+};
+
+function el(html){ var t = document.createElement("template"); t.innerHTML = html.trim(); return t.content; }
+function dateLongue(iso){ var d = new Date(iso + "T12:00:00"); return JOURS_LONGS[(d.getDay() + 6) % 7] + " " + d.getDate() + (d.getDate() === 1 ? "er" : "") + " " + MOIS[d.getMonth()]; }
+function dateCourte(iso){ var d = new Date(iso + "T12:00:00"); return d.getDate() + (d.getDate() === 1 ? "er" : "") + " " + MOIS[d.getMonth()]; }
+function dire(t){ annonce.textContent = ""; setTimeout(function(){ annonce.textContent = t; }, 50); }
+function pluriel(n, un, plusieurs){ return n + " " + (n > 1 ? plusieurs : un); }
+
+/* ---------- Vues ---------- */
+function vueAccueil(){
+  var sit = S.situation, h = "";
+  h += '<fieldset class="situation"><legend>Situation à montrer (outil de la maquette)</legend><div class="choix">'
+     + radio("ordinaire","Jour ordinaire") + radio("rien","Rien à revoir") + radio("premier","Premier jour") + radio("evaluation","Avant l'évaluation")
+     + '</div></fieldset>';
+  h += '<h1 class="lecteur-seul">Accueil</h1>';
+  h += '<section class="carte prochain" aria-labelledby="pp-t"><span class="classe">3e CFC</span>'
+     + '<span class="etiquette" id="pp-t">' + (sit === "premier" ? "Pour commencer" : "Votre prochain pas") + '</span>'
+     + '<h2>' + (sit === "premier" ? "Révisions, contexte économique" : "Révisions, travail et politique sociale") + '</h2>'
+     + '<p class="ou">Économie (B4) · ' + (sit === "premier" ? "Chapitre 16" : "Chapitre 18") + ' · Révision</p>'
+     + '<a class="btn encre" href="#" data-faux>' + (sit === "premier" ? "Commencer" : "Continuer") + FLECHE + '</a></section>';
+
+  if (sit === "evaluation") h += carteEvaluation();
+  h += carteRevoir();
+  h += carteSemaine();
+  h += '<nav class="raccourcis" aria-label="Suivi"><button type="button" data-vue="reussites"><span class="pastille">' + COCHE + '</span>Mes réussites</button>'
+     + '<button type="button" data-vue="plan">' + FLECHE + 'Préparer une évaluation</button></nav>';
+  h += '<p class="note-appareil">Tout reste sur cet appareil. Rien n\'est envoyé, rien n\'est comparé.</p>';
+  return h;
+}
+function radio(v, t){ return '<label><input type="radio" name="sit" value="' + v + '"' + (S.situation === v ? " checked" : "") + '>' + t + '</label>'; }
+
+function carteRevoir(){
+  var sit = S.situation;
+  if (sit === "premier") return '<section class="carte revoir" aria-labelledby="rv-t"><h2 id="rv-t">À revoir aujourd\'hui</h2>'
+    + '<p class="doux">Les révisions espacées commencent après votre premier exercice. Le site vous dira ensuite quel jour revoir chaque question.</p></section>';
+  if (sit === "rien" || S.revoirFait){
+    return '<section class="carte revoir" aria-labelledby="rv-t"><h2 id="rv-t">À revoir aujourd\'hui</h2>'
+      + '<div class="calme">' + (S.revoirFait ? '<span class="pastille">' + COCHE + '</span>' : "")
+      + '<p>' + (S.revoirFait ? "Fait pour aujourd'hui. " : "Rien à revoir aujourd'hui. ") + 'Prochaine révision jeudi 10 décembre, 4 questions.</p></div>'
+      + '<p class="doux">Vous pouvez avancer dans le cours si vous en avez envie, rien ne presse.</p></section>';
+  }
+  var n = sit === "evaluation" ? 9 : 6;
+  return '<section class="carte revoir" aria-labelledby="rv-t"><h2 id="rv-t">À revoir aujourd\'hui</h2>'
+    + '<p class="ligne"><span class="chiffre">' + n + '</span><span>questions des révisions espacées, environ ' + Math.ceil(n * 0.7) + ' min</span></p>'
+    + '<ul class="chaps" aria-label="Chapitres concernés"><li>Ch. 17 · ' + (n - 4) + '</li><li>Ch. 18 · 4</li></ul>'
+    + '<p class="doux">C\'est le bon jour pour s\'en souvenir, pas trop tôt, pas trop tard.</p>'
+    + '<button type="button" class="btn action" data-vue="seance">Réviser maintenant' + FLECHE + '</button></section>';
+}
+
+function carteSemaine(){
+  var pts = "", nbJours = 0;
+  S.semaine.forEach(function(f, i){
+    if (f) nbJours++;
+    var cl = (f ? "fait " : "") + (i === S.auj ? "auj " : "") + (i > S.auj ? "avenir" : "");
+    var lab = JOURS_LONGS[i] + (i === S.auj ? ", aujourd'hui" : "") + (f ? ", travaillé" : "");
+    pts += '<li class="' + cl.trim() + '"><span class="point">' + (f ? COCHE : "") + '</span><span aria-hidden="true">' + JOURS[i] + '</span><span class="lecteur-seul">' + lab + '</span></li>';
+  });
+  var bilan = S.situation === "premier"
+    ? "Votre semaine se remplira au fil de ce que vous faites."
+    : "Cette semaine, " + pluriel(S.faitsSemaine, "ressource faite", "ressources faites") + " et " + pluriel(S.questionsSemaine, "question réussie", "questions réussies") + ".";
+  return '<section class="carte semaine" aria-labelledby="sm-t"><h2 id="sm-t" style="font-size:20px">Ma semaine</h2>'
+    + '<ol>' + pts + '</ol>'
+    + '<p class="bilan">' + bilan + '</p>'
+    + '<p class="doux">Un point par jour où vous avez travaillé sur le site. Un jour sans point ne fait rien perdre, la semaine recommence lundi.</p></section>';
+}
+
+function carteEvaluation(){
+  var faites = S.seances.filter(Boolean).length;
+  return '<section class="carte plan" aria-labelledby="ev-t"><span class="etiquette">Économie (B4)</span>'
+    + '<h2 id="ev-t" style="font-size:20px">Évaluation le ' + dateLongue(S.evalDate) + '</h2>'
+    + listeSeances()
+    + '<p class="doux">' + (faites ? pluriel(faites, "séance faite", "séances faites") + " sur 3. " : "") + 'Une séance manquée passe au jour suivant.</p></section>';
+}
+function seancesPlan(){
+  var fin = new Date(S.evalDate + "T12:00:00"), auj = new Date("2026-12-09T12:00:00");
+  var jours = Math.max(1, Math.round((fin - auj) / 864e5));
+  var pas = [Math.max(0, Math.round(jours * 0.15)), Math.round(jours * 0.5), Math.max(1, jours - 1)];
+  var quoi = ["Chapitres 16 à 18, révisions espacées, 10 min", "Chapitres 19 à 21, révisions espacées, 10 min", "Révision générale, défi de trois minutes et mélange"];
+  var moment = {tram:"dans le tram", apres:"après le cours", soir:"le soir"}[S.quand];
+  return pas.map(function(p, i){ var d = new Date(auj.getTime() + p * 864e5); var iso = d.toISOString().slice(0,10);
+    return {quand:(p === 0 ? "Aujourd'hui" : dateLongue(iso).replace(/^./, function(c){ return c.toUpperCase(); })) + ", " + moment, quoi:quoi[i]}; });
+}
+function listeSeances(){
+  return '<ol>' + seancesPlan().map(function(s, i){
+    return '<li><button type="button" class="coche-seance" data-seance="' + i + '" aria-pressed="' + S.seances[i] + '" aria-label="Séance ' + (i + 1) + ' faite"><span>' + COCHE + '</span></button>'
+      + '<span><span class="quand">' + s.quand + '</span><span class="quoi">' + s.quoi + '</span></span></li>'; }).join("") + '</ol>';
+}
+
+function vueSeance(){
+  var h = '<button type="button" class="retour" data-vue="accueil">' + RETOUR + 'Accueil</button>';
+  var pistes = '<div class="pistes" aria-hidden="true">' + QUESTIONS.map(function(q, i){ var r = S.rep[i]; return '<i class="' + (r === true ? "ok" : r === false ? "ko" : i === S.i ? "cours" : "") + '"></i>'; }).join("") + '</div>';
+  if (S.i >= QUESTIONS.length) return h + vueBilanSeance(pistes);
+  var q = QUESTIONS[S.i], rep = S.rep[S.i];
+  h += '<section class="carte question" aria-labelledby="q-t">' + pistes
+     + '<p class="etiquette">Question ' + (S.i + 1) + ' sur ' + QUESTIONS.length + ' · ' + q.theme + '</p>'
+     + '<h1 id="q-t" tabindex="-1">' + q.q + '</h1><ul class="options">';
+  q.o.forEach(function(o, j){
+    var cl = "", m = "";
+    if (rep !== undefined){ if (j === q.a){ cl = "ok"; m = '<span class="marque-rep">Bonne réponse</span>'; } else if (j === S.choisi){ cl = "ko"; m = '<span class="marque-rep">Votre réponse</span>'; } }
+    h += '<li><button type="button" data-rep="' + j + '"' + (rep !== undefined ? " disabled" : "") + ' class="' + cl + '">' + o + m + '</button></li>';
+  });
+  h += '</ul>';
+  if (rep !== undefined){
+    var ok = rep === true;
+    h += '<div class="correction ' + (ok ? "ok" : "ko") + '" id="corr" tabindex="-1">'
+       + (ok ? '<strong class="ok-t">Juste.</strong><p>Cette question revient dans 4 jours. Plus vous la retrouvez, plus l\'écart grandit.</p>'
+             : '<strong class="ko-t">Faux. Réponse attendue : ' + q.o[q.a] + '.</strong><p>Elle revient en fin de séance, puis demain. C\'est normal, c\'est comme ça qu\'on retient.</p>')
+       + '</div><button type="button" class="btn action" id="suivante">' + (S.i + 1 < QUESTIONS.length ? "Question suivante" : "Voir le bilan") + FLECHE + '</button>';
+  }
+  return h + '</section>';
+}
+function vueBilanSeance(pistes){
+  var justes = S.rep.filter(function(x){ return x === true; }).length, faux = QUESTIONS.length - justes;
+  var h = '<section class="carte" aria-labelledby="b-t">' + pistes
+    + '<h1 id="b-t" tabindex="-1">Séance terminée</h1>'
+    + '<p class="bilan">' + pluriel(justes, "juste", "justes") + (faux ? ", " + faux + " à revoir demain." : ".") + '</p>';
+  if (justes >= 2) h += '<p class="reussite"><span class="pastille">' + COCHE + '</span>Thème « Assurances sociales » réussi</p>';
+  else h += '<p>Vous avez fait la séance du jour, c\'est ce qui compte. Les questions difficiles reviendront plus souvent.</p>';
+  h += '<p class="doux">Prochaine révision jeudi 10 décembre, 4 questions.</p>'
+    + '<button type="button" class="btn action" data-vue="accueil">Retour à l\'accueil</button>'
+    + '<button type="button" class="lien" data-faux>Continuer avec de nouvelles questions</button></section>';
+  return h;
+}
+
+function vueReussites(){
+  var h = '<button type="button" class="retour" data-vue="accueil">' + RETOUR + 'Accueil</button>'
+    + '<section class="carte" aria-labelledby="r-t"><h1 id="r-t" tabindex="-1">Mes réussites</h1>'
+    + '<p class="doux">Ce que vous avez réussi sur ce site, avec la date. Une réussite reste, même si vous retirez une coche.</p>';
+  var parCours = {};
+  S.reussites.slice().sort(function(a, b){ return a.date < b.date ? 1 : -1; }).forEach(function(r){ (parCours[r.cours] = parCours[r.cours] || []).push(r); });
+  Object.keys(parCours).forEach(function(c){
+    h += '<h2 class="groupe" style="font-size:18px">' + c + '</h2><ul class="reussites-liste">';
+    parCours[c].forEach(function(r){ h += '<li><span class="pastille">' + COCHE + '</span><span><strong>' + r.texte + '</strong><time datetime="' + r.date + '">' + dateLongue(r.date) + '</time></span></li>'; });
+    h += '</ul>';
+  });
+  h += '<h2 class="groupe" style="font-size:18px">Semaines passées</h2><ul class="reussites-liste">'
+    + '<li><span><strong>Semaine du 30 novembre</strong><time>3 jours de travail, 11 questions réussies</time></span></li>'
+    + '<li><span><strong>Semaine du 23 novembre</strong><time>1 jour de travail, 5 questions réussies</time></span></li></ul></section>';
+  return h;
+}
+
+function vuePlan(){
+  var h = '<button type="button" class="retour" data-vue="accueil">' + RETOUR + 'Accueil</button>'
+    + '<section class="carte plan" aria-labelledby="p-t"><span class="etiquette">Économie (B4)</span><h1 id="p-t" tabindex="-1">Préparer l\'évaluation</h1>'
+    + '<p class="doux">Trois courtes séances réparties d\'ici là retiennent mieux qu\'une longue la veille.</p>'
+    + '<label class="champ">Date de l\'évaluation<input type="date" id="evdate" min="2026-12-12" max="2027-02-28" value="' + S.evalDate + '"></label>'
+    + '<fieldset class="quand-choix"><legend>Quand réviserez-vous, en général ?</legend><div class="pilules">'
+    + pil("tram","Dans le tram") + pil("apres","Après le cours") + pil("soir","Le soir") + '</div></fieldset>'
+    + '<h2 style="font-size:20px">Votre plan</h2><div id="liste-plan">' + listeSeances() + '</div>'
+    + '<button type="button" class="btn action" id="garder">Garder ce plan</button></section>';
+  return h;
+}
+function pil(v, t){ return '<label><input type="radio" name="quand" value="' + v + '"' + (S.quand === v ? " checked" : "") + '>' + t + '</label>'; }
+
+/* ---------- Rendu et événements ---------- */
+function rendre(focusSel){
+  var vues = {accueil:vueAccueil, seance:vueSeance, reussites:vueReussites, plan:vuePlan};
+  app.innerHTML = ""; app.appendChild(el(vues[S.vue]()));
+  if (focusSel){ var f = app.querySelector(focusSel); if (f) f.focus(); }
+}
+function aller(v){
+  S.vue = v;
+  if (v === "seance" && S.i >= QUESTIONS.length){ S.i = 0; S.rep = []; S.choisi = null; }
+  rendre(v === "accueil" ? null : "h1[tabindex]");
+  if (v === "accueil"){ app.focus(); }
+  window.scrollTo(0, 0);
+}
+app.addEventListener("click", function(e){
+  var b = e.target.closest("button,a"); if (!b) return;
+  if (b.hasAttribute("data-faux")){ e.preventDefault(); dire("Dans la maquette, ce bouton ne mène nulle part."); return; }
+  if (b.dataset.vue){
+    if (b.dataset.vue === "accueil" && S.vue === "seance" && S.i >= QUESTIONS.length){
+      S.revoirFait = true;
+      if (!S.semaine[S.auj]){ S.semaine[S.auj] = true; }
+      S.questionsSemaine += S.rep.filter(function(x){ return x === true; }).length;
+      if (S.rep.filter(function(x){ return x === true; }).length >= 2 && !S.reussites.some(function(r){ return /Assurances sociales/.test(r.texte); }))
+        S.reussites.push({cours:"Économie (B4)", texte:"Thème « Assurances sociales » réussi", date:"2026-12-09"});
+    }
+    aller(b.dataset.vue); return;
+  }
+  if (b.dataset.rep !== undefined){
+    var j = +b.dataset.rep; S.choisi = j; S.rep[S.i] = j === QUESTIONS[S.i].a;
+    rendre("#corr"); dire(S.rep[S.i] ? "Juste." : "Faux. Réponse attendue : " + QUESTIONS[S.i].o[QUESTIONS[S.i].a]); return;
+  }
+  if (b.id === "suivante"){ S.i++; S.choisi = null; rendre("h1[tabindex]"); return; }
+  if (b.dataset.seance !== undefined){ var k = +b.dataset.seance; S.seances[k] = !S.seances[k]; rendre('[data-seance="' + k + '"]'); dire(S.seances[k] ? "Séance " + (k + 1) + " faite." : "Séance " + (k + 1) + " pas encore faite."); return; }
+  if (b.id === "garder"){ S.situation = "evaluation"; aller("accueil"); dire("Plan gardé. Il s'affiche sur l'accueil."); return; }
+});
+app.addEventListener("change", function(e){
+  var t = e.target;
+  if (t.name === "sit"){ S.situation = t.value; S.revoirFait = false;
+    S.semaine = t.value === "premier" ? [false,false,false,false,false,false,false] : [true,false,true,false,false,false,false];
+    if (t.value === "premier"){ S.faitsSemaine = 0; S.questionsSemaine = 0; } else { S.faitsSemaine = 3; S.questionsSemaine = 14; }
+    rendre('input[name="sit"]:checked'); return; }
+  if (t.name === "quand"){ S.quand = t.value; document.getElementById("liste-plan").innerHTML = listeSeances(); return; }
+  if (t.id === "evdate" && t.value){ S.evalDate = t.value; document.getElementById("liste-plan").innerHTML = listeSeances(); }
+});
+
+/* Thème : préférence du système au départ, bouton pour changer (pas enregistré dans la maquette) */
+var bt = document.getElementById("theme");
+function theme(sombre){ document.documentElement.setAttribute("data-theme", sombre ? "dark" : "light"); bt.setAttribute("aria-pressed", sombre ? "true" : "false"); }
+theme(window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches);
+bt.addEventListener("click", function(){ theme(bt.getAttribute("aria-pressed") !== "true"); });
+
+rendre();
+})();
+</script>
+</body>
+</html>

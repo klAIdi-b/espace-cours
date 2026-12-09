@@ -4,7 +4,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <script id="ec-appli">
 /* Application installable (09.12.2026) : service worker de /espace-cours/, aucune donnée envoyée */
-window.EC_APPLI = true; window.EC_VERSION = "v-7144e9009787";
+window.EC_APPLI = true; window.EC_VERSION = "v-f647cfd6e687";
 addEventListener("beforeinstallprompt", function(e){ e.preventDefault(); window.EC_INSTALL = e; try { document.dispatchEvent(new Event("ec-install")); } catch(x){} });
 if ("serviceWorker" in navigator) addEventListener("load", function(){ navigator.serviceWorker.register("sw.js", {scope:"./", updateViaCache:"none"}).catch(function(){}); });
 </script>
@@ -629,6 +629,27 @@ body::before{background:var(--entete)}
 .ec-maj{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(88px + env(safe-area-inset-bottom,0px));width:min(528px,calc(100% - 24px));z-index:60;display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--surface);color:var(--encre);border:2px solid var(--encre);border-radius:18px;padding:12px 14px;box-shadow:0 8px 28px rgba(0,0,0,.18)}
 .ec-maj p{flex:1 1 200px;margin:0}
 
+/* ===== Transférer ma progression (09.12.2026, étape 11) ===== */
+.transfert{display:grid;gap:var(--e-5);max-width:70ch}
+.tete .chapeau.entier{display:block;-webkit-line-clamp:unset;overflow:visible}
+.transfert section{display:grid;gap:var(--e-3);background:var(--surface);border:1px solid var(--trait);border-radius:var(--r-bloc);padding:var(--e-4) var(--e-4) var(--e-5)}
+.transfert h2{font-size:1.25rem;margin:0}
+.transfert p{margin:0}
+.transfert .tr-note{color:var(--doux);font-size:15px}
+.transfert textarea{width:100%;min-height:120px;padding:10px 12px;border:1px solid var(--trait-champ);border-radius:12px;background:var(--fond);color:var(--encre);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:16px;line-height:1.4;word-break:break-all;resize:vertical}
+.transfert label{font-weight:700}
+.transfert,.transfert section,.transfert section>*{min-width:0}
+.transfert input[type=file]{width:100%;max-width:100%;font-size:16px}
+.transfert .tr-actions{display:flex;flex-wrap:wrap;gap:var(--e-2)}
+.transfert .tr-actions .btn{min-height:44px}
+.transfert .tr-erreur{padding:12px 16px;border:2px solid var(--danger);border-radius:12px;color:var(--encre);background:var(--surface)}
+.transfert .tr-erreur strong{color:var(--danger)}
+.transfert .tr-apercu{display:grid;gap:var(--e-2);padding:var(--e-3) var(--e-4);border:2px solid var(--encre);border-radius:12px}
+.transfert .tr-apercu h3{font-size:1.05rem;margin:0}
+.transfert .tr-apercu ul{margin:0;padding-left:1.2em;display:grid;gap:4px}
+.transfert .tr-ok{padding:12px 16px;border-radius:12px;background:var(--surface-2);color:var(--encre)}
+.invite-appli .ia-note a{color:inherit;font-weight:700}
+
 /* ===== Aide « écran d'accueil » (25.11.2026) : seulement sur écran tactile ===== */
 .ecran-accueil{display:none}
 @media (pointer:coarse){
@@ -952,6 +973,215 @@ function appliPastilles(){
     });
   }).catch(function(){});
 }
+/* ===== Étape 11 (09.12.2026) : transférer ma progression d'un navigateur à l'autre (Safari et application sur iPhone, ordinateur et téléphone).
+   Sans serveur : l'élève copie un code ou enregistre un fichier, puis le colle de l'autre côté. Liste blanche explicite des clés du site,
+   jamais d'autre clé. Import : aperçu, fusion prudente, confirmation, sauvegarde de l'état précédent pour annuler. ===== */
+var CLE_AVANT_IMPORT = "espace-cours-avant-import-v1";
+/* [clé, façon de fusionner, page (nom de fichier) ou libellé]. Une nouvelle ressource qui enregistre une progression ajoute sa clé ici. */
+var TRANSFERT = (function(){
+  var l = [
+    ["espace-cours-faits-v2","faits","Ressources cochées comme faites"],
+    ["espace-cours-recents-v1","recents","Ressources ouvertes récemment"],
+    ["espace-cours-classe-v1","garder","Classe retenue"],
+    ["espace-cours-theme-v1","garder","Thème clair ou sombre"],
+    ["revisions-espacees:v1","espacees","Révisions espacées"],
+    ["minijeux-afp:v1","remplacer","mini-jeux-afp"], ["minijeux-cfc:v1","remplacer","mini-jeux-cfc"], ["minijeux-preq:v1","remplacer","mini-jeux-prequalifiant"],
+    ["fiscalab.v1","remplacer","fiscalab"], ["histo-eco","remplacer","histoire-economique"], ["e3-ch12-v1","remplacer","fonctions-excel-e3"],
+    ["atelier-evenement-d1-afp-v1","remplacer","atelier-evenements-d1"], ["atelier-flux-cg5-cs1-v1","remplacer","atelier-flux-cg5"], ["atelier-marketing-cg4-v1","remplacer","atelier-marketing-cg4"],
+    ["dc-eval1-entrainement-v1","remplacer","entrainement-besoins-et-entreprise"], ["dc-eval1-entrainement-environnement-v1","remplacer","entrainement-environnement-proche"],
+    ["dc-eval2-remediation-v1","remplacer","remediation-evaluation-2"], ["dc-eval2-revision-v1","remplacer","revisions-evaluation-2"],
+    ["2afp-assurances-revision-v1","remplacer","revision-assurances"], ["2cd-e12-ch17-droit-auteur-revision-v1","remplacer","revisions-droit-d-auteur"],
+    ["a1-changements-revision-v1","remplacer","revisions-gerer-les-changements"], ["c2-ca32-revision-v1","remplacer","revisions-fonctions-et-organisation"],
+    ["ca4a-revision-v1","remplacer","revisions-democratie-et-medias"]
+  ];
+  var bureau = ["premier-jour-a-l-accueil","le-telephone-sonne","le-client-mecontent","la-facture-en-double","commande-urgente-de-materiel","un-client-reclame-par-e-mail","les-priorites-du-lundi-matin","organiser-une-seance-d-equipe","une-information-confidentielle","tension-avec-un-collegue","relancer-un-bon-client","erreur-de-livraison"];
+  var exos = ["premier-jour-a-l-accueil-exercice","le-telephone-sonne-exercice","client-mecontent-exercice","facture-en-double-exercice","commande-urgente-exercice","reclamation-client-exercice","priorites-du-lundi-exercice","seance-d-equipe-exercice","information-confidentielle-exercice","tension-avec-un-collegue-exercice","relancer-un-bon-client-exercice","erreur-de-livraison-exercice"];
+  bureau.forEach(function(pg, i){ var n = ("0" + (i + 1)).slice(-2); l.push(["au-bureau-" + n + "-guide-v1","remplacer",pg]); l.push(["au-bureau-" + n + "-exercice-v1","remplacer",exos[i]]); });
+  var rev = {"B4_Revision":"revision-generale-b4-economie","B4_Ch16":"revisions-contexte-economique","B4_Ch17":"revisions-mecanismes-du-marche","B4_Ch18":"revisions-travail-et-politique-sociale","B4_Ch19":"revisions-croissance-economique","B4_Ch20":"revisions-conjoncture","B4_Ch21":"revisions-politiques-economiques","C6_Ch16":"revisions-communiquer-dans-l-entreprise","C6_Ch29":"revisions-agence-marketing","C6_Ch30":"revisions-defi-creatif","C6_Ch31":"revisions-memory-du-concepteur","C6_Ch32":"revisions-moderateur-de-feed","C6_Ch33":"revisions-analyste-de-tableau-de-bord"};
+  Object.keys(rev).forEach(function(c){ l.push(["rev_" + c,"rev",rev[c]]); if (c.indexOf("C6_Ch3") === 0 || c === "C6_Ch29") ["_agence","_defi","_memory","_feed","_dash"].forEach(function(s){ l.push(["rev_" + c + s,"max",rev[c]]); }); });
+  return l;
+})();
+var TRANSFERT_CLES = {}; TRANSFERT.forEach(function(x){ TRANSFERT_CLES[x[0]] = x; });
+function trBrut(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
+function trJson(s){ try { return JSON.parse(s); } catch(e){ return undefined; } }
+function trEmpreinte(s){ var x = 0x811c9dc5; for (var i = 0; i < s.length; i++){ x ^= s.charCodeAt(i); x = Math.imul(x, 0x01000193) >>> 0; } return ("0000000" + x.toString(16)).slice(-8); }
+function trB64(s){ return btoa(unescape(encodeURIComponent(s))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,""); }
+function trDeB64(s){ s = s.replace(/-/g,"+").replace(/_/g,"/"); while (s.length % 4) s += "="; return decodeURIComponent(escape(atob(s))); }
+function trLibelle(x){
+  if (!/^[a-z0-9-]+$/.test(x[2])) return x[2];
+  var u = "ressources/" + x[2] + ".html", trouve = null;
+  DATA.filieres.forEach(function(f){ f.cours.forEach(function(c){ if (c.archive) return; chapitresPublics(c).forEach(function(ch){ ch.ressources.forEach(function(r){ if (!trouve && (r.url||"").split("#")[0] === u) trouve = r.titre; if (!trouve && (r.exemple||"").split("#")[0] === u) trouve = r.titre + ", exemple guidé"; }); }); }); });
+  return trouve || "Exercice « " + x[2].replace(/-/g," ") + " »";
+}
+function trExporter(){
+  var k = {}, n = 0;
+  TRANSFERT.forEach(function(x){ var v = trBrut(x[0]); if (v !== null && v !== "" && v !== "null"){ k[x[0]] = v; n++; } });
+  if (!n) return null;
+  var d = new Date(), corps = JSON.stringify({v:1, site:"espace-cours", quand:jourDe(d), k:k});
+  return {code:"EC1." + trB64(corps) + "." + trEmpreinte(corps), n:n, cles:Object.keys(k)};
+}
+function trLire(code){
+  var s = String(code || "").replace(/\s+/g, "");
+  var i = s.indexOf("EC1."); if (i < 0) return {erreur:"Ce texte ne contient pas de code Espace cours. Un code commence par « EC1. »."};
+  var m = /^EC1\.([A-Za-z0-9_-]+)\.([0-9a-f]{8})/.exec(s.slice(i));
+  if (!m) return {erreur:"Le code est incomplet. Copiez-le à nouveau en entier, de « EC1. » jusqu'au dernier caractère."};
+  var corps; try { corps = trDeB64(m[1]); } catch(e){ return {erreur:"Le code est abîmé : des caractères manquent ou ont changé. Copiez-le à nouveau en entier."}; }
+  if (trEmpreinte(corps) !== m[2]) return {erreur:"Le code est abîmé : des caractères manquent ou ont changé. Copiez-le à nouveau en entier."};
+  var o = trJson(corps);
+  if (!o || o.site !== "espace-cours" || typeof o.k !== "object" || !o.k) return {erreur:"Ce code ne vient pas d'Espace cours."};
+  if (o.v !== 1) return {erreur:"Ce code vient d'une version plus récente du site. Actualisez cette page, puis réessayez."};
+  var k = {}; Object.keys(o.k).forEach(function(c){ if (TRANSFERT_CLES[c] && typeof o.k[c] === "string" && o.k[c].length < 500000) k[c] = o.k[c]; });
+  if (!Object.keys(k).length) return {erreur:"Ce code ne contient aucune progression à reprendre."};
+  return {quand:o.quand, k:k};
+}
+/* Fusion d'une clé : renvoie la nouvelle valeur (texte) à écrire, ou null si rien ne change */
+function trFusion(x, loc, imp){
+  if (loc === null || loc === "" || loc === "null") return imp;
+  if (loc === imp) return null;
+  var a = trJson(loc), b = trJson(imp), r, mode = x[1];
+  function obj(v){ return v && typeof v === "object" && !Array.isArray(v); }
+  if (mode === "garder") return null;
+  if (mode === "faits" && obj(a) && obj(b)){ r = {}; Object.keys(b).forEach(function(c){ r[c] = b[c]; }); Object.keys(a).forEach(function(c){ r[c] = a[c]; }); }
+  else if (mode === "recents" && Array.isArray(a) && Array.isArray(b)){
+    var vus = {}; r = [];
+    a.concat(b).forEach(function(it){ if (!it) return; var c = it.c && it.r ? it.c + "|" + it.r : it.url; if (!c || vus[c]) return; vus[c] = 1; r.push(it); });
+    r = r.slice(0, 6);
+  }
+  else if (mode === "max" && isFinite(+a) && isFinite(+b)) r = Math.max(+a, +b);
+  else if (mode === "rev" && obj(a) && obj(b)){
+    r = JSON.parse(loc); r.q = obj(r.q) ? r.q : {}; r.f = obj(r.f) ? r.f : {};
+    function poids(q){ return q ? [(q.d||[]).length, +q.n||0, +q.last||0] : [-1,0,0]; }
+    function mieux(p, q){ for (var i = 0; i < 3; i++){ if (p[i] !== q[i]) return p[i] > q[i]; } return false; }
+    Object.keys(obj(b.q) ? b.q : {}).forEach(function(id){ if (mieux(poids(b.q[id]), poids(r.q[id]))) r.q[id] = b.q[id]; });
+    Object.keys(obj(b.f) ? b.f : {}).forEach(function(id){ if (!(id in r.f) || (+b.f[id] || 0) > (+r.f[id] || 0)) r.f[id] = b.f[id]; });
+    Object.keys(b).forEach(function(c){ if (!(c in r)) r[c] = b[c]; });
+  }
+  else if (mode === "espacees" && obj(a) && obj(b)){
+    r = JSON.parse(loc); var cb = obj(b.cartes) ? b.cartes : {}; r.cartes = obj(r.cartes) ? r.cartes : {};
+    Object.keys(cb).forEach(function(id){ var p = cb[id] || {}, q = r.cartes[id]; if (!q || (+p.a||0) > (+q.a||0) || ((+p.a||0) === (+q.a||0) && (+p.b||0) > (+q.b||0))) r.cartes[id] = p; });
+    ["chapitres","ecartes"].forEach(function(c){ var u = (Array.isArray(r[c]) ? r[c] : []).slice(); (Array.isArray(b[c]) ? b[c] : []).forEach(function(v){ if (u.indexOf(v) < 0) u.push(v); }); if (u.length || c in r) r[c] = u; });
+    Object.keys(b).forEach(function(c){ if (r[c] === undefined || r[c] === null || r[c] === "") r[c] = b[c]; });
+  }
+  else return imp; /* format propre à la page : la version importée remplace, l'ancienne est sauvegardée */
+  var s = JSON.stringify(r);
+  return s === loc ? null : s;
+}
+function trPlan(lu){
+  var plan = [];
+  Object.keys(lu.k).forEach(function(c){
+    var x = TRANSFERT_CLES[c], loc = trBrut(c), nv = trFusion(x, loc, lu.k[c]);
+    var etat = nv === null ? "inchange" : (loc === null || loc === "" || loc === "null") ? "ajoute" : (nv === lu.k[c] && x[1] !== "faits" && x[1] !== "recents") ? "remplace" : "complete";
+    plan.push({cle:c, x:x, avant:loc, apres:nv, etat:etat});
+  });
+  return plan;
+}
+function trAppliquer(plan){
+  var sauve = {quand:new Date().toISOString(), k:{}}, n = 0;
+  plan.forEach(function(p){ if (p.apres !== null){ sauve.k[p.cle] = p.avant; n++; } });
+  if (!n) return 0;
+  try { localStorage.setItem(CLE_AVANT_IMPORT, JSON.stringify(sauve)); } catch(e){ return -1; }
+  try { plan.forEach(function(p){ if (p.apres !== null) localStorage.setItem(p.cle, p.apres); }); }
+  catch(e){ trAnnuler(); return -1; }
+  var th = lire(CLE_THEME); if (th === "dark" || th === "light") document.documentElement.setAttribute("data-theme", th);
+  faitsMigres = false;
+  return n;
+}
+function trAnnuler(){
+  var s = lire(CLE_AVANT_IMPORT); if (!s || !s.k) return false;
+  Object.keys(s.k).forEach(function(c){ if (!TRANSFERT_CLES[c]) return; try { if (s.k[c] === null) localStorage.removeItem(c); else localStorage.setItem(c, s.k[c]); } catch(e){} });
+  try { localStorage.removeItem(CLE_AVANT_IMPORT); } catch(e){}
+  var th = lire(CLE_THEME); if (th === "dark" || th === "light") document.documentElement.setAttribute("data-theme", th); else document.documentElement.removeAttribute("data-theme");
+  return true;
+}
+function pageProgression(w){
+  w.appendChild(h("section",{class:"tete"},[h("span",{class:"surtitre",text:"Sur cet appareil"}), h("h1",{text:"Transférer ma progression"}),
+    h("p",{class:"chapeau entier",text:"Vos coches et vos résultats d'exercices restent dans ce navigateur. Pour les reprendre ailleurs, par exemple de Safari vers l'application sur iPhone, créez un code ici, puis collez-le de l'autre côté. Rien n'est envoyé sur internet."})]));
+  var zone = h("div",{class:"transfert"}); w.appendChild(zone);
+  /* 1. Exporter */
+  var exp = h("section",{"aria-labelledby":"tr-exp"},[h("h2",{id:"tr-exp",text:"1. Créer un code sur cet appareil"})]);
+  var e0 = trExporter();
+  if (!e0) exp.appendChild(h("p",{text:"Rien à transférer pour l'instant : aucune coche ni aucun résultat n'est enregistré dans ce navigateur."}));
+  else {
+    exp.appendChild(h("p",{class:"tr-note",text:"Le code contient " + pluriel(e0.n, "élément", "éléments") + " : vos coches, votre classe, votre thème et vos résultats d'exercices, avec le prénom éventuellement saisi dans les révisions espacées. Gardez-le pour vous."}));
+    var sortie = h("div",{class:"tr-sortie",hidden:"hidden"});
+    exp.appendChild(h("div",{class:"tr-actions"},[h("button",{type:"button",class:"btn primaire",text:"Créer mon code",onclick:function(){
+      var e = trExporter(); if (!e) return;
+      sortie.textContent = "";
+      var ta = h("textarea",{id:"tr-code-sortie",readonly:"readonly",rows:"5","aria-describedby":"tr-sortie-aide"}); ta.value = e.code;
+      var aide = h("p",{id:"tr-sortie-aide",class:"tr-note",text:"Copiez ce code en entier, puis ouvrez Espace cours là où vous voulez reprendre (par exemple l'application) et collez-le sous « 2. Coller un code »."});
+      var etat = h("p",{class:"tr-note",role:"status"});
+      var copier = h("button",{type:"button",class:"btn primaire",text:"Copier le code",onclick:function(){
+        function fait(){ etat.textContent = "Code copié. Collez-le maintenant dans l'autre navigateur ou dans l'application."; }
+        function aLaMain(){ ta.focus(); ta.select(); try { if (document.execCommand("copy")) return fait(); } catch(x){} etat.textContent = "Le code est sélectionné : copiez-le avec le menu de votre appareil."; }
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(e.code).then(fait, aLaMain); else aLaMain();
+      }});
+      var fichier = h("button",{type:"button",class:"btn",text:"Enregistrer dans un fichier",onclick:function(){
+        var b = new Blob(["Espace cours, progression du " + jourDe(new Date()) + "\n" + e.code + "\n"], {type:"text/plain"}), u = URL.createObjectURL(b);
+        var a = h("a",{href:u,download:"espace-cours-progression-" + jourDe(new Date()) + ".txt"}); document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function(){ URL.revokeObjectURL(u); }, 4000);
+        etat.textContent = "Fichier enregistré dans vos téléchargements. Ouvrez-le de l'autre côté avec « Choisir le fichier ».";
+      }});
+      sortie.appendChild(h("label",{for:"tr-code-sortie",text:"Votre code"})); sortie.appendChild(ta); sortie.appendChild(aide);
+      sortie.appendChild(h("div",{class:"tr-actions"},[copier, fichier])); sortie.appendChild(etat);
+      sortie.removeAttribute("hidden"); ta.focus(); ta.select();
+    }})]));
+    exp.appendChild(sortie);
+  }
+  zone.appendChild(exp);
+  /* 2. Importer */
+  var imp = h("section",{"aria-labelledby":"tr-imp"},[h("h2",{id:"tr-imp",text:"2. Coller un code sur cet appareil"}),
+    h("p",{class:"tr-note",text:"Ce qui est déjà ici est gardé : les coches s'additionnent, et pour chaque question on garde le meilleur résultat. Vous voyez ce qui change avant de confirmer, et vous pourrez revenir en arrière."})]);
+  var ta2 = h("textarea",{id:"tr-code-entree",rows:"5",autocomplete:"off",autocapitalize:"off",spellcheck:"false"});
+  var choix = h("input",{type:"file",id:"tr-fichier",accept:".txt,text/plain"});
+  var retour = h("div",{class:"tr-retour"});
+  choix.addEventListener("change", function(){ var f = choix.files && choix.files[0]; if (!f) return; var r = new FileReader(); r.onload = function(){ ta2.value = String(r.result || ""); verifier(); }; r.readAsText(f); });
+  function verifier(){
+    retour.textContent = "";
+    var lu = trLire(ta2.value);
+    if (lu.erreur){ var er = h("p",{class:"tr-erreur",role:"alert"},[h("strong",{text:"Import impossible. "}), lu.erreur]); retour.appendChild(er); ta2.setAttribute("aria-invalid","true"); return; }
+    ta2.removeAttribute("aria-invalid");
+    var plan = trPlan(lu), noms = {ajoute:[], complete:[], remplace:[], inchange:[]};
+    plan.forEach(function(p){ noms[p.etat].push(trLibelle(p.x)); });
+    var ap = h("div",{class:"tr-apercu"},[h("h3",{id:"tr-apercu-t",tabindex:"-1",text:"Code valable" + (lu.quand ? ", créé le " + lu.quand.split("-").reverse().join(".") : "")})]);
+    var ul = h("ul");
+    if (noms.ajoute.length) ul.appendChild(h("li",{text:"Ajouté : " + noms.ajoute.join(", ") + "."}));
+    if (noms.complete.length) ul.appendChild(h("li",{text:"Complété, rien n'est perdu : " + noms.complete.join(", ") + "."}));
+    if (noms.remplace.length) ul.appendChild(h("li",{text:"Remplacé par la version du code : " + noms.remplace.join(", ") + "."}));
+    if (noms.inchange.length) ul.appendChild(h("li",{text:pluriel(noms.inchange.length, "élément déjà identique ou gardé tel quel", "éléments déjà identiques ou gardés tels quels") + "."}));
+    ap.appendChild(ul);
+    var aFaire = plan.filter(function(p){ return p.apres !== null; }).length;
+    if (!aFaire){ ap.appendChild(h("p",{text:"Rien à changer : cet appareil a déjà tout ce que contient le code."})); }
+    else ap.appendChild(h("div",{class:"tr-actions"},[
+      h("button",{type:"button",class:"btn primaire",text:"Confirmer l'import",onclick:function(){
+        var n = trAppliquer(trPlan(lu));
+        if (n < 0){ retour.textContent = ""; retour.appendChild(h("p",{class:"tr-erreur",role:"alert"},[h("strong",{text:"Import impossible. "}), "Ce navigateur refuse d'enregistrer (mode privé ou mémoire pleine). Rien n'a été changé."])); return; }
+        ta2.value = ""; focusApres = null; sansFocus = true; rendre(); sansFocus = false;
+        var ok = document.getElementById("tr-resultat"); if (ok){ ok.textContent = "Progression importée : " + pluriel(n, "élément mis à jour", "éléments mis à jour") + ". Vous pouvez annuler ci-dessous."; ok.removeAttribute("hidden"); try { ok.focus(); } catch(x){} }
+      }}),
+      h("button",{type:"button",class:"btn",text:"Ne pas importer",onclick:function(){ retour.textContent = ""; ta2.focus(); }})]));
+    retour.appendChild(ap);
+    var t3 = document.getElementById("tr-apercu-t"); if (t3) t3.focus();
+  }
+  imp.appendChild(h("label",{for:"tr-code-entree",text:"Collez votre code"})); imp.appendChild(ta2);
+  imp.appendChild(h("div",{class:"tr-actions"},[h("button",{type:"button",class:"btn primaire",text:"Vérifier le code",onclick:verifier})]));
+  imp.appendChild(h("label",{for:"tr-fichier",text:"Ou choisissez le fichier enregistré"})); imp.appendChild(choix);
+  imp.appendChild(retour);
+  zone.appendChild(imp);
+  zone.appendChild(h("p",{id:"tr-resultat",class:"tr-ok",tabindex:"-1",role:"status",hidden:"hidden"}));
+  /* 3. Annuler le dernier import */
+  var s = lire(CLE_AVANT_IMPORT);
+  if (s && s.k){
+    var d = new Date(s.quand), quand = isNaN(d) ? "" : " du " + ("0"+d.getDate()).slice(-2) + "." + ("0"+(d.getMonth()+1)).slice(-2) + "." + d.getFullYear() + " à " + d.getHours() + " h " + ("0"+d.getMinutes()).slice(-2);
+    zone.appendChild(h("section",{"aria-labelledby":"tr-ann"},[h("h2",{id:"tr-ann",text:"Revenir en arrière"}),
+      h("p",{class:"tr-note",text:"L'état d'avant le dernier import" + quand + " est gardé. Le rétablir efface ce que l'import a apporté."}),
+      h("div",{class:"tr-actions"},[confirmerEnDeuxTemps(h("button",{type:"button",class:"btn",text:"Annuler le dernier import"}), "Confirmer : rétablir l'état d'avant", function(){
+        trAnnuler(); faitsMigres = false; sansFocus = true; rendre(); sansFocus = false;
+        var ok = document.getElementById("tr-resultat"); if (ok){ ok.textContent = "C'est fait : l'état d'avant l'import est rétabli."; ok.removeAttribute("hidden"); try { ok.focus(); } catch(x){} }
+      })])]));
+  }
+  zone.appendChild(h("p",{},[h("a",{href:"#accueil",text:"← Retour à l'accueil"})]));
+}
+
 function bandeauMaj(){
   if (document.getElementById("ec-maj")) return;
   var d = h("div",{id:"ec-maj",class:"ec-maj",role:"status"},[
@@ -1385,6 +1615,7 @@ function rendre(){
   else if (cible && cible.bureau) pageBureau(contenu, cible.filiere);
   else if (cible && cible.bureauTout) pageBureauTout(contenu);
   else if (cible) pageFiliere(contenu, cible.filiere);
+  else if (id === "ma-progression" && !etat.edition) pageProgression(contenu);
   else {
     /* Lien périmé (cours supprimé, classe inconnue) : on le dit, puis on montre tous les cours */
     if (id && id !== "accueil" && id !== "contenu") contenu.appendChild(h("p",{class:"avis",role:"status",text:"Le lien ouvert ne correspond plus à aucun cours ni à aucune classe. Voici tous les cours."}));
@@ -1395,6 +1626,7 @@ function rendre(){
     h("span",{text:"Les exercices s'ouvrent dans un nouvel onglet. Vos résultats restent sur votre appareil, sauf si vous les envoyez à votre enseignant."}),
     h("span",{text:"Mise à jour le " + (DATA.site.maj||"")}),
     !etat.edition && (Object.keys(faits()).length || recents().length || lire(CLE_CLASSE)) ? confirmerEnDeuxTemps(h("button",{type:"button",class:"btn petit pied-effacer",text:"Effacer ma progression sur cet appareil"}), "Confirmer : tout effacer sur cet appareil", effacerProgression) : null,
+    !etat.edition ? h("a",{class:"btn petit pied-transfert",href:"#ma-progression",text:"Transférer ma progression"}) : null,
     h("button",{type:"button",class:"btn petit pied-theme",onclick:basculerTheme,text:themeActuel()==="dark" ? "Passer au thème clair" : "Passer au thème sombre"}),
     h("a",{class:"pied-haut",href:"#contenu",onclick:function(e){ e.preventDefault(); window.scrollTo(0,0); var m = document.getElementById("contenu"); if (m){ try { m.focus({preventScroll:true}); } catch(x){} } },text:"Haut de page"})
   ]));
@@ -1403,6 +1635,7 @@ function rendre(){
   if (!etat.edition) app.appendChild(barreBas(cible, cl));
   /* Étape 9 (09.12.2026) : titre de l'onglet propre à la vue, et titres sans saut de niveau pour les lecteurs d'écran */
   var nomVue = cl ? cl.nom : cible && cible.cours ? cible.cours.titre : cible && cible.jeux ? "Mini-jeux, " + cible.filiere.nom : cible && cible.bureau ? "Au bureau, " + cible.filiere.nom : cible && cible.bureauTout ? "Au bureau" : cible && cible.filiere ? cible.filiere.nom : "";
+  if (!nomVue && id === "ma-progression") nomVue = "Transférer ma progression";
   document.title = nomVue ? nomVue + " · Espace cours" : TITRE_SITE;
   appliEtat(); appliPastilles();
   var niv = 0; Array.prototype.forEach.call(contenu.querySelectorAll("h1,h2,h3,h4,h5,h6"), function(x){ var n = +x.tagName.charAt(1), v = Math.min(n, niv + 1); if (v !== n) x.setAttribute("aria-level", String(v)); niv = v; });
@@ -1941,7 +2174,7 @@ function inviteAppli(){
     place.appendChild(h("p",{text:safari ? "En trois gestes dans Safari. Les ressources déjà ouvertes restent disponibles sans réseau." : "S'ouvre comme une application. Les ressources déjà ouvertes restent disponibles sans réseau."}));
     if (safari){
       place.appendChild(h("ol",{},[h("li",{text:"Touchez Partager (le carré avec une flèche vers le haut), en bas de l'écran."}), h("li",{text:"Choisissez « Sur l'écran d'accueil »."}), h("li",{text:"Touchez « Ajouter »."})]));
-      place.appendChild(h("p",{class:"ia-note",text:"Sur iPhone, l'application garde sa propre progression, séparée de Safari. Choisissez l'une ou l'autre et gardez-la."}));
+      place.appendChild(h("p",{class:"ia-note"},["Sur iPhone, l'application garde sa propre progression, séparée de Safari. Pour la reprendre, utilisez ", h("a",{href:"#ma-progression",text:"Transférer ma progression"}), " : un code à copier ici, à coller dans l'application."]));
     }
     var act = h("div",{class:"ia-actions"});
     if (!safari) act.appendChild(h("button",{type:"button",class:"btn primaire",text:"Installer",onclick:function(){
@@ -2008,7 +2241,7 @@ function pageAccueil(w){
       h("span",{text:"Votre progression : " + pg.faits + " sur " + pluriel(pg.total,"ressource faite","ressources faites") + (pg.faits === pg.total ? ". Tout est fait." : "")}),
       h("div",{class:"barre-prog",role:"progressbar","aria-valuemin":"0","aria-valuemax":String(pg.total),"aria-valuenow":String(pg.faits),"aria-label":"Avancement sur tout le site"},[h("span",{style:"width:" + Math.round(100*pg.faits/pg.total) + "%"})])
     ]) : null,
-    h("p",{class:"pr-meta",text:pluriel(DATA.filieres.length,"filière","filières") + " · " + pluriel(nbCours,"cours","cours") + " · " + pluriel(tout.length,"ressource en ligne","ressources en ligne")})
+    h("p",{class:"pr-meta",text:compteurSite(nbCours, tout)})
   ]);
   w.appendChild(hero);
   pageAccueilSuite(w, tout);
@@ -2031,6 +2264,20 @@ function heroRetour(cl, lc, pg){
     h("button",{type:"button",class:"pr-recherche",onclick:ouvrirPalette},[ic("recherche"), h("span",{text:"Rechercher un cours, un chapitre ou un exercice"}), h("kbd",{text:"Ctrl K"})]),
     pg && pg.faits ? h("p",{class:"pr-meta",text:"Avancement : " + pg.faits + " sur " + pluriel(pg.total,"ressource faite","ressources faites") + ", sur cet appareil."}) : null
   ]);
+}
+/* Étape 11 (09.12.2026) : le compteur compte des pages, une seule fois chacune, mini-jeux et Au bureau compris, jamais ce qui est caché */
+function compteurSite(nbCours, tout){
+  var pages = {}, jeux = {}, bureau = {};
+  function u(r){ var x = lienSur(r.url); return x ? x.split("#")[0] : ""; }
+  tout.forEach(function(it){ var x = u(it.r); if (x) pages[x] = 1; });
+  DATA.filieres.forEach(function(f){
+    coursJeux(f).forEach(function(c){ chapitresPublics(c).forEach(function(ch){ ch.ressources.forEach(function(r){ var x = u(r); if (x){ pages[x] = 1; jeux[x] = 1; } }); }); });
+    scenariosBureau(coursBureau(f)).forEach(function(it){ [u(it.r), u({url:it.r.exemple})].forEach(function(x){ if (x){ pages[x] = 1; bureau[x] = 1; } }); });
+  });
+  var n = Object.keys(pages).length, nj = Object.keys(jeux).length, nb = Object.keys(bureau).length, dont = [];
+  if (nj) dont.push(pluriel(nj, "mini-jeu", "mini-jeux"));
+  if (nb) dont.push(nb + " pour Au bureau");
+  return pluriel(DATA.filieres.length,"filière","filières") + " · " + pluriel(nbCours,"cours","cours") + " · " + pluriel(n,"page d'exercice en ligne","pages d'exercices en ligne") + (dont.length ? ", dont " + dont.join(" et ") : "");
 }
 function pageAccueilSuite(w, tout){
   var etapes = [

@@ -34,6 +34,7 @@ body h1,body h2{font-family:"Bricolage Grotesque","Atkinson Hyperlegible Next",s
 </style>
 <style id="ec-commun-css">
 /* ===== Carnet vif, étape 9 (09.12.2026) : corrections communes ===== */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}  /* étape 11 : M7, toutes les pages */
 :root{--ec-trait-champ:#8A8794}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ec-trait-champ:#7E7C88}}
 :root[data-theme="dark"]{--ec-trait-champ:#7E7C88}
@@ -117,7 +118,12 @@ p{max-width:70ch}
       b.setAttribute("aria-pressed", b.classList.contains("sel") ? "true" : "false"); b.setAttribute("data-ec-ap", "");
     });
   }
-  function tout(){ attente = 0; try { agrandir(); niveaux(); nommer(); choix(); } catch(e){} }
+  /* Étape 11 (09.12.2026) : étoiles des mini-jeux lues comme une image, point actif d'une suite de points annoncé */
+  function etats(){
+    Array.prototype.forEach.call(document.querySelectorAll("span.etoiles[aria-label]:not([role])"), function(s){ s.setAttribute("role", "img"); });
+    Array.prototype.forEach.call(document.querySelectorAll(".dots .dot"), function(d){ if (d.classList.contains("on")) d.setAttribute("aria-current", "step"); else d.removeAttribute("aria-current"); });
+  }
+  function tout(){ attente = 0; try { agrandir(); niveaux(); nommer(); choix(); etats(); } catch(e){} }
   function plus_tard(){ if (!attente) attente = requestAnimationFrame(tout); }
   function observer(){
     tout();
