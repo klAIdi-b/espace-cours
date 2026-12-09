@@ -61,6 +61,9 @@ Ouvrir http://localhost:8080 au format téléphone et ordinateur. Le mode éditi
 `construire.py` lance ensuite le filet de sécurité (`outils/verifier.py`, relançable seul). Ne publier que si le bilan finit par « Tout est bon » ou « Rien ne bloque ». Les ajouts (page, cours, clé) s'inscrivent dans `outils/reference_publication.json`, à committer avec le reste.
 
 ### Publier sur GitHub
+Double-cliquer sur `Publier le site.bat` à la racine du dépôt (ou `python outils/publier.py`). L'outil vérifie que `docs/` n'est pas tenu ouvert par un serveur local, récupère les changements en ligne (`git pull --ff-only`), construit, passe le filet de sécurité, montre ce qui va partir, demande « Publier sur GitHub ? (oui/non) » et une phrase, puis enregistre et envoie. Il attend la mise en ligne si `gh` est connecté et rappelle de republier l'artefact quand `artefact/index.html` a changé. Il s'arrête sans rien envoyer si le filet bloque ou si la récupération échoue. `--essai` (aussi `Publier le site.bat --essai`) fait tout sauf récupérer, enregistrer et envoyer.
+
+Solution de secours, à la main :
 ```bash
 git add -A && git commit -m "<ce qui change>" && git push
 ```
