@@ -83,6 +83,7 @@
      "id": "prequalifiant-cg1-cg2",
      "titre": "Les besoins et l'entreprise (CG1 et CG2)",
      "classe": "Préqualifiant (DC)",
+     "matiere": "entreprise",
      "description": "Besoins, biens et services, rareté et prix, l'entreprise et son activité.",
      "chapitres": [
       {
@@ -142,6 +143,7 @@
      "id": "prequalifiant-cg3",
      "titre": "L'environnement proche (CG3)",
      "classe": "Préqualifiant (DC)",
+     "matiere": "entreprise",
      "description": "Le micro-environnement de l'entreprise, ses acteurs et leur influence.",
      "chapitres": [
       {
@@ -183,6 +185,7 @@
      "id": "prequalifiant-cg4",
      "titre": "La réponse marketing (CG4)",
      "classe": "Préqualifiant (DC)",
+     "matiere": "marketing",
      "description": "Offre, cible et concurrent, les quatre P et les critères éthiques.",
      "chapitres": [
       {
@@ -231,6 +234,7 @@
      "id": "prequalifiant-cg5",
      "titre": "Les flux financiers (CG5)",
      "classe": "Préqualifiant (DC)",
+     "matiere": "finances",
      "description": "Suivre l'argent d'une activité, recettes, dépenses, chiffre d'affaires et relevé des opérations.",
      "chapitres": [
       {
@@ -459,6 +463,7 @@
      "id": "afp-a1",
      "titre": "Gestion du développement professionnel et personnel (A1)",
      "classe": "1re AFP",
+     "matiere": "entreprise",
      "description": "Démocratie et médias, gérer les changements.",
      "chapitres": [
       {
@@ -510,6 +515,7 @@
      "id": "afp-c2",
      "titre": "Identifier les interfaces et les coordonner (C2)",
      "classe": "1re AFP",
+     "matiere": "entreprise",
      "description": "Coordonner son travail avec les autres services, à l'aide d'applications informatiques.",
      "chapitres": [
       {
@@ -557,6 +563,7 @@
      "id": "afp-d1",
      "titre": "Soutenir l'organisation d'évènements (D1)",
      "classe": "1re AFP",
+     "matiere": "entreprise",
      "description": "Planifier et organiser un évènement simple.",
      "chapitres": [
       {
@@ -598,6 +605,7 @@
      "id": "afp2-a",
      "titre": "Finances personnelles (A1)",
      "classe": "2e AFP",
+     "matiere": "finances",
      "description": "Les assurances, les trois piliers et les assurances de patrimoine et de choses.",
      "chapitres": [
       {
@@ -770,6 +778,7 @@
      "id": "cfc-dco-e12",
      "titre": "Protection des données et droit d'auteur (DCO E1-E2)",
      "classe": "2e CFC",
+     "matiere": "numerique",
      "description": "Technologies numériques, protection des données et droit d'auteur.",
      "chapitres": [
       {
@@ -837,6 +846,7 @@
      "id": "cfc-dco-e3",
      "titre": "Excel (DCO E3)",
      "classe": "2e CFC",
+     "matiere": "numerique",
      "description": "Excel, chapitres 12 à 15.",
      "chapitres": [
       {
@@ -868,6 +878,7 @@
      "id": "cfc-b4",
      "titre": "Économie (B4)",
      "classe": "3e CFC",
+     "matiere": "economie",
      "description": "Mécanismes économiques, chapitres 16 à 21.",
      "chapitres": [
       {
@@ -1048,6 +1059,7 @@
      "id": "cfc-c6",
      "titre": "Marketing (C6)",
      "classe": "3e CFC",
+     "matiere": "marketing",
      "description": "Communication, stratégies marketing, marketing digital et campagnes numériques.",
      "chapitres": [
       {
@@ -1336,6 +1348,7 @@
      "id": "cfc-comptabilite",
      "titre": "Comptabilité",
      "classe": "1re CFC",
+     "matiere": "finances",
      "description": "Comptabilité en partie double, révisions espacées dix minutes par jour.",
      "chapitres": [
       {
@@ -1604,6 +1617,7 @@
      "id": "ressources-economie",
      "titre": "Économie générale",
      "classe": "Ressources communes",
+     "matiere": "economie",
      "description": "Repères historiques et mécanismes du marché.",
      "chapitres": [
       {
@@ -1666,6 +1680,7 @@
      "id": "fiscalab",
      "titre": "Fiscalab, remplir sa déclaration d'impôts",
      "classe": "Ressources communes",
+     "matiere": "finances",
      "onglet": "Fiscalab",
      "accroche": "Premier salaire, première déclaration d'impôts. Sauriez-vous la remplir ?",
      "description": "Un simulateur pour apprendre à remplir sa déclaration d'impôts genevoise avec un salaire et les déductions usuelles. Quatre dossiers fictifs de jeunes qui travaillent à Genève, au niveau Essentiel ou Approfondi. Simulateur pédagogique, sans valeur officielle.",

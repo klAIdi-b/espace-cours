@@ -10,6 +10,8 @@ Exemples
 --nouvelle-filiere   nom de la filière à créer, avec --filiere pour son identifiant et --detail facultatif
 --id                 identifiant du cours, sinon tiré de la filière et du titre
 --apres              identifiant du cours après lequel placer le nouveau, sinon à la fin des cours ordinaires
+--matiere            couleur du cours (charte Geist, 10.12.2026) : economie, marketing, finances, numerique ou entreprise.
+                     Sans --matiere, le cours prend la couleur par défaut (sable).
 Le cours est créé sans chapitre. Ajouter ensuite ses ressources avec
     python outils/ajouter_ressource.py ... --cours <id> --nouveau-chapitre "<titre>"
 """
@@ -19,6 +21,7 @@ from pathlib import Path
 
 RACINE = Path(__file__).resolve().parent.parent
 SITE = RACINE / "src" / "donnees" / "site.json"
+MATIERES = ["economie", "marketing", "finances", "numerique", "entreprise"]  # couleurs de DESIGN.md
 
 
 def slug(t):
@@ -39,6 +42,7 @@ def main():
     a.add_argument("--classe", required=True)
     a.add_argument("--description", required=True)
     a.add_argument("--id"); a.add_argument("--apres")
+    a.add_argument("--matiere", choices=MATIERES)
     x = a.parse_args()
 
     data = json.loads(SITE.read_text(encoding="utf8"))
@@ -56,6 +60,7 @@ def main():
     cid = x.id or f"{fil['id']}-{slug(x.titre)}"
     if cid in tous: stop(f"un cours porte déjà l'identifiant {cid}. Choisir --id")
     cours = {"id": cid, "titre": x.titre, "classe": x.classe, "description": x.description, "chapitres": []}
+    if x.matiere: cours = {"id": cid, "titre": x.titre, "classe": x.classe, "matiere": x.matiere, "description": x.description, "chapitres": []}
 
     if x.apres:
         i = next((i for i, c in enumerate(fil["cours"]) if c["id"] == x.apres), None)
