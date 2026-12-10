@@ -1162,9 +1162,9 @@ function noterRecent(url, it){
 }
 
 /* Thème clair ou sombre */
-function themeActuel(){ var t=document.documentElement.getAttribute("data-theme"); if (t) return t; try { return matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; } catch(e){ return "light"; } }
+function themeActuel(){ var t=document.documentElement.getAttribute("data-theme"); return t === "dark" ? "dark" : "light"; }
 function basculerTheme(){ var t = themeActuel()==="dark" ? "light" : "dark"; document.documentElement.setAttribute("data-theme",t); ecrire(CLE_THEME,t); rendre(); }
-(function(){ var t=lire(CLE_THEME); if (t==="dark"||t==="light") document.documentElement.setAttribute("data-theme",t); })();
+(function(){ var t=lire(CLE_THEME); document.documentElement.setAttribute("data-theme", t==="dark" ? "dark" : "light"); })();
 
 /* Barre d'état du téléphone (et de la PWA hébergée) : même couleur que l'en-tête, suit le thème choisi */
 function majCouleurBarre(){

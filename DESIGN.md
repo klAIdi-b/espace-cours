@@ -6,6 +6,8 @@ Validée par Le K le 08.12.2026. Ce fichier fait foi pour la charte graphique du
 
 Un carnet de cours sur papier chaud, écrit à l'encre. Chaque filière a sa couleur. La menthe signale ce qui est fait, toujours cerclée d'encre. En sombre, le citron sert à agir.
 
+Thème par défaut (décision de Le K, 10.12.2026) : clair pour tout le monde, quel que soit le réglage de l'appareil. Le sombre s'obtient seulement par le bouton de thème, et ce choix est gardé (`espace-cours-theme-v1`). Sur les ressources, la couche commune enregistre « clair » au premier passage, pour que les pages qui lisent elles-mêmes `rev_theme` ou le réglage de l'appareil restent en clair. Deux pages gardent leur propre ambiance : le quiz CG1 à CG3 (toujours sombre) et Fiscalab (toujours clair).
+
 ## Couleurs
 
 Toutes les couleurs passent par des variables CSS déclarées dans `src/portail.html` (couche « Carnet vif, étape 1 »). Ne pas coder une couleur en dur ailleurs.
