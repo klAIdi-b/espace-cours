@@ -19,21 +19,28 @@
   });
 }catch(e){}})();
 </script>
+<!-- Identité Geist, étape 6 (10.12.2026) : Geist partout. Les anciens noms (Atkinson, Bricolage) encore écrits dans
+     certaines pages désignent désormais le même fichier Geist, sans toucher la page. -->
 <style id="ec-polices">
 @font-face{font-family:"Geist";src:url("../polices/geist-variable.woff2") format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:"Atkinson Hyperlegible Next";src:url("../polices/atkinson-hyperlegible-next-latin.woff2") format("woff2");font-weight:200 800;font-display:swap}
-@font-face{font-family:"Bricolage Grotesque";src:url("../polices/bricolage-grotesque-latin.woff2") format("woff2");font-weight:200 800;font-stretch:75% 100%;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible Next";src:url("../polices/geist-variable.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Bricolage Grotesque";src:url("../polices/geist-variable.woff2") format("woff2");font-weight:100 900;font-display:swap}
 body :is(button,input,select,textarea){font-family:inherit}
 </style>
-<meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px "Atkinson Hyperlegible Next",-apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style id="ec-carnet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cg transform='rotate(-3 24 24)'%3E%3Crect x='5' y='5' width='38' height='38' rx='9' fill='%236B4EFF'/%3E%3Cpath fill='%23fff' transform='translate(24 24.5) scale(.05 -.05) translate(-310 -269)' d='M314 -12Q230 -12 167 23Q104 58 69 121Q34 184 34 269Q34 354 69 417Q104 479 166 515Q229 550 313 550Q397 550 458 514Q520 479 553 413Q586 347 586 256V224H212Q215 168 243 140Q272 113 317 113Q351 113 374 126Q397 140 407 171L579 161Q557 77 486 33Q415 -12 314 -12ZM212 322H412Q410 375 383 402Q356 428 313 428Q272 428 244 400Q217 372 212 322Z'/%3E%3C/g%3E%3C/svg%3E">
+<meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px "Geist",-apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style id="ec-carnet">
 /* ===== Carnet vif, étape 6 (08.12.2026) : couleurs du carnet pour « revisions-compactes » ===== */
-html:root{--bg:#F7F4EE;--sf:#FFFFFF;--ink:#16151C;--mu:#5C5A66;--li:#D9D3C7;--he:#16151C;--pr:#16151C;--pi:#F7F4EE;--so:#EFEBE3;--ac:#16151C;--ok:#1F6B45;--oks:#DDF5E6;--ko:#B3261E;--kos:#FCE8E6;--ec-sur-action:#F7F4EE;--ec-action:#16151C;--ec-focus:#16151C;--ec-titre:#16151C}
-@media (prefers-color-scheme:dark){html:root:not([data-theme="light"]){--bg:#121116;--sf:#1C1B22;--ink:#F4F2EC;--mu:#A8A6B2;--li:#3A3944;--he:#F4F2EC;--pr:#C8F23C;--pi:#121116;--so:#26252E;--ac:#C8F23C;--ok:#B4F5CB;--oks:#173A27;--ko:#F2A099;--kos:#3A1F1D;--ec-sur-action:#121116;--ec-action:#C8F23C;--ec-focus:#C8F23C;--ec-titre:#F4F2EC}}
-html:root[data-theme="dark"]{--bg:#121116;--sf:#1C1B22;--ink:#F4F2EC;--mu:#A8A6B2;--li:#3A3944;--he:#F4F2EC;--pr:#C8F23C;--pi:#121116;--so:#26252E;--ac:#C8F23C;--ok:#B4F5CB;--oks:#173A27;--ko:#F2A099;--kos:#3A1F1D;--ec-sur-action:#121116;--ec-action:#C8F23C;--ec-focus:#C8F23C;--ec-titre:#F4F2EC}
-body h1,body h2{font-family:"Bricolage Grotesque","Atkinson Hyperlegible Next",system-ui,sans-serif;letter-spacing:-.015em}
+html:root{--bg:#F5F2EC;--sf:#FFFFFF;--ink:#111014;--mu:#5E5966;--li:#DDD7CC;--he:#111014;--pr:#111014;--pi:#FFFFFF;--so:#EAE5DC;--ac:#111014;--ok:#0F7A57;--oks:#DDF5E6;--ko:#B3261E;--kos:#FCE8E6;--ec-sur-action:#FFFFFF;--ec-action:#111014;--ec-focus:#111014;--ec-titre:#111014;--ec-bande:#F5F2EC;--ec-trait:#DDD7CC}
+@media (prefers-color-scheme:dark){html:root:not([data-theme="light"]){--bg:#121016;--sf:#1C1A22;--ink:#F3F0EA;--mu:#ADA8B8;--li:#34303C;--he:#F3F0EA;--pr:#F3F0EA;--pi:#121016;--so:#26232D;--ac:#F3F0EA;--ok:#5FE3B2;--oks:#173A27;--ko:#F2A099;--kos:#3A1F1D;--ec-sur-action:#121016;--ec-action:#F3F0EA;--ec-focus:#F3F0EA;--ec-titre:#F3F0EA;--ec-bande:#121016;--ec-trait:#34303C}}
+html:root[data-theme="dark"]{--bg:#121016;--sf:#1C1A22;--ink:#F3F0EA;--mu:#ADA8B8;--li:#34303C;--he:#F3F0EA;--pr:#F3F0EA;--pi:#121016;--so:#26232D;--ac:#F3F0EA;--ok:#5FE3B2;--oks:#173A27;--ko:#F2A099;--kos:#3A1F1D;--ec-sur-action:#121016;--ec-action:#F3F0EA;--ec-focus:#F3F0EA;--ec-titre:#F3F0EA;--ec-bande:#121016;--ec-trait:#34303C}
+body h1,body h2{font-family:"Geist",system-ui,sans-serif;letter-spacing:-.02em}
 :focus-visible{outline-color:var(--ec-focus)}
-.suivi-ec a{background:var(--ec-action)!important;color:var(--ec-sur-action)!important;border-radius:999px!important;font-family:"Atkinson Hyperlegible Next",Arial,sans-serif!important}
+.suivi-ec a{background:var(--ec-action)!important;color:var(--ec-sur-action)!important;border-radius:999px!important;font-family:"Geist",Arial,sans-serif!important}
 
+header{background:var(--ec-bande)!important;color:var(--ec-titre)!important;border-bottom:1px solid var(--ec-trait)}
+header :is(h1,h2,h3,p,span,small,div,a){color:inherit!important;opacity:1!important}
+header button{color:var(--ec-titre)!important;background:transparent!important;border-color:var(--ec-trait-champ,#8A8495)!important;border-radius:999px!important}
+.btn,.btn.ac{border-radius:999px!important}
 </style>
 <style id="ec-commun-css">
 /* ===== Carnet vif, étape 9 (09.12.2026) : corrections communes ===== */
@@ -157,9 +164,9 @@ p{max-width:70ch}
 })();
 </script>
 </head><body>
-<nav id="ec-retour" aria-label="Espace cours"><a href="../#cfc-c6"><span class="ec-fleche" aria-hidden="true">&larr;</span><span class="ec-logo" aria-hidden="true"><span class="ec-espace">espace</span><span class="ec-cours">COURS</span></span><span class="ec-lib">Espace cours</span></a></nav>
+<nav id="ec-retour" aria-label="Espace cours" style="--ec-m:#FF8FB1"><a href="../#cfc-c6"><span class="ec-fleche" aria-hidden="true">&larr;</span><span class="ec-logo" aria-hidden="true"><span class="ec-espace">espace</span><span class="ec-cours">COURS</span></span><span class="ec-lib">Espace cours</span></a></nav>
 <style>
-#ec-retour{all:initial;--ec-fond:#F5F2EC;--ec-encre:#111014;--ec-trait:#DDD7CC;--ec-focus:#111014;--ec-violet:#6B4EFF;display:flex;align-items:center;justify-content:space-between;gap:12px;box-sizing:border-box;background:var(--ec-fond);color:var(--ec-encre);border-bottom:1px solid var(--ec-trait);padding:6px 12px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px));font:700 15px/1.3 "Geist","Segoe UI",Roboto,system-ui,sans-serif}
+#ec-retour{all:initial;box-shadow:inset 0 4px 0 var(--ec-m,#D9D2C5);padding-top:10px!important;--ec-fond:#F5F2EC;--ec-encre:#111014;--ec-trait:#DDD7CC;--ec-focus:#111014;--ec-violet:#6B4EFF;display:flex;align-items:center;justify-content:space-between;gap:12px;box-sizing:border-box;background:var(--ec-fond);color:var(--ec-encre);border-bottom:1px solid var(--ec-trait);padding:6px 12px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px));font:700 15px/1.3 "Geist","Segoe UI",Roboto,system-ui,sans-serif}
 :root[data-theme="dark"] #ec-retour{--ec-fond:#121016;--ec-encre:#F3F0EA;--ec-trait:#34303C;--ec-focus:#F3F0EA}
 #ec-retour a,#ec-retour button{all:initial;box-sizing:border-box;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 8px;border-radius:999px;color:var(--ec-encre);font:inherit;cursor:pointer}
 #ec-retour svg{width:24px;height:24px;flex:none;display:block}
@@ -274,7 +281,7 @@ if (!window.claude) window.claude = { use: function(nom){
 :root{--bg:#F3F6FA;--sf:#FFFFFF;--ink:#14263B;--mu:#526579;--li:#CFDDEA;--he:#1F4E78;--pr:#1F4E78;--pi:#FFFFFF;--so:#D6E4F0;--ac:#E8601C;--ok:#1D7447;--oks:#E3F2E9;--ko:#B3261E;--kos:#FBE8E6;color-scheme:light}
 :root[data-theme=dark]{--bg:#0D1824;--sf:#152538;--ink:#E6EDF5;--mu:#9DB0C4;--li:#2A4059;--he:#9CC3E8;--pr:#3A77AD;--pi:#FFFFFF;--so:#1B3149;--ac:#F0793C;--ok:#5CC18C;--oks:#16362A;--ko:#F07A72;--kos:#3B1D1D;color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Atkinson Hyperlegible Next","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Geist","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 header{background:var(--pr);color:var(--pi);padding:14px 18px;display:flex;align-items:center;gap:12px}
 header .t{flex:1;min-width:0}header h1{font-size:19px;margin:0;line-height:1.25}header .s{font-size:13px;opacity:.85}
 header button{background:transparent;border:1px solid rgba(255,255,255,.5);color:var(--pi);border-radius:8px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer}

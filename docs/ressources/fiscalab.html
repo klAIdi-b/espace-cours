@@ -21,12 +21,15 @@
   });
 }catch(e){}})();
 </script>
+<!-- Identité Geist, étape 6 (10.12.2026) : Geist partout. Les anciens noms (Atkinson, Bricolage) encore écrits dans
+     certaines pages désignent désormais le même fichier Geist, sans toucher la page. -->
 <style id="ec-polices">
 @font-face{font-family:"Geist";src:url("../polices/geist-variable.woff2") format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:"Atkinson Hyperlegible Next";src:url("../polices/atkinson-hyperlegible-next-latin.woff2") format("woff2");font-weight:200 800;font-display:swap}
-@font-face{font-family:"Bricolage Grotesque";src:url("../polices/bricolage-grotesque-latin.woff2") format("woff2");font-weight:200 800;font-stretch:75% 100%;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible Next";src:url("../polices/geist-variable.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Bricolage Grotesque";src:url("../polices/geist-variable.woff2") format("woff2");font-weight:100 900;font-display:swap}
 body :is(button,input,select,textarea){font-family:inherit}
 </style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cg transform='rotate(-3 24 24)'%3E%3Crect x='5' y='5' width='38' height='38' rx='9' fill='%236B4EFF'/%3E%3Cpath fill='%23fff' transform='translate(24 24.5) scale(.05 -.05) translate(-310 -269)' d='M314 -12Q230 -12 167 23Q104 58 69 121Q34 184 34 269Q34 354 69 417Q104 479 166 515Q229 550 313 550Q397 550 458 514Q520 479 553 413Q586 347 586 256V224H212Q215 168 243 140Q272 113 317 113Q351 113 374 126Q397 140 407 171L579 161Q557 77 486 33Q415 -12 314 -12ZM212 322H412Q410 375 383 402Q356 428 313 428Q272 428 244 400Q217 372 212 322Z'/%3E%3C/g%3E%3C/svg%3E">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -64,7 +67,7 @@ body :is(button,input,select,textarea){font-family:inherit}
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
 body {
-  font-family: "Atkinson Hyperlegible Next","Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  font-family: "Geist","Source Sans 3", "Segoe UI", system-ui, sans-serif;
   color: var(--texte); background: var(--fond); line-height: 1.5;
   font-variant-numeric: tabular-nums;
 }
@@ -369,12 +372,12 @@ details.aide-masquee > summary { cursor: pointer; font-weight: 600; color: var(-
 </style>
 <style id="ec-carnet">
 /* ===== Carnet vif, étape 8 (08.12.2026) : couleurs du carnet pour « page:fiscalab » ===== */
-html:root{--fond:#F7F4EE;--blanc:#FFFFFF;--texte:#16151C;--texte-doux:#5C5A66;--bord:#D9D3C7;--orange:#16151C;--orange-fonce:#34323E;--orange-pale:#EFEBE3;--bleu:#16151C;--bleu-fonce:#34323E;--bleu-clair:#EFEBE3;--bleu-pale:#EFEBE3;--vert:#1F6B45;--vert-pale:#DDF5E6;--rouge:#B3261E;--rouge-pale:#FCE8E6;--ec-sur-action:#F7F4EE;--ec-action:#16151C;--ec-focus:#16151C;--ec-titre:#16151C}
-@media (prefers-color-scheme:dark){html:root:not([data-theme="light"]){--fond:#F7F4EE;--blanc:#FFFFFF;--texte:#16151C;--texte-doux:#5C5A66;--bord:#D9D3C7;--orange:#16151C;--orange-fonce:#34323E;--orange-pale:#EFEBE3;--bleu:#16151C;--bleu-fonce:#34323E;--bleu-clair:#EFEBE3;--bleu-pale:#EFEBE3;--vert:#1F6B45;--vert-pale:#DDF5E6;--rouge:#B3261E;--rouge-pale:#FCE8E6;--ec-sur-action:#F7F4EE;--ec-action:#16151C;--ec-focus:#16151C;--ec-titre:#16151C}}
-html:root[data-theme="dark"]{--fond:#F7F4EE;--blanc:#FFFFFF;--texte:#16151C;--texte-doux:#5C5A66;--bord:#D9D3C7;--orange:#16151C;--orange-fonce:#34323E;--orange-pale:#EFEBE3;--bleu:#16151C;--bleu-fonce:#34323E;--bleu-clair:#EFEBE3;--bleu-pale:#EFEBE3;--vert:#1F6B45;--vert-pale:#DDF5E6;--rouge:#B3261E;--rouge-pale:#FCE8E6;--ec-sur-action:#F7F4EE;--ec-action:#16151C;--ec-focus:#16151C;--ec-titre:#16151C}
-body h1,body h2{font-family:"Bricolage Grotesque","Atkinson Hyperlegible Next",system-ui,sans-serif;letter-spacing:-.015em}
+html:root{--fond:#F5F2EC;--blanc:#FFFFFF;--texte:#111014;--texte-doux:#5E5966;--bord:#DDD7CC;--orange:#111014;--orange-fonce:#3F3A47;--orange-pale:#EAE5DC;--bleu:#111014;--bleu-fonce:#3F3A47;--bleu-clair:#EAE5DC;--bleu-pale:#EAE5DC;--vert:#0F7A57;--vert-pale:#DDF5E6;--rouge:#B3261E;--rouge-pale:#FCE8E6;--ec-sur-action:#FFFFFF;--ec-action:#111014;--ec-focus:#111014;--ec-titre:#111014;--ec-bande:#F5F2EC;--ec-trait:#DDD7CC}
+@media (prefers-color-scheme:dark){html:root:not([data-theme="light"]){--fond:#F5F2EC;--blanc:#FFFFFF;--texte:#111014;--texte-doux:#5E5966;--bord:#DDD7CC;--orange:#111014;--orange-fonce:#3F3A47;--orange-pale:#EAE5DC;--bleu:#111014;--bleu-fonce:#3F3A47;--bleu-clair:#EAE5DC;--bleu-pale:#EAE5DC;--vert:#0F7A57;--vert-pale:#DDF5E6;--rouge:#B3261E;--rouge-pale:#FCE8E6;--ec-sur-action:#FFFFFF;--ec-action:#111014;--ec-focus:#111014;--ec-titre:#111014;--ec-bande:#F5F2EC;--ec-trait:#DDD7CC}}
+html:root[data-theme="dark"]{--fond:#F5F2EC;--blanc:#FFFFFF;--texte:#111014;--texte-doux:#5E5966;--bord:#DDD7CC;--orange:#111014;--orange-fonce:#3F3A47;--orange-pale:#EAE5DC;--bleu:#111014;--bleu-fonce:#3F3A47;--bleu-clair:#EAE5DC;--bleu-pale:#EAE5DC;--vert:#0F7A57;--vert-pale:#DDF5E6;--rouge:#B3261E;--rouge-pale:#FCE8E6;--ec-sur-action:#FFFFFF;--ec-action:#111014;--ec-focus:#111014;--ec-titre:#111014;--ec-bande:#F5F2EC;--ec-trait:#DDD7CC}
+body h1,body h2{font-family:"Geist",system-ui,sans-serif;letter-spacing:-.02em}
 :focus-visible{outline-color:var(--ec-focus)}
-.suivi-ec a{background:var(--ec-action)!important;color:var(--ec-sur-action)!important;border-radius:999px!important;font-family:"Atkinson Hyperlegible Next",Arial,sans-serif!important}
+.suivi-ec a{background:var(--ec-action)!important;color:var(--ec-sur-action)!important;border-radius:999px!important;font-family:"Geist",Arial,sans-serif!important}
 
 .lien-evitement,.btn-principal,.btn[aria-pressed="true"],.menu-rub li [aria-current="page"],.onglets button[aria-selected="true"],.table-recap thead th{color:var(--ec-sur-action)!important}
 </style>
@@ -501,9 +504,9 @@ p{max-width:70ch}
 </script>
 </head>
 <body>
-<nav id="ec-retour" aria-label="Espace cours"><a href="../#fiscalab"><span class="ec-fleche" aria-hidden="true">&larr;</span><span class="ec-logo" aria-hidden="true"><span class="ec-espace">espace</span><span class="ec-cours">COURS</span></span><span class="ec-lib">Espace cours</span></a></nav>
+<nav id="ec-retour" aria-label="Espace cours" style="--ec-m:#FFD84D"><a href="../#fiscalab"><span class="ec-fleche" aria-hidden="true">&larr;</span><span class="ec-logo" aria-hidden="true"><span class="ec-espace">espace</span><span class="ec-cours">COURS</span></span><span class="ec-lib">Espace cours</span></a></nav>
 <style>
-#ec-retour{all:initial;--ec-fond:#F5F2EC;--ec-encre:#111014;--ec-trait:#DDD7CC;--ec-focus:#111014;--ec-violet:#6B4EFF;display:flex;align-items:center;justify-content:space-between;gap:12px;box-sizing:border-box;background:var(--ec-fond);color:var(--ec-encre);border-bottom:1px solid var(--ec-trait);padding:6px 12px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px));font:700 15px/1.3 "Geist","Segoe UI",Roboto,system-ui,sans-serif}
+#ec-retour{all:initial;box-shadow:inset 0 4px 0 var(--ec-m,#D9D2C5);padding-top:10px!important;--ec-fond:#F5F2EC;--ec-encre:#111014;--ec-trait:#DDD7CC;--ec-focus:#111014;--ec-violet:#6B4EFF;display:flex;align-items:center;justify-content:space-between;gap:12px;box-sizing:border-box;background:var(--ec-fond);color:var(--ec-encre);border-bottom:1px solid var(--ec-trait);padding:6px 12px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px));font:700 15px/1.3 "Geist","Segoe UI",Roboto,system-ui,sans-serif}
 :root[data-theme="dark"] #ec-retour{--ec-fond:#121016;--ec-encre:#F3F0EA;--ec-trait:#34303C;--ec-focus:#F3F0EA}
 #ec-retour a,#ec-retour button{all:initial;box-sizing:border-box;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 8px;border-radius:999px;color:var(--ec-encre);font:inherit;cursor:pointer}
 #ec-retour svg{width:24px;height:24px;flex:none;display:block}

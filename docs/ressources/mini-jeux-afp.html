@@ -19,22 +19,26 @@
   });
 }catch(e){}})();
 </script>
+<!-- Identité Geist, étape 6 (10.12.2026) : Geist partout. Les anciens noms (Atkinson, Bricolage) encore écrits dans
+     certaines pages désignent désormais le même fichier Geist, sans toucher la page. -->
 <style id="ec-polices">
 @font-face{font-family:"Geist";src:url("../polices/geist-variable.woff2") format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:"Atkinson Hyperlegible Next";src:url("../polices/atkinson-hyperlegible-next-latin.woff2") format("woff2");font-weight:200 800;font-display:swap}
-@font-face{font-family:"Bricolage Grotesque";src:url("../polices/bricolage-grotesque-latin.woff2") format("woff2");font-weight:200 800;font-stretch:75% 100%;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible Next";src:url("../polices/geist-variable.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Bricolage Grotesque";src:url("../polices/geist-variable.woff2") format("woff2");font-weight:100 900;font-display:swap}
 body :is(button,input,select,textarea){font-family:inherit}
 </style>
-<meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px "Atkinson Hyperlegible Next",-apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style id="ec-carnet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cg transform='rotate(-3 24 24)'%3E%3Crect x='5' y='5' width='38' height='38' rx='9' fill='%236B4EFF'/%3E%3Cpath fill='%23fff' transform='translate(24 24.5) scale(.05 -.05) translate(-310 -269)' d='M314 -12Q230 -12 167 23Q104 58 69 121Q34 184 34 269Q34 354 69 417Q104 479 166 515Q229 550 313 550Q397 550 458 514Q520 479 553 413Q586 347 586 256V224H212Q215 168 243 140Q272 113 317 113Q351 113 374 126Q397 140 407 171L579 161Q557 77 486 33Q415 -12 314 -12ZM212 322H412Q410 375 383 402Q356 428 313 428Q272 428 244 400Q217 372 212 322Z'/%3E%3C/g%3E%3C/svg%3E">
+<meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px "Geist",-apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style id="ec-carnet">
 /* ===== Carnet vif, étape 6 (08.12.2026) : couleurs du carnet pour « mini-jeux » ===== */
-html:root{--fond:#F7F4EE;--surface:#FFFFFF;--texte:#16151C;--doux:#5C5A66;--bord:#D9D3C7;--titre:#16151C;--bleu:#16151C;--clair:#EFEBE3;--segment:#EFEBE3;--orange:#16151C;--action:#16151C;--juste:#1F6B45;--juste-fond:#DDF5E6;--faux:#B3261E;--faux-fond:#FCE8E6;--ec-sur-action:#F7F4EE;--ec-action:#16151C;--ec-focus:#16151C;--ec-titre:#16151C}
-@media (prefers-color-scheme:dark){html:root:not([data-theme="light"]){--fond:#121116;--surface:#1C1B22;--texte:#F4F2EC;--doux:#A8A6B2;--bord:#3A3944;--titre:#F4F2EC;--bleu:#C8F23C;--clair:#26252E;--segment:#26252E;--orange:#C8F23C;--action:#C8F23C;--juste:#B4F5CB;--juste-fond:#173A27;--faux:#F2A099;--faux-fond:#3A1F1D;--ec-sur-action:#121116;--ec-action:#C8F23C;--ec-focus:#C8F23C;--ec-titre:#F4F2EC}}
-html:root[data-theme="dark"]{--fond:#121116;--surface:#1C1B22;--texte:#F4F2EC;--doux:#A8A6B2;--bord:#3A3944;--titre:#F4F2EC;--bleu:#C8F23C;--clair:#26252E;--segment:#26252E;--orange:#C8F23C;--action:#C8F23C;--juste:#B4F5CB;--juste-fond:#173A27;--faux:#F2A099;--faux-fond:#3A1F1D;--ec-sur-action:#121116;--ec-action:#C8F23C;--ec-focus:#C8F23C;--ec-titre:#F4F2EC}
-body h1,body h2{font-family:"Bricolage Grotesque","Atkinson Hyperlegible Next",system-ui,sans-serif;letter-spacing:-.015em}
+html:root{--fond:#F5F2EC;--surface:#FFFFFF;--texte:#111014;--doux:#5E5966;--bord:#DDD7CC;--titre:#111014;--bleu:#111014;--clair:#EAE5DC;--segment:#EAE5DC;--orange:#111014;--action:#111014;--juste:#0F7A57;--juste-fond:#DDF5E6;--faux:#B3261E;--faux-fond:#FCE8E6;--ec-sur-action:#FFFFFF;--ec-action:#111014;--ec-focus:#111014;--ec-titre:#111014;--ec-bande:#F5F2EC;--ec-trait:#DDD7CC}
+@media (prefers-color-scheme:dark){html:root:not([data-theme="light"]){--fond:#121016;--surface:#1C1A22;--texte:#F3F0EA;--doux:#ADA8B8;--bord:#34303C;--titre:#F3F0EA;--bleu:#F3F0EA;--clair:#26232D;--segment:#26232D;--orange:#F3F0EA;--action:#F3F0EA;--juste:#5FE3B2;--juste-fond:#173A27;--faux:#F2A099;--faux-fond:#3A1F1D;--ec-sur-action:#121016;--ec-action:#F3F0EA;--ec-focus:#F3F0EA;--ec-titre:#F3F0EA;--ec-bande:#121016;--ec-trait:#34303C}}
+html:root[data-theme="dark"]{--fond:#121016;--surface:#1C1A22;--texte:#F3F0EA;--doux:#ADA8B8;--bord:#34303C;--titre:#F3F0EA;--bleu:#F3F0EA;--clair:#26232D;--segment:#26232D;--orange:#F3F0EA;--action:#F3F0EA;--juste:#5FE3B2;--juste-fond:#173A27;--faux:#F2A099;--faux-fond:#3A1F1D;--ec-sur-action:#121016;--ec-action:#F3F0EA;--ec-focus:#F3F0EA;--ec-titre:#F3F0EA;--ec-bande:#121016;--ec-trait:#34303C}
+body h1,body h2{font-family:"Geist",system-ui,sans-serif;letter-spacing:-.02em}
 :focus-visible{outline-color:var(--ec-focus)}
-.suivi-ec a{background:var(--ec-action)!important;color:var(--ec-sur-action)!important;border-radius:999px!important;font-family:"Atkinson Hyperlegible Next",Arial,sans-serif!important}
+.suivi-ec a{background:var(--ec-action)!important;color:var(--ec-sur-action)!important;border-radius:999px!important;font-family:"Geist",Arial,sans-serif!important}
 
 .bande,button.act,.jour.evt{color:var(--ec-sur-action)!important}
+button.act{border-radius:999px!important}
 </style>
 <style id="ec-commun-css">
 /* ===== Carnet vif, étape 9 (09.12.2026) : corrections communes ===== */
@@ -158,9 +162,9 @@ p{max-width:70ch}
 })();
 </script>
 </head><body>
-<nav id="ec-retour" aria-label="Espace cours"><a href="../#jeux-afp"><span class="ec-fleche" aria-hidden="true">&larr;</span><span class="ec-logo" aria-hidden="true"><span class="ec-espace">espace</span><span class="ec-cours">COURS</span></span><span class="ec-lib">Espace cours</span></a><button type="button" id="ec-theme-btn" aria-label="Changer de thème (clair ou sombre)" title="Thème clair ou sombre"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 1 0 9 9A7 7 0 0 1 12 3z"/></svg></button></nav>
+<nav id="ec-retour" aria-label="Espace cours" style="--ec-m:#D9D2C5"><a href="../#jeux-afp"><span class="ec-fleche" aria-hidden="true">&larr;</span><span class="ec-logo" aria-hidden="true"><span class="ec-espace">espace</span><span class="ec-cours">COURS</span></span><span class="ec-lib">Espace cours</span></a><button type="button" id="ec-theme-btn" aria-label="Changer de thème (clair ou sombre)" title="Thème clair ou sombre"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 1 0 9 9A7 7 0 0 1 12 3z"/></svg></button></nav>
 <style>
-#ec-retour{all:initial;--ec-fond:#F5F2EC;--ec-encre:#111014;--ec-trait:#DDD7CC;--ec-focus:#111014;--ec-violet:#6B4EFF;display:flex;align-items:center;justify-content:space-between;gap:12px;box-sizing:border-box;background:var(--ec-fond);color:var(--ec-encre);border-bottom:1px solid var(--ec-trait);padding:6px 12px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px));font:700 15px/1.3 "Geist","Segoe UI",Roboto,system-ui,sans-serif}
+#ec-retour{all:initial;box-shadow:inset 0 4px 0 var(--ec-m,#D9D2C5);padding-top:10px!important;--ec-fond:#F5F2EC;--ec-encre:#111014;--ec-trait:#DDD7CC;--ec-focus:#111014;--ec-violet:#6B4EFF;display:flex;align-items:center;justify-content:space-between;gap:12px;box-sizing:border-box;background:var(--ec-fond);color:var(--ec-encre);border-bottom:1px solid var(--ec-trait);padding:6px 12px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px));font:700 15px/1.3 "Geist","Segoe UI",Roboto,system-ui,sans-serif}
 :root[data-theme="dark"] #ec-retour{--ec-fond:#121016;--ec-encre:#F3F0EA;--ec-trait:#34303C;--ec-focus:#F3F0EA}
 #ec-retour a,#ec-retour button{all:initial;box-sizing:border-box;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 8px;border-radius:999px;color:var(--ec-encre);font:inherit;cursor:pointer}
 #ec-retour svg{width:24px;height:24px;flex:none;display:block}
@@ -273,7 +277,7 @@ if (!window.claude) window.claude = { use: function(nom){
   --fond:#F4F7FB; --surface:#FFFFFF; --texte:#1A1A1A; --doux:#556270; --bord:#C9D5E3;
   --juste:#1D6B3A; --juste-fond:#DDF0E3; --faux:#9A3A10; --faux-fond:#FCE8DD;
   --segment:#EEF3F9; --titre:#1F4E78;
-  --police:"Atkinson Hyperlegible Next",Arial,Helvetica,sans-serif;
+  --police:"Geist",Arial,Helvetica,sans-serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bleu:#2B5F8F; --orange:#F08A50; --action:#C4501A; --clair:#23405E;
