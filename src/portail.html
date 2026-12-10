@@ -639,6 +639,17 @@ body::before{background:var(--entete)}
 .transfert .tr-apercu ul{margin:0;padding-left:1.2em;display:grid;gap:4px}
 .transfert .tr-ok{padding:12px 16px;border-radius:12px;background:var(--surface-2);color:var(--encre)}
 .invite-appli .ia-note a{color:inherit;font-weight:700}
+.appli{display:grid;gap:var(--e-4);max-width:46rem}
+.appli section{border:1px solid var(--trait);border-radius:var(--r-bloc);background:var(--surface);padding:var(--e-4)}
+.appli h2{margin:0 0 var(--e-2)}
+.appli-etapes{margin:var(--e-2) 0 0;padding-left:1.4em;display:grid;gap:var(--e-1)}
+.appli-actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--e-2) var(--e-3);margin:var(--e-2) 0}
+.appli-actions:empty{display:none}
+.appli-note{color:var(--doux);margin:var(--e-2) 0 0}
+.appli-note a{color:inherit;font-weight:700}
+.appli-autres{border:1px solid var(--trait);border-radius:var(--r-bloc);padding:var(--e-3) var(--e-4)}
+.appli-autres summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.appli-autres h3{margin:var(--e-3) 0 0;font-size:1rem}
 
 /* ===== Aide « écran d'accueil » (25.11.2026) : seulement sur écran tactile ===== */
 .ecran-accueil{display:none}
@@ -1082,6 +1093,87 @@ function trAnnuler(){
   try { localStorage.removeItem(CLE_AVANT_IMPORT); } catch(e){}
   var th = lire(CLE_THEME); if (th === "dark" || th === "light") document.documentElement.setAttribute("data-theme", th); else document.documentElement.removeAttribute("data-theme");
   return true;
+}
+/* ===== Étape 12 (10.12.2026) : page « Installer l'application », toujours accessible depuis le pied de page.
+   Marche à suivre selon l'appareil, bouton d'installation quand le navigateur le permet,
+   et enregistrement de toutes les ressources pour réviser sans réseau (sur demande, jamais automatiquement). ===== */
+function appareilActuel(){
+  var ua = navigator.userAgent || "";
+  if (/iPhone|iPod/.test(ua)) return "iphone";
+  if (/iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return "ipad";
+  if (/Android/.test(ua)) return "android";
+  if (/Macintosh/.test(ua) && /Safari/.test(ua) && !/Chrome|Chromium|Edg|Firefox/.test(ua)) return "mac-safari";
+  if (/Firefox/.test(ua)) return "firefox";
+  return "ordinateur";
+}
+var ETAPES_APPLI = {
+  iphone:{titre:"Sur iPhone", etapes:["Ouvrez le site dans Safari.","Touchez Partager (le carré avec une flèche vers le haut). S'il n'est pas visible, touchez d'abord « … ».","Choisissez « Sur l'écran d'accueil », puis touchez « Ajouter »."]},
+  ipad:{titre:"Sur iPad", etapes:["Ouvrez le site dans Safari.","Touchez Partager (le carré avec une flèche vers le haut), en haut de l'écran.","Choisissez « Sur l'écran d'accueil », puis touchez « Ajouter »."]},
+  android:{titre:"Sur Android", etapes:["Ouvrez le site dans Chrome.","Touchez le menu ⋮, en haut à droite.","Choisissez « Installer l'application » ou « Ajouter à l'écran d'accueil », puis confirmez."]},
+  ordinateur:{titre:"Sur ordinateur, avec Chrome ou Edge", etapes:["Dans la barre d'adresse, à droite, cliquez sur l'icône d'installation (un écran avec une flèche).","Si elle n'apparaît pas, ouvrez le menu du navigateur et cherchez « Installer Espace cours » ou « Installer la page en tant qu'application ».","Confirmez. Espace cours s'ouvre alors dans sa propre fenêtre et se retrouve avec vos autres programmes."]},
+  "mac-safari":{titre:"Sur Mac, avec Safari", etapes:["Ouvrez le menu Fichier.","Choisissez « Ajouter au Dock », puis « Ajouter »."]},
+  firefox:{titre:"Avec Firefox", etapes:["Firefox ne permet pas d'installer un site comme une application.","Ouvrez l'adresse du site dans Chrome ou Edge, puis suivez la marche à suivre pour ordinateur."]}
+};
+function blocEtapes(cle){
+  var e = ETAPES_APPLI[cle];
+  return h("ol",{class:"appli-etapes"}, e.etapes.map(function(t){ return h("li",{text:t}); }));
+}
+function pageApplication(w){
+  var installee = dejaInstalle(), app0 = appareilActuel();
+  w.appendChild(h("section",{class:"tete"},[h("span",{class:"surtitre",text:"Sur cet appareil"}), h("h1",{text:installee ? "Vous utilisez l'application" : "Installer l'application"}),
+    h("p",{class:"chapeau entier",text:installee ? "Espace cours est installé sur cet appareil. Il s'ouvre depuis son icône et se met à jour tout seul." : "Une icône Espace cours sur votre téléphone ou votre ordinateur, pour retrouver vos révisions en un geste, sans recherche ni lien. L'application se met à jour toute seule et ne demande aucun compte."})]));
+  var zone = h("div",{class:"appli"}); w.appendChild(zone);
+  if (!installee){
+    var sect = h("section",{"aria-labelledby":"appli-ici"},[h("h2",{id:"appli-ici",text:ETAPES_APPLI[app0].titre})]);
+    var act = h("div",{class:"appli-actions"});
+    function boutonInstaller(){
+      act.textContent = "";
+      if (!window.EC_INSTALL) return;
+      act.appendChild(h("button",{type:"button",class:"btn primaire",text:"Installer Espace cours",onclick:function(){
+        var ev = window.EC_INSTALL; window.EC_INSTALL = null; if (!ev) return;
+        ev.prompt(); ev.userChoice.then(function(c){ if (c && c.outcome === "accepted"){ ecrire(CLE_INSTALLER, true); toast("Espace cours est installé sur cet appareil."); act.textContent = ""; } else boutonInstaller(); }).catch(function(){});
+      }}));
+      act.appendChild(h("p",{class:"appli-note",text:"Un seul clic suffit. Sinon, suivez la marche à suivre ci-dessous."}));
+    }
+    boutonInstaller();
+    document.addEventListener("ec-install", function(){ if (act.isConnected) boutonInstaller(); });
+    sect.appendChild(act);
+    sect.appendChild(blocEtapes(app0));
+    if (app0 === "iphone" || app0 === "ipad") sect.appendChild(h("p",{class:"appli-note"},["Sur iPhone et iPad, l'application garde sa propre progression, séparée de Safari. Pour reprendre vos coches, utilisez ", h("a",{href:"#ma-progression",text:"Transférer ma progression"}), "."]));
+    zone.appendChild(sect);
+    var autres = h("details",{class:"appli-autres"},[h("summary",{text:"Marche à suivre sur un autre appareil"})]);
+    ["iphone","android","ordinateur","mac-safari"].forEach(function(k){ if (k === app0) return; autres.appendChild(h("h3",{text:ETAPES_APPLI[k].titre})); autres.appendChild(blocEtapes(k)); });
+    zone.appendChild(autres);
+  }
+  /* Réviser sans réseau : toutes les ressources visibles, enregistrées sur demande */
+  if ("caches" in window && "serviceWorker" in navigator){
+    var urls = [], vus = {};
+    toutesRessources().forEach(function(it){ var u = lienSur(it.r.url); if (u && u.indexOf("ressources/") === 0){ u = u.split("#")[0]; if (!vus[u]){ vus[u] = 1; urls.push(u); } } });
+    var hl = h("section",{"aria-labelledby":"appli-hl"},[h("h2",{id:"appli-hl",text:"Réviser sans réseau"}),
+      h("p",{text:"Les ressources déjà ouvertes restent disponibles sans connexion. Pour les avoir toutes d'avance, dans le train ou en cas de réseau faible, enregistrez-les sur cet appareil. Cela prend quelques mégaoctets, de préférence en wifi."})]);
+    var etat0 = h("p",{class:"appli-note",role:"status","aria-live":"polite"});
+    var bouton = h("button",{type:"button",class:"btn",text:"Enregistrer les " + urls.length + " ressources sur cet appareil",onclick:function(){
+      if (!navigator.onLine){ etat0.textContent = "Pas de connexion pour le moment. Réessayez une fois connecté."; return; }
+      bouton.disabled = true; var faits = 0, rates = 0;
+      caches.open("ec-ressources").then(function(c){
+        var i = 0;
+        function suivant(){
+          if (i >= urls.length) return Promise.resolve();
+          var u = urls[i++], abs = new URL(u, location.href); abs.hash = ""; abs.search = "";
+          return fetch(abs.href, {cache:"no-cache"}).then(function(r){ if (r && r.ok) return c.put(abs.href, r).then(function(){ faits++; }); rates++; }).catch(function(){ rates++; })
+            .then(function(){ etat0.textContent = "Enregistrement… " + (faits + rates) + " sur " + urls.length; return suivant(); });
+        }
+        return Promise.all([suivant(), suivant(), suivant()]);
+      }).then(function(){
+        bouton.disabled = false;
+        etat0.textContent = rates ? faits + " ressources enregistrées, " + rates + " n'ont pas pu l'être. Réessayez plus tard." : "C'est fait. Les " + faits + " ressources s'ouvrent maintenant sans réseau sur cet appareil.";
+      }).catch(function(){ bouton.disabled = false; etat0.textContent = "Ce navigateur refuse d'enregistrer (mode privé ou mémoire pleine)."; });
+    }});
+    hl.appendChild(h("div",{class:"appli-actions"},[bouton]));
+    hl.appendChild(etat0);
+    zone.appendChild(hl);
+  }
+  zone.appendChild(h("p",{class:"appli-note",text:"Rien n'est envoyé sur internet. Vos coches et vos résultats restent sur cet appareil, comme sur le site."}));
 }
 function pageProgression(w){
   w.appendChild(h("section",{class:"tete"},[h("span",{class:"surtitre",text:"Sur cet appareil"}), h("h1",{text:"Transférer ma progression"}),
@@ -1606,6 +1698,7 @@ function rendre(){
   else if (cible && cible.bureauTout) pageBureauTout(contenu);
   else if (cible) pageFiliere(contenu, cible.filiere);
   else if (id === "ma-progression" && !etat.edition) pageProgression(contenu);
+  else if (id === "application" && window.EC_APPLI && !etat.edition) pageApplication(contenu);
   else {
     /* Lien périmé (cours supprimé, classe inconnue) : on le dit, puis on montre tous les cours */
     if (id && id !== "accueil" && id !== "contenu") contenu.appendChild(h("p",{class:"avis",role:"status",text:"Le lien ouvert ne correspond plus à aucun cours ni à aucune classe. Voici tous les cours."}));
@@ -1617,6 +1710,7 @@ function rendre(){
     h("span",{text:"Mise à jour le " + (DATA.site.maj||"")}),
     !etat.edition && (Object.keys(faits()).length || recents().length || lire(CLE_CLASSE)) ? confirmerEnDeuxTemps(h("button",{type:"button",class:"btn petit pied-effacer",text:"Effacer ma progression sur cet appareil"}), "Confirmer : tout effacer sur cet appareil", effacerProgression) : null,
     !etat.edition ? h("a",{class:"btn petit pied-transfert",href:"#ma-progression",text:"Transférer ma progression"}) : null,
+    !etat.edition && window.EC_APPLI && id !== "application" ? h("a",{class:"btn petit pied-appli",href:"#application",text:dejaInstalle() ? "Réviser sans réseau" : "Installer l'application"}) : null,
     h("button",{type:"button",class:"btn petit pied-theme",onclick:basculerTheme,text:themeActuel()==="dark" ? "Passer au thème clair" : "Passer au thème sombre"}),
     h("a",{class:"pied-haut",href:"#contenu",onclick:function(e){ e.preventDefault(); window.scrollTo(0,0); var m = document.getElementById("contenu"); if (m){ try { m.focus({preventScroll:true}); } catch(x){} } },text:"Haut de page"})
   ]));
@@ -1626,6 +1720,7 @@ function rendre(){
   /* Étape 9 (09.12.2026) : titre de l'onglet propre à la vue, et titres sans saut de niveau pour les lecteurs d'écran */
   var nomVue = cl ? cl.nom : cible && cible.cours ? cible.cours.titre : cible && cible.jeux ? "Mini-jeux, " + cible.filiere.nom : cible && cible.bureau ? "Au bureau, " + cible.filiere.nom : cible && cible.bureauTout ? "Au bureau" : cible && cible.filiere ? cible.filiere.nom : "";
   if (!nomVue && id === "ma-progression") nomVue = "Transférer ma progression";
+  if (!nomVue && id === "application" && window.EC_APPLI) nomVue = "Installer l'application";
   document.title = nomVue ? nomVue + " · Espace cours" : TITRE_SITE;
   appliEtat(); appliPastilles();
   var niv = 0; Array.prototype.forEach.call(contenu.querySelectorAll("h1,h2,h3,h4,h5,h6"), function(x){ var n = +x.tagName.charAt(1), v = Math.min(n, niv + 1); if (v !== n) x.setAttribute("aria-level", String(v)); niv = v; });
@@ -2154,7 +2249,7 @@ function inviteAppli(){
   if ((+lire(CLE_VISITES) || 0) < 2) return null;
   var place = h("section",{class:"invite-appli","aria-labelledby":"invite-appli-t"});
   var icone = '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="4" width="32" height="40" rx="9" fill="#16151C"/><path d="M26 4h9v19l-4.5-4-4.5 4z" fill="#B4F5CB"/><rect x="14" y="28" width="18" height="4" rx="2" fill="#F7F4EE"/><rect x="14" y="35" width="11" height="4" rx="2" fill="#F7F4EE"/></svg>';
-  function non(){ ecrire(CLE_INSTALLER, true); place.remove(); toast("Compris, nous ne le proposerons plus sur cet appareil."); }
+  function non(){ ecrire(CLE_INSTALLER, true); place.remove(); toast("Compris. Vous retrouverez l'installation en bas de page, si vous changez d'avis."); }
   function remplir(){
     place.textContent = "";
     if (dejaInstalle() || lire(CLE_INSTALLER)) return;
