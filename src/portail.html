@@ -1523,8 +1523,8 @@ function blocBureau(lb, pleinePage){
         h("h3",{text:it.r.titre}),
         it.r.note ? h("p",{text:it.r.note}) : null,
         h("div",{class:"liens"},[
-          url ? h("a",{class:"btn primaire",href:url,target:"_blank",rel:"noopener",onclick:function(){ noterRecent(it.r.url, it); }},["Faire l'exercice", ic("externe")]) : h("span",{class:"aide-edition",text:"Lien à venir"}),
-          ex ? h("a",{class:"btn",href:ex,target:"_blank",rel:"noopener"},["Exemple guidé", ic("externe")]) : null
+          url ? h("a",{class:"btn primaire",href:url,target:lienExterne(url)?"_blank":null,rel:lienExterne(url)?"noopener":null,"data-depuis":"jouer",onclick:function(){ noterRecent(it.r.url, it); }},["Faire l'exercice", ic(lienExterne(url) ? "externe" : "fleche")]) : h("span",{class:"aide-edition",text:"Lien à venir"}),
+          ex ? h("a",{class:"btn",href:ex,target:lienExterne(ex)?"_blank":null,rel:lienExterne(ex)?"noopener":null,"data-depuis":"jouer"},["Exemple guidé", ic(lienExterne(ex) ? "externe" : "fleche")]) : null
         ])
       ]));
     });
@@ -1552,11 +1552,11 @@ function blocJeux(lj, pleinePage){
   var g = h("div",{class:"grille-jeux"});
   items.forEach(function(it){
     var url = lienSur(it.r.url);
-    g.appendChild(h(url ? "a" : "div",{class:"carte-jeu", href:url||null, target:url?"_blank":null, rel:url?"noopener":null, onclick:url?function(){ noterRecent(it.r.url, it); }:null},[
+    g.appendChild(h(url ? "a" : "div",{class:"carte-jeu", href:url||null, target:lienExterne(url)?"_blank":null, rel:lienExterne(url)?"noopener":null, "data-depuis":url?"jouer":null, onclick:url?function(){ noterRecent(it.r.url, it); }:null},[
       h("span",{class:"code",text:it.ch.titre}),
       h("h3",{text:it.r.titre}),
       it.r.note ? h("p",{text:it.r.note}) : null,
-      h("span",{class:"bas"},[h("span",{text:url ? "Jouer" : "Lien à venir"}), url ? ic("externe") : null])
+      h("span",{class:"bas"},[h("span",{text:url ? "Jouer" : "Lien à venir"}), url ? ic(lienExterne(url) ? "externe" : "fleche") : null])
     ]));
   });
   sec.appendChild(g);
@@ -1779,6 +1779,17 @@ document.addEventListener("click", function(e){
   if (!a || etat.edition || !/^ressources\/revisions-espacees\.html$/.test(a.getAttribute("href"))) return;
   var n = (lire(CLE_RECENTS) || [])[0], q = n && n.url === "ressources/revisions-espacees.html" ? ESPACEES[n.c + "|" + n.r] : null;
   if (q) a.setAttribute("href", "ressources/revisions-espacees.html?" + q);
+});
+/* ===== Identité Geist, étape 3 (10.12.2026) : une ressource ouverte depuis un cours reçoit ?depuis=<cours>, pour que la barre
+   « ← Espace cours » ramène à ce cours (mini-jeux et Au bureau ramènent à Jouer). Les adresses de base restent valables. ===== */
+function depuisCours(c){ return !c ? null : estJeux(c) || estBureau(c) ? "jouer" : c.id; }
+document.addEventListener("click", function(e){
+  var a = e.target && e.target.closest ? e.target.closest("a[data-depuis]") : null;
+  if (!a || etat.edition) return;
+  var u = a.getAttribute("href") || "", d = a.getAttribute("data-depuis");
+  if (!/^ressources\/[a-z0-9-]+\.html/.test(u) || /[?&]depuis=/.test(u) || !/^[a-z0-9-]+$/.test(d)) return;
+  var k = u.indexOf("#"), base = k < 0 ? u : u.slice(0, k), ancre = k < 0 ? "" : u.slice(k);
+  a.setAttribute("href", base + (base.indexOf("?") < 0 ? "?" : "&") + "depuis=" + d + ancre);
 });
 function noterRecent(url, it){
   if (etat.edition) return;
@@ -2017,9 +2028,10 @@ function ligneRessource(it, avecContexte, outils){
   var r = it.r, url = lienSur(r.url);
   var titre = h("span",{class:"ress-titre"},[r.titre, estNouveau(r) ? " " : null, estNouveau(r) ? h("span",{class:"etiquette nouveau",text:"Nouveau"}) : null]);
   if (avecContexte) titre.appendChild(h("span",{class:"ress-ou",text:it.c.titre + " · " + it.f.nom}));
-  var corps = [puce(r.type), titre, h("span",{class:"ress-date"},[r.duree ? h("span",{class:"ress-duree",text:r.duree}) : null, r.date || "", url ? ic("externe") : h("span",{text:"Lien à venir"})])];
+  var corps = [puce(r.type), titre, h("span",{class:"ress-date"},[r.duree ? h("span",{class:"ress-duree",text:r.duree}) : null, r.date || "", url ? (lienExterne(url) ? ic("externe") : null) : h("span",{text:"Lien à venir"})])];
+  /* Identité Geist, étape 3 (10.12.2026) : les ressources du site s'ouvrent dans le même onglet, seuls les autres sites dans un nouvel onglet */
   var lien = url
-    ? h("a",{class:"ress-lien",href:url,target:"_blank",rel:"noopener",onclick:function(){ noterRecent(r.url, it); }},corps)
+    ? h("a",{class:"ress-lien",href:url,target:lienExterne(url)?"_blank":null,rel:lienExterne(url)?"noopener":null,"data-depuis":depuisCours(it.c),onclick:function(){ noterRecent(r.url, it); }},corps)
     : h("div",{class:"ress-lien"},corps);
   var actions = h("div",{class:"ress-actions"});
   if (outils) actions.appendChild(outils);
@@ -2497,9 +2509,8 @@ function pageAccueil(w){
       })),
       etat.edition ? h("button",{type:"button",class:"btn petit pr-modifier-classes",onclick:function(){ editerClasses(); }},[ic("crayon"),"Modifier les classes"]) : null
     ]) : null,
-    h("button",{type:"button",class:"pr-recherche",onclick:ouvrirPalette},[ic("recherche"), h("span",{text:"Rechercher un cours, un chapitre ou un exercice"}), h("kbd",{text:"Ctrl K"})]),
     h("div",{class:"pr-actions"},[
-      suiteRec && lienSur(suiteRec.url) ? h("a",{class:"pr-reprendre",href:lienSur(suiteRec.url),target:"_blank",rel:"noopener",onclick:function(){ noterRecent(suiteRec.url, {c:rec0.c, r:suiteRec}); }},[h("span",{text:"Continuer :"}), h("strong",{text:suiteRec.titre}), ic("externe")]) : null,
+      suiteRec && lienSur(suiteRec.url) ? h("a",{class:"pr-reprendre",href:lienSur(suiteRec.url),"data-depuis":depuisCours(rec0.c),onclick:function(){ noterRecent(suiteRec.url, {c:rec0.c, r:suiteRec}); }},[h("span",{text:"Continuer :"}), h("strong",{text:suiteRec.titre}), ic("externe")]) : null,
       !etat.edition && tout.some(function(it){ return lienSur(it.r.url); }) ? h("button",{type:"button",class:"pr-hasard",onclick:auHasard},[ic("des"),"Une ressource au hasard"]) : null
     ]),
     pg && pg.faits ? h("div",{class:"pr-progression"},[
@@ -2514,7 +2525,7 @@ function pageAccueil(w){
 function heroRetour(cl, lc, pg){
   var s = suiteClasse(cl);
   var cas = s && lienSur(s.r.url)
-    ? h("a",{class:"pr-ma-classe",href:lienSur(s.r.url),target:"_blank",rel:"noopener",onclick:function(){ noterRecent(s.r.url, s); }},[
+    ? h("a",{class:"pr-ma-classe",href:lienSur(s.r.url),"data-depuis":depuisCours(s.c),onclick:function(){ noterRecent(s.r.url, s); }},[
         h("strong",{text:cl.nom}),
         h("span",{class:"pr-ma-suite"},[libelleSuite(s.c) + s.r.titre, ic("externe")]),
         h("small",{text:s.c.titre})])
@@ -2526,7 +2537,6 @@ function heroRetour(cl, lc, pg){
     h("nav",{class:"pr-puces","aria-labelledby":"pr-classes"}, lc.map(function(x){
       return h("a",{href:"#"+x.id,"aria-current":x.id === cl.id ? "true" : null,text:x.nom});
     })),
-    h("button",{type:"button",class:"pr-recherche",onclick:ouvrirPalette},[ic("recherche"), h("span",{text:"Rechercher un cours, un chapitre ou un exercice"}), h("kbd",{text:"Ctrl K"})]),
     pg && pg.faits ? h("p",{class:"pr-meta",text:"Avancement : " + pg.faits + " sur " + pluriel(pg.total,"ressource faite","ressources faites") + ", sur cet appareil."}) : null
   ]);
 }
@@ -2558,7 +2568,7 @@ function pageAccueilSuite(w, tout){
 
   sectionAnnonces(w, null);
 
-  DATA.filieres.forEach(function(f, i){ var sec = sectionFiliere(f, i); sec.style.setProperty("--teinte", teinte(f)); w.appendChild(sec); });
+  DATA.filieres.forEach(function(f, i){ if (!etat.edition && !coursPublics(f).length) return; /* étape 3 (10.12.2026) : Maturité masquée tant qu'elle n'a aucun cours */ var sec = sectionFiliere(f, i); sec.style.setProperty("--teinte", teinte(f)); w.appendChild(sec); });
 
   /* 10.12.2026 : « Derniers ajouts » retiré de l'accueil (décision de Le K). */
 }
@@ -2789,7 +2799,7 @@ function carteProchainPas(c, chs, suite){
     h("span",{class:"lab",id:"point-t",text:continuer ? "Votre prochain pas" : "Pour commencer"}),
     h("div",{class:"suite"},[h("b",{text:suite.titre}), h("span",{class:"ou",text:ou}), ligneAvancementReel(avancementReel(suite)),
       h("span",{class:"lecteur-seul",text:p.faits + (p.faits > 1 ? " ressources faites sur " : " ressource faite sur ") + p.total})]),
-    h("a",{class:"go",href:lienSur(suite.url),target:"_blank",rel:"noopener",onclick:function(){ noterRecent(suite.url, {c:c, r:suite}); }},[continuer ? "Continuer" : "Commencer", ic("fleche")]),
+    h("a",{class:"go",href:lienSur(suite.url),"data-depuis":depuisCours(c),onclick:function(){ noterRecent(suite.url, {c:c, r:suite}); }},[continuer ? "Continuer" : "Commencer", ic("fleche")]),
     h("p",{class:"note-appareil",text:"Coches gardées sur cet appareil seulement."})]);
 }
 function allerChapitre(id){
@@ -2839,7 +2849,7 @@ function pageCours(w, f, c){
   var prog = etat.edition ? blocProgression(c) : null;
   var suite = etat.edition ? null : prochaine(c);
   if (!etat.edition){ var pp = carteProchainPas(c, chs, suite); if (pp) tete.appendChild(pp); }
-  else if (suite) tete.appendChild(h("div",{class:"outils"},[h("a",{class:"btn primaire continuer",href:lienSur(suite.url),target:"_blank",rel:"noopener",onclick:function(){ noterRecent(suite.url, {c:c, r:suite}); }},[h("span",{text:libelleSuite(c) + suite.titre}), ic("externe")])]));
+  else if (suite) tete.appendChild(h("div",{class:"outils"},[h("a",{class:"btn primaire continuer",href:lienSur(suite.url),"data-depuis":depuisCours(c),onclick:function(){ noterRecent(suite.url, {c:c, r:suite}); }},[h("span",{text:libelleSuite(c) + suite.titre}), ic("externe")])]));
   if (prog) tete.appendChild(prog);
   if (etat.edition) tete.appendChild(h("div",{class:"outils"},[
     h("button",{class:"btn petit",onclick:function(){ editerCours(f,c); },text:"Modifier le cours"}),
@@ -2982,12 +2992,12 @@ function indexRecherche(){
   function ressources(f, c, cl){
     chapitresPublics(c).forEach(function(ch){ ch.ressources.forEach(function(r){
       var url = lienSur(r.url); if (!url) return;
-      entree({groupe:"Ressources",t:r.titre,s:(c.classe ? c.classe+" · " : "")+c.titre+" · "+ch.titre,href:url,externe:true,type:r.type,c:c,r:r,cl:cl},
+      entree({groupe:"Ressources",t:r.titre,s:(c.classe ? c.classe+" · " : "")+c.titre+" · "+ch.titre,href:url,externe:lienExterne(url),ress:true,type:r.type,c:c,r:r,cl:cl},
         [r.titre,r.note,ch.titre,ch.resume,c.titre,c.classe,f.nom,TYPES[r.type],estJeux(c)?"mini-jeux jeu":"",estBureau(c)?"au bureau scenario":""]);
     }); });
   }
   DATA.filieres.forEach(function(f){
-    entree({groupe:"Filières",t:f.nom,s:f.detail,href:"#"+f.id,ic:"dossier"}, [f.nom,f.detail]);
+    if (coursPublics(f).length) entree({groupe:"Filières",t:f.nom,s:f.detail,href:"#"+f.id,ic:"dossier"}, [f.nom,f.detail]); /* étape 3 (10.12.2026) : une filière sans cours (Maturité) n'apparaît pas */
     coursPublics(f).forEach(function(c){
       var cl = idClasse((c.classe||"").trim());
       entree({groupe:"Cours",t:c.titre,s:(c.classe ? c.classe+" · " : "")+f.nom,href:"#"+c.id,ic:"livre",cl:cl}, [c.titre,c.classe,c.accroche,c.description,f.nom]);
@@ -3056,12 +3066,12 @@ function ouvrirPalette(){
     var g = null;
     trouve.forEach(function(x){
       if (groupeDe(x) !== g){ g = groupeDe(x); var gp = g.split(" · "); res.appendChild(h("div",{class:"palette-groupe",role:"presentation"},[gp[0], gp[1] ? " · " : null, gp[1] ? h("span",{class:"palette-classe",text:gp[1]}) : null])); }
-      var a = h("a",{id:"pal-opt-"+liens.length,href:x.href,role:"option",target:x.externe?"_blank":null,rel:x.externe?"noopener":null},[
+      var a = h("a",{id:"pal-opt-"+liens.length,href:x.href,role:"option",target:x.externe?"_blank":null,rel:x.externe?"noopener":null,"data-depuis":x.ress && x.c ? depuisCours(x.c) : null},[
         x.type ? puce(x.type) : ic(x.ic),
         h("span",{class:"txt"},[h("span",{class:"t",text:x.t}),h("span",{class:"s",text:x.s||""})]),
         x.externe ? ic("externe") : null
       ]);
-      a.addEventListener("click",function(){ if (x.externe) noterRecent(x.href, x); fermer(); });
+      a.addEventListener("click",function(){ if (x.ress) noterRecent(x.r.url, x); fermer(); });
       a.addEventListener("mousemove",function(){ var i = liens.indexOf(a); if (i !== actif){ actif = i; majActif(); } });
       liens.push(a); res.appendChild(a);
     });
