@@ -989,6 +989,117 @@ h1,h2,h3{font-family:var(--f-titre);font-weight:700;letter-spacing:-.035em;line-
 .toast{border-radius:999px;background:var(--encre);color:var(--fond);font-family:var(--f-texte)}
 .palette,.fenetre,.qr,.encart{border-radius:var(--r-feuille);font-family:var(--f-texte)}
 kbd{font-family:var(--f-texte)}
+/* ===== Identité Geist, étape 4 (10.12.2026) : accueil centré sur la classe (choix de la classe, Révision du jour, Votre série, Vos cours, Derniers ajouts) et cartes de cours colorées par matière. Voir DESIGN.md. ===== */
+.g-etiq{display:inline-block;margin:0;font:600 14px/1.2 var(--f-texte);letter-spacing:.06em;text-transform:uppercase;padding:6px 12px;border-radius:var(--r-etiquette);transform:rotate(-2deg)}
+.g-etiq.noire{background:var(--noir);color:var(--blanc)}
+.g-etiq.menthe{background:var(--signal);color:var(--noir);text-transform:none;letter-spacing:0;font-size:16px;padding:6px 14px}
+.g-etiq.jaune{background:var(--jaune);color:var(--noir);transform:rotate(3deg)}
+.g-etiq.petite{font-size:13px;padding:5px 11px}
+.g-etiq.code{text-transform:none}
+.g-label{margin:0;font:600 14px/1.2 var(--f-texte);letter-spacing:.08em;text-transform:uppercase;color:var(--doux)}
+.g-lien-souligne{display:inline-flex;align-items:center;min-height:44px;font-weight:700;font-size:16px;color:var(--encre);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.g-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;background:var(--action);color:var(--sur-action);font:700 17px/1 var(--f-texte);text-decoration:none;white-space:nowrap;transition:transform var(--d-rapide) var(--sortie)}
+.g-btn.sur-couleur{background:var(--noir);color:var(--blanc)}
+.g-btn svg.ic{width:20px;height:20px;stroke-width:2.5}
+.g-btn:active{transform:scale(.97)}
+.g-section{display:grid;gap:0;min-width:0}
+.g-section-tete{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 16px}
+.g-section-tete h2,.g-section>h2,.g-tete~.section .section-tete h2,.fil-section .section-tete h2{font-size:clamp(36px,4vw,48px)}
+.g-h2-petit{font-size:clamp(30px,3vw,36px)!important}
+/* Choix de la classe */
+.g-choix h1{font-size:clamp(44px,6.2vw,88px);max-width:14ch}
+.g-choix .chapeau{margin-top:18px;font-size:19px;line-height:1.45;max-width:56ch;color:var(--doux-fort)}
+.g-choix .g-label{margin-top:40px}
+.g-classes{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;max-width:960px}
+.g-classe{all:unset;box-sizing:border-box;width:100%;display:flex;flex-direction:column;justify-content:center;gap:6px;min-height:100px;padding:18px 22px;background:var(--surface);color:var(--encre);border:2px solid var(--encre);border-radius:var(--r-carte);cursor:pointer;transition:transform var(--d-rapide) var(--sortie)}
+.g-classe strong{font:700 30px/1 var(--f-titre);letter-spacing:-.03em;overflow-wrap:anywhere}
+.g-classe span{font-size:15px;color:var(--doux)}
+@media (hover:hover){ .g-classe:hover{background:var(--signal);color:var(--noir);border-color:var(--noir)} .g-classe:hover span{color:var(--noir)} }
+.g-classe:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.g-classe:active{transform:scale(.98)}
+.g-choix-tous{margin-top:20px}
+/* Accueil de la classe */
+.g-accueil{display:flex;flex-wrap:wrap;gap:32px;align-items:stretch}
+.g-accueil-gauche{flex:999 1 560px;min-width:0}
+.g-accueil h1{margin:22px 0 0;font-size:clamp(48px,6.2vw,88px);max-width:11ch}
+.g-rdj{margin-top:40px;max-width:720px;background:var(--accent);color:var(--sur-accent);border-radius:var(--r-carte);padding:28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
+.g-rdj-texte{flex:1 1 300px;min-width:0}
+.g-rdj .g-etiq{font-size:14px}
+.g-rdj-titre{margin:16px 0 6px;font:600 30px/1.08 var(--f-titre);letter-spacing:-.02em;overflow-wrap:anywhere}
+.g-rdj-sous{margin:0;font-size:16px;line-height:1.4}
+.g-rdj .g-btn:focus-visible{outline-color:var(--blanc)}
+.g-serie{flex:1 1 300px;background:var(--surface);color:var(--encre);border:2px solid var(--encre);border-radius:var(--r-carte);padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.g-serie-n{display:flex;align-items:flex-end;gap:14px;margin:0}
+.g-gros{font:700 190px/.78 var(--f-titre);letter-spacing:-.02em;-webkit-text-stroke:3px var(--contour-signal);font-variant-numeric:lining-nums}
+.g-gros.jaune{color:var(--jaune)}
+.g-gros.menthe{color:var(--signal)}
+.g-serie-mot{font:600 26px/1.05 var(--f-titre);padding-bottom:6px}
+.g-serie-msg{margin:0;font-size:16px;line-height:1.45;color:var(--doux-fort)}
+.g-semaine{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;font:700 12px/1 var(--f-texte);text-align:center}
+.g-semaine li{border-radius:6px;padding:8px 0;background:var(--surface-2);color:var(--doux)}
+.g-semaine li.fait{background:var(--jaune);color:var(--noir)}
+.g-semaine li.auj{background:none;border:1.5px dashed var(--trait-champ);color:var(--doux-fort);padding:6.5px 0}
+/* Cartes de cours (couleur de la matière, texte noir dans les deux thèmes) */
+.g-grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px;margin-top:30px}
+.g-carte{display:flex;flex-direction:column;gap:14px;min-width:0;min-height:280px;padding:28px;border-radius:24px;background:var(--m,var(--m-autre));color:var(--noir);text-decoration:none;transition:transform var(--d-rapide) var(--sortie)}
+@media (hover:hover){ .g-carte:hover{box-shadow:inset 0 0 0 2px var(--noir)} }
+.g-carte:active{transform:scale(.98)}
+.g-etiquettes{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.g-carte .g-etiq.noire{align-self:flex-start}
+.g-carte-titre{font:700 42px/1.02 var(--f-titre);letter-spacing:-.035em;overflow-wrap:break-word;hyphens:auto}
+.g-carte-titre.long{font-size:32px}
+.g-carte-desc{font-size:16px;line-height:1.4}
+.g-prog{margin-top:auto;display:block;height:10px;border-radius:99px;background:rgba(17,16,20,.16);overflow:hidden}
+.g-prog span{display:block;height:100%;background:var(--noir);border-radius:99px}
+.g-carte-bas{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 10px;font-size:15px;font-weight:700}
+.g-carte .g-prog+.g-carte-bas,.g-carte .g-carte-bas:only-child{margin-top:0}
+.g-carte>.g-carte-bas:last-child{margin-top:auto}
+.g-carte>.g-prog~.g-carte-bas{margin-top:0}
+/* Derniers ajouts */
+.g-ajouts{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:10px}
+.g-ajout{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;min-height:44px;padding:16px 22px;background:var(--surface);color:var(--encre);border-radius:16px;text-decoration:none}
+@media (hover:hover){ .g-ajout:hover{box-shadow:inset 0 0 0 1.5px var(--encre)} }
+.g-type{display:inline-block;min-width:118px;text-align:center;padding:4px 10px;border:1.5px solid var(--encre);border-radius:var(--r-etiquette);background:var(--surface);color:var(--encre);font:600 13px/1.25 var(--f-texte)}
+.g-ajout-texte{flex:1 1 300px;min-width:0;display:grid;gap:2px}
+.g-ajout-texte strong{font-size:17px;line-height:1.3;overflow-wrap:anywhere}
+.g-ajout-texte span,.g-ajout-date{font-size:14px;color:var(--doux)}
+.g-ajout-date{font-variant-numeric:tabular-nums}
+.g-fait{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:var(--signal-texte)}
+.g-rond-fait{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--signal);box-shadow:inset 0 0 0 2px var(--contour-signal);color:var(--noir)}
+.g-rond-fait svg.ic{width:14px;height:14px;stroke-width:3}
+.g-fleche{font-size:20px;line-height:1}
+/* Pages Tous les cours et Jouer */
+.g-tete{max-width:none}
+.g-tete h1{font-size:clamp(48px,6.2vw,88px)}
+.g-tete .chapeau{font-size:19px;color:var(--doux-fort)}
+.fil-section .section-tete h2::before{display:none}
+.fil-section .section-tete h2 small{font-size:15px;letter-spacing:0}
+.fil-section .g-grille{margin-top:6px}
+.g-raccourcis{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.g-raccourci{display:flex;flex-direction:column;gap:4px;min-height:88px;justify-content:center;padding:18px 22px;background:var(--surface);color:var(--encre);border:2px solid var(--encre);border-radius:var(--r-carte);text-decoration:none}
+.g-raccourci strong{font:700 24px/1.05 var(--f-titre);letter-spacing:-.03em}
+.g-raccourci span{font-size:15px;color:var(--doux)}
+@media (hover:hover){ .g-raccourci:hover{background:var(--surface-2)} }
+@media (max-width:620px){
+  .contenu{padding-top:12px;gap:44px}
+  .g-accueil{gap:14px}
+  .g-accueil h1,.g-choix h1,.g-tete h1{font-size:44px}
+  .g-rdj{margin-top:22px;padding:20px;border-radius:20px}
+  .g-rdj-titre{font-size:24px;margin-top:12px}
+  .g-rdj .g-btn{width:100%;min-height:50px}
+  .g-serie{padding:16px 18px;border-radius:18px;gap:12px}
+  .g-gros{font-size:72px;-webkit-text-stroke-width:2px}
+  .g-serie-mot{font-size:20px;padding-bottom:2px}
+  .g-section-tete h2,.g-section>h2,.fil-section .section-tete h2{font-size:36px}
+  .g-grille{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:16px}
+  .g-carte{min-height:0;padding:20px;border-radius:20px;gap:10px}
+  .g-carte-titre{font-size:36px}.g-carte-titre.long{font-size:28px}
+  .g-ajout{padding:14px 16px}
+  .g-type{min-width:0}
+  .g-classes{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .g-classe{min-height:84px;padding:14px 16px}.g-classe strong{font-size:24px}
+}
+@media (prefers-reduced-motion:reduce){ .g-btn,.g-carte,.g-classe{transition:none} .g-btn:active,.g-carte:active,.g-classe:active{transform:none} }
 </style>
 
 <div id="app"></div>
@@ -1072,6 +1183,7 @@ var TRANSFERT = (function(){
     ["espace-cours-recents-v1","recents","Ressources ouvertes récemment"],
     ["espace-cours-classe-v1","garder","Classe retenue"],
     ["espace-cours-theme-v1","garder","Thème clair ou sombre"],
+    ["espace-cours-serie-v1","jours","Série de jours"],
     ["revisions-espacees:v1","espacees","Révisions espacées"],
     ["minijeux-afp:v1","remplacer","mini-jeux-afp"], ["minijeux-cfc:v1","remplacer","mini-jeux-cfc"], ["mini-jeux-cfc-3e:v1","remplacer","mini-jeux-cfc-3e"],["minijeux-preq:v1","remplacer","mini-jeux-prequalifiant"],
     ["fiscalab.v1","remplacer","fiscalab"], ["histo-eco","remplacer","histoire-economique"], ["e3-ch12-v1","remplacer","fonctions-excel-e3"],
@@ -1136,6 +1248,7 @@ function trFusion(x, loc, imp){
     r = r.slice(0, 6);
   }
   else if (mode === "max" && isFinite(+a) && isFinite(+b)) r = Math.max(+a, +b);
+  else if (mode === "jours" && Array.isArray(a) && Array.isArray(b)){ r = []; a.concat(b).forEach(function(j){ if (typeof j === "string" && r.indexOf(j) < 0) r.push(j); }); r.sort(); r = r.slice(-60); } /* étape 4 (10.12.2026) */
   else if (mode === "rev" && obj(a) && obj(b)){
     r = JSON.parse(loc); r.q = obj(r.q) ? r.q : {}; r.f = obj(r.f) ? r.f : {};
     function poids(q){ return q ? [(q.d||[]).length, +q.n||0, +q.last||0] : [-1,0,0]; }
@@ -1610,7 +1723,7 @@ var faitsMigres = false;
 function faits(){ if (!faitsMigres){ faitsMigres = true; migrerFaits(); } var o = lire(CLE_FAITS); return o && typeof o === "object" && !Array.isArray(o) ? o : {}; }
 function estFait(c, r){ return !!faits()[cleRess(c, r)]; }
 var derniereCoche = null;
-function basculerFait(c, r){ var o = faits(), k = cleRess(c, r); if (o[k]) delete o[k]; else o[k] = jourDe(new Date()); ecrire(CLE_FAITS, o); derniereCoche = o[k] ? k : null; rendre(); derniereCoche = null; }
+function basculerFait(c, r){ var o = faits(), k = cleRess(c, r); if (o[k]) delete o[k]; else { o[k] = jourDe(new Date()); noterJour(); } ecrire(CLE_FAITS, o); derniereCoche = o[k] ? k : null; rendre(); derniereCoche = null; }
 /* Classe de l'élève : la dernière page de classe ouverte, gardée sur son appareil seulement (vision, phase 2) */
 var CLE_CLASSE = "espace-cours-classe-v1";
 function classeRetenue(){ var id = lire(CLE_CLASSE); if (typeof id !== "string") return null; var cl = classeParId(id); return cl && cl.cours.length && !cl.cours.every(function(x){ return x.f.id === "ressources"; }) ? cl : null; }
@@ -1620,7 +1733,7 @@ function suiteClasse(cl){
   if (!c) cl.cours.some(function(x){ if (prochaine(x.c)){ c = x.c; return true; } return false; });
   return c ? {c:c, r:prochaine(c)} : null;
 }
-function effacerProgression(){ try { localStorage.removeItem(CLE_FAITS); localStorage.removeItem(CLE_FAITS_V1); localStorage.removeItem(CLE_RECENTS); localStorage.removeItem(CLE_CLASSE); } catch(e){} toast("Votre progression est effacée sur cet appareil."); rendre(); }
+function effacerProgression(){ try { localStorage.removeItem(CLE_FAITS); localStorage.removeItem(CLE_FAITS_V1); localStorage.removeItem(CLE_RECENTS); localStorage.removeItem(CLE_CLASSE); localStorage.removeItem("espace-cours-serie-v1"); } catch(e){} toast("Votre progression est effacée sur cet appareil."); rendre(); }
 function progression(c){
   var t = 0, n = 0, o = faits();
   chapitresPublics(c).forEach(function(ch){ ch.ressources.forEach(function(r){ if (!lienSur(r.url)) return; t++; if (o[cleRess(c, r)]) n++; }); });
@@ -1791,8 +1904,25 @@ document.addEventListener("click", function(e){
   var k = u.indexOf("#"), base = k < 0 ? u : u.slice(0, k), ancre = k < 0 ? "" : u.slice(k);
   a.setAttribute("href", base + (base.indexOf("?") < 0 ? "?" : "&") + "depuis=" + d + ancre);
 });
+/* ===== Identité Geist, étape 4 (10.12.2026) : série de jours. Jours (AAAA-MM-JJ) où l'élève a ouvert ou coché au moins une ressource,
+   gardés sur son appareil seulement, dans une clé nouvelle (aucune clé existante ne change). La barre des ressources écrit aussi le jour. ===== */
+var CLE_SERIE = "espace-cours-serie-v1";
+function lireSerie(){ var l = lire(CLE_SERIE); return Array.isArray(l) ? l.filter(function(x){ return typeof x === "string" && /^\d{4}-\d{2}-\d{2}$/.test(x); }) : []; }
+function noterJour(){
+  if (etat.edition) return;
+  var j = jourDe(new Date()), l = lireSerie(); if (l.indexOf(j) !== -1) return;
+  l.push(j); l.sort(); ecrire(CLE_SERIE, l.slice(-60));
+}
+function serie(){
+  var s = {}; lireSerie().forEach(function(j){ s[j] = 1; });
+  var d = new Date(); d.setHours(12, 0, 0, 0);
+  var auj = !!s[jourDe(d)]; if (!auj) d.setDate(d.getDate() - 1);
+  var n = 0; while (s[jourDe(d)]){ n++; d.setDate(d.getDate() - 1); }
+  return {n:n, aujourdhui:auj, jours:s};
+}
 function noterRecent(url, it){
   if (etat.edition) return;
+  noterJour();
   var l=lire(CLE_RECENTS); if (!Array.isArray(l)) l=[];
   var n = {url:url}; if (it && it.c && it.r){ n.c = it.c.id; n.r = it.r.id; }
   l=l.filter(function(x){ return x && !(x.url === url && (!n.c || !x.c || (x.c === n.c && x.r === n.r))); }); l.unshift(n);
@@ -1848,7 +1978,7 @@ function rendre(){
   princ.appendChild(contenu);
   var filTeinte = cible ? cible.filiere : cl && cl.cours[0] ? cl.cours[0].f : null;
   if (filTeinte) contenu.style.setProperty("--teinte", teinte(filTeinte));
-  if (cl || (cible && (cible.cours || cible.jeux || cible.bureau || cible.bureauTout))) contenu.appendChild(filAriane(cible, cl));
+  if ((cl && etat.edition) || (cible && (cible.jeux || cible.bureau || cible.bureauTout)) || (cible && cible.cours && etat.edition)) contenu.appendChild(filAriane(cible, cl)); /* étape 4 et 5 (10.12.2026) : la page de classe et la page de cours ont leur propre en-tête */
   if (cl && !etat.edition) ecrire(CLE_CLASSE, cl.id);
   if (cl) pageClasse(contenu, cl);
   else if (cible && cible.cours) pageCours(contenu, cible.filiere, cible.cours);
@@ -2096,6 +2226,15 @@ function editerClasses(focusId){
 /* Code d'un cours tiré de la fin de son titre : « Économie (B4) » donne « B4 » ; sans code, le titre entier */
 function codeCourt(t){ var m = /\(([^()]+)\)\s*$/.exec(t || ""); return m ? m[1].trim() : t; }
 function pageClasse(w, cl){
+  if (!etat.edition){ /* Identité Geist, étape 4 (10.12.2026) : la page d'une classe est l'accueil de cette classe */
+    accueilClasse(w, cl);
+    var lien0 = LIEN_SITE + "#" + cl.id;
+    w.appendChild(h("details",{class:"outils-enseignant"},[h("summary",{text:"Outils de l'enseignant"}), h("div",{class:"outils"},[
+      h("button",{type:"button",class:"btn",onclick:function(e){ ouvrirQR({titre:"Classe " + cl.nom, url:lien0}, e.currentTarget); }},[ic("qr"),"QR code de la page"]),
+      h("button",{type:"button",class:"btn",onclick:function(){ copier(lien0); }},[ic("copier"),"Copier le lien"]),
+      h("button",{type:"button",class:"btn",onclick:function(e){ projeter({titre:"Classe " + cl.nom, url:lien0}, e.currentTarget); }},[ic("qr"),"Projeter"])])]));
+    return;
+  }
   var nr = cl.cours.reduce(function(n,x){ return n + nbRessources(x.c); },0);
   var lien = LIEN_SITE + "#" + cl.id;
   w.appendChild(h("section",{class:"tete"},[
@@ -2490,7 +2629,130 @@ function aideEcranAccueil(){
   corps.appendChild(h("button",{type:"button",class:"btn petit",onclick:function(){ ecrire(CLE_INSTALLER, true); boite.remove(); toast("Cette aide ne s'affichera plus sur cet appareil."); },text:"Ne plus afficher"}));
   return boite;
 }
+/* ===== Identité Geist, étape 4 (10.12.2026) : accueil centré sur la classe. Sans classe : choisir sa classe. Avec une classe, dans l'ordre :
+   titre et classe, Révision du jour, Votre série, Vos cours, Derniers ajouts. Mécanismes repris : classe retenue, coches, récents. ===== */
 function pageAccueil(w){
+  if (etat.edition) return pageAccueilCarnet(w);
+  var cl = classeRetenue();
+  if (cl) accueilClasse(w, cl); else accueilChoix(w);
+}
+function accueilChoix(w){
+  var lc = classesEleve();
+  w.appendChild(h("section",{class:"g-choix","aria-labelledby":"titre-accueil"},[
+    h("h1",{id:"titre-accueil",text:DATA.site.titreAccueil || DATA.site.nom}),
+    DATA.site.message ? h("p",{class:"chapeau",text:DATA.site.message}) : null,
+    h("h2",{class:"g-label",id:"pr-classes",text:"Votre classe"}),
+    h("ul",{class:"g-classes","aria-labelledby":"pr-classes"}, lc.map(function(x){
+      return h("li",{},[h("button",{type:"button",class:"g-classe",onclick:function(){ choisirClasse(x.id); }},[h("strong",{text:sansParenthese(x.nom)}), h("span",{text:pluriel(x.cours.length,"cours","cours")})])]);
+    })),
+    h("p",{class:"g-choix-tous"},[h("a",{class:"g-lien-souligne",href:"#tous-les-cours",text:"Ou voir tous les cours →"})])
+  ]));
+  sectionAnnonces(w, null);
+  var aide = aideEcranAccueil(); if (aide) w.appendChild(aide);
+}
+/* Première ressource non faite d'un cours, dans l'ordre des chapitres */
+function premiereNonFaite(c){
+  var o = faits(), t = null;
+  chapitresPublics(c).some(function(ch){ return ch.ressources.some(function(r){ if (lienSur(r.url) && !o[cleRess(c, r)]){ t = {c:c, ch:ch, r:r}; return true; } return false; }); });
+  return t;
+}
+function revisionDuJour(cl){
+  var t = null; cl.cours.some(function(x){ t = premiereNonFaite(x.c); return !!t; });
+  if (t) return {it:t, fini:false};
+  var best = null, bj = "", rev = null, rj = "";
+  cl.cours.forEach(function(x){ chapitresPublics(x.c).forEach(function(ch){ ch.ressources.forEach(function(r){
+    if (!lienSur(r.url)) return; var j = cleDate(r.date);
+    if (!best || j > bj){ best = {c:x.c, ch:ch, r:r}; bj = j; }
+    if (r.type === "revision" && (!rev || j > rj)){ rev = {c:x.c, ch:ch, r:r}; rj = j; }
+  }); }); });
+  return rev || best ? {it:rev || best, fini:true} : null;
+}
+function lienRessource(it, cls, enfants){
+  var u = lienSur(it.r.url);
+  return h("a",{class:cls,href:u,target:lienExterne(u)?"_blank":null,rel:lienExterne(u)?"noopener":null,"data-depuis":depuisCours(it.c),onclick:function(){ noterRecent(it.r.url, it); }},enfants);
+}
+var JOURS_SEMAINE = [["L","Lundi"],["M","Mardi"],["M","Mercredi"],["J","Jeudi"],["V","Vendredi"],["S","Samedi"],["D","Dimanche"]];
+function carteSerie(){
+  var s = serie(), d = new Date(); d.setHours(12, 0, 0, 0);
+  var lundi = new Date(d); lundi.setDate(d.getDate() - ((d.getDay() + 6) % 7));
+  var sem = h("ol",{class:"g-semaine","aria-label":"Cette semaine"});
+  JOURS_SEMAINE.forEach(function(j, i){
+    var x = new Date(lundi); x.setDate(lundi.getDate() + i);
+    var k = jourDe(x), fait = !!s.jours[k], auj = k === jourDe(d), futur = x > d;
+    sem.appendChild(h("li",{class:fait ? "fait" : auj ? "auj" : futur ? "futur" : null},[h("span",{"aria-hidden":"true",text:j[0]}),
+      h("span",{class:"lecteur-seul",text:j[1] + (fait ? ", travaillé" : auj ? ", aujourd'hui, pas encore" : futur ? ", à venir" : ", pas travaillé")})]));
+  });
+  var msg = !s.n ? "Ouvrez ou cochez une ressource aujourd'hui pour lancer votre série."
+    : s.aujourdhui ? "Une ressource demain, et la série passe à " + (s.n + 1) + "."
+    : "Ouvrez une ressource aujourd'hui pour garder votre série.";
+  return h("section",{class:"g-serie","aria-labelledby":"serie-t"},[
+    h("h2",{class:"g-label",id:"serie-t",text:"Votre série"}),
+    h("p",{class:"g-serie-n"},[h("span",{class:"g-gros jaune",text:String(s.n)}), h("span",{class:"g-serie-mot",text:s.n > 1 ? "jours d'affilée" : s.n === 1 ? "jour d'affilée" : "jour pour l'instant"})]),
+    h("p",{class:"g-serie-msg",text:msg}),
+    sem
+  ]);
+}
+function accueilClasse(w, cl){
+  var nom = sansParenthese(cl.nom), rdj = revisionDuJour(cl);
+  var carte = rdj ? h("section",{class:"g-rdj","aria-labelledby":"rdj-t"},[
+      h("div",{class:"g-rdj-texte"},[
+        h("h2",{class:"g-etiq noire",id:"rdj-t",text:"Révision du jour"}),
+        h("p",{class:"g-rdj-titre",text:rdj.it.r.titre}),
+        h("p",{class:"g-rdj-sous",text:(rdj.fini ? "Tout est fait. La révision la plus récente : " : "") + rdj.it.c.titre + " · " + rdj.it.ch.titre})]),
+      lienRessource(rdj.it, "g-btn sur-couleur", ["Commencer", h("span",{class:"lecteur-seul",text:" : " + rdj.it.r.titre}), ic("fleche")])])
+    : null;
+  w.appendChild(h("section",{class:"g-accueil","aria-labelledby":"titre-accueil"},[
+    h("div",{class:"g-accueil-gauche"},[
+      h("span",{class:"g-etiq menthe",text:nom}),
+      h("h1",{id:"titre-accueil",text:"On reprend là où vous en étiez\u00a0?"}),
+      carte]),
+    carteSerie()]));
+  var fil = []; cl.cours.forEach(function(x){ if (fil.indexOf(x.f.id) === -1) fil.push(x.f.id); });
+  sectionAnnonces(w, fil);
+  /* Vos cours */
+  var g = h("div",{class:"g-grille"});
+  cl.cours.forEach(function(x){ g.appendChild(carteCoursG(x.f, x.c)); });
+  w.appendChild(h("section",{class:"g-section","aria-labelledby":"vos-cours"},[
+    h("div",{class:"g-section-tete"},[h("h2",{id:"vos-cours",text:"Vos cours"}), h("a",{class:"g-lien-souligne",href:"#tous-les-cours",text:"Tous les cours →"})]), g]));
+  /* Derniers ajouts : la classe et les ressources communes */
+  var items = [], vus = {}, o = faits();
+  var lc = cl.cours.map(function(x){ return x; });
+  DATA.filieres.forEach(function(f){ if (f.id === "ressources") coursPublics(f).forEach(function(c){ lc.push({f:f, c:c}); }); });
+  lc.forEach(function(x){ chapitresPublics(x.c).forEach(function(ch){ ch.ressources.forEach(function(r){
+    var u = lienSur(r.url); if (!u || !r.date) return; var k = x.c.id + "|" + r.id; if (vus[k]) return; vus[k] = 1;
+    items.push({c:x.c, ch:ch, r:r, f:x.f, j:cleDate(r.date)});
+  }); }); });
+  items.sort(function(a, b){ return a.j < b.j ? 1 : a.j > b.j ? -1 : 0; });
+  items = items.slice(0, 6);
+  if (items.length){
+    var ul = h("ul",{class:"g-ajouts"});
+    items.forEach(function(it){
+      var fait = !!o[cleRess(it.c, it.r)];
+      ul.appendChild(h("li",{},[lienRessource(it, "g-ajout", [
+        h("span",{class:"g-type",text:TYPES[it.r.type] || "Document"}),
+        h("span",{class:"g-ajout-texte"},[h("strong",{text:it.r.titre}), h("span",{text:it.c.titre})]),
+        fait ? h("span",{class:"g-fait"},[h("span",{class:"g-rond-fait","aria-hidden":"true"},[ic("coche")]), "Fait"]) : null,
+        h("span",{class:"g-ajout-date",text:it.r.date}),
+        h("span",{class:"g-fleche","aria-hidden":"true",text:"→"})])]));
+    });
+    w.appendChild(h("section",{class:"g-section","aria-labelledby":"derniers-ajouts"},[h("h2",{id:"derniers-ajouts",class:"g-h2-petit",text:"Derniers ajouts"}), ul]));
+  }
+  var aide = aideEcranAccueil(); if (aide) w.appendChild(aide);
+}
+/* Carte de cours, couleur de la matière, étiquette noire du code et de la classe */
+function carteCoursG(f, c, dansFiliere){
+  var p = progression(c), t = sansParenthese(c.titre), lab = etiquetteCours(c);
+  if (dansFiliere && lab === "Toutes les classes") lab = "";
+  var bas = p.total ? (p.faits ? p.faits + " sur " + p.total + " ressources" : "Pas encore commencé") : "Contenu à venir";
+  return h("a",{class:"g-carte",href:"#"+c.id,style:styleMatiere(c)},[
+    lab || (!c.archive && aDuNouveau(c)) ? h("span",{class:"g-etiquettes"},[lab ? h("span",{class:"g-etiq noire petite code",text:lab}) : null, !c.archive && aDuNouveau(c) ? h("span",{class:"g-etiq jaune petite",text:"Nouveau"}) : null]) : null,
+    h("span",{class:"g-carte-titre" + (t.length > 24 ? " long" : ""),text:t}),
+    c.description ? h("span",{class:"g-carte-desc",text:c.description}) : null,
+    p.total ? h("span",{class:"g-prog","aria-hidden":"true"},[h("span",{style:"width:" + Math.round(100 * p.faits / p.total) + "%"})]) : null,
+    h("span",{class:"g-carte-bas"},[h("span",{text:bas}), p.total ? h("span",{text:(p.faits ? "Continuer" : "Commencer") + " →"}) : null])
+  ]);
+}
+function pageAccueilCarnet(w){
   var nbCours = DATA.filieres.reduce(function(n,f){ return n + coursPublics(f).length; },0);
   /* « Votre année » : on n'y montre pas les ressources communes à toutes les classes (accessibles par leur onglet) */
   var tout = toutesRessources(), lc = classes().filter(function(x){ return !x.cours.every(function(y){ return y.f.id === "ressources"; }); }), rec0 = etat.edition ? null : recents()[0];
@@ -2616,8 +2878,8 @@ function sectionFiliere(f, i){
     h("button",{class:"btn petit",onclick:function(){ editerCours(f,null); },text:"+ Cours"})
   ]));
   if (!lc.length){ if (etat.edition) sec.appendChild(h("p",{class:"vide-texte",text:"Aucun cours pour l'instant. Les élèves voient seulement « Cours à venir »."})); return sec; }
-  var g = h("div",{class:"grille-cours compacte"});
-  lc.forEach(function(c){ g.appendChild(carteCours(f, c, true)); });
+  var g = h("div",{class:etat.edition ? "grille-cours compacte" : "g-grille"});
+  lc.forEach(function(c){ g.appendChild(etat.edition ? carteCours(f, c, true) : carteCoursG(f, c, true)); });
   sec.appendChild(g);
   return sec;
 }
