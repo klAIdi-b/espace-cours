@@ -1220,7 +1220,6 @@ function rendre(){
   }
   contenu.appendChild(h("footer",{class:"pied"},[
     h("div",{class:"pied-marque"},[h("strong",{text:DATA.site.nom}), DATA.site.soustitre ? h("span",{text:DATA.site.soustitre}) : null]),
-    h("span",{text:"Les exercices s'ouvrent dans un nouvel onglet. Vos résultats restent sur votre appareil, sauf si vous les envoyez à votre enseignant."}),
     h("span",{text:"Mise à jour le " + (DATA.site.maj||"")}),
     !etat.edition && (Object.keys(faits()).length || recents().length || lire(CLE_CLASSE)) ? confirmerEnDeuxTemps(h("button",{type:"button",class:"btn petit pied-effacer",text:"Effacer ma progression sur cet appareil"}), "Confirmer : tout effacer sur cet appareil", effacerProgression) : null,
     h("button",{type:"button",class:"btn petit pied-theme",onclick:basculerTheme,text:themeActuel()==="dark" ? "Passer au thème clair" : "Passer au thème sombre"}),
@@ -1256,7 +1255,7 @@ function barre(cible, cl){
   coursOnglets().forEach(function(c){ onglets.appendChild(h("a",{class:"onglet-outil",href:"#"+c.id,"aria-current":actif===c.id?"page":null,title:c.titre},[c.onglet])); });
   onglets.appendChild(h("button",{type:"button",class:"onglet-recherche","aria-label":"Rechercher",onclick:ouvrirPalette},[ic("recherche")]));
   return h("header",{class:"barre" + (etat.peutEditer ? "" : " sans-outils")},[h("div",{class:"in"},[
-    h("a",{class:"marque",href:"#accueil"},[h("span",{class:"mono","aria-hidden":"true"},[logoCarnet()]),h("span",{class:"marque-texte"},[h("strong",{text:DATA.site.nom}),h("small",{text:DATA.site.soustitre})])]),
+    h("a",{class:"marque",href:"#accueil"},[h("span",{class:"mono","aria-hidden":"true"},[logoCarnet()]),h("span",{class:"marque-texte"},[h("strong",{text:DATA.site.nom}),DATA.site.soustitre ? h("small",{text:DATA.site.soustitre}) : null])]),
     h("button",{type:"button",class:"btn-recherche","aria-label":"Rechercher",onclick:ouvrirPalette},[ic("recherche"),h("span",{class:"lib",text:"Rechercher…"}),h("kbd",{text:"Ctrl K"})]),
     etat.peutEditer && !etat.edition ? h("button",{type:"button",class:"btn-ic","aria-label":"Modifier le site",title:"Modifier le site",onclick:entrerEdition},[ic("crayon")]) : null,
     h("button",{type:"button",class:"btn-ic","aria-label":sombre?"Passer au thème clair":"Passer au thème sombre",onclick:basculerTheme},[ic(sombre?"soleil":"lune")])
@@ -1760,7 +1759,7 @@ function pageAccueil(w){
   var maClasse = etat.edition ? null : classeRetenue();
   if (maClasse){ w.appendChild(heroRetour(maClasse, lc, pg)); return pageAccueilSuite(w, tout); }
   var hero = h("section",{class:"pr-hero"},[
-    h("p",{class:"pr-sur",text:DATA.site.nom + " · " + (DATA.site.soustitre||"")}),
+    h("p",{class:"pr-sur",text:DATA.site.nom + (DATA.site.soustitre ? " · " + DATA.site.soustitre : "")}),
     h("h1",{text:DATA.site.titreAccueil || DATA.site.nom}),
     DATA.site.message ? h("p",{class:"pr-chapeau",text:DATA.site.message}) : null,
     lc.length ? h("div",{class:"pr-classes"},[
@@ -1819,13 +1818,7 @@ function pageAccueilSuite(w, tout){
 
   DATA.filieres.forEach(function(f, i){ var sec = sectionFiliere(f, i); sec.style.setProperty("--teinte", teinte(f)); w.appendChild(sec); });
 
-  var tri = tout.slice().sort(function(a,b){ return cleDate(b.r.date).localeCompare(cleDate(a.r.date)); });
-  if (tri.length){
-    var secN = h("section",{class:"section"},[h("div",{class:"section-tete"},[h("div",{},[h("h2",{text:"Derniers ajouts"}),h("p",{text:"Les ressources publiées le plus récemment."})])])]);
-    var ln = h("div",{class:"liste"});
-    tri.slice(0,6).forEach(function(it){ ln.appendChild(ligneRessource(it,true)); });
-    secN.appendChild(ln); w.appendChild(secN);
-  }
+  /* 10.12.2026 : « Derniers ajouts » retiré de l'accueil (décision de Le K). */
 }
 
 function sectionFiliere(f, i){
@@ -2132,7 +2125,7 @@ function ouvrirPalette(){
     h("div",{class:"palette-champ"},[ic("recherche"),champ,h("button",{type:"button",class:"btn petit palette-fermer",onclick:function(){ fermer(); }},["Fermer"])]),
     annonce,
     res,
-    h("div",{class:"palette-pied"},[h("span",{class:"aide-clavier"},[h("kbd",{text:"↑"})," ",h("kbd",{text:"↓"})," choisir"]),h("span",{class:"aide-clavier"},[h("kbd",{text:"Entrée"})," ouvrir"]),h("span",{class:"aide-clavier"},[h("kbd",{text:"Échap"})," fermer"]),h("span",{text:"Les exercices s'ouvrent dans un nouvel onglet."})])
+    h("div",{class:"palette-pied"},[h("span",{class:"aide-clavier"},[h("kbd",{text:"↑"})," ",h("kbd",{text:"↓"})," choisir"]),h("span",{class:"aide-clavier"},[h("kbd",{text:"Entrée"})," ouvrir"]),h("span",{class:"aide-clavier"},[h("kbd",{text:"Échap"})," fermer"])])
   ]);
   function majActif(){ liens.forEach(function(a,i){ a.classList.toggle("actif", i===actif); a.setAttribute("aria-selected", i===actif ? "true" : "false"); }); if (liens[actif]){ champ.setAttribute("aria-activedescendant", liens[actif].id); liens[actif].scrollIntoView({block:"nearest"}); } else champ.removeAttribute("aria-activedescendant"); }
   function remplir(){
