@@ -4,7 +4,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <script id="ec-appli">
 /* Application installable (09.12.2026) : service worker de /espace-cours/, aucune donnée envoyée */
-window.EC_APPLI = true; window.EC_VERSION = "v-b0b280d18856";
+window.EC_APPLI = true; window.EC_VERSION = "v-41fb8250e5d7";
 addEventListener("beforeinstallprompt", function(e){ e.preventDefault(); window.EC_INSTALL = e; try { document.dispatchEvent(new Event("ec-install")); } catch(x){} });
 if ("serviceWorker" in navigator) addEventListener("load", function(){ navigator.serviceWorker.register("sw.js", {scope:"./", updateViaCache:"none"}).catch(function(){}); });
 </script>
@@ -1992,6 +1992,8 @@ function noterJour(){
 }
 function serie(){
   var s = {}; lireSerie().forEach(function(j){ s[j] = 1; });
+  /* Les jours des coches déjà faites comptent aussi (progression d'avant la série, ou venue d'un transfert) */
+  var o = faits(); Object.keys(o).forEach(function(k){ if (typeof o[k] === "string" && /^\d{4}-\d{2}-\d{2}$/.test(o[k])) s[o[k]] = 1; });
   var d = new Date(); d.setHours(12, 0, 0, 0);
   var auj = !!s[jourDe(d)]; if (!auj) d.setDate(d.getDate() - 1);
   var n = 0; while (s[jourDe(d)]){ n++; d.setDate(d.getDate() - 1); }
