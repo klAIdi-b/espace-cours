@@ -1100,6 +1100,73 @@ kbd{font-family:var(--f-texte)}
   .g-classe{min-height:84px;padding:14px 16px}.g-classe strong{font-size:24px}
 }
 @media (prefers-reduced-motion:reduce){ .g-btn,.g-carte,.g-classe{transition:none} .g-btn:active,.g-carte:active,.g-classe:active{transform:none} }
+/* ===== Identité Geist, étape 5 (10.12.2026) : page de cours. Bandeau de la couleur de la matière, carte « Prochaine étape », rangée des chapitres à toutes les largeurs, chapitres en cartes blanches, cases à cocher de 44 px. Voir DESIGN.md. ===== */
+.g-bandeau{margin-top:-48px;padding:40px 0 48px;background:var(--m,var(--m-autre));box-shadow:0 0 0 100vmax var(--m,var(--m-autre));clip-path:inset(0 -100vmax);color:var(--noir);display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:28px 40px}
+.g-bandeau-texte{flex:999 1 520px;min-width:0;display:grid;justify-items:start;gap:18px}
+.g-fil ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:2px 0;font-size:16px;font-weight:600}
+.g-fil li+li::before{content:"/";margin:0 10px;opacity:.6}
+.g-fil a{display:inline-flex;align-items:center;min-height:44px;color:var(--noir);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.g-fil a:focus-visible,.g-bandeau .g-btn:focus-visible{outline:3px solid var(--noir);outline-offset:3px}
+.g-fil [aria-current]{color:var(--noir)}
+.g-bandeau h1{margin:4px 0 0;font-size:clamp(48px,7vw,104px);line-height:.95;letter-spacing:-.04em;color:var(--noir);overflow-wrap:anywhere;max-width:16ch}
+.g-bandeau-desc{margin:0;font-size:19px;line-height:1.45;max-width:58ch;color:var(--noir)}
+.g-progression{flex:1 1 260px;max-width:340px;background:var(--surface);color:var(--encre);border:2px solid var(--encre);border-radius:var(--r-carte);padding:24px;display:grid;gap:12px}
+.g-progression p{margin:0}
+.g-progression-chiffre{display:flex;align-items:flex-end;gap:6px}
+.g-progression .g-gros{font-size:120px}
+.g-pct{font:700 40px/1 var(--f-titre);padding-bottom:4px}
+.g-progression .g-prog{margin-top:0;background:var(--surface-2)}
+.g-progression .g-prog span{background:var(--encre)}
+.g-progression-texte{font-weight:700;font-size:16px}
+.g-progression-note{font-size:14px;color:var(--doux)}
+/* Prochaine étape */
+.g-etape{max-width:900px;background:var(--surface);color:var(--encre);border:2px solid var(--encre);border-radius:var(--r-carte);padding:28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 28px}
+.g-etape-texte{flex:1 1 320px;min-width:0;display:grid;justify-items:start;gap:8px}
+.g-etape-texte p{margin:0}
+.g-etape-titre{margin-top:10px!important;font:600 30px/1.08 var(--f-titre);letter-spacing:-.02em;overflow-wrap:anywhere}
+.g-etape-ou{font-size:16px;color:var(--doux)}
+.g-etape .g-btn span{font-size:20px}
+/* Rangée des chapitres à toutes les largeurs, sommaire latéral retiré */
+.bande-chap{display:flex;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;position:sticky;top:var(--haut-barre,0px);z-index:7;margin-inline:0;padding:10px 0;background:var(--fond);box-shadow:0 0 0 100vmax var(--fond);clip-path:inset(0 -100vmax)}
+.bande-chap::-webkit-scrollbar{display:none}
+.bande-chap a{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 15px;border-radius:999px;background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--trait-champ);font-weight:700;font-size:15px;text-decoration:none;color:var(--encre)}
+.bande-chap a[aria-current="true"]{background:var(--action);color:var(--sur-action);box-shadow:none}
+.bande-chap a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.bande-chap .som-pt{width:16px;height:16px;box-shadow:inset 0 0 0 2px currentColor;color:inherit}
+.bande-chap .som-pt.fait{background:var(--signal);color:#16151C;box-shadow:inset 0 0 0 2px var(--contour-signal)}
+.cours-grille,.cours-grille.seul{grid-template-columns:minmax(0,1fr);max-width:960px}
+.cours-grille .sommaire{display:none}
+/* Chapitres en cartes blanches */
+.chapitres{display:grid;gap:18px}
+.chapitre.carnet{border-radius:var(--r-carte);background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--trait)}
+.chapitre.carnet.ici{box-shadow:inset 0 0 0 2px var(--encre)}
+.chap-tete{padding:20px 22px;border-radius:var(--r-carte)}
+.chap-num{color:var(--signal-texte);font-weight:700}
+.chap-titre{font-weight:700}
+.chap-corps{padding:0 22px 22px}
+.chapitre.carnet .liste{background:var(--fond);border-radius:var(--r-ligne);overflow:hidden}
+.chapitre.carnet .ress:first-child{border-top:0}
+.ress.prochain{box-shadow:inset 0 0 0 2px var(--encre);border-radius:var(--r-ligne);background:var(--surface)}
+.tag-prochain{border-radius:var(--r-etiquette);background:var(--jaune);color:var(--noir);font-weight:600}
+.ici-tag{border-radius:var(--r-etiquette)}
+/* Étiquette du type, neutre */
+.chapitre .puce,.chapitre .puce.entrainement,.chapitre .puce.ticket,.chapitre .puce.quiz,.chapitre .puce.revision,.chapitre .puce.remediation{background:var(--surface);color:var(--encre);border:1.5px solid var(--encre);border-radius:var(--r-etiquette);font-weight:600}
+/* Case « fait », vraie cible de 44 px */
+.ress-actions button.ic-btn.coche{width:44px;height:44px;border-radius:12px}
+.ress-actions button.coche svg.ic{width:30px;height:30px;border-radius:9px;box-shadow:inset 0 0 0 2px var(--trait-champ)}
+.ress-actions button.coche:focus-visible{outline:3px solid var(--focus);outline-offset:1px}
+@media (max-width:620px){
+  .g-bandeau{margin-top:-12px;padding:24px 0 32px}
+  .g-bandeau h1{font-size:48px}
+  .g-bandeau-desc{font-size:17px}
+  .g-progression{max-width:none;padding:18px}
+  .g-progression .g-gros{font-size:84px;-webkit-text-stroke-width:2px}
+  .g-etape{padding:20px}
+  .g-etape-titre{font-size:24px}
+  .g-etape .g-btn{width:100%}
+  .chap-tete{padding:16px}
+  .chap-corps{padding:0 12px 14px}
+}
 </style>
 
 <div id="app"></div>
@@ -3084,6 +3151,50 @@ function suivreChapitres(){
   secs.forEach(function(s){ observateurChap.observe(s); });
 }
 
+/* ===== Identité Geist, étape 5 (10.12.2026) : page de cours en lecture. Bandeau de la couleur de la matière
+   (fil d'Ariane, étiquette noire, nom du cours, description, carte de progression), puis « Prochaine étape »,
+   première ressource non faite dans l'ordre des chapitres. ===== */
+function filCours(c){
+  var cr = classeRetenue(), cl = (c.classe || "").trim(), lien;
+  if (cl && cr && cr.id === idClasse(cl)) lien = h("a",{href:"#accueil",text:"Ma classe"});
+  else if (cl && cl !== "Ressources communes") lien = h("a",{href:"#" + idClasse(cl),text:sansParenthese(cl)});
+  else lien = h("a",{href:"#tous-les-cours",text:"Tous les cours"});
+  return h("nav",{class:"g-fil","aria-label":"Fil d'Ariane"},[h("ol",null,[h("li",null,[lien]), h("li",null,[h("span",{"aria-current":"page",text:sansParenthese(c.titre)})])])]);
+}
+function bandeauCours(c){
+  var p = progression(c), pct = p.total ? Math.round(100 * p.faits / p.total) : 0, lab = etiquetteCours(c);
+  var carte = h("div",{class:"g-progression"},[
+    h("p",{class:"g-label",text:"Votre progression"}),
+    p.total ? h("p",{class:"g-progression-chiffre"},[h("span",{class:"g-gros menthe",text:String(pct)}), h("span",{class:"g-pct",text:"%"})]) : null,
+    p.total ? h("span",{class:"g-prog","aria-hidden":"true"},[h("span",{style:"width:" + pct + "%"})]) : null,
+    h("p",{class:"g-progression-texte",text:p.total ? (p.faits ? p.faits + (p.faits > 1 ? " ressources faites sur " : " ressource faite sur ") + p.total : "Rien de coché pour l'instant, " + pluriel(p.total, "ressource", "ressources") + " à faire") : "Contenu à venir"}),
+    p.total ? h("p",{class:"g-progression-note",text:"Coches gardées sur cet appareil."}) : null
+  ]);
+  return h("section",{class:"g-bandeau",style:styleMatiere(c)},[
+    h("div",{class:"g-bandeau-texte"},[
+      filCours(c),
+      lab ? h("p",{class:"g-etiq noire code",text:lab}) : null,
+      h("h1",{text:sansParenthese(c.titre)}),
+      c.description ? h("p",{class:"g-bandeau-desc",text:c.description}) : null
+    ]),
+    carte
+  ]);
+}
+function carteEtape(c, chs, suite){
+  var p = progression(c); if (!p.total) return null;
+  if (!suite) return h("section",{class:"g-etape fini","aria-labelledby":"etape-t"},[
+    h("div",{class:"g-etape-texte"},[h("p",{class:"g-etiq jaune",id:"etape-t",text:"Tout est fait"}),
+      h("p",{class:"g-etape-titre",text:p.total > 1 ? "Bravo, les " + p.total + " ressources sont faites." : "Bravo, la ressource est faite."}),
+      h("p",{class:"g-etape-ou",text:"Avant l'évaluation, reprenez une révision dans les chapitres ci-dessous."})])]);
+  var chS = null, iS = 0;
+  chs.forEach(function(ch, i){ if (!chS && ch.ressources.indexOf(suite) !== -1){ chS = ch; iS = i; } });
+  var ou = (chS ? (/^chapitre\s/i.test(chS.titre) ? "" : numChap(chS, iS, chs.length).long + " · ") + chS.titre + " · " : "") + (TYPES[suite.type] || "Document") + (suite.duree ? " · " + suite.duree : "");
+  return h("section",{class:"g-etape","aria-labelledby":"etape-t"},[
+    h("div",{class:"g-etape-texte"},[h("p",{class:"g-etiq jaune",id:"etape-t",text:"Prochaine étape"}),
+      h("p",{class:"g-etape-titre",text:suite.titre}), h("p",{class:"g-etape-ou",text:ou}), ligneAvancementReel(avancementReel(suite))]),
+    h("a",{class:"g-btn",href:lienSur(suite.url),"data-depuis":depuisCours(c),onclick:function(){ noterRecent(suite.url, {c:c, r:suite}); }},[p.faits ? "Continuer" : "Commencer", h("span",{"aria-hidden":"true",text:"→"})])
+  ]);
+}
 function pageCours(w, f, c){
   var chs = chapitresVisibles(c);
   var tete = h("section",{class:"tete"},[
@@ -3099,6 +3210,12 @@ function pageCours(w, f, c){
     var voisins = h("nav",{class:"cours-voisins","aria-label":"Autres cours de la classe " + clc.nom},[h("span",{class:"cours-voisins-titre",text:"Autres cours · " + clc.nom})]);
     clc.cours.forEach(function(x){ voisins.appendChild(h("a",{href:"#"+x.c.id,"aria-current":x.c === c ? "page" : null,text:x.c.titre})); });
   }
+  if (!etat.edition && !c.archive){
+    var suite = (premiereNonFaite(c) || {}).r || null;
+    w.appendChild(bandeauCours(c));
+    var et = carteEtape(c, chs, suite); if (et) w.appendChild(et);
+    if (voisins) w.appendChild(voisins);
+  } else {
   if (c.archive && !etat.edition){
     if (voisins) tete.appendChild(voisins);
     w.appendChild(tete);
@@ -3113,14 +3230,14 @@ function pageCours(w, f, c){
   if (!etat.edition){ var pp = carteProchainPas(c, chs, suite); if (pp) tete.appendChild(pp); }
   else if (suite) tete.appendChild(h("div",{class:"outils"},[h("a",{class:"btn primaire continuer",href:lienSur(suite.url),"data-depuis":depuisCours(c),onclick:function(){ noterRecent(suite.url, {c:c, r:suite}); }},[h("span",{text:libelleSuite(c) + suite.titre}), ic("externe")])]));
   if (prog) tete.appendChild(prog);
+  }
   if (etat.edition) tete.appendChild(h("div",{class:"outils"},[
     h("button",{class:"btn petit",onclick:function(){ editerCours(f,c); },text:"Modifier le cours"}),
     h("button",{class:"btn petit",onclick:function(){ editerChapitre(c,null); },text:"+ Chapitre"}),
     h("button",{class:"btn petit",onclick:function(){ dupliquerCours(f,c); },text:"Dupliquer pour la rentrée"}),
     h("button",{class:"btn petit",onclick:function(){ c.archive = !c.archive; if (!c.archive) delete c.archive; marquer(); toast(c.archive ? "Cours archivé. Les élèves ne le verront plus après la publication." : "Cours désarchivé."); },text:c.archive ? "Désarchiver" : "Archiver"})
   ]));
-  if (voisins) tete.appendChild(voisins);
-  w.appendChild(tete);
+  if (etat.edition || c.archive){ if (voisins) tete.appendChild(voisins); w.appendChild(tete); }
   var lecture = !etat.edition;
   if (lecture && chs.length > 1){
     var bande = h("nav",{class:"bande-chap","aria-label":"Chapitres du cours"});
