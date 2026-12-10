@@ -1,145 +1,135 @@
-# DESIGN.md, charte « Carnet vif »
+# DESIGN.md, charte « Geist »
 
-Validée par Le K le 08.12.2026. Ce fichier fait foi pour la charte graphique du site Espace cours (portail et barre commune des ressources). Détails et raisons dans `rapports/maquettes/direction-artistique.md`.
+Validée par Le K le 10.12.2026 (maquette `rapports/maquettes/identite-geist/`). Ce fichier fait foi pour la charte graphique de la version GitHub d'Espace cours (portail et couche commune des ressources). Elle remplace la charte « Carnet vif », gardée pour mémoire dans `rapports/maquettes/carnet-vif-DESIGN.md`. L'artefact claude.ai (`src/portail_artefact.html`) n'est pas concerné et garde l'apparence « Carnet vif ».
 
 ## Idée
 
-Un carnet de cours sur papier chaud, écrit à l'encre. Chaque filière a sa couleur. La menthe signale ce qui est fait, toujours cerclée d'encre. En sombre, le citron sert à agir.
+Un papier clair, de l'encre noire et quelques autocollants de couleur. Le violet électrique signale ce qui compte le plus sur l'écran, chaque matière a sa couleur de fond, et de petites étiquettes légèrement penchées servent de signature. Tout le reste est calme : beaucoup de blanc, une seule famille de caractères, des titres très grands.
 
-Thème par défaut (décision de Le K, 10.12.2026) : clair pour tout le monde, quel que soit le réglage de l'appareil. Le sombre s'obtient seulement par le bouton de thème, et ce choix est gardé (`espace-cours-theme-v1`). Sur les ressources, la couche commune enregistre « clair » au premier passage, pour que les pages qui lisent elles-mêmes `rev_theme` ou le réglage de l'appareil restent en clair. Deux pages gardent leur propre ambiance : le quiz CG1 à CG3 (toujours sombre) et Fiscalab (toujours clair).
+Thème par défaut (décision de Le K, 10.12.2026) : clair pour tout le monde, quel que soit le réglage de l'appareil. Le sombre s'obtient seulement par le bouton de thème, et ce choix est gardé (`espace-cours-theme-v1`). Sur les ressources, la couche commune enregistre « clair » au premier passage. Deux pages gardent leur propre ambiance, sauf la barre commune : le quiz CG1 à CG3 (toujours sombre) et Fiscalab (toujours clair).
 
 ## Couleurs
 
-Toutes les couleurs passent par des variables CSS déclarées dans `src/portail.html` (couche « Carnet vif, étape 1 »). Ne pas coder une couleur en dur ailleurs.
+Toutes les couleurs passent par des variables CSS déclarées dans `src/portail.html` (couche « Identité Geist »). Ne pas coder une couleur en dur ailleurs. La barre commune des ressources (`outils/construire.py`) reprend les mêmes valeurs.
 
 | Rôle | Variable | Clair | Sombre |
 |---|---|---|---|
-| Fond de page | `--fond` | #F7F4EE | #121116 |
-| Surface (cartes, listes) | `--surface` | #FFFFFF | #1C1B22 |
-| Surface 2 (puces, pistes) | `--surface-2` | #EFEBE3 | #26252E |
-| Texte | `--encre` | #16151C | #F4F2EC |
-| Texte secondaire | `--doux` | #5C5A66 | #A8A6B2 |
-| Filet | `--trait` | #E4DFD5 | #2E2D37 |
-| Contour des champs | `--trait-champ` | #8A8794 | #6E6C78 |
-| Action principale | `--action` / `--sur-action` | #16151C sur #F7F4EE | #C8F23C (citron) sur #121116 |
-| Fait, réussi | `--signal` + `--contour-signal` | #B4F5CB cerclé #16151C | #B4F5CB |
-| Texte « fait », « nouveau » | `--signal-texte` | #1F6B45 | #B4F5CB |
-| Focus clavier | `--focus` | #16151C | #C8F23C |
-
-Couleurs de filière (vive pour les repères et les étiquettes de classe, pâle pour le fond des cartes). Le texte posé sur une couleur vive est toujours l'encre #16151C.
-
-| Filière | Vive | Pâle clair | Pâle sombre |
-|---|---|---|---|
-| Préqualifiant | `--f-pre` #FF9466 | `--p-pre` #FFE7DB | #33261F |
-| AFP | `--f-afp` #A99BFF | `--p-afp` #EDEAFF | #2A2640 |
-| CFC | `--f-cfc` #3FD0B0 | `--p-cfc` #DDF7F0 | #1D332E |
-| Maturité | `--f-mat` #FFC94A | `--p-mat` #FFF2CC | #352E1A |
-| Ressources communes | `--f-res` #6CC4FF | `--p-res` #E1F2FF | #1D2C3A |
+| Fond général | `--fond` | #F5F2EC | #121016 |
+| Cartes, lignes de liste | `--surface` | #FFFFFF | #1C1A22 |
+| Fond secondaire (pied de page, pistes, jours vides) | `--surface-2` | #EAE5DC | #26232D |
+| Texte et traits | `--encre` | #111014 | #F3F0EA |
+| Texte secondaire | `--doux` | #5E5966 | #ADA8B8 |
+| Texte secondaire appuyé | `--doux-fort` | #3F3A47 | #CBC6D4 |
+| Filets | `--trait` | #DDD7CC | #34303C |
+| Contour des champs (au moins 3:1) | `--trait-champ` | #8A8495 | #7E7A8A |
+| Action (boutons, onglet actif) | `--action` / `--sur-action` | #111014 sur #FFFFFF | #F3F0EA sur #121016 |
+| Couleur dominante | `--accent` / `--sur-accent` | #6B4EFF, texte #FFFFFF | #6B4EFF, texte #FFFFFF |
+| Série, « Nouveau », « Prochaine étape » | `--jaune` | #FFD84D | #FFD84D |
+| Fait, réussi | `--signal` + `--contour-signal` | #2FD39A cerclé #111014 | #2FD39A cerclé #F3F0EA |
+| Texte « fait » | `--signal-texte` | #0F7A57 | #5FE3B2 |
+| Focus clavier | `--focus` | #111014 | #F3F0EA |
+| Noir et blanc fixes (posés sur une couleur) | `--noir` / `--blanc` | #111014 / #FFFFFF | identiques |
 
 Règles
-- La menthe signal (teinte 141°, très claire) ne se confond pas avec le vert CFC (167°, plus soutenu) parce qu'elle porte toujours un contour d'encre de 2 px et, sur les coches, un trait de validation.
-- Les liens dans le texte sont soulignés, puisqu'ils ont la couleur de l'encre.
-- Une seule couleur d'action par écran.
+- Le noir ne remplit jamais une grande surface. Il sert au texte, aux contours, aux étiquettes, aux boutons et à l'élément actif de la navigation.
+- Le violet est réservé à quelques éléments forts : l'étiquette « COURS » du logo et la carte « Révision du jour ». Texte blanc dessus (5,05:1). Le sous-titre de la carte est aussi en blanc : le lilas pâle de la maquette (#EDE8FF) n'atteint que 4,2:1.
+- Une seule couleur d'action par écran : le noir (le clair en thème sombre). Sur une carte violette ou de matière, le bouton reste noir avec texte blanc dans les deux thèmes.
+- Le jaune et le bleu ciel ne servent jamais de couleur de texte sur fond clair.
+- Contraste minimal 4,5:1 pour tout texte, 3:1 pour les contours de champs et les icônes utiles.
+- Les liens dans le texte sont soulignés.
+
+### Une couleur par matière
+
+Chaque cours porte un champ `matiere` dans `src/donnees/site.json`. La couleur est toujours un fond, avec du texte noir (#111014) dessus, jamais une couleur de texte. Elle ne change pas entre clair et sombre.
+
+| Matière (`matiere`) | Variable | Couleur | Cours |
+|---|---|---|---|
+| Économie (`economie`) | `--m-economie` | menthe #2FD39A | Économie (B4), Économie générale |
+| Marketing (`marketing`) | `--m-marketing` | rose #FF8FB1 | Marketing (C6), La réponse marketing (CG4) |
+| Comptabilité et finances (`finances`) | `--m-finances` | jaune #FFD84D | Comptabilité, Les flux financiers (CG5), Finances personnelles (A1), Fiscalab |
+| Bureautique et numérique (`numerique`) | `--m-numerique` | bleu ciel #7CCBFF | Excel (DCO E3), Protection des données et droit d'auteur (DCO E1-E2) |
+| Entreprise et organisation (`entreprise`) | `--m-entreprise` | lilas #C9BBFF | Les besoins et l'entreprise (CG1 et CG2), L'environnement proche (CG3), Identifier les interfaces (C2), Soutenir l'organisation d'évènements (D1), Gestion du développement professionnel (A1) |
+| Par défaut (champ absent ou inconnu) | `--m-autre` | sable #D9D2C5 | Révisions et évaluations (Préqualifiant), cours futurs sans matière |
+
+Contrastes du texte noir : menthe 9,8:1, rose 8,9:1, jaune 13,7:1, bleu ciel 10,7:1, lilas 10,9:1, sable 12,6:1.
+
+- La filière et l'année sont dites par une étiquette noire (« B4 · 3e CFC »), plus par la couleur.
+- Les types de ressources (Révision, Entraînement, Jeu…) ont une étiquette neutre : fond blanc (surface en sombre), bordure de l'encre, texte de l'encre. Elle ne se confond pas avec les couleurs de matière.
 
 ## Typographie
 
-Polices servies par le dépôt (`src/polices/`, copiées dans `docs/polices/` à la construction). Aucune requête vers Google.
+Une seule famille, **Geist** (Vercel, version 1.10.0, licence SIL Open Font License), servie par le dépôt : `src/polices/geist-variable.woff2` (fichier variable, graisses 100 à 900, jeu latin complet), licence `src/polices/OFL-geist.txt`. Aucune requête vers Google. Material Symbols Rounded reste pour le seul quiz CG1 à CG3.
 
-- Titres : Bricolage Grotesque, 800, interlettrage −0,02 em (`--f-titre`).
-- Texte : Atkinson Hyperlegible Next, 400 et 700, corps 17 px (`--f-texte`).
-- Code : police à chasse fixe du système (`--f-code`).
+| Usage | Graisse | Taille | Interligne | Interlettrage |
+|---|---|---|---|---|
+| Texte courant | 400 | 16 à 17 px | 1.5 | normal |
+| Titre principal de l'accueil | 700 | clamp(48px, 6.2vw, 88px) | 1.02 | -0.035em |
+| Nom du cours en tête de page | 700 | clamp(60px, 9vw, 120px) | 1.02 | -0.035em |
+| Titres de section | 700 | 40 à 48 px (36 px sur téléphone) | 1.02 | -0.035em |
+| Noms de cours dans les cartes | 700 | environ 42 px (32 à 42 selon la longueur) | 1.02 | -0.035em |
+| Petites étiquettes | 600 | 13 à 14 px, capitales | 1.2 | 0.06 à 0.08em |
+| Grands chiffres (série, progression) | 700 | 52 à 190 px | 0.8 | normal |
 
-Licences SIL Open Font License, fichiers `OFL-*.txt` à côté des polices. L'icône du quiz CG1 à CG3 utilise un extrait de Material Symbols Rounded (11 pictogrammes, licence Apache 2.0).
+- Les titres restent en minuscules : jamais de `text-transform: uppercase` sur un titre.
+- Seules les petites étiquettes sont en capitales.
+- Les grands chiffres de progression sont remplis de couleur (jaune pour la série, menthe pour les ressources faites) avec un contour noir de 2 à 3 px (`-webkit-text-stroke`), comme un autocollant.
+- Variables `--f-texte` et `--f-titre` (toutes deux Geist), `--f-code` pour la chasse fixe du système.
 
 ## Formes et mouvement
 
-- Rayons : 12 px pour les commandes (`--r-manip`), 20 px pour les cartes (`--r-bloc`), 28 px pour les grands blocs et fenêtres (`--r-feuille`), pilule pour les boutons et onglets.
+- Cartes arrondies de 22 px (`--r-carte`, entre 20 et 24 px), lignes de liste de 14 px (`--r-ligne`), étiquettes de 7 px (`--r-etiquette`), boutons et onglets en pilule.
+- Étiquettes : petits rectangles arrondis légèrement penchés (entre -3 et 3 degrés). Elles sont la signature du site et restent ponctuelles : une ou deux par carte, jamais dans une liste entière, jamais dans la zone d'exercice des ressources.
+- La flèche → accompagne les actions (« Commencer → », « Continuer → »).
+- Pas de dégradés, pas d'émojis, icônes en SVG au trait (1.8 à 2.5 px).
 - Cibles tactiles d'au moins 44 px.
 - Durées 120, 220 et 360 ms (`--d-rapide`, `--d-moyen`, `--d-lent`). Ressort (`--ressort`) réservé au petit rebond d'une coche qu'on vient de cocher.
 - `prefers-reduced-motion` coupe rebond, pressions et transitions.
 
 ## Logo
 
-Piste A, le carnet à signet. Carnet d'encre arrondi, signet menthe, deux lignes de texte couleur papier. En sombre, le carnet devient clair et les lignes sombres. Fonction `logoCarnet()` dans le portail, icône d'onglet en SVG dans l'en-tête, même dessin dans la barre des ressources.
+Le mot « espace » en Geist 700, couleur de l'encre, suivi du mot « COURS » en blanc dans une étiquette violette penchée de -3 degrés. Il est écrit en texte (accessible sous le nom « Espace cours, accueil »).
+
+L'icône de l'onglet et les icônes de l'application (192, 512, 512 masquable, 180 pour iPhone) reprennent l'étiquette violette penchée sur fond papier, avec un « e » blanc dessiné à partir du tracé de Geist (fonction `logo` d'`outils/application.py`, icône d'onglet en SVG dans `src/portail.html`).
 
 ## Composants
 
-- En-tête : papier translucide, logo, onglets de filière en pilules (l'onglet actif est plein, couleur d'action).
-- Téléphone (≤ 620 px) : barre d'onglets en bas, flottante (Accueil, Ma classe, Jouer ou Au bureau, Chercher). En haut, les filières tiennent sur une ligne qu'on fait glisser.
-- Accueil : « prochain pas » de la classe sur une grande carte menthe cerclée d'encre.
-- Cartes de cours : fond pâle de la filière, étiquette de classe en pilule vive.
-- Coche « fait » : rond cerclé, menthe et trait d'encre une fois fait.
+- **En-tête** clair, fine bordure basse (`--trait`) : logo, navigation (Ma classe, Tous les cours, Jouer), un seul champ de recherche (il ouvre la recherche rapide Ctrl K), bouton de thème, bouton de classe. La page active est une pilule de la couleur d'action à texte clair.
+- **Bouton de classe** : pilule menthe à texte noir qui affiche la classe choisie (« 3e CFC ») avec un chevron. Il ouvre la liste des classes ; choisir une classe l'enregistre et ramène à l'accueil. Sans classe : « Choisir ma classe ».
+- **Téléphone (≤ 620 px)** : en haut le logo, le bouton de thème et le bouton de classe ; en bas la barre de navigation flottante, blanche, bordée d'un filet, avec Ma classe, Cours, Jouer, Chercher. L'onglet actif est noir.
+- **Accueil sans classe** : titre et choix de la classe en six grands boutons (1re AFP, 2e AFP, 1re CFC, 2e CFC, 3e CFC, Préqualifiant).
+- **Accueil avec classe**, dans cet ordre : titre « On reprend là où vous en étiez ? » avec l'étiquette de la classe ; carte violette « Révision du jour » (prochaine ressource non faite de la classe, dans l'ordre des cours et des chapitres, bouton noir « Commencer → » ; tout fait : la révision la plus récente) ; carte blanche bordée de noir « Votre série » (grand chiffre jaune, sept jours de la semaine) ; « Vos cours » (une carte par cours, couleur de la matière, étiquette noire, barre de progression) ; « Derniers ajouts » de la classe et des ressources communes.
+- **Tous les cours** (`#tous-les-cours`) : une section par filière qui a des cours, cartes colorées selon la matière, sans l'étiquette de la filière. La Maturité professionnelle reste masquée tant qu'elle n'a aucun cours.
+- **Jouer** (`#jouer`) : mini-jeux de la classe, puis « Au bureau » de la classe, puis les autres classes.
+- **Coche « fait »** : vrai bouton de 44 px avec `aria-label` et `aria-pressed`. Vide : rond cerclé d'encre. Fait : rond menthe cerclé d'encre avec un trait de validation noir.
 
-## Page de cours (08.12.2026)
+## Page de cours
 
-- Carte « Votre prochain pas » sous le titre : anneau d'avancement (caché sous 480 px), titre de la prochaine ressource, « Chapitre N sur M · titre · type », bouton d'encre « Continuer » ou « Commencer ». Tout fait : carte blanche cerclée « Tout est fait ». Mention « Coches gardées sur cet appareil seulement ».
-- Chapitres : cartes blanches avec, dans l'en-tête, un rond d'état (vide, à moitié, menthe coché), « Chapitre N sur M », le titre et le compte (« 1 sur 3 » ou « Fait »). L'en-tête est un bouton qui replie ou rouvre le chapitre. Un chapitre fait est replié d'office quand le cours en a plus de deux ; celui qu'on vient de finir reste ouvert tant qu'on reste sur le cours. Le chapitre en cours est cerclé d'encre et porte « Vous en êtes ici ».
-- Ressource suivante : contour d'encre et étiquette « Prochain ». Chaque type a une icône en plus de son libellé (cours, exercice, ticket, quiz, révision, remédiation, document, lien, vidéo).
-- Révisions : sous le titre, une rangée de segments et une phrase lue dans l'enregistrement de la page, jamais écrite. Révisions à thèmes : « N thèmes réussis sur M » (menthe plein = thème réussi, menthe partiel = meilleur score). Révisions espacées (révisions compactes) : « N questions acquises sur M », un segment par thème, avec la règle de la page (une question est acquise après trois jours réussis, le thème « plus » ne compte pas). Les clés et formats sont relevés à la construction (`outils/couche_ressources.py`, fonctions `descripteur` et `descripteur_espacees`).
-- Sommaire (≥ 1180 px) : même rond d'état, titre et compte, chapitre visible cerclé. En dessous de 1180 px : bandeau collant de pilules « Ch. N » avec le rond d'état, sous l'en-tête (ou tout en haut sur téléphone), l'actif en couleur d'action.
+- Bandeau de la couleur de la matière, texte noir : fil d'Ariane (Ma classe / nom du cours), étiquette noire du code et de la classe, nom du cours en très grand (sans le code entre parenthèses), description, et à droite une carte blanche bordée de noir avec la progression (grand chiffre menthe à contour noir, « / N ressources faites », barre).
+- Carte « Prochaine étape », blanche bordée de noir, étiquette jaune penchée : la première ressource non faite du cours dans l'ordre des chapitres, avec le chapitre en sous-titre, bouton noir « Continuer → » (ou « Commencer → » si rien n'est fait). Tout fait : « Tout est fait ».
+- Rangée de pastilles des chapitres (pilules au trait noir, l'actif plein), collée sous l'en-tête pendant le défilement.
+- Chapitres en cartes blanches : surtitre « Chapitre N · partie N sur M » en vert lisible, titre, compte (« 1 sur 2 » sur pastille menthe, « Fait »), objectif, puis les ressources en lignes (fond papier, étiquette de type neutre, titre, date, coche de 44 px). Un chapitre fait est replié quand le cours en a plus de deux.
 - Mode édition et cours archivés : inchangés.
 
 ## Ressources
 
-Les pages de `src/ressources/` gardent leur propre design. `outils/construire.py` leur ajoute une couche commune, sans toucher leur logique ni leurs clés d'enregistrement :
-- la barre « ← Espace cours » aux couleurs du carnet, avec un bouton de thème quand la page sait passer en sombre et n'a pas déjà le sien ;
-- les polices du site à la place des polices sans empattement de la page ;
-- le thème choisi sur le portail (`espace-cours-theme-v1`), repris des anciens réglages `rev_theme` et `revisions-espacees:theme` s'il n'existe pas encore, puis tenu à jour dans les trois clés.
+Les pages de `src/ressources/` gardent leur contenu et leur logique. `outils/construire.py` et `outils/couche_ressources.py` leur ajoutent une couche commune, calme :
+- barre « ← Espace cours » claire (fond papier, filet bas), logo texte, fine bande de la couleur de la matière en haut ; elle ramène au cours d'origine (`?depuis=<cours>` ajouté par le portail, sinon le premier cours qui cite la page) ;
+- Geist à la place des polices sans empattement de la page, titres compris ;
+- fond papier, surfaces blanches, boutons noirs en pilule (clairs en sombre) ;
+- aucune étiquette penchée dans la zone d'exercice ;
+- le thème choisi sur le portail, comme avant (`espace-cours-theme-v1`, `rev_theme`, `revisions-espacees:theme`).
 
-Depuis le 08.12.2026, `outils/couche_ressources.py` ajoute aussi une couche de couleurs par famille de gabarit. La famille se reconnaît aux variables de la page ; chacune de ses variables reçoit le rôle correspondant du carnet, en clair et en sombre.
+Les couleurs de sens restent (juste en vert, faux en rouge, courbes d'offre et de demande, tuiles du quiz).
 
-| Famille | Pages | Reconnue à |
-|---|---|---|
-| Au bureau | 24 | `--bleu --bulle --ligne` |
-| Révisions compactes | 13 | `--he --pr --so` |
-| Révisions à thèmes, ateliers, fonctions Excel | 15 | `--heading --primary --soft` |
-| Mini-jeux | 3 | `--juste --faux --segment` |
+## Données de l'élève
 
-Rôles : fond papier, surfaces blanches, encre et texte doux, action d'encre (citron en sombre) avec son texte, juste en vert (`#1F6B45` sur `#DDF5E6`, 5,6:1), faux en rouge (`#B3261E` sur `#FCE8E6`, 5,6:1), en sombre `#B4F5CB` et `#F2A099`. Titres en Bricolage. Un texte blanc posé en dur sur une couleur d'action prend la couleur prévue sur l'action. Le bouton de suivi (Google Forms, ouvert seulement au clic) passe de blanc sur orange (3,4:1) à l'encre du carnet. Toutes les pages déclarent `lang="fr"`.
+Aucune clé existante ne change (classe, coches, récents, sauvegarde, thème, visites). Une seule clé nouvelle :
+- `espace-cours-serie-v1` : liste des jours (AAAA-MM-JJ, 60 au plus) où l'élève a ouvert ou coché au moins une ressource, sur l'appareil seulement. Écrite par le portail et par la barre commune des ressources. Comprise dans « Transférer ma progression » (les jours s'additionnent).
 
-Révisions à thèmes, en plus : en-tête réduit pendant une série, barre « Thèmes » collante, boutons en pilule de 48 px, actions collées en bas sur téléphone, bouton « Commencer » nommé avec son thème pour les lecteurs d'écran, bilan « N thèmes réussis sur M » au-dessus des tuiles (lecture seule).
+## Application installable et transfert
 
-Pendant une série (11 pages, étape 8) : sous la barre du thème, les étapes « Rappel, Exercices, Résultat » (l'étape faite est cochée menthe, l'étape en cours est pleine) et une piste par question. Piste juste : menthe cerclée d'encre. Piste fausse : hachures rouges, donc sombre. Question en cours : plus haute, pleine d'encre. Dessous, « N justes, M à revoir ». Les réponses se distinguent sans la couleur : juste a un trait plein d'encre et une pastille menthe cochée, faux a un trait rouge tireté et une pastille rouge foncé marquée d'une croix ; l'encadré de correction reprend la même pastille devant « Bonne réponse » ou « À revoir ». Le script lit seulement ce que la page affiche (« Question N sur M », encadré juste ou faux) : aucune ligne des pages n'est modifiée, rien n'est enregistré.
-
-Pages uniques (étape 8) : sept pages reçoivent aussi les couleurs du carnet, chacune avec sa table (`PAGES_UNIQUES`) : Biens, rareté et prix ; Offre, demande et prix ; Histoire économique ; Planifier un petit événement (bandeaux en papier foncé, jamais en aplat vif) ; Révisions espacées ; Révision données et sécurité (les variables jaunes et de surlignage, vides en clair, reçoivent une valeur) ; Fiscalab (clair seulement, la page n'a pas de thème sombre). Les couleurs qui portent un sens restent : courbes d'offre et de demande, stock et acheteurs. Laissé tel quel : le quiz CG1 à CG3, quiz de projection en sombre dont les quatre couleurs de réponse servent au jeu ; il garde `lang="fr"` et la police du site.
-
-Étape 9 (09.12.2026), couche commune de toutes les ressources (`CSS_COMMUN` et `SCRIPT_COMMUN` dans `outils/couche_ressources.py`) :
-- les questions « Associer » et leurs listes ne dépassent plus l'écran (`.stage-body`, `.rows`, `select` limités à la largeur) ;
-- texte courant d'au moins 16 px, paragraphes limités à environ 70 caractères (`max-width:70ch`) ;
-- bord des champs au trait de champ (`#8A8794` en clair, `#7E7C88` en sombre, au moins 3:1) ;
-- une zone d'annonce lit à voix haute la correction qui apparaît ; le focus revient sur la correction après un clic au clavier ; les niveaux de titres sont rétablis ; les boutons identiques sont nommés avec leur carte ;
-- réponse fausse dans les révisions à thèmes : « Faux. Réponse attendue : … » ;
-- quiz CG1 à CG3 : tuiles de réponse assombries pour que le texte blanc atteigne 4,5:1 (`#C2410C`, `#1F6FAE`, `#1E7A70`, le violet ne change pas), bouton « Question suivante » en encre, pas de chronomètre en mode « S'entraîner sans code » ;
-- graphique du cycle conjoncturel : quatre vrais boutons de phase sous le dessin (`.zb`, `aria-pressed`) ;
-- offre et demande : « juste » ou « faux » écrit en plus de la couleur.
-
-## Application installable (09.12.2026)
-
-Générée par `outils/construire.py` (module `outils/application.py`), coupée par `"application": false` dans `outils/config.json` (le site publie alors un service worker qui se désinscrit et vide ses copies).
-- Icône : le carnet d'encre au signet menthe sur fond papier `#F7F4EE` (192, 512, 512 masquable, 180 pour iPhone). Écran de démarrage fond papier.
-- Invitation sur l'accueil dès la deuxième visite, carte au trait d'encre : bouton « Installer » quand le navigateur le permet, trois gestes sur iPhone avec la note sur la progression séparée, « Non merci » enregistré dans `espace-cours-ecran-accueil-masque-v1`. Visites comptées dans `espace-cours-visites-v1` (une par session, sur l'appareil seulement).
-- Hors connexion : bandeau « Hors connexion » sous l'en-tête, pastille verte « Hors connexion » sur les ressources gardées, page « Pas encore sur cet appareil » pour une ressource jamais ouverte, avec la liste de celles qui sont disponibles.
-- Nouvelle version : carte flottante « Nouvelle version disponible » avec « Actualiser » et « Plus tard », seulement si la page affichée est plus ancienne que la version installée. Le réseau passe toujours d'abord.
-
-## Transférer ma progression (09.12.2026, étape 11)
-
-Page `#ma-progression`, ouverte par « Transférer ma progression » en bas de chaque page et par l'invitation iPhone. Trois cartes blanches au trait fin : « 1. Créer un code sur cet appareil », « 2. Coller un code sur cet appareil », « Revenir en arrière » (seulement après un import).
-- Code `EC1.<données>.<empreinte>` : version, contrôle d'intégrité, texte seul. Copier ou enregistrer dans un fichier `.txt`.
-- Liste blanche explicite des clés (`TRANSFERT` dans `src/portail.html`) : coches, récents, classe, thème, et la progression de chaque ressource. Jamais les clés de l'enseignant, ni la sauvegarde du mode édition, ni une clé étrangère. Une nouvelle ressource qui enregistre une progression ajoute sa clé à cette liste.
-- Import : aperçu (ajouté, complété, remplacé, inchangé), puis « Confirmer l'import ». Coches et récents s'additionnent, chaque question des révisions garde son meilleur résultat, chaque carte des révisions espacées la plus travaillée, classe et thème déjà choisis sont gardés. L'état d'avant est gardé dans `espace-cours-avant-import-v1` pour « Annuler le dernier import ».
-- Code abîmé : encadré au trait rouge « Import impossible. » avec la cause et quoi faire, champ marqué `aria-invalid`.
-
-Compteur de l'accueil : « N pages d'exercices en ligne, dont X mini-jeux et Y pour Au bureau ». Chaque page compte une fois (exemple guidé et exercice d'Au bureau compris), rien de caché n'est compté.
-
-## Artefact claude.ai (09.12.2026, étape 13)
-
-L'accueil de l'artefact « Espace cours commerce » (`src/portail_artefact.html`) prend l'apparence « Carnet vif », au plus près du site GitHub. Apparence seulement : navigation, liens (`liens_dans_artefact` à `"claude"`), clés d'enregistrement et mode édition ne changent pas.
-- Feuille : le bloc « Carnet vif, étape 1 » de `src/portail.html` est repris tel quel à la fin de la feuille de l'artefact (couleurs claires et sombres, onglets en pilules, boutons, cartes aux couleurs de la filière, coche menthe, accueil, page de cours). En plus, les chapitres de la page de cours deviennent des cartes blanches au trait fin, comme sur GitHub. La navigation au pouce (barre d'onglets en bas) et la page de cours avec « Votre prochain pas » restent propres au site GitHub.
-- Polices : l'artefact est un seul fichier, Bricolage Grotesque et Atkinson Hyperlegible Next y sont intégrées en base64 (environ 150 ko). Plus aucune requête vers Google Fonts, ni à l'ouverture ni dans la page republiée depuis le mode édition (`construireDocument`).
-- Logo : le carnet à signet (`logoCarnet()`) remplace l'initiale dans l'en-tête et l'onglet « Tous les cours ».
-- Une couleur par filière (`stylesFiliere`), comme sur GitHub. Barre du navigateur couleur papier.
-- Mode édition : bandeau « Modifications non publiées » et ses boutons gardent leurs couleurs d'avant (jaune brouillon), avec la forme des boutons du carnet.
+Inchangés dans leur fonctionnement (voir l'historique dans `rapports/maquettes/carnet-vif-DESIGN.md`). Fond de l'application et écran de démarrage #F5F2EC, nouvelles icônes.
 
 ## Ce qu'on s'interdit
 
-Traceurs, polices ou scripts chargés d'un autre site, couleurs vives en grand aplat derrière du texte long, animations qui récompensent artificiellement, tiret cadratin.
+Traceurs, polices ou scripts chargés d'un autre site, dégradés, émojis, couleurs vives en grand aplat derrière du texte long, texte jaune ou bleu ciel sur fond clair, titres en capitales, étiquettes penchées en série, animations qui récompensent artificiellement, tiret cadratin.

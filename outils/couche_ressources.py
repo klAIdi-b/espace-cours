@@ -13,13 +13,14 @@ Aucune logique de page n'est remplacée, aucune clé d'enregistrement n'est écr
 """
 import json, re
 
-# Palette du carnet (voir DESIGN.md)
-CLAIR = dict(fond="#F7F4EE", surface="#FFFFFF", surface2="#EFEBE3", encre="#16151C", doux="#5C5A66",
-             trait="#D9D3C7", action="#16151C", action_fonce="#34323E", sur_action="#F7F4EE",
-             ok="#1F6B45", ok_pale="#DDF5E6", ko="#B3261E", ko_pale="#FCE8E6", focus="#16151C")
-SOMBRE = dict(fond="#121116", surface="#1C1B22", surface2="#26252E", encre="#F4F2EC", doux="#A8A6B2",
-              trait="#3A3944", action="#C8F23C", action_fonce="#B2D92E", sur_action="#121116",
-              ok="#B4F5CB", ok_pale="#173A27", ko="#F2A099", ko_pale="#3A1F1D", focus="#C8F23C")
+# Identité Geist, étape 6 (10.12.2026) : palette de la charte (voir DESIGN.md). Fond clair, surfaces blanches,
+# boutons noirs (clairs en sombre), réussite en vert lisible. Remplace la palette « Carnet vif ».
+CLAIR = dict(fond="#F5F2EC", surface="#FFFFFF", surface2="#EAE5DC", encre="#111014", doux="#5E5966",
+             trait="#DDD7CC", action="#111014", action_fonce="#3F3A47", sur_action="#FFFFFF",
+             ok="#0F7A57", ok_pale="#DDF5E6", ko="#B3261E", ko_pale="#FCE8E6", focus="#111014")
+SOMBRE = dict(fond="#121016", surface="#1C1A22", surface2="#26232D", encre="#F3F0EA", doux="#ADA8B8",
+              trait="#34303C", action="#F3F0EA", action_fonce="#CBC6D4", sur_action="#121016",
+              ok="#5FE3B2", ok_pale="#173A27", ko="#F2A099", ko_pale="#3A1F1D", focus="#F3F0EA")
 
 # Familles : signature (variables présentes) et correspondance variable de la page -> rôle du carnet
 FAMILLES = {
@@ -86,6 +87,7 @@ PAGES_UNIQUES = {
         "--vert": "ok", "--vert-pale": "ok_pale", "--rouge": "ko", "--rouge-pale": "ko_pale"}),
 }
 SANS_SOMBRE = {"page:fiscalab"}
+SANS_GEIST = {"page:fiscalab"}  # Fiscalab garde sa propre ambiance (toujours claire), seule la barre commune change
 # Retouches propres à une page, là où un texte change de fond avec la nouvelle palette
 RETOUCHES = {
     "page:planifier-un-petit-evenement": ".qbadge{color:var(--ec-sur-action)!important}.band .school{color:var(--ec-titre)!important}",
@@ -117,7 +119,45 @@ def _bloc(table, theme):
     k = 1 if theme is SOMBRE else 0
     val = lambda r: r[k] if isinstance(r, tuple) else theme[r]
     return ";".join(f"{v}:{val(r)}" for v, r in table.items()) + \
-        f";--ec-sur-action:{theme['sur_action']};--ec-action:{theme['action']};--ec-focus:{theme['focus']};--ec-titre:{theme['encre']}"
+        f";--ec-sur-action:{theme['sur_action']};--ec-action:{theme['action']};--ec-focus:{theme['focus']};--ec-titre:{theme['encre']}" \
+        f";--ec-bande:{theme['fond']};--ec-trait:{theme['trait']}"
+
+
+# Identité Geist, étape 6 (10.12.2026) : un bandeau d'en-tête posé sur la couleur d'action (noir avec la nouvelle palette)
+# devient clair ; les boutons d'action deviennent des pilules.
+ROLES_SOMBRES = {"action", "action_fonce", "encre"}
+EN_TETE = re.compile(r"^\s*(header|\.site-head|\.head|\.header|\.topbar|\.bandeau|\.banner|\.entete|\.en-tete|#top|\.top)\s*$", re.I)
+BOUTON = re.compile(r"(^|[\s.,>#])(button|\.btn|\.bt|\.cta|\.go|\.primary|\.bouton)\b", re.I)
+
+
+def _regles(t):
+    for css in re.findall(r"<style[^>]*>(.*?)</style>", t, re.S | re.I):
+        css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+        for sel, corps in re.findall(r"([^{}@]+)\{([^{}]*)\}", css):
+            decl = dict((q.strip().lower(), v.strip()) for q, v in re.findall(r"([\w-]+)\s*:\s*([^;]+)", corps))
+            yield sel.strip(), decl
+
+
+def _identite_geist(t, table):
+    sombres = {v for v, r in table.items() if isinstance(r, str) and r in ROLES_SOMBRES}
+    fortes = {v for v, r in table.items() if isinstance(r, str) and r in ROLES_FORTS}
+    tetes, boutons = [], []
+    for sel, decl in _regles(t):
+        fond = decl.get("background") or decl.get("background-color") or ""
+        for s in sel.split(","):
+            s = s.strip()
+            if EN_TETE.match(s) and any(f"var({v})" in fond for v in sombres) and s not in tetes:
+                tetes.append(s)
+            elif BOUTON.search(s) and any(f"var({v})" in fond for v in fortes) and ":" not in s and s not in boutons:
+                boutons.append(s)
+    css = ""
+    if tetes:
+        css += (",".join(tetes) + "{background:var(--ec-bande)!important;color:var(--ec-titre)!important;border-bottom:1px solid var(--ec-trait)}\n"
+                + ",".join(s + " :is(h1,h2,h3,p,span,small,div,a)" for s in tetes) + "{color:inherit!important;opacity:1!important}\n"
+                + ",".join(s + " button" for s in tetes) + "{color:var(--ec-titre)!important;background:transparent!important;border-color:var(--ec-trait-champ,#8A8495)!important;border-radius:999px!important}\n")
+    if boutons:
+        css += ",".join(boutons) + "{border-radius:999px!important}\n"
+    return css
 
 
 def _blanc_sur_action(t, table):
@@ -142,15 +182,15 @@ body:has(#app .stage) .site-head h1{font-size:1.25rem}
 #app .topbar{position:sticky;top:0;z-index:5;background:var(--bg);padding-top:8px;padding-bottom:8px;border-bottom:1px solid var(--line)}
 #app .linkbtn{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);text-decoration:none;display:inline-flex;align-items:center}
 #app .progress{height:10px;border-radius:99px}
-#app .progress>div{background:#B4F5CB;box-shadow:inset 0 0 0 1.5px #16151C;border-radius:99px}
+#app .progress>div{background:#2FD39A;box-shadow:inset 0 0 0 1.5px #111014;border-radius:99px}
 #app .btn{border-radius:999px;min-height:48px}
 @media (max-width:620px){#app .stage .actions{position:sticky;bottom:0;z-index:4;background:var(--surface);padding:10px 0;margin-bottom:-10px}}
 .ec-bilan{display:grid;gap:8px;margin:0 0 16px;padding:14px 16px;border-radius:18px;background:var(--surface);border:1.5px solid var(--line)}
 .ec-bilan b{font-size:1.1rem;color:var(--ink)}
 .ec-bilan .ec-segs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
 .ec-bilan .ec-segs i{height:10px;border-radius:99px;background:var(--soft);box-shadow:inset 0 0 0 1px var(--muted)}
-.ec-bilan .ec-segs i.ok{background:#B4F5CB;box-shadow:inset 0 0 0 1.5px #16151C}
-.ec-bilan .ec-segs i.part{background:linear-gradient(90deg,#B4F5CB var(--p),var(--soft) 0);box-shadow:inset 0 0 0 1.5px #16151C}
+.ec-bilan .ec-segs i.ok{background:#2FD39A;box-shadow:inset 0 0 0 1.5px #111014}
+.ec-bilan .ec-segs i.part{background:linear-gradient(90deg,#2FD39A var(--p),var(--soft) 0);box-shadow:inset 0 0 0 1.5px #111014}
 .ec-bilan small{color:var(--muted)}
 """
 
@@ -201,7 +241,7 @@ SCRIPT_THEMES = """<script id="ec-reperes">
 # Étape 8 (08.12.2026) : pendant une série, liste des étapes et pistes juste / faux, comme maquette-exercice.html.
 # Rien n'est lu ni écrit dans l'enregistrement : le script regarde seulement ce que la page affiche
 # (« Question N sur M », encadré .feedback.ok ou .ko). Aucune ligne des pages n'est modifiée.
-_OK_SVG = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%23B4F5CB' stroke='%2316151C' stroke-width='2'/%3E%3Cpath d='m7 12.5 3.2 3.2L17 9' fill='none' stroke='%2316151C' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+_OK_SVG = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%232FD39A' stroke='%23111014' stroke-width='2'/%3E%3Cpath d='m7 12.5 3.2 3.2L17 9' fill='none' stroke='%23111014' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
 _KO_SVG = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12' fill='%23B3261E'/%3E%3Cpath d='m8 8 8 8M16 8l-8 8' fill='none' stroke='%23FFFFFF' stroke-width='2.8' stroke-linecap='round'/%3E%3C/svg%3E"
 CSS_SERIE = """
 /* Série : juste et faux se distinguent par l'icône, le trait (plein ou tireté) et la luminosité, pas seulement la couleur */
@@ -223,10 +263,10 @@ CSS_SERIE = """
 .ec-etapes .n{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:12px;box-shadow:inset 0 0 0 1.5px currentColor}
 .ec-etapes li[aria-current="step"]{background:var(--primary);color:var(--primary-ink)}
 .ec-etapes li.passe{color:var(--ink)}
-.ec-etapes li.passe .n{background:#B4F5CB;color:#16151C;box-shadow:inset 0 0 0 1.5px #16151C}
+.ec-etapes li.passe .n{background:#2FD39A;color:#111014;box-shadow:inset 0 0 0 1.5px #111014}
 .ec-pistes{display:flex;gap:4px;align-items:center}
 .ec-pistes i{flex:1;height:10px;border-radius:99px;background:var(--soft);box-shadow:inset 0 0 0 1px var(--muted)}
-.ec-pistes i.ok{background:#B4F5CB;box-shadow:inset 0 0 0 1.5px #16151C}
+.ec-pistes i.ok{background:#2FD39A;box-shadow:inset 0 0 0 1.5px #111014}
 .ec-pistes i.ko{background:repeating-linear-gradient(135deg,var(--ko) 0 3px,transparent 3px 6px);box-shadow:inset 0 0 0 1.5px var(--ko)}
 .ec-pistes i.ici{height:14px}
 .ec-pistes i.ici:not(.ok):not(.ko){background:var(--ink);box-shadow:none}
@@ -353,8 +393,8 @@ def appliquer(t):
         sur += "@media (max-width:360px){#bar{gap:6px!important}#bar button{padding-inline:9px!important}}\n"
     if not fam:
         if "suivi-ec" in t:  # bouton de suivi : blanc sur orange (3,4:1) remplacé par l'encre du carnet (16:1)
-            sur += ('.suivi-ec a{background:#16151C!important;color:#F7F4EE!important;border-radius:999px!important;'
-                    'box-shadow:0 0 0 2px #F7F4EE;font-family:"Atkinson Hyperlegible Next",Arial,sans-serif!important}\n')
+            sur += ('.suivi-ec a{background:#111014!important;color:#FFFFFF!important;border-radius:999px!important;'
+                    'box-shadow:0 0 0 2px #F5F2EC;font-family:"Geist",Arial,sans-serif!important}\n')
         if sur:
             k = t.lower().find("</head>")
             t = t[:k] + '<style id="ec-carnet">\n/* ===== Carnet vif, étape 6 (08.12.2026) : page unique, corrections sûres ===== */\n' + sur + "</style>\n" + t[k:]
@@ -365,13 +405,15 @@ def appliquer(t):
            "html:root{" + _bloc(table, CLAIR) + "}\n"
            "@media (prefers-color-scheme:dark){html:root:not([data-theme=\"light\"]){" + _bloc(table, sombre) + "}}\n"
            "html:root[data-theme=\"dark\"]{" + _bloc(table, sombre) + "}\n" + sur +
-           "body h1,body h2{font-family:\"Bricolage Grotesque\",\"Atkinson Hyperlegible Next\",system-ui,sans-serif;letter-spacing:-.015em}\n"
+           "body h1,body h2{font-family:\"Geist\",system-ui,sans-serif;letter-spacing:-.02em}\n"
            ":focus-visible{outline-color:var(--ec-focus)}\n"
-           ".suivi-ec a{background:var(--ec-action)!important;color:var(--ec-sur-action)!important;border-radius:999px!important;font-family:\"Atkinson Hyperlegible Next\",Arial,sans-serif!important}\n")
+           ".suivi-ec a{background:var(--ec-action)!important;color:var(--ec-sur-action)!important;border-radius:999px!important;font-family:\"Geist\",Arial,sans-serif!important}\n")
     css += RETOUCHES.get(fam, "") + "\n"
     sels = _blanc_sur_action(t, table)
     if sels:
         css += ",".join(sels) + "{color:var(--ec-sur-action)!important}\n"
+    if fam not in SANS_GEIST:
+        css += _identite_geist(t, table)
     if fam == "revisions-a-themes" and 'class: "topbar"' in t:
         css += CSS_THEMES
     serie = fam == "revisions-a-themes" and re.search(r'"Question " \+', t) and 'id="app"' in t

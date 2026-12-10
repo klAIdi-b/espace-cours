@@ -12,26 +12,57 @@ Règles
   et se désinstalle. Ne jamais supprimer docs/sw.js à la main.
 - Aucun envoi, aucune statistique. Le service worker ne lit ni n'écrit localStorage.
 """
-import hashlib, json
+import hashlib, json, re
 from pathlib import Path
 
-PAPIER, ENCRE, MENTHE = (247, 244, 238), (22, 21, 28), (180, 245, 203)
+PAPIER, VIOLET, BLANC = (245, 242, 236), (107, 78, 255), (255, 255, 255)
+# Identité Geist, étape 6 (10.12.2026) : icône de l'application, l'étiquette violette penchée et le « e » blanc du logo
+# (lettre « e » de Geist, graisse 800, en unités de police ; dessinée ici sans police installée)
+LETTRE_E = ("M314 -12Q230 -12 167 23Q104 58 69 121Q34 184 34 269Q34 354 69 417Q104 479 166 515Q229 550 313 550"
+            "Q397 550 458 514Q520 479 553 413Q586 347 586 256V224H212Q215 168 243 140Q272 113 317 113Q351 113 374 126"
+            "Q397 140 407 171L579 161Q557 77 486 33Q415 -12 314 -12ZM212 322H412Q410 375 383 402Q356 428 313 428"
+            "Q272 428 244 400Q217 372 212 322Z")
+
+
+def _contours(chemin):
+    """Contours du chemin (commandes M, L, H, V, Q, Z), courbes découpées en petits segments."""
+    l, cour, x, y = [], [], 0.0, 0.0
+    for cmd, args in re.findall(r"([MLHVQZ])([^MLHVQZ]*)", chemin):
+        v = [float(a) for a in re.findall(r"-?[\d.]+", args)]
+        if cmd == "M": cour = [(v[0], v[1])]; x, y = v
+        elif cmd == "L": x, y = v; cour.append((x, y))
+        elif cmd == "H": x = v[0]; cour.append((x, y))
+        elif cmd == "V": y = v[0]; cour.append((x, y))
+        elif cmd == "Q":
+            for k in range(0, len(v), 4):
+                cx, cy, ex, ey = v[k:k + 4]
+                for n in range(1, 13):
+                    s = n / 12
+                    cour.append(((1 - s) ** 2 * x + 2 * (1 - s) * s * cx + s * s * ex, (1 - s) ** 2 * y + 2 * (1 - s) * s * cy + s * s * ey))
+                x, y = ex, ey
+        elif cmd == "Z": l.append(cour); cour = []
+    return l
 
 
 def _carnet(taille, part, fond=PAPIER):
-    """Le carnet à signet du logo (viewBox 48), centré, occupant la part donnée du carré."""
+    """L'étiquette violette penchée du logo (viewBox 48), centrée, occupant la part donnée du carré."""
     from PIL import Image, ImageDraw
     k = 4  # dessin agrandi puis réduit, pour des bords lisses
     S = taille * k
-    im = Image.new("RGB", (S, S), fond)
-    d = ImageDraw.Draw(im)
-    u = S * part / 40.0          # le carnet fait 32 x 40 unités
-    ox, oy = (S - 32 * u) / 2 - 8 * u, (S - 40 * u) / 2 - 4 * u
+    calque = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(calque)
+    u = S * part / 38.0          # l'étiquette fait 38 x 38 unités
+    ox, oy = S / 2 - 24 * u, S / 2 - 24 * u
     P = lambda x, y: (ox + x * u, oy + y * u)
-    d.rounded_rectangle([P(8, 4), P(40, 44)], radius=9 * u, fill=ENCRE)
-    d.polygon([P(26, 4), P(35, 4), P(35, 23), P(30.5, 19), P(26, 23)], fill=MENTHE)
-    d.rounded_rectangle([P(14, 28), P(32, 32)], radius=2 * u, fill=PAPIER)
-    d.rounded_rectangle([P(14, 35), P(25, 39)], radius=2 * u, fill=PAPIER)
+    d.rounded_rectangle([P(5, 5), P(43, 43)], radius=9 * u, fill=VIOLET)
+    # translate(24 24.5) scale(.05 -.05) translate(-310 -269)
+    E = lambda gx, gy: P(24 + .05 * (gx - 310), 24.5 - .05 * (gy - 269))
+    ext, oeil = _contours(LETTRE_E)
+    d.polygon([E(*q) for q in ext], fill=BLANC)
+    d.polygon([E(*q) for q in oeil], fill=VIOLET)
+    calque = calque.rotate(3, resample=Image.BICUBIC, center=(S / 2, S / 2))
+    im = Image.new("RGB", (S, S), fond)
+    im.paste(calque, (0, 0), calque)
     return im.resize((taille, taille), Image.LANCZOS)
 
 
@@ -47,7 +78,7 @@ MANIFESTE = {
     "id": "./", "name": "Espace cours", "short_name": "Espace cours", "lang": "fr", "dir": "ltr",
     "description": "Cours, exercices et révisions, sur votre appareil.",
     "start_url": "./", "scope": "./", "display": "standalone", "orientation": "any",
-    "background_color": "#F7F4EE", "theme_color": "#F7F4EE",
+    "background_color": "#F5F2EC", "theme_color": "#F5F2EC",
     "icons": [
         {"src": "icones/icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
         {"src": "icones/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
@@ -76,13 +107,12 @@ HORS_CONNEXION = r"""<!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Pas encore sur cet appareil · Espace cours</title><meta name="robots" content="noindex">
 <style>
-@font-face{font-family:"Atkinson Hyperlegible Next";src:url("polices/atkinson-hyperlegible-next-latin.woff2") format("woff2");font-weight:200 800;font-display:swap}
-@font-face{font-family:"Bricolage Grotesque";src:url("polices/bricolage-grotesque-latin.woff2") format("woff2");font-weight:200 800;font-display:swap}
-:root{--fond:#F7F4EE;--surface:#FFFFFF;--surface-2:#EFEBE3;--encre:#16151C;--doux:#5C5A66;--trait:#D9D3C7;--ok:#1F6B45;--ok-pale:#DDF5E6;--action:#16151C;--sur-action:#F7F4EE;--focus:#16151C;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--fond:#121116;--surface:#1C1B22;--surface-2:#26252E;--encre:#F4F2EC;--doux:#A8A6B2;--trait:#3A3944;--ok:#B4F5CB;--ok-pale:#173A27;--action:#C8F23C;--sur-action:#121116;--focus:#C8F23C;color-scheme:dark}}
-:root[data-theme="dark"]{--fond:#121116;--surface:#1C1B22;--surface-2:#26252E;--encre:#F4F2EC;--doux:#A8A6B2;--trait:#3A3944;--ok:#B4F5CB;--ok-pale:#173A27;--action:#C8F23C;--sur-action:#121116;--focus:#C8F23C;color-scheme:dark}
-*{box-sizing:border-box}body{margin:0;background:var(--fond);color:var(--encre);font:17px/1.55 "Atkinson Hyperlegible Next",system-ui,sans-serif}
-main{max-width:600px;margin:0 auto;padding:24px 16px 48px}h1,h2{font-family:"Bricolage Grotesque","Atkinson Hyperlegible Next",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.15}
+@font-face{font-family:"Geist";src:url("polices/geist-variable.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{--fond:#F5F2EC;--surface:#FFFFFF;--surface-2:#EAE5DC;--encre:#111014;--doux:#5E5966;--trait:#DDD7CC;--ok:#0F7A57;--ok-pale:#DDF5E6;--action:#111014;--sur-action:#FFFFFF;--focus:#111014;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--fond:#121016;--surface:#1C1A22;--surface-2:#26232D;--encre:#F3F0EA;--doux:#ADA8B8;--trait:#34303C;--ok:#5FE3B2;--ok-pale:#173A27;--action:#F3F0EA;--sur-action:#121016;--focus:#F3F0EA;color-scheme:dark}}
+:root[data-theme="dark"]{--fond:#121016;--surface:#1C1A22;--surface-2:#26232D;--encre:#F3F0EA;--doux:#ADA8B8;--trait:#34303C;--ok:#5FE3B2;--ok-pale:#173A27;--action:#F3F0EA;--sur-action:#121016;--focus:#F3F0EA;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--fond);color:var(--encre);font:17px/1.55 "Geist",system-ui,sans-serif}
+main{max-width:600px;margin:0 auto;padding:24px 16px 48px}h1,h2{font-family:"Geist",system-ui,sans-serif;font-weight:700;letter-spacing:-.03em;line-height:1.1}
 h1{font-size:28px;margin:12px 0 8px}h2{font-size:20px;margin:28px 0 10px}p{max-width:70ch;margin:0 0 12px}
 .ico{width:72px;height:72px;border-radius:20px;background:var(--surface-2);display:grid;place-items:center}
 .ico svg{width:36px;height:36px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}

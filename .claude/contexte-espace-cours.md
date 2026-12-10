@@ -31,11 +31,11 @@ Dans le portail, trois blocs
 - `<script id="app-code">` contient la logique (rendu en JavaScript sans bibliothèque, fonction `h()` pour créer les éléments).
 
 Champs à connaître
-- cours `classe`, `archive`, `jeux` (alimente le bloc Mini-jeux), `bureau` (alimente « Au bureau »), `onglet` (onglet propre dans l'en-tête)
+- cours `classe`, `matiere` (economie, marketing, finances, numerique, entreprise, sinon couleur par défaut ; donne la couleur du cours, voir DESIGN.md), `archive`, `jeux` (alimente le bloc Mini-jeux), `bureau` (alimente « Au bureau »), `onglet` (onglet propre dans l'en-tête)
 - chapitre `visible`, `objectif`, `code` (code du plan d'études)
 - ressource `type` parmi cours, entrainement, ticket, quiz, revision, remediation, document, lien, video, puis `url`, `date` (JJ.MM.AAAA), `note`, `duree`, `exemple`
 
-Routage par ancre `#accueil`, `#<id de filière>`, `#<id de cours>`, `#jeux-<filière>`, `#bureau-<filière>`, `#au-bureau`, plus les pages de classe.
+Routage par ancre `#accueil`, `#tous-les-cours`, `#jouer` (mini-jeux et Au bureau de la classe), `#<id de filière>`, `#<id de cours>`, `#jeux-<filière>`, `#bureau-<filière>`, `#au-bureau`, plus les pages de classe. Une ressource ouverte depuis un cours porte `?depuis=<id du cours>`, pour que la barre « Espace cours » ramène à ce cours.
 
 Mode édition réservé à l'enseignant, piloté par une machine d'états (`lecture`, `edition`, `modifiee`, `publication`) exposée sur `<html data-session="…">`. Un élève est toujours en `lecture`. Ce mode n'existe que dans l'artefact claude.ai. Sur GitHub, le contenu se modifie dans `src/donnees/site.json`.
 
@@ -44,10 +44,12 @@ Données de l'élève, gardées sur son appareil seulement (localStorage)
 - `espace-cours-recents-v1` ressources ouvertes récemment
 - `espace-cours-classe-v1` classe retenue (dernière page de classe ouverte)
 - `espace-cours-theme-v1` thème clair ou sombre
+- `espace-cours-serie-v1` jours (AAAA-MM-JJ) où l'élève a ouvert ou coché une ressource, pour « Votre série » (60 jours au plus, compris dans le transfert de progression)
 
 ## 3. Ce qui existe déjà (ne pas refaire, partir de là)
 
 - Charte école v1.1 et v1.2 (bleu école pour agir, orange pour signaler, arrondis de 4 px pour ce qui se manipule et de 8 px pour les blocs, police Source Sans 3, thème sombre complet). Cette charte n'est plus une obligation pour le site GitHub, dont `createur-web` choisit librement l'identité visuelle, couleurs comprises. Elle reste celle de l'artefact.
+- Identité Geist (10.12.2026) : charte décrite dans DESIGN.md (police Geist, couleurs par matière, accueil centré sur la classe avec Révision du jour, Votre série, Vos cours et Derniers ajouts, page de cours à bandeau et « Prochaine étape », ressources au même habillage clair). L'ancienne charte « Carnet vif » est archivée dans rapports/maquettes/carnet-vif-DESIGN.md.
 - Vision, phase 1 (coches v2, cibles de 44 px au doigt, en-tête en deux lignes d'onglets sur téléphone, loupe dans les onglets)
 - Vision, phase 2 (« mon prochain pas », bouton de la classe retenue sur l'accueil, durée des ressources)
 - Vision, phase 4 (avancement repliable par chapitre, codes du plan d'études, carte de couverture en mode édition)

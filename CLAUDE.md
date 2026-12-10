@@ -46,7 +46,7 @@ Deux versions sortent du même contenu
 Une ressource créée d'abord comme artefact claude.ai se récupère avec l'outil `read_file` des artefacts (`paths: ["index.html"]`), puis s'ajoute de la même façon avec `--artefact <lien claude.ai>`.
 
 ### Ajouter un cours ou une filière
-`python outils/ajouter_cours.py --filiere <id> --titre "<titre>" --classe "<classe>" --description "<une phrase>"`. Pour une filière nouvelle, ajouter `--nouvelle-filiere "<nom>"` (et `--detail`). Le cours est créé sans chapitre. Ajouter ensuite ses ressources avec `ajouter_ressource.py` et `--nouveau-chapitre`. Les titres, descriptions et objectifs sont ceux de Le K.
+`python outils/ajouter_cours.py --filiere <id> --titre "<titre>" --classe "<classe>" --description "<une phrase>"`. Pour une filière nouvelle, ajouter `--nouvelle-filiere "<nom>"` (et `--detail`). La couleur du cours vient de sa matière, `--matiere economie|marketing|finances|numerique|entreprise` (voir DESIGN.md) ; sans elle, couleur par défaut. Le cours est créé sans chapitre. Ajouter ensuite ses ressources avec `ajouter_ressource.py` et `--nouveau-chapitre`. Les titres, descriptions et objectifs sont ceux de Le K.
 
 ### Modifier une ressource ou le portail
 Modifier `src/ressources/<nom>.html`, `src/donnees/site.json` ou `src/portail.html`, puis construire. Pour un texte de cours ou un réglage, `site.json` suffit.

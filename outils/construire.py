@@ -35,7 +35,6 @@ document.addEventListener("click", function(e){
   a.removeAttribute("target"); a.removeAttribute("rel");
 }, true);
 </script>
-<style id="github-style">a[href^="ressources/"] svg.ic{display:none}</style>
 """
 
 # ===== Carnet vif, étape 5 (08.12.2026) : couche commune des ressources =====
@@ -62,9 +61,12 @@ COUCHE_TETE = r"""<script id="ec-theme">
   });
 }catch(e){}})();
 </script>
+<!-- Identité Geist, étape 6 (10.12.2026) : Geist partout. Les anciens noms (Atkinson, Bricolage) encore écrits dans
+     certaines pages désignent désormais le même fichier Geist, sans toucher la page. -->
 <style id="ec-polices">
-@font-face{font-family:"Atkinson Hyperlegible Next";src:url("../polices/atkinson-hyperlegible-next-latin.woff2") format("woff2");font-weight:200 800;font-display:swap}
-@font-face{font-family:"Bricolage Grotesque";src:url("../polices/bricolage-grotesque-latin.woff2") format("woff2");font-weight:200 800;font-stretch:75% 100%;font-display:swap}
+@font-face{font-family:"Geist";src:url("../polices/geist-variable.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible Next";src:url("../polices/geist-variable.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Bricolage Grotesque";src:url("../polices/geist-variable.woff2") format("woff2");font-weight:100 900;font-display:swap}
 body :is(button,input,select,textarea){font-family:inherit}
 </style>
 """
@@ -72,21 +74,31 @@ body :is(button,input,select,textarea){font-family:inherit}
 ICONES_QUIZ = """<style id="ec-icones">@font-face{font-family:"Material Symbols Rounded";font-style:normal;font-weight:500;font-display:block;src:url("../polices/material-symbols-rounded-quiz.woff2") format("woff2")}</style>
 """
 
-LOGO = ('<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="8" y="4" width="32" height="40" rx="9" fill="var(--ec-encre)"/>'
-        '<path d="M26 4h9v19l-4.5-4-4.5 4z" fill="#B4F5CB"/><rect x="14" y="28" width="18" height="4" rx="2" fill="var(--ec-fond)"/>'
-        '<rect x="14" y="35" width="11" height="4" rx="2" fill="var(--ec-fond)"/></svg>')
+# Identité Geist, étape 6 (10.12.2026) : icône d'onglet des ressources (sans elle, le navigateur cherche favicon.ico, absent)
+ICONE_ONGLET = """<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cg transform='rotate(-3 24 24)'%3E%3Crect x='5' y='5' width='38' height='38' rx='9' fill='%236B4EFF'/%3E%3Cpath fill='%23fff' transform='translate(24 24.5) scale(.05 -.05) translate(-310 -269)' d='M314 -12Q230 -12 167 23Q104 58 69 121Q34 184 34 269Q34 354 69 417Q104 479 166 515Q229 550 313 550Q397 550 458 514Q520 479 553 413Q586 347 586 256V224H212Q215 168 243 140Q272 113 317 113Q351 113 374 126Q397 140 407 171L579 161Q557 77 486 33Q415 -12 314 -12ZM212 322H412Q410 375 383 402Q356 428 313 428Q272 428 244 400Q217 372 212 322Z'/%3E%3C/g%3E%3C/svg%3E">
+"""
+# Identité Geist, étape 6 (10.12.2026) : fine bande de la couleur de la matière en haut de la barre (DESIGN.md)
+COULEURS_MATIERES = {"economie": "#2FD39A", "marketing": "#FF8FB1", "finances": "#FFD84D", "numerique": "#7CCBFF",
+                     "entreprise": "#C9BBFF", "autre": "#D9D2C5"}
 
-BARRE_RETOUR = r"""<nav id="ec-retour" aria-label="Espace cours"><a href="../__CIBLE__"><span class="ec-fleche" aria-hidden="true">&larr;</span>__LOGO__<span>Espace cours</span></a>__BOUTON_THEME__</nav>
+# Identité Geist, étape 2 (10.12.2026) : logo en texte, « espace » à l'encre et « COURS » sur étiquette violette penchée
+LOGO = '<span class="ec-logo" aria-hidden="true"><span class="ec-espace">espace</span><span class="ec-cours">COURS</span></span>'
+
+
+# Identité Geist, étape 2 (10.12.2026) : barre claire, Geist, couleurs de la charte (DESIGN.md)
+BARRE_RETOUR = r"""<nav id="ec-retour" aria-label="Espace cours" style="--ec-m:__MATIERE__"><a href="../__CIBLE__"><span class="ec-fleche" aria-hidden="true">&larr;</span>__LOGO__<span class="ec-lib">Espace cours</span></a>__BOUTON_THEME__</nav>
 <style>
-#ec-retour{all:initial;--ec-fond:#F7F4EE;--ec-encre:#16151C;--ec-trait:#E4DFD5;--ec-focus:#16151C;display:flex;align-items:center;justify-content:space-between;gap:12px;box-sizing:border-box;background:var(--ec-fond);color:var(--ec-encre);border-bottom:1px solid var(--ec-trait);padding:4px 12px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px));font:700 15px/1.3 "Atkinson Hyperlegible Next","Segoe UI",Roboto,system-ui,sans-serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #ec-retour{--ec-fond:#121116;--ec-encre:#F4F2EC;--ec-trait:#2E2D37;--ec-focus:#C8F23C}}
-:root[data-theme="dark"] #ec-retour{--ec-fond:#121116;--ec-encre:#F4F2EC;--ec-trait:#2E2D37;--ec-focus:#C8F23C}
-#ec-retour a,#ec-retour button{all:initial;box-sizing:border-box;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 6px;border-radius:999px;color:var(--ec-encre);font:inherit;cursor:pointer}
+#ec-retour{all:initial;box-shadow:inset 0 4px 0 var(--ec-m,#D9D2C5);padding-top:10px!important;--ec-fond:#F5F2EC;--ec-encre:#111014;--ec-trait:#DDD7CC;--ec-focus:#111014;--ec-violet:#6B4EFF;display:flex;align-items:center;justify-content:space-between;gap:12px;box-sizing:border-box;background:var(--ec-fond);color:var(--ec-encre);border-bottom:1px solid var(--ec-trait);padding:6px 12px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px));font:700 15px/1.3 "Geist","Segoe UI",Roboto,system-ui,sans-serif}
+:root[data-theme="dark"] #ec-retour{--ec-fond:#121016;--ec-encre:#F3F0EA;--ec-trait:#34303C;--ec-focus:#F3F0EA}
+#ec-retour a,#ec-retour button{all:initial;box-sizing:border-box;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 8px;border-radius:999px;color:var(--ec-encre);font:inherit;cursor:pointer}
 #ec-retour svg{width:24px;height:24px;flex:none;display:block}
-#ec-retour .ec-fleche{font-size:18px;line-height:1}
-#ec-retour button{width:40px;justify-content:center;padding:0;box-shadow:inset 0 0 0 1.5px var(--ec-trait)}
+#ec-retour .ec-fleche{font-size:20px;line-height:1}
+#ec-retour .ec-logo{display:inline-flex;align-items:center;gap:5px;font:700 16px/1 "Geist","Segoe UI",system-ui,sans-serif}
+#ec-retour .ec-cours{display:inline-block;font-size:20px;letter-spacing:.03em;background:var(--ec-violet);color:#FFFFFF;padding:1px 7px 3px;border-radius:5px;transform:rotate(-3deg)}
+#ec-retour .ec-lib{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#ec-retour button{width:44px;justify-content:center;padding:0;box-shadow:inset 0 0 0 1.5px var(--ec-trait)}
 #ec-retour button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-@media (hover:hover){#ec-retour a:hover span:last-child{text-decoration:underline;text-underline-offset:3px}}
+@media (hover:hover){#ec-retour a:hover .ec-espace{text-decoration:underline;text-underline-offset:3px}}
 #ec-retour a:focus-visible,#ec-retour button:focus-visible{outline:3px solid var(--ec-focus);outline-offset:2px}
 @media (pointer:coarse){#ec-retour a,#ec-retour button{min-height:44px}#ec-retour button{width:44px}}
 @media print{#ec-retour{display:none}}
@@ -129,6 +141,12 @@ if (!window.claude) window.claude = { use: function(nom){
     if (v !== "dark" && v !== "light") v = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
     d.setAttribute("data-theme", v === "dark" ? "light" : "dark");
   });
+  /* Identité Geist, étape 4 (10.12.2026) : ouvrir une ressource compte pour la série de jours (sur l'appareil seulement) */
+  try {
+    var dj = new Date(), jour = dj.getFullYear() + "-" + ("0" + (dj.getMonth() + 1)).slice(-2) + "-" + ("0" + dj.getDate()).slice(-2);
+    var jours = JSON.parse(localStorage.getItem("espace-cours-serie-v1") || "[]"); if (!Array.isArray(jours)) jours = [];
+    if (jours.indexOf(jour) < 0){ jours.push(jour); jours.sort(); localStorage.setItem("espace-cours-serie-v1", JSON.stringify(jours.slice(-60))); }
+  } catch(x){}
   /* Étape 9 (09.12.2026) : ouverte depuis un cours (?depuis=cfc-b4), la flèche ramène à ce cours */
   try { var dp = new URLSearchParams(location.search).get("depuis"); if (dp && /^[a-z0-9-]+$/.test(dp)) a.setAttribute("href", "../#" + dp); } catch(x){}
   a.addEventListener("click", function(e){
@@ -150,11 +168,11 @@ GOOGLE = re.compile(r"<link[^>]+fonts\.(?:googleapis|gstatic)\.com[^>]*>\n?", re
 def couche_commune(t):
     """Carnet vif (08.12.2026) : polices du site, thème partagé. Seuls les styles changent, jamais la logique."""
     t = GOOGLE.sub("", t)  # plus de requête vers Google : les polices viennent de ../polices/
-    def styles(m):  # dans les blocs <style> seulement : la police sans empattement de la page devient Atkinson
-        s = POLICE_SANS.sub(lambda x: x.group(1) + '"Atkinson Hyperlegible Next",', m.group(0))
-        return POLICE_COURTE.sub(lambda x: x.group(1) + '"Atkinson Hyperlegible Next",', s)
+    def styles(m):  # dans les blocs <style> seulement : la police sans empattement de la page devient Geist (étape 6, 10.12.2026)
+        s = POLICE_SANS.sub(lambda x: x.group(1) + '"Geist",', m.group(0))
+        return POLICE_COURTE.sub(lambda x: x.group(1) + '"Geist",', s)
     t = re.sub(r"<style[^>]*>.*?</style>", styles, t, flags=re.S | re.I)
-    tete = COUCHE_TETE + (ICONES_QUIZ if "Material Symbols" in t else "")
+    tete = COUCHE_TETE + (ICONES_QUIZ if "Material Symbols" in t else "") + ("" if re.search(r"rel=[\"']?(?:shortcut )?icon", t, re.I) else ICONE_ONGLET)
     m = re.search(r"<head[^>]*>", t, re.I)
     return t[:m.end()] + "\n" + tete + t[m.end():] if m else tete + t
 
@@ -165,6 +183,19 @@ def erreur(msg):
 
 def json_dans_html(data):
     return json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+
+
+def matieres_par_page(data):
+    """Identité Geist, étape 6 (10.12.2026) : matière du premier cours qui cite chaque page locale."""
+    m = {}
+    for f in data["filieres"]:
+        for c in f["cours"]:
+            for ch in c["chapitres"]:
+                for r in ch["ressources"]:
+                    for cle in ("url", "exemple"):
+                        mm = LOCAL.match(r.get(cle) or "")
+                        if mm: m.setdefault(mm.group(1), c.get("matiere") if c.get("matiere") in COULEURS_MATIERES else "autre")
+    return m
 
 
 def ressources_par_cours(data):
@@ -269,6 +300,7 @@ def version_github(gabarit, data, noms):
     # Carnet vif (08.12.2026) : polices servies depuis le site, plus aucune requête vers Google
     if (SRC / "polices").is_dir(): shutil.copytree(SRC / "polices", DOCS / "polices")
     cours = ressources_par_cours(data)
+    matieres = matieres_par_page(data)
     for nom in sorted(noms):
         t = (SRC / "ressources" / f"{nom}.html").read_text(encoding="utf8").replace("__BASE__", BASE)
         # Bouton thème dans la barre seulement si la page sait passer en sombre et n'a pas déjà son propre bouton
@@ -276,6 +308,7 @@ def version_github(gabarit, data, noms):
         t = couche_commune(t)
         t, _, _ = couche_ressources.appliquer(t)
         barre = (BARRE_RETOUR.replace("__CIBLE__", "#" + cours[nom] if nom in cours else "").replace("__LOGO__", LOGO)
+                 .replace("__MATIERE__", COULEURS_MATIERES[matieres.get(nom, "autre")])
                  .replace("__BOUTON_THEME__", bouton) + SCRIPT_BARRE + (application.SCRIPT_RESSOURCE if appli else ""))
         m = re.search(r"<body[^>]*>", t, re.I)
         t = t[:m.end()] + "\n" + barre + t[m.end():] if m else barre + t

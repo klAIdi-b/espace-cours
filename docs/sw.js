@@ -1,10 +1,10 @@
 /* Espace cours, service worker (Carnet vif, étape 10, 09.12.2026). Fichier produit par outils/construire.py.
    Réseau d'abord : avec du réseau, toujours la version en ligne. Sans réseau, la dernière copie gardée.
    Rien n'est envoyé nulle part. localStorage n'est ni lu ni modifié. */
-const VERSION = "v-8f064eca65c9";
+const VERSION = "v-940666b17c6e";
 const COQUE = "ec-coque-" + VERSION, RESS = "ec-ressources";
 const BASE = new URL("./", self.location).pathname;
-const A_GARDER = ["./", "hors-connexion.html", "manifest.webmanifest", "icones/apple-touch-icon.png", "icones/icone-192.png", "icones/icone-512.png", "icones/icone-maskable-512.png", "polices/atkinson-hyperlegible-next-latin.woff2", "polices/bricolage-grotesque-latin.woff2", "polices/material-symbols-rounded-quiz.woff2"];
+const A_GARDER = ["./", "hors-connexion.html", "manifest.webmanifest", "icones/apple-touch-icon.png", "icones/icone-192.png", "icones/icone-512.png", "icones/icone-maskable-512.png", "polices/geist-variable.woff2", "polices/material-symbols-rounded-quiz.woff2"];
 const DELAI = 4000;
 
 self.addEventListener("install", e => {
