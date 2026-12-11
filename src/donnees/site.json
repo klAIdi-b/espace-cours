@@ -101,6 +101,13 @@
          "url": "ressources/biens-rarete-et-prix.html",
          "date": "01.10.2026",
          "artefact": "https://claude.ai/artifact/2QCRi8aRHGvttA4uhmdGzW"
+        },
+        {
+         "id": "rcfb8c101",
+         "titre": "Flashcards, Biens, rareté et prix",
+         "type": "revision",
+         "url": "ressources/flashcards-prequalifiant-cg1-cg2.html#c1",
+         "date": "11.12.2026"
         }
        ]
       },
@@ -127,6 +134,13 @@
          "url": "ressources/ticket-de-sortie-besoins-et-entreprise.html",
          "date": "27.09.2026",
          "artefact": "https://claude.ai/artifact/JHvU1XXiJXBa8XUkxgSMC6"
+        },
+        {
+         "id": "r5270b022",
+         "titre": "Flashcards, Besoins et entreprise",
+         "type": "revision",
+         "url": "ressources/flashcards-prequalifiant-cg1-cg2.html#c2",
+         "date": "11.12.2026"
         }
        ]
       },
@@ -169,6 +183,13 @@
          "url": "ressources/ticket-de-sortie-environnement-proche.html",
          "date": "28.09.2026",
          "artefact": "https://claude.ai/artifact/VpAgmHd8dhajxWibXKDGtM"
+        },
+        {
+         "id": "r7f198432",
+         "titre": "Flashcards, Environnement proche",
+         "type": "revision",
+         "url": "ressources/flashcards-prequalifiant-cg3.html#c1",
+         "date": "11.12.2026"
         }
        ]
       },
@@ -203,6 +224,13 @@
          "url": "ressources/atelier-marketing-cg4.html",
          "date": "04.11.2026",
          "artefact": "https://claude.ai/artifact/6GJcgTUwEYTHhRD1nSh1dq"
+        },
+        {
+         "id": "r1b68240d",
+         "titre": "Flashcards, La réponse marketing",
+         "type": "revision",
+         "url": "ressources/flashcards-prequalifiant-cg4.html#c1",
+         "date": "11.12.2026"
         }
        ]
       },
@@ -252,6 +280,13 @@
          "url": "ressources/atelier-flux-cg5.html",
          "date": "13.11.2026",
          "artefact": "https://claude.ai/artifact/NFQM1XWuaRkrM7WXME6g4f"
+        },
+        {
+         "id": "r0f9ba9c5",
+         "titre": "Flashcards, Flux financiers de base",
+         "type": "revision",
+         "url": "ressources/flashcards-prequalifiant-cg5.html#c1",
+         "date": "11.12.2026"
         }
        ]
       },
@@ -960,6 +995,13 @@
          "url": "ressources/revisions-espacees.html",
          "date": "21.11.2026",
          "artefact": "https://claude.ai/artifact/XCU3PRqR66D4Sg1UXApviv"
+        },
+        {
+         "id": "r4cfda2c4",
+         "titre": "Flashcards, Contexte économique",
+         "type": "revision",
+         "url": "ressources/flashcards-cfc-b4.html#c1",
+         "date": "11.12.2026"
         }
        ]
       },
@@ -986,6 +1028,13 @@
          "url": "ressources/revisions-espacees.html",
          "date": "21.11.2026",
          "artefact": "https://claude.ai/artifact/XCU3PRqR66D4Sg1UXApviv"
+        },
+        {
+         "id": "rab195517",
+         "titre": "Flashcards, Mécanismes du marché",
+         "type": "revision",
+         "url": "ressources/flashcards-cfc-b4.html#c2",
+         "date": "11.12.2026"
         }
        ]
       },
@@ -1012,6 +1061,13 @@
          "url": "ressources/revisions-espacees.html",
          "date": "22.11.2026",
          "artefact": "https://claude.ai/artifact/XCU3PRqR66D4Sg1UXApviv"
+        },
+        {
+         "id": "re16c9209",
+         "titre": "Flashcards, Marché du travail et politique sociale",
+         "type": "revision",
+         "url": "ressources/flashcards-cfc-b4.html#c3",
+         "date": "11.12.2026"
         }
        ]
       },
@@ -1038,6 +1094,13 @@
          "url": "ressources/revisions-espacees.html",
          "date": "22.11.2026",
          "artefact": "https://claude.ai/artifact/XCU3PRqR66D4Sg1UXApviv"
+        },
+        {
+         "id": "r8d6a30f6",
+         "titre": "Flashcards, Croissance économique",
+         "type": "revision",
+         "url": "ressources/flashcards-cfc-b4.html#c4",
+         "date": "11.12.2026"
         }
        ]
       },
@@ -1064,6 +1127,13 @@
          "url": "ressources/revisions-espacees.html",
          "date": "22.11.2026",
          "artefact": "https://claude.ai/artifact/XCU3PRqR66D4Sg1UXApviv"
+        },
+        {
+         "id": "r42fda799",
+         "titre": "Flashcards, Conjoncture",
+         "type": "revision",
+         "url": "ressources/flashcards-cfc-b4.html#c5",
+         "date": "11.12.2026"
         }
        ]
       },
@@ -1090,6 +1160,13 @@
          "url": "ressources/revisions-espacees.html",
          "date": "22.11.2026",
          "artefact": "https://claude.ai/artifact/XCU3PRqR66D4Sg1UXApviv"
+        },
+        {
+         "id": "rbeca82d4",
+         "titre": "Flashcards, Politiques économiques",
+         "type": "revision",
+         "url": "ressources/flashcards-cfc-b4.html#c6",
+         "date": "11.12.2026"
         }
        ]
       },
@@ -1133,6 +1210,13 @@
          "url": "ressources/revisions-communiquer-dans-l-entreprise.html",
          "date": "18.11.2026",
          "artefact": "https://claude.ai/artifact/EVgoWxhw8dbZTBgi7gYFBg"
+        },
+        {
+         "id": "r63f979ec",
+         "titre": "Flashcards, Communiquer dans l'entreprise",
+         "type": "revision",
+         "url": "ressources/flashcards-cfc-c6.html#c1",
+         "date": "11.12.2026"
         }
        ]
       },
@@ -1151,6 +1235,13 @@
          "url": "ressources/revisions-agence-marketing.html",
          "date": "18.11.2026",
          "artefact": "https://claude.ai/artifact/T5kfD2rsrmFFyXeAc4j7Qq"
+        },
+        {
+         "id": "rc98a9deb",
+         "titre": "Flashcards, Bases du marketing",
+         "type": "revision",
+         "url": "ressources/flashcards-cfc-c6.html#c2",
+         "date": "11.12.2026"
         }
        ]
       },
@@ -1168,6 +1259,13 @@
          "url": "ressources/revisions-defi-creatif.html",
          "date": "18.11.2026",
          "artefact": "https://claude.ai/artifact/AejYfTC4wk8p7YsokXc5ta"
+        },
+        {
+         "id": "r6bed479c",
+         "titre": "Flashcards, Créativité en marketing digital",
+         "type": "revision",
+         "url": "ressources/flashcards-cfc-c6.html#c3",
+         "date": "11.12.2026"
         }
        ]
       },
@@ -1185,6 +1283,13 @@
          "url": "ressources/revisions-memory-du-concepteur.html",
          "date": "18.11.2026",
          "artefact": "https://claude.ai/artifact/XzxDEX2vo5Zfsjv2wBfjBk"
+        },
+        {
+         "id": "ra82ff3df",
+         "titre": "Flashcards, Concevoir un produit",
+         "type": "revision",
+         "url": "ressources/flashcards-cfc-c6.html#c4",
+         "date": "11.12.2026"
         }
        ]
       },
@@ -1203,6 +1308,13 @@
          "url": "ressources/revisions-moderateur-de-feed.html",
          "date": "18.11.2026",
          "artefact": "https://claude.ai/artifact/NBgVjNVqEJx4FP1Kz3Zndc"
+        },
+        {
+         "id": "rd533c41d",
+         "titre": "Flashcards, Campagne numérique",
+         "type": "revision",
+         "url": "ressources/flashcards-cfc-c6.html#c5",
+         "date": "11.12.2026"
         }
        ]
       },
@@ -1221,6 +1333,13 @@
          "url": "ressources/revisions-analyste-de-tableau-de-bord.html",
          "date": "18.11.2026",
          "artefact": "https://claude.ai/artifact/5ezjjrx6Dj26QPegjkYLN3"
+        },
+        {
+         "id": "r69107d2d",
+         "titre": "Flashcards, Mesurer et optimiser",
+         "type": "revision",
+         "url": "ressources/flashcards-cfc-c6.html#c6",
+         "date": "11.12.2026"
         }
        ]
       }
@@ -1422,6 +1541,13 @@
          "url": "ressources/revisions-espacees.html",
          "date": "21.11.2026",
          "artefact": "https://claude.ai/artifact/XCU3PRqR66D4Sg1UXApviv"
+        },
+        {
+         "id": "r0fbb500a",
+         "titre": "Flashcards, Le bilan",
+         "type": "revision",
+         "url": "ressources/flashcards-cfc-comptabilite.html#c1",
+         "date": "11.12.2026"
         }
        ]
       },
@@ -1850,6 +1976,10 @@
   {
    "quand": "2026-12-11T15:53:17.000Z",
    "resume": "8 ressources ajoutées (Flashcards, un paquet par chapitre)"
+  },
+  {
+   "quand": "2026-12-11T16:32:15.000Z",
+   "resume": "18 ressources ajoutées (Flashcards préqualifiant, 1re CFC et 3e CFC)"
   }
  ]
 }

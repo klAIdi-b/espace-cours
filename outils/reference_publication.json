@@ -18,8 +18,15 @@
   "flashcards-afp-c2",
   "flashcards-afp-d1",
   "flashcards-afp2-a",
+  "flashcards-cfc-b4",
+  "flashcards-cfc-c6",
+  "flashcards-cfc-comptabilite",
   "flashcards-cfc-dco-e12",
   "flashcards-cfc-dco-e3",
+  "flashcards-prequalifiant-cg1-cg2",
+  "flashcards-prequalifiant-cg3",
+  "flashcards-prequalifiant-cg4",
+  "flashcards-prequalifiant-cg5",
   "fonctions-excel-e3",
   "histoire-economique",
   "information-confidentielle-exercice",
@@ -130,8 +137,15 @@
    "flashcards-afp-c2:v1",
    "flashcards-afp-d1:v1",
    "flashcards-afp2-a:v1",
+   "flashcards-cfc-b4:v1",
+   "flashcards-cfc-c6:v1",
+   "flashcards-cfc-comptabilite:v1",
    "flashcards-cfc-dco-e12:v1",
    "flashcards-cfc-dco-e3:v1",
+   "flashcards-prequalifiant-cg1-cg2:v1",
+   "flashcards-prequalifiant-cg3:v1",
+   "flashcards-prequalifiant-cg4:v1",
+   "flashcards-prequalifiant-cg5:v1",
    "mini-jeux-cfc-3e:v1",
    "minijeux-afp:v1",
    "minijeux-cfc:v1",
@@ -519,6 +533,41 @@
    "espace-cours-serie-v1",
    "espace-cours-theme-v1",
    "flashcards-cfc-dco-e3:v1"
+  ],
+  "ressources/flashcards-cfc-b4.html": [
+   "espace-cours-serie-v1",
+   "espace-cours-theme-v1",
+   "flashcards-cfc-b4:v1"
+  ],
+  "ressources/flashcards-cfc-c6.html": [
+   "espace-cours-serie-v1",
+   "espace-cours-theme-v1",
+   "flashcards-cfc-c6:v1"
+  ],
+  "ressources/flashcards-cfc-comptabilite.html": [
+   "espace-cours-serie-v1",
+   "espace-cours-theme-v1",
+   "flashcards-cfc-comptabilite:v1"
+  ],
+  "ressources/flashcards-prequalifiant-cg1-cg2.html": [
+   "espace-cours-serie-v1",
+   "espace-cours-theme-v1",
+   "flashcards-prequalifiant-cg1-cg2:v1"
+  ],
+  "ressources/flashcards-prequalifiant-cg3.html": [
+   "espace-cours-serie-v1",
+   "espace-cours-theme-v1",
+   "flashcards-prequalifiant-cg3:v1"
+  ],
+  "ressources/flashcards-prequalifiant-cg4.html": [
+   "espace-cours-serie-v1",
+   "espace-cours-theme-v1",
+   "flashcards-prequalifiant-cg4:v1"
+  ],
+  "ressources/flashcards-prequalifiant-cg5.html": [
+   "espace-cours-serie-v1",
+   "espace-cours-theme-v1",
+   "flashcards-prequalifiant-cg5:v1"
   ]
  },
  "cles_enseignant": [

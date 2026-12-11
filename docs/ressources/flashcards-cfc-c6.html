@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<script id="ec-theme">
+(function(){try{
+  var L = localStorage, d = document.documentElement, K = "espace-cours-theme-v1", ANCIENNES = ["rev_theme", "revisions-espacees:theme"], t = null;
+  try { t = JSON.parse(L.getItem(K)); } catch(e){}
+  if (t !== "dark" && t !== "light"){
+    for (var i = 0; i < ANCIENNES.length && t === null; i++){ var a = L.getItem(ANCIENNES[i]); if (a === "dark" || a === "light") t = a; }
+    if (t) L.setItem(K, JSON.stringify(t));
+  }
+  function garder(v){ try { L.setItem(K, JSON.stringify(v)); ANCIENNES.forEach(function(c){ L.setItem(c, v); }); } catch(e){} }
+  if (t === "dark" || t === "light"){ d.setAttribute("data-theme", t); garder(t); }
+  /* 10.12.2026 : sans choix de l'élève, thème clair par défaut (et non le réglage de l'appareil). Enregistré pour que
+     les pages qui lisent elles-mêmes rev_theme ou le réglage de l'appareil restent aussi en clair. */
+  else { t = "light"; d.setAttribute("data-theme", t); garder(t); }
+  /* Après le chargement seulement : un changement de thème vient alors de l'élève (bouton de la page ou de la barre) */
+  addEventListener("load", function(){
+    new MutationObserver(function(){ var v = d.getAttribute("data-theme"); if (v === "dark" || v === "light") garder(v); })
+      .observe(d, { attributes: true, attributeFilter: ["data-theme"] });
+  });
+}catch(e){}})();
+</script>
+<!-- Identité Geist, étape 6 (10.12.2026) : Geist partout. Les anciens noms (Atkinson, Bricolage) encore écrits dans
+     certaines pages désignent désormais le même fichier Geist, sans toucher la page. -->
+<style id="ec-polices">
+@font-face{font-family:"Geist";src:url("../polices/geist-variable.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible Next";src:url("../polices/geist-variable.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Bricolage Grotesque";src:url("../polices/geist-variable.woff2") format("woff2");font-weight:100 900;font-display:swap}
+body :is(button,input,select,textarea){font-family:inherit}
+</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cg transform='rotate(-3 24 24)'%3E%3Crect x='5' y='5' width='38' height='38' rx='9' fill='%236B4EFF'/%3E%3Cpath fill='%23fff' transform='translate(24 24.5) scale(.05 -.05) translate(-310 -269)' d='M314 -12Q230 -12 167 23Q104 58 69 121Q34 184 34 269Q34 354 69 417Q104 479 166 515Q229 550 313 550Q397 550 458 514Q520 479 553 413Q586 347 586 256V224H212Q215 168 243 140Q272 113 317 113Q351 113 374 126Q397 140 407 171L579 161Q557 77 486 33Q415 -12 314 -12ZM212 322H412Q410 375 383 402Q356 428 313 428Q272 428 244 400Q217 372 212 322Z'/%3E%3C/g%3E%3C/svg%3E">
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Flashcards, Marketing (C6)</title>
+<style>
+/* Flashcards Espace cours (11.12.2026). Moteur commun, une page par cours, un paquet par chapitre (#c1, #c2).
+   Variables de la famille « mini-jeux » (--juste, --faux, --segment) : la couche commune des ressources les reconnaît et les habille. */
+:root{
+  --bleu:#111014; --orange:#111014; --action:#111014; --sur-action:#FFFFFF; --clair:#EAE5DC;
+  --fond:#F5F2EC; --surface:#FFFFFF; --texte:#111014; --doux:#5E5966; --bord:#DDD7CC;
+  --juste:#0F7A57; --juste-fond:#DDF5E6; --faux:#B3261E; --faux-fond:#FCE8E6;
+  --segment:#EAE5DC; --titre:#111014;
+  --police:"Geist","Geist",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bleu:#F3F0EA; --orange:#F3F0EA; --action:#F3F0EA; --sur-action:#121016; --clair:#26232D;
+  --fond:#121016; --surface:#1C1A22; --texte:#F3F0EA; --doux:#ADA8B8; --bord:#34303C;
+  --juste:#5FE3B2; --juste-fond:#173A27; --faux:#F2A099; --faux-fond:#3A1F1D;
+  --segment:#26232D; --titre:#F3F0EA; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fond);color:var(--texte);font-family:var(--police);font-size:17px;line-height:1.5;overflow-wrap:break-word}
+.fc{max-width:760px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
+.fc-tete{margin:4px 0 18px}
+.fc-sur{margin:0 0 4px;font-size:14px;font-weight:600;color:var(--doux)}
+.fc h1{margin:0;font-size:clamp(30px,7vw,44px);line-height:1.05;letter-spacing:-.03em;color:var(--titre)}
+.fc h2{margin:0 0 6px;font-size:clamp(24px,5.5vw,32px);line-height:1.1;letter-spacing:-.02em;color:var(--titre)}
+.fc p{margin:0 0 10px}
+.fc-doux{color:var(--doux)}
+.fc-liste{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.fc-paquet{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:16px 18px;background:var(--surface);border:1.5px solid var(--bord);border-radius:22px}
+.fc-paquet h3{margin:0;font-size:20px;line-height:1.2;color:var(--titre)}
+.fc-paquet p{margin:2px 0 0;color:var(--doux);font-size:16px}
+.fc-bloc{background:var(--surface);border:1.5px solid var(--bord);border-radius:22px;padding:18px}
+.fc-chiffre{font-size:52px;font-weight:700;line-height:1;letter-spacing:-.02em;margin:0 0 4px}
+.fc-actions{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0}
+button,.fc-lien{font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;min-width:44px;padding:10px 20px;border-radius:999px;border:2px solid var(--action);background:var(--action);color:var(--sur-action);font-weight:700;font-size:17px;line-height:1.2;text-align:center}
+.btn.sec{background:transparent;color:var(--texte);border-color:var(--texte)}
+.btn.discret{background:transparent;color:var(--texte);border-color:var(--bord)}
+.btn[disabled]{opacity:.45;cursor:default}
+.btn:focus-visible,.fc-carte:focus-visible,.fc-retour:focus-visible{outline:3px solid var(--texte);outline-offset:3px}
+@media (hover:hover){.btn:not([disabled]):hover{filter:brightness(1.15)}.btn.sec:hover,.btn.discret:hover{background:var(--segment);filter:none}}
+.fc-retour{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;margin:0 0 8px;background:none;border:0;color:var(--texte);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.fc-boites{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:12px 0 4px;padding:0;list-style:none}
+.fc-boites li{display:grid;gap:2px;justify-items:center;padding:8px 4px;border-radius:14px;background:var(--segment);font-size:14px;color:var(--doux);text-align:center}
+.fc-boites b{font-size:20px;color:var(--texte)}
+/* Séance */
+.fc-haut{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px}
+.fc-pos{margin:0;font-weight:600;color:var(--doux)}
+.fc-piste{height:8px;border-radius:99px;background:var(--segment);overflow:hidden;margin:0 0 14px}
+.fc-piste i{display:block;height:100%;background:var(--texte);border-radius:99px;transition:width 220ms ease}
+.fc-scene{perspective:1400px}
+.fc-carte{position:relative;display:grid;min-height:min(52vh,360px);border-radius:22px;transform-style:preserve-3d;transition:transform 360ms ease}
+.fc-carte.retournee{transform:rotateY(180deg)}
+.fc-face{grid-area:1/1;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:22px 20px;border-radius:22px;background:var(--surface);border:2px solid var(--texte);backface-visibility:hidden;-webkit-backface-visibility:hidden;min-width:0}
+.fc-verso{transform:rotateY(180deg)}
+.fc-etiq{margin:0;font-size:13px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--doux)}
+.fc-q{margin:0;font-size:clamp(21px,5vw,26px);line-height:1.3;font-weight:650;color:var(--titre)}
+.fc-r{margin:0;font-size:clamp(20px,4.6vw,24px);line-height:1.35;font-weight:650;color:var(--titre)}
+.fc-p{margin:0;padding-top:10px;border-top:1.5px solid var(--bord);color:var(--doux);font-size:17px}
+.fc-plus{margin:0;font-size:14px;color:var(--doux)}
+.fc-plus b{color:var(--texte)}
+.fc-formule{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-weight:600;font-size:.92em;word-break:break-word}
+.fc-eval[hidden]{display:none}
+.fc-eval{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 0}
+.fc-eval .btn{flex-direction:column;gap:2px;padding:8px 6px;min-height:60px;font-size:16px}
+.fc-eval .btn small{font-size:13px;font-weight:600;opacity:.8}
+.fc-eval .n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1.5px solid currentColor;font-size:13px}
+.fc-bas{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin:12px 0 0}
+.fc-aide{margin:16px 0 0;font-size:15px;color:var(--doux)}
+.fc-aide kbd{font-family:inherit;font-weight:700;color:var(--texte);border:1.5px solid var(--bord);border-radius:6px;padding:0 5px;background:var(--surface)}
+.fc-vc{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;margin:-1px!important;padding:0!important;border:0!important}
+.fc-bilan{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0;padding:0;list-style:none}
+.fc-bilan li{padding:12px 14px;border-radius:16px;background:var(--segment)}
+.fc-bilan b{display:block;font-size:30px;line-height:1.1}
+.fc-note{margin:14px 0 0;font-size:15px;color:var(--doux)}
+@media (max-width:420px){.fc-eval .btn{font-size:15px}.btn{padding:10px 16px}}
+@media (prefers-reduced-motion:reduce){.fc-carte{transition:none}.fc-piste i{transition:none}}
+/* Mouvement réduit : pas de retournement 3D, le verso remplace le recto */
+.sans-3d .fc-carte,.sans-3d .fc-carte.retournee{transform:none;transition:none}
+.sans-3d .fc-verso{transform:none}
+.sans-3d .fc-carte.retournee .fc-recto,.sans-3d .fc-carte:not(.retournee) .fc-verso{visibility:hidden}
+</style>
+<style id="ec-carnet">
+/* ===== Carnet vif, étape 6 (08.12.2026) : couleurs du carnet pour « mini-jeux » ===== */
+html:root{--fond:#F5F2EC;--surface:#FFFFFF;--texte:#111014;--doux:#5E5966;--bord:#DDD7CC;--titre:#111014;--bleu:#111014;--clair:#EAE5DC;--segment:#EAE5DC;--orange:#111014;--action:#111014;--juste:#0F7A57;--juste-fond:#DDF5E6;--faux:#B3261E;--faux-fond:#FCE8E6;--ec-sur-action:#FFFFFF;--ec-action:#111014;--ec-focus:#111014;--ec-titre:#111014;--ec-bande:#F5F2EC;--ec-trait:#DDD7CC}
+@media (prefers-color-scheme:dark){html:root:not([data-theme="light"]){--fond:#121016;--surface:#1C1A22;--texte:#F3F0EA;--doux:#ADA8B8;--bord:#34303C;--titre:#F3F0EA;--bleu:#F3F0EA;--clair:#26232D;--segment:#26232D;--orange:#F3F0EA;--action:#F3F0EA;--juste:#5FE3B2;--juste-fond:#173A27;--faux:#F2A099;--faux-fond:#3A1F1D;--ec-sur-action:#121016;--ec-action:#F3F0EA;--ec-focus:#F3F0EA;--ec-titre:#F3F0EA;--ec-bande:#121016;--ec-trait:#34303C}}
+html:root[data-theme="dark"]{--fond:#121016;--surface:#1C1A22;--texte:#F3F0EA;--doux:#ADA8B8;--bord:#34303C;--titre:#F3F0EA;--bleu:#F3F0EA;--clair:#26232D;--segment:#26232D;--orange:#F3F0EA;--action:#F3F0EA;--juste:#5FE3B2;--juste-fond:#173A27;--faux:#F2A099;--faux-fond:#3A1F1D;--ec-sur-action:#121016;--ec-action:#F3F0EA;--ec-focus:#F3F0EA;--ec-titre:#F3F0EA;--ec-bande:#121016;--ec-trait:#34303C}
+body h1,body h2{font-family:"Geist",system-ui,sans-serif;letter-spacing:-.02em}
+:focus-visible{outline-color:var(--ec-focus)}
+.suivi-ec a{background:var(--ec-action)!important;color:var(--ec-sur-action)!important;border-radius:999px!important;font-family:"Geist",Arial,sans-serif!important}
+
+.btn{border-radius:999px!important}
+</style>
+<style id="ec-commun-css">
+/* ===== Carnet vif, étape 9 (09.12.2026) : corrections communes ===== */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}  /* étape 11 : M7, toutes les pages */
+:root{--ec-trait-champ:#8A8794}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ec-trait-champ:#7E7C88}}
+:root[data-theme="dark"]{--ec-trait-champ:#7E7C88}
+/* Questions « Associer » coupées à droite sur téléphone : la grille ne s'élargit plus à la plus longue option */
+.stage-body{grid-template-columns:minmax(0,1fr);min-width:0}
+.stage-body>*{min-width:0;max-width:100%}
+.stage-body *{overflow-wrap:break-word}
+.rows{grid-template-columns:minmax(0,1fr)}.row,.row .lbl{min-width:0}
+.stage select,.row select{max-width:100%;min-width:0;text-overflow:ellipsis}
+/* Contours des champs lisibles (3:1 au moins), sauf quand ils montrent juste ou faux */
+input:not([type]):not(.is-ok):not(.is-ko):not(.ok):not(.ko),input[type=text]:not(.is-ok):not(.is-ko):not(.ok):not(.ko),input[type=number]:not(.is-ok):not(.is-ko):not(.ok):not(.ko),input[type=search],input[type=email],select:not(.is-ok):not(.is-ko):not(.ok):not(.ko),textarea:not(.is-ok):not(.is-ko):not(.ok):not(.ko){border-color:var(--ec-trait-champ)!important}
+/* Lignes d'environ 70 caractères au plus */
+p{max-width:70ch}
+/* Boutons de phase du cycle conjoncturel */
+.zb[aria-pressed="true"]{box-shadow:inset 0 0 0 2.5px currentColor;font-weight:800}
+.ec-vc{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;margin:-1px!important;padding:0!important;border:0!important}
+</style>
+<script id="ec-commun">
+/* Carnet vif, étape 9 (09.12.2026) : texte d'au moins 16 px, correction annoncée, focus gardé après une réponse,
+   boutons nommés avec leur carte, niveaux de titres sans saut, choix sélectionné annoncé. Lecture de l'affichage seulement. */
+(function(){
+  var FB = ".fb,.feedback,.expl";
+  var COMPACT = false;
+  var region = null, dernierFb = null, clavier = 0, attente = 0;
+  function zone(){
+    if (region && region.isConnected) return region;
+    region = document.createElement("div"); region.className = "ec-vc"; region.id = "ec-annonce";
+    region.setAttribute("role", "status"); region.setAttribute("aria-live", "polite");
+    document.body.appendChild(region); return region;
+  }
+  function annoncer(el){
+    if (!el || el.closest("[aria-live],[role=status],[role=alert]")) { dernierFb = el; return; }
+    var t = (el.textContent || "").replace(/\s+/g, " ").trim(); if (!t) return;
+    dernierFb = el; var r = zone(); r.textContent = "";
+    setTimeout(function(){ r.textContent = t.length > 400 ? t.slice(0, 400) + "…" : t; }, 60);
+  }
+  function visible(el){ return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length); }
+  function agrandir(){
+    var l = document.querySelectorAll("p,li,dd,td,th,label,blockquote,figcaption,.fb,.feedback,.expl,.hint,.muted,.mu,.ctx");
+    for (var i = 0; i < l.length; i++){
+      var e = l[i]; if (e.hasAttribute("data-ec-16") || e.closest("#ec-retour,svg,.slide,.deck,#ec-annonce")) continue;
+      var fs = parseFloat(getComputedStyle(e).fontSize);
+      if (fs && fs < 16 && (e.textContent || "").trim().length > 24){ e.style.setProperty("font-size", "16px"); e.setAttribute("data-ec-16", ""); }
+    }
+  }
+  function niveaux(){
+    var hs = document.querySelectorAll("h1,h2,h3,h4,h5,h6"), prec = 0;
+    for (var i = 0; i < hs.length; i++){
+      var e = hs[i]; if (e.closest("#ec-retour") || !visible(e)) continue;
+      if (e.hasAttribute("data-ec-niv")){ e.removeAttribute("aria-level"); e.removeAttribute("data-ec-niv"); }
+      var n = +e.tagName.charAt(1), v = Math.min(n, prec + 1);
+      if (v !== n){ e.setAttribute("aria-level", String(v)); e.setAttribute("data-ec-niv", ""); }
+      prec = v;
+    }
+  }
+  function nommer(){
+    var bs = document.querySelectorAll("button,a[href]"), par = {};
+    for (var i = 0; i < bs.length; i++){
+      var b = bs[i]; if (b.closest("#ec-retour") || !visible(b)) continue;
+      if (b.hasAttribute("aria-label") && !b.hasAttribute("data-ec-nom")) continue;
+      var t = (b.textContent || "").replace(/\s+/g, " ").trim(); if (!t || t.length > 40) continue;
+      (par[t] = par[t] || []).push(b);
+    }
+    Object.keys(par).forEach(function(t){
+      var l = par[t]; if (l.length < 2) return;
+      l.forEach(function(b){
+        var a = b.parentElement, nom = "";
+        for (var k = 0; a && k < 5 && !nom; k++, a = a.parentElement){
+          var hs = a.querySelectorAll("h2,h3,h4,h5,strong,b,.title,.t");
+          for (var j = 0; j < hs.length; j++){ if (!hs[j].contains(b) && !b.contains(hs[j])){ nom = (hs[j].textContent || "").replace(/\s+/g, " ").trim(); break; } }
+          if (nom){ var memes = 0; a.querySelectorAll("button,a[href]").forEach(function(x){ if ((x.textContent || "").replace(/\s+/g, " ").trim() === t) memes++; }); if (memes > 1) nom = ""; }
+        }
+        if (nom && nom !== t){ b.setAttribute("aria-label", t + " : " + nom.slice(0, 80)); b.setAttribute("data-ec-nom", ""); }
+      });
+    });
+  }
+  function choix(){
+    if (!COMPACT) return;
+    document.querySelectorAll("button.chip,button.opt").forEach(function(b){
+      if (b.hasAttribute("aria-pressed") && !b.hasAttribute("data-ec-ap")) return;
+      b.setAttribute("aria-pressed", b.classList.contains("sel") ? "true" : "false"); b.setAttribute("data-ec-ap", "");
+    });
+  }
+  /* Étape 11 (09.12.2026) : étoiles des mini-jeux lues comme une image, point actif d'une suite de points annoncé */
+  function etats(){
+    Array.prototype.forEach.call(document.querySelectorAll("span.etoiles[aria-label]:not([role])"), function(s){ s.setAttribute("role", "img"); });
+    Array.prototype.forEach.call(document.querySelectorAll(".dots .dot"), function(d){ if (d.classList.contains("on")) d.setAttribute("aria-current", "step"); else d.removeAttribute("aria-current"); });
+  }
+  function tout(){ attente = 0; try { agrandir(); niveaux(); nommer(); choix(); etats(); } catch(e){} }
+  function plus_tard(){ if (!attente) attente = requestAnimationFrame(tout); }
+  function observer(){
+    tout();
+    new MutationObserver(function(ms){
+      ms.forEach(function(m){
+        if (m.type === "childList") m.addedNodes.forEach(function(n){
+          if (n.nodeType !== 1 || n.id === "ec-annonce") return;
+          var f = n.matches(FB) ? n : n.querySelector(FB);
+          if (f && !f.hidden && visible(f)) annoncer(f);
+        });
+        else if (m.attributeName === "hidden" && m.target.matches && m.target.matches(FB) && !m.target.hidden) annoncer(m.target);
+      });
+      plus_tard();
+    }).observe(document.body, {childList:true, subtree:true, attributes:true, attributeFilter:["hidden","class"]});
+  }
+  /* Après « Valider » au clavier : si le bouton a disparu au nouveau rendu, le focus va à la correction, sinon au titre */
+  document.addEventListener("click", function(e){
+    if (e.detail !== 0 || !e.target.closest || !e.target.closest("button")) return;
+    clavier = Date.now();
+    setTimeout(function(){
+      var a = document.activeElement; if (a && a !== document.body && a.isConnected) return;
+      var cible = dernierFb && dernierFb.isConnected && visible(dernierFb) ? dernierFb : null;
+      if (!cible){ var hs = document.querySelectorAll("#app h1,#app h2,#app h3,main h1,main h2,main h3,h1,h2"); for (var i = 0; i < hs.length; i++) if (visible(hs[i]) && !hs[i].closest("#ec-retour")){ cible = hs[i]; break; } }
+      if (cible){ if (!cible.hasAttribute("tabindex")) cible.setAttribute("tabindex", "-1"); cible.focus({preventScroll:false}); }
+    }, 120);
+  }, true);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", observer); else observer();
+})();
+</script>
+</head>
+<body>
+<nav id="ec-retour" aria-label="Espace cours" style="--ec-m:#FF8FB1"><a href="../#cfc-c6"><span class="ec-fleche" aria-hidden="true">&larr;</span><span class="ec-logo" aria-hidden="true"><span class="ec-espace">espace</span><span class="ec-cours">COURS</span></span><span class="ec-lib">Espace cours</span></a><button type="button" id="ec-theme-btn" aria-label="Changer de thème (clair ou sombre)" title="Thème clair ou sombre"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 1 0 9 9A7 7 0 0 1 12 3z"/></svg></button></nav>
+<style>
+#ec-retour{all:initial;box-shadow:inset 0 4px 0 var(--ec-m,#D9D2C5);padding-top:10px!important;--ec-fond:#F5F2EC;--ec-encre:#111014;--ec-trait:#DDD7CC;--ec-focus:#111014;--ec-violet:#6B4EFF;display:flex;align-items:center;justify-content:space-between;gap:12px;box-sizing:border-box;background:var(--ec-fond);color:var(--ec-encre);border-bottom:1px solid var(--ec-trait);padding:6px 12px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px));font:700 15px/1.3 "Geist","Segoe UI",Roboto,system-ui,sans-serif}
+:root[data-theme="dark"] #ec-retour{--ec-fond:#121016;--ec-encre:#F3F0EA;--ec-trait:#34303C;--ec-focus:#F3F0EA}
+#ec-retour a,#ec-retour button{all:initial;box-sizing:border-box;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 8px;border-radius:999px;color:var(--ec-encre);font:inherit;cursor:pointer}
+#ec-retour svg{width:24px;height:24px;flex:none;display:block}
+#ec-retour .ec-fleche{font-size:20px;line-height:1}
+#ec-retour .ec-logo{display:inline-flex;align-items:center;gap:5px;font:700 16px/1 "Geist","Segoe UI",system-ui,sans-serif}
+#ec-retour .ec-cours{display:inline-block;font-size:20px;letter-spacing:.03em;background:var(--ec-violet);color:#FFFFFF;padding:1px 7px 3px;border-radius:5px;transform:rotate(-3deg)}
+#ec-retour .ec-lib{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#ec-retour button{width:44px;justify-content:center;padding:0;box-shadow:inset 0 0 0 1.5px var(--ec-trait)}
+#ec-retour button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media (hover:hover){#ec-retour a:hover .ec-espace{text-decoration:underline;text-underline-offset:3px}}
+#ec-retour a:focus-visible,#ec-retour button:focus-visible{outline:3px solid var(--ec-focus);outline-offset:2px}
+@media (pointer:coarse){#ec-retour a,#ec-retour button{min-height:44px}#ec-retour button{width:44px}}
+@media print{#ec-retour{display:none}}
+</style>
+<script>
+/* Hors de claude.ai : l'enregistrement d'un fichier (capacité « downloads ») passe par un téléchargement ordinaire */
+if (!window.claude) window.claude = { use: function(nom){
+  if (nom !== "downloads") return Promise.resolve(null);
+  return Promise.resolve({ save: function(o){
+    var type = /\.html?$/i.test(o.filename) ? "text/html" : /\.json$/i.test(o.filename) ? "application/json" : "text/plain";
+    var url = URL.createObjectURL(o.data instanceof Blob ? o.data : new Blob([o.data], { type: type + ";charset=utf-8" }));
+    var a = document.createElement("a"); a.href = url; a.download = o.filename || "fichier.txt";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+    return Promise.resolve();
+  } });
+} };
+(function(){
+  var nav = document.getElementById("ec-retour"), a = nav.querySelector("a");
+  /* Barre sur toute la largeur, quelle que soit la marge de la page */
+  /* Calcul après chargement des styles de la page, qui peuvent venir après la barre */
+  function ajuster(){
+    try {
+      var b = getComputedStyle(document.body), px = function(v){ return parseFloat(v) || 0; };
+      var haut = px(b.paddingTop) + px(b.marginTop), g = px(b.paddingLeft) + px(b.marginLeft), d = px(b.paddingRight) + px(b.marginRight);
+      if (g > 64 || d > 64) g = d = 0; /* page centrée par ses marges : on laisse la barre dans la colonne */
+      nav.style.margin = (-haut) + "px " + (-d) + "px " + haut + "px " + (-g) + "px";
+    } catch(x){}
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ajuster); else ajuster();
+  addEventListener("load", ajuster); addEventListener("resize", ajuster);
+  var bt = document.getElementById("ec-theme-btn");
+  if (bt) bt.addEventListener("click", function(){
+    var d = document.documentElement, v = d.getAttribute("data-theme");
+    if (v !== "dark" && v !== "light") v = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    d.setAttribute("data-theme", v === "dark" ? "light" : "dark");
+  });
+  /* Identité Geist, étape 4 (10.12.2026) : ouvrir une ressource compte pour la série de jours (sur l'appareil seulement) */
+  try {
+    var dj = new Date(), jour = dj.getFullYear() + "-" + ("0" + (dj.getMonth() + 1)).slice(-2) + "-" + ("0" + dj.getDate()).slice(-2);
+    var jours = JSON.parse(localStorage.getItem("espace-cours-serie-v1") || "[]"); if (!Array.isArray(jours)) jours = [];
+    if (jours.indexOf(jour) < 0){ jours.push(jour); jours.sort(); localStorage.setItem("espace-cours-serie-v1", JSON.stringify(jours.slice(-60))); }
+  } catch(x){}
+  /* Étape 9 (09.12.2026) : ouverte depuis un cours (?depuis=cfc-b4), la flèche ramène à ce cours */
+  try { var dp = new URLSearchParams(location.search).get("depuis"); if (dp && /^[a-z0-9-]+$/.test(dp)) a.setAttribute("href", "../#" + dp); } catch(x){}
+  a.addEventListener("click", function(e){
+    try {
+      var r = document.referrer;
+      if (r && new URL(r).origin === location.origin && history.length > 1){ e.preventDefault(); history.back(); }
+    } catch(x){}
+  });
+})();
+</script>
+<script id="ec-appli">if ("serviceWorker" in navigator) addEventListener("load", function(){ navigator.serviceWorker.register("../sw.js", {scope:"../", updateViaCache:"none"}).catch(function(){}); });</script>
+
+<main class="fc" id="fc">
+  <header class="fc-tete">
+    <p class="fc-sur">3e CFC · Marketing (C6)</p>
+    <h1 id="fc-titre" tabindex="-1">Flashcards</h1>
+  </header>
+  <div id="fc-vue"></div>
+  <div class="fc-vc" id="fc-annonce" role="status" aria-live="polite"></div>
+</main>
+<script type="application/json" id="fc-data">{"cle": "flashcards-cfc-c6:v1", "titreOnglet": "Flashcards, Marketing (C6)", "paquets": [{"id": "c1", "titre": "Chapitre 16, Communiquer à l'intérieur de l'entreprise", "cartes": [{"id": "com01", "q": "Citez les six éléments du schéma de communication.", "r": "Émetteur, message, code, canal, récepteur et feedback."}, {"id": "com02", "q": "Dans le schéma de communication, qu'est-ce que le code ?", "r": "Le langage utilisé, mots, langue, images, symboles.", "p": "Pourquoi. Émetteur et récepteur doivent le partager pour se comprendre."}, {"id": "com03", "q": "Une vidéo de formation en allemand est envoyée à une équipe francophone. Quel élément du schéma pose problème ?", "r": "Le code.", "p": "Pourquoi. La langue fait partie du code."}, {"id": "com04", "q": "« Le chef d'atelier explique les nouvelles règles en français lors de la réunion. » Quel est le canal, quel est le code ?", "r": "Canal, la réunion, à l'oral en face à face. Code, la langue française."}, {"id": "com05", "q": "Comment s'appelle la réaction du récepteur, qui montre comment il a compris le message ?", "r": "Le feedback.", "p": "Exemple. Deux collaborateurs répondent à l'e-mail pour demander où se garer."}, {"id": "com06", "q": "Un e-mail important se perd parmi cinquante autres. Comment appelle-t-on ce qui perturbe ainsi la transmission ?", "r": "Le bruit.", "p": "Il peut être réel, une machine bruyante, ou figuré, un mot technique inconnu."}, {"id": "com07", "q": "Quel objectif de la communication cherche à faire agir le récepteur, acheter, s'inscrire, changer un comportement ?", "r": "L'objectif conatif."}, {"id": "com08", "q": "Quelle différence entre un message cognitif et un message informatif ?", "r": "Le cognitif fait connaître une offre ou une marque. L'informatif signale un fait pratique, comme un horaire ou une fermeture, sans chercher à convaincre."}, {"id": "com09", "q": "« Notre magasin déménage au 12 rue de Carouge le 1er mars. » Quel est l'objectif principal ?", "r": "Informatif.", "p": "Pourquoi. C'est un fait pratique, on ne cherche pas à faire connaître une offre."}, {"id": "com10", "q": "Une affiche en caisse annonce « 20 % de rabais sur toutes les infusions jusqu'à samedi ». Quel est l'objectif principal ?", "r": "Conatif.", "p": "Pourquoi. Le message contient une information, mais son but est de faire acheter."}, {"id": "com11", "q": "Qu'est-ce qui distingue une partie prenante interne d'une partie prenante externe ?", "r": "L'interne fait partie de l'entreprise. L'externe n'en fait pas partie, même si elle en est proche."}, {"id": "com12", "q": "La banque qui finance le nouveau bâtiment est-elle une partie prenante interne ou externe ?", "r": "Externe.", "p": "Pourquoi. L'importance du rôle ne change pas l'appartenance. La banque ne fait pas partie de l'entreprise."}, {"id": "com13", "q": "Quelle attente correspond aux habitants voisins d'un site de production ?", "r": "Peu de nuisances, comme le bruit et le trafic de camions, un environnement préservé, un engagement local."}, {"id": "com14", "q": "Les camions partent à 5 h pour livrer les supermarchés, les voisins veulent du calme. Que peut faire la communication ?", "r": "Elle ne supprime pas le conflit d'intérêts, elle aide à le gérer.", "p": "Exemple. Informer les voisins à l'avance, expliquer les raisons et proposer une mesure."}, {"id": "com15", "q": "Citez trois objectifs de la communication interne.", "r": "Par exemple indiquer les tâches, transmettre des informations, expliquer les choix de la direction.", "p": "Autres objectifs. Créer une culture d'entreprise, favoriser la coopération, accompagner les changements."}, {"id": "com16", "q": "Quelles sont les quatre formes de communication interne ?", "r": "Interpersonnelle formelle, interpersonnelle informelle, de groupe et de masse."}, {"id": "com17", "q": "Chaque année, la responsable rencontre seule chaque vendeuse pour faire le bilan de son travail. Quelle forme de communication interne ?", "r": "Interpersonnelle formelle.", "p": "Pourquoi. Deux personnes, une rencontre prévue et organisée."}, {"id": "com18", "q": "Le directeur explique les raisons du déménagement à tout le personnel réuni à la cafétéria. Quelle forme de communication interne ?", "r": "La communication de masse.", "p": "Pourquoi. Tout le personnel reçoit le même message."}, {"id": "com19", "q": "Quels sont les cinq critères pour choisir un canal de communication interne ?", "r": "L'urgence, la confidentialité, le besoin d'échange, l'accès des destinataires et la trace écrite."}, {"id": "com20", "q": "Il faut informer aujourd'hui 18 employés de production sans adresse e-mail d'un changement d'horaire. Quel canal en priorité ?", "r": "Une brève réunion d'équipe au début du travail.", "p": "Pourquoi. C'est urgent, ils peuvent poser des questions, et l'intranet ou la newsletter ne les atteignent pas."}, {"id": "com21", "q": "Une collaboratrice doit apprendre que sa demande de temps partiel est refusée. Quel canal choisir ?", "r": "Un entretien individuel.", "p": "Pourquoi. L'information est confidentielle et la collaboratrice doit pouvoir réagir. Une confirmation écrite peut suivre."}, {"id": "com22", "q": "Quelle différence entre les champs Cc et Cci d'un e-mail ?", "r": "En Cc, les personnes sont informées et toutes les adresses sont visibles. En Cci, les adresses restent cachées aux autres destinataires."}, {"id": "com23", "q": "Vous invitez 60 clients qui ne se connaissent pas. Dans quel champ placez-vous leurs adresses ?", "r": "Dans le champ Cci.", "p": "Pourquoi. Une adresse e-mail est une donnée personnelle. Les clients ne doivent pas voir les adresses des autres."}, {"id": "com24", "q": "Pourquoi l'objet « Info » ne convient-il pas pour un e-mail professionnel ?", "r": "Il n'est pas précis. L'objet doit dire de quoi parle le message, si possible l'action et le délai.", "p": "Exemple. « Places de parc au nouveau site, votre choix avant le 20 »."}, {"id": "com25", "q": "Quels sont les trois types de communication externe ?", "r": "Institutionnelle, commerciale et financière."}, {"id": "com26", "q": "Une banque raconte son engagement pour le sport régional. Communication institutionnelle ou commerciale ?", "r": "Institutionnelle.", "p": "Pourquoi. Elle soigne son image et ses valeurs, sans vendre un produit précis."}, {"id": "com27", "q": "Une entreprise publie son rapport de gestion annuel. Quel type de communication externe ?", "r": "La communication financière.", "p": "Pourquoi. Elle informe d'abord les investisseurs des résultats et de la situation financière."}, {"id": "com28", "q": "Une nouvelle importante concerne à la fois le personnel et le public. Qui informer en premier ?", "r": "Les collaborateurs, puis l'extérieur.", "p": "Pourquoi. Ils doivent apprendre la nouvelle par l'entreprise, pas par la presse ou les réseaux sociaux."}]}, {"id": "c2", "titre": "Chapitre 29, Consolider ses connaissances marketing", "cartes": [{"id": "mkt01", "q": "Le marketing se limite-t-il à la publicité ?", "r": "Non. Il consiste à comprendre les besoins des clients et à y répondre mieux que les concurrents, de façon rentable.", "p": "Il touche aussi le produit, le prix, la distribution et le service."}, {"id": "mkt02", "q": "Pourquoi ne commence-t-on jamais une démarche marketing par la publicité ?", "r": "Sans analyse, on ne sait ni à qui parler, ni quoi dire, ni où."}, {"id": "mkt03", "q": "Quelle différence entre données primaires et données secondaires ?", "r": "Les secondaires sont déjà publiées par d'autres. Les primaires sont collectées pour la question posée.", "p": "Exemples. Un rapport de l'OFS est secondaire, un questionnaire de l'entreprise est primaire."}, {"id": "mkt04", "q": "Une entreprise discute 20 minutes avec six clients pour comprendre pourquoi ils l'ont choisie. Quel type de données ?", "r": "Primaires et qualitatives.", "p": "Pourquoi. Elle les collecte elle-même, et elles expliquent le pourquoi, avec peu de personnes."}, {"id": "mkt05", "q": "Une IA vous donne un chiffre précis sur le marché du vélo. Que faites-vous avant de l'utiliser ?", "r": "Je le vérifie dans une source citée. Sans source fiable, je ne l'utilise pas.", "p": "Pourquoi. Une IA peut produire un chiffre faux avec beaucoup d'assurance."}, {"id": "mkt06", "q": "Que faut-il indiquer pour citer un chiffre dans un travail ?", "r": "Le chiffre, la source (organisme et titre), l'année des données et la date de consultation."}, {"id": "mkt07", "q": "Qu'est-ce qui ne va pas dans la question « N'êtes-vous pas d'accord que le vélo est pratique et bon marché ? »", "r": "Elle oriente la réponse et mélange deux idées.", "p": "Mieux. Des mots neutres, une idée par question et une échelle de réponses."}, {"id": "mkt08", "q": "Quelle différence entre la population et l'échantillon d'une enquête ?", "r": "La population est tout le groupe que l'on veut connaître. L'échantillon, ce sont les personnes réellement interrogées.", "p": "L'échantillon doit être représentatif, il ressemble à la population."}, {"id": "mkt09", "q": "Sur 120 répondants, 42 répondent « plutôt oui ». Quelle part en pour cent ?", "r": "35 %.", "p": "Calcul. 42 ÷ 120 × 100."}, {"id": "mkt10", "q": "Concurrent direct ou indirect ? Un abonnement de bus pour un vendeur de vélos.", "r": "Indirect.", "p": "Pourquoi. Autre offre, même besoin, se déplacer."}, {"id": "mkt11", "q": "Citez les quatre familles de critères de segmentation.", "r": "Géographique, démographique, comportementale et psychologique."}, {"id": "mkt12", "q": "« Clients qui cherchent avant tout le prix le plus bas. » Quel critère de segmentation ?", "r": "Comportemental.", "p": "Pourquoi. C'est un avantage recherché, pas une valeur ou un style de vie."}, {"id": "mkt13", "q": "Pourquoi une petite entreprise choisit-elle souvent une stratégie concentrée ?", "r": "Ses moyens sont limités. Elle a intérêt à bien servir un ou deux segments plutôt qu'à se disperser."}, {"id": "mkt14", "q": "Concentrée ou niche ? « Seulement des vélos cargo d'occasion pour familles. »", "r": "Niche.", "p": "Pourquoi. Un petit segment très précis, avec peu de concurrents."}, {"id": "mkt15", "q": "Qu'est-ce qu'un persona ?", "r": "Un client-type semi-fictif qui représente un segment, construit à partir de données réelles.", "p": "Chaque rubrique doit pouvoir être justifiée par une donnée."}, {"id": "mkt16", "q": "À quelle étape du parcours d'achat une page de questions fréquentes sur la garantie est-elle la plus utile ?", "r": "À l'étape de comparaison.", "p": "Pourquoi. Le client se demande « Et s'il tombe en panne ? »."}, {"id": "mkt17", "q": "À quelle question répond la proposition de valeur ?", "r": "Pourquoi un client devrait-il acheter chez nous plutôt qu'ailleurs ?", "p": "Elle vise une clientèle précise et met en évidence la plus-value et la différence."}, {"id": "mkt18", "q": "« Rendre la mobilité durable accessible à tous. » Mission ou proposition de valeur ?", "r": "Une mission.", "p": "Pourquoi. C'est une raison d'être, sans cible ni bénéfice précis."}, {"id": "mkt19", "q": "Quelle différence entre se différencier et se positionner ?", "r": "Se différencier, c'est offrir ce que les concurrents n'offrent pas. Se positionner, c'est choisir la place à occuper dans la tête des clients."}, {"id": "mkt20", "q": "À quoi sert une carte perceptuelle ?", "r": "Elle place les marques sur deux axes importants pour la cible et révèle les espaces libres."}, {"id": "mkt21", "q": "Pour un vélo révisé, la garantie d'un an appartient à quel niveau du produit ?", "r": "Aux services associés.", "p": "Contraste. Le cœur est le besoin. Le produit réel, ce sont les caractéristiques, comme l'éclairage ou le cadenas."}, {"id": "mkt22", "q": "Quelle est la limite d'un prix fixé seulement à partir des coûts ?", "r": "Il ignore ce que le client est prêt à payer."}, {"id": "mkt23", "q": "Coût de revient de 180 francs, marge de 50 % du coût. Quel est le prix calculé ?", "r": "270 francs.", "p": "Calcul. 180 × 1,5."}, {"id": "mkt24", "q": "Payé, possédé ou gagné ? L'avis d'un client satisfait sur Google.", "r": "Un média gagné.", "p": "Pourquoi. D'autres parlent de nous. Le compte Instagram de l'entreprise est un média possédé."}, {"id": "mkt25", "q": "Un vélo étudiant de base est vendu 1 290 francs dans une boutique de luxe et promu dans un magazine pour seniors. Quel est le problème ?", "r": "Le mix est incohérent. Le prix, le lieu et le média ne correspondent ni au produit ni à la cible."}, {"id": "mkt26", "q": "Rendez SMART l'objectif « vendre plus de vélos ».", "r": "Par exemple « vendre 15 vélos reconditionnés par mois à des étudiants et apprentis d'ici au 30 juin, contre 9 aujourd'hui »."}, {"id": "mkt27", "q": "Qu'est-ce que le greenwashing ?", "r": "Donner une image écologique trompeuse d'un produit ou d'une entreprise."}, {"id": "mkt28", "q": "« Vélo 100 % neutre en CO₂ », sans aucune preuve. Pourquoi est-ce interdit en Suisse ?", "r": "La loi contre la concurrence déloyale (LCD) exige que les indications sur l'impact climatique soient prouvées sur des bases objectives et vérifiables."}]}, {"id": "c3", "titre": "Chapitre 30, Développer sa créativité en marketing digital", "cartes": [{"id": "cre01", "q": "En marketing, qu'est-ce qu'une idée créative ?", "r": "Une idée à la fois nouvelle pour la cible et utile à l'objectif de l'entreprise."}, {"id": "cre02", "q": "Une vidéo drôle dont on se souvient, sans savoir de quelle marque il s'agit. Est-ce une bonne idée créative ?", "r": "Non. Elle est originale mais inutile pour l'entreprise qui la paie."}, {"id": "cre03", "q": "Qu'est-ce qu'un insight consommateur ?", "r": "Une vérité humaine sur la cible, que la marque a comprise et à laquelle elle peut répondre.", "p": "On le formule à la première personne, « Je… mais… »."}, {"id": "cre04", "q": "Donnée ou insight ? « 62 % des 18 à 25 ans interrogés disent manquer de temps pour cuisiner. »", "r": "Une donnée.", "p": "Contraste. La donnée mesure. L'insight explique ce que vit la personne, avec sa tension."}, {"id": "cre05", "q": "Formulez un insight à partir de l'avis « Super pièces, mais on y passe une heure à fouiller ».", "r": "« J'adore dénicher des pièces uniques à petit prix, mais je n'ai pas le temps de fouiller pendant une heure. »"}, {"id": "cre06", "q": "Qu'est-ce que le brief créatif ?", "r": "La commande écrite qui guide l'équipe qui crée. Il tient sur une page et contient un seul message clé."}, {"id": "cre07", "q": "Pourquoi un brief avec trois messages clés pose-t-il problème ?", "r": "La cible ne retient qu'une idée. Avec trois messages, la campagne risque de n'en faire passer aucun."}, {"id": "cre08", "q": "Objectif ou message clé ? « Vendre 300 pots de glace d'hiver entre le 1er décembre et le 31 janvier. »", "r": "Un objectif.", "p": "Pourquoi. C'est un résultat chiffré et daté. Le message clé est ce que la cible doit retenir."}, {"id": "cre09", "q": "Citez les quatre règles du brainstorming.", "r": "La quantité, aucune critique, rebondir sur les idées des autres, les idées folles bienvenues."}, {"id": "cre10", "q": "Comment fonctionne le brainwriting 6-3-5 ?", "r": "Six participants écrivent chacun trois idées en cinq minutes, puis passent leur feuille au voisin, qui part des idées précédentes."}, {"id": "cre11", "q": "Pourquoi le 6-3-5 convient-il à un groupe où certains parlent peu ?", "r": "Chacun écrit ses idées. Personne ne domine et les idées des personnes discrètes sont lues comme les autres.", "p": "Contraste. Au brainstorming, certains parlent beaucoup et d'autres se taisent."}, {"id": "cre12", "q": "À quelle étape du projet la carte mentale est-elle la plus utile ?", "r": "Après la production d'idées, pour les organiser, voir les liens et préparer le concept."}, {"id": "cre13", "q": "À quoi sert la méthode SCAMPER ?", "r": "À transformer une idée, un produit ou un service qui existe déjà, avec sept questions.", "p": "Elle ne crée pas à partir d'une page blanche."}, {"id": "cre14", "q": "Produire, transformer, organiser des idées. Quelle technique pour chaque verbe ?", "r": "Produire avec le brainstorming ou le 6-3-5, transformer avec SCAMPER, organiser avec la carte mentale."}, {"id": "cre15", "q": "Dans un bon récit de marque, qui est le héros ?", "r": "Le client. La marque est le guide qui l'aide."}, {"id": "cre16", "q": "Quel est le défaut d'un récit où la marque parle uniquement d'elle-même ?", "r": "Il n'y a ni héros, ni problème, ni transformation. La cible ne s'y reconnaît pas."}, {"id": "cre17", "q": "Carrousel ou story ? Expliquer cinq étapes qui restent visibles sur le profil.", "r": "Un carrousel.", "p": "Pourquoi. Il explique en plusieurs images et reste sur le profil. La story est éphémère."}, {"id": "cre18", "q": "Citez les quatre familles de contenus à varier sur un compte.", "r": "Informer, divertir, faire participer et vendre.", "p": "Pourquoi. Un compte qui ne fait que vendre lasse son public."}, {"id": "cre19", "q": "UGC ou influence ? Une cliente publie spontanément la photo de sa marmite cassée.", "r": "De l'UGC, un contenu créé par une cliente, sans contrepartie."}, {"id": "cre20", "q": "Une cliente vous identifie sur sa photo. Pouvez-vous la republier sur le compte de la marque ?", "r": "Seulement avec son accord.", "p": "Pourquoi. Être identifié ne donne pas le droit de réutiliser son contenu."}, {"id": "cre21", "q": "Comment choisir un influenceur pour une petite entreprise ?", "r": "Selon sa communauté, qui doit correspondre à la cible, et sa crédibilité sur le sujet. Pas selon son nombre d'abonnés."}, {"id": "cre22", "q": "Une influenceuse invitée par un restaurant publie « Meilleur brunch de Genève ! ». Que manque-t-il ?", "r": "Une mention claire et visible de la collaboration, par exemple « #pub » au début.", "p": "Pourquoi. Une communication commerciale doit être reconnaissable comme telle (LCD)."}, {"id": "cre23", "q": "Une IA propose dix accroches pour votre client. Quel est son rôle dans la création ?", "r": "Un assistant, pas un auteur. On trie, on modifie et on note chaque usage dans le journal IA."}, {"id": "cre24", "q": "Citez une chose que l'IA générative fait mal en création.", "r": "Par exemple inventer des chiffres, des sources ou des faits.", "p": "Elle produit aussi des idées banales et peut reproduire des stéréotypes."}, {"id": "cre25", "q": "Une idée géniale est hors budget. Que faites-vous ?", "r": "Je note la faisabilité à 1 et je cherche une version moins chère de l'idée, par exemple avec SCAMPER."}, {"id": "cre26", "q": "Accroche ou grande idée ? « Plus il fait froid, plus la glace est à vous. »", "r": "La grande idée.", "p": "Pourquoi. Elle résume la campagne et se décline partout. L'accroche est le slogan, « Il fait 2 degrés. Parfait. »"}, {"id": "cre27", "q": "Pourquoi l'appel à l'action est-il important pour mesurer une campagne ?", "r": "Il crée une action que l'on peut compter, une visite, un code, une participation, et relier à la campagne."}, {"id": "cre28", "q": "Dans un pitch de cinq minutes, un groupe parle trois minutes du client et une minute de son idée. Quel est le problème ?", "r": "L'idée n'est pas au centre.", "p": "L'idée et les contenus prennent environ une minute trente, la plus grande part du pitch."}]}, {"id": "c4", "titre": "Chapitre 31, Concevoir un produit ou un service", "cartes": [{"id": "pro01", "q": "Selon le Manuel d'Oslo, qu'est-ce qu'une innovation ?", "r": "Un produit ou un processus nouveau ou amélioré, qui diffère sensiblement des précédents et qui a été mis à disposition ou mis en œuvre.", "p": "Une idée qui reste dans un tiroir n'est pas une innovation."}, {"id": "pro02", "q": "Une nouvelle saveur de chips est une innovation de quel type ?", "r": "Une innovation incrémentale de produit.", "p": "Contraste. Une innovation de rupture change profondément la façon de répondre au besoin."}, {"id": "pro03", "q": "Une pizzeria propose la commande par QR code à table. Innovation de produit ou de processus ?", "r": "De processus.", "p": "Pourquoi. La pizza ne change pas, la façon de vendre change."}, {"id": "pro04", "q": "Comment formuler un problème client pour laisser plusieurs solutions possibles ?", "r": "Par une question ouverte qui commence par « Comment pourrions-nous… ? ».", "p": "Exemple. « Comment pourrions-nous aider un groupe à trouver le bon jeu en deux minutes ? »"}, {"id": "pro05", "q": "Quelle différence entre une tendance et une mode passagère ?", "r": "Une tendance dure plusieurs années et touche plusieurs secteurs. Une mode passe en quelques semaines ou quelques mois."}, {"id": "pro06", "q": "Un seul post viral suffit-il à prouver une tendance ?", "r": "Non. Une tendance se vérifie avec au moins deux sources indépendantes et datées."}, {"id": "pro07", "q": "Quelles deux questions permettent de classer un élément dans la SWOT ?", "r": "Cela dépend-il de l'entreprise ou de son environnement ? Est-ce positif ou négatif pour l'objectif ?"}, {"id": "pro08", "q": "Dans la SWOT, quelle différence entre une force et une opportunité ?", "r": "La force est interne, l'entreprise la maîtrise. L'opportunité est externe, elle vient de l'environnement.", "p": "Les deux sont positives pour l'objectif."}, {"id": "pro09", "q": "« Les jeunes aiment la seconde main. » Est-ce une force de la friperie ?", "r": "Non, c'est une opportunité.", "p": "Pourquoi. Cette tendance est externe, elle existe aussi pour les concurrents."}, {"id": "pro10", "q": "Un glacier d'une grande chaîne ouvre à 200 mètres de la Gelateria. Quelle case de la SWOT ?", "r": "Une menace, externe et négative."}, {"id": "pro11", "q": "À quoi sert la SWOT croisée ?", "r": "À tirer des décisions de la SWOT, en croisant ses cases."}, {"id": "pro12", "q": "Utiliser une force pour saisir une opportunité. Quelle stratégie de la SWOT croisée ?", "r": "Attaquer.", "p": "Exemple. Des pièces uniques et l'intérêt des jeunes, un « drop » hebdomadaire annoncé en story."}, {"id": "pro13", "q": "Réduire une faiblesse pour saisir une opportunité. Quelle stratégie de la SWOT croisée ?", "r": "Corriger.", "p": "Exemple. Pas de boutique en ligne, réservation par message des pièces vues en story."}, {"id": "pro14", "q": "Que veulent dire « se défendre » et « éviter » dans la SWOT croisée ?", "r": "Se défendre, utiliser une force contre une menace. Éviter, ne pas s'exposer à une menace là où l'on est fragile."}, {"id": "pro15", "q": "Une entreprise produit 10 000 gourdes avant d'en montrer une seule à des clients. Quelle étape a-t-elle sautée ?", "r": "Le prototype et le test.", "p": "Risque. Produire une gourde qui ne plaît pas et perdre l'argent investi."}, {"id": "pro16", "q": "Quelles sont les trois rubriques du profil client ?", "r": "Les tâches, les problèmes et les gains."}, {"id": "pro17", "q": "« Les annonces de chambres disparaissent en une heure. » Tâche, problème ou gain ?", "r": "Un problème.", "p": "Ce qui gêne ou inquiète le client. La tâche est ce qu'il cherche à faire, le gain ce qu'il espère."}, {"id": "pro18", "q": "Transformez « batterie de 30 heures » en avantage puis en bénéfice.", "r": "Avantage, pas besoin de recharger pendant la journée. Bénéfice, je ne suis jamais sans écouteurs pendant mes trajets.", "p": "Le client n'achète pas une caractéristique, il achète un bénéfice."}, {"id": "pro19", "q": "Quelle différence entre l'identité et l'image d'une marque ?", "r": "L'identité est ce que la marque veut montrer. L'image est ce que le public perçoit réellement.", "p": "Le branding cherche à rapprocher les deux."}, {"id": "pro20", "q": "Citez les cinq critères d'un bon nom de marque.", "r": "Court, prononçable, mémorisable, évocateur et disponible."}, {"id": "pro21", "q": "Swissreg ou Zefix ? Vérifier qu'aucune entreprise ne porte déjà ce nom.", "r": "Zefix, l'index du registre du commerce.", "p": "Contraste. Swissreg, le registre de l'IPI, sert à vérifier les marques."}, {"id": "pro22", "q": "L'inscription au registre du commerce protège-t-elle la marque d'un produit ?", "r": "Non. Elle protège la raison sociale de l'entreprise. La marque se dépose à l'IPI."}, {"id": "pro23", "q": "Une marque créée en 2025 écrit « depuis 1890 » sans raison. Quel est le problème ?", "r": "L'histoire est inventée et trompe le client. L'histoire d'un produit doit être vraie."}, {"id": "pro24", "q": "Un pot de glace très beau est impossible à refermer. Quelle fonction de l'emballage est mal remplie ?", "r": "Faciliter l'usage.", "p": "Les trois autres fonctions sont protéger, informer et attirer."}, {"id": "pro25", "q": "Un bar à jeux veut savoir si ses clients comprendront un quiz sur tablette. Quel prototype choisir d'abord ?", "r": "Des écrans dessinés sur papier, testés avec quelques clients.", "p": "Pourquoi. On choisit le prototype le plus simple qui teste la question la plus risquée."}, {"id": "pro26", "q": "Pendant un test utilisateur, faut-il expliquer chaque bouton au testeur ?", "r": "Non. On observe sans aider, on note ce que les gens font et on pose des questions ouvertes."}, {"id": "pro27", "q": "Pénétration ou écrémage ? Un prix bas au départ pour gagner vite beaucoup de clients.", "r": "La pénétration.", "p": "Contraste. L'écrémage fixe un prix élevé au départ, pour une cible prête à payer la nouveauté."}, {"id": "pro28", "q": "Pourquoi une offre de lancement doit-elle avoir une date de fin claire ?", "r": "Sinon le client prend le prix réduit pour le vrai prix et refuse ensuite de payer davantage."}]}, {"id": "c5", "titre": "Chapitre 32, Réaliser une campagne de communication numérique", "cartes": [{"id": "cam01", "q": "Qu'est-ce qu'une campagne 360 ?", "r": "Une campagne qui combine plusieurs canaux autour d'un même message et d'une même identité."}, {"id": "cam02", "q": "Payé, possédé ou gagné ? Un article du journal local sur la friperie.", "r": "Un média gagné.", "p": "Contraste. Une annonce payée sur un moteur de recherche est un média payé."}, {"id": "cam03", "q": "Citez les quatre étapes du parcours client en ligne.", "r": "Découvrir, s'intéresser, agir, revenir."}, {"id": "cam04", "q": "Une campagne obtient 20 000 vues et aucune vente. À quel passage du parcours faut-il agir ?", "r": "Au passage de l'intérêt à l'action.", "p": "Par exemple un appel à l'action plus clair, une page de destination simple ou une offre."}, {"id": "cam05", "q": "Pourquoi faut-il toujours noter la date d'une statistique sur les réseaux sociaux ?", "r": "Les usages changent très vite. Un chiffre d'il y a trois ans peut ne plus être vrai."}, {"id": "cam06", "q": "Selon quels quatre critères note-t-on un réseau social pour une campagne ?", "r": "La cible, le format, les ressources et l'objectif.", "p": "Mieux vaut deux réseaux bien tenus que cinq comptes abandonnés."}, {"id": "cam07", "q": "Quels deux réseaux pour un escape game qui vise les sorties d'équipe en entreprise ?", "r": "LinkedIn, où se trouvent les responsables RH, et Instagram pour montrer l'ambiance."}, {"id": "cam08", "q": "Lors d'une veille, aucun des trois concurrents ne montre ses prix. Qu'en concluez-vous ?", "r": "C'est une occasion de se différencier par la transparence, en affichant clairement les prix."}, {"id": "cam09", "q": "Veille ou copie ? Reprendre le visuel et le slogan d'un concurrent.", "r": "Une copie, à ne jamais faire.", "p": "On s'inspire d'un format ou d'une idée. Copier peut violer le droit d'auteur ou être déloyal."}, {"id": "cam10", "q": "Qui une publication organique touche-t-elle, et qui une publication sponsorisée ?", "r": "L'organique touche surtout les abonnés et leurs proches. Le sponsorisé touche des personnes choisies par âge, lieu et intérêts."}, {"id": "cam11", "q": "Quel contenu vaut-il la peine de sponsoriser ?", "r": "Un contenu qui fonctionne déjà en organique, pour une cible précise et une durée courte."}, {"id": "cam12", "q": "Pourquoi ne pas sponsoriser une publication pour toute la Suisse pendant un an avec 100 francs ?", "r": "Le budget serait dilué sur une cible trop large et une durée trop longue. L'effet serait presque nul."}, {"id": "cam13", "q": "Acheter 1 000 abonnés pour paraître plus crédible, est-ce une bonne idée ?", "r": "Non. Cela n'apporte aucun client et nuit à la crédibilité."}, {"id": "cam14", "q": "Quelle différence entre l'identité visuelle et la charte graphique ?", "r": "L'identité visuelle réunit les éléments qui font reconnaître la marque. La charte graphique fixe les règles d'utilisation de ces éléments."}, {"id": "cam15", "q": "Trois stagiaires publient pour la même marque, chacun avec ses couleurs. Quel avantage de la charte manque ?", "r": "La cohérence, et donc la reconnaissance."}, {"id": "cam16", "q": "Un logo contient le nom, un slogan, trois dessins et six couleurs. Que conseillez-vous ?", "r": "Le simplifier, garder le nom et un seul symbole, deux ou trois couleurs, et le tester en tout petit.", "p": "Exemple de test. Le logo reste-t-il lisible dans le rond d'une photo de profil ?"}, {"id": "cam17", "q": "Pourquoi un texte jaune clair sur fond blanc pose-t-il problème ?", "r": "Le contraste est trop faible. Le texte est difficile à lire, surtout sur téléphone ou pour les personnes malvoyantes."}, {"id": "cam18", "q": "Pourquoi ajouter des sous-titres à une vidéo courte ?", "r": "Beaucoup de personnes regardent sans le son. Avec des sous-titres, la vidéo reste compréhensible."}, {"id": "cam19", "q": "Sur dix publications prévues, huit sont des promotions. Que proposez-vous ?", "r": "Remplacer des promotions par des contenus utiles ou divertissants, pour revenir à environ deux promotions sur dix.", "p": "La règle des 80/20 est un repère pratique, pas une norme scientifique."}, {"id": "cam20", "q": "Informatif ou promotionnel ? « Astuce pour garder les pâtes fraîches. »", "r": "Informatif.", "p": "Pourquoi. Le contenu est utile, sans vente directe."}, {"id": "cam21", "q": "Pourquoi une légende qui commence par « Bonjour à tous » est-elle faible ?", "r": "La première ligne doit être une accroche. Sinon la personne décroche avant de lire la suite."}, {"id": "cam22", "q": "Un glacier veut mettre un tube connu dans son Reel publicitaire. Que lui dites-vous ?", "r": "Sans licence, c'est interdit pour un usage commercial. Il doit choisir une musique autorisée pour cet usage."}, {"id": "cam23", "q": "Avant de publier la photo d'une personne reconnaissable, que faut-il faire ?", "r": "Lui demander son accord.", "p": "Base. La protection de la personnalité, dans le Code civil."}, {"id": "cam24", "q": "Un bar à jeux veut envoyer sa newsletter à 300 adresses copiées d'un annuaire. Que lui répondez-vous ?", "r": "C'est interdit sans consentement préalable des destinataires (LCD). Il doit proposer une inscription volontaire."}, {"id": "cam25", "q": "Que signifie une inscription en opt-in à une newsletter ?", "r": "La personne coche elle-même la case pour s'inscrire.", "p": "Chaque envoi contient aussi un lien de désinscription gratuit."}, {"id": "cam26", "q": "Un groupe prévoit douze publications la première semaine, puis plus rien. Que lui conseillez-vous ?", "r": "Répartir les publications régulièrement, par exemple trois par semaine pendant quatre semaines."}, {"id": "cam27", "q": "Une story invite à réserver le tournoi, mais le lien mène à la page d'accueil. Que proposez-vous ?", "r": "Une page de destination dédiée, avec la date, le prix et un seul bouton « Je réserve »."}, {"id": "cam28", "q": "Pourquoi garder une réserve dans le budget d'une campagne ?", "r": "Pour sponsoriser le contenu qui marche le mieux."}]}, {"id": "c6", "titre": "Chapitre 33, Mesurer et analyser pour optimiser sa communication", "cartes": [{"id": "mes01", "q": "Qu'est-ce que le controlling marketing ?", "r": "Mesurer les résultats des actions de marketing, les comparer aux objectifs et décider des corrections."}, {"id": "mes02", "q": "Une agence annonce 12 000 vues et 300 nouveaux abonnés. L'objectif était 40 réservations. Que lui demandez-vous ?", "r": "Combien de réservations la campagne a produit, et comment elles ont été mesurées.", "p": "Vues et abonnés sont des chiffres de vanité s'ils ne sont pas reliés à l'objectif."}, {"id": "mes03", "q": "Qu'est-ce qu'un KPI ?", "r": "Un indicateur clé de performance, un chiffre qui montre si l'on se rapproche de l'objectif."}, {"id": "mes04", "q": "Quelle différence entre la portée et les vues ?", "r": "La portée compte les personnes différentes. Les vues comptent les affichages, une même personne peut compter plusieurs fois."}, {"id": "mes05", "q": "Quel indicateur pour savoir combien de personnes différentes ont vu une publication ?", "r": "La portée."}, {"id": "mes06", "q": "Quel indicateur pour savoir si une publicité lasse, parce que les mêmes personnes la voient trop souvent ?", "r": "La fréquence moyenne, vues ÷ portée.", "p": "Si elle monte trop, on change de visuel ou on élargit la cible."}, {"id": "mes07", "q": "Une publicité a 18 000 vues pour une portée de 6 000 personnes. Que signifie la fréquence de 3 ?", "r": "Chaque personne l'a vue trois fois en moyenne."}, {"id": "mes08", "q": "Pourquoi un partage ou un enregistrement compte-t-il plus qu'une mention j'aime ?", "r": "Il montre un intérêt plus fort. La personne veut montrer ou garder le contenu."}, {"id": "mes09", "q": "Le même carrousel a un taux d'engagement de 6 % par portée et de 12 % par abonnés. Lequel est faux ?", "r": "Aucun. La base n'est pas la même, personnes touchées ou abonnés.", "p": "Dans un rapport, on indique toujours la formule utilisée."}, {"id": "mes10", "q": "Quelle différence entre le taux d'engagement et le taux de clics (CTR) ?", "r": "L'engagement mesure les réactions au contenu. Le CTR mesure les clics, le passage vers le site."}, {"id": "mes11", "q": "Quel indicateur pour savoir si une publicité donne envie de cliquer ?", "r": "Le taux de clics (CTR), clics ÷ vues × 100."}, {"id": "mes12", "q": "Quel indicateur pour savoir quelle part des visiteurs d'une page de réservation réservent vraiment ?", "r": "Le taux de conversion, conversions ÷ visites × 100.", "p": "Une conversion est l'action voulue, un achat, une réservation, une inscription."}, {"id": "mes13", "q": "CTR ou taux de conversion ? « Les visiteurs de la page achètent-ils ? »", "r": "Le taux de conversion.", "p": "Contraste. Le CTR mesure le clic, avant l'arrivée sur la page."}, {"id": "mes14", "q": "Quel indicateur pour savoir combien un client dépense en moyenne à chaque commande ?", "r": "Le panier moyen, chiffre d'affaires ÷ nombre de commandes."}, {"id": "mes15", "q": "Quel indicateur pour savoir combien coûte chaque visiteur amené sur le site par la publicité ?", "r": "Le coût par clic (CPC), dépenses ÷ clics."}, {"id": "mes16", "q": "Pourquoi le coût par résultat est-il souvent plus utile que le coût par clic ?", "r": "Il mesure le prix de ce qui compte vraiment, une vente ou une inscription. Beaucoup de clics peuvent donner peu de ventes."}, {"id": "mes17", "q": "Quelle différence entre le ROAS et le ROI ?", "r": "Le ROAS utilise le chiffre d'affaires. Le ROI utilise la marge, ce qui reste après avoir payé les produits vendus."}, {"id": "mes18", "q": "« Le ROAS est de 4, la campagne est très rentable. » Quelle information manque pour l'affirmer ?", "r": "La marge brute, pour calculer le ROI.", "p": "Avec une marge faible, une campagne peut vendre beaucoup et perdre de l'argent."}, {"id": "mes19", "q": "Dépenses 500 francs, chiffre d'affaires 1 000 francs, marge brute 30 %. La campagne est-elle rentable ?", "r": "Non. Le ROAS est de 2, mais le ROI est de −40 %.", "p": "Calcul. Marge de 300 francs, puis (300 − 500) ÷ 500 × 100."}, {"id": "mes20", "q": "Où trouver combien de visiteurs du site viennent d'Instagram ?", "r": "Dans Google Analytics 4, qui mesure ce qui se passe sur le site et la provenance des visites.", "p": "Contraste. Les statistiques du réseau ne voient pas ce qui se passe sur le site."}, {"id": "mes21", "q": "Pourquoi utiliser un code promo propre à la campagne ?", "r": "Pour relier chaque vente précise à la campagne."}, {"id": "mes22", "q": "Objectif 40 ventes, résultat 30. Quels sont l'écart et le taux de réalisation ?", "r": "Écart, moins 10 ventes. Taux de réalisation, 75 %.", "p": "Calcul. Résultat − objectif, puis résultat ÷ objectif × 100."}, {"id": "mes23", "q": "Taux de réalisation des objectifs, portée 122 %, CTR 93 %, conversion 33 %. Où est le maillon faible ?", "r": "La page de réservation, après le clic.", "p": "On lit le tableau dans l'ordre du parcours. Plus de publicité ne servirait à rien."}, {"id": "mes24", "q": "La portée chute de 1 900 à 450 en une semaine. Que faire d'abord ?", "r": "Chercher la cause de cette anomalie avant de corriger.", "p": "Exemples de causes. Un budget épuisé, une publication interrompue."}, {"id": "mes25", "q": "Citez deux actions pour améliorer un taux de conversion faible.", "r": "Par exemple une page de destination plus simple avec un seul bouton, moins de champs, un prix visible."}, {"id": "mes26", "q": "Test A/B. L'annonce B change l'image, le texte et la cible, et marche mieux. Peut-on conclure que l'image B est meilleure ?", "r": "Non. Trois variables ont changé, on ne sait pas ce qui a fait la différence.", "p": "Un test A/B ne change qu'une variable, en même temps, avec un indicateur choisi avant."}, {"id": "mes27", "q": "Le taux d'engagement passe de 4 % à 4,4 %. Comment exprimer l'écart ?", "r": "0,4 point.", "p": "Entre deux pourcentages, l'écart se dit en points. La hausse relative serait de 10 %."}, {"id": "mes28", "q": "Que contient un rapport de résultats, en plus des chiffres clés ?", "r": "Ce qui a marché, ce qui a bloqué et pourquoi, trois recommandations chiffrées et la date de la prochaine mesure."}]}]}</script>
+<script>
+/* Moteur de flashcards (11.12.2026). Boîtes de Leitner enregistrées sur l'appareil seulement, sous une clé propre à la page.
+   L'élève n'est jamais obligé de répondre ni de s'évaluer, « Suivante → » est toujours disponible. */
+(function(){
+  "use strict";
+  var DATA = JSON.parse(document.getElementById("fc-data").textContent);
+  var CLE = DATA.cle;
+  var INTERVALLES = [0, 1, 3, 7, 14]; // jours avant le prochain rappel, boîtes 1 à 5
+  var vue = document.getElementById("fc-vue"), annonce = document.getElementById("fc-annonce"), titre = document.getElementById("fc-titre");
+  var etat = lire(), memoireSeule = false, seance = null, paquetCourant = null;
+
+  /* ---------- enregistrement ---------- */
+  function lire(){
+    try {
+      var o = JSON.parse(localStorage.getItem(CLE) || "null");
+      if (o && typeof o === "object" && o.cartes && typeof o.cartes === "object") return o;
+    } catch(e){}
+    return {v:1, cartes:{}};
+  }
+  function ecrire(){
+    try { localStorage.setItem(CLE, JSON.stringify(etat)); memoireSeule = false; }
+    catch(e){ memoireSeule = true; }
+  }
+  /* ---------- dates ---------- */
+  function jour(d){ d = d || new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  function plus(n){ var d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + n); return jour(d); }
+  var JOURS = ["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"], MOIS = ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+  function dateLisible(s){
+    if (s <= jour()) return "aujourd'hui";
+    if (s === plus(1)) return "demain";
+    var p = s.split("-"), d = new Date(+p[0], +p[1] - 1, +p[2]);
+    return "le " + JOURS[d.getDay()] + " " + d.getDate() + (d.getDate() === 1 ? "er" : "") + " " + MOIS[d.getMonth()];
+  }
+  /* ---------- cartes ---------- */
+  function info(id){ var c = etat.cartes[id]; return c && typeof c.b === "number" ? c : {b:1, d:jour(), nouv:true}; }
+  function aRevoir(id){ return info(id).d <= jour(); }
+  function marquee(id){ var c = etat.cartes[id]; return !!(c && c.r === 3); }
+  function paquet(id){ for (var i = 0; i < DATA.paquets.length; i++) if (DATA.paquets[i].id === id) return DATA.paquets[i]; return null; }
+  function dues(p){ return p.cartes.filter(function(c){ return aRevoir(c.id); }); }
+  function prochain(p){
+    var m = null; p.cartes.forEach(function(c){ var d = info(c.id).d; if (d > jour() && (!m || d < m)) m = d; });
+    return m;
+  }
+  function melanger(t){ t = t.slice(); for (var i = t.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)), x = t[i]; t[i] = t[j]; t[j] = x; } return t; }
+  function noter(id, note){
+    var c = info(id), b = c.b;
+    if (note === 1) b = Math.min(b + 1, 5);
+    else if (note === 3) b = 1;
+    etat.cartes[id] = {b:b, d: note === 3 ? jour() : plus(INTERVALLES[b - 1]), r:note};
+    ecrire();
+  }
+  /* ---------- outils d'affichage ---------- */
+  function h(tag, attrs){
+    var e = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function(k){
+      var v = attrs[k]; if (v == null || v === false) return;
+      if (k === "texte") e.textContent = v; else if (k === "clic") e.addEventListener("click", v); else e.setAttribute(k, v === true ? "" : v);
+    });
+    for (var i = 2; i < arguments.length; i++){ var x = arguments[i]; if (x == null) continue; e.appendChild(typeof x === "string" ? document.createTextNode(x) : x); }
+    return e;
+  }
+  /* Les formules Excel (commençant par =) et les symboles isolés s'affichent en police à chasse fixe */
+  function texteRiche(t){
+    var f = document.createDocumentFragment();
+    String(t).split(/(=[A-ZÉ.]+\([^]*?\)(?=[\s.,]|$)|[A-Z]\d+(?:<>|>=|<=|=|>|<)(?:"[^"]*"|\d+)|#[A-Z\/0!?]+)/).forEach(function(s, i){
+      if (!s) return; f.appendChild(i % 2 ? h("span", {"class":"fc-formule", texte:s}) : document.createTextNode(s));
+    });
+    return f;
+  }
+  function dire(t){ annonce.textContent = ""; setTimeout(function(){ annonce.textContent = t; }, 50); }
+  function focaliser(el){ if (!el) return; if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "-1"); el.focus({preventScroll:true}); }
+  function haut(){ try { window.scrollTo(0, 0); } catch(e){} }
+  function avertissementMemoire(){ return memoireSeule ? h("p", {"class":"fc-note", texte:"Votre progression ne peut pas être enregistrée sur cet appareil. Les cartes restent utilisables pendant cette visite."}) : document.createTextNode(""); }
+  function nbCartes(n){ return n + (n > 1 ? " cartes" : " carte"); }
+
+  /* ---------- accueil : choix du paquet ---------- */
+  function accueil(){
+    seance = null; paquetCourant = null; titre.textContent = "Flashcards"; document.title = DATA.titreOnglet;
+    var l = h("ul", {"class":"fc-liste"});
+    DATA.paquets.forEach(function(p){
+      var n = dues(p).length;
+      l.appendChild(h("li", {"class":"fc-paquet"},
+        h("div", null, h("h3", {texte:p.titre}), h("p", {texte: nbCartes(p.cartes.length) + ", " + (n ? n + " à revoir aujourd'hui" : "rien à revoir aujourd'hui")})),
+        h("a", {"class":"btn", href:"#" + p.id, "aria-label":"Ouvrir le paquet " + p.titre}, "Ouvrir →")));
+    });
+    vue.replaceChildren(h("p", {texte:"Choisissez un paquet. Chaque carte pose une question, vous cherchez la réponse de mémoire, puis vous la vérifiez."}), l, avertissementMemoire());
+    focaliser(titre);
+  }
+  /* ---------- accueil d'un paquet ---------- */
+  function ouvrirPaquet(p){
+    seance = null; paquetCourant = p; titre.textContent = p.titre; document.title = "Flashcards, " + p.titre;
+    var n = dues(p).length, nr = p.cartes.filter(function(c){ return marquee(c.id); }).length, pr = prochain(p);
+    var boites = [0,0,0,0,0]; p.cartes.forEach(function(c){ boites[info(c.id).b - 1]++; });
+    var lb = h("ul", {"class":"fc-boites", "aria-label":"Répartition des cartes dans les cinq boîtes"});
+    boites.forEach(function(x, i){ lb.appendChild(h("li", null, h("b", {texte:String(x)}), "boîte " + (i + 1))); });
+    var bloc = h("section", {"class":"fc-bloc", "aria-labelledby":"fc-jour"},
+      h("p", {"class":"fc-chiffre", id:"fc-jour"}, String(n)),
+      h("p", {texte: n ? (n > 1 ? "cartes à revoir aujourd'hui, sur " : "carte à revoir aujourd'hui, sur ") + p.cartes.length + "." : "Aucune carte à revoir aujourd'hui." + (pr ? " Prochain rappel " + dateLisible(pr) + "." : "")}),
+      h("div", {"class":"fc-actions"},
+        h("button", {type:"button", "class":"btn", disabled: n ? null : true, clic:function(){ demarrer(p, "jour"); }}, "Cartes du jour →"),
+        h("button", {type:"button", "class":"btn sec", clic:function(){ demarrer(p, "tout"); }}, "Tout réviser"),
+        nr ? h("button", {type:"button", "class":"btn sec", clic:function(){ demarrer(p, "revoir"); }}, "Seulement les cartes à revoir (" + nr + ")") : null));
+    var retour = DATA.paquets.length > 1 ? h("button", {type:"button", "class":"fc-retour", clic:function(){ aller(""); }}, "← Tous les paquets") : null;
+    vue.replaceChildren(retour || document.createTextNode(""), bloc,
+      h("p", {"class":"fc-note"}, "Une carte sue monte d'une boîte et revient plus tard (le jour même, puis après 1, 3, 7 et 14 jours). Une carte à revoir retourne en boîte 1."),
+      lb, avertissementMemoire());
+    focaliser(titre);
+  }
+  /* ---------- séance ---------- */
+  function demarrer(p, mode){
+    var t = mode === "jour" ? dues(p) : mode === "revoir" ? p.cartes.filter(function(c){ return marquee(c.id); }) : p.cartes;
+    if (!t.length) return ouvrirPaquet(p);
+    seance = {p:p, file:melanger(t), i:0, vues:{}, res:{}, passees:{}, retournee:false, total:t.length};
+    afficherCarte();
+  }
+  function carteCourante(){ return seance && seance.file[seance.i]; }
+  function afficherCarte(){
+    var c = carteCourante(); if (!c) return bilan();
+    seance.retournee = false; seance.vues[c.id] = true;
+    var rang = seance.i + 1, total = seance.file.length;
+    var recto = h("div", {"class":"fc-face fc-recto"}, h("p", {"class":"fc-etiq", texte:"Question"}), h("p", {"class":"fc-q", id:"fc-q"}, texteRiche(c.q)));
+    var verso = h("div", {"class":"fc-face fc-verso", "aria-hidden":"true"},
+      h("p", {"class":"fc-etiq", texte:"Réponse"}), h("p", {"class":"fc-r"}, texteRiche(c.r)),
+      c.p ? h("p", {"class":"fc-p"}, texteRiche(c.p)) : null,
+      c.enr ? h("p", {"class":"fc-plus"}, h("b", {texte:"Exemple réel, pour aller plus loin. "}), "Source " + c.enr + ".") : null,
+      c.plus ? h("p", {"class":"fc-plus"}, h("b", {texte:"Pour aller plus loin. "}), c.plus + ".") : null);
+    var carte = h("div", {"class":"fc-carte", id:"fc-carte", tabindex:"-1", role:"group", "aria-roledescription":"carte", "aria-labelledby":"fc-q"}, recto, verso);
+    var voir = h("button", {type:"button", "class":"btn", id:"fc-voir", clic:retourner}, "Voir la réponse");
+    var eval_ = h("div", {"class":"fc-eval", id:"fc-eval", role:"group", "aria-label":"Vous évaluer", hidden:true},
+      boutonNote(1, "Je savais"), boutonNote(2, "Presque"), boutonNote(3, "À revoir"));
+    var suivante = h("button", {type:"button", "class":"btn discret", id:"fc-suivante", clic:passer}, "Suivante →");
+    var fin = h("button", {type:"button", "class":"fc-retour", clic:bilan}, "Terminer la séance");
+    vue.replaceChildren(
+      h("div", {"class":"fc-haut"}, h("p", {"class":"fc-pos", texte:"Carte " + rang + " sur " + total}), fin),
+      h("div", {"class":"fc-piste", "aria-hidden":"true"}, h("i", {style:"width:" + Math.round(100 * (rang - 1) / total) + "%"})),
+      h("div", {"class":"fc-scene"}, carte),
+      eval_,
+      h("div", {"class":"fc-bas"}, voir, suivante),
+      h("p", {"class":"fc-aide"}, "Au clavier, ", h("kbd", {texte:"Espace"}), " ou ", h("kbd", {texte:"Entrée"}), " pour voir la réponse, ", h("kbd", {texte:"1"}), " ", h("kbd", {texte:"2"}), " ou ", h("kbd", {texte:"3"}), " pour vous évaluer, ", h("kbd", {texte:"→"}), " pour passer à la suivante. Rien n'est obligatoire."),
+      avertissementMemoire() || document.createTextNode(""));
+    focaliser(carte);
+  }
+  function boutonNote(n, txt){
+    return h("button", {type:"button", "class":"btn sec", "data-note":String(n), clic:function(){ evaluer(n); }}, h("span", {"class":"n", "aria-hidden":"true", texte:String(n)}), txt);
+  }
+  function retourner(){
+    if (!seance || seance.retournee) return;
+    var c = carteCourante(); seance.retournee = true;
+    var carte = document.getElementById("fc-carte");
+    carte.classList.add("retournee");
+    carte.querySelector(".fc-recto").setAttribute("aria-hidden", "true");
+    carte.querySelector(".fc-verso").removeAttribute("aria-hidden");
+    carte.removeAttribute("aria-labelledby"); carte.setAttribute("aria-label", "Réponse");
+    document.getElementById("fc-eval").hidden = false;
+    var v = document.getElementById("fc-voir"); if (v) v.remove();
+    dire("Réponse. " + c.r + (c.p ? " " + c.p : ""));
+    focaliser(carte);
+  }
+  function evaluer(n){
+    if (!seance) return;
+    if (!seance.retournee) return; /* on s'évalue après avoir vu la réponse */
+    var c = carteCourante(); noter(c.id, n); seance.res[c.id] = n;
+    if (n === 3){ /* la carte revient plus loin dans la même séance */
+      var pos = Math.min(seance.file.length, seance.i + 4);
+      seance.file.splice(pos, 0, c);
+    }
+    seance.i++; afficherCarte();
+  }
+  function passer(){ if (!seance) return; var c = carteCourante(); if (c) seance.passees[c.id] = true; seance.i++; afficherCarte(); }
+  /* ---------- bilan ---------- */
+  function bilan(){
+    if (!seance) return;
+    /* une carte affichée puis laissée en fin de séance ne compte ni comme passée ni comme vue */
+    var p = seance.p, r = seance.res, comptes = {1:0, 2:0, 3:0}, passees = 0;
+    var ids = Object.keys(seance.vues).filter(function(id){ return r[id] || seance.passees[id]; });
+    ids.forEach(function(id){ if (r[id]) comptes[r[id]]++; else passees++; });
+    seance = null;
+    var n = dues(p).length, pr = prochain(p);
+    var rappel = n ? "Il reste " + nbCartes(n) + " à revoir aujourd'hui." : pr ? "Prochain rappel " + dateLisible(pr) + "." : "";
+    var l = h("ul", {"class":"fc-bilan"},
+      h("li", null, h("b", {texte:String(comptes[1])}), "je savais"),
+      h("li", null, h("b", {texte:String(comptes[2])}), "presque"),
+      h("li", null, h("b", {texte:String(comptes[3])}), "à revoir"),
+      h("li", null, h("b", {texte:String(passees)}), passees > 1 ? "cartes passées" : "carte passée"));
+    var nr = p.cartes.filter(function(c){ return marquee(c.id); }).length;
+    titre.textContent = "Séance terminée";
+    vue.replaceChildren(
+      h("section", {"class":"fc-bloc", "aria-label":"Bilan de la séance"},
+        h("p", {texte: p.titre + ", " + nbCartes(ids.length) + " vues."}), l, h("p", {id:"fc-rappel", texte:rappel}),
+        h("div", {"class":"fc-actions"},
+          nr ? h("button", {type:"button", "class":"btn", clic:function(){ demarrer(p, "revoir"); }}, "Revoir les cartes à revoir (" + nr + ")") : null,
+          h("button", {type:"button", "class":nr ? "btn sec" : "btn", clic:function(){ ouvrirPaquet(p); }}, "Retour au paquet"))),
+      avertissementMemoire() || document.createTextNode(""));
+    dire("Séance terminée. " + comptes[1] + " je savais, " + comptes[2] + " presque, " + comptes[3] + " à revoir, " + passees + " passées. " + rappel);
+    focaliser(titre);
+  }
+  /* ---------- clavier ---------- */
+  document.addEventListener("keydown", function(e){
+    if (!seance || e.altKey || e.ctrlKey || e.metaKey) return;
+    var t = e.target, tag = t && t.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+    var surBouton = tag === "BUTTON" || tag === "A";
+    if ((e.key === " " || e.key === "Enter") && !surBouton){ e.preventDefault(); if (!seance.retournee) retourner(); return; }
+    if (e.key === "ArrowRight"){ e.preventDefault(); passer(); return; }
+    if (seance.retournee && (e.key === "1" || e.key === "2" || e.key === "3")){ e.preventDefault(); evaluer(+e.key); }
+  });
+  /* ---------- ancres #c1, #c2 ---------- */
+  function aller(a){ if (location.hash.replace("#", "") === a) router(); else location.hash = a; }
+  function router(){
+    var a = location.hash.replace("#", ""), p = paquet(a);
+    haut();
+    if (p) ouvrirPaquet(p); else if (DATA.paquets.length === 1) ouvrirPaquet(DATA.paquets[0]); else accueil();
+  }
+  window.addEventListener("hashchange", router);
+  /* Mouvement réduit : le verso remplace le recto, sans retournement */
+  try { var mq = window.matchMedia("(prefers-reduced-motion: reduce)"); var maj = function(){ document.documentElement.classList.toggle("sans-3d", mq.matches); }; maj(); if (mq.addEventListener) mq.addEventListener("change", maj); } catch(e){}
+  router();
+})();
+</script>
+</body>
+</html>
