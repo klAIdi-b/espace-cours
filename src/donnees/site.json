@@ -1803,7 +1803,32 @@
     "ressources-economie",
     "cfc-comptabilite"
    ],
-   "cours": []
+   "cours": [
+    {
+     "id": "mp-finances-comptabilite",
+     "titre": "Finances et comptabilité",
+     "classe": "Maturité professionnelle",
+     "matiere": "finances",
+     "description": "Pratiquer la comptabilité suisse à votre rythme.",
+     "chapitres": [
+      {
+       "id": "c1",
+       "titre": "S'entraîner avec TaCompta",
+       "resume": "Des notions courtes, des dossiers d'entreprises fictives et une correction immédiate, pour pratiquer la comptabilité suisse à votre rythme.",
+       "visible": true,
+       "ressources": [
+        {
+         "id": "rc474b827",
+         "titre": "TaCompta, apprendre la comptabilité en pratiquant",
+         "type": "lien",
+         "url": "https://klaidi-b.github.io/compta-pme/",
+         "date": "11.12.2026"
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "ressources",
@@ -1999,6 +2024,14 @@
   {
    "quand": "2026-12-11T17:19:50.000Z",
    "resume": "Lien vers TaCompta ajouté (Comptabilité, 1re CFC)"
+  },
+  {
+   "quand": "2026-12-11T17:29:18.000Z",
+   "resume": "1 cours ajouté (Finances et comptabilité)"
+  },
+  {
+   "quand": "2026-12-11T17:29:19.000Z",
+   "resume": "Lien vers TaCompta ajouté (Maturité professionnelle)"
   }
  ]
 }
