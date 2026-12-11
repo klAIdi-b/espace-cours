@@ -1552,6 +1552,21 @@
        ]
       },
       {
+       "id": "c2",
+       "titre": "S'entraîner avec TaCompta",
+       "resume": "Des notions courtes, des dossiers d'entreprises fictives et une correction immédiate, pour pratiquer la comptabilité suisse à votre rythme.",
+       "visible": true,
+       "ressources": [
+        {
+         "id": "r4df9e4a9",
+         "titre": "TaCompta, apprendre la comptabilité en pratiquant",
+         "type": "lien",
+         "url": "https://klaidi-b.github.io/compta-pme/",
+         "date": "11.12.2026"
+        }
+       ]
+      },
+      {
        "id": "corrections-video",
        "titre": "Corrections en vidéo",
        "resume": "Accessible uniquement avec votre adresse eduge (ne fonctionne pas avec votre adresse personnelle).",
@@ -1980,6 +1995,10 @@
   {
    "quand": "2026-12-11T16:32:15.000Z",
    "resume": "18 ressources ajoutées (Flashcards préqualifiant, 1re CFC et 3e CFC)"
+  },
+  {
+   "quand": "2026-12-11T17:19:50.000Z",
+   "resume": "Lien vers TaCompta ajouté (Comptabilité, 1re CFC)"
   }
  ]
 }
