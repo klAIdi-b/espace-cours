@@ -4,7 +4,7 @@
   "soustitre": "",
   "titreAccueil": "Vos cours, vos exercices, votre rythme",
   "message": "Choisissez votre classe et commencez. Chaque exercice se corrige tout de suite, sur ordinateur comme sur téléphone.",
-  "maj": "09.12.2026",
+  "maj": "11.12.2026",
   "rev": "fiscalab041226",
   "aliasClasses": {
    "classe-3e-annee-cfc": "3e CFC",
@@ -481,6 +481,13 @@
          "url": "ressources/revisions-democratie-et-medias.html",
          "date": "27.09.2026",
          "artefact": "https://claude.ai/artifact/YH7NLChgL48fyXUDwrLZQr"
+        },
+        {
+         "id": "r65cf0bad",
+         "titre": "Flashcards, Démocratie et médias",
+         "type": "revision",
+         "url": "ressources/flashcards-afp-a1.html#c1",
+         "date": "11.12.2026"
         }
        ]
       },
@@ -499,6 +506,13 @@
          "url": "ressources/revisions-gerer-les-changements.html",
          "date": "06.11.2026",
          "artefact": "https://claude.ai/artifact/YcQAd5xxprLHt4LrjVe7po"
+        },
+        {
+         "id": "r65cf0bae",
+         "titre": "Flashcards, Gérer les changements",
+         "type": "revision",
+         "url": "ressources/flashcards-afp-a1.html#c2",
+         "date": "11.12.2026"
         }
        ]
       },
@@ -532,6 +546,13 @@
          "url": "ressources/revisions-fonctions-et-organisation.html",
          "date": "12.10.2026",
          "artefact": "https://claude.ai/artifact/3CuYMa8iPdgWptZ8xstMNH"
+        },
+        {
+         "id": "r65cf0baf",
+         "titre": "Flashcards, Fonctions et organisation",
+         "type": "revision",
+         "url": "ressources/flashcards-afp-c2.html#c1",
+         "date": "11.12.2026"
         }
        ]
       },
@@ -589,6 +610,13 @@
          "url": "ressources/atelier-evenements-d1.html",
          "date": "06.11.2026",
          "artefact": "https://claude.ai/artifact/8P9wxH69a9irHLcY2TTwcG"
+        },
+        {
+         "id": "r65cf0bb0",
+         "titre": "Flashcards, Planifier un petit évènement",
+         "type": "revision",
+         "url": "ressources/flashcards-afp-d1.html#c1",
+         "date": "11.12.2026"
         }
        ]
       },
@@ -623,6 +651,13 @@
          "url": "ressources/revision-assurances.html",
          "date": "23.11.2026",
          "artefact": "https://claude.ai/artifact/BsWgCwtVXgguXc4ym5WVWy"
+        },
+        {
+         "id": "r65cf0bb1",
+         "titre": "Flashcards, Les assurances",
+         "type": "revision",
+         "url": "ressources/flashcards-afp2-a.html#c1",
+         "date": "11.12.2026"
         }
        ]
       },
@@ -804,6 +839,13 @@
          "url": "ressources/revisions-espacees.html",
          "date": "21.11.2026",
          "artefact": "https://claude.ai/artifact/XCU3PRqR66D4Sg1UXApviv"
+        },
+        {
+         "id": "r65cf0bb2",
+         "titre": "Flashcards, Protéger les données",
+         "type": "revision",
+         "url": "ressources/flashcards-cfc-dco-e12.html#c1",
+         "date": "11.12.2026"
         }
        ]
       },
@@ -830,6 +872,13 @@
          "url": "ressources/revisions-espacees.html",
          "date": "21.11.2026",
          "artefact": "https://claude.ai/artifact/XCU3PRqR66D4Sg1UXApviv"
+        },
+        {
+         "id": "r65cf0bb3",
+         "titre": "Flashcards, Le droit d'auteur",
+         "type": "revision",
+         "url": "ressources/flashcards-cfc-dco-e12.html#c2",
+         "date": "11.12.2026"
         }
        ]
       },
@@ -862,6 +911,13 @@
          "url": "ressources/fonctions-excel-e3.html",
          "date": "29.09.2026",
          "artefact": "https://claude.ai/artifact/Dd5EFiUMCDuSH2miswyrCR"
+        },
+        {
+         "id": "r65cf0bb4",
+         "titre": "Flashcards, Fonctions Excel",
+         "type": "revision",
+         "url": "ressources/flashcards-cfc-dco-e3.html#c1",
+         "date": "11.12.2026"
         }
        ]
       },
@@ -1790,6 +1846,10 @@
   {
    "quand": "2026-12-09T17:05:19.000Z",
    "resume": "1 cours ajouté, 6 ressources ajoutées (Mini-jeux CFC de 3e)"
+  },
+  {
+   "quand": "2026-12-11T15:53:17.000Z",
+   "resume": "8 ressources ajoutées (Flashcards, un paquet par chapitre)"
   }
  ]
 }

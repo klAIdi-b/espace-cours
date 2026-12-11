@@ -1272,7 +1272,10 @@ var TRANSFERT = (function(){
     ["dc-eval2-remediation-v1","remplacer","remediation-evaluation-2"], ["dc-eval2-revision-v1","remplacer","revisions-evaluation-2"],
     ["2afp-assurances-revision-v1","remplacer","revision-assurances"], ["2cd-e12-ch17-droit-auteur-revision-v1","remplacer","revisions-droit-d-auteur"],
     ["a1-changements-revision-v1","remplacer","revisions-gerer-les-changements"], ["c2-ca32-revision-v1","remplacer","revisions-fonctions-et-organisation"],
-    ["ca4a-revision-v1","remplacer","revisions-democratie-et-medias"]
+    ["ca4a-revision-v1","remplacer","revisions-democratie-et-medias"],
+    /* Flashcards (11.12.2026) : une clé par page, boîtes de Leitner */
+    ["flashcards-afp-a1:v1","remplacer","flashcards-afp-a1"], ["flashcards-afp-c2:v1","remplacer","flashcards-afp-c2"], ["flashcards-afp-d1:v1","remplacer","flashcards-afp-d1"],
+    ["flashcards-afp2-a:v1","remplacer","flashcards-afp2-a"], ["flashcards-cfc-dco-e12:v1","remplacer","flashcards-cfc-dco-e12"], ["flashcards-cfc-dco-e3:v1","remplacer","flashcards-cfc-dco-e3"]
   ];
   var bureau = ["premier-jour-a-l-accueil","le-telephone-sonne","le-client-mecontent","la-facture-en-double","commande-urgente-de-materiel","un-client-reclame-par-e-mail","les-priorites-du-lundi-matin","organiser-une-seance-d-equipe","une-information-confidentielle","tension-avec-un-collegue","relancer-un-bon-client","erreur-de-livraison"];
   var exos = ["premier-jour-a-l-accueil-exercice","le-telephone-sonne-exercice","client-mecontent-exercice","facture-en-double-exercice","commande-urgente-exercice","reclamation-client-exercice","priorites-du-lundi-exercice","seance-d-equipe-exercice","information-confidentielle-exercice","tension-avec-un-collegue-exercice","relancer-un-bon-client-exercice","erreur-de-livraison-exercice"];
@@ -2081,7 +2084,7 @@ function rendre(){
   /* Identité Geist, étape 2 (10.12.2026) : pied de page sur toute la largeur, hors du contenu principal */
   princ.appendChild(h("footer",{class:"pied-site"},[h("div",{class:"pied-in"},[
     logoTexte(),
-    h("span",{class:"pied-phrase",text:"Les exercices s'ouvrent dans cet onglet. Votre progression reste sur cet appareil."}),
+    h("span",{class:"pied-phrase",text:"Votre progression reste sur cet appareil."}),
     h("span",{class:"pied-maj",text:"Mise à jour le " + (DATA.site.maj||"")}),
     h("div",{class:"pied-liens"},[
     !etat.edition && (Object.keys(faits()).length || recents().length || lire(CLE_CLASSE)) ? confirmerEnDeuxTemps(h("button",{type:"button",class:"btn petit pied-effacer",text:"Effacer ma progression sur cet appareil"}), "Confirmer : tout effacer sur cet appareil", effacerProgression) : null,

@@ -14,6 +14,12 @@
   "erreur-de-livraison-exercice",
   "facture-en-double-exercice",
   "fiscalab",
+  "flashcards-afp-a1",
+  "flashcards-afp-c2",
+  "flashcards-afp-d1",
+  "flashcards-afp2-a",
+  "flashcards-cfc-dco-e12",
+  "flashcards-cfc-dco-e3",
   "fonctions-excel-e3",
   "histoire-economique",
   "information-confidentielle-exercice",
@@ -120,6 +126,12 @@
    "espace-cours-visite",
    "espace-cours-visites-v1",
    "fiscalab.v1",
+   "flashcards-afp-a1:v1",
+   "flashcards-afp-c2:v1",
+   "flashcards-afp-d1:v1",
+   "flashcards-afp2-a:v1",
+   "flashcards-cfc-dco-e12:v1",
+   "flashcards-cfc-dco-e3:v1",
    "mini-jeux-cfc-3e:v1",
    "minijeux-afp:v1",
    "minijeux-cfc:v1",
@@ -477,6 +489,36 @@
    "espace-cours-serie-v1",
    "espace-cours-theme-v1",
    "mini-jeux-cfc-3e:v1"
+  ],
+  "ressources/flashcards-afp-a1.html": [
+   "espace-cours-serie-v1",
+   "espace-cours-theme-v1",
+   "flashcards-afp-a1:v1"
+  ],
+  "ressources/flashcards-afp-c2.html": [
+   "espace-cours-serie-v1",
+   "espace-cours-theme-v1",
+   "flashcards-afp-c2:v1"
+  ],
+  "ressources/flashcards-afp-d1.html": [
+   "espace-cours-serie-v1",
+   "espace-cours-theme-v1",
+   "flashcards-afp-d1:v1"
+  ],
+  "ressources/flashcards-afp2-a.html": [
+   "espace-cours-serie-v1",
+   "espace-cours-theme-v1",
+   "flashcards-afp2-a:v1"
+  ],
+  "ressources/flashcards-cfc-dco-e12.html": [
+   "espace-cours-serie-v1",
+   "espace-cours-theme-v1",
+   "flashcards-cfc-dco-e12:v1"
+  ],
+  "ressources/flashcards-cfc-dco-e3.html": [
+   "espace-cours-serie-v1",
+   "espace-cours-theme-v1",
+   "flashcards-cfc-dco-e3:v1"
   ]
  },
  "cles_enseignant": [

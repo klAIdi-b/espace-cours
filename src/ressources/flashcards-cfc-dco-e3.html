@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Flashcards, Excel (DCO E3)</title>
+<style>
+/* Flashcards Espace cours (11.12.2026). Moteur commun, une page par cours, un paquet par chapitre (#c1, #c2).
+   Variables de la famille « mini-jeux » (--juste, --faux, --segment) : la couche commune des ressources les reconnaît et les habille. */
+:root{
+  --bleu:#111014; --orange:#111014; --action:#111014; --sur-action:#FFFFFF; --clair:#EAE5DC;
+  --fond:#F5F2EC; --surface:#FFFFFF; --texte:#111014; --doux:#5E5966; --bord:#DDD7CC;
+  --juste:#0F7A57; --juste-fond:#DDF5E6; --faux:#B3261E; --faux-fond:#FCE8E6;
+  --segment:#EAE5DC; --titre:#111014;
+  --police:"Geist",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bleu:#F3F0EA; --orange:#F3F0EA; --action:#F3F0EA; --sur-action:#121016; --clair:#26232D;
+  --fond:#121016; --surface:#1C1A22; --texte:#F3F0EA; --doux:#ADA8B8; --bord:#34303C;
+  --juste:#5FE3B2; --juste-fond:#173A27; --faux:#F2A099; --faux-fond:#3A1F1D;
+  --segment:#26232D; --titre:#F3F0EA; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fond);color:var(--texte);font-family:var(--police);font-size:17px;line-height:1.5;overflow-wrap:break-word}
+.fc{max-width:760px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
+.fc-tete{margin:4px 0 18px}
+.fc-sur{margin:0 0 4px;font-size:14px;font-weight:600;color:var(--doux)}
+.fc h1{margin:0;font-size:clamp(30px,7vw,44px);line-height:1.05;letter-spacing:-.03em;color:var(--titre)}
+.fc h2{margin:0 0 6px;font-size:clamp(24px,5.5vw,32px);line-height:1.1;letter-spacing:-.02em;color:var(--titre)}
+.fc p{margin:0 0 10px}
+.fc-doux{color:var(--doux)}
+.fc-liste{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.fc-paquet{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:16px 18px;background:var(--surface);border:1.5px solid var(--bord);border-radius:22px}
+.fc-paquet h3{margin:0;font-size:20px;line-height:1.2;color:var(--titre)}
+.fc-paquet p{margin:2px 0 0;color:var(--doux);font-size:16px}
+.fc-bloc{background:var(--surface);border:1.5px solid var(--bord);border-radius:22px;padding:18px}
+.fc-chiffre{font-size:52px;font-weight:700;line-height:1;letter-spacing:-.02em;margin:0 0 4px}
+.fc-actions{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0}
+button,.fc-lien{font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;min-width:44px;padding:10px 20px;border-radius:999px;border:2px solid var(--action);background:var(--action);color:var(--sur-action);font-weight:700;font-size:17px;line-height:1.2;text-align:center}
+.btn.sec{background:transparent;color:var(--texte);border-color:var(--texte)}
+.btn.discret{background:transparent;color:var(--texte);border-color:var(--bord)}
+.btn[disabled]{opacity:.45;cursor:default}
+.btn:focus-visible,.fc-carte:focus-visible,.fc-retour:focus-visible{outline:3px solid var(--texte);outline-offset:3px}
+@media (hover:hover){.btn:not([disabled]):hover{filter:brightness(1.15)}.btn.sec:hover,.btn.discret:hover{background:var(--segment);filter:none}}
+.fc-retour{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;margin:0 0 8px;background:none;border:0;color:var(--texte);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.fc-boites{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:12px 0 4px;padding:0;list-style:none}
+.fc-boites li{display:grid;gap:2px;justify-items:center;padding:8px 4px;border-radius:14px;background:var(--segment);font-size:14px;color:var(--doux);text-align:center}
+.fc-boites b{font-size:20px;color:var(--texte)}
+/* Séance */
+.fc-haut{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px}
+.fc-pos{margin:0;font-weight:600;color:var(--doux)}
+.fc-piste{height:8px;border-radius:99px;background:var(--segment);overflow:hidden;margin:0 0 14px}
+.fc-piste i{display:block;height:100%;background:var(--texte);border-radius:99px;transition:width 220ms ease}
+.fc-scene{perspective:1400px}
+.fc-carte{position:relative;display:grid;min-height:min(52vh,360px);border-radius:22px;transform-style:preserve-3d;transition:transform 360ms ease}
+.fc-carte.retournee{transform:rotateY(180deg)}
+.fc-face{grid-area:1/1;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:22px 20px;border-radius:22px;background:var(--surface);border:2px solid var(--texte);backface-visibility:hidden;-webkit-backface-visibility:hidden;min-width:0}
+.fc-verso{transform:rotateY(180deg)}
+.fc-etiq{margin:0;font-size:13px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--doux)}
+.fc-q{margin:0;font-size:clamp(21px,5vw,26px);line-height:1.3;font-weight:650;color:var(--titre)}
+.fc-r{margin:0;font-size:clamp(20px,4.6vw,24px);line-height:1.35;font-weight:650;color:var(--titre)}
+.fc-p{margin:0;padding-top:10px;border-top:1.5px solid var(--bord);color:var(--doux);font-size:17px}
+.fc-plus{margin:0;font-size:14px;color:var(--doux)}
+.fc-plus b{color:var(--texte)}
+.fc-formule{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-weight:600;font-size:.92em;word-break:break-word}
+.fc-eval[hidden]{display:none}
+.fc-eval{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 0}
+.fc-eval .btn{flex-direction:column;gap:2px;padding:8px 6px;min-height:60px;font-size:16px}
+.fc-eval .btn small{font-size:13px;font-weight:600;opacity:.8}
+.fc-eval .n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1.5px solid currentColor;font-size:13px}
+.fc-bas{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin:12px 0 0}
+.fc-aide{margin:16px 0 0;font-size:15px;color:var(--doux)}
+.fc-aide kbd{font-family:inherit;font-weight:700;color:var(--texte);border:1.5px solid var(--bord);border-radius:6px;padding:0 5px;background:var(--surface)}
+.fc-vc{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;margin:-1px!important;padding:0!important;border:0!important}
+.fc-bilan{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0;padding:0;list-style:none}
+.fc-bilan li{padding:12px 14px;border-radius:16px;background:var(--segment)}
+.fc-bilan b{display:block;font-size:30px;line-height:1.1}
+.fc-note{margin:14px 0 0;font-size:15px;color:var(--doux)}
+@media (max-width:420px){.fc-eval .btn{font-size:15px}.btn{padding:10px 16px}}
+@media (prefers-reduced-motion:reduce){.fc-carte{transition:none}.fc-piste i{transition:none}}
+/* Mouvement réduit : pas de retournement 3D, le verso remplace le recto */
+.sans-3d .fc-carte,.sans-3d .fc-carte.retournee{transform:none;transition:none}
+.sans-3d .fc-verso{transform:none}
+.sans-3d .fc-carte.retournee .fc-recto,.sans-3d .fc-carte:not(.retournee) .fc-verso{visibility:hidden}
+</style>
+</head>
+<body>
+<main class="fc" id="fc">
+  <header class="fc-tete">
+    <p class="fc-sur">2e CFC · Excel (DCO E3)</p>
+    <h1 id="fc-titre" tabindex="-1">Flashcards</h1>
+  </header>
+  <div id="fc-vue"></div>
+  <div class="fc-vc" id="fc-annonce" role="status" aria-live="polite"></div>
+</main>
+<script type="application/json" id="fc-data">{"cle": "flashcards-cfc-dco-e3:v1", "titreOnglet": "Flashcards, Excel (DCO E3)", "paquets": [{"id": "c1", "titre": "Excel, les fonctions", "cartes": [{"id": "xl01", "q": "Comment s'écrit la fonction SI ?", "r": "=SI(test ; valeur si VRAI ; valeur si FAUX)"}, {"id": "xl02", "q": "La moyenne est en B8. Que renvoie =SI(B8>=4 ; \"Promu\" ; \"Échec\") si B8 vaut 4 ?", "r": "Promu.", "p": "Pourquoi. >= veut dire au moins, 4 compris."}, {"id": "xl03", "q": "Quelle différence entre >=4 et >4 ?", "r": ">=4 veut dire au moins 4, 4 compris. >4 veut dire plus que 4, 4 exclu."}, {"id": "xl04", "q": "Seuls les candidats qui ont exactement 33 points sont qualifiés. Le résultat est en B8. Quel test écrire ?", "r": "B8=33", "p": "Pourquoi. Avec B8>=33, un candidat à 40 points serait aussi qualifié."}, {"id": "xl05", "q": "Que renvoie =SI(B2>=4 ; Réussi ; Échoué) ?", "r": "Le message d'erreur #NOM?", "p": "Pourquoi. Le texte renvoyé doit s'écrire entre guillemets."}, {"id": "xl06", "q": "Le taux est écrit une seule fois en F2. Pourquoi l'écrire $F$2 dans une formule à recopier ?", "r": "Pour figer la cellule. Elle ne glisse pas quand on recopie la formule."}, {"id": "xl07", "q": "Combien de résultats différents une seule fonction SI peut-elle produire ?", "r": "Deux.", "p": "Au-delà, on imbrique des SI ou on utilise SI.CONDITIONS."}, {"id": "xl08", "q": "Dans un SI imbriqué, où se place le deuxième SI ?", "r": "À la place de la valeur si FAUX.", "p": "Exemple. =SI(B2>=5 ; \"A\" ; SI(B2>=4 ; \"B\" ; \"C\"))"}, {"id": "xl09", "q": "Dans SI.CONDITIONS, par quelle condition faut-il commencer ?", "r": "Par la plus exigeante.", "p": "Pourquoi. Excel s'arrête à la première condition vraie."}, {"id": "xl10", "q": "Que renvoie =SI.CONDITIONS(B2>=5 ; \"A\" ; B2>=4 ; \"B\" ; VRAI ; \"C\") si B2 vaut 3.5 ?", "r": "C", "p": "Pourquoi. Aucune des deux conditions n'est vraie, VRAI attrape tout ce qui reste."}, {"id": "xl11", "q": "Que se passe-t-il si SI.CONDITIONS ne trouve aucune condition vraie et qu'il n'y a pas de VRAI à la fin ?", "r": "La cellule affiche #N/A."}, {"id": "xl12", "q": "Quelle différence entre ET et OU ?", "r": "ET, toutes les conditions doivent être vraies. OU, une seule condition vraie suffit."}, {"id": "xl13", "q": "La livraison est offerte si la commande atteint 50 francs et si le client habite Genève. ET ou OU ?", "r": "ET.", "p": "Exemple. =SI(ET(B2>=50 ; C2=\"GE\") ; \"Offerte\" ; \"Payante\")"}, {"id": "xl14", "q": "Comment écrit-on « différent de » dans un test ?", "r": "<>", "p": "Exemple. B4<>\"CH\" est vrai quand la provenance n'est pas la Suisse."}, {"id": "xl15", "q": "Qu'est-ce qui ne va pas dans =SI(B2>=4 ET C2=\"oui\" ; \"Admis\" ; \"Refusé\") ?", "r": "ET est une fonction. Il faut écrire ET(B2>=4 ; C2=\"oui\")."}, {"id": "xl16", "q": "Que fait la fonction NB.SI ?", "r": "Elle compte les cellules qui remplissent une condition.", "p": "Elle ne fait aucun calcul sur les valeurs."}, {"id": "xl17", "q": "Les notes sont en B2:B20. Quelle formule compte les élèves qui ont au moins 4 ?", "r": "=NB.SI(B2:B20 ; \">=4\")"}, {"id": "xl18", "q": "Quelle formule compte combien de fois le mot Réussi apparaît dans C2:C20 ?", "r": "=NB.SI(C2:C20 ; \"Réussi\")", "p": "Un critère texte s'écrit entre guillemets."}, {"id": "xl19", "q": "Dans quel ordre s'écrivent les arguments de SOMME.SI ?", "r": "=SOMME.SI(plage à tester ; condition ; plage à additionner)"}, {"id": "xl20", "q": "Les catégories sont en A2:A50, les montants en B2:B50. Quelle formule donne le total des ventes de la catégorie Sneakers ?", "r": "=SOMME.SI(A2:A50 ; \"Sneakers\" ; B2:B50)"}, {"id": "xl21", "q": "Quelle différence entre NB.SI et SOMME.SI ?", "r": "NB.SI compte des lignes. SOMME.SI additionne des valeurs.", "p": "Pourquoi. « Combien de » annonce NB.SI, « quel montant total » annonce SOMME.SI."}, {"id": "xl22", "q": "Que renvoie =SOMME.SI(B2:B50 ; \">50\") ?", "r": "La somme des montants de B2:B50 qui dépassent 50.", "p": "Quand la condition porte sur les nombres à additionner, deux arguments suffisent."}, {"id": "xl23", "q": "Qu'est-ce qui ne va pas dans =SOMME.SI(A2:A50 ; \"Sneakers\" ; B2:B40) ?", "r": "Les deux plages ne couvrent pas les mêmes lignes.", "p": "Les montants ne correspondent plus aux bonnes catégories."}, {"id": "xl24", "q": "Quelle fonction retrouve le prix d'un article à partir de sa référence ?", "r": "RECHERCHEX."}, {"id": "xl25", "q": "Quels sont les trois arguments obligatoires de RECHERCHEX ?", "r": "La valeur cherchée, le tableau de recherche et le tableau renvoyé."}, {"id": "xl26", "q": "À quoi sert le quatrième argument de RECHERCHEX ?", "r": "À dire quoi afficher si la valeur est introuvable.", "p": "Sans lui, la cellule affiche #N/A."}, {"id": "xl27", "q": "Que fait le mode -1 de RECHERCHEX ?", "r": "Il retient le plus grand élément qui ne dépasse pas la valeur cherchée.", "p": "Le tableau de recherche doit être trié du plus petit au plus grand."}, {"id": "xl28", "q": "Un barème a les seuils 0, 25, 50 et 100 francs. Avec le mode -1, quel seuil RECHERCHEX retient-il pour 29 francs ?", "r": "25", "p": "Pourquoi. C'est le plus grand seuil qui ne dépasse pas 29."}, {"id": "xl29", "q": "Que signifie le message #REF! ?", "r": "Une référence n'est plus valide. Une cellule utilisée par la formule a été supprimée."}, {"id": "xl30", "q": "Que signifie le message #DIV/0! ?", "r": "Une division par zéro ou par une cellule vide."}]}]}</script>
+<script>
+/* Moteur de flashcards (11.12.2026). Boîtes de Leitner enregistrées sur l'appareil seulement, sous une clé propre à la page.
+   L'élève n'est jamais obligé de répondre ni de s'évaluer, « Suivante → » est toujours disponible. */
+(function(){
+  "use strict";
+  var DATA = JSON.parse(document.getElementById("fc-data").textContent);
+  var CLE = DATA.cle;
+  var INTERVALLES = [0, 1, 3, 7, 14]; // jours avant le prochain rappel, boîtes 1 à 5
+  var vue = document.getElementById("fc-vue"), annonce = document.getElementById("fc-annonce"), titre = document.getElementById("fc-titre");
+  var etat = lire(), memoireSeule = false, seance = null, paquetCourant = null;
+
+  /* ---------- enregistrement ---------- */
+  function lire(){
+    try {
+      var o = JSON.parse(localStorage.getItem(CLE) || "null");
+      if (o && typeof o === "object" && o.cartes && typeof o.cartes === "object") return o;
+    } catch(e){}
+    return {v:1, cartes:{}};
+  }
+  function ecrire(){
+    try { localStorage.setItem(CLE, JSON.stringify(etat)); memoireSeule = false; }
+    catch(e){ memoireSeule = true; }
+  }
+  /* ---------- dates ---------- */
+  function jour(d){ d = d || new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  function plus(n){ var d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + n); return jour(d); }
+  var JOURS = ["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"], MOIS = ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+  function dateLisible(s){
+    if (s <= jour()) return "aujourd'hui";
+    if (s === plus(1)) return "demain";
+    var p = s.split("-"), d = new Date(+p[0], +p[1] - 1, +p[2]);
+    return "le " + JOURS[d.getDay()] + " " + d.getDate() + (d.getDate() === 1 ? "er" : "") + " " + MOIS[d.getMonth()];
+  }
+  /* ---------- cartes ---------- */
+  function info(id){ var c = etat.cartes[id]; return c && typeof c.b === "number" ? c : {b:1, d:jour(), nouv:true}; }
+  function aRevoir(id){ return info(id).d <= jour(); }
+  function marquee(id){ var c = etat.cartes[id]; return !!(c && c.r === 3); }
+  function paquet(id){ for (var i = 0; i < DATA.paquets.length; i++) if (DATA.paquets[i].id === id) return DATA.paquets[i]; return null; }
+  function dues(p){ return p.cartes.filter(function(c){ return aRevoir(c.id); }); }
+  function prochain(p){
+    var m = null; p.cartes.forEach(function(c){ var d = info(c.id).d; if (d > jour() && (!m || d < m)) m = d; });
+    return m;
+  }
+  function melanger(t){ t = t.slice(); for (var i = t.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)), x = t[i]; t[i] = t[j]; t[j] = x; } return t; }
+  function noter(id, note){
+    var c = info(id), b = c.b;
+    if (note === 1) b = Math.min(b + 1, 5);
+    else if (note === 3) b = 1;
+    etat.cartes[id] = {b:b, d: note === 3 ? jour() : plus(INTERVALLES[b - 1]), r:note};
+    ecrire();
+  }
+  /* ---------- outils d'affichage ---------- */
+  function h(tag, attrs){
+    var e = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function(k){
+      var v = attrs[k]; if (v == null || v === false) return;
+      if (k === "texte") e.textContent = v; else if (k === "clic") e.addEventListener("click", v); else e.setAttribute(k, v === true ? "" : v);
+    });
+    for (var i = 2; i < arguments.length; i++){ var x = arguments[i]; if (x == null) continue; e.appendChild(typeof x === "string" ? document.createTextNode(x) : x); }
+    return e;
+  }
+  /* Les formules Excel (commençant par =) et les symboles isolés s'affichent en police à chasse fixe */
+  function texteRiche(t){
+    var f = document.createDocumentFragment();
+    String(t).split(/(=[A-ZÉ.]+\([^]*?\)(?=[\s.,]|$)|[A-Z]\d+(?:<>|>=|<=|=|>|<)(?:"[^"]*"|\d+)|#[A-Z\/0!?]+)/).forEach(function(s, i){
+      if (!s) return; f.appendChild(i % 2 ? h("span", {"class":"fc-formule", texte:s}) : document.createTextNode(s));
+    });
+    return f;
+  }
+  function dire(t){ annonce.textContent = ""; setTimeout(function(){ annonce.textContent = t; }, 50); }
+  function focaliser(el){ if (!el) return; if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "-1"); el.focus({preventScroll:true}); }
+  function haut(){ try { window.scrollTo(0, 0); } catch(e){} }
+  function avertissementMemoire(){ return memoireSeule ? h("p", {"class":"fc-note", texte:"Votre progression ne peut pas être enregistrée sur cet appareil. Les cartes restent utilisables pendant cette visite."}) : document.createTextNode(""); }
+  function nbCartes(n){ return n + (n > 1 ? " cartes" : " carte"); }
+
+  /* ---------- accueil : choix du paquet ---------- */
+  function accueil(){
+    seance = null; paquetCourant = null; titre.textContent = "Flashcards"; document.title = DATA.titreOnglet;
+    var l = h("ul", {"class":"fc-liste"});
+    DATA.paquets.forEach(function(p){
+      var n = dues(p).length;
+      l.appendChild(h("li", {"class":"fc-paquet"},
+        h("div", null, h("h3", {texte:p.titre}), h("p", {texte: nbCartes(p.cartes.length) + ", " + (n ? n + " à revoir aujourd'hui" : "rien à revoir aujourd'hui")})),
+        h("a", {"class":"btn", href:"#" + p.id, "aria-label":"Ouvrir le paquet " + p.titre}, "Ouvrir →")));
+    });
+    vue.replaceChildren(h("p", {texte:"Choisissez un paquet. Chaque carte pose une question, vous cherchez la réponse de mémoire, puis vous la vérifiez."}), l, avertissementMemoire());
+    focaliser(titre);
+  }
+  /* ---------- accueil d'un paquet ---------- */
+  function ouvrirPaquet(p){
+    seance = null; paquetCourant = p; titre.textContent = p.titre; document.title = "Flashcards, " + p.titre;
+    var n = dues(p).length, nr = p.cartes.filter(function(c){ return marquee(c.id); }).length, pr = prochain(p);
+    var boites = [0,0,0,0,0]; p.cartes.forEach(function(c){ boites[info(c.id).b - 1]++; });
+    var lb = h("ul", {"class":"fc-boites", "aria-label":"Répartition des cartes dans les cinq boîtes"});
+    boites.forEach(function(x, i){ lb.appendChild(h("li", null, h("b", {texte:String(x)}), "boîte " + (i + 1))); });
+    var bloc = h("section", {"class":"fc-bloc", "aria-labelledby":"fc-jour"},
+      h("p", {"class":"fc-chiffre", id:"fc-jour"}, String(n)),
+      h("p", {texte: n ? (n > 1 ? "cartes à revoir aujourd'hui, sur " : "carte à revoir aujourd'hui, sur ") + p.cartes.length + "." : "Aucune carte à revoir aujourd'hui." + (pr ? " Prochain rappel " + dateLisible(pr) + "." : "")}),
+      h("div", {"class":"fc-actions"},
+        h("button", {type:"button", "class":"btn", disabled: n ? null : true, clic:function(){ demarrer(p, "jour"); }}, "Cartes du jour →"),
+        h("button", {type:"button", "class":"btn sec", clic:function(){ demarrer(p, "tout"); }}, "Tout réviser"),
+        nr ? h("button", {type:"button", "class":"btn sec", clic:function(){ demarrer(p, "revoir"); }}, "Seulement les cartes à revoir (" + nr + ")") : null));
+    var retour = DATA.paquets.length > 1 ? h("button", {type:"button", "class":"fc-retour", clic:function(){ aller(""); }}, "← Tous les paquets") : null;
+    vue.replaceChildren(retour || document.createTextNode(""), bloc,
+      h("p", {"class":"fc-note"}, "Une carte sue monte d'une boîte et revient plus tard (le jour même, puis après 1, 3, 7 et 14 jours). Une carte à revoir retourne en boîte 1."),
+      lb, avertissementMemoire());
+    focaliser(titre);
+  }
+  /* ---------- séance ---------- */
+  function demarrer(p, mode){
+    var t = mode === "jour" ? dues(p) : mode === "revoir" ? p.cartes.filter(function(c){ return marquee(c.id); }) : p.cartes;
+    if (!t.length) return ouvrirPaquet(p);
+    seance = {p:p, file:melanger(t), i:0, vues:{}, res:{}, passees:{}, retournee:false, total:t.length};
+    afficherCarte();
+  }
+  function carteCourante(){ return seance && seance.file[seance.i]; }
+  function afficherCarte(){
+    var c = carteCourante(); if (!c) return bilan();
+    seance.retournee = false; seance.vues[c.id] = true;
+    var rang = seance.i + 1, total = seance.file.length;
+    var recto = h("div", {"class":"fc-face fc-recto"}, h("p", {"class":"fc-etiq", texte:"Question"}), h("p", {"class":"fc-q", id:"fc-q"}, texteRiche(c.q)));
+    var verso = h("div", {"class":"fc-face fc-verso", "aria-hidden":"true"},
+      h("p", {"class":"fc-etiq", texte:"Réponse"}), h("p", {"class":"fc-r"}, texteRiche(c.r)),
+      c.p ? h("p", {"class":"fc-p"}, texteRiche(c.p)) : null,
+      c.enr ? h("p", {"class":"fc-plus"}, h("b", {texte:"Exemple réel, pour aller plus loin. "}), "Source " + c.enr + ".") : null,
+      c.plus ? h("p", {"class":"fc-plus"}, h("b", {texte:"Pour aller plus loin. "}), c.plus + ".") : null);
+    var carte = h("div", {"class":"fc-carte", id:"fc-carte", tabindex:"-1", role:"group", "aria-roledescription":"carte", "aria-labelledby":"fc-q"}, recto, verso);
+    var voir = h("button", {type:"button", "class":"btn", id:"fc-voir", clic:retourner}, "Voir la réponse");
+    var eval_ = h("div", {"class":"fc-eval", id:"fc-eval", role:"group", "aria-label":"Vous évaluer", hidden:true},
+      boutonNote(1, "Je savais"), boutonNote(2, "Presque"), boutonNote(3, "À revoir"));
+    var suivante = h("button", {type:"button", "class":"btn discret", id:"fc-suivante", clic:passer}, "Suivante →");
+    var fin = h("button", {type:"button", "class":"fc-retour", clic:bilan}, "Terminer la séance");
+    vue.replaceChildren(
+      h("div", {"class":"fc-haut"}, h("p", {"class":"fc-pos", texte:"Carte " + rang + " sur " + total}), fin),
+      h("div", {"class":"fc-piste", "aria-hidden":"true"}, h("i", {style:"width:" + Math.round(100 * (rang - 1) / total) + "%"})),
+      h("div", {"class":"fc-scene"}, carte),
+      eval_,
+      h("div", {"class":"fc-bas"}, voir, suivante),
+      h("p", {"class":"fc-aide"}, "Au clavier, ", h("kbd", {texte:"Espace"}), " ou ", h("kbd", {texte:"Entrée"}), " pour voir la réponse, ", h("kbd", {texte:"1"}), " ", h("kbd", {texte:"2"}), " ou ", h("kbd", {texte:"3"}), " pour vous évaluer, ", h("kbd", {texte:"→"}), " pour passer à la suivante. Rien n'est obligatoire."),
+      avertissementMemoire() || document.createTextNode(""));
+    focaliser(carte);
+  }
+  function boutonNote(n, txt){
+    return h("button", {type:"button", "class":"btn sec", "data-note":String(n), clic:function(){ evaluer(n); }}, h("span", {"class":"n", "aria-hidden":"true", texte:String(n)}), txt);
+  }
+  function retourner(){
+    if (!seance || seance.retournee) return;
+    var c = carteCourante(); seance.retournee = true;
+    var carte = document.getElementById("fc-carte");
+    carte.classList.add("retournee");
+    carte.querySelector(".fc-recto").setAttribute("aria-hidden", "true");
+    carte.querySelector(".fc-verso").removeAttribute("aria-hidden");
+    carte.removeAttribute("aria-labelledby"); carte.setAttribute("aria-label", "Réponse");
+    document.getElementById("fc-eval").hidden = false;
+    var v = document.getElementById("fc-voir"); if (v) v.remove();
+    dire("Réponse. " + c.r + (c.p ? " " + c.p : ""));
+    focaliser(carte);
+  }
+  function evaluer(n){
+    if (!seance) return;
+    if (!seance.retournee) return; /* on s'évalue après avoir vu la réponse */
+    var c = carteCourante(); noter(c.id, n); seance.res[c.id] = n;
+    if (n === 3){ /* la carte revient plus loin dans la même séance */
+      var pos = Math.min(seance.file.length, seance.i + 4);
+      seance.file.splice(pos, 0, c);
+    }
+    seance.i++; afficherCarte();
+  }
+  function passer(){ if (!seance) return; var c = carteCourante(); if (c) seance.passees[c.id] = true; seance.i++; afficherCarte(); }
+  /* ---------- bilan ---------- */
+  function bilan(){
+    if (!seance) return;
+    /* une carte affichée puis laissée en fin de séance ne compte ni comme passée ni comme vue */
+    var p = seance.p, r = seance.res, comptes = {1:0, 2:0, 3:0}, passees = 0;
+    var ids = Object.keys(seance.vues).filter(function(id){ return r[id] || seance.passees[id]; });
+    ids.forEach(function(id){ if (r[id]) comptes[r[id]]++; else passees++; });
+    seance = null;
+    var n = dues(p).length, pr = prochain(p);
+    var rappel = n ? "Il reste " + nbCartes(n) + " à revoir aujourd'hui." : pr ? "Prochain rappel " + dateLisible(pr) + "." : "";
+    var l = h("ul", {"class":"fc-bilan"},
+      h("li", null, h("b", {texte:String(comptes[1])}), "je savais"),
+      h("li", null, h("b", {texte:String(comptes[2])}), "presque"),
+      h("li", null, h("b", {texte:String(comptes[3])}), "à revoir"),
+      h("li", null, h("b", {texte:String(passees)}), passees > 1 ? "cartes passées" : "carte passée"));
+    var nr = p.cartes.filter(function(c){ return marquee(c.id); }).length;
+    titre.textContent = "Séance terminée";
+    vue.replaceChildren(
+      h("section", {"class":"fc-bloc", "aria-label":"Bilan de la séance"},
+        h("p", {texte: p.titre + ", " + nbCartes(ids.length) + " vues."}), l, h("p", {id:"fc-rappel", texte:rappel}),
+        h("div", {"class":"fc-actions"},
+          nr ? h("button", {type:"button", "class":"btn", clic:function(){ demarrer(p, "revoir"); }}, "Revoir les cartes à revoir (" + nr + ")") : null,
+          h("button", {type:"button", "class":nr ? "btn sec" : "btn", clic:function(){ ouvrirPaquet(p); }}, "Retour au paquet"))),
+      avertissementMemoire() || document.createTextNode(""));
+    dire("Séance terminée. " + comptes[1] + " je savais, " + comptes[2] + " presque, " + comptes[3] + " à revoir, " + passees + " passées. " + rappel);
+    focaliser(titre);
+  }
+  /* ---------- clavier ---------- */
+  document.addEventListener("keydown", function(e){
+    if (!seance || e.altKey || e.ctrlKey || e.metaKey) return;
+    var t = e.target, tag = t && t.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+    var surBouton = tag === "BUTTON" || tag === "A";
+    if ((e.key === " " || e.key === "Enter") && !surBouton){ e.preventDefault(); if (!seance.retournee) retourner(); return; }
+    if (e.key === "ArrowRight"){ e.preventDefault(); passer(); return; }
+    if (seance.retournee && (e.key === "1" || e.key === "2" || e.key === "3")){ e.preventDefault(); evaluer(+e.key); }
+  });
+  /* ---------- ancres #c1, #c2 ---------- */
+  function aller(a){ if (location.hash.replace("#", "") === a) router(); else location.hash = a; }
+  function router(){
+    var a = location.hash.replace("#", ""), p = paquet(a);
+    haut();
+    if (p) ouvrirPaquet(p); else if (DATA.paquets.length === 1) ouvrirPaquet(DATA.paquets[0]); else accueil();
+  }
+  window.addEventListener("hashchange", router);
+  /* Mouvement réduit : le verso remplace le recto, sans retournement */
+  try { var mq = window.matchMedia("(prefers-reduced-motion: reduce)"); var maj = function(){ document.documentElement.classList.toggle("sans-3d", mq.matches); }; maj(); if (mq.addEventListener) mq.addEventListener("change", maj); } catch(e){}
+  router();
+})();
+</script>
+</body>
+</html>
