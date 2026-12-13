@@ -523,6 +523,14 @@
          "type": "revision",
          "url": "ressources/flashcards-afp-a1.html#c1",
          "date": "11.12.2026"
+        },
+        {
+         "id": "r6f9b8e23",
+         "titre": "Mode maîtrise, Démocratie et médias",
+         "type": "revision",
+         "url": "ressources/maitrise-democratie-et-medias.html",
+         "date": "13.12.2026",
+         "duree": "10 min par séance"
         }
        ]
       },
@@ -1010,6 +1018,14 @@
          "type": "revision",
          "url": "ressources/flashcards-cfc-b4.html#c1",
          "date": "11.12.2026"
+        },
+        {
+         "id": "r6f9d70be",
+         "titre": "Mode maîtrise, Décrire le contexte économique",
+         "type": "revision",
+         "url": "ressources/maitrise-contexte-economique.html",
+         "date": "13.12.2026",
+         "duree": "10 min par séance"
         }
        ]
       },
@@ -2044,6 +2060,14 @@
   {
    "quand": "2026-12-13T10:41:30.000Z",
    "resume": "1 ressource ajoutée (Mode maîtrise, Gérer les changements)"
+  },
+  {
+   "quand": "2026-12-13T13:33:15.000Z",
+   "resume": "1 ressource ajoutée (Mode maîtrise, Démocratie et médias)"
+  },
+  {
+   "quand": "2026-12-13T13:35:18.000Z",
+   "resume": "1 ressource ajoutée (Mode maîtrise, Décrire le contexte économique)"
   }
  ]
 }

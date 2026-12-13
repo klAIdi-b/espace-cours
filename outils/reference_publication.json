@@ -35,6 +35,8 @@
   "le-telephone-sonne",
   "le-telephone-sonne-exercice",
   "les-priorites-du-lundi-matin",
+  "maitrise-contexte-economique",
+  "maitrise-democratie-et-medias",
   "maitrise-gerer-les-changements",
   "mini-jeux-afp",
   "mini-jeux-cfc",
@@ -575,6 +577,16 @@
    "espace-cours-serie-v1",
    "espace-cours-theme-v1",
    "maitrise-gerer-les-changements:v1"
+  ],
+  "ressources/maitrise-contexte-economique.html": [
+   "espace-cours-serie-v1",
+   "espace-cours-theme-v1",
+   "maitrise-contexte-economique:v1"
+  ],
+  "ressources/maitrise-democratie-et-medias.html": [
+   "espace-cours-serie-v1",
+   "espace-cours-theme-v1",
+   "maitrise-democratie-et-medias:v1"
   ]
  },
  "cles_enseignant": [

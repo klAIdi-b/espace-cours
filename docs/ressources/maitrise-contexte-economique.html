@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<!-- GÉNÉRÉ par outils/maitrise.py à partir de src/maitrise/moteur.html et de src/maitrise/chapitres/contexte-economique.json. Ne pas modifier cette page à la main. -->
+<html lang="fr">
+<head>
+<script id="ec-theme">
+(function(){try{
+  var L = localStorage, d = document.documentElement, K = "espace-cours-theme-v1", ANCIENNES = ["rev_theme", "revisions-espacees:theme"], t = null;
+  try { t = JSON.parse(L.getItem(K)); } catch(e){}
+  if (t !== "dark" && t !== "light"){
+    for (var i = 0; i < ANCIENNES.length && t === null; i++){ var a = L.getItem(ANCIENNES[i]); if (a === "dark" || a === "light") t = a; }
+    if (t) L.setItem(K, JSON.stringify(t));
+  }
+  function garder(v){ try { L.setItem(K, JSON.stringify(v)); ANCIENNES.forEach(function(c){ L.setItem(c, v); }); } catch(e){} }
+  if (t === "dark" || t === "light"){ d.setAttribute("data-theme", t); garder(t); }
+  /* 10.12.2026 : sans choix de l'élève, thème clair par défaut (et non le réglage de l'appareil). Enregistré pour que
+     les pages qui lisent elles-mêmes rev_theme ou le réglage de l'appareil restent aussi en clair. */
+  else { t = "light"; d.setAttribute("data-theme", t); garder(t); }
+  /* Après le chargement seulement : un changement de thème vient alors de l'élève (bouton de la page ou de la barre) */
+  addEventListener("load", function(){
+    new MutationObserver(function(){ var v = d.getAttribute("data-theme"); if (v === "dark" || v === "light") garder(v); })
+      .observe(d, { attributes: true, attributeFilter: ["data-theme"] });
+  });
+}catch(e){}})();
+</script>
+<!-- Identité Geist, étape 6 (10.12.2026) : Geist partout. Les anciens noms (Atkinson, Bricolage) encore écrits dans
+     certaines pages désignent désormais le même fichier Geist, sans toucher la page. -->
+<style id="ec-polices">
+@font-face{font-family:"Geist";src:url("../polices/geist-variable.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible Next";src:url("../polices/geist-variable.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Bricolage Grotesque";src:url("../polices/geist-variable.woff2") format("woff2");font-weight:100 900;font-display:swap}
+body :is(button,input,select,textarea){font-family:inherit}
+</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cg transform='rotate(-3 24 24)'%3E%3Crect x='5' y='5' width='38' height='38' rx='9' fill='%236B4EFF'/%3E%3Cpath fill='%23fff' transform='translate(24 24.5) scale(.05 -.05) translate(-310 -269)' d='M314 -12Q230 -12 167 23Q104 58 69 121Q34 184 34 269Q34 354 69 417Q104 479 166 515Q229 550 313 550Q397 550 458 514Q520 479 553 413Q586 347 586 256V224H212Q215 168 243 140Q272 113 317 113Q351 113 374 126Q397 140 407 171L579 161Q557 77 486 33Q415 -12 314 -12ZM212 322H412Q410 375 383 402Q356 428 313 428Q272 428 244 400Q217 372 212 322Z'/%3E%3C/g%3E%3C/svg%3E">
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mode maîtrise, Décrire le contexte économique</title>
+<!-- Mode maîtrise (13.12.2026). Moteur commun, src/maitrise/moteur.html. Les pages maitrise-*.html de src/ressources/
+     sont GÉNÉRÉES par outils/maitrise.py à partir de ce moteur et d'un fichier de src/maitrise/chapitres/. -->
+<style>
+/* Variables propres au mode maîtrise (préfixe --mm-), valeurs de la charte Geist (DESIGN.md) */
+:root{--mm-fond:#F5F2EC;--mm-surface:#FFFFFF;--mm-surface-2:#EAE5DC;--mm-encre:#111014;--mm-doux:#5E5966;--mm-trait:#DDD7CC;--mm-trait-champ:#8A8495;--mm-action:#111014;--mm-sur-action:#FFFFFF;--mm-signal:#2FD39A;--mm-jaune:#FFD84D;--mm-ok:#0F7A57;--mm-ok-pale:#DDF5E6;--mm-ko:#B3261E;--mm-ko-pale:#FCE8E6;--mm-focus:#111014}
+:root[data-theme="dark"]{--mm-fond:#121016;--mm-surface:#1C1A22;--mm-surface-2:#26232D;--mm-encre:#F3F0EA;--mm-doux:#ADA8B8;--mm-trait:#34303C;--mm-trait-champ:#7E7A8A;--mm-action:#F3F0EA;--mm-sur-action:#121016;--mm-ok:#5FE3B2;--mm-ok-pale:#173A27;--mm-ko:#F2A099;--mm-ko-pale:#3A1F1D;--mm-focus:#F3F0EA}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--mm-fond);color:var(--mm-encre);font:16px/1.5 "Geist","Geist","Segoe UI",Roboto,system-ui,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.mm{max-width:760px;margin:0 auto;padding:24px 16px 48px}
+.mm-tete{margin-bottom:22px}
+.mm-etiquette{font-size:13px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--mm-doux)}
+.mm-tete h1{margin:6px 0 0;font-size:clamp(34px,6vw,48px);line-height:1.02;letter-spacing:-.035em;font-weight:700}
+.mm-carte{background:var(--mm-surface);border:1px solid var(--mm-trait);border-radius:22px;padding:22px;margin-bottom:16px}
+.mm-carte h2{margin:0 0 10px;font-size:1.5rem;line-height:1.1;letter-spacing:-.02em}
+.mm-carte p{margin:0 0 10px}
+.mm-doux{color:var(--mm-doux)}
+.mm-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:999px;border:2px solid var(--mm-action);background:var(--mm-action);color:var(--mm-sur-action);font-family:inherit;font-weight:700;font-size:16px;line-height:1.2;cursor:pointer;touch-action:manipulation}
+.mm-btn.mm-second{background:transparent;color:var(--mm-encre)}
+.mm-btn:disabled{opacity:.4;cursor:not-allowed}
+.mm-petit{min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--mm-encre);background:transparent;color:var(--mm-encre);font-family:inherit;font-weight:600;font-size:14px;line-height:1.2;cursor:pointer}
+.mm :focus-visible{outline:3px solid var(--mm-focus);outline-offset:2px}
+.mm-rang{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.mm-global{display:flex;align-items:center;gap:14px;margin:4px 0 14px}
+.mm-piste{flex:1;height:14px;background:var(--mm-surface-2);border:1.5px solid var(--mm-encre);border-radius:999px;overflow:hidden}
+.mm-plein{height:100%;background:var(--mm-signal)}
+.mm-pct{font-size:28px;font-weight:700;line-height:1}
+.mm-comp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:14px 0;border-top:1px solid var(--mm-trait)}
+.mm-nom{font-weight:700}
+.mm-nom small{font-weight:400;color:var(--mm-doux)}
+.mm-suite{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:7px;background:var(--mm-jaune);color:#111014;font-size:13px;font-weight:600}
+.mm-niv{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mm-cases{display:flex;gap:4px}
+.mm-case{width:26px;height:14px;border-radius:4px;background:var(--mm-surface-2);border:1.5px solid var(--mm-trait)}
+.mm-case.mm-on{background:var(--mm-signal);border-color:var(--mm-encre)}
+.mm-case.mm-cible{border-width:2.5px;border-color:var(--mm-encre)}
+.mm-libniv{font-size:14px;color:var(--mm-doux)}
+.mm-comp .mm-petit{grid-column:2;grid-row:1/3}
+.mm-legende{margin:10px 0 0;padding-left:18px;color:var(--mm-doux);font-size:15px}
+.mm-legende li{margin:3px 0}
+.mm-avance{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--mm-doux);margin-bottom:10px}
+.mm-theme{display:inline-block;padding:2px 10px;border-radius:7px;border:1.5px solid var(--mm-encre);font-size:13px;font-weight:600}
+.mm-q{font-size:1.2rem;font-weight:700;line-height:1.35;margin:14px 0 16px}
+.mm-cas{background:var(--mm-surface-2);border-radius:14px;padding:12px 14px;margin-top:12px}
+.mm-choix{display:grid;gap:10px}
+.mm-c{text-align:left;width:100%;min-height:52px;padding:12px 16px;border-radius:14px;border:1.5px solid var(--mm-trait-champ);background:var(--mm-surface);color:var(--mm-encre);font-family:inherit;font-size:16px;line-height:1.35;cursor:pointer}
+.mm-c.mm-sel{border:2.5px solid var(--mm-encre);background:var(--mm-surface-2)}
+.mm-c.mm-juste{border:2.5px solid var(--mm-ok);background:var(--mm-ok-pale)}
+.mm-c.mm-faux{border:2.5px solid var(--mm-ko);background:var(--mm-ko-pale)}
+.mm-item{display:grid;gap:6px;padding:10px 0;border-top:1px solid var(--mm-trait)}
+.mm-item:first-child{border-top:0}
+.mm select{width:100%;min-height:48px;padding:8px 12px;border-radius:14px;border:1.5px solid var(--mm-trait-champ);background:var(--mm-surface);color:var(--mm-encre);font-family:inherit;font-size:16px}
+.mm select.mm-juste{border:2.5px solid var(--mm-ok)} .mm select.mm-faux{border:2.5px solid var(--mm-ko)}
+.mm-attendu{font-size:14px;font-weight:600;color:var(--mm-ok)}
+.mm-retour{border-radius:14px;padding:14px 16px;margin-top:16px}
+.mm-retour.mm-ok{background:var(--mm-ok-pale)} .mm-retour.mm-ko{background:var(--mm-ko-pale)}
+.mm-retour strong{display:block}
+.mm-retour.mm-ok strong{color:var(--mm-ok)} .mm-retour.mm-ko strong{color:var(--mm-ko)}
+.mm-retour p{margin:6px 0 0}
+.mm-indice{margin-top:12px;padding:10px 14px;border-left:4px solid var(--mm-encre);background:var(--mm-surface-2);border-radius:8px}
+.mm-rappel li{margin:6px 0}
+.mm-changes{list-style:none;padding:0;margin:8px 0}
+.mm-changes li{padding:8px 0;border-top:1px solid var(--mm-trait)}
+.mm-ens{margin-top:24px;font-size:14px;color:var(--mm-doux)}
+.mm-ens .mm-rang{margin-top:8px}
+@media (max-width:480px){.mm-case{width:18px}.mm-btn{width:100%}.mm-carte{padding:18px}}
+</style>
+<style id="ec-commun-css">
+/* ===== Carnet vif, étape 9 (09.12.2026) : corrections communes ===== */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}  /* étape 11 : M7, toutes les pages */
+:root{--ec-trait-champ:#8A8794}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ec-trait-champ:#7E7C88}}
+:root[data-theme="dark"]{--ec-trait-champ:#7E7C88}
+/* Questions « Associer » coupées à droite sur téléphone : la grille ne s'élargit plus à la plus longue option */
+.stage-body{grid-template-columns:minmax(0,1fr);min-width:0}
+.stage-body>*{min-width:0;max-width:100%}
+.stage-body *{overflow-wrap:break-word}
+.rows{grid-template-columns:minmax(0,1fr)}.row,.row .lbl{min-width:0}
+.stage select,.row select{max-width:100%;min-width:0;text-overflow:ellipsis}
+/* Contours des champs lisibles (3:1 au moins), sauf quand ils montrent juste ou faux */
+input:not([type]):not(.is-ok):not(.is-ko):not(.ok):not(.ko),input[type=text]:not(.is-ok):not(.is-ko):not(.ok):not(.ko),input[type=number]:not(.is-ok):not(.is-ko):not(.ok):not(.ko),input[type=search],input[type=email],select:not(.is-ok):not(.is-ko):not(.ok):not(.ko),textarea:not(.is-ok):not(.is-ko):not(.ok):not(.ko){border-color:var(--ec-trait-champ)!important}
+/* Lignes d'environ 70 caractères au plus */
+p{max-width:70ch}
+/* Boutons de phase du cycle conjoncturel */
+.zb[aria-pressed="true"]{box-shadow:inset 0 0 0 2.5px currentColor;font-weight:800}
+.ec-vc{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;margin:-1px!important;padding:0!important;border:0!important}
+</style>
+<script id="ec-commun">
+/* Carnet vif, étape 9 (09.12.2026) : texte d'au moins 16 px, correction annoncée, focus gardé après une réponse,
+   boutons nommés avec leur carte, niveaux de titres sans saut, choix sélectionné annoncé. Lecture de l'affichage seulement. */
+(function(){
+  var FB = ".fb,.feedback,.expl";
+  var COMPACT = false;
+  var region = null, dernierFb = null, clavier = 0, attente = 0;
+  function zone(){
+    if (region && region.isConnected) return region;
+    region = document.createElement("div"); region.className = "ec-vc"; region.id = "ec-annonce";
+    region.setAttribute("role", "status"); region.setAttribute("aria-live", "polite");
+    document.body.appendChild(region); return region;
+  }
+  function annoncer(el){
+    if (!el || el.closest("[aria-live],[role=status],[role=alert]")) { dernierFb = el; return; }
+    var t = (el.textContent || "").replace(/\s+/g, " ").trim(); if (!t) return;
+    dernierFb = el; var r = zone(); r.textContent = "";
+    setTimeout(function(){ r.textContent = t.length > 400 ? t.slice(0, 400) + "…" : t; }, 60);
+  }
+  function visible(el){ return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length); }
+  function agrandir(){
+    var l = document.querySelectorAll("p,li,dd,td,th,label,blockquote,figcaption,.fb,.feedback,.expl,.hint,.muted,.mu,.ctx");
+    for (var i = 0; i < l.length; i++){
+      var e = l[i]; if (e.hasAttribute("data-ec-16") || e.closest("#ec-retour,svg,.slide,.deck,#ec-annonce")) continue;
+      var fs = parseFloat(getComputedStyle(e).fontSize);
+      if (fs && fs < 16 && (e.textContent || "").trim().length > 24){ e.style.setProperty("font-size", "16px"); e.setAttribute("data-ec-16", ""); }
+    }
+  }
+  function niveaux(){
+    var hs = document.querySelectorAll("h1,h2,h3,h4,h5,h6"), prec = 0;
+    for (var i = 0; i < hs.length; i++){
+      var e = hs[i]; if (e.closest("#ec-retour") || !visible(e)) continue;
+      if (e.hasAttribute("data-ec-niv")){ e.removeAttribute("aria-level"); e.removeAttribute("data-ec-niv"); }
+      var n = +e.tagName.charAt(1), v = Math.min(n, prec + 1);
+      if (v !== n){ e.setAttribute("aria-level", String(v)); e.setAttribute("data-ec-niv", ""); }
+      prec = v;
+    }
+  }
+  function nommer(){
+    var bs = document.querySelectorAll("button,a[href]"), par = {};
+    for (var i = 0; i < bs.length; i++){
+      var b = bs[i]; if (b.closest("#ec-retour") || !visible(b)) continue;
+      if (b.hasAttribute("aria-label") && !b.hasAttribute("data-ec-nom")) continue;
+      var t = (b.textContent || "").replace(/\s+/g, " ").trim(); if (!t || t.length > 40) continue;
+      (par[t] = par[t] || []).push(b);
+    }
+    Object.keys(par).forEach(function(t){
+      var l = par[t]; if (l.length < 2) return;
+      l.forEach(function(b){
+        var a = b.parentElement, nom = "";
+        for (var k = 0; a && k < 5 && !nom; k++, a = a.parentElement){
+          var hs = a.querySelectorAll("h2,h3,h4,h5,strong,b,.title,.t");
+          for (var j = 0; j < hs.length; j++){ if (!hs[j].contains(b) && !b.contains(hs[j])){ nom = (hs[j].textContent || "").replace(/\s+/g, " ").trim(); break; } }
+          if (nom){ var memes = 0; a.querySelectorAll("button,a[href]").forEach(function(x){ if ((x.textContent || "").replace(/\s+/g, " ").trim() === t) memes++; }); if (memes > 1) nom = ""; }
+        }
+        if (nom && nom !== t){ b.setAttribute("aria-label", t + " : " + nom.slice(0, 80)); b.setAttribute("data-ec-nom", ""); }
+      });
+    });
+  }
+  function choix(){
+    if (!COMPACT) return;
+    document.querySelectorAll("button.chip,button.opt").forEach(function(b){
+      if (b.hasAttribute("aria-pressed") && !b.hasAttribute("data-ec-ap")) return;
+      b.setAttribute("aria-pressed", b.classList.contains("sel") ? "true" : "false"); b.setAttribute("data-ec-ap", "");
+    });
+  }
+  /* Étape 11 (09.12.2026) : étoiles des mini-jeux lues comme une image, point actif d'une suite de points annoncé */
+  function etats(){
+    Array.prototype.forEach.call(document.querySelectorAll("span.etoiles[aria-label]:not([role])"), function(s){ s.setAttribute("role", "img"); });
+    Array.prototype.forEach.call(document.querySelectorAll(".dots .dot"), function(d){ if (d.classList.contains("on")) d.setAttribute("aria-current", "step"); else d.removeAttribute("aria-current"); });
+  }
+  function tout(){ attente = 0; try { agrandir(); niveaux(); nommer(); choix(); etats(); } catch(e){} }
+  function plus_tard(){ if (!attente) attente = requestAnimationFrame(tout); }
+  function observer(){
+    tout();
+    new MutationObserver(function(ms){
+      ms.forEach(function(m){
+        if (m.type === "childList") m.addedNodes.forEach(function(n){
+          if (n.nodeType !== 1 || n.id === "ec-annonce") return;
+          var f = n.matches(FB) ? n : n.querySelector(FB);
+          if (f && !f.hidden && visible(f)) annoncer(f);
+        });
+        else if (m.attributeName === "hidden" && m.target.matches && m.target.matches(FB) && !m.target.hidden) annoncer(m.target);
+      });
+      plus_tard();
+    }).observe(document.body, {childList:true, subtree:true, attributes:true, attributeFilter:["hidden","class"]});
+  }
+  /* Après « Valider » au clavier : si le bouton a disparu au nouveau rendu, le focus va à la correction, sinon au titre */
+  document.addEventListener("click", function(e){
+    if (e.detail !== 0 || !e.target.closest || !e.target.closest("button")) return;
+    clavier = Date.now();
+    setTimeout(function(){
+      var a = document.activeElement; if (a && a !== document.body && a.isConnected) return;
+      var cible = dernierFb && dernierFb.isConnected && visible(dernierFb) ? dernierFb : null;
+      if (!cible){ var hs = document.querySelectorAll("#app h1,#app h2,#app h3,main h1,main h2,main h3,h1,h2"); for (var i = 0; i < hs.length; i++) if (visible(hs[i]) && !hs[i].closest("#ec-retour")){ cible = hs[i]; break; } }
+      if (cible){ if (!cible.hasAttribute("tabindex")) cible.setAttribute("tabindex", "-1"); cible.focus({preventScroll:false}); }
+    }, 120);
+  }, true);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", observer); else observer();
+})();
+</script>
+</head>
+<body>
+<nav id="ec-retour" aria-label="Espace cours" style="--ec-m:#2FD39A"><a href="../#cfc-b4"><span class="ec-fleche" aria-hidden="true">&larr;</span><span class="ec-logo" aria-hidden="true"><span class="ec-espace">espace</span><span class="ec-cours">COURS</span></span><span class="ec-lib">Espace cours</span></a><button type="button" id="ec-theme-btn" aria-label="Changer de thème (clair ou sombre)" title="Thème clair ou sombre"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 1 0 9 9A7 7 0 0 1 12 3z"/></svg></button></nav>
+<style>
+#ec-retour{all:initial;box-shadow:inset 0 4px 0 var(--ec-m,#D9D2C5);padding-top:10px!important;--ec-fond:#F5F2EC;--ec-encre:#111014;--ec-trait:#DDD7CC;--ec-focus:#111014;--ec-violet:#6B4EFF;display:flex;align-items:center;justify-content:space-between;gap:12px;box-sizing:border-box;background:var(--ec-fond);color:var(--ec-encre);border-bottom:1px solid var(--ec-trait);padding:6px 12px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px));font:700 15px/1.3 "Geist","Segoe UI",Roboto,system-ui,sans-serif}
+:root[data-theme="dark"] #ec-retour{--ec-fond:#121016;--ec-encre:#F3F0EA;--ec-trait:#34303C;--ec-focus:#F3F0EA}
+#ec-retour a,#ec-retour button{all:initial;box-sizing:border-box;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 8px;border-radius:999px;color:var(--ec-encre);font:inherit;cursor:pointer}
+#ec-retour svg{width:24px;height:24px;flex:none;display:block}
+#ec-retour .ec-fleche{font-size:20px;line-height:1}
+#ec-retour .ec-logo{display:inline-flex;align-items:center;gap:5px;font:700 16px/1 "Geist","Segoe UI",system-ui,sans-serif}
+#ec-retour .ec-cours{display:inline-block;font-size:20px;letter-spacing:.03em;background:var(--ec-violet);color:#FFFFFF;padding:1px 7px 3px;border-radius:5px;transform:rotate(-3deg)}
+#ec-retour .ec-lib{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#ec-retour button{width:44px;justify-content:center;padding:0;box-shadow:inset 0 0 0 1.5px var(--ec-trait)}
+#ec-retour button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media (hover:hover){#ec-retour a:hover .ec-espace{text-decoration:underline;text-underline-offset:3px}}
+#ec-retour a:focus-visible,#ec-retour button:focus-visible{outline:3px solid var(--ec-focus);outline-offset:2px}
+@media (pointer:coarse){#ec-retour a,#ec-retour button{min-height:44px}#ec-retour button{width:44px}}
+@media print{#ec-retour{display:none}}
+</style>
+<script>
+/* Hors de claude.ai : l'enregistrement d'un fichier (capacité « downloads ») passe par un téléchargement ordinaire */
+if (!window.claude) window.claude = { use: function(nom){
+  if (nom !== "downloads") return Promise.resolve(null);
+  return Promise.resolve({ save: function(o){
+    var type = /\.html?$/i.test(o.filename) ? "text/html" : /\.json$/i.test(o.filename) ? "application/json" : "text/plain";
+    var url = URL.createObjectURL(o.data instanceof Blob ? o.data : new Blob([o.data], { type: type + ";charset=utf-8" }));
+    var a = document.createElement("a"); a.href = url; a.download = o.filename || "fichier.txt";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+    return Promise.resolve();
+  } });
+} };
+(function(){
+  var nav = document.getElementById("ec-retour"), a = nav.querySelector("a");
+  /* Barre sur toute la largeur, quelle que soit la marge de la page */
+  /* Calcul après chargement des styles de la page, qui peuvent venir après la barre */
+  function ajuster(){
+    try {
+      var b = getComputedStyle(document.body), px = function(v){ return parseFloat(v) || 0; };
+      var haut = px(b.paddingTop) + px(b.marginTop), g = px(b.paddingLeft) + px(b.marginLeft), d = px(b.paddingRight) + px(b.marginRight);
+      if (g > 64 || d > 64) g = d = 0; /* page centrée par ses marges : on laisse la barre dans la colonne */
+      nav.style.margin = (-haut) + "px " + (-d) + "px " + haut + "px " + (-g) + "px";
+    } catch(x){}
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ajuster); else ajuster();
+  addEventListener("load", ajuster); addEventListener("resize", ajuster);
+  var bt = document.getElementById("ec-theme-btn");
+  if (bt) bt.addEventListener("click", function(){
+    var d = document.documentElement, v = d.getAttribute("data-theme");
+    if (v !== "dark" && v !== "light") v = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    d.setAttribute("data-theme", v === "dark" ? "light" : "dark");
+  });
+  /* Identité Geist, étape 4 (10.12.2026) : ouvrir une ressource compte pour la série de jours (sur l'appareil seulement) */
+  try {
+    var dj = new Date(), jour = dj.getFullYear() + "-" + ("0" + (dj.getMonth() + 1)).slice(-2) + "-" + ("0" + dj.getDate()).slice(-2);
+    var jours = JSON.parse(localStorage.getItem("espace-cours-serie-v1") || "[]"); if (!Array.isArray(jours)) jours = [];
+    if (jours.indexOf(jour) < 0){ jours.push(jour); jours.sort(); localStorage.setItem("espace-cours-serie-v1", JSON.stringify(jours.slice(-60))); }
+  } catch(x){}
+  /* Étape 9 (09.12.2026) : ouverte depuis un cours (?depuis=cfc-b4), la flèche ramène à ce cours */
+  try { var dp = new URLSearchParams(location.search).get("depuis"); if (dp && /^[a-z0-9-]+$/.test(dp)) a.setAttribute("href", "../#" + dp); } catch(x){}
+  a.addEventListener("click", function(e){
+    try {
+      var r = document.referrer;
+      if (r && new URL(r).origin === location.origin && history.length > 1){ e.preventDefault(); history.back(); }
+    } catch(x){}
+  });
+})();
+</script>
+<script id="ec-appli">if ("serviceWorker" in navigator) addEventListener("load", function(){ navigator.serviceWorker.register("../sw.js", {scope:"../", updateViaCache:"none"}).catch(function(){}); });</script>
+
+<div class="mm">
+  <header class="mm-tete">
+    <div class="mm-etiquette">Mode maîtrise · 3e CFC</div>
+    <h1>Décrire le contexte économique</h1>
+  </header>
+  <main id="mm-app"></main>
+  <footer class="mm-ens" id="mm-ens"></footer>
+</div>
+<script type="application/json" id="mm-donnees">{"titre":"Décrire le contexte économique","classe":"3e CFC","cours":"cfc-b4","chapitre":"c1","config":{"cible":3,"focus":2,"parFocus":4,"revisions":2,"ok2":3,"ok3":4},"competences":[{"id":"eco","nom":"Économie politique, micro et macro","rappel":["L'économie politique est la science sociale qui étudie comment les êtres humains utilisent des ressources rares pour satisfaire des besoins multiples.","La rareté oblige à choisir. Choisir une chose, c'est renoncer à une autre.","La microéconomie étudie les choix d'un agent pris isolément (un ménage, une entreprise). La macroéconomie étudie l'économie d'un pays dans son ensemble (chômage, inflation, croissance)."]},{"id":"bes","nom":"Les besoins","rappel":["Un besoin est un sentiment de manque que l'on cherche à faire disparaître en consommant un bien ou un service.","Par priorité, besoins vitaux (se nourrir, se loger, se soigner), sociaux ou culturels (se déplacer, aller à l'école), de luxe (résidence secondaire).","Un besoin individuel est satisfait pour une personne, un besoin collectif pour tous en même temps (éclairage public, sécurité). Les besoins évoluent avec le temps et le lieu."]},{"id":"bien","nom":"Classer les biens","rappel":["Libre (gratuit, illimité, comme l'air) ou économique (utile, rare, coûteux à produire).","Matériel (un objet) ou service (immatériel).","De consommation (satisfait directement un besoin, immédiat ou durable) ou de production (sert à produire d'autres biens). C'est l'usage qui décide."]},{"id":"fact","nom":"Facteurs de production","rappel":["Le sol (terre, matières premières, énergie, emplacement) est rémunéré par le loyer ou la rente.","Le travail est rémunéré par le salaire.","Le capital (technique, immatériel, financier) est rémunéré par les intérêts pour le prêteur et le bénéfice pour le propriétaire. Toute économie doit décider que produire, comment produire et pour qui produire."]},{"id":"agent","nom":"Les agents économiques","rappel":["Ménages, ils fournissent leur travail, consomment, épargnent et paient des impôts.","Entreprises, elles produisent, emploient et investissent. Banques, elles collectent l'épargne et accordent des crédits.","État (Confédération, cantons, communes), il prélève impôts et cotisations, fournit des services collectifs et redistribue. Reste du monde, il achète nos exportations et nous vend nos importations."]},{"id":"flux","nom":"Flux et circuit économique","rappel":["Un flux réel est un échange de biens, de services ou de travail.","Un flux monétaire est un paiement, le plus souvent la contrepartie d'un flux réel, en sens inverse. S'il résulte d'une épargne ou d'un crédit, on parle de flux financier.","Le circuit économique élargi relie les cinq agents. Le PIB est la valeur de tout ce qui est produit dans une économie pendant une période donnée."]},{"id":"polec","nom":"Politique économique et leviers","rappel":["L'économie politique est une science qui décrit et explique. La politique économique est un ensemble d'actions de l'État et de la banque centrale pour agir sur l'économie.","Objectifs, croissance, plein-emploi, stabilité des prix, équilibre des échanges avec l'étranger, auxquels s'ajoutent la justice sociale et la protection de l'environnement.","Leviers. Politique budgétaire (dépenses publiques et impôts, Confédération, cantons, communes). Politique monétaire (taux directeur, BNS). Politique sociale (redistribution, assurances sociales)."]}],"questions":[{"id":"ec1","c":"eco","k":"b","q":"Quelle définition correspond à l'économie politique ?","a":["La science sociale qui étudie comment les êtres humains utilisent des ressources rares pour satisfaire des besoins multiples","L'ensemble des actions de l'État pour agir sur l'économie","La gestion du budget d'une entreprise","L'étude des marchés financiers et de la bourse"],"e":"L'économie politique est une science. Elle part de la rareté des ressources face à des besoins multiples.","w":{"1":"C'est la définition de la politique économique, un ensemble d'actions.","2":"C'est l'objet de la gestion d'entreprise, plus étroit.","3":"La bourse n'est qu'un petit domaine de l'économie."},"d":1},{"id":"ec2","c":"eco","k":"b","q":"Pourquoi l'économie oblige-t-elle à faire des choix ?","a":["Parce que les ressources sont rares face à des besoins illimités","Parce que l'État impose ses priorités","Parce que les prix augmentent toujours","Parce que les entreprises manquent de clients"],"e":"Le temps, l'argent, les matières premières et le travail ne suffisent pas pour tout. Il faut renoncer à certaines choses."},{"id":"ec3","c":"eco","k":"b","q":"« À quel prix la Torréfaction du Léman doit-elle vendre son paquet de 250 g ? » Cette question relève…","a":["de la microéconomie.","de la macroéconomie."],"e":"La question porte sur un seul agent, une entreprise. C'est de la microéconomie.","w":{"1":"La macroéconomie étudie l'économie d'un pays entier, pas le prix fixé par une entreprise."}},{"id":"ec4","c":"eco","k":"b","q":"« Combien de personnes sont au chômage en Suisse ? » Cette question relève…","a":["de la macroéconomie.","de la microéconomie."],"e":"Le chômage d'un pays est un phénomène d'ensemble. C'est de la macroéconomie.","w":{"1":"La microéconomie s'intéresse à un agent isolé, ici on regarde tout le pays."}},{"id":"ec5","c":"eco","k":"t","q":"Inès dispose de CHF 150.- pour le mois. Elle achète des baskets à CHF 120.- et renonce au concert prévu avec ses amis. Quelle idée cette situation illustre-t-elle ?","a":["Choisir une chose, c'est renoncer à une autre, à cause de la rareté.","Les besoins de luxe passent avant les besoins sociaux.","Les prix des baskets sont trop élevés en Suisse.","La politique économique limite la consommation."],"e":"Avec un budget limité, chaque choix a un prix, ce à quoi on renonce. C'est la conséquence directe de la rareté.","w":{"1":"La situation ne classe pas les besoins, elle montre le renoncement."}},{"id":"ec6","c":"eco","k":"t","type":"m","q":"Micro ou macro ? Classez chaque question.","opts":["Microéconomie","Macroéconomie"],"items":[["Pourquoi les prix augmentent-ils en Suisse ?",1],["Quel fournisseur de café une PME doit-elle choisir ?",0],["Pourquoi la Suisse exporte-t-elle autant de médicaments ?",1],["Combien un ménage dépense-t-il pour son loyer ?",0]],"e":"Un agent isolé (une PME, un ménage) relève de la microéconomie. Les prix, les exportations ou le chômage d'un pays relèvent de la macroéconomie."},{"id":"ec7","c":"eco","k":"t","q":"Un camarade affirme « La microéconomie, c'est l'économie des petites entreprises, la macroéconomie celle des grandes. » Où est l'erreur ?","a":["La différence n'est pas la taille de l'entreprise, mais le point de vue, un agent isolé ou tout le pays.","Il n'y a pas d'erreur.","La microéconomie étudie les grandes entreprises.","La macroéconomie étudie seulement les banques."],"e":"La décision de prix d'une multinationale reste de la microéconomie. Le chômage du pays relève de la macroéconomie, quelle que soit la taille des entreprises.","w":{"2":"La taille n'est pas le critère, dans un sens comme dans l'autre."}},{"id":"ec8","c":"eco","k":"t","q":"En quoi l'économie politique se distingue-t-elle de la gestion d'entreprise ?","a":["Elle s'intéresse aussi à l'économie d'un pays, pas seulement aux décisions d'une entreprise.","Elle ne s'occupe que des ménages.","Elle n'utilise aucune donnée chiffrée.","Elle est réservée aux politiciens."],"e":"La gestion d'entreprise étudie les décisions d'une entreprise. L'économie politique élargit le regard à l'ensemble de l'économie, avec des données et des modèles.","w":{"2":"Au contraire, elle utilise des données et des modèles pour expliquer les phénomènes."}},{"id":"be1","c":"bes","k":"b","q":"Se nourrir, boire, se loger et se soigner sont des besoins…","a":["vitaux ou physiologiques.","sociaux ou culturels.","de luxe."],"e":"Ces besoins sont indispensables à la survie, ils sont satisfaits en premier.","d":1},{"id":"be2","c":"bes","k":"b","q":"Avoir un téléphone portable aujourd'hui en Suisse est plutôt un besoin…","a":["social ou culturel.","vital.","de luxe."],"e":"Il est devenu nécessaire pour vivre normalement dans notre société. Il y a cinquante ans, il aurait été un luxe.","w":{"1":"On peut survivre sans téléphone, ce n'est pas une question de survie.","2":"C'était un luxe autrefois, mais les besoins évoluent avec le temps."}},{"id":"be3","c":"bes","k":"b","q":"L'éclairage public répond à un besoin…","a":["collectif.","individuel."],"e":"L'éclairage public est satisfait pour tous les habitants en même temps.","w":{"1":"Un besoin individuel est satisfait pour une seule personne."}},{"id":"be4","c":"bes","k":"b","q":"Une montre de prestige répond à un besoin…","a":["de luxe.","social ou culturel.","vital."],"e":"Les besoins de luxe sont superflus et impliquent des dépenses importantes."},{"id":"be5","c":"bes","k":"t","q":"Inès achète un abonnement mensuel TPG pour aller au travail. Comment classer ce besoin ?","a":["Social ou culturel, et individuel","Vital, et collectif","De luxe, et individuel","Social ou culturel, et collectif"],"e":"Se déplacer est nécessaire pour travailler, sans être une question de survie. L'abonnement sert à Inès seule. Le réseau de tram, lui, répond à un besoin collectif.","w":{"1":"Se déplacer n'est pas indispensable à la survie.","3":"L'abonnement est personnel. C'est le réseau de tram qui est collectif."},"h":"Distinguez l'abonnement d'Inès et le réseau de tram."},{"id":"be6","c":"bes","k":"t","type":"m","q":"Classez chaque besoin.","opts":["Vital","Social ou culturel","De luxe"],"items":[["Se faire soigner une carie",0],["Suivre une formation professionnelle",1],["Acheter une résidence secondaire à Verbier",2],["Avoir un logement",0]],"e":"Se soigner et se loger sont vitaux. Se former est social ou culturel. Une résidence secondaire est un luxe."},{"id":"be7","c":"bes","k":"t","q":"Pourquoi un même besoin peut-il être classé différemment selon le pays ou l'époque ?","a":["Parce que les besoins évoluent avec le temps et le lieu, selon le niveau de vie et les habitudes.","Parce que les définitions sont fausses.","Parce que l'État décide du classement chaque année.","Parce qu'un besoin vital peut disparaître."],"e":"La voiture ou le téléphone peuvent être un luxe dans un pays et un besoin social dans un autre."},{"id":"be8","c":"bes","k":"t","q":"La patinoire publique en plein air de votre commune répond à quel type de besoin ?","a":["Social ou culturel, collectif","Vital, individuel","De luxe, collectif","Social ou culturel, individuel"],"e":"Le loisir est un besoin social ou culturel. La patinoire sert à tous les habitants, le besoin est collectif.","w":{"2":"Une patinoire publique n'implique pas de dépense importante pour l'usager, ce n'est pas un luxe.","3":"La patinoire est ouverte à tous en même temps, le besoin est collectif."}},{"id":"bi1","c":"bien","k":"b","q":"L'air que l'on respire est un bien…","a":["libre.","économique."],"e":"Il est disponible gratuitement dans la nature, en quantité illimitée.","d":1},{"id":"bi2","c":"bien","k":"b","q":"Un cours de barista est…","a":["un service, c'est-à-dire un bien immatériel.","un bien matériel.","un bien libre.","un bien de production durable."],"e":"On ne peut pas toucher un cours. C'est un service, un bien immatériel.","w":{"2":"Le cours coûte à produire et il est payant, c'est un bien économique."}},{"id":"bi3","c":"bien","k":"b","q":"Un camion de livraison utilisé par une entreprise est un bien…","a":["de production.","de consommation immédiate.","de consommation durable.","libre."],"e":"Le camion sert à produire et à livrer d'autres biens. C'est un bien de production.","w":{"2":"Il dure longtemps, mais il ne satisfait pas directement un besoin, il sert à produire."}},{"id":"bi4","c":"bien","k":"b","q":"Un sandwich acheté à midi est un bien de consommation…","a":["immédiate.","durable.","de production."],"e":"Il disparaît dès qu'on le mange. C'est un bien de consommation immédiate."},{"id":"bi5","c":"bien","k":"t","q":"Un ordinateur portable est un bien de consommation pour un élève qui joue. Pour une fiduciaire qui tient des comptabilités, c'est…","a":["un bien de production, car c'est l'usage qui décide.","toujours un bien de consommation.","un bien libre.","un service."],"e":"Le même objet change de catégorie selon son usage. Dans la fiduciaire, il sert à produire un service.","h":"Ce n'est pas l'objet qui décide."},{"id":"bi6","c":"bien","k":"t","q":"Une machine à torréfier achetée par la Torréfaction du Léman est un bien…","a":["économique, matériel et de production.","économique, immatériel et de consommation.","libre, matériel et de production.","économique, matériel et de consommation durable."],"e":"La machine coûte, on peut la toucher et elle sert à produire du café.","w":{"1":"La machine se touche, elle est matérielle, et elle sert à produire.","2":"Une machine est rare et coûteuse, elle n'est pas libre.","3":"Durable veut dire qui dure, mais la machine ne satisfait pas directement un besoin. Elle sert à produire."}},{"id":"bi7","c":"bien","k":"t","q":"Le site de vente en ligne de la Torréfaction se classe comme…","a":["économique, immatériel et de production.","économique, matériel et de consommation.","libre, immatériel et de consommation.","économique, immatériel et de consommation."],"e":"Le site a coûté à créer, il est immatériel et il sert à vendre le café, donc à produire.","w":{"3":"Le site ne satisfait pas directement le besoin d'un client. Il sert à l'entreprise pour vendre."}},{"id":"bi8","c":"bien","k":"t","type":"m","q":"Libre ou économique ? Classez chaque bien.","opts":["Bien libre","Bien économique"],"items":[["L'eau du lac dans laquelle on se baigne",0],["Une bouteille d'eau minérale",1],["La lumière du soleil",0],["Une coupe de cheveux",1]],"e":"L'eau du lac et le soleil sont gratuits et sans production. L'eau minérale et la coupe de cheveux sont produites, rares et payantes."},{"id":"bi9","c":"bien","k":"t","q":"Pourquoi l'eau du robinet à Genève n'est-elle pas un bien libre ?","a":["Il faut la capter, la traiter et la distribuer, ce qui coûte.","Parce qu'elle est mauvaise pour la santé.","Parce que l'eau est un bien de luxe.","Elle est un bien libre."],"e":"Un bien libre ne demande aucune production. L'eau du robinet est produite et facturée, c'est un bien économique.","w":{"3":"Elle est facturée et demande une production. Elle n'est pas libre."}},{"id":"fa1","c":"fact","k":"b","q":"Quelle est la rémunération du facteur travail ?","a":["Le salaire","Le loyer","Les intérêts","Le bénéfice"],"e":"Le travail des personnes est rémunéré par le salaire.","w":{"1":"Le loyer rémunère le sol.","2":"Les intérêts rémunèrent le prêteur de capital."},"d":1},{"id":"fa2","c":"fact","k":"b","q":"Quelle est la rémunération du facteur sol ?","a":["Le loyer ou la rente","Le salaire","Les intérêts","Le dividende"],"e":"Le sol (terre, emplacement, matières premières) est rémunéré par le loyer ou la rente."},{"id":"fa3","c":"fact","k":"b","q":"Une banque prête de l'argent à une entreprise. Comment est-elle rémunérée ?","a":["Par les intérêts","Par le salaire","Par le loyer","Par le bénéfice"],"e":"Le prêteur de capital financier reçoit des intérêts. Le bénéfice revient au propriétaire.","w":{"3":"Le bénéfice rémunère le propriétaire de l'entreprise, pas le prêteur."}},{"id":"fa4","c":"fact","k":"b","q":"Quelles sont les trois questions auxquelles toute économie doit répondre ?","a":["Que produire ? Comment produire ? Pour qui produire ?","Qui paie ? Combien ? Quand ?","Où vendre ? À quel prix ? Avec quelle publicité ?","Quoi acheter ? Où épargner ? Comment emprunter ?"],"e":"La rareté des ressources oblige chaque économie à décider ce qu'elle produit, de quelle manière et pour qui."},{"id":"fa5","c":"fact","k":"t","type":"m","q":"À la Torréfaction du Léman, à quel facteur appartient chaque élément ?","opts":["Sol","Travail","Capital"],"items":[["Le local de Carouge",0],["Le travail des torréfacteurs",1],["La machine à torréfier",2],["La marque de l'entreprise",2]],"e":"Le local est un emplacement (sol). Les torréfacteurs fournissent leur travail. La machine est du capital technique, la marque du capital immatériel."},{"id":"fa6","c":"fact","k":"t","q":"Le café vert acheté au Brésil fait partie de quel facteur de production ?","a":["Le sol, car c'est une matière première","Le capital technique","Le travail","Le capital immatériel"],"e":"Les matières premières font partie du facteur sol, avec la terre, l'énergie et l'emplacement.","w":{"1":"Le capital technique, ce sont les machines. Le café vert est une matière première."},"h":"Où se trouvent les matières premières dans le tableau des facteurs ?"},{"id":"fa7","c":"fact","k":"t","q":"Sarah et Marco ont investi leurs économies dans leur entreprise. Comment sont-ils rémunérés pour ce capital ?","a":["Par le bénéfice, en tant que propriétaires","Par des intérêts fixes","Par un loyer","Par un salaire uniquement"],"e":"Le propriétaire qui apporte le capital touche le bénéfice, s'il y en a un. Le prêteur, lui, reçoit des intérêts.","w":{"1":"Les intérêts rémunèrent un prêteur, pas un propriétaire."}},{"id":"fa8","c":"fact","k":"t","q":"À quel facteur appartient un brevet détenu par une entreprise pharmaceutique bâloise ?","a":["Au capital immatériel","Au sol","Au travail","Au capital financier"],"e":"Le capital comprend le capital technique (machines), immatériel (marque, brevet) et financier (argent).","w":{"3":"Le capital financier, c'est l'argent des propriétaires et des prêteurs."}},{"id":"ag1","c":"agent","k":"b","q":"Quel agent économique collecte l'épargne et accorde des crédits ?","a":["Les banques","L'État","Les ménages","Le reste du monde"],"e":"Les banques, les assurances et les caisses de pension collectent l'épargne et accordent des crédits.","d":1},{"id":"ag2","c":"agent","k":"b","q":"Quel agent fournit son travail, consomme, épargne et paie des impôts ?","a":["Les ménages","Les entreprises","Les banques","L'État"],"e":"Les ménages regroupent les personnes qui partagent un logement."},{"id":"ag3","c":"agent","k":"b","q":"Les producteurs de café du Brésil sont, pour l'économie suisse…","a":["le reste du monde.","des entreprises suisses.","des ménages.","l'État."],"e":"Tout ce qui est hors de Suisse forme le reste du monde. Il nous vend nos importations et achète nos exportations."},{"id":"ag4","c":"agent","k":"b","q":"Quelles collectivités forment l'agent « État » ?","a":["La Confédération, les cantons et les communes","La BNS et les banques cantonales","Les entreprises publiques uniquement","Le Conseil fédéral seulement"],"e":"L'État regroupe les trois niveaux, Confédération, cantons et communes. Il prélève des impôts, fournit des services collectifs et redistribue.","w":{"1":"Les banques font partie de l'agent banques."}},{"id":"ag5","c":"agent","k":"t","type":"m","q":"Quel agent économique est-ce ?","opts":["Ménages","Entreprises","Banques","État","Reste du monde"],"items":[["La commune de Carouge",3],["La caisse de pension d'Inès",2],["Un client allemand qui achète des montres suisses",4],["La famille d'Inès",0]],"e":"La commune fait partie de l'État. Une caisse de pension fait partie des banques au sens large. Un acheteur étranger, c'est le reste du monde. Une famille, c'est un ménage."},{"id":"ag6","c":"agent","k":"t","q":"Pourquoi une caisse de pension est-elle classée avec les banques ?","a":["Elle collecte l'épargne des assurés et la place.","Elle produit des biens.","Elle prélève des impôts.","Elle consomme comme un ménage."],"e":"Comme les banques et les assurances, la caisse de pension collecte de l'épargne et la fait fructifier.","h":"Que fait-elle des cotisations ?"},{"id":"ag7","c":"agent","k":"t","q":"Les SIG (Services industriels de Genève), entreprise publique, vendent de l'électricité. Quel agent sont-ils dans le circuit ?","a":["Une entreprise, car ils produisent et vendent un bien","L'État, car ils sont publics","Un ménage","Une banque"],"e":"Les entreprises peuvent être privées ou publiques. Ce qui compte, c'est la fonction, produire et vendre.","w":{"1":"Le statut public ne suffit pas. Leur fonction est de produire et de vendre, comme une entreprise."}},{"id":"ag8","c":"agent","k":"t","q":"Quelle fonction principale de l'État n'est pas assurée par les entreprises ?","a":["Prélever des impôts et redistribuer","Produire des biens","Employer des personnes","Investir"],"e":"Les entreprises produisent, emploient et investissent. Seul l'État prélève des impôts et des cotisations pour redistribuer."},{"id":"fl1","c":"flux","k":"b","q":"Inès fournit son travail à la Torréfaction. Il s'agit…","a":["d'un flux réel.","d'un flux monétaire.","d'un flux financier."],"e":"Un flux réel est un échange de biens, de services ou de travail.","w":{"1":"Le flux monétaire est le salaire, versé en sens inverse."},"d":1},{"id":"fl2","c":"flux","k":"b","q":"La Torréfaction verse un salaire à Inès. Il s'agit…","a":["d'un flux monétaire.","d'un flux réel.","d'un flux financier."],"e":"Le salaire est un paiement en argent, contrepartie du travail.","w":{"2":"Un flux financier résulte d'une épargne ou d'un crédit, pas d'un salaire."}},{"id":"fl3","c":"flux","k":"b","q":"Une banque accorde un crédit à une entreprise. Il s'agit…","a":["d'un flux financier.","d'un flux réel.","d'un flux de travail."],"e":"Un flux monétaire qui résulte d'une opération financière (épargne, crédit) s'appelle un flux financier."},{"id":"fl4","c":"flux","k":"b","q":"Que mesure le PIB ?","a":["La valeur de tout ce qui est produit dans une économie pendant une période donnée","Le total des impôts encaissés par l'État","La somme des salaires versés","La valeur des exportations"],"e":"Le produit intérieur brut additionne la valeur des biens et services produits dans le pays pendant une période. Il sera étudié au chapitre 19."},{"id":"fl5","c":"flux","k":"t","q":"Inès paie son loyer à sa régie. Quels sont les flux ?","a":["Flux réel, la mise à disposition du logement. Flux monétaire, le paiement du loyer.","Flux réel, le paiement du loyer. Flux monétaire, le logement.","Deux flux monétaires.","Un flux financier seulement."],"e":"Les flux sont réciproques. Le logement va de la régie vers Inès, l'argent va d'Inès vers la régie.","w":{"1":"C'est l'inverse, le paiement est le flux monétaire."},"h":"Qu'est-ce qui circule dans chaque sens ?"},{"id":"fl6","c":"flux","k":"t","q":"VéloCité commande des batteries en Allemagne et les paie en euros. Quels agents et quels flux ?","a":["Entreprise et reste du monde. Flux réel, les batteries importées. Flux monétaire, le paiement en euros.","Entreprise et État. Flux réel, les batteries. Flux monétaire, la TVA.","Ménage et entreprise. Flux réel, le paiement. Flux monétaire, les batteries.","Entreprise et banque. Flux financier seulement."],"e":"Un fournisseur étranger fait partie du reste du monde. Les batteries sont une importation, payée en sens inverse."},{"id":"fl7","c":"flux","k":"t","type":"m","q":"Quel type de flux ?","opts":["Flux réel","Flux monétaire","Flux financier"],"items":[["L'AVS verse une rente à un retraité.",1],["Un ménage dépose son épargne à la banque.",2],["Une entreprise livre des montres à un client japonais.",0],["Un ménage paie ses impôts.",1]],"e":"La rente et les impôts sont des paiements (flux monétaires). L'épargne déposée est un flux financier. La livraison de montres est un flux réel (exportation)."},{"id":"fl8","c":"flux","k":"t","q":"Un camarade dit « Dans le circuit, l'argent et les biens circulent dans le même sens. » Que lui répondre ?","a":["Les flux monétaires circulent en sens inverse des flux réels.","Il a raison.","Seuls les biens circulent, l'argent reste à la banque.","L'argent ne circule qu'entre les banques."],"e":"Quand un bien va du vendeur vers l'acheteur, le paiement va de l'acheteur vers le vendeur."},{"id":"fl9","c":"flux","k":"t","q":"Un retraité reçoit sa rente AVS sans fournir de travail en échange. Pourquoi ce flux monétaire n'a-t-il pas de contrepartie réelle directe ?","a":["C'est une redistribution de l'État, financée par les cotisations.","C'est une erreur du circuit.","C'est un flux réel.","C'est un crédit à rembourser."],"e":"Le flux monétaire est le plus souvent la contrepartie d'un flux réel, mais pas toujours. L'État redistribue, par exemple par l'AVS.","w":{"2":"La rente est un paiement en argent, donc un flux monétaire."}},{"id":"pe1","c":"polec","k":"b","q":"Quelle phrase relève de la politique économique ?","a":["La BNS baisse son taux directeur.","Quand les taux baissent, les entreprises empruntent davantage.","Le chômage augmente pendant les crises.","Les prix du café vert augmentent."],"e":"La politique économique, ce sont des actions. Les autres phrases décrivent ou expliquent, elles relèvent de l'économie politique.","w":{"1":"Cette phrase explique un mécanisme, c'est de l'économie politique.","3":"C'est un constat, pas une action."},"d":1},{"id":"pe2","c":"polec","k":"b","q":"Qui décide de la politique monétaire en Suisse ?","a":["La Banque nationale suisse (BNS)","Le Conseil fédéral","Les cantons","Les banques commerciales"],"e":"La BNS, indépendante du gouvernement, fixe le taux directeur.","w":{"1":"Le Conseil fédéral ne fixe pas les taux. La BNS est indépendante du gouvernement."}},{"id":"pe3","c":"polec","k":"b","q":"Le Canton construit une nouvelle ligne de tram. Quel levier utilise-t-il ?","a":["La politique budgétaire","La politique monétaire","La politique sociale"],"e":"Augmenter les dépenses publiques relève de la politique budgétaire.","w":{"1":"La politique monétaire agit sur les taux d'intérêt, elle est menée par la BNS."}},{"id":"pe4","c":"polec","k":"b","q":"L'AVS verse des rentes et l'assurance chômage des indemnités. Quel levier est concerné ?","a":["La politique sociale","La politique budgétaire","La politique monétaire"],"e":"La politique sociale redistribue les revenus et protège contre les risques de la vie."},{"id":"pe5","c":"polec","k":"b","q":"Parmi ces objectifs, lequel n'est pas un des quatre grands objectifs de la politique économique ?","a":["Augmenter le bénéfice des entreprises","La stabilité des prix","Le plein-emploi","La croissance"],"e":"Les quatre grands objectifs sont la croissance, le plein-emploi, la stabilité des prix et l'équilibre des échanges avec l'étranger."},{"id":"pe6","c":"polec","k":"t","q":"« Le café vert venu du Brésil coûte de plus en plus cher. » Est-ce un constat ou une mesure de politique économique ?","a":["Un constat, qui relève de l'économie politique","Une mesure de politique monétaire","Une mesure de politique budgétaire","Une mesure de politique sociale"],"e":"Personne n'agit ici, on constate une évolution des prix."},{"id":"pe7","c":"polec","k":"t","q":"La BNS augmente son taux directeur. VéloCité a un crédit à taux variable. Quel effet pour l'entreprise ?","a":["Ses intérêts augmentent, ses charges aussi, ce qui réduit son bénéfice.","Ses intérêts baissent, son bénéfice augmente.","Aucun effet, le taux directeur ne touche que les banques.","Son chiffre d'affaires augmente automatiquement."],"e":"Un crédit à taux variable suit les taux de la BNS. Le crédit devient plus cher, les charges augmentent.","w":{"2":"Les banques répercutent la hausse sur les crédits à taux variable."},"h":"Un taux variable suit les décisions de la BNS."},{"id":"pe8","c":"polec","k":"t","q":"Le Canton augmente ses dépenses pour rénover des écoles. Quel effet pour une entreprise de construction genevoise ?","a":["Plus de commandes, donc plus de chiffre d'affaires et peut-être des engagements","Moins de commandes, car l'État fait le travail lui-même","Une hausse de ses intérêts bancaires","Aucun effet"],"e":"La politique budgétaire expansive crée des commandes publiques pour les entreprises."},{"id":"pe9","c":"polec","k":"t","type":"m","q":"Quel levier ou quelle nature ?","opts":["Politique budgétaire","Politique monétaire","Politique sociale","Économie politique (constat ou explication)"],"items":[["La Confédération baisse un impôt.",0],["La BNS rend le crédit moins cher.",1],["Les loyers élevés réduisent les autres dépenses des ménages.",3],["Le Canton augmente les subsides d'assurance maladie.",2]],"e":"Impôts et dépenses, c'est le budget. Le prix du crédit, c'est la BNS. Redistribuer, c'est le social. Expliquer un phénomène, c'est l'économie politique."}],"cas_final":{"texte":"Situation fictive. La Torréfaction du Léman SA, à Carouge, achète son café vert au Brésil, emploie douze personnes et vient d'acheter une nouvelle machine à torréfier grâce à un crédit bancaire à taux variable. Ce mois-ci, la BNS relève son taux directeur et le Canton annonce une hausse des subsides d'assurance maladie pour les ménages modestes.","questions":[{"id":"cf1","c":"polec","k":"t","q":"Quel effet la décision de la BNS a-t-elle sur la Torréfaction ?","a":["Les intérêts de son crédit augmentent, ce qui alourdit ses charges.","Ses ventes augmentent.","Le prix du café vert baisse.","Aucun, son crédit n'est pas concerné."],"w":{"3":"Le crédit est à taux variable, il suit les taux de la BNS."},"e":"Politique monétaire. Le crédit à taux variable devient plus cher, les charges de l'entreprise augmentent."},{"id":"cf2","c":"polec","k":"t","q":"La hausse des subsides d'assurance maladie relève de quel levier ?","a":["La politique sociale","La politique monétaire","La politique budgétaire seulement","L'économie politique"],"w":{"3":"L'économie politique explique, elle n'agit pas. Ici, le Canton agit."},"e":"Le Canton redistribue des revenus vers les ménages modestes. C'est de la politique sociale."},{"id":"cf3","c":"flux","k":"t","q":"L'achat de café vert au Brésil crée quels flux ?","a":["Un flux réel (le café importé) du reste du monde vers l'entreprise, et un flux monétaire en sens inverse.","Un flux monétaire du Brésil vers la Torréfaction.","Un flux financier entre la Torréfaction et l'État.","Aucun flux, car le fournisseur est étranger."],"e":"Le café vert est une importation. Le reste du monde livre, l'entreprise paie."},{"id":"cf4","c":"bien","k":"t","q":"Comment classer la nouvelle machine à torréfier ?","a":["Bien économique, matériel, de production, qui fait partie du capital technique","Bien libre, matériel, de consommation","Service, de production, qui fait partie du facteur travail","Bien économique, matériel, de consommation durable"],"e":"La machine coûte, elle se touche et elle sert à produire. Comme facteur, c'est du capital technique."}]}}</script>
+<script>
+(function(){
+"use strict";
+var CLE = "maitrise-contexte-economique:v1";
+var D = JSON.parse(document.getElementById("mm-donnees").textContent);
+var COMPETENCES = D.competences, QUESTIONS = D.questions, CAS_FINAL = D.cas_final;
+var CFG = Object.assign({cible:3,focus:2,parFocus:3,revisions:2,ok2:2,ok3:3}, D.config || {});
+var CIBLE = CFG.cible, memoire = null;
+var LIBELLES = ["À découvrir","Premiers pas","En progrès","Acquis","Solide dans le temps","Validé à l'oral"];
+function lire(){ try { var s = localStorage.getItem(CLE); if (s) return JSON.parse(s); } catch(e){} return memoire; }
+function ecrire(){ memoire = S; try { localStorage.setItem(CLE, JSON.stringify(S)); } catch(e){} }
+function neuf(){ var a = {}; COMPETENCES.forEach(function(c){ a[c.id] = []; }); return {v:1, diag:false, att:a, seen:{}, off:0, final:null}; }
+var S = lire() || neuf();
+COMPETENCES.forEach(function(c){ if (!S.att[c.id]) S.att[c.id] = []; });
+var app = document.getElementById("mm-app");
+var PARID = {}; QUESTIONS.concat(CAS_FINAL ? CAS_FINAL.questions : []).forEach(function(q){ PARID[q.id] = q; });
+function aujourdhui(){ var d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000) + (S.off || 0); }
+function el(t, a, k){ var e = document.createElement(t); if (a) for (var n in a){ if (n === "text") e.textContent = a[n]; else if (n === "cls") e.className = a[n]; else if (n.slice(0,2) === "on") e.addEventListener(n.slice(2), a[n]); else e.setAttribute(n, a[n]); } (k || []).forEach(function(c){ if (c) e.appendChild(typeof c === "string" ? document.createTextNode(c) : c); }); return e; }
+function melange(a){ a = a.slice(); for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function comp(id){ for (var i = 0; i < COMPETENCES.length; i++) if (COMPETENCES[i].id === id) return COMPETENCES[i]; }
+function vider(){ app.innerHTML = ""; window.scrollTo(0, 0); }
+
+/* ---------- niveaux, recalculés à partir de l'historique ---------- */
+function niveau(cid){
+  var A = S.att[cid] || []; if (!A.length) return 0;
+  var ok = A.filter(function(x){ return x.ok; });
+  var jours = {}; ok.forEach(function(x){ jours[x.d] = 1; }); var nj = Object.keys(jours).length;
+  var der = A.slice(-4), taux = der.filter(function(x){ return x.ok; }).length / der.length;
+  var L = 0;
+  if (ok.length >= 1) L = 1;
+  if (ok.length >= CFG.ok2 && taux >= 0.5 && ok.some(function(x){ return !x.h; })) L = 2;
+  if (L >= 2 && nj >= 2 && taux >= 0.75 && ok.length >= CFG.ok3) L = 3;
+  if (L >= 3 && nj >= 3 && taux >= 0.75 && ok.some(function(x){ return x.k === "t" && !x.h; }) && ok.some(function(x){ return x.rv; })) L = 4;
+  return L;
+}
+function attendUnJour(cid){
+  var A = S.att[cid] || [], ok = A.filter(function(x){ return x.ok; }), jours = {}; ok.forEach(function(x){ jours[x.d] = 1; });
+  var der = A.slice(-4), taux = der.length ? der.filter(function(x){ return x.ok; }).length / der.length : 0, L = niveau(cid), nj = Object.keys(jours).length;
+  return (L === 2 && nj < 2 && taux >= 0.75 && ok.length >= CFG.ok3) || (L === 3 && nj < 3 && taux >= 0.75);
+}
+function niveaux(){ var o = {}; COMPETENCES.forEach(function(c){ o[c.id] = niveau(c.id); }); return o; }
+function noter(q, ok, o){ S.att[q.c].push({d:aujourdhui(), ok:ok, k:q.k, h:!!o.h, rv:!!o.rv}); S.seen[q.id] = aujourdhui(); ecrire(); }
+
+/* ---------- choix des questions ---------- */
+function reserve(cid){ return QUESTIONS.filter(function(q){ return q.c === cid; }); }
+function choisir(cid, n, exclure){
+  var L = niveau(cid), t = aujourdhui();
+  var p = melange(reserve(cid).filter(function(q){ return !exclure[q.id]; })).sort(function(a, b){
+    var sa = S.seen[a.id] === undefined ? -1 : S.seen[a.id], sb = S.seen[b.id] === undefined ? -1 : S.seen[b.id];
+    var ta = sa === t ? 1 : 0, tb = sb === t ? 1 : 0; if (ta !== tb) return ta - tb;
+    var ka = L < 2 ? (a.k === "b" ? 0 : 1) : (a.k === "t" ? 0 : 1), kb = L < 2 ? (b.k === "b" ? 0 : 1) : (b.k === "t" ? 0 : 1); if (ka !== kb) return ka - kb;
+    return sa - sb;
+  });
+  var r = p.slice(0, n); r.sort(function(a, b){ return (a.k === "b" ? 0 : 1) - (b.k === "b" ? 0 : 1); });
+  r.forEach(function(q){ exclure[q.id] = 1; }); return r;
+}
+function dernierJour(cid){ var A = S.att[cid]; return A.length ? A[A.length - 1].d : -1; }
+function seance(seule){
+  var lv = niveaux(), ex = {}, focus = [];
+  if (seule) focus = [seule];
+  else {
+    COMPETENCES.forEach(function(c){ if (focus.length < CFG.focus && lv[c.id] < CIBLE) focus.push(c.id); });
+    if (!focus.length){ var bas = COMPETENCES.slice().sort(function(a, b){ return lv[a.id] - lv[b.id]; })[0]; if (lv[bas.id] < 4) focus = [bas.id]; }
+  }
+  var par = seule ? 6 : (focus.length === 1 ? CFG.parFocus * CFG.focus : CFG.parFocus);
+  var groupes = focus.map(function(f){ return choisir(f, par, ex).map(function(q){ return {q:q, rv:false}; }); });
+  var items = [], mx = Math.max.apply(null, groupes.map(function(g){ return g.length; }).concat([0]));
+  for (var i = 0; i < mx; i++) groupes.forEach(function(g){ if (g[i]) items.push(g[i]); });
+  var autres = COMPETENCES.filter(function(c){ return focus.indexOf(c.id) < 0 && S.att[c.id].length; }).sort(function(a, b){ return dernierJour(a.id) - dernierJour(b.id); });
+  var nrev = focus.length ? CFG.revisions : 8, rev = [], k = 0;
+  while (rev.length < nrev && autres.length && k < 20){ var c = autres[k % autres.length]; var pris = choisir(c.id, 1, ex); if (pris.length) rev.push(pris[0]); k++; }
+  var R = rev.map(function(q){ return {q:q, rv:true}; });
+  if (!focus.length) return {focus:[], items:melange(R)};
+  R.forEach(function(r, j){ var pos = Math.round((j + 1) * items.length / (R.length + 1)) + j; items.splice(Math.min(pos, items.length), 0, r); });
+  return {focus:focus, items:items};
+}
+
+/* ---------- carte des compétences ---------- */
+function cases(L){ var d = el("div", {cls:"mm-cases", "aria-hidden":"true"}); for (var i = 1; i <= 5; i++) d.appendChild(el("span", {cls:"mm-case" + (i <= L ? " mm-on" : "") + (i === CIBLE ? " mm-cible" : "")})); return d; }
+function accueil(msg){
+  vider(); var lv = niveaux();
+  if (!S.diag){
+    app.appendChild(el("section", {cls:"mm-carte"}, [
+      el("h2", {text:"Où en êtes-vous\u00a0?"}),
+      el("p", {text:"Ce parcours vous fait travailler les " + COMPETENCES.length + " compétences du chapitre jusqu'à ce qu'elles soient acquises, en quelques séances de dix minutes."}),
+      el("p", {text:"On commence par " + COMPETENCES.length + " questions, une par compétence, pour voir ce que vous savez déjà. Répondez seul·e, sans votre dossier. Se tromper ici n'a aucune conséquence."}),
+      el("div", {cls:"mm-rang"}, [el("button", {cls:"mm-btn", type:"button", text:"Commencer le diagnostic →", onclick:diagnostic})])
+    ])); outils(); return;
+  }
+  var somme = 0; COMPETENCES.forEach(function(c){ somme += Math.min(lv[c.id], CIBLE); });
+  var pct = Math.round(somme / (COMPETENCES.length * CIBLE) * 100);
+  var tout = COMPETENCES.every(function(c){ return lv[c.id] >= CIBLE; });
+  var s = seance(null);
+  var carte = el("section", {cls:"mm-carte"});
+  if (msg) carte.appendChild(el("p", {text:msg}));
+  carte.appendChild(el("h2", {text:"Ma carte de compétences"}));
+  carte.appendChild(el("div", {cls:"mm-global"}, [el("div", {cls:"mm-piste", role:"img", "aria-label":"Objectif du chapitre atteint à " + pct + " %"}, [el("div", {cls:"mm-plein", style:"width:" + pct + "%"})]), el("span", {cls:"mm-pct", text:pct + " %"})]));
+  COMPETENCES.forEach(function(c){
+    var L = lv[c.id];
+    var nom = el("div", {cls:"mm-nom"}, [c.nom + " ", c.cours ? el("small", {text:"(cours " + c.cours + ")"}) : null]);
+    if (s.focus.indexOf(c.id) >= 0) nom.appendChild(el("span", {cls:"mm-suite", text:"prochaine séance"}));
+    carte.appendChild(el("div", {cls:"mm-comp"}, [
+      nom,
+      el("button", {cls:"mm-petit", type:"button", text:"S'entraîner", "aria-label":"S'entraîner, " + c.nom, onclick:function(){ lancer(c.id); }}),
+      el("div", {cls:"mm-niv"}, [cases(L), el("span", {cls:"mm-libniv", text:"Niveau " + L + " sur 5, " + LIBELLES[L].toLowerCase()})])
+    ]));
+  });
+  var bf = el("button", {cls:"mm-btn mm-second", type:"button", text:tout ? "Évaluation finale →" : "Évaluation finale (à débloquer)", onclick:finale});
+  if (!tout || !CAS_FINAL){ bf.disabled = true; bf.title = "Toutes les compétences doivent atteindre le niveau " + CIBLE + "."; }
+  carte.appendChild(el("div", {cls:"mm-rang"}, [el("button", {cls:"mm-btn", type:"button", text:"Séance du jour →", onclick:function(){ lancer(null); }}), bf]));
+  if (S.final && S.final.ok) carte.appendChild(el("p", {cls:"mm-doux", style:"margin-top:12px", text:"Évaluation finale réussie (" + S.final.score + " sur " + S.final.sur + "). Continuez les séances pour garder vos acquis."}));
+  app.appendChild(carte);
+  var leg = el("ul", {cls:"mm-legende"});
+  [["1","au moins une bonne réponse"],["2",CFG.ok2 + " bonnes réponses, dont une sans indice"],["3","réussi lors de deux jours différents, avec au moins " + CFG.ok3 + " bonnes réponses. C'est l'objectif du chapitre (case bordée de noir)"],["4","réussi lors de trois jours différents, avec une question difficile et une révision"],["5","validé à l'oral avec votre enseignant"]].forEach(function(x){ leg.appendChild(el("li", {text:"Niveau " + x[0] + ", " + x[1] + "."})); });
+  app.appendChild(el("section", {cls:"mm-carte"}, [el("h2", {text:"Comment monter de niveau\u00a0?"}), el("p", {cls:"mm-doux", text:"Les niveaux se gagnent en répondant juste plusieurs fois, sur plusieurs jours. Des questions sur les compétences déjà travaillées reviennent sans prévenir. Si vous ne les réussissez plus, le niveau redescend. Votre progression reste sur cet appareil. Pour la reprendre ailleurs, utilisez «\u00a0Transférer ma progression\u00a0» sur l'accueil d'Espace cours."}), leg]));
+  outils();
+}
+
+/* ---------- moteur des questions ---------- */
+var R = null;
+function diagnostic(){
+  var items = COMPETENCES.map(function(c){ return {q:QUESTIONS.filter(function(x){ return x.c === c.id && x.d; })[0], rv:false}; }).filter(function(it){ return it.q; });
+  R = {mode:"diag", items:items, i:0, ok:0, avant:niveaux(), serie:{}}; suivante();
+}
+function lancer(seule){
+  var s = seance(seule);
+  if (!s.items.length){ accueil("Aucune question disponible pour le moment."); return; }
+  R = {mode:"seance", items:s.items, i:0, ok:0, avant:niveaux(), serie:{}, indice:false, pris:{}};
+  s.items.forEach(function(it){ R.pris[it.q.id] = 1; }); suivante();
+}
+function finale(){
+  var items = [];
+  COMPETENCES.forEach(function(c){ var p = reserve(c.id).filter(function(q){ return q.k === "t"; }); var q = melange(p).sort(function(a, b){ return (S.seen[a.id] === aujourdhui() ? 1 : 0) - (S.seen[b.id] === aujourdhui() ? 1 : 0); })[0]; if (q) items.push({q:q, rv:true}); });
+  items = melange(items);
+  CAS_FINAL.questions.forEach(function(q){ items.push({q:q, rv:true, cas:true}); });
+  R = {mode:"finale", items:items, i:0, ok:0, avant:niveaux(), serie:{}}; suivante();
+}
+function nbQuestions(){ return R.items.filter(function(x){ return !x.rappel; }).length; }
+function suivante(){ if (R.i >= R.items.length){ bilan(); return; } var it = R.items[R.i]; if (it.rappel) rappel(it.rappel); else question(it); }
+function rappel(cid){
+  vider(); var c = comp(cid), ul = el("ul", {cls:"mm-rappel"}); c.rappel.forEach(function(t){ ul.appendChild(el("li", {text:t})); });
+  app.appendChild(el("section", {cls:"mm-carte"}, [
+    el("span", {cls:"mm-theme", text:c.nom}),
+    el("h2", {style:"margin-top:12px", text:"Petit rappel avant de continuer"}),
+    el("p", {cls:"mm-doux", text:"Deux erreurs de suite sur cette compétence. Relisez l'essentiel, puis réessayez."}), ul,
+    el("div", {cls:"mm-rang"}, [el("button", {cls:"mm-btn", type:"button", text:"J'ai lu, je continue →", onclick:function(){ R.i++; suivante(); }})])
+  ]));
+  app.querySelector(".mm-btn").focus();
+}
+function question(it){
+  vider(); var q = it.q, c = comp(q.c), total = nbQuestions();
+  var n = R.items.slice(0, R.i + 1).filter(function(x){ return !x.rappel; }).length;
+  var titre = R.mode === "diag" ? "Diagnostic" : R.mode === "finale" ? "Évaluation finale" : "Séance";
+  var carte = el("section", {cls:"mm-carte"});
+  carte.appendChild(el("div", {cls:"mm-avance"}, [el("span", {text:titre}), el("span", {text:"Question " + n + " sur " + total})]));
+  carte.appendChild(el("span", {cls:"mm-theme", text:it.cas ? "Cas pratique" : c.nom}));
+  if (it.cas) carte.appendChild(el("div", {cls:"mm-cas", text:CAS_FINAL.texte}));
+  carte.appendChild(el("div", {cls:"mm-q", id:"mm-enonce", text:q.q}));
+  var etat = {sel:null, indice:false, fini:false}, zone, listes = [];
+  if (q.type === "m"){
+    zone = el("div");
+    q.items.forEach(function(item){
+      var s = el("select", {"aria-label":item[0]}); s.appendChild(el("option", {value:"", text:"Choisir…"}));
+      q.opts.forEach(function(o, oi){ s.appendChild(el("option", {value:String(oi), text:o})); });
+      s.addEventListener("change", pret); listes.push(s);
+      zone.appendChild(el("div", {cls:"mm-item"}, [el("span", {text:item[0]}), s]));
+    });
+  } else {
+    zone = el("div", {cls:"mm-choix", role:"radiogroup", "aria-labelledby":"mm-enonce"});
+    melange(q.a.map(function(t, i){ return i; })).forEach(function(i){
+      var b = el("button", {cls:"mm-c", type:"button", role:"radio", "aria-checked":"false", text:q.a[i], onclick:function(){
+        if (etat.fini) return; etat.sel = i;
+        Array.prototype.forEach.call(zone.children, function(x){ x.classList.remove("mm-sel"); x.setAttribute("aria-checked", "false"); });
+        b.classList.add("mm-sel"); b.setAttribute("aria-checked", "true"); pret();
+      }});
+      b.dataset.i = i; zone.appendChild(b);
+    });
+  }
+  carte.appendChild(zone);
+  var boite = el("div"); carte.appendChild(boite);
+  if (q.h && R.mode === "seance"){
+    if (R.indice || niveau(q.c) < 1){ etat.indice = true; boite.appendChild(el("div", {cls:"mm-indice", text:"Indice. " + q.h})); }
+    else boite.appendChild(el("button", {cls:"mm-petit", type:"button", style:"margin-top:12px", text:"Voir un indice", onclick:function(){ etat.indice = true; boite.innerHTML = ""; boite.appendChild(el("div", {cls:"mm-indice", text:"Indice. " + q.h})); }}));
+  }
+  var bSur = el("button", {cls:"mm-btn", type:"button", text:R.mode === "diag" ? "Valider" : "Valider, je suis sûr·e", onclick:function(){ valider(true); }});
+  var bPas = el("button", {cls:"mm-btn mm-second", type:"button", text:"Valider, pas sûr·e", onclick:function(){ valider(false); }});
+  bSur.disabled = true; bPas.disabled = true;
+  var actions = el("div", {cls:"mm-rang"}, [bSur, R.mode === "diag" ? null : bPas]);
+  carte.appendChild(actions);
+  var fb = el("div", {"aria-live":"polite"}); carte.appendChild(fb);
+  app.appendChild(carte);
+  function pret(){ var ok = q.type === "m" ? listes.every(function(s){ return s.value !== ""; }) : etat.sel !== null; bSur.disabled = !ok; bPas.disabled = !ok; }
+  function valider(sur){
+    if (etat.fini) return; etat.fini = true; actions.remove();
+    var ok, pourquoi = null;
+    if (q.type === "m"){
+      ok = true;
+      listes.forEach(function(s, ix){ var bon = Number(s.value) === q.items[ix][1]; s.disabled = true; s.classList.add(bon ? "mm-juste" : "mm-faux"); if (!bon){ ok = false; s.parentNode.appendChild(el("span", {cls:"mm-attendu", text:"Réponse attendue, " + q.opts[q.items[ix][1]]})); } });
+    } else {
+      ok = etat.sel === 0;
+      Array.prototype.forEach.call(zone.children, function(b){ b.disabled = true; var i = Number(b.dataset.i); if (i === 0) b.classList.add("mm-juste"); else if (i === etat.sel) b.classList.add("mm-faux"); });
+      if (!ok && q.w && q.w[etat.sel]) pourquoi = q.w[etat.sel];
+    }
+    noter(q, ok, {h:etat.indice, rv:it.rv});
+    if (ok) R.ok++;
+    var r = el("div", {cls:"mm-retour " + (ok ? "mm-ok" : "mm-ko")}, [el("strong", {text:ok ? "Juste." : "Pas encore."})]);
+    if (pourquoi) r.appendChild(el("p", {text:"Votre réponse. " + pourquoi}));
+    r.appendChild(el("p", {text:q.e}));
+    if (!ok && sur && R.mode !== "diag") r.appendChild(el("p", {text:"Vous étiez sûr·e de vous. Lisez bien l'explication, ce genre d'erreur est souvent celui qu'on retient le mieux ensuite."}));
+    if (ok && !sur) r.appendChild(el("p", {text:"Juste, mais vous n'étiez pas sûr·e. Cette question reviendra pour consolider."}));
+    fb.appendChild(r);
+    R.indice = false;
+    if (R.mode === "seance" && !it.rv){
+      R.serie[q.c] = ok ? 0 : (R.serie[q.c] || 0) + 1;
+      if (R.serie[q.c] >= 2){
+        R.serie[q.c] = 0;
+        var g = reserve(q.c).filter(function(x){ return !R.pris[x.id] && x.k === "b"; }), guidee = g.filter(function(x){ return x.h; })[0] || g[0];
+        var ajout = [{rappel:q.c}]; if (guidee){ R.pris[guidee.id] = 1; ajout.push({q:guidee, rv:false, guidee:true}); }
+        Array.prototype.splice.apply(R.items, [R.i + 1, 0].concat(ajout));
+      }
+    }
+    var b = el("button", {cls:"mm-btn", type:"button", text:R.i + 1 >= R.items.length ? "Voir le bilan →" : "Continuer →", onclick:function(){ R.i++; var n2 = R.items[R.i]; if (n2 && n2.guidee) R.indice = true; suivante(); }});
+    fb.appendChild(el("div", {cls:"mm-rang"}, [b])); b.focus();
+  }
+}
+function bilan(){
+  vider(); var apres = niveaux(), n = nbQuestions(), carte = el("section", {cls:"mm-carte"});
+  if (R.mode === "finale"){
+    var seuil = Math.ceil(n * 0.75), reussi = R.ok >= seuil;
+    S.final = {ok:reussi || !!(S.final && S.final.ok), score:R.ok, sur:n, d:aujourdhui()}; ecrire();
+    carte.appendChild(el("h2", {text:reussi ? "Chapitre validé" : "Pas encore validé"}));
+    carte.appendChild(el("p", {text:R.ok + " réponses justes sur " + n + ". Il en faut au moins " + seuil + "."}));
+    carte.appendChild(el("p", {text:reussi ? "Vous maîtrisez les compétences du chapitre. Le niveau 5 se valide à l'oral avec votre enseignant." : "Reprenez les séances du jour. L'évaluation finale reste disponible tant que vos compétences sont au niveau " + CIBLE + "."}));
+  } else {
+    if (R.mode === "diag"){ S.diag = true; ecrire(); }
+    carte.appendChild(el("h2", {text:R.mode === "diag" ? "Voici votre point de départ" : "Bilan de la séance"}));
+    carte.appendChild(el("p", {text:R.ok + " réponses justes sur " + n + "."}));
+    var ul = el("ul", {cls:"mm-changes"}), change = false;
+    COMPETENCES.forEach(function(c){ var a = R.avant[c.id], b = apres[c.id]; if (a !== b){ change = true; ul.appendChild(el("li", {text:c.nom + ", niveau " + a + " → " + b + (b > a ? ", en hausse" : ", en baisse")})); } });
+    if (change) carte.appendChild(ul); else if (R.mode !== "diag") carte.appendChild(el("p", {cls:"mm-doux", text:"Pas de changement de niveau cette fois."}));
+    var attente = COMPETENCES.filter(function(c){ return attendUnJour(c.id); });
+    if (attente.length) carte.appendChild(el("p", {text:"Prêt pour le niveau suivant en " + attente.map(function(c){ return c.nom; }).join(", ") + ". Il faut le confirmer un autre jour. Revenez demain, la mémoire se consolide entre deux séances."}));
+  }
+  carte.appendChild(el("div", {cls:"mm-rang"}, [el("button", {cls:"mm-btn", type:"button", text:"Retour à ma carte →", onclick:function(){ R = null; accueil(); }})]));
+  app.appendChild(carte); carte.querySelector(".mm-btn").focus();
+}
+
+/* ---------- outils de l'enseignant, visibles seulement avec #enseignant à la fin de l'adresse ---------- */
+var confirmer = false;
+function outils(){
+  var f = document.getElementById("mm-ens"); f.innerHTML = "";
+  if (location.hash !== "#enseignant") return;
+  f.appendChild(el("p", {text:"Outils de démonstration. Progression enregistrée seulement dans ce navigateur. Jours simulés, " + (S.off || 0) + "."}));
+  f.appendChild(el("div", {cls:"mm-rang"}, [
+    el("button", {cls:"mm-petit", type:"button", text:"Simuler le jour suivant", onclick:function(){ S.off = (S.off || 0) + 1; ecrire(); accueil("Jour simulé, +" + S.off + "."); }}),
+    el("button", {cls:"mm-petit", type:"button", text:confirmer ? "Confirmer l'effacement" : "Effacer la progression", onclick:function(){ if (!confirmer){ confirmer = true; outils(); return; } S = neuf(); ecrire(); confirmer = false; accueil(); }})
+  ]));
+}
+addEventListener("hashchange", function(){ if (!R) outils(); });
+window.__mm = {etat:function(){ return S; }, niveau:niveau, parId:PARID};
+accueil();
+})();
+</script>
+</body>
+</html>
