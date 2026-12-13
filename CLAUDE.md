@@ -11,9 +11,11 @@ src/portail.html            gabarit du site GitHub (code et style), libre d'évo
 src/portail_artefact.html   gabarit de l'artefact claude.ai, figé, ne pas modifier sans demande
 src/donnees/site.json       tout le contenu, SOURCE UNIQUE (filières, cours, chapitres, ressources)
 src/ressources/*.html       une page par ressource (entraînement, quiz, révision, mini-jeux...)
+src/maitrise/               mode maîtrise, un moteur (moteur.html) et un fichier de questions par chapitre (chapitres/*.json), format dans FORMAT.md
 outils/construire.py        construit docs/ et artefact/index.html
 outils/ajouter_ressource.py ajoute une page et son entrée dans le contenu
 outils/ajouter_cours.py     ajoute un cours, et si besoin une filière
+outils/maitrise.py          vérifie les chapitres du mode maîtrise et génère src/ressources/maitrise-*.html (lancé par construire.py)
 outils/comparer_artefact.py compare l'artefact en ligne et le dépôt avant de le republier
 outils/config.json          adresse GitHub, artefact du portail, mode des liens de l'artefact
 docs/                       GÉNÉRÉ, publié par GitHub Pages, ne jamais modifier à la main
@@ -44,6 +46,9 @@ Deux versions sortent du même contenu
 4. Après accord, publier sur GitHub, puis mettre à jour l'artefact.
 
 Une ressource créée d'abord comme artefact claude.ai se récupère avec l'outil `read_file` des artefacts (`paths: ["index.html"]`), puis s'ajoute de la même façon avec `--artefact <lien claude.ai>`.
+
+### Ajouter un mode maîtrise à un chapitre
+Écrire `src/maitrise/chapitres/<nom>.json` selon `src/maitrise/FORMAT.md` (à partir des dossiers PROF de Le K, sans y déposer de corrigé), `python outils/maitrise.py --verifier`, puis `python outils/maitrise.py` et inscrire une seule fois la page `src/ressources/maitrise-<nom>.html` avec `ajouter_ressource.py` (`--type revision --duree "10 min par séance"`). Les pages `maitrise-*.html` sont générées : ne jamais les modifier à la main, modifier le JSON ou le moteur. Ne jamais renommer un fichier de chapitre publié (clé `maitrise-<nom>:v1`). La clé est reprise automatiquement par « Transférer ma progression ».
 
 ### Ajouter un cours ou une filière
 `python outils/ajouter_cours.py --filiere <id> --titre "<titre>" --classe "<classe>" --description "<une phrase>"`. Pour une filière nouvelle, ajouter `--nouvelle-filiere "<nom>"` (et `--detail`). La couleur du cours vient de sa matière, `--matiere economie|marketing|finances|numerique|entreprise` (voir DESIGN.md) ; sans elle, couleur par défaut. Le cours est créé sans chapitre. Ajouter ensuite ses ressources avec `ajouter_ressource.py` et `--nouveau-chapitre`. Les titres, descriptions et objectifs sont ceux de Le K.

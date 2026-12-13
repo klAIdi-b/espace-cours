@@ -1284,6 +1284,12 @@ var TRANSFERT = (function(){
   bureau.forEach(function(pg, i){ var n = ("0" + (i + 1)).slice(-2); l.push(["au-bureau-" + n + "-guide-v1","remplacer",pg]); l.push(["au-bureau-" + n + "-exercice-v1","remplacer",exos[i]]); });
   var rev = {"B4_Revision":"revision-generale-b4-economie","B4_Ch16":"revisions-contexte-economique","B4_Ch17":"revisions-mecanismes-du-marche","B4_Ch18":"revisions-travail-et-politique-sociale","B4_Ch19":"revisions-croissance-economique","B4_Ch20":"revisions-conjoncture","B4_Ch21":"revisions-politiques-economiques","C6_Ch16":"revisions-communiquer-dans-l-entreprise","C6_Ch29":"revisions-agence-marketing","C6_Ch30":"revisions-defi-creatif","C6_Ch31":"revisions-memory-du-concepteur","C6_Ch32":"revisions-moderateur-de-feed","C6_Ch33":"revisions-analyste-de-tableau-de-bord"};
   Object.keys(rev).forEach(function(c){ l.push(["rev_" + c,"rev",rev[c]]); if (c.indexOf("C6_Ch3") === 0 || c === "C6_Ch29") ["_agence","_defi","_memory","_feed","_dash"].forEach(function(s){ l.push(["rev_" + c + s,"max",rev[c]]); }); });
+  /* ===== Mode maîtrise (13.12.2026) : une clé par page maitrise-<nom>.html, ajoutée d'après le contenu du site ===== */
+  var vuesMaitrise = {};
+  DATA.filieres.forEach(function(f){ f.cours.forEach(function(c){ (c.chapitres || []).forEach(function(ch){ (ch.ressources || []).forEach(function(r){
+    var m = /^ressources\/(maitrise-[a-z0-9-]+)\.html/.exec(r.url || "");
+    if (m && !vuesMaitrise[m[1]]){ vuesMaitrise[m[1]] = 1; l.push([m[1] + ":v1","maitrise",m[1]]); }
+  }); }); }); });
   return l;
 })();
 var TRANSFERT_CLES = {}; TRANSFERT.forEach(function(x){ TRANSFERT_CLES[x[0]] = x; });
@@ -1347,6 +1353,11 @@ function trFusion(x, loc, imp){
     Object.keys(cb).forEach(function(id){ var p = cb[id] || {}, q = r.cartes[id]; if (!q || (+p.a||0) > (+q.a||0) || ((+p.a||0) === (+q.a||0) && (+p.b||0) > (+q.b||0))) r.cartes[id] = p; });
     ["chapitres","ecartes"].forEach(function(c){ var u = (Array.isArray(r[c]) ? r[c] : []).slice(); (Array.isArray(b[c]) ? b[c] : []).forEach(function(v){ if (u.indexOf(v) < 0) u.push(v); }); if (u.length || c in r) r[c] = u; });
     Object.keys(b).forEach(function(c){ if (r[c] === undefined || r[c] === null || r[c] === "") r[c] = b[c]; });
+  }
+  /* Mode maîtrise (13.12.2026) : on garde l'appareil qui a répondu au plus de questions */
+  else if (mode === "maitrise" && obj(a) && obj(b)){
+    function nbRep(o){ var n = 0; if (obj(o.att)) Object.keys(o.att).forEach(function(c){ n += Array.isArray(o.att[c]) ? o.att[c].length : 0; }); return n; }
+    return nbRep(b) > nbRep(a) ? imp : null;
   }
   else return imp; /* format propre à la page : la version importée remplace, l'ancienne est sauvegardée */
   var s = JSON.stringify(r);

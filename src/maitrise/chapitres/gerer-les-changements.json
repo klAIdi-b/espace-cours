@@ -1,0 +1,1397 @@
+{
+ "titre": "Gérer les changements",
+ "classe": "1re AFP",
+ "cours": "afp-a1",
+ "chapitre": "c2",
+ "config": {
+  "cible": 3,
+  "focus": 2,
+  "parFocus": 3,
+  "revisions": 2,
+  "ok2": 2,
+  "ok3": 3
+ },
+ "competences": [
+  {
+   "id": "ie",
+   "nom": "Interne ou externe",
+   "cours": 1,
+   "rappel": [
+    "Un changement interne découle d'une décision de l'entreprise elle-même.",
+    "Un changement externe vient de son environnement. Il s'impose à elle.",
+    "Un changement externe entraîne souvent un ou plusieurs changements internes."
+   ]
+  },
+  {
+   "id": "pomoc",
+   "nom": "Modèle POMOC",
+   "cours": 1,
+   "rappel": [
+    "POMOC classe les changements internes en cinq types.",
+    "Produit, de nouveaux produits ou services. Outil, des outils, des machines, des locaux. Métier, de nouvelles compétences à acquérir.",
+    "Organisation, les structures, les processus, les personnes. Culture, les valeurs, les comportements, les priorités."
+   ]
+  },
+  {
+   "id": "micro",
+   "nom": "Micro-environnement",
+   "cours": 2,
+   "rappel": [
+    "Le micro-environnement regroupe les acteurs que l'entreprise peut influencer.",
+    "Ils sont cinq. Les clients (ou bénéficiaires dans le secteur public), les concurrents, les fournisseurs, les fournisseurs de capitaux, les syndicats et le patronat.",
+    "Le macro-environnement, lui, échappe à l'influence de l'entreprise."
+   ]
+  },
+  {
+   "id": "pestel",
+   "nom": "Modèle PESTEL",
+   "cours": 2,
+   "rappel": [
+    "PESTEL sert à repérer les changements du macro-environnement.",
+    "Politique, Économique, Socio-culturel, Technologique, Écologique, Légal.",
+    "Une loi ou un règlement en vigueur relève du facteur Légal. Un débat ou une décision des autorités relève du facteur Politique."
+   ]
+  },
+  {
+   "id": "causes",
+   "nom": "Causes et impacts",
+   "cours": 2,
+   "rappel": [
+    "Les changements sont interdépendants. Un changement peut en entraîner un autre.",
+    "Un même changement peut être positif pour les uns et négatif pour les autres.",
+    "Un changement a souvent plusieurs causes et plusieurs conséquences. Un impact positif est une opportunité, un impact négatif est un risque ou une menace."
+   ]
+  },
+  {
+   "id": "strat",
+   "nom": "Stratégie, mission, vision",
+   "cours": 3,
+   "rappel": [
+    "La stratégie est l'orientation à long terme. Ses décisions ont des effets sur plusieurs années.",
+    "Les activités opérationnelles sont les tâches de tous les jours.",
+    "La mission est la raison d'être actuelle. La vision décrit le futur visé. Les objectifs disent concrètement comment y arriver."
+   ]
+  },
+  {
+   "id": "smart",
+   "nom": "Objectifs SMART",
+   "cours": 3,
+   "rappel": [
+    "Un objectif utile est SMART.",
+    "Spécifique (précis), Mesurable (vérifiable avec un chiffre), Atteignable (possible avec les efforts prévus), Réaliste (les moyens existent), Temporel (une échéance précise).",
+    "« Améliorer les ventes » n'est pas SMART. « Augmenter de 10 % les ventes entre janvier et décembre 2027 » l'est."
+   ]
+  },
+  {
+   "id": "resist",
+   "nom": "Résistances et courbe",
+   "cours": 3,
+   "rappel": [
+    "Six formes de résistance. Accepter sans s'investir, exagérer les risques, se montrer indisponible, critiquer les responsables, cacher des informations, donner la priorité à d'autres tâches.",
+    "La courbe du changement a cinq phases. Déni, colère, marchandage, découragement, acceptation.",
+    "Ces réactions sont normales et passagères."
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "ie1",
+   "c": "ie",
+   "k": "b",
+   "d": 1,
+   "q": "La direction décide d'ouvrir le magasin le samedi. Ce changement est…",
+   "a": [
+    "interne",
+    "externe"
+   ],
+   "w": {
+    "1": "Un changement externe vient de l'environnement. Ici, c'est la direction qui décide."
+   },
+   "e": "C'est une décision de l'entreprise elle-même, donc un changement interne."
+  },
+  {
+   "id": "ie2",
+   "c": "ie",
+   "k": "b",
+   "q": "Le prix de l'électricité augmente fortement. Ce changement est…",
+   "a": [
+    "externe",
+    "interne"
+   ],
+   "w": {
+    "1": "L'entreprise ne décide pas du prix de l'électricité. Il s'impose à elle."
+   },
+   "e": "Le changement vient de l'environnement de l'entreprise, il est donc externe."
+  },
+  {
+   "id": "ie3",
+   "c": "ie",
+   "k": "b",
+   "q": "Une collègue part à la retraite et l'entreprise décide de ne pas la remplacer. Ce changement est…",
+   "a": [
+    "interne",
+    "externe"
+   ],
+   "w": {
+    "1": "Le départ à la retraite est prévu, mais ne pas remplacer la collègue est une décision de l'entreprise."
+   },
+   "e": "Ne pas remplacer la collègue est un choix de l'entreprise. Le changement est interne."
+  },
+  {
+   "id": "ie4",
+   "c": "ie",
+   "k": "b",
+   "q": "Une nouvelle loi oblige les entreprises à mieux protéger les données de leurs clients. Ce changement est…",
+   "a": [
+    "externe",
+    "interne"
+   ],
+   "w": {
+    "1": "L'entreprise devra s'adapter, mais elle n'a pas décidé cette loi."
+   },
+   "e": "Une loi vient de l'environnement et s'impose à l'entreprise. C'est un changement externe."
+  },
+  {
+   "id": "ie5",
+   "c": "ie",
+   "k": "b",
+   "h": "Demandez-vous qui a pris la décision.",
+   "q": "Votre formatrice annonce que vous travaillerez un jour par semaine à la maison. Ce changement est…",
+   "a": [
+    "interne",
+    "externe"
+   ],
+   "w": {
+    "1": "Le télétravail est décidé par l'entreprise. Il ne lui est pas imposé de l'extérieur."
+   },
+   "e": "La mise en place du télétravail est une décision de l'entreprise. C'est un changement interne."
+  },
+  {
+   "id": "ie6",
+   "c": "ie",
+   "k": "t",
+   "type": "m",
+   "q": "Classez chaque situation.",
+   "opts": [
+    "Interne",
+    "Externe"
+   ],
+   "items": [
+    [
+     "L'entreprise remplace son logiciel de comptabilité.",
+     0
+    ],
+    [
+     "Un concurrent s'installe dans la même rue.",
+     1
+    ],
+    [
+     "L'entreprise obtient un label de développement durable.",
+     0
+    ],
+    [
+     "Les clients veulent de plus en plus être livrés à domicile.",
+     1
+    ]
+   ],
+   "e": "Le logiciel et le label sont des décisions de l'entreprise. Le concurrent et les attentes des clients viennent de l'environnement."
+  },
+  {
+   "id": "ie7",
+   "c": "ie",
+   "k": "t",
+   "q": "Les clients demandent à être livrés à domicile. L'entreprise crée alors un service de livraison. Que peut-on dire ?",
+   "a": [
+    "Un changement externe a entraîné un changement interne.",
+    "Les deux changements sont externes.",
+    "Les deux changements sont internes.",
+    "Un changement interne a entraîné un changement externe."
+   ],
+   "w": {
+    "1": "Créer un service de livraison est une décision de l'entreprise, donc interne.",
+    "2": "La demande des clients vient de l'environnement, donc externe.",
+    "3": "L'ordre est inversé. La demande des clients vient d'abord."
+   },
+   "e": "La demande des clients (externe) pousse l'entreprise à créer un service (interne). Un changement externe entraîne souvent des changements internes."
+  },
+  {
+   "id": "ie8",
+   "c": "ie",
+   "k": "t",
+   "q": "Léa affirme que l'arrivée d'un concurrent dans la rue est un changement interne, car il touche l'entreprise. Où est son erreur ?",
+   "a": [
+    "L'arrivée du concurrent ne dépend pas d'une décision de l'entreprise. Elle est externe.",
+    "Il n'y a pas d'erreur, tout ce qui touche l'entreprise est interne.",
+    "C'est interne seulement si l'entreprise baisse ses prix.",
+    "L'arrivée d'un concurrent n'est pas un changement."
+   ],
+   "w": {
+    "1": "Un changement externe touche aussi l'entreprise. Ce qui compte, c'est d'où il vient.",
+    "2": "Si l'entreprise baisse ses prix, ce sera un nouveau changement, interne. L'arrivée du concurrent reste externe.",
+    "3": "C'est bien un changement, la situation de l'entreprise n'est plus la même."
+   },
+   "e": "Le critère n'est pas « est-ce que ça touche l'entreprise ? » mais « qui décide ? ». Le concurrent s'impose à l'entreprise, c'est externe."
+  },
+  {
+   "id": "po1",
+   "c": "pomoc",
+   "k": "b",
+   "d": 1,
+   "q": "Une boulangerie propose désormais des sandwichs véganes. De quel type POMOC s'agit-il ?",
+   "a": [
+    "Produit",
+    "Outil",
+    "Culture",
+    "Métier"
+   ],
+   "w": {
+    "1": "Aucun nouvel outil n'est mentionné. C'est l'offre qui change.",
+    "2": "La culture concerne les valeurs et les comportements. Ici, c'est ce qui est vendu qui change.",
+    "3": "Le type Métier concerne de nouvelles compétences. Ici, c'est l'offre qui change."
+   },
+   "e": "Un nouveau produit apparaît dans l'offre. C'est le type Produit."
+  },
+  {
+   "id": "po2",
+   "c": "pomoc",
+   "k": "b",
+   "q": "Le bureau s'équipe d'un nouveau logiciel de gestion des commandes. De quel type POMOC s'agit-il ?",
+   "a": [
+    "Outil",
+    "Métier",
+    "Organisation",
+    "Produit"
+   ],
+   "w": {
+    "1": "Le type Métier concerne les compétences à apprendre, pas le logiciel lui-même.",
+    "2": "L'organisation concerne les structures et les processus. Ici, c'est un nouvel outil.",
+    "3": "Le logiciel sert à travailler, il n'est pas vendu aux clients."
+   },
+   "e": "Un logiciel est un outil de travail. C'est le type Outil."
+  },
+  {
+   "id": "po3",
+   "c": "pomoc",
+   "k": "b",
+   "q": "Les employés de la réception doivent apprendre à accueillir les clients en anglais. De quel type POMOC s'agit-il ?",
+   "a": [
+    "Métier",
+    "Culture",
+    "Organisation",
+    "Produit"
+   ],
+   "w": {
+    "1": "La culture concerne les valeurs. Ici, il faut acquérir une compétence.",
+    "2": "La structure de l'entreprise ne change pas.",
+    "3": "Le service reste le même, c'est la manière de le faire qui demande une compétence nouvelle."
+   },
+   "e": "Parler anglais est une nouvelle compétence à acquérir. C'est le type Métier."
+  },
+  {
+   "id": "po4",
+   "c": "pomoc",
+   "k": "b",
+   "q": "Deux services fusionnent et n'ont plus qu'un seul responsable. De quel type POMOC s'agit-il ?",
+   "a": [
+    "Organisation",
+    "Culture",
+    "Outil",
+    "Métier"
+   ],
+   "w": {
+    "1": "Les valeurs ne changent pas forcément. C'est la structure qui change.",
+    "2": "Aucun outil n'est concerné.",
+    "3": "Aucune compétence nouvelle n'est demandée ici."
+   },
+   "e": "La structure de l'entreprise change (organigramme). C'est le type Organisation."
+  },
+  {
+   "id": "po5",
+   "c": "pomoc",
+   "k": "b",
+   "q": "La direction souhaite que les erreurs soient discutées ouvertement, sans chercher de coupable. De quel type POMOC s'agit-il ?",
+   "a": [
+    "Culture",
+    "Organisation",
+    "Métier",
+    "Produit"
+   ],
+   "w": {
+    "1": "La structure reste la même. Ce sont les comportements attendus qui changent.",
+    "2": "Il ne s'agit pas d'une compétence technique, mais d'une façon de se comporter.",
+    "3": "Rien ne change dans ce qui est vendu."
+   },
+   "e": "Il s'agit de valeurs et de comportements. C'est le type Culture."
+  },
+  {
+   "id": "po6",
+   "c": "pomoc",
+   "k": "b",
+   "h": "Pensez à ce dont l'entreprise a besoin pour travailler.",
+   "q": "L'entreprise déménage dans de nouveaux locaux. De quel type POMOC s'agit-il dans votre cours ?",
+   "a": [
+    "Outil",
+    "Produit",
+    "Culture",
+    "Métier"
+   ],
+   "w": {
+    "1": "Les produits vendus restent les mêmes.",
+    "2": "Les valeurs ne changent pas avec un déménagement.",
+    "3": "Aucune compétence nouvelle n'est nécessaire."
+   },
+   "e": "Dans votre dossier, les locaux font partie des outils de travail, comme les machines ou les véhicules. C'est le type Outil."
+  },
+  {
+   "id": "po7",
+   "c": "pomoc",
+   "k": "t",
+   "q": "Votre entreprise forme ses employés à un nouveau logiciel. Quel type POMOC correspond à la formation ?",
+   "a": [
+    "Métier",
+    "Outil",
+    "Organisation",
+    "Culture"
+   ],
+   "w": {
+    "1": "Le logiciel est un outil, mais la formation sert à acquérir des compétences.",
+    "2": "La structure de l'entreprise ne change pas.",
+    "3": "Les valeurs ne sont pas concernées."
+   },
+   "e": "La formation sert à acquérir de nouvelles compétences, c'est le type Métier. Le logiciel lui-même relève du type Outil."
+  },
+  {
+   "id": "po8",
+   "c": "pomoc",
+   "k": "t",
+   "q": "Le télétravail touche plusieurs types POMOC. Lequel n'est pas concerné ?",
+   "a": [
+    "Produit",
+    "Outil",
+    "Organisation",
+    "Culture"
+   ],
+   "w": {
+    "1": "Il faut un ordinateur portable et une connexion, c'est le type Outil.",
+    "2": "Il faut planifier les jours au bureau et les réunions à distance, c'est le type Organisation.",
+    "3": "La formatrice contrôle les résultats plutôt que la présence, c'est le type Culture."
+   },
+   "e": "Les produits et services vendus par l'entreprise restent les mêmes. Le type Produit n'est pas concerné."
+  },
+  {
+   "id": "po9",
+   "c": "pomoc",
+   "k": "t",
+   "type": "m",
+   "q": "Indiquez le type POMOC de chaque changement.",
+   "opts": [
+    "Produit",
+    "Outil",
+    "Métier",
+    "Organisation",
+    "Culture"
+   ],
+   "items": [
+    [
+     "Une agence de voyages arrête de vendre des billets au guichet.",
+     0
+    ],
+    [
+     "Les comptables suivent une formation sur le tableur.",
+     2
+    ],
+    [
+     "L'entreprise achète deux véhicules de livraison.",
+     1
+    ],
+    [
+     "Un nouveau formateur prend en charge les apprentis.",
+     3
+    ]
+   ],
+   "e": "Le guichet supprimé change l'offre (Produit). La formation apporte des compétences (Métier). Les véhicules sont des outils (Outil). Le nouveau formateur touche les personnes et la structure (Organisation)."
+  },
+  {
+   "id": "mi1",
+   "c": "micro",
+   "k": "b",
+   "d": 1,
+   "q": "Un grossiste annonce des délais de livraison deux fois plus longs. Quel acteur du micro-environnement est à l'origine du changement ?",
+   "a": [
+    "Les fournisseurs",
+    "Les clients",
+    "Les concurrents",
+    "Les fournisseurs de capitaux"
+   ],
+   "w": {
+    "1": "Le grossiste vend des marchandises à l'entreprise. Il n'est pas son client.",
+    "2": "Le grossiste ne vend pas aux mêmes clients que l'entreprise.",
+    "3": "Les fournisseurs de capitaux apportent de l'argent, pas des marchandises."
+   },
+   "e": "Le grossiste livre des marchandises à l'entreprise. C'est un fournisseur."
+  },
+  {
+   "id": "mi2",
+   "c": "micro",
+   "k": "b",
+   "q": "Une entreprise voisine baisse ses prix de 20 %. Quel acteur est à l'origine du changement ?",
+   "a": [
+    "Les concurrents",
+    "Les fournisseurs",
+    "Les clients",
+    "Les syndicats et le patronat"
+   ],
+   "w": {
+    "1": "L'entreprise voisine ne livre rien à l'entreprise.",
+    "2": "L'entreprise voisine n'achète pas, elle vend aux mêmes clients.",
+    "3": "Il ne s'agit pas d'une négociation sur les conditions de travail."
+   },
+   "e": "L'entreprise voisine vend aux mêmes clients. C'est un concurrent."
+  },
+  {
+   "id": "mi3",
+   "c": "micro",
+   "k": "b",
+   "q": "La banque refuse d'accorder un nouveau crédit à l'entreprise. Quel acteur est à l'origine du changement ?",
+   "a": [
+    "Les fournisseurs de capitaux",
+    "Les fournisseurs",
+    "Les concurrents",
+    "Les clients"
+   ],
+   "w": {
+    "1": "Les fournisseurs livrent des marchandises. La banque, elle, prête de l'argent.",
+    "2": "La banque ne vend pas les mêmes produits que l'entreprise.",
+    "3": "Ici, la banque ne joue pas le rôle d'un client."
+   },
+   "e": "La banque prête de l'argent. C'est un fournisseur de capitaux."
+  },
+  {
+   "id": "mi4",
+   "c": "micro",
+   "k": "b",
+   "q": "Un syndicat négocie un plan social avec l'employeur. Quel acteur est à l'origine du changement ?",
+   "a": [
+    "Les syndicats et le patronat",
+    "Les fournisseurs de capitaux",
+    "Les clients",
+    "Les concurrents"
+   ],
+   "w": {
+    "1": "Le syndicat n'apporte pas d'argent à l'entreprise.",
+    "2": "Le syndicat n'achète rien à l'entreprise.",
+    "3": "Le syndicat ne vend rien aux clients de l'entreprise."
+   },
+   "e": "Le syndicat défend les employés. C'est l'acteur « syndicats et patronat »."
+  },
+  {
+   "id": "mi5",
+   "c": "micro",
+   "k": "b",
+   "q": "Les patients d'un hôpital souhaitent prendre rendez-vous en ligne. Dans le secteur public, comment appelle-t-on ces patients ?",
+   "a": [
+    "Des bénéficiaires",
+    "Des fournisseurs",
+    "Des concurrents",
+    "Des fournisseurs de capitaux"
+   ],
+   "w": {
+    "1": "Les patients ne livrent rien à l'hôpital.",
+    "2": "Les patients ne proposent pas les mêmes services que l'hôpital.",
+    "3": "Les patients ne financent pas l'hôpital comme des investisseurs."
+   },
+   "e": "Dans le secteur public (école, hôpital, administration), on parle plutôt de bénéficiaires que de clients."
+  },
+  {
+   "id": "mi6",
+   "c": "micro",
+   "k": "b",
+   "q": "Quelle phrase décrit le micro-environnement ?",
+   "a": [
+    "Des acteurs que l'entreprise peut influencer.",
+    "Des éléments sur lesquels l'entreprise n'a aucun pouvoir.",
+    "Les décisions prises par la direction.",
+    "Les employés de l'entreprise."
+   ],
+   "w": {
+    "1": "Cette phrase décrit le macro-environnement.",
+    "2": "Les décisions de la direction sont des changements internes.",
+    "3": "Les employés font partie de l'entreprise, pas de son environnement."
+   },
+   "e": "L'entreprise peut influencer les acteurs du micro-environnement. Par exemple, elle peut chercher un autre fournisseur."
+  },
+  {
+   "id": "mi7",
+   "c": "micro",
+   "k": "t",
+   "q": "Une PME de 150 employés peut-elle influencer la conjoncture économique mondiale ?",
+   "a": [
+    "Non, la conjoncture fait partie du macro-environnement.",
+    "Oui, si elle baisse ses prix.",
+    "Oui, la conjoncture fait partie du micro-environnement.",
+    "Non, car c'est un changement interne."
+   ],
+   "w": {
+    "1": "Baisser ses prix peut toucher ses concurrents, pas l'économie mondiale.",
+    "2": "La conjoncture mondiale échappe à l'entreprise. Elle fait partie du macro-environnement.",
+    "3": "La conjoncture vient de l'extérieur. Ce n'est pas une décision de l'entreprise."
+   },
+   "e": "Une PME ne peut pas peser sur la conjoncture mondiale. Ce n'est possible, parfois, que pour de très grands acteurs, comme une multinationale."
+  },
+  {
+   "id": "mi8",
+   "c": "micro",
+   "k": "t",
+   "h": "Qui a mis de l'argent dans l'entreprise ?",
+   "q": "Les propriétaires de l'entreprise demandent une hausse des dividendes. Quel acteur est à l'origine du changement ?",
+   "a": [
+    "Les fournisseurs de capitaux",
+    "Les syndicats et le patronat",
+    "Les clients",
+    "Les concurrents"
+   ],
+   "w": {
+    "1": "Les propriétaires ne défendent pas les employés, ils attendent un rendement de leur argent.",
+    "2": "Les propriétaires n'achètent pas les produits de l'entreprise.",
+    "3": "Les propriétaires ne vendent pas aux mêmes clients."
+   },
+   "e": "Les propriétaires ont apporté l'argent de l'entreprise et attendent un rendement. Ce sont des fournisseurs de capitaux."
+  },
+  {
+   "id": "pe1",
+   "c": "pestel",
+   "k": "b",
+   "d": 1,
+   "q": "Le chômage augmente et les ménages réduisent leurs dépenses. Quel facteur PESTEL est concerné ?",
+   "a": [
+    "Économique",
+    "Socio-culturel",
+    "Politique",
+    "Légal"
+   ],
+   "w": {
+    "1": "Les ménages dépensent moins par manque d'argent, pas à cause d'une mode ou d'une tendance.",
+    "2": "Aucune décision des autorités n'est mentionnée.",
+    "3": "Aucune loi n'est mentionnée."
+   },
+   "e": "Le chômage et le pouvoir d'achat relèvent du facteur Économique."
+  },
+  {
+   "id": "pe2",
+   "c": "pestel",
+   "k": "b",
+   "q": "Un nouveau règlement interdit la publicité pour l'alcool lors d'un festival de musique. Quel facteur PESTEL est concerné ?",
+   "a": [
+    "Légal",
+    "Politique",
+    "Socio-culturel",
+    "Écologique"
+   ],
+   "w": {
+    "1": "Le règlement est déjà adopté. Une règle en vigueur relève du facteur Légal.",
+    "2": "Il ne s'agit pas d'une tendance des consommateurs, mais d'une règle.",
+    "3": "L'environnement naturel n'est pas concerné."
+   },
+   "e": "Un règlement en vigueur relève du facteur Légal."
+  },
+  {
+   "id": "pe3",
+   "c": "pestel",
+   "k": "b",
+   "q": "De plus en plus de jeunes préfèrent faire leurs achats en ligne. Quel facteur PESTEL est concerné ?",
+   "a": [
+    "Socio-culturel",
+    "Technologique",
+    "Économique",
+    "Légal"
+   ],
+   "w": {
+    "1": "La technologie rend l'achat en ligne possible, mais ici, c'est une préférence des consommateurs.",
+    "2": "Il ne s'agit pas de prix ou de revenus.",
+    "3": "Aucune loi n'est mentionnée."
+   },
+   "e": "Une préférence ou une habitude des consommateurs relève du facteur Socio-culturel."
+  },
+  {
+   "id": "pe4",
+   "c": "pestel",
+   "k": "b",
+   "q": "Le paiement par smartphone se généralise dans les commerces. Quel facteur PESTEL est concerné ?",
+   "a": [
+    "Technologique",
+    "Socio-culturel",
+    "Légal",
+    "Politique"
+   ],
+   "w": {
+    "1": "L'accent est mis sur l'outil de paiement, une nouvelle technologie.",
+    "2": "Aucune loi n'impose le paiement par smartphone.",
+    "3": "Aucune décision des autorités n'est mentionnée."
+   },
+   "e": "Une nouvelle technologie utilisée dans le secteur relève du facteur Technologique."
+  },
+  {
+   "id": "pe5",
+   "c": "pestel",
+   "k": "b",
+   "q": "Des canicules plus fréquentes obligent un restaurant à revoir sa terrasse et ses menus. Quel facteur PESTEL est concerné ?",
+   "a": [
+    "Écologique",
+    "Économique",
+    "Socio-culturel",
+    "Technologique"
+   ],
+   "w": {
+    "1": "Le restaurant aura des coûts, mais la cause est le climat.",
+    "2": "Ce n'est pas une mode, c'est le climat qui change.",
+    "3": "Aucune nouvelle technologie n'est à l'origine du changement."
+   },
+   "e": "Le climat relève du facteur Écologique."
+  },
+  {
+   "id": "pe6",
+   "c": "pestel",
+   "k": "b",
+   "q": "Le Grand Conseil débat d'un programme d'aide aux commerces du centre-ville. Quel facteur PESTEL est concerné ?",
+   "a": [
+    "Politique",
+    "Légal",
+    "Économique",
+    "Socio-culturel"
+   ],
+   "w": {
+    "1": "Tant que les autorités débattent, ce n'est pas encore une loi.",
+    "2": "L'aide aurait des effets économiques, mais l'origine est une décision politique.",
+    "3": "Il ne s'agit pas d'une tendance de la population."
+   },
+   "e": "Un débat ou une décision des autorités relève du facteur Politique."
+  },
+  {
+   "id": "pe7",
+   "c": "pestel",
+   "k": "t",
+   "q": "Le prix du carburant augmente fortement. Quelle réponse est juste pour une entreprise de transport ?",
+   "a": [
+    "Facteur économique. Ses coûts augmentent.",
+    "Facteur écologique. Ses coûts augmentent.",
+    "Facteur économique. Elle gagne plus de clients.",
+    "Facteur légal. Elle doit changer de camions."
+   ],
+   "w": {
+    "1": "Le prix du carburant est une question économique, même si le carburant pollue.",
+    "2": "Une hausse du carburant augmente les coûts. Elle n'apporte pas de clients.",
+    "3": "Aucune loi n'est mentionnée."
+   },
+   "e": "Le prix du carburant relève du facteur Économique. Les coûts augmentent, la marge baisse, ou l'entreprise doit augmenter ses prix."
+  },
+  {
+   "id": "pe8",
+   "c": "pestel",
+   "k": "t",
+   "q": "Une cyberattaque paralyse les systèmes informatiques de plusieurs entreprises. Quel facteur PESTEL est concerné ?",
+   "a": [
+    "Technologique",
+    "Légal",
+    "Politique",
+    "Économique"
+   ],
+   "w": {
+    "1": "Une cyberattaque est illégale, mais elle concerne d'abord les systèmes informatiques.",
+    "2": "Aucune décision des autorités n'est mentionnée.",
+    "3": "L'attaque aura des coûts, mais son origine est technologique."
+   },
+   "e": "Les risques liés aux systèmes informatiques relèvent du facteur Technologique."
+  },
+  {
+   "id": "pe9",
+   "c": "pestel",
+   "k": "t",
+   "type": "m",
+   "q": "Indiquez le facteur PESTEL de chaque situation.",
+   "opts": [
+    "Politique",
+    "Économique",
+    "Socio-culturel",
+    "Technologique",
+    "Écologique",
+    "Légal"
+   ],
+   "items": [
+    [
+     "Le nombre de personnes retraitées augmente.",
+     2
+    ],
+    [
+     "Le franc suisse se renforce par rapport à l'euro.",
+     1
+    ],
+    [
+     "Les voyageurs préfèrent le train à l'avion pour les courts trajets par souci du climat.",
+     4
+    ],
+    [
+     "Le canton augmente le taux d'imposition des entreprises.",
+     5
+    ]
+   ],
+   "e": "Le vieillissement est une tendance démographique (Socio-culturel). Le cours du franc est Économique. Le souci du climat est Écologique. Un taux d'imposition fixé par la loi est Légal."
+  },
+  {
+   "id": "ca1",
+   "c": "causes",
+   "k": "b",
+   "d": 1,
+   "q": "Pendant le Covid, les restaurants ont fermé, alors que la livraison à domicile a connu une forte croissance. Quel principe cela illustre-t-il ?",
+   "a": [
+    "Un même changement peut être positif pour les uns et négatif pour les autres.",
+    "Un changement est toujours négatif.",
+    "Un changement n'a qu'une seule cause.",
+    "Un changement externe n'a pas d'impact sur les entreprises."
+   ],
+   "w": {
+    "1": "Pour les services de livraison, l'impact a été positif.",
+    "2": "Le principe illustré concerne les effets, pas les causes. Et un changement a souvent plusieurs causes.",
+    "3": "Les restaurants ont été fortement touchés."
+   },
+   "e": "Le même changement a été négatif pour les restaurants et positif pour les services de livraison."
+  },
+  {
+   "id": "ca2",
+   "c": "causes",
+   "k": "b",
+   "q": "Le vieillissement de la population pousse une entreprise à créer des médicaments pour les seniors. Ses concurrents l'imitent ensuite. Quel principe cela illustre-t-il ?",
+   "a": [
+    "Les changements sont interdépendants.",
+    "Un même changement est positif pour tous.",
+    "Un changement n'a aucune conséquence.",
+    "Les changements internes n'existent pas."
+   ],
+   "w": {
+    "1": "Rien n'indique que le changement est positif pour tout le monde.",
+    "2": "Il y a au contraire une suite de conséquences.",
+    "3": "Créer un nouveau médicament est justement un changement interne."
+   },
+   "e": "Un changement en entraîne un autre, qui en entraîne un troisième. Les changements sont interdépendants."
+  },
+  {
+   "id": "ca3",
+   "c": "causes",
+   "k": "b",
+   "q": "Qu'est-ce qu'un impact négatif ?",
+   "a": [
+    "Un risque ou une menace pour la performance de l'entreprise.",
+    "Une source d'opportunités.",
+    "La cause d'un changement.",
+    "Un changement interne."
+   ],
+   "w": {
+    "1": "Une source d'opportunités est un impact positif.",
+    "2": "La cause explique d'où vient le changement. L'impact décrit ses conséquences.",
+    "3": "Interne ou externe décrit l'origine du changement, pas son impact."
+   },
+   "e": "Un impact négatif est un risque ou une menace. Il peut faire baisser la performance, voire mettre en danger l'entreprise."
+  },
+  {
+   "id": "ca4",
+   "c": "causes",
+   "k": "b",
+   "q": "Quelle question sert à identifier les causes d'un changement ?",
+   "a": [
+    "D'où vient le changement ?",
+    "Quelles personnes sont les plus touchées ?",
+    "Quelles sont les répercussions positives ?",
+    "Quelles formations faut-il suivre ?"
+   ],
+   "w": {
+    "1": "Cette question sert à évaluer les impacts.",
+    "2": "Cette question sert à évaluer les impacts.",
+    "3": "Cette question sert à préparer sa réaction face au changement."
+   },
+   "e": "Pour les causes, on se demande d'où vient le changement, quels facteurs l'ont entraîné et pourquoi il a été introduit."
+  },
+  {
+   "id": "ca5",
+   "c": "causes",
+   "k": "t",
+   "q": "Une entreprise de logistique installe des robots qui trient les colis. Pour les employés chargés du tri, l'impact est plutôt…",
+   "a": [
+    "négatif, car ils risquent de perdre leur poste ou de devoir changer de tâches.",
+    "positif, car ils auront moins de travail.",
+    "nul, car les robots ne les concernent pas.",
+    "positif pour tous, car l'entreprise gagne de l'argent."
+   ],
+   "w": {
+    "1": "Moins de travail peut signifier moins de postes.",
+    "2": "Les robots font justement le travail de ces employés.",
+    "3": "Un même changement peut être positif pour l'entreprise et négatif pour certains employés."
+   },
+   "e": "Pour ces employés, c'est plutôt un risque. L'impact devient positif seulement si l'entreprise les forme à un nouveau travail."
+  },
+  {
+   "id": "ca6",
+   "c": "causes",
+   "k": "t",
+   "q": "Même situation, les robots trient les colis. Pour les techniciens de maintenance, l'impact est plutôt…",
+   "a": [
+    "positif, car ils ont plus de travail et de nouvelles compétences sont recherchées.",
+    "négatif, car ils perdent leur poste.",
+    "nul, car les robots ne tombent jamais en panne.",
+    "négatif, car les clients sont mécontents."
+   ],
+   "w": {
+    "1": "Ce sont les employés du tri qui sont menacés, pas les techniciens.",
+    "2": "Les robots doivent être entretenus et réparés.",
+    "3": "Les clients profitent plutôt de livraisons plus rapides."
+   },
+   "e": "Les robots doivent être entretenus. Le changement crée du travail pour les techniciens."
+  },
+  {
+   "id": "ca7",
+   "c": "causes",
+   "k": "t",
+   "q": "Karim affirme qu'un changement a toujours une seule cause et une seule conséquence. Que lui répondre ?",
+   "a": [
+    "Un changement a souvent plusieurs causes et plusieurs conséquences.",
+    "Il a raison, c'est la règle.",
+    "Un changement n'a jamais de cause.",
+    "Seuls les changements externes ont plusieurs conséquences."
+   ],
+   "w": {
+    "1": "Un nouveau système informatique peut être choisi pour deux raisons et provoquer du mécontentement, une amélioration et un besoin de formation.",
+    "2": "Tout changement a au moins une cause.",
+    "3": "Les changements internes ont aussi plusieurs conséquences."
+   },
+   "e": "Un changement a souvent plusieurs causes et plusieurs conséquences. Par exemple, un nouveau logiciel peut améliorer le travail et demander une formation."
+  },
+  {
+   "id": "ca8",
+   "c": "causes",
+   "k": "t",
+   "h": "Remontez la chaîne. Qu'est-ce qui a provoqué quoi ?",
+   "q": "Le canton interdit les camions thermiques au centre-ville. La boulangerie Pain d'Or achète un vélo-cargo, puis forme ses livreurs. Que montre cet exemple ?",
+   "a": [
+    "Un changement externe entraîne plusieurs changements internes, les changements sont interdépendants.",
+    "Les trois changements sont indépendants les uns des autres.",
+    "L'achat du vélo-cargo est un changement externe.",
+    "La formation des livreurs est la cause de l'interdiction."
+   ],
+   "w": {
+    "1": "Chaque changement est provoqué par le précédent.",
+    "2": "Acheter un vélo-cargo est une décision de la boulangerie, donc interne.",
+    "3": "L'ordre est inversé. L'interdiction vient en premier."
+   },
+   "e": "L'interdiction (externe, légal) entraîne l'achat (interne, Outil) qui entraîne la formation (interne, Métier). Les changements sont interdépendants."
+  },
+  {
+   "id": "st1",
+   "c": "strat",
+   "k": "b",
+   "d": 1,
+   "q": "Ouvrir une succursale à Lausanne d'ici trois ans. Il s'agit…",
+   "a": [
+    "d'une décision stratégique.",
+    "d'une activité opérationnelle."
+   ],
+   "w": {
+    "1": "Une activité opérationnelle est une tâche de tous les jours. Ici, la décision engage l'entreprise pour plusieurs années."
+   },
+   "e": "La décision a des effets sur plusieurs années. Elle est stratégique."
+  },
+  {
+   "id": "st2",
+   "c": "strat",
+   "k": "b",
+   "q": "Commander du papier pour l'imprimante. Il s'agit…",
+   "a": [
+    "d'une activité opérationnelle.",
+    "d'une décision stratégique."
+   ],
+   "w": {
+    "1": "Commander du papier n'engage pas l'avenir de l'entreprise."
+   },
+   "e": "C'est une tâche courante. Elle est opérationnelle."
+  },
+  {
+   "id": "st3",
+   "c": "strat",
+   "k": "b",
+   "q": "LémanVélo SA écrit « Nous vendons et entretenons des vélos pour faciliter les déplacements à vélo à Genève. » Cette phrase décrit…",
+   "a": [
+    "la mission.",
+    "la vision.",
+    "un objectif."
+   ],
+   "w": {
+    "1": "La vision décrit un futur à créer. Ici, la phrase décrit ce que fait l'entreprise aujourd'hui.",
+    "2": "Un objectif est concret et chiffré."
+   },
+   "e": "La phrase dit pourquoi l'entreprise existe et quel est son métier. C'est la mission."
+  },
+  {
+   "id": "st4",
+   "c": "strat",
+   "k": "b",
+   "q": "LémanVélo SA écrit « Nous voulons devenir la référence de la mobilité à vélo dans le canton. » Cette phrase décrit…",
+   "a": [
+    "la vision.",
+    "la mission.",
+    "un objectif."
+   ],
+   "w": {
+    "1": "La mission décrit l'activité actuelle. Ici, il s'agit de ce que l'entreprise veut devenir.",
+    "2": "Il n'y a ni chiffre ni échéance."
+   },
+   "e": "La phrase décrit le futur que l'entreprise veut créer. C'est la vision."
+  },
+  {
+   "id": "st5",
+   "c": "strat",
+   "k": "b",
+   "q": "LémanVélo SA écrit « Nous augmenterons de 15 % le nombre de vélos électriques vendus d'ici fin 2027. » Cette phrase décrit…",
+   "a": [
+    "un objectif.",
+    "la vision.",
+    "la mission."
+   ],
+   "w": {
+    "1": "La vision est un futur lointain et général. Ici, le résultat est chiffré et daté.",
+    "2": "La mission décrit la raison d'être, sans chiffre."
+   },
+   "e": "Un résultat concret, chiffré et daté. C'est un objectif."
+  },
+  {
+   "id": "st6",
+   "c": "strat",
+   "k": "t",
+   "q": "Quelle est la différence entre la mission et la vision ?",
+   "a": [
+    "La mission est la raison d'être actuelle, la vision décrit le futur visé.",
+    "La mission décrit le futur visé, la vision la raison d'être actuelle.",
+    "La mission est chiffrée, la vision ne l'est pas.",
+    "Il n'y a aucune différence."
+   ],
+   "w": {
+    "1": "C'est l'inverse.",
+    "2": "Ce sont les objectifs qui sont chiffrés.",
+    "3": "Les deux répondent à des questions différentes."
+   },
+   "e": "La mission répond à « pourquoi existe-t-on ? ». La vision répond à « que veut-on devenir ? »."
+  },
+  {
+   "id": "st7",
+   "c": "strat",
+   "k": "t",
+   "h": "Cette décision aura-t-elle des effets sur plusieurs années ?",
+   "q": "Une entreprise décide d'abandonner la vente en magasin pour ne vendre qu'en ligne. Il s'agit…",
+   "a": [
+    "d'une décision stratégique.",
+    "d'une activité opérationnelle."
+   ],
+   "w": {
+    "1": "Ce choix transforme l'entreprise pour longtemps. Ce n'est pas une tâche courante."
+   },
+   "e": "La décision change l'orientation de l'entreprise pour des années. Elle est stratégique."
+  },
+  {
+   "id": "st8",
+   "c": "strat",
+   "k": "t",
+   "q": "LémanVélo SA écrit « Nous formerons deux mécaniciens aux vélos électriques d'ici l'été prochain. » Cette phrase décrit…",
+   "a": [
+    "un objectif.",
+    "la mission.",
+    "la vision."
+   ],
+   "w": {
+    "1": "La mission ne fixe pas d'échéance.",
+    "2": "La vision ne fixe pas de moyens concrets."
+   },
+   "e": "La phrase fixe un moyen concret, chiffré et daté. C'est un objectif."
+  },
+  {
+   "id": "sm1",
+   "c": "smart",
+   "k": "b",
+   "d": 1,
+   "q": "« Nous voulons plus de clients. » Cet objectif est-il SMART ?",
+   "a": [
+    "Non, il n'est ni précis, ni mesurable, ni daté.",
+    "Oui, il est clair.",
+    "Non, il est trop ambitieux.",
+    "Oui, car il est réaliste."
+   ],
+   "w": {
+    "1": "On ne sait pas combien de clients, ni pour quand.",
+    "2": "Le problème n'est pas l'ambition. Il manque un chiffre et une date.",
+    "3": "Réaliste ne suffit pas. Les cinq critères doivent être remplis."
+   },
+   "e": "Il manque un chiffre et une échéance. Par exemple « Gagner 50 nouveaux clients réguliers d'ici le 30 juin 2027 »."
+  },
+  {
+   "id": "sm2",
+   "c": "smart",
+   "k": "b",
+   "q": "Que signifie le T de SMART ?",
+   "a": [
+    "Temporel",
+    "Total",
+    "Technique",
+    "Travail"
+   ],
+   "w": {
+    "1": "T signifie Temporel.",
+    "2": "T signifie Temporel.",
+    "3": "T signifie Temporel."
+   },
+   "e": "Temporel. L'objectif a une échéance précise."
+  },
+  {
+   "id": "sm3",
+   "c": "smart",
+   "k": "b",
+   "q": "« Réduire de 30 % la consommation de papier du bureau. » Quel critère manque ?",
+   "a": [
+    "Temporel",
+    "Mesurable",
+    "Spécifique",
+    "Réaliste"
+   ],
+   "w": {
+    "1": "30 % est un chiffre. L'objectif est donc mesurable.",
+    "2": "On sait précisément ce qu'on veut réduire.",
+    "3": "Rien n'indique que les moyens manquent."
+   },
+   "e": "Il manque une échéance. Par exemple « d'ici la fin de l'année »."
+  },
+  {
+   "id": "sm4",
+   "c": "smart",
+   "k": "b",
+   "q": "Lequel de ces objectifs est SMART ?",
+   "a": [
+    "Augmenter de 10 % les ventes de vélos électriques entre janvier et décembre 2027.",
+    "Améliorer les ventes.",
+    "Vendre beaucoup plus de vélos l'an prochain.",
+    "Augmenter les ventes de 10 %."
+   ],
+   "w": {
+    "1": "Ni chiffre, ni échéance.",
+    "2": "« Beaucoup plus » n'est pas mesurable.",
+    "3": "Il manque une échéance."
+   },
+   "e": "Seul cet objectif est précis, chiffré et daté."
+  },
+  {
+   "id": "sm5",
+   "c": "smart",
+   "k": "b",
+   "q": "Que signifie le R de SMART ?",
+   "a": [
+    "Réaliste",
+    "Rapide",
+    "Rentable",
+    "Responsable"
+   ],
+   "w": {
+    "1": "R signifie Réaliste.",
+    "2": "R signifie Réaliste.",
+    "3": "R signifie Réaliste."
+   },
+   "e": "Réaliste. L'organisation dispose des moyens nécessaires (personnel, budget, temps)."
+  },
+  {
+   "id": "sm6",
+   "c": "smart",
+   "k": "t",
+   "q": "« Former en une semaine les 40 employés à un nouveau logiciel, sans budget de formation. » Quels critères manquent ?",
+   "a": [
+    "Atteignable et réaliste",
+    "Mesurable et temporel",
+    "Spécifique",
+    "Aucun, l'objectif est SMART."
+   ],
+   "w": {
+    "1": "Il y a un chiffre (40 employés) et une échéance (une semaine).",
+    "2": "On sait précisément ce qu'on veut faire.",
+    "3": "Une semaine sans budget pour 40 personnes n'est pas faisable."
+   },
+   "e": "L'objectif est chiffré et daté, mais il n'est pas faisable sans moyens. Il n'est ni atteignable ni réaliste."
+  },
+  {
+   "id": "sm7",
+   "c": "smart",
+   "k": "t",
+   "q": "Que signifie un objectif « mesurable » ?",
+   "a": [
+    "On peut vérifier avec un chiffre s'il est atteint.",
+    "L'organisation dispose des moyens nécessaires.",
+    "Il a une échéance précise.",
+    "Il est précis et clair pour tout le monde."
+   ],
+   "w": {
+    "1": "C'est le critère Réaliste.",
+    "2": "C'est le critère Temporel.",
+    "3": "C'est le critère Spécifique."
+   },
+   "e": "Mesurable veut dire qu'un chiffre permet de vérifier si l'objectif est atteint."
+  },
+  {
+   "id": "sm8",
+   "c": "smart",
+   "k": "t",
+   "q": "Nina réécrit « Notre magasin veut vendre plus » en « Notre magasin veut vendre plus d'ici décembre ». Que manque-t-il encore ?",
+   "a": [
+    "Un chiffre pour mesurer le résultat.",
+    "Une échéance.",
+    "Rien, l'objectif est SMART.",
+    "Le nom du responsable."
+   ],
+   "w": {
+    "1": "« D'ici décembre » est une échéance.",
+    "2": "« Vendre plus » n'est pas mesurable.",
+    "3": "Le nom d'un responsable ne fait pas partie des critères SMART."
+   },
+   "e": "Il faut un chiffre. Par exemple « Augmenter de 10 % le chiffre d'affaires du magasin d'ici le 31 décembre »."
+  },
+  {
+   "id": "re1",
+   "c": "resist",
+   "k": "b",
+   "d": 1,
+   "q": "« Désolé, je suis débordé cette semaine, je ne peux pas venir à la formation. » Quelle forme de résistance reconnaissez-vous ?",
+   "a": [
+    "Se montrer indisponible",
+    "Critiquer les personnes chargées du changement",
+    "Cacher des informations",
+    "Exagérer les risques"
+   ],
+   "w": {
+    "1": "La personne ne critique personne.",
+    "2": "La personne ne cache rien.",
+    "3": "La personne ne parle pas des risques."
+   },
+   "e": "La personne évite de participer au changement en se disant indisponible."
+  },
+  {
+   "id": "re2",
+   "c": "resist",
+   "k": "b",
+   "q": "« Avec ce nouveau système, on va perdre toutes nos données et les clients vont partir. » Quelle forme de résistance reconnaissez-vous ?",
+   "a": [
+    "Exagérer les risques",
+    "Se montrer indisponible",
+    "Accepter sans s'investir",
+    "Donner la priorité à d'autres tâches"
+   ],
+   "w": {
+    "1": "La personne ne refuse pas de participer, elle insiste sur les dangers.",
+    "2": "La personne n'accepte pas le changement.",
+    "3": "La personne ne parle pas de ses tâches."
+   },
+   "e": "La personne met en avant les menaces de manière excessive, sans parler des opportunités."
+  },
+  {
+   "id": "re3",
+   "c": "resist",
+   "k": "b",
+   "q": "« Notre cheffe ne sait pas ce qu'elle fait, ce projet est mal géré. » Quelle forme de résistance reconnaissez-vous ?",
+   "a": [
+    "Critiquer les personnes chargées du changement",
+    "Exagérer les risques",
+    "Cacher des informations",
+    "Se montrer indisponible"
+   ],
+   "w": {
+    "1": "La critique vise une personne, pas les risques du projet.",
+    "2": "La personne ne cache rien, elle exprime son avis.",
+    "3": "Rien n'indique que la personne évite de participer."
+   },
+   "e": "La critique vise la personne qui gère le changement."
+  },
+  {
+   "id": "re4",
+   "c": "resist",
+   "k": "b",
+   "q": "Un employé repère un problème dans le nouveau processus, mais n'en parle à personne. Quelle forme de résistance reconnaissez-vous ?",
+   "a": [
+    "Cacher des informations",
+    "Se montrer indisponible",
+    "Critiquer les personnes chargées du changement",
+    "Accepter sans s'investir"
+   ],
+   "w": {
+    "1": "L'employé est présent, mais il garde une information pour lui.",
+    "2": "L'employé ne critique personne.",
+    "3": "Le problème ici est l'information gardée pour soi."
+   },
+   "e": "Garder pour soi une information utile au changement est une forme de résistance."
+  },
+  {
+   "id": "re5",
+   "c": "resist",
+   "k": "b",
+   "q": "Quelle est la première phase de la courbe du changement ?",
+   "a": [
+    "Le déni",
+    "La colère",
+    "Le marchandage",
+    "Le découragement"
+   ],
+   "w": {
+    "1": "La colère vient en deuxième.",
+    "2": "Le marchandage vient en troisième.",
+    "3": "Le découragement vient en quatrième. C'est le point le plus bas."
+   },
+   "e": "Déni, colère, marchandage, découragement, acceptation. Au début, la personne refuse de croire au changement."
+  },
+  {
+   "id": "re6",
+   "c": "resist",
+   "k": "t",
+   "q": "Samir dit « D'accord pour le télétravail, mais seulement si je peux choisir mon jour. » Dans quelle phase est-il ?",
+   "a": [
+    "Le marchandage",
+    "L'acceptation",
+    "La colère",
+    "Le déni"
+   ],
+   "w": {
+    "1": "Samir pose une condition. Il négocie encore.",
+    "2": "Samir ne s'énerve pas et ne cherche pas de responsable.",
+    "3": "Samir croit au changement, puisqu'il en discute les conditions."
+   },
+   "e": "Samir essaie de négocier pour limiter le changement. C'est le marchandage."
+  },
+  {
+   "id": "re7",
+   "c": "resist",
+   "k": "t",
+   "q": "Samir dit « Je n'arriverai jamais à travailler seul à la maison, c'est trop difficile pour moi. » Dans quelle phase est-il ?",
+   "a": [
+    "Le découragement",
+    "La colère",
+    "Le déni",
+    "Le marchandage"
+   ],
+   "w": {
+    "1": "Samir n'accuse personne, il doute de lui.",
+    "2": "Samir croit au changement, mais se sent dépassé.",
+    "3": "Samir ne pose aucune condition."
+   },
+   "e": "Samir se sent dépassé et perd sa motivation. C'est le découragement, le point le plus bas de la courbe."
+  },
+  {
+   "id": "re8",
+   "c": "resist",
+   "k": "t",
+   "q": "Pourquoi un responsable a-t-il intérêt à connaître la courbe du changement ?",
+   "a": [
+    "Il sait que les réactions négatives sont normales et passagères, et il adapte son accompagnement.",
+    "Il peut sanctionner les employés en colère.",
+    "Il peut faire sauter les phases difficiles.",
+    "Il peut éviter tout changement."
+   ],
+   "w": {
+    "1": "La colère est une phase normale. La sanctionner n'aide pas.",
+    "2": "Les phases ne se sautent pas, on les accompagne.",
+    "3": "Le changement est souvent imposé par l'environnement."
+   },
+   "e": "Le responsable écoute pendant la colère, encourage et forme pendant le découragement."
+  },
+  {
+   "id": "re9",
+   "c": "resist",
+   "k": "t",
+   "q": "Une employée ne comprend pas pourquoi le changement est nécessaire. Quelle cause de résistance est en jeu ?",
+   "a": [
+    "Le manque d'information",
+    "La peur de perdre son poste",
+    "La perte des habitudes",
+    "Le manque de compétences"
+   ],
+   "w": {
+    "1": "Elle ne parle pas de son poste.",
+    "2": "Le problème n'est pas l'habitude, mais la compréhension.",
+    "3": "Elle ne doute pas de ses capacités."
+   },
+   "e": "Quand on ne comprend pas pourquoi on change, on résiste. Informer réduit cette résistance."
+  }
+ ],
+ "cas_final": {
+  "texte": "Situation fictive. Le canton adopte une loi qui oblige les entreprises à envoyer leurs factures sous forme électronique dès 2028. La fiduciaire Rhône Conseil, 12 employés, achète un nouveau logiciel et forme son personnel. Une employée déclare « On n'y arrivera jamais, c'est trop compliqué pour moi. »",
+  "questions": [
+   {
+    "id": "fi1",
+    "c": "pestel",
+    "k": "t",
+    "q": "Le changement de départ, la nouvelle loi, est…",
+    "a": [
+     "externe, facteur légal.",
+     "interne, type Outil.",
+     "externe, facteur technologique.",
+     "externe, acteur fournisseurs."
+    ],
+    "w": {
+     "1": "La loi s'impose à la fiduciaire, elle ne l'a pas décidée.",
+     "2": "La facture électronique est une technologie, mais ici c'est une loi qui l'impose.",
+     "3": "Les fournisseurs livrent des marchandises. La loi vient des autorités."
+    },
+    "e": "Une loi vient de l'environnement et s'impose à l'entreprise. C'est un changement externe, facteur Légal."
+   },
+   {
+    "id": "fi2",
+    "c": "pomoc",
+    "k": "t",
+    "q": "L'achat du logiciel, puis la formation du personnel, sont…",
+    "a": [
+     "deux changements internes, types Outil puis Métier.",
+     "deux changements internes, types Métier puis Outil.",
+     "deux changements externes.",
+     "deux changements internes, type Culture."
+    ],
+    "w": {
+     "1": "Le logiciel est un outil, la formation apporte des compétences. L'ordre est inversé.",
+     "2": "Ce sont des décisions de la fiduciaire.",
+     "3": "Les valeurs ne sont pas concernées."
+    },
+    "e": "Le logiciel relève du type Outil, la formation du type Métier. La loi externe a entraîné deux changements internes."
+   },
+   {
+    "id": "fi3",
+    "c": "resist",
+    "k": "t",
+    "q": "L'employée qui dit « On n'y arrivera jamais, c'est trop compliqué pour moi » est dans la phase…",
+    "a": [
+     "du découragement.",
+     "de la colère.",
+     "du déni.",
+     "du marchandage."
+    ],
+    "w": {
+     "1": "Elle n'accuse personne, elle doute d'elle-même.",
+     "2": "Elle croit au changement, mais se sent dépassée.",
+     "3": "Elle ne pose aucune condition."
+    },
+    "e": "Elle se sent dépassée et perd sa motivation. C'est le découragement."
+   },
+   {
+    "id": "fi4",
+    "c": "smart",
+    "k": "t",
+    "q": "Quel objectif SMART la fiduciaire peut-elle se fixer ?",
+    "a": [
+     "Former les 12 employés au logiciel d'ici le 31 mars 2028, avec trois demi-journées de cours.",
+     "Former tout le monde le mieux possible.",
+     "Former les 12 employés au logiciel.",
+     "Former les 12 employés en une heure, sans formateur."
+    ],
+    "w": {
+     "1": "Ni chiffre ni échéance.",
+     "2": "Il manque une échéance.",
+     "3": "L'objectif n'est ni atteignable ni réaliste."
+    },
+    "e": "Cet objectif est précis, mesurable, faisable avec les moyens prévus et daté."
+   }
+  ]
+ }
+}

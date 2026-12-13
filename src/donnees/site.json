@@ -4,7 +4,7 @@
   "soustitre": "",
   "titreAccueil": "Vos cours, vos exercices, votre rythme",
   "message": "Choisissez votre classe et commencez. Chaque exercice se corrige tout de suite, sur ordinateur comme sur téléphone.",
-  "maj": "11.12.2026",
+  "maj": "13.12.2026",
   "rev": "fiscalab041226",
   "aliasClasses": {
    "classe-3e-annee-cfc": "3e CFC",
@@ -548,6 +548,14 @@
          "type": "revision",
          "url": "ressources/flashcards-afp-a1.html#c2",
          "date": "11.12.2026"
+        },
+        {
+         "id": "r6efe5121",
+         "titre": "Mode maîtrise, Gérer les changements",
+         "type": "revision",
+         "url": "ressources/maitrise-gerer-les-changements.html",
+         "date": "13.12.2026",
+         "duree": "10 min par séance"
         }
        ]
       },
@@ -2032,6 +2040,10 @@
   {
    "quand": "2026-12-11T17:29:19.000Z",
    "resume": "Lien vers TaCompta ajouté (Maturité professionnelle)"
+  },
+  {
+   "quand": "2026-12-13T10:41:30.000Z",
+   "resume": "1 ressource ajoutée (Mode maîtrise, Gérer les changements)"
   }
  ]
 }
