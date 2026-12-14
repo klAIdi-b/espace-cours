@@ -425,12 +425,7 @@ const THEMES = [
       {
         id: "p4", src: "dossier", type: "qcm",
         q: "Le magasin concurrent de la rue voisine est une partie prenante parce que…",
-        options: [
-          "il cherche à attirer les mêmes clients et met l’entreprise sous pression",
-          "il travaille avec l’entreprise",
-          "il livre l’entreprise en marchandises",
-          "il fait partie de l’entreprise",
-        ],
+        options: ["il cherche à attirer les mêmes clients et met l’entreprise sous pression", "il travaille avec l’entreprise sur des projets communs", "il livre l’entreprise en marchandises chaque semaine", "il fait partie de l’entreprise, comme les employés"],
         answer: 0,
         expl: "Le concurrent est une partie prenante externe. Il n’aide pas l’entreprise, mais il influence ses décisions en proposant des offres semblables aux mêmes clients.",
       },
@@ -447,7 +442,7 @@ const THEMES = [
         parts: [
           { q: "Quelles parties prenantes internes sont en désaccord ?", options: ["Les vendeurs et la propriétaire", "Les familles et la propriétaire", "Les vendeurs et les familles"], answer: 0 },
           { q: "Quelle partie prenante externe est aussi concernée ?", options: ["Les familles qui viennent le dimanche", "Le fournisseur de livres", "La banque"], answer: 0 },
-          { q: "Quelle solution tient compte des deux côtés ?", options: ["Un tournus, chaque vendeur travaille un dimanche sur deux et la librairie reste ouverte", "Fermer le dimanche", "Obliger les vendeurs à venir chaque dimanche"], answer: 0 },
+          { q: "Quelle solution tient compte des deux côtés ?", options: ["Un tournus, chacun travaille un dimanche sur deux, la librairie reste ouverte", "Fermer le dimanche pour que tous les vendeurs soient libres", "Obliger tous les vendeurs à venir chaque dimanche"], answer: 0 },
         ],
         expl: "Une bonne solution respecte les attentes des employés, du repos, et celles de l’entreprise et des clients, rester ouverte le dimanche. Le tournus répond aux deux.",
       },
@@ -457,7 +452,7 @@ const THEMES = [
         scenario: "Le fournisseur d’un snack augmente ses prix. Le gérant hésite. Solution A, augmenter le prix des menus. Solution B, garder les prix et supprimer le poste d’un employé à temps partiel.",
         parts: [
           { q: "Qui perd surtout avec la solution A ?", options: ["Les clients, qui paient plus cher", "Le fournisseur", "Les employés"], answer: 0 },
-          { q: "Qui perd surtout avec la solution B ?", options: ["L’employé qui perd son poste, et les clients si le service devient plus lent", "Le fournisseur", "L’État"], answer: 0 },
+          { q: "Qui perd surtout avec la solution B ?", options: ["L’employé qui perd son poste, et les clients si le service ralentit", "Le fournisseur, qui livre moins de marchandises", "L’État, qui perçoit moins d’impôts sur le bénéfice"], answer: 0 },
         ],
         expl: "Chaque décision touche une partie prenante différente. Pour recommander une solution, on regarde qui y perd et on tient compte de la clientèle de l’entreprise.",
       },
@@ -572,7 +567,7 @@ const THEMES = [
         parts: [
           { q: "Quel âge a surtout sa cible ?", options: ["Environ 18 à 25 ans", "Plus de 65 ans", "Moins de 12 ans"], answer: 0 },
           { q: "Quel est son budget ?", options: ["Petit, attentif aux réductions", "Très élevé", "On ne peut rien en dire"], answer: 0 },
-          { q: "Quel indice révèle son mode de vie ?", options: ["Le wifi et les prises, pour travailler sur son ordinateur entre les cours", "Le prix de 8 francs", "La pâtisserie"], answer: 0 },
+          { q: "Quel indice révèle son mode de vie ?", options: ["Le wifi et les prises, pour travailler entre les cours", "Le prix de 8 francs pour un café et une pâtisserie", "La pâtisserie maison servie avec le café"], answer: 0 },
         ],
         expl: "Les choix de l’entreprise révèlent sa cible. Le lieu et la carte d’étudiant indiquent l’âge et le budget, le wifi et les prises indiquent des clients qui travaillent sur leur ordinateur.",
       },
@@ -595,7 +590,7 @@ const THEMES = [
         parts: [
           { q: "Sur quoi s’opposent-ils le plus ?", options: ["Le budget et le temps disponible", "Le besoin de manger", "Le lieu"], answer: 0 },
           { q: "Quelle conséquence pour le food truck ?", options: ["Proposer un menu rapide à petit prix et un plat plus élaboré", "Proposer un seul plat cher", "Ne servir que les employés de bureau"], answer: 0 },
-          { q: "Quelle est une limite de ce choix ?", options: ["Plus de stock et de travail, avec le risque de servir moins vite", "Les clients seront tous satisfaits", "Il n’y a aucune limite"], answer: 0 },
+          { q: "Quelle est une limite de ce choix ?", options: ["Plus de stock et de travail, avec le risque de servir moins vite", "Tous les clients seront satisfaits par le nouveau choix", "Il n’y a aucune limite, le choix plaît à tout le monde"], answer: 0 },
         ],
         expl: "Comparer deux clients sur les mêmes lignes montre où ils s’opposent. Cette différence justifie deux offres, mais toute décision a une limite.",
       },
@@ -672,24 +667,14 @@ const THEMES = [
       {
         id: "m2", src: "dossier", type: "qcm",
         q: "Question, « Nommez les parties prenantes concernées par le désaccord, internes ou externes, et proposez une solution. » Quelle réponse vaut tous les points ?",
-        options: [
-          "« Les employés et le gérant, internes, ne sont pas d’accord sur le samedi. Les clients, externes, sont aussi concernés. Un tournus, chacun travaille un samedi sur deux et le magasin reste ouvert. »",
-          "« Ils ne sont pas d’accord. Il faut trouver un compromis. »",
-          "« Les employés et le gérant. Il faut fermer le samedi. »",
-          "« Les parties prenantes internes travaillent dans l’entreprise. »",
-        ],
+        options: ["« Les employés et le gérant, internes, ne sont pas d’accord sur le samedi. Les clients, externes, sont aussi concernés. Un tournus, chacun travaille un samedi sur deux et le magasin reste ouvert. »", "« Les employés et le gérant ne sont pas d’accord sur le samedi. Il faut trouver un compromis qui convienne à tout le monde dans le magasin. »", "« Les employés, internes, et les clients, externes, sont concernés par le samedi. Le gérant doit donc fermer le magasin ce jour-là. »", "« Les parties prenantes internes travaillent dans l’entreprise, les parties prenantes externes se trouvent en dehors de l’entreprise. »"],
         answer: 0,
         expl: "La bonne réponse nomme les parties prenantes avec leur famille, s’appuie sur la situation et propose une solution précise qui respecte les deux côtés. « Un compromis » ou une définition générale ne suffisent pas.",
       },
       {
         id: "m3", src: "dossier", type: "qcm",
         q: "Question, « Expliquez l’erreur avec la notion de cible. » Que manque-t-il à la réponse « Les stylos sont trop chers. » ?",
-        options: [
-          "La notion de cible et un élément concret, par exemple le petit budget des élèves",
-          "Rien, la réponse est complète",
-          "Le nom du magasin",
-          "Une définition du mot prix",
-        ],
+        options: ["La notion de cible et un élément concret, par exemple le petit budget des élèves", "Rien, la réponse est complète, puisqu’elle parle du prix", "Le nom du magasin et l’adresse de la papeterie", "Une définition du mot prix tirée du dictionnaire"],
         answer: 0,
         expl: "L’idée est juste, mais il faut nommer la notion demandée, la cible, et l’appliquer à la situation avec un élément précis.",
       },
@@ -786,12 +771,7 @@ const FINALE = {
     {
       id: "f6", src: "dossier", type: "qcm",
       q: "Une pharmacie dit « Notre clientèle, c’est tout le monde ». Pourquoi est-ce une mauvaise description ?",
-      options: [
-        "Elle ne permet de choisir ni le prix, ni les horaires, ni où faire sa publicité",
-        "Une pharmacie n’a pas de clients",
-        "Il faut toujours viser les plus riches",
-        "Ce n’est pas une mauvaise description",
-      ],
+      options: ["Elle ne permet de choisir ni le prix, ni les horaires, ni la publicité", "Une pharmacie n’a pas de clients, seulement des patients", "Il faut toujours viser les clients les plus riches", "Ce n’est pas une mauvaise description pour une pharmacie"],
       answer: 0,
       expl: "Une cible se décrit avec des éléments concrets. « Tout le monde » n’aide à prendre aucune décision.",
     },

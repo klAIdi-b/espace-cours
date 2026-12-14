@@ -83,10 +83,10 @@
    "k": "b",
    "q": "Quelle définition correspond à l'économie politique ?",
    "a": [
-    "La science sociale qui étudie comment les êtres humains utilisent des ressources rares pour satisfaire des besoins multiples",
-    "L'ensemble des actions de l'État pour agir sur l'économie",
-    "La gestion du budget d'une entreprise",
-    "L'étude des marchés financiers et de la bourse"
+    "La science sociale qui étudie comment utiliser des ressources rares pour satisfaire des besoins multiples",
+    "L'ensemble des actions de l'État et de la BNS pour agir sur l'activité économique d'un pays",
+    "La science qui étudie la gestion et l'organisation interne des entreprises privées",
+    "La science qui étudie le fonctionnement des marchés financiers et de la bourse"
    ],
    "e": "L'économie politique est une science. Elle part de la rareté des ressources face à des besoins multiples.",
    "w": {
@@ -189,14 +189,16 @@
    "k": "t",
    "q": "Un camarade affirme « La microéconomie, c'est l'économie des petites entreprises, la macroéconomie celle des grandes. » Où est l'erreur ?",
    "a": [
-    "La différence n'est pas la taille de l'entreprise, mais le point de vue, un agent isolé ou tout le pays.",
-    "Il n'y a pas d'erreur.",
-    "La microéconomie étudie les grandes entreprises.",
-    "La macroéconomie étudie seulement les banques."
+    "Le critère n'est pas la taille, mais le point de vue, un agent isolé ou tout le pays.",
+    "Il n'y a pas d'erreur, c'est bien la taille des entreprises qui fait la différence.",
+    "C'est l'inverse, la microéconomie étudie les grandes entreprises, la macro les petites.",
+    "La macroéconomie n'étudie pas les entreprises, seulement les banques et l'État."
    ],
    "e": "La décision de prix d'une multinationale reste de la microéconomie. Le chômage du pays relève de la macroéconomie, quelle que soit la taille des entreprises.",
    "w": {
-    "2": "La taille n'est pas le critère, dans un sens comme dans l'autre."
+    "1": "Une multinationale qui fixe un prix relève aussi de la microéconomie.",
+    "2": "La taille n'est pas le critère, dans un sens comme dans l'autre.",
+    "3": "La macroéconomie étudie l'économie d'un pays entier, entreprises comprises."
    }
   },
   {
@@ -205,14 +207,16 @@
    "k": "t",
    "q": "En quoi l'économie politique se distingue-t-elle de la gestion d'entreprise ?",
    "a": [
-    "Elle s'intéresse aussi à l'économie d'un pays, pas seulement aux décisions d'une entreprise.",
-    "Elle ne s'occupe que des ménages.",
-    "Elle n'utilise aucune donnée chiffrée.",
-    "Elle est réservée aux politiciens."
+    "Elle s'intéresse aussi à l'économie d'un pays, pas seulement à une entreprise.",
+    "Elle s'occupe seulement des ménages, pas des entreprises ni de l'État.",
+    "Elle explique l'économie sans utiliser de données chiffrées ni de modèles.",
+    "Elle est réservée aux décisions des politiciens et des partis."
    ],
    "e": "La gestion d'entreprise étudie les décisions d'une entreprise. L'économie politique élargit le regard à l'ensemble de l'économie, avec des données et des modèles.",
    "w": {
-    "2": "Au contraire, elle utilise des données et des modèles pour expliquer les phénomènes."
+    "1": "Elle étudie tous les agents économiques.",
+    "2": "Au contraire, elle utilise des données et des modèles pour expliquer les phénomènes.",
+    "3": "Économie politique ne veut pas dire politique partisane. C'est une science."
    }
   },
   {
@@ -325,12 +329,17 @@
    "k": "t",
    "q": "Pourquoi un même besoin peut-il être classé différemment selon le pays ou l'époque ?",
    "a": [
-    "Parce que les besoins évoluent avec le temps et le lieu, selon le niveau de vie et les habitudes.",
-    "Parce que les définitions sont fausses.",
-    "Parce que l'État décide du classement chaque année.",
-    "Parce qu'un besoin vital peut disparaître."
+    "Les besoins évoluent avec le temps et le lieu, selon le niveau de vie et les habitudes.",
+    "Les catégories de besoins changent chaque année dans les manuels d'économie.",
+    "L'État fixe chaque année la liste officielle des besoins vitaux du pays.",
+    "Un besoin vital devient un besoin de luxe quand le pays s'enrichit."
    ],
-   "e": "La voiture ou le téléphone peuvent être un luxe dans un pays et un besoin social dans un autre."
+   "e": "La voiture ou le téléphone peuvent être un luxe dans un pays et un besoin social dans un autre.",
+   "w": {
+    "1": "Les catégories restent les mêmes. C'est la place d'un besoin qui change.",
+    "2": "Aucune autorité ne fixe cette liste.",
+    "3": "C'est plutôt l'inverse, un luxe devient un besoin social."
+   }
   },
   {
    "id": "be8",
@@ -749,13 +758,15 @@
    "q": "Les SIG (Services industriels de Genève), entreprise publique, vendent de l'électricité. Quel agent sont-ils dans le circuit ?",
    "a": [
     "Une entreprise, car ils produisent et vendent un bien",
-    "L'État, car ils sont publics",
-    "Un ménage",
-    "Une banque"
+    "L'État, car ils appartiennent à des collectivités publiques",
+    "Un ménage, car ils fournissent l'énergie aux logements",
+    "Une banque, car ils encaissent les factures des clients"
    ],
    "e": "Les entreprises peuvent être privées ou publiques. Ce qui compte, c'est la fonction, produire et vendre.",
    "w": {
-    "1": "Le statut public ne suffit pas. Leur fonction est de produire et de vendre, comme une entreprise."
+    "1": "Le statut public ne suffit pas. Leur fonction est de produire et de vendre, comme une entreprise.",
+    "2": "Les ménages consomment l'électricité, ils ne la produisent pas.",
+    "3": "Encaisser des factures ne fait pas d'une entreprise une banque."
    }
   },
   {
@@ -820,12 +831,17 @@
    "k": "b",
    "q": "Que mesure le PIB ?",
    "a": [
-    "La valeur de tout ce qui est produit dans une économie pendant une période donnée",
-    "Le total des impôts encaissés par l'État",
-    "La somme des salaires versés",
-    "La valeur des exportations"
+    "La valeur de tout ce qui est produit dans le pays pendant une période",
+    "Le total des impôts et des cotisations encaissés par l'État en un an",
+    "La somme des salaires versés par toutes les entreprises du pays",
+    "La valeur des biens et services vendus à l'étranger pendant l'année"
    ],
-   "e": "Le produit intérieur brut additionne la valeur des biens et services produits dans le pays pendant une période. Il sera étudié au chapitre 19."
+   "e": "Le produit intérieur brut additionne la valeur des biens et services produits dans le pays pendant une période. Il sera étudié au chapitre 19.",
+   "w": {
+    "1": "Ce sont les recettes de l'État, pas la production.",
+    "2": "Les salaires ne sont qu'une partie de la valeur produite.",
+    "3": "Ce sont les exportations, une partie seulement de la production."
+   }
   },
   {
    "id": "fl5",
@@ -908,13 +924,15 @@
    "q": "Un retraité reçoit sa rente AVS sans fournir de travail en échange. Pourquoi ce flux monétaire n'a-t-il pas de contrepartie réelle directe ?",
    "a": [
     "C'est une redistribution de l'État, financée par les cotisations.",
-    "C'est une erreur du circuit.",
-    "C'est un flux réel.",
-    "C'est un crédit à rembourser."
+    "C'est le remboursement de l'épargne que le retraité a placée à la banque.",
+    "C'est un flux réel, puisque le retraité a travaillé autrefois.",
+    "C'est un crédit que le retraité devra rembourser plus tard."
    ],
    "e": "Le flux monétaire est le plus souvent la contrepartie d'un flux réel, mais pas toujours. L'État redistribue, par exemple par l'AVS.",
    "w": {
-    "2": "La rente est un paiement en argent, donc un flux monétaire."
+    "1": "La rente AVS n'est pas une épargne bancaire, c'est une assurance sociale.",
+    "2": "La rente est un paiement en argent, donc un flux monétaire.",
+    "3": "Une rente n'est pas un crédit, elle ne se rembourse pas."
    }
   },
   {
@@ -1039,7 +1057,7 @@
    "c": "polec",
    "k": "t",
    "type": "m",
-   "q": "Quel levier ou quelle nature ?",
+   "q": "Classez chaque phrase selon le levier utilisé, ou comme constat de l'économie politique.",
    "opts": [
     "Politique budgétaire",
     "Politique monétaire",
@@ -1077,11 +1095,13 @@
     "q": "Quel effet la décision de la BNS a-t-elle sur la Torréfaction ?",
     "a": [
      "Les intérêts de son crédit augmentent, ce qui alourdit ses charges.",
-     "Ses ventes augmentent.",
-     "Le prix du café vert baisse.",
-     "Aucun, son crédit n'est pas concerné."
+     "Ses ventes augmentent, car les clients épargnent moins.",
+     "Le prix du café vert baisse, car le crédit devient moins cher.",
+     "Aucun effet, car son crédit lui est déjà accordé."
     ],
     "w": {
+     "1": "Une hausse des taux pousse plutôt à épargner et freine la consommation.",
+     "2": "Le crédit devient plus cher, pas moins cher, quand la BNS relève son taux.",
      "3": "Le crédit est à taux variable, il suit les taux de la BNS."
     },
     "e": "Politique monétaire. Le crédit à taux variable devient plus cher, les charges de l'entreprise augmentent."
@@ -1108,12 +1128,17 @@
     "k": "t",
     "q": "L'achat de café vert au Brésil crée quels flux ?",
     "a": [
-     "Un flux réel (le café importé) du reste du monde vers l'entreprise, et un flux monétaire en sens inverse.",
-     "Un flux monétaire du Brésil vers la Torréfaction.",
-     "Un flux financier entre la Torréfaction et l'État.",
-     "Aucun flux, car le fournisseur est étranger."
+     "Un flux réel du reste du monde vers l'entreprise, un flux monétaire en sens inverse.",
+     "Un flux monétaire du reste du monde vers l'entreprise, un flux réel en sens inverse.",
+     "Un flux financier entre la Torréfaction et l'État, sous forme de droits de douane.",
+     "Aucun flux dans le circuit, car le fournisseur se trouve à l'étranger."
     ],
-    "e": "Le café vert est une importation. Le reste du monde livre, l'entreprise paie."
+    "e": "Le café vert est une importation. Le reste du monde livre, l'entreprise paie.",
+    "w": {
+     "1": "C'est l'inverse, le café arrive et l'argent part.",
+     "2": "L'achat crée d'abord un flux réel et un flux monétaire avec le fournisseur.",
+     "3": "Le reste du monde fait partie du circuit économique élargi."
+    }
    },
    {
     "id": "cf4",

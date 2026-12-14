@@ -780,9 +780,9 @@
    "q": "Qu'est-ce qu'un impact négatif ?",
    "a": [
     "Un risque ou une menace pour la performance de l'entreprise.",
-    "Une source d'opportunités.",
-    "La cause d'un changement.",
-    "Un changement interne."
+    "Une source d'opportunités pour la performance de l'entreprise.",
+    "La cause qui explique d'où vient le changement.",
+    "Un changement décidé à l'intérieur de l'entreprise."
    ],
    "w": {
     "1": "Une source d'opportunités est un impact positif.",
@@ -833,10 +833,10 @@
    "k": "t",
    "q": "Même situation, les robots trient les colis. Pour les techniciens de maintenance, l'impact est plutôt…",
    "a": [
-    "positif, car ils ont plus de travail et de nouvelles compétences sont recherchées.",
-    "négatif, car ils perdent leur poste.",
-    "nul, car les robots ne tombent jamais en panne.",
-    "négatif, car les clients sont mécontents."
+    "positif, car ils ont plus de travail et leurs compétences sont recherchées.",
+    "négatif, car les robots remplacent aussi leur poste.",
+    "nul, car les robots n'ont besoin d'aucun entretien.",
+    "négatif, car les clients sont mécontents des robots."
    ],
    "w": {
     "1": "Ce sont les employés du tri qui sont menacés, pas les techniciens.",
@@ -1070,14 +1070,14 @@
    "q": "Lequel de ces objectifs est SMART ?",
    "a": [
     "Augmenter de 10 % les ventes de vélos électriques entre janvier et décembre 2027.",
-    "Améliorer les ventes.",
-    "Vendre beaucoup plus de vélos l'an prochain.",
-    "Augmenter les ventes de 10 %."
+    "Augmenter nettement les ventes de vélos électriques entre janvier et décembre 2027.",
+    "Augmenter de 10 % les ventes de vélos électriques, dès que ce sera possible.",
+    "Doubler chaque mois les ventes de vélos électriques pendant toute l'année 2027."
    ],
    "w": {
-    "1": "Ni chiffre, ni échéance.",
-    "2": "« Beaucoup plus » n'est pas mesurable.",
-    "3": "Il manque une échéance."
+    "1": "« Nettement » n'est pas mesurable.",
+    "2": "« Dès que possible » n'est pas une échéance.",
+    "3": "Doubler chaque mois n'est ni atteignable ni réaliste."
    },
    "e": "Seul cet objectif est précis, chiffré et daté."
   },
@@ -1286,15 +1286,15 @@
    "k": "t",
    "q": "Pourquoi un responsable a-t-il intérêt à connaître la courbe du changement ?",
    "a": [
-    "Il sait que les réactions négatives sont normales et passagères, et il adapte son accompagnement.",
-    "Il peut sanctionner les employés en colère.",
-    "Il peut faire sauter les phases difficiles.",
-    "Il peut éviter tout changement."
+    "Il sait que les réactions négatives sont normales et passagères.",
+    "Il peut repérer et sanctionner les employés en colère.",
+    "Il peut faire sauter les phases difficiles à son équipe.",
+    "Il peut renoncer au changement dès les premières résistances."
    ],
    "w": {
     "1": "La colère est une phase normale. La sanctionner n'aide pas.",
     "2": "Les phases ne se sautent pas, on les accompagne.",
-    "3": "Le changement est souvent imposé par l'environnement."
+    "3": "Le changement est souvent imposé par l'environnement. On l'accompagne."
    },
    "e": "Le responsable écoute pendant la colère, encourage et forme pendant le découragement."
   },
@@ -1381,13 +1381,13 @@
     "q": "Quel objectif SMART la fiduciaire peut-elle se fixer ?",
     "a": [
      "Former les 12 employés au logiciel d'ici le 31 mars 2028, avec trois demi-journées de cours.",
-     "Former tout le monde le mieux possible.",
-     "Former les 12 employés au logiciel.",
-     "Former les 12 employés en une heure, sans formateur."
+     "Former au mieux les employés au logiciel d'ici le 31 mars 2028, selon les disponibilités.",
+     "Former les 12 employés au logiciel avec trois demi-journées de cours, dès que possible.",
+     "Former les 12 employés au logiciel d'ici demain matin, sans formateur ni budget."
     ],
     "w": {
-     "1": "Ni chiffre ni échéance.",
-     "2": "Il manque une échéance.",
+     "1": "« Au mieux » n'est pas mesurable.",
+     "2": "Il manque une échéance précise.",
      "3": "L'objectif n'est ni atteignable ni réaliste."
     },
     "e": "Cet objectif est précis, mesurable, faisable avec les moyens prévus et daté."

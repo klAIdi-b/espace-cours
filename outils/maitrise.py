@@ -99,6 +99,12 @@ def verifier_chapitre(chemin):
             err.append(f"compétence « {cid} » : aucune question de transfert (\"k\": \"t\"), nécessaire à l'évaluation finale")
     if cas and (not cas.get("texte") or not cas.get("questions")): err.append("cas_final : « texte » et « questions » sont nécessaires")
     if not cas: av.append("pas de cas_final : l'évaluation finale restera indisponible")
+    # Qualité des questions à choix (14.12.2026), mêmes règles que outils/qualite_questions.py
+    import qualite_questions as qq
+    for q in d["questions"] + cas.get("questions", []):
+        if q.get("type") != "m" and q.get("a"):
+            for defaut in qq.defauts(q.get("q", ""), q["a"], 0):
+                av.append(f"question « {q.get('id')} » : {defaut}")
     for ou, t in textes_eleve(d):
         if "—" in t or "–" in t: err.append(f"{ou} : tiret cadratin ou demi-cadratin interdit")
         if re.search(r"\s:|:\s", t): av.append(f"{ou} : deux-points dans « {t[:60]} »")

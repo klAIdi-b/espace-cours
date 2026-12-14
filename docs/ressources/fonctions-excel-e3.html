@@ -900,7 +900,7 @@ const THEMES = [
 
     { id:"eo6", type:"qcm", src:"dossier",
       q:"Un élève écrit =SI(B2>=18 ET C2=\"oui\" ; \"Accepté\" ; \"Refusé\"). Pourquoi Excel refuse-t-il la formule ?",
-      options:["ET est une fonction, elle s'écrit ET(condition1 ; condition2)","ET doit s'écrire en minuscules","Il manque un point-virgule après SI","ET ne fonctionne pas avec du texte"],
+      options:["ET est une fonction, elle s'écrit ET(condition1 ; condition2)", "ET doit s'écrire en minuscules dans une formule SI", "Il manque un point-virgule entre B2>=18 et ET", "ET ne fonctionne pas quand une condition contient du texte"],
       answer:0,
       expl:"ET ne se place pas entre deux conditions comme un mot de liaison. C'est une fonction, ses conditions vont entre parenthèses et se séparent par un point-virgule." },
 
@@ -1039,7 +1039,7 @@ const THEMES = [
       scenario:"Les références sont en Livres!$A$2:$A$16 et les titres en Livres!$B$2:$B$16. La référence saisie se trouve en B2 de la feuille Commandes.",
       parts:[
         { q:"Quelle plage vient en deuxième position ?", options:["Livres!$A$2:$A$16","Livres!$B$2:$B$16"], answer:0 },
-        { q:"À quoi sert le quatrième argument ?", options:["À dire quoi afficher si la référence est introuvable","À trier le tableau","À figer les plages"], answer:0 }
+        { q:"À quoi sert le quatrième argument ?", options:["À dire quoi afficher si la référence est introuvable", "À trier le tableau de recherche avant la recherche", "À figer les plages pour pouvoir recopier la formule"], answer:0 }
       ],
       indice:"Le deuxième argument est l'endroit où l'on cherche, le troisième l'endroit où se trouve la réponse.",
       expl:"La formule est =RECHERCHEX(B2 ; Livres!$A$2:$A$16 ; Livres!$B$2:$B$16 ; \"Référence manquante\"). Le quatrième argument évite l'affichage de #N/A." },
@@ -1165,7 +1165,7 @@ const THEMES = [
 
     { id:"ch7", type:"qcm", src:"dossier",
       q:"Une colonne affiche #N/A sur une seule ligne, puis les colonnes suivantes affichent #N/A sur cette même ligne. Que s'est-il passé ?",
-      options:["L'erreur de la première colonne se propage aux calculs qui s'appuient dessus","Excel a supprimé la ligne","Le fichier est corrompu","Les autres colonnes ont perdu leurs formules"],
+      options:["L'erreur de la première colonne se propage aux calculs qui en dépendent", "Excel a supprimé les données de la ligne dans les autres colonnes", "Le fichier est endommagé et doit être réparé", "Les autres colonnes ont perdu leurs formules sur cette ligne"],
       answer:0,
       expl:"Un calcul qui s'appuie sur une cellule en erreur renvoie lui aussi une erreur. Corriger la cause dans la première colonne suffit à nettoyer toute la ligne." }
   ],

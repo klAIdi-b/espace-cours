@@ -160,13 +160,13 @@ const S = {
       parole: "Bonjour. J'ai commandé du papier et des cartouches il y a dix jours. On m'avait promis la livraison mardi. Nous sommes jeudi et je n'ai toujours rien !",
       question: "Que répondez-vous ?",
       choix: [
-        { texte: "« Un instant, je termine mon e-mail et je suis à vous. »", points: 1,
+        { texte: "« Un petit instant, Madame, je termine cet e-mail urgent et je suis à vous. »", points: 1,
           suite: "Mme Berset soupire et tapote le guichet. Elle attend, mais elle se sent mise de côté.",
           reflexe: "Un client mécontent passe avant le travail en cours. Saluez-le et montrez tout de suite que vous l'écoutez." },
-        { texte: "« Bonjour Madame. Je comprends, ce retard vous pose problème. Je regarde tout de suite votre commande. »", points: 2,
+        { texte: "« Bonjour Madame. Je comprends, ce retard vous pose problème. Je regarde tout de suite. »", points: 2,
           suite: "Mme Berset se calme un peu. Elle sent qu'on la prend au sérieux.",
           reflexe: "Saluer, montrer qu'on comprend, dire ce qu'on va faire. On ne cherche pas encore qui a tort." },
-        { texte: "« Ce n'est pas moi qui m'occupe des livraisons, Madame. »", points: 0,
+        { texte: "« Désolé, Madame, ce n'est pas moi qui m'occupe des livraisons ici. »", points: 0,
           suite: "Mme Berset hausse le ton. « Alors c'est qui ? À qui je dois parler ? »",
           reflexe: "Au guichet, vous représentez toute l'entreprise. Même si ce n'est pas votre tâche, vous prenez la demande en charge." }
       ]
@@ -176,13 +176,13 @@ const S = {
       situation: "Mme Berset pose son téléphone sur le guichet. Vous devez retrouver sa commande dans le logiciel.",
       question: "Comment commencez-vous ?",
       choix: [
-        { texte: "« Ne vous inquiétez pas, vous l'aurez demain, c'est sûr. »", points: 0,
+        { texte: "« Ne vous inquiétez pas, Madame, vous aurez tout demain matin, c'est sûr. »", points: 0,
           suite: "Mme Berset est un peu rassurée. Mais vous avez promis une date sans rien vérifier. Si c'est faux, elle sera encore plus fâchée.",
           reflexe: "Ne promettez jamais un délai avant d'avoir vérifié l'information." },
-        { texte: "Vous cherchez son nom dans le logiciel, sans rien dire.", points: 1,
+        { texte: "Vous cherchez son nom dans le logiciel de commandes, sans rien lui dire.", points: 1,
           suite: "Le logiciel affiche trois clients « Berset ». La recherche prend du temps et la cliente ne sait pas ce que vous faites.",
           reflexe: "Demandez une information précise, comme le numéro de commande, et dites au client ce que vous êtes en train de faire." },
-        { texte: "« Avez-vous votre numéro de commande ? Si j'ai bien compris, vous attendez du papier et des cartouches, livrés mardi. »", points: 2,
+        { texte: "« Avez-vous votre numéro de commande ? Vous attendiez du papier et des cartouches, livrés mardi ? »", points: 2,
           suite: "Mme Berset vous montre l'e-mail de confirmation, commande n° 4127. « Oui, c'est exactement ça. »",
           reflexe: "Reformuler montre que vous avez bien compris et évite les malentendus." }
       ]
@@ -193,13 +193,13 @@ const S = {
       ecran: "commande",
       question: "Que dites-vous à Mme Berset ?",
       choix: [
-        { texte: "« Les cartouches manquent chez notre fournisseur, alors toute la commande a été bloquée. Nous aurions dû vous prévenir. Je vous prie de nous excuser. »", points: 2,
+        { texte: "« Les cartouches manquent chez notre fournisseur, toute la commande a été bloquée. Nous aurions dû vous prévenir, excusez-nous. »", points: 2,
           suite: "Mme Berset hoche la tête. « Bon. Au moins, je sais pourquoi. »",
           reflexe: "Dites la vérité, reconnaissez l'erreur de l'entreprise (personne n'a prévenu la cliente) et excusez-vous une fois, clairement." },
-        { texte: "« Le logiciel a un problème, je ne vois rien. »", points: 0,
+        { texte: "« Je suis désolé, le logiciel a un problème ce matin, je ne vois pas votre commande. »", points: 0,
           suite: "C'est faux. Mme Berset voit bien que l'écran affiche sa commande. Elle n'a plus confiance.",
           reflexe: "N'inventez jamais d'excuse. Un mensonge découvert fait perdre un client." },
-        { texte: "« C'est la faute de notre fournisseur, pas la nôtre. »", points: 1,
+        { texte: "« Les cartouches manquent chez notre fournisseur. C'est sa faute, pas la nôtre. »", points: 1,
           suite: "« Votre fournisseur, ce n'est pas mon problème. » La rupture vient bien du fournisseur, mais votre entreprise aurait dû prévenir la cliente.",
           reflexe: "Pour le client, c'est votre entreprise qui est responsable. Ne rejetez pas la faute sur quelqu'un d'autre." }
       ]
@@ -209,10 +209,10 @@ const S = {
       situation: "Le papier est en stock. Mme Berset en a besoin pour imprimer ses menus et ses factures. Le chauffeur de l'entreprise fait une tournée à Carouge cet après-midi.",
       question: "Que proposez-vous ?",
       choix: [
-        { texte: "« Je vous fais 50 % de rabais sur toute la commande. »", points: 0,
+        { texte: "« Pour me faire pardonner, je vous fais 50 % de rabais sur toute la commande. »", points: 0,
           suite: "Vous n'avez pas le droit de décider seul d'un rabais. Mme Rochat arrive, refuse le rabais et propose autre chose. Le papier sera livré cet après-midi, les cartouches lundi 23 novembre, et cette deuxième livraison sera gratuite.",
           reflexe: "Un geste commercial se décide avec la personne responsable." },
-        { texte: "« Je peux annuler toute la commande, si vous préférez. »", points: 1,
+        { texte: "« Si vous préférez, je peux annuler toute la commande et vous rembourser. »", points: 1,
           suite: "Mme Berset n'aurait toujours pas de papier et l'entreprise perdrait une vente. Mme Rochat entend la discussion et propose de livrer le papier cet après-midi, les cartouches lundi 23 novembre, et cette deuxième livraison gratuitement.",
           reflexe: "Cherchez d'abord une solution qui répond au besoin du client." },
         { texte: "« Je demande à ma responsable si notre chauffeur peut livrer le papier cet après-midi. Les cartouches suivraient dès leur arrivée. »", points: 2,

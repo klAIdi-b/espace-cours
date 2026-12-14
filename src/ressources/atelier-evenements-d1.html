@@ -379,7 +379,7 @@ var THEORIE = [
       texte: ["Après le constat, on propose une mesure. Une bonne mesure est concrète. On peut la faire dès demain et vérifier si elle marche.",
               "« Je vais mieux m’organiser » n’est pas une mesure, c’est un souhait."],
       exemple: { titre: "Exemple", texte: "Constat, l’invitation a pris 30 minutes de trop. Mesure, avant de rédiger, je reprends la fiche évènement et je note les sept réponses à mettre dans l’invitation." },
-      check: { q: "Quelle mesure est concrète ?", options: ["Je coupe les notifications pendant 45 minutes quand je rédige", "Je vais faire plus attention", "Je vais être plus efficace", "Je vais mieux gérer mon temps"], answer: 0, expl: "Elle dit quoi faire, quand et combien de temps. Les autres sont des souhaits." } }
+      check: { q: "Quelle mesure est concrète ?", options: ["Je coupe les notifications pendant 45 minutes quand je rédige", "Je vais faire plus attention aux tâches qui comptent", "Je vais être plus efficace pendant mes heures de bureau", "Je vais mieux gérer mon temps à partir de la semaine prochaine"], answer: 0, expl: "Elle dit quoi faire, quand et combien de temps. Les autres sont des souhaits." } }
   ],
   synthese: ["L’agenda, le journal de temps, la liste cochée et le bilan de la semaine aident à gérer son temps.", "Le journal compare le temps prévu et le temps réel.", "Les voleurs de temps sont les interruptions, les notifications, les recherches mal préparées, les réunions sans ordre du jour et les tâches remises.", "Une bonne mesure est concrète et peut être vérifiée."]
 },
@@ -404,13 +404,13 @@ var THEORIE = [
               "En principe, l’information est écrite. Elle peut être donnée oralement si une mention écrite indique qu’on peut la demander au personnel."],
       exemple: { titre: "Exemple", texte: "Pour un apéritif, l’apprentie demande au traiteur la liste des allergènes de chaque plat. Elle pose une petite carte sur le buffet, « Informations sur les allergènes auprès de notre personnel »." },
       source: "Office fédéral de la sécurité alimentaire et des affaires vétérinaires (OSAV), « Informations sur les aliments vendus en vrac », blv.admin.ch, consulté le 6 novembre 2026.",
-      check: { q: "Un invité demande si un plat contient des noix. Que faut-il avoir prévu ?", options: ["L’information sur les allergènes, par écrit ou auprès du personnel", "Rien, ce n’est pas obligatoire", "Seulement le prix du plat", "Un autre traiteur"], answer: 0, expl: "L’information sur les allergènes doit être disponible. On la demande au traiteur à l’avance." } },
+      check: { q: "Un invité demande si un plat contient des noix. Que faut-il avoir prévu ?", options: ["L’information sur les allergènes, par écrit ou auprès du personnel", "Rien de particulier, cette information n’est pas obligatoire", "Le prix de chaque plat, affiché sur le buffet", "Le numéro de téléphone d’un autre traiteur"], answer: 0, expl: "L’information sur les allergènes doit être disponible. On la demande au traiteur à l’avance." } },
     { titre: "Voyager en groupe en train", src: "E",
       texte: ["Pour une sortie en transports publics, les CFF proposent un billet de groupe dès 10 personnes, avec une réduction.",
               "Le billet de groupe s’achète à l’avance, au moins deux jours ouvrés avant le départ. Il faut donc le mettre dans le rétroplanning."],
       exemple: { titre: "Exemple", texte: "Une sortie a lieu le samedi 18 septembre. Le groupe note la tâche « Acheter le billet de groupe, Yanis, vendredi 10 septembre », un peu plus d’une semaine avant, pour garder de la marge." },
       source: "CFF, « Billets de groupe », sbb.ch, consulté le 6 novembre 2026. Les conditions peuvent changer, il faut les vérifier au moment de réserver.",
-      check: { q: "Pourquoi l’achat du billet de groupe doit-il figurer dans le rétroplanning ?", options: ["Parce qu’il doit être acheté quelques jours avant le départ", "Parce qu’il s’achète dans le train", "Parce qu’il est gratuit", "Parce qu’il remplace l’invitation"], answer: 0, expl: "Le billet de groupe ne s’achète pas au dernier moment. Il faut fixer sa date limite." } },
+      check: { q: "Pourquoi l’achat du billet de groupe doit-il figurer dans le rétroplanning ?", options: ["Parce qu’il doit être acheté quelques jours avant le départ", "Parce qu’il s’achète directement dans le train, au contrôle", "Parce qu’il est offert par les CFF aux classes en sortie", "Parce qu’il remplace l’invitation envoyée aux participants"], answer: 0, expl: "Le billet de groupe ne s’achète pas au dernier moment. Il faut fixer sa date limite." } },
     { titre: "Le procès-verbal d’une séance", src: "D",
       texte: ["Le procès-verbal, ou PV, garde une trace écrite d’une séance. Il évite les disputes du type « on n’avait jamais dit ça ».",
               "Dans le projet, le secrétaire du groupe le rédige à chaque séance."],
@@ -504,7 +504,7 @@ var SERIES = [
     { type: "qcm", src: "D", q: "Quelle question est ouverte ?", options: ["Que faudrait-il changer la prochaine fois ?", "Avez-vous trouvé facilement le lieu ?", "Notez l’accueil de 1 à 5", "Êtes-vous venu en tram ?"], answer: 0, expl: "La personne répond avec ses propres mots. Les autres se répondent par oui, non ou une note." },
     { type: "situation", src: "E", q: "Une sortie en train", scenario: "Une entreprise organise une sortie en train pour 12 collaborateurs. L’apprentie veut un billet de groupe CFF.", parts: [
       { q: "Où vérifie-t-elle les conditions du billet de groupe ?", options: ["Sur le site des CFF, au moment de réserver", "Dans une offre de l’an dernier", "Dans le journal de temps", "Dans le procès-verbal"], answer: 0 },
-      { q: "Quand faut-il l’acheter ?", options: ["À l’avance, au moins deux jours ouvrés avant le départ", "Dans le train", "Le jour même à la gare", "Après la sortie"], answer: 0 }],
+      { q: "Quand faut-il l’acheter ?", options: ["À l’avance, au moins deux jours ouvrés avant le départ", "Dans le train, auprès du contrôleur", "Le jour même, au guichet de la gare", "Après la sortie, avec la liste des présents"], answer: 0 }],
       expl: "Les conditions peuvent changer, on les vérifie sur le site des CFF. En novembre 2026, le billet de groupe existe dès 10 personnes et s’achète au moins deux jours ouvrés avant le départ." }
   ]
 }

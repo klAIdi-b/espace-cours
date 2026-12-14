@@ -410,16 +410,16 @@ const S = {
       parole: "Dis, tu peux me dire combien gagne Ana Ferreira ? Je vais demander une augmentation et je veux savoir où j'en suis.",
       question: "Que répondez-vous ?",
       choix: [
-        { texte: "« Je te le dis, mais tu ne le répètes à personne. »", points: 0,
+        { texte: "« Je te le dis, mais tu ne le répètes à personne, d'accord ? C'est entre nous. »", points: 0,
           suite: "Le salaire circule dans le service commercial dès le lendemain. Mme Ferreira l'apprend.",
           reflexe: "Une information confidentielle ne se partage pas, même « juste entre nous »." },
-        { texte: "« Les salaires sont confidentiels, je ne peux pas te le dire. Pour ton augmentation, parles-en à ta cheffe ou prends rendez-vous avec Mme Gerber. »", points: 2,
+        { texte: "« Les salaires sont confidentiels, je ne peux pas te le dire. Pour ton augmentation, parles-en à ta cheffe ou à Mme Gerber. »", points: 2,
           suite: "M. Bühler soupire, mais il comprend. « D'accord. Autre chose alors… »",
           reflexe: "Refuser clairement, donner la raison et indiquer la bonne voie." },
-        { texte: "« Je n'ai pas accès aux salaires. »", points: 1,
+        { texte: "« Désolé, je n'ai pas accès aux salaires, je ne peux pas t'aider. »", points: 1,
           suite: "C'est faux. M. Bühler a vu votre écran la semaine passée et sait que vous y avez accès.",
           reflexe: "Mieux vaut un refus honnête qu'une excuse inventée." },
-        { texte: "« Elle gagne à peu près comme toi. »", points: 0,
+        { texte: "« Je ne te donne pas le chiffre, mais elle gagne à peu près comme toi. »", points: 0,
           suite: "Même approximative, c'est une information sur le salaire d'une collègue.",
           reflexe: "Une indication approximative reste une divulgation." }
       ]
@@ -433,13 +433,13 @@ const S = {
         { texte: "« C'est pour une carte, alors d'accord. » Vous lui donnez l'adresse.", points: 0,
           suite: "L'intention est gentille, mais Mme Ferreira n'a pas donné son accord pour qu'on communique son adresse.",
           reflexe: "Une bonne intention ne change pas la règle. L'adresse privée est confidentielle." },
-        { texte: "« Je ne peux pas. »", points: 1,
+        { texte: "« Non, je ne peux pas te donner cette information. »", points: 1,
           suite: "M. Bühler repart déçu, sans solution pour sa carte.",
           reflexe: "Un refus sans solution laisse le collègue frustré. Proposez une alternative." },
-        { texte: "« Cherche dans l'annuaire en ligne. »", points: 0,
+        { texte: "« Je ne peux pas, mais tu la trouveras sûrement dans l'annuaire en ligne. »", points: 0,
           suite: "Vous l'encouragez à contourner la règle.",
           reflexe: "Ne suggérez pas de contourner la confidentialité." },
-        { texte: "« Je ne peux pas te donner son adresse. Mais les RH peuvent lui faire suivre ta carte, ou on organise une carte collective de l'équipe. »", points: 2,
+        { texte: "« Je ne peux pas te donner son adresse. Mais les RH peuvent lui faire suivre ta carte, ou on fait une carte collective. »", points: 2,
           suite: "M. Bühler est ravi. « Une carte collective, bonne idée ! Je fais passer une enveloppe. »",
           reflexe: "Refuser l'information, mais proposer une autre façon d'atteindre le but." }
       ]

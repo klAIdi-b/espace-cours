@@ -380,10 +380,10 @@ const S = {
       situation: "Le téléphone du secrétariat sonne. Vous êtes seul·e au bureau.",
       question: "Que faites-vous ?",
       choix: [
-        { texte: "Vous laissez sonner. Quelqu'un d'autre va répondre.", points: 0,
+        { texte: "Vous laissez sonner, un collègue plus expérimenté va sûrement répondre.", points: 0,
           suite: "Personne ne répond. Après huit sonneries, la cliente rappelle, plus énervée.",
           reflexe: "Au bureau, on décroche vite, en trois sonneries au plus." },
-        { texte: "Vous décrochez et vous dites « Allô ? »", points: 1,
+        { texte: "Vous décrochez et vous dites « Allô, oui, bonjour ? »", points: 1,
           suite: "La cliente hésite. « C'est bien Bâti-Services ? »",
           reflexe: "« Allô » ne suffit pas au travail. Dites le nom de l'entreprise." },
         { texte: "Vous décrochez et vous dites « Bâti-Services Genève, bonjour, [votre prénom] à l'appareil. »", points: 2,
@@ -397,13 +397,13 @@ const S = {
       parole: "Bonjour, je voudrais parler à M. Da Silva, s'il vous plaît.",
       question: "Que répondez-vous ?",
       choix: [
-        { texte: "« Il est parti boire un café. »", points: 0,
+        { texte: "« Il est parti boire un café, il sera peut-être là dans un moment. »", points: 0,
           suite: "C'est faux, et ce n'est pas professionnel. La cliente pense que M. Da Silva ne travaille pas.",
           reflexe: "Donnez une information juste et professionnelle, sans détails inutiles." },
         { texte: "« M. Da Silva est sur un chantier jusqu'à 17 h. Je peux prendre un message ? »", points: 2,
           suite: "« Oui, merci, c'est important. »",
           reflexe: "Dire où est la personne et quand elle revient, puis proposer de prendre un message." },
-        { texte: "« Il n'est pas là. Rappelez plus tard. »", points: 1,
+        { texte: "« Il n'est pas là pour le moment. Rappelez plus tard, s'il vous plaît. »", points: 1,
           suite: "La cliente ne sait pas quand rappeler. Elle doit insister pour laisser un message.",
           reflexe: "Proposez toujours de prendre un message." }
       ]
@@ -417,10 +417,10 @@ const S = {
         { texte: "Vous écrivez tout de suite sur une fiche de message, et vous lui demandez de répéter le numéro.", points: 2,
           suite: "Votre fiche contient le nom, le devis, la demande, l'heure limite et le numéro.",
           reflexe: "Écrire pendant l'appel. Faire répéter ce qui est difficile, comme un nom ou un numéro." },
-        { texte: "Vous écoutez bien. Vous écrirez après l'appel.", points: 0,
+        { texte: "Vous écoutez attentivement, et vous écrirez tout le message après l'appel.", points: 0,
           suite: "Après l'appel, vous ne vous souvenez plus du numéro du devis ni de l'heure.",
           reflexe: "La mémoire ne suffit pas. On note pendant l'appel." },
-        { texte: "Vous notez seulement son nom et son numéro.", points: 1,
+        { texte: "Vous notez seulement son nom et son numéro, et vous retenez le reste.", points: 1,
           suite: "M. Da Silva saura qui rappeler, mais pas pourquoi ni avant quelle heure.",
           reflexe: "Un message complet dit qui, pourquoi, et quand rappeler." }
       ]
@@ -430,10 +430,10 @@ const S = {
       situation: "Mme Wenger a fini de parler.",
       question: "Que faites-vous ?",
       choix: [
-        { texte: "« Merci, au revoir. » Vous raccrochez.", points: 0,
+        { texte: "« Très bien, merci pour votre appel, au revoir. » Vous raccrochez.", points: 0,
           suite: "Vous vous rendez compte ensuite que vous avez noté 022 000 54 67. Il y a peut-être une erreur.",
           reflexe: "On vérifie toujours le message avant de raccrocher." },
-        { texte: "« C'est tout ? »", points: 1,
+        { texte: "« D'accord. C'est tout ce que vous vouliez lui dire ? »", points: 1,
           suite: "La cliente répond « Oui ». Mais vous n'avez pas vérifié ce que vous avez noté.",
           reflexe: "Relisez le message à la personne pour être sûr·e que tout est juste." },
         { texte: "Vous relisez le message et le numéro à voix haute. Vous dites « Je transmets tout de suite. »", points: 2,

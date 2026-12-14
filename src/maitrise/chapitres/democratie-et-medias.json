@@ -195,13 +195,14 @@
    "k": "t",
    "q": "Tom dit « La Suisse est un État fédéral depuis 1291. » Où est son erreur ?",
    "a": [
-    "1291 est la date de l'ancienne Confédération. L'État fédéral date de 1848.",
-    "Il n'y a pas d'erreur.",
-    "La Suisse est un État fédéral depuis 1999.",
-    "La Suisse n'est pas un État fédéral."
+    "1291 est la date de l'ancienne Confédération, l'État fédéral date de 1848.",
+    "Il n'y a pas d'erreur, la Suisse est un État fédéral depuis 1291.",
+    "La Suisse est un État fédéral depuis 1999, l'année de sa Constitution.",
+    "La Suisse n'est pas un État fédéral, c'est un État centralisé."
    ],
    "e": "Il faut distinguer l'ancienne Confédération (1291) et l'État fédéral avec sa Constitution (1848).",
    "w": {
+    "1": "En 1291, il s'agit de l'ancienne Confédération.",
     "2": "En 1999, la Constitution a été révisée, mais l'État fédéral existait déjà.",
     "3": "La Suisse est bien un État fédéral, appelé aussi Confédération."
    }
@@ -335,13 +336,14 @@
    "k": "t",
    "q": "Pourquoi dit-on que la Constitution est une « superloi » ?",
    "a": [
-    "Elle contient les règles les plus importantes et aucun autre texte ne peut la contredire.",
-    "Elle est plus longue que les autres lois.",
-    "Elle est écrite par le Conseil fédéral seul.",
-    "Elle change chaque année."
+    "Elle contient les règles les plus importantes, aucun texte ne peut la contredire.",
+    "Elle est plus longue que toutes les autres lois réunies.",
+    "Elle est écrite et modifiée par le Conseil fédéral seul.",
+    "Elle change chaque année pour suivre les nouvelles lois."
    ],
    "e": "La Constitution définit l'organisation de l'État. Elle est supérieure à toutes les autres règles et beaucoup plus difficile à changer.",
    "w": {
+    "1": "Sa longueur ne compte pas.",
     "2": "La Constitution ne dépend pas du Conseil fédéral seul. Le peuple doit l'accepter.",
     "3": "Au contraire, elle est bien plus difficile à changer que les autres lois."
    }
@@ -431,13 +433,15 @@
    "q": "Le devoir civique consiste à…",
    "a": [
     "participer à la vie politique en votant et en élisant.",
-    "payer ses impôts.",
-    "faire son service militaire.",
-    "aller à l'école."
+    "payer ses impôts quand on a un revenu.",
+    "faire son service militaire ou civil.",
+    "aller à l'école jusqu'à la fin de la scolarité."
    ],
    "e": "Le devoir civique invite les citoyens à voter et à élire leurs représentants.",
    "w": {
-    "1": "C'est le devoir fiscal."
+    "1": "C'est le devoir fiscal.",
+    "2": "C'est le devoir militaire.",
+    "3": "C'est le devoir scolaire."
    }
   },
   {
@@ -447,12 +451,17 @@
    "q": "Un homme suisse ne veut pas porter d'arme. Que prévoit la loi ?",
    "a": [
     "Il peut faire un service civil à la place du service militaire.",
-    "Il n'a rien à faire.",
-    "Il doit quitter la Suisse.",
-    "Il paie une amende et c'est tout."
+    "Il est dispensé de tout service, sans autre obligation.",
+    "Il doit faire son service militaire, sans autre possibilité.",
+    "Il peut servir dans la police cantonale à la place."
    ],
    "e": "Le devoir militaire concerne les hommes suisses. Le service civil est une solution de remplacement.",
-   "h": "Pensez à une autre forme de service."
+   "h": "Pensez à une autre forme de service.",
+   "w": {
+    "1": "Le devoir militaire reste, mais il peut être accompli sous la forme d'un service civil.",
+    "2": "Le service civil existe justement pour ce cas.",
+    "3": "La solution prévue est le service civil."
+   }
   },
   {
    "id": "fo7",
@@ -1189,13 +1198,15 @@
    "q": "Pourquoi des médias libres sont-ils importants en démocratie ?",
    "a": [
     "Les citoyens peuvent s'informer et contrôler les autorités avant de voter.",
-    "Ils remplacent les élections.",
-    "Ils fixent les lois.",
-    "Ils évitent tout débat."
+    "Ils remplacent les élections en donnant l'avis du peuple.",
+    "Ils proposent et adoptent les lois à la place du Parlement.",
+    "Ils évitent les débats en donnant une seule version des faits."
    ],
    "e": "Pour voter et élire en connaissance de cause, il faut une information libre. Les médias jouent aussi un rôle de contrôle du pouvoir.",
    "w": {
-    "1": "Les médias informent, mais ce sont les citoyens qui votent et élisent."
+    "1": "Les médias informent, mais ce sont les citoyens qui votent et élisent.",
+    "2": "Les lois sont adoptées par le pouvoir législatif.",
+    "3": "C'est le contraire, ils permettent le débat."
    }
   }
  ],
@@ -1242,11 +1253,16 @@
     "q": "Ana pourra-t-elle voter si la loi est soumise au peuple ?",
     "a": [
      "Non, elle fait partie de la population, mais pas du peuple suisse.",
-     "Oui, puisqu'elle vit à Genève.",
-     "Oui, puisqu'elle travaille en Suisse.",
-     "Oui, si Mehdi l'y autorise."
+     "Oui, puisqu'elle habite à Genève depuis plusieurs années.",
+     "Oui, puisqu'elle travaille et paie ses impôts en Suisse.",
+     "Oui, si un citoyen suisse vote à sa place avec procuration."
     ],
-    "e": "Ana habite en Suisse, elle fait partie de la population. Sans nationalité suisse, elle ne vote pas au niveau fédéral."
+    "e": "Ana habite en Suisse, elle fait partie de la population. Sans nationalité suisse, elle ne vote pas au niveau fédéral.",
+    "w": {
+     "1": "Habiter en Suisse ne donne pas le droit de vote fédéral.",
+     "2": "Payer des impôts ne donne pas le droit de vote fédéral.",
+     "3": "On ne peut pas transmettre son droit de vote à une autre personne."
+    }
    },
    {
     "id": "ca4",

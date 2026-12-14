@@ -221,13 +221,13 @@ const S = {
       situation: "L'appel est terminé. La copie de la facture est encore devant vous.",
       question: "Que faites-vous de cette copie ?",
       choix: [
-        { texte: "Vous la saisissez dans le logiciel, pour ne pas l'oublier.", points: 0,
+        { texte: "Vous la saisissez dans le logiciel comptable, pour ne pas l'oublier.", points: 0,
           suite: "La facture apparaît maintenant deux fois dans la liste « à payer ». Au prochain paiement groupé, elle risque d'être payée.",
           reflexe: "On ne saisit jamais un doublon comme une nouvelle facture." },
         { texte: "Vous écrivez dessus « Doublon, déjà payée le 12.11.2026, ne pas payer » et vous la classez avec l'original.", points: 2,
           suite: "Tout est clair pour la personne qui consultera le dossier plus tard.",
           reflexe: "Annoter et classer avec l'original laisse une trace que tout le monde comprend." },
-        { texte: "Vous la gardez sur votre bureau en attendant la réponse.", points: 1,
+        { texte: "Vous la gardez sur votre bureau en attendant la réponse du fournisseur.", points: 1,
           suite: "Votre collègue, qui vous remplace vendredi, trouve la facture sur le bureau et se demande s'il faut la payer.",
           reflexe: "Un document en attente doit dire clairement ce qu'il est, sinon un collègue peut se tromper." }
       ]

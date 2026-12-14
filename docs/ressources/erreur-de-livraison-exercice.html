@@ -387,13 +387,13 @@ const S = {
         { texte: "« Je suis désolé·e pour cette erreur. Je note, commande 5512, 40 serviettes grises au lieu de blanches. Je vérifie et je vous rappelle avant 10 h. »", points: 2,
           suite: "Mme Ortiz se calme un peu. « D'accord, mais vite. »",
           reflexe: "S'excuser, reformuler les faits, annoncer un délai de rappel court que l'on peut tenir." },
-        { texte: "« Ce n'est pas possible, notre entrepôt contrôle toutes les livraisons. »", points: 0,
+        { texte: "« Cela m'étonne, Madame. Notre entrepôt contrôle toutes les livraisons avant leur départ. »", points: 0,
           suite: "Mme Ortiz s'énerve. « Vous me traitez de menteuse ? »",
           reflexe: "Ne contestez pas avant d'avoir vérifié. Le client voit les serviettes devant lui." },
-        { texte: "« Je vous livre 40 blanches demain sans faute. »", points: 0,
+        { texte: "« Je suis désolé·e. Je vous livre 40 serviettes blanches demain matin, sans faute. »", points: 0,
           suite: "Vous découvrez ensuite qu'il n'y a plus aucune serviette blanche en stock.",
           reflexe: "Ne promettez rien avant d'avoir vérifié le stock." },
-        { texte: "« Envoyez-nous des photos, nous traiterons la demande ensuite. »", points: 1,
+        { texte: "« Envoyez-nous des photos des serviettes par e-mail, nous traiterons la demande ensuite. »", points: 1,
           suite: "Les photos peuvent servir, mais Mme Ortiz a l'impression de devoir prouver sa bonne foi.",
           reflexe: "Les preuves viennent après l'écoute et les excuses, pas à la place." }
       ]
@@ -404,16 +404,16 @@ const S = {
       ecran: "controle",
       question: "Que pouvez-vous proposer à Mme Ortiz ?",
       choix: [
-        { texte: "Lui livrer 40 serviettes blanches demain.", points: 0,
+        { texte: "Lui promettre 40 serviettes blanches dès demain, sans vérifier le stock.", points: 0,
           suite: "Le stock de serviettes blanches est à zéro jusqu'à mercredi.",
           reflexe: "Lisez la colonne du stock avant de proposer une solution." },
-        { texte: "Lui proposer de garder les grises avec 10 % de rabais.", points: 1,
+        { texte: "Lui proposer de garder les 40 serviettes grises avec 10 % de rabais.", points: 1,
           suite: "L'idée peut convenir, mais vous n'avez pas le droit d'accorder un rabais seul·e, et l'hôtel veut du blanc.",
           reflexe: "Une solution doit répondre au besoin du client et rester dans vos compétences." },
         { texte: "Reprendre les 40 grises, puis au choix de la cliente, livrer 40 blanches mercredi 16.12 ou annuler ces 40 serviettes.", points: 2,
           suite: "Vous rappelez Mme Ortiz à 9 h 45. Elle choisit d'annuler les 40, l'hôtel en empruntera à son autre établissement pour samedi.",
           reflexe: "Proposer des solutions réalistes, d'après le stock, et laisser le client choisir." },
-        { texte: "Lui dire d'attendre mercredi, il n'y a pas d'autre solution.", points: 1,
+        { texte: "Lui dire d'attendre la livraison de mercredi, car il n'y a pas d'autre solution.", points: 1,
           suite: "C'est possible, mais Mme Ortiz a l'impression qu'on lui impose une solution.",
           reflexe: "Quand plusieurs options existent, présentez-les toutes." }
       ]
@@ -461,7 +461,7 @@ const S = {
       situation: "Le problème du client est réglé. Vous savez maintenant que l'entrepôt a pris l'article SB-70G au lieu de SB-70, rangé juste à côté.",
       question: "Que faites-vous ?",
       choix: [
-        { texte: "Vous en parlez à la pause, pour que tout le monde soit au courant.", points: 1,
+        { texte: "Vous racontez l'erreur à vos collègues à la pause, pour que tout le monde soit au courant.", points: 1,
           suite: "L'information circule, mais rien n'est décidé ni écrit.",
           reflexe: "Une amélioration se propose par écrit à la personne qui peut décider." },
         { texte: "Vous écrivez une courte note interne à M. Favre et au chef d'entrepôt, les faits, la cause probable et une proposition, séparer les deux articles et scanner le code à la préparation.", points: 2,
@@ -470,7 +470,7 @@ const S = {
         { texte: "Vous envoyez un e-mail à toute l'entreprise en nommant le magasinier fautif.", points: 0,
           suite: "Le magasinier est humilié. Le chef d'entrepôt défend son équipe et le dialogue se bloque.",
           reflexe: "On analyse une erreur pour l'éviter, pas pour désigner un coupable." },
-        { texte: "Rien. Les erreurs arrivent.", points: 0,
+        { texte: "Rien de plus. Les erreurs arrivent, et la cliente a reçu une solution.", points: 0,
           suite: "Deux semaines plus tard, un autre hôtel reçoit des serviettes grises.",
           reflexe: "Une erreur non analysée se répète." }
       ]

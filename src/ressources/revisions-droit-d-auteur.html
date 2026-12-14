@@ -629,7 +629,7 @@ const THEMES = [
       {
         id: "r4", src: "d", type: "qcm",
         q: "Une banque d’images vous vend une photo sous une « autre licence ». Que devez-vous vérifier avant de l’utiliser ?",
-        options: ["La portée exacte de la licence, le support, la durée et l’usage commercial", "Que le photographe est encore en vie", "Que la photo porte le symbole ©", "Rien, une photo achetée peut servir à tout"],
+        options: ["La portée de la licence, le support, la durée et l’usage commercial", "Que le photographe est encore en vie et joignable", "Que la photo porte bien le symbole © du photographe", "Rien, une photo achetée peut servir à tous les usages"],
         answer: 0,
         expl: "Une autre licence est un contrat. Ce qui n’y est pas prévu n’est pas permis.",
       },
@@ -1001,7 +1001,7 @@ const THEMES = [
         parts: [
           { q: "L’usage commercial est-il permis ?", options: ["Oui, il n’y a pas de sigle NC", "Non, la pharmacie vend des produits", "Seulement sans modification"], answer: 0 },
           { q: "Léo peut-il changer les couleurs ?", options: ["Oui, mais la version modifiée garde la licence CC BY-SA", "Non, toute modification est interdite", "Oui, et la photo modifiée appartient alors à la pharmacie"], answer: 0 },
-          { q: "Quelle mention écrit-il ?", options: ["Herbier, par S. Monnier, Openverse, licence CC BY-SA 4.0, couleurs modifiées", "Photo Openverse", "Herbier, licence libre"], answer: 0 },
+          { q: "Quelle mention écrit-il ?", options: ["Herbier, par S. Monnier, Openverse, licence CC BY-SA 4.0, couleurs modifiées", "Herbier, Openverse, photo libre de droits, couleurs modifiées", "Herbier, par S. Monnier, licence libre, trouvée sur internet"], answer: 0 },
         ],
         expl: "Pas de NC, l’usage commercial est permis. SA autorise la modification si la licence est conservée. La mention complète signale aussi la modification.",
       },
@@ -1091,7 +1091,7 @@ const THEMES = [
       {
         id: "x8", src: "d", type: "qcm",
         q: "Une image est accompagnée de la seule mention « Tous droits réservés ». De quel régime s’agit-il ?",
-        options: ["Du droit d’auteur, l’autorisation de l’auteur est nécessaire", "Du domaine public", "De la licence CC0", "Du copyleft"],
+        options: ["Du droit d’auteur, l’autorisation de l’auteur est nécessaire", "Du domaine public, l’image peut être utilisée librement", "De la licence CC0, sans aucune condition d’utilisation", "Du copyleft, l’image se partage sous la même licence"],
         answer: 0,
         expl: "Avec ou sans cette mention, c’est le régime par défaut. Il faut l’autorisation explicite de l’auteur.",
       },
@@ -1167,7 +1167,7 @@ const THEMES = [
       {
         id: "e4", src: "e", type: "qcm",
         q: "Qu’a décidé le tribunal régional de Munich I le 11 novembre 2025 dans l’affaire GEMA contre OpenAI ?",
-        options: ["Mémoriser des paroles de chansons dans un modèle d’IA est une reproduction qui exige l’accord des ayants droit", "Les IA peuvent utiliser librement toutes les chansons publiées", "Les chansons créées par une IA sont protégées 70 ans", "OpenAI devient auteur des paroles mémorisées"],
+        options: ["Mémoriser des paroles de chansons dans un modèle d’IA est une reproduction qui exige l’accord des ayants droit", "Les IA peuvent utiliser librement toutes les chansons publiées en ligne pour s’entraîner", "Les paroles créées par une IA sont protégées pendant 70 ans comme celles d’un auteur", "OpenAI devient l’auteur des paroles mémorisées par son modèle d’IA"],
         answer: 0,
         expl: "Le tribunal a donné raison à la GEMA. Le jugement n’est pas définitif, d’autres instances pourront se prononcer.",
       },

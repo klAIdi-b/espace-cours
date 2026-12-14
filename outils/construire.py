@@ -20,6 +20,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import couche_ressources  # Carnet vif, étape 6 (08.12.2026)
 import application  # application installable, étape 10 (09.12.2026)
 import maitrise  # mode maîtrise (13.12.2026)
+import qualite_questions  # contrôle de qualité des questions (14.12.2026)
 
 RACINE = Path(__file__).resolve().parent.parent
 SRC, DOCS, ARTEFACT = RACINE / "src", RACINE / "docs", RACINE / "artefact"
@@ -347,6 +348,7 @@ def main():
     if gabarit.count("__SITE_DATA__") != 1: erreur("la marque __SITE_DATA__ doit apparaître une fois dans src/portail.html")
     data = json.loads((SRC / "donnees" / "site.json").read_text(encoding="utf8"))
     maitrise.executer()  # Mode maîtrise (13.12.2026) : pages maitrise-*.html générées avant tout le reste
+    qualite_questions.resume()  # Qualité des questions (14.12.2026) : signale sans bloquer
     noms = verifier(data)
     n = version_github(gabarit, data, noms)
     version_artefact(gabarit_artefact(), data)
