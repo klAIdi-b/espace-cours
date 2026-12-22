@@ -130,8 +130,8 @@ S.push(function(s){
   s.appendChild(h("div",{class:"kicker"},"Pour commencer"));
   s.appendChild(h("h1",null,"Combien avez-vous payé ce matin ?"));
   var g=h("div",{class:"grid2"});
-  var a=h("div",{class:"card"}); a.appendChild(h("h3",null,"Respirer depuis votre réveil")); var ra=rv(h("div",null,'<div class="big">0 franc</div><p class="muted">Personne ne vous a demandé de payer l’air.</p>')); a.appendChild(ra);
-  var b=h("div",{class:"card"}); b.appendChild(h("h3",null,"Venir à l’école en bus ou en tram")); var rb=rv(h("div",null,'<div class="big">un prix</div><p class="muted">Un abonnement des TPG s’achète, le service est produit par une entreprise.</p>')); b.appendChild(rb);
+  var a=h("div",{class:"card"}); a.appendChild(h("h3",{"aria-level":"2"},"Respirer depuis votre réveil")); var ra=rv(h("div",null,'<div class="big">0 franc</div><p class="muted">Personne ne vous a demandé de payer l’air.</p>')); a.appendChild(ra);
+  var b=h("div",{class:"card"}); b.appendChild(h("h3",{"aria-level":"2"},"Venir à l’école en bus ou en tram")); var rb=rv(h("div",null,'<div class="big">un prix</div><p class="muted">Un abonnement des TPG s’achète, le service est produit par une entreprise.</p>')); b.appendChild(rb);
   g.appendChild(a); g.appendChild(b); s.appendChild(g);
   s.appendChild(rv(h("p",{class:"lead"},"Les deux répondent à un besoin. Pourquoi l’un est-il gratuit et l’autre payant ?")));
 });

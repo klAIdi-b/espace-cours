@@ -314,7 +314,7 @@ function accueil() {
   MODULES.forEach((m, i) => {
     const b = meilleurs[m.id];
     h += '<button class="module" data-module="' + m.id + '"><span class="pastille">' + (i + 1) + '</span><span>'
-      + '<h3>' + esc(m.titre) + '</h3><p>' + esc(m.desc) + '</p><div class="meta">' + esc(m.meta) + '</div>'
+      + '<h3 aria-level="2">' + esc(m.titre) + '</h3><p>' + esc(m.desc) + '</p><div class="meta">' + esc(m.meta) + '</div>'
       + (b ? '<span class="etat fait">Meilleur résultat ' + fmtPts(b.s) + ' sur ' + b.m + '</span>' : '<span class="etat">Pas encore fait</span>')
       + '</span></button>';
   });

@@ -179,7 +179,7 @@ button,.fc-lien{font:inherit;cursor:pointer;touch-action:manipulation;-webkit-ta
     DATA.paquets.forEach(function(p){
       var n = dues(p).length;
       l.appendChild(h("li", {"class":"fc-paquet"},
-        h("div", null, h("h3", {texte:p.titre}), h("p", {texte: nbCartes(p.cartes.length) + ", " + (n ? n + " à revoir aujourd'hui" : "rien à revoir aujourd'hui")})),
+        h("div", null, h("h3", {texte:p.titre, "aria-level":"2"}), h("p", {texte: nbCartes(p.cartes.length) + ", " + (n ? n + " à revoir aujourd'hui" : "rien à revoir aujourd'hui")})),
         h("a", {"class":"btn", href:"#" + p.id, "aria-label":"Ouvrir le paquet " + p.titre}, "Ouvrir →")));
     });
     vue.replaceChildren(h("p", {texte:"Choisissez un paquet. Chaque carte pose une question, vous cherchez la réponse de mémoire, puis vous la vérifiez."}), l, avertissementMemoire());

@@ -10,6 +10,7 @@ Répondre en français, vouvoiement sur le site, jamais de tiret cadratin, deux-
 src/portail.html            gabarit du site GitHub (code et style), libre d'évoluer, contenu remplacé par __SITE_DATA__
 src/portail_artefact.html   gabarit de l'artefact claude.ai, figé, ne pas modifier sans demande
 src/donnees/site.json       tout le contenu, SOURCE UNIQUE (filières, cours, chapitres, ressources)
+src/partage/apercu.png      image montrée quand un lien du site est partagé (1200 x 630)
 src/ressources/*.html       une page par ressource (entraînement, quiz, révision, mini-jeux...)
 src/maitrise/               mode maîtrise, un moteur (moteur.html) et un fichier de questions par chapitre (chapitres/*.json), format dans FORMAT.md
 outils/construire.py        construit docs/ et artefact/index.html

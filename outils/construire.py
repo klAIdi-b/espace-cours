@@ -13,7 +13,7 @@ Réglage « liens_dans_artefact » de outils/config.json
             nouvelles, qui n'existent que sur GitHub, pointent vers GitHub)
   "github"  toutes les ressources de l'artefact pointent vers leur page GitHub
 """
-import copy, json, re, shutil, sys
+import copy, html, json, re, shutil, sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -217,6 +217,57 @@ def ressources_par_cours(data):
     return m
 
 
+def balises_partage(titre, description, adresse):
+    """22.12.2026 : aperçu d'un lien partagé (Classroom, WhatsApp, Teams) et description pour les moteurs de recherche. Aucun appel externe."""
+    e = lambda x: html.escape(x, quote=True)
+    img = BASE + "partage/apercu.png"
+    return (f'<meta name="description" content="{e(description)}">\n<meta property="og:type" content="website">\n'
+            f'<meta property="og:site_name" content="Espace cours">\n<meta property="og:locale" content="fr_CH">\n'
+            f'<meta property="og:title" content="{e(titre)}">\n<meta property="og:description" content="{e(description)}">\n'
+            f'<meta property="og:url" content="{e(adresse)}">\n<meta property="og:image" content="{img}">\n'
+            f'<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
+            f'<meta property="og:image:alt" content="Espace cours">\n<meta name="twitter:card" content="summary_large_image">\n')
+
+
+def descriptions_ressources(data):
+    """Phrase d'aperçu de chaque page, d'après le premier cours visible qui la cite. Rien de caché n'est repris."""
+    m = {}
+    for f in donnees_publiques(data)["filieres"]:
+        for c in f["cours"]:
+            for ch in c["chapitres"]:
+                for r in ch["ressources"]:
+                    for cle in ("url", "exemple"):
+                        mm = LOCAL.match(r.get(cle) or "")
+                        if mm: m.setdefault(mm.group(1), f'{c.get("classe") or f["nom"]}, {c["titre"]}. Ressource interactive, à ouvrir sans compte, sur téléphone ou ordinateur.')
+    return m
+
+
+# 22.12.2026 : page d'erreur du site (GitHub Pages sert docs/404.html à toute adresse inconnue, d'où les adresses complètes)
+PAGE_404 = """<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Page introuvable · Espace cours</title><meta name="robots" content="noindex">
+<script>try{var t=JSON.parse(localStorage.getItem("espace-cours-theme-v1"));if(t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<style>
+@font-face{font-family:"Geist";src:url("__BASE__polices/geist-variable.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{--fond:#F5F2EC;--encre:#111014;--sur:#FFFFFF;--doux:#3F3A47;color-scheme:light}
+:root[data-theme="dark"]{--fond:#121016;--encre:#F3F0EA;--sur:#121016;--doux:#CBC6D4;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;align-content:center;background:var(--fond);color:var(--encre);font:18px/1.55 "Geist",system-ui,sans-serif}
+main{width:100%;max-width:640px;margin:0 auto;padding:32px 20px}
+.logo{font-weight:700;font-size:18px;display:flex;align-items:center;gap:6px;margin:0}
+.logo b{font-size:23px;letter-spacing:.03em;background:#6B4EFF;color:#FFFFFF;padding:1px 8px 3px;border-radius:5px;transform:rotate(-3deg)}
+h1{font-size:clamp(40px,11vw,68px);line-height:1.02;letter-spacing:-.035em;margin:36px 0 16px}p{margin:0 0 28px;color:var(--doux)}
+nav{display:flex;flex-wrap:wrap;gap:12px}
+a{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;border:1.5px solid var(--encre);color:var(--encre);font-weight:700;text-decoration:none}
+a:first-child{background:var(--encre);color:var(--sur)}a:focus-visible{outline:3px solid var(--encre);outline-offset:3px}
+</style></head><body><main>
+<p class="logo" style="color:inherit">espace <b>COURS</b></p>
+<h1>Cette page n'existe pas</h1>
+<p>L'adresse est peut-être incomplète. Retrouvez l'exercice depuis l'accueil ou dans la liste des cours.</p>
+<nav aria-label="Continuer"><a href="__BASE__">Aller à l'accueil</a><a href="__BASE__#tous-les-cours">Voir tous les cours</a></nav>
+</main></body></html>
+"""
+
+
 def verifier(data):
     noms = {p.stem for p in (SRC / "ressources").glob("*.html")}
     manquants, ids = [], set()
@@ -288,6 +339,8 @@ def version_github(gabarit, data, noms):
     page = page.replace("__AVANCEMENT_DATA__", json_dans_html(avancements(noms)))
     page = page.replace("__ESPACEES_DATA__", json_dans_html(liens_espacees(data)))
     page = page.replace("<html>", '<html lang="fr">', 1)
+    k = page.find("</head>")
+    page = page[:k] + balises_partage("Espace cours", "Cours, exercices et révisions pour les classes de commerce, préqualifiant, AFP, CFC et maturité professionnelle. Correction immédiate, sans compte.", BASE) + page[k:]
     appli = CONFIG.get("application", False) is True  # étape 10 (09.12.2026) : interrupteur de l'application installable
     if appli:
         k = page.find("</head>")
@@ -301,6 +354,9 @@ def version_github(gabarit, data, noms):
     (DOCS / "index.html").write_text(page, encoding="utf8")
     # Carnet vif (08.12.2026) : polices servies depuis le site, plus aucune requête vers Google
     if (SRC / "polices").is_dir(): shutil.copytree(SRC / "polices", DOCS / "polices")
+    shutil.copytree(SRC / "partage", DOCS / "partage")
+    (DOCS / "404.html").write_text(PAGE_404.replace("__BASE__", BASE), encoding="utf8")
+    descriptions = descriptions_ressources(data)
     cours = ressources_par_cours(data)
     matieres = matieres_par_page(data)
     for nom in sorted(noms):
@@ -308,6 +364,10 @@ def version_github(gabarit, data, noms):
         # Bouton thème dans la barre seulement si la page sait passer en sombre et n'a pas déjà son propre bouton
         bouton = BOUTON_THEME if ('data-theme="dark"' in t or "data-theme=dark" in t) and not re.search(r"rev_theme|revisions-espacees:theme", t) else ""
         t = couche_commune(t)
+        mt, mh = re.search(r"<title>([^<]*)</title>", t, re.I), re.search(r"<head[^>]*>", t, re.I)
+        partage = balises_partage(html.unescape(mt.group(1)).strip() if mt else "Espace cours", descriptions.get(nom, "Ressource interactive, à ouvrir sans compte, sur téléphone ou ordinateur."), f"{BASE}ressources/{nom}.html")
+        if re.search(r"<meta[^>]+name=[\"']description", t, re.I): partage = partage.split("\n", 1)[1]  # la page a déjà sa description
+        if mh: t = t[:mh.end()] + "\n" + partage + t[mh.end():]
         t, _, _ = couche_ressources.appliquer(t)
         barre = (BARRE_RETOUR.replace("__CIBLE__", "#" + cours[nom] if nom in cours else "").replace("__LOGO__", LOGO)
                  .replace("__MATIERE__", COULEURS_MATIERES[matieres.get(nom, "autre")])

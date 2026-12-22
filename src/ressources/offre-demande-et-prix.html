@@ -72,9 +72,11 @@ input[type=range]{width:100%;accent-color:var(--orange)}
 .btn.sec{background:transparent;color:var(--navy)}
 .btn:disabled{opacity:.4;cursor:default}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;flex-wrap:wrap}
-.dots{display:flex;gap:6px;flex-wrap:wrap}
-.dot{width:10px;height:10px;border-radius:50%;background:var(--line);border:0;padding:0;cursor:pointer}
-.dot.on{background:var(--orange)}
+.dots{display:flex;gap:0;flex-wrap:wrap}
+/* 22.12.2026 : zone à toucher de 28 px sur 44, point visible de 10 px */
+.dot{width:28px;height:44px;display:grid;place-items:center;background:none;border:0;padding:0;cursor:pointer}
+.dot::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--line);border:1.5px solid var(--muted,#6b7280)}
+.dot.on::before{background:var(--orange);border-color:var(--orange)}
 .hint{font-size:13px;color:var(--muted)}
 .synth{margin:0;padding-left:1.2em}
 .synth li{margin-bottom:.45em;max-width:64ch}
@@ -298,7 +300,7 @@ function renderCours(){
   var prev=h("button",{class:"btn sec",id:"prev"},"Précédent"); prev.disabled=cur===0;
   var next=h("button",{class:"btn",id:"next"},cur===STEPS.length-1?"Défi du marché":"Suivant");
   var dots=h("div",{class:"dots"});
-  STEPS.forEach(function(s,i){ var d=h("button",{class:"dot"+(i===cur?" on":""),"aria-label":"Aller à "+s.k}); d.addEventListener("click",function(){ cur=i; renderCours(); }); dots.appendChild(d); });
+  STEPS.forEach(function(s,i){ var d=h("button",{class:"dot"+(i===cur?" on":""),"aria-label":"Aller à "+s.k,"aria-current":i===cur?"step":"false"}); d.addEventListener("click",function(){ cur=i; renderCours(); }); dots.appendChild(d); });
   prev.addEventListener("click",function(){ if(cur>0){cur--;renderCours();} });
   next.addEventListener("click",function(){ if(cur<STEPS.length-1){cur++;renderCours();} else setTab("defi"); });
   nav.appendChild(prev); nav.appendChild(dots); nav.appendChild(next);

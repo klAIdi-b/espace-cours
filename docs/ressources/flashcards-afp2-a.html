@@ -1,6 +1,19 @@
 <!doctype html>
 <html lang="fr">
 <head>
+<meta name="description" content="2e AFP, Finances personnelles (A1). Ressource interactive, à ouvrir sans compte, sur téléphone ou ordinateur.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Espace cours">
+<meta property="og:locale" content="fr_CH">
+<meta property="og:title" content="Flashcards, Finances personnelles">
+<meta property="og:description" content="2e AFP, Finances personnelles (A1). Ressource interactive, à ouvrir sans compte, sur téléphone ou ordinateur.">
+<meta property="og:url" content="https://klaidi-b.github.io/espace-cours/ressources/flashcards-afp2-a.html">
+<meta property="og:image" content="https://klaidi-b.github.io/espace-cours/partage/apercu.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Espace cours">
+<meta name="twitter:card" content="summary_large_image">
+
 <script id="ec-theme">
 (function(){try{
   var L = localStorage, d = document.documentElement, K = "espace-cours-theme-v1", ANCIENNES = ["rev_theme", "revisions-espacees:theme"], t = null;
@@ -409,7 +422,7 @@ if (!window.claude) window.claude = { use: function(nom){
     DATA.paquets.forEach(function(p){
       var n = dues(p).length;
       l.appendChild(h("li", {"class":"fc-paquet"},
-        h("div", null, h("h3", {texte:p.titre}), h("p", {texte: nbCartes(p.cartes.length) + ", " + (n ? n + " à revoir aujourd'hui" : "rien à revoir aujourd'hui")})),
+        h("div", null, h("h3", {texte:p.titre, "aria-level":"2"}), h("p", {texte: nbCartes(p.cartes.length) + ", " + (n ? n + " à revoir aujourd'hui" : "rien à revoir aujourd'hui")})),
         h("a", {"class":"btn", href:"#" + p.id, "aria-label":"Ouvrir le paquet " + p.titre}, "Ouvrir →")));
     });
     vue.replaceChildren(h("p", {texte:"Choisissez un paquet. Chaque carte pose une question, vous cherchez la réponse de mémoire, puis vous la vérifiez."}), l, avertissementMemoire());

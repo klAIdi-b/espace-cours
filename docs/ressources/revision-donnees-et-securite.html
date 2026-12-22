@@ -1,4 +1,17 @@
 <!doctype html><html lang="fr"><head>
+<meta name="description" content="2e CFC, Protection des données et droit d&#x27;auteur (DCO E1-E2). Ressource interactive, à ouvrir sans compte, sur téléphone ou ordinateur.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Espace cours">
+<meta property="og:locale" content="fr_CH">
+<meta property="og:title" content="Révision données et sécurité">
+<meta property="og:description" content="2e CFC, Protection des données et droit d&#x27;auteur (DCO E1-E2). Ressource interactive, à ouvrir sans compte, sur téléphone ou ordinateur.">
+<meta property="og:url" content="https://klaidi-b.github.io/espace-cours/ressources/revision-donnees-et-securite.html">
+<meta property="og:image" content="https://klaidi-b.github.io/espace-cours/partage/apercu.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Espace cours">
+<meta name="twitter:card" content="summary_large_image">
+
 <script id="ec-theme">
 (function(){try{
   var L = localStorage, d = document.documentElement, K = "espace-cours-theme-v1", ANCIENNES = ["rev_theme", "revisions-espacees:theme"], t = null;
@@ -547,7 +560,7 @@ function accueil() {
   MODULES.forEach((m, i) => {
     const b = meilleurs[m.id];
     h += '<button class="module" data-module="' + m.id + '"><span class="pastille">' + (i + 1) + '</span><span>'
-      + '<h3>' + esc(m.titre) + '</h3><p>' + esc(m.desc) + '</p><div class="meta">' + esc(m.meta) + '</div>'
+      + '<h3 aria-level="2">' + esc(m.titre) + '</h3><p>' + esc(m.desc) + '</p><div class="meta">' + esc(m.meta) + '</div>'
       + (b ? '<span class="etat fait">Meilleur résultat ' + fmtPts(b.s) + ' sur ' + b.m + '</span>' : '<span class="etat">Pas encore fait</span>')
       + '</span></button>';
   });
