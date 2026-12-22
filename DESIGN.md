@@ -98,6 +98,7 @@ L'icône de l'onglet et les icônes de l'application (192, 512, 512 masquable, 1
 - **Téléphone (≤ 620 px)** : en haut le logo, le bouton de thème et le bouton de classe ; en bas la barre de navigation flottante, blanche, bordée d'un filet, avec Ma classe, Cours, Jouer, Chercher. L'onglet actif est noir.
 - **Accueil sans classe** : titre et choix de la classe en six grands boutons (1re AFP, 2e AFP, 1re CFC, 2e CFC, 3e CFC, Préqualifiant).
 - **Accueil avec classe**, dans cet ordre : titre « On reprend là où vous en étiez ? » avec l'étiquette de la classe ; carte violette « Révision du jour » (prochaine ressource non faite de la classe, dans l'ordre des cours et des chapitres, bouton noir « Commencer → » ; tout fait : la révision la plus récente) ; carte blanche bordée de noir « Votre série » (grand chiffre jaune, sept jours de la semaine) ; « Vos cours » (une carte par cours, couleur de la matière, étiquette noire, barre de progression). « Derniers ajouts » est retiré de l'accueil (décision de Le K, ne pas le remettre).
+- **Révision du jour comptée en cartes (22.12.2026, remplace le titre et la carte décrits ci-dessus)**. La carte violette compte les cartes de flashcards déjà commencées et dues, 20 par jour au plus, les plus anciennes d'abord, avec le détail par cours et environ 20 secondes par carte. Une carte jamais vue ne compte pas. Quand c'est fait, ou quand rien n'est prévu, la carte devient blanche à bord noir (étiquette menthe « Révision du jour, faite » ou jaune « Prochaine étape », la ressource choisie comme avant). À la toute première visite, dix premières cartes sont proposées. Titres : « Bonjour, on révise ? », « On reprend en douceur » (plus de 20 cartes et une semaine d'absence), « C'est fait pour aujourd'hui », « On continue ? », « Par où commencer ? ».
 - **Tous les cours** (`#tous-les-cours`) : une section par filière qui a des cours, cartes colorées selon la matière, sans l'étiquette de la filière. La Maturité professionnelle reste masquée tant qu'elle n'a aucun cours.
 - **Page introuvable** (`docs/404.html`, gabarit `PAGE_404` dans `outils/construire.py`) et **aperçu des liens partagés** (`src/partage/apercu.png`, balises ajoutées à la construction), 22.12.2026.
 - **Jouer** (`#jouer`), cartes blanches de 22 px sans cadre autour, étiquette neutre : mini-jeux de la classe, puis « Au bureau » de la classe, puis les autres classes.
@@ -126,6 +127,7 @@ Les couleurs de sens restent (juste en vert, faux en rouge, courbes d'offre et d
 
 Aucune clé existante ne change (classe, coches, récents, sauvegarde, thème, visites). Une seule clé nouvelle :
 - `espace-cours-serie-v1` : liste des jours (AAAA-MM-JJ, 60 au plus) où l'élève a ouvert ou coché au moins une ressource, sur l'appareil seulement. Écrite par le portail et par la barre commune des ressources. Comprise dans « Transférer ma progression » (les jours s'additionnent).
+- `espace-cours-rdj-v1` : séance du jour (date, cartes prévues et faites par page de flashcards). Écrite par l'accueil et par les pages de flashcards, valable la journée seulement, hors transfert de progression.
 
 ## Application installable et transfert
 

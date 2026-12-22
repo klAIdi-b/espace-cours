@@ -45,6 +45,7 @@ Données de l'élève, gardées sur son appareil seulement (localStorage)
 - `espace-cours-classe-v1` classe retenue (dernière page de classe ouverte)
 - `espace-cours-theme-v1` thème clair ou sombre
 - `espace-cours-serie-v1` jours (AAAA-MM-JJ) où l'élève a ouvert ou coché une ressource, pour « Votre série » (60 jours au plus, compris dans le transfert de progression)
+- `espace-cours-rdj-v1` séance du jour des flashcards, valable la journée (22.12.2026). L'accueil la prépare, les pages de flashcards la lisent avec `#jour` (cartes dues) ou `#debut-c1` (dix premières cartes). Le moteur est identique dans les 13 pages, toute modification se fait dans toutes
 - `maitrise-<nom>:v1` progression d'un mode maîtrise (une clé par page `maitrise-<nom>.html`, comprise dans le transfert de progression, on garde l'appareil qui a répondu au plus de questions)
 
 ## 3. Ce qui existe déjà (ne pas refaire, partir de là)

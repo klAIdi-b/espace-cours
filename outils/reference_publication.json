@@ -130,6 +130,7 @@
    "espace-cours-ecran-accueil-masque-v1",
    "espace-cours-faits-v1",
    "espace-cours-faits-v2",
+   "espace-cours-rdj-v1",
    "espace-cours-recents-v1",
    "espace-cours-sauvegarde-v1",
    "espace-cours-serie-v1",
@@ -509,66 +510,79 @@
    "mini-jeux-cfc-3e:v1"
   ],
   "ressources/flashcards-afp-a1.html": [
+   "espace-cours-rdj-v1",
    "espace-cours-serie-v1",
    "espace-cours-theme-v1",
    "flashcards-afp-a1:v1"
   ],
   "ressources/flashcards-afp-c2.html": [
+   "espace-cours-rdj-v1",
    "espace-cours-serie-v1",
    "espace-cours-theme-v1",
    "flashcards-afp-c2:v1"
   ],
   "ressources/flashcards-afp-d1.html": [
+   "espace-cours-rdj-v1",
    "espace-cours-serie-v1",
    "espace-cours-theme-v1",
    "flashcards-afp-d1:v1"
   ],
   "ressources/flashcards-afp2-a.html": [
+   "espace-cours-rdj-v1",
    "espace-cours-serie-v1",
    "espace-cours-theme-v1",
    "flashcards-afp2-a:v1"
   ],
   "ressources/flashcards-cfc-dco-e12.html": [
+   "espace-cours-rdj-v1",
    "espace-cours-serie-v1",
    "espace-cours-theme-v1",
    "flashcards-cfc-dco-e12:v1"
   ],
   "ressources/flashcards-cfc-dco-e3.html": [
+   "espace-cours-rdj-v1",
    "espace-cours-serie-v1",
    "espace-cours-theme-v1",
    "flashcards-cfc-dco-e3:v1"
   ],
   "ressources/flashcards-cfc-b4.html": [
+   "espace-cours-rdj-v1",
    "espace-cours-serie-v1",
    "espace-cours-theme-v1",
    "flashcards-cfc-b4:v1"
   ],
   "ressources/flashcards-cfc-c6.html": [
+   "espace-cours-rdj-v1",
    "espace-cours-serie-v1",
    "espace-cours-theme-v1",
    "flashcards-cfc-c6:v1"
   ],
   "ressources/flashcards-cfc-comptabilite.html": [
+   "espace-cours-rdj-v1",
    "espace-cours-serie-v1",
    "espace-cours-theme-v1",
    "flashcards-cfc-comptabilite:v1"
   ],
   "ressources/flashcards-prequalifiant-cg1-cg2.html": [
+   "espace-cours-rdj-v1",
    "espace-cours-serie-v1",
    "espace-cours-theme-v1",
    "flashcards-prequalifiant-cg1-cg2:v1"
   ],
   "ressources/flashcards-prequalifiant-cg3.html": [
+   "espace-cours-rdj-v1",
    "espace-cours-serie-v1",
    "espace-cours-theme-v1",
    "flashcards-prequalifiant-cg3:v1"
   ],
   "ressources/flashcards-prequalifiant-cg4.html": [
+   "espace-cours-rdj-v1",
    "espace-cours-serie-v1",
    "espace-cours-theme-v1",
    "flashcards-prequalifiant-cg4:v1"
   ],
   "ressources/flashcards-prequalifiant-cg5.html": [
+   "espace-cours-rdj-v1",
    "espace-cours-serie-v1",
    "espace-cours-theme-v1",
    "flashcards-prequalifiant-cg5:v1"

@@ -1029,6 +1029,22 @@ kbd{font-family:var(--f-texte)}
 .g-rdj-titre{margin:16px 0 6px;font:600 30px/1.08 var(--f-titre);letter-spacing:-.02em;overflow-wrap:anywhere}
 .g-rdj-sous{margin:0;font-size:16px;line-height:1.4}
 .g-rdj .g-btn:focus-visible{outline-color:var(--blanc)}
+/* Révision du jour comptée en cartes (22.12.2026) */
+.g-rdj.pile{display:block}
+.g-rdj.pile .g-btn{margin-top:20px}
+.g-rdj.calme{background:var(--surface);color:var(--encre);border:2px solid var(--encre)}
+.g-rdj.calme .g-btn:focus-visible{outline-color:var(--focus)}
+.g-rdj .g-etiq.menthe{text-transform:uppercase;letter-spacing:.06em;padding:6px 12px}
+.g-rdj .g-etiq.jaune{transform:rotate(-2deg)}
+.g-btn.contour{background:none;color:var(--encre);box-shadow:inset 0 0 0 2px var(--encre)}
+.g-rdj-n{display:flex;align-items:flex-end;gap:14px;margin:24px 0 16px}
+.g-rdj-n strong{font:700 104px/.78 var(--f-titre);letter-spacing:-.03em;font-variant-numeric:lining-nums}
+.g-rdj-n span{font:600 26px/1.1 var(--f-titre);letter-spacing:-.01em}
+.g-rdj-cours{list-style:none;margin:16px 0 0;padding:0;font-size:16px}
+.g-rdj-cours li{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-top:1px solid rgba(255,255,255,.4)}
+.g-rdj-cours li span{min-width:0;overflow-wrap:anywhere}
+.g-rdj-cours strong{white-space:nowrap}
+.g-rdj-rappel{margin:14px 0 0;font-size:16px;line-height:1.4}
 .g-serie{flex:1 1 300px;background:var(--surface);color:var(--encre);border:2px solid var(--encre);border-radius:var(--r-carte);padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
 .g-serie-n{display:flex;align-items:flex-end;gap:14px;margin:0}
 .g-gros{font:700 190px/.78 var(--f-titre);letter-spacing:-.02em;-webkit-text-stroke:3px var(--contour-signal);font-variant-numeric:lining-nums}
@@ -1089,6 +1105,9 @@ kbd{font-family:var(--f-texte)}
   .g-rdj{margin-top:22px;padding:20px;border-radius:20px}
   .g-rdj-titre{font-size:24px;margin-top:12px}
   .g-rdj .g-btn{width:100%;min-height:50px}
+  .g-rdj-n{margin:20px 0 14px;gap:12px}
+  .g-rdj-n strong{font-size:88px}
+  .g-rdj-n span{font-size:22px}
   .g-serie{padding:16px 18px;border-radius:18px;gap:12px}
   .g-gros{font-size:72px;-webkit-text-stroke-width:2px}
   .g-serie-mot{font-size:20px;padding-bottom:2px}
@@ -1186,6 +1205,7 @@ kbd{font-family:var(--f-texte)}
 <script type="application/json" id="site-data">__SITE_DATA__</script>
 <script type="application/json" id="avancement-data">__AVANCEMENT_DATA__</script>
 <script type="application/json" id="espacees-data">__ESPACEES_DATA__</script>
+<script type="application/json" id="flashcards-data">__FLASHCARDS_DATA__</script>
 
 <script id="app-code">
 (function(){
@@ -1245,7 +1265,7 @@ function appliPastilles(){
     var s = {}; ks.forEach(function(k){ s[new URL(k.url).pathname] = 1; });
     Array.prototype.forEach.call(document.querySelectorAll('#app a[href^="ressources/"]'), function(a){
       var p = new URL(a.getAttribute("href").split("?")[0], location.href).pathname;
-      if (!s[p] || a.querySelector(".ec-hl")) return;
+      if (!s[p] || a.classList.contains("g-btn") || a.querySelector(".ec-hl")) return;
       var cible = a.querySelector(".ress-titre") || a;
       cible.appendChild(h("span",{class:"ec-hl"},[ic("telecharge"), "Hors connexion", h("span",{class:"lecteur-seul",text:", disponible sans réseau"})]));
     });
@@ -1829,7 +1849,7 @@ function suiteClasse(cl){
   if (!c) cl.cours.some(function(x){ if (prochaine(x.c)){ c = x.c; return true; } return false; });
   return c ? {c:c, r:prochaine(c)} : null;
 }
-function effacerProgression(){ try { localStorage.removeItem(CLE_FAITS); localStorage.removeItem(CLE_FAITS_V1); localStorage.removeItem(CLE_RECENTS); localStorage.removeItem(CLE_CLASSE); localStorage.removeItem("espace-cours-serie-v1"); } catch(e){} toast("Votre progression est effacée sur cet appareil."); rendre(); }
+function effacerProgression(){ try { localStorage.removeItem(CLE_FAITS); localStorage.removeItem(CLE_FAITS_V1); localStorage.removeItem(CLE_RECENTS); localStorage.removeItem(CLE_CLASSE); localStorage.removeItem("espace-cours-serie-v1"); localStorage.removeItem("espace-cours-rdj-v1"); } catch(e){} toast("Votre progression est effacée sur cet appareil."); rendre(); }
 function progression(c){
   var t = 0, n = 0, o = faits();
   chapitresPublics(c).forEach(function(ch){ ch.ressources.forEach(function(r){ if (!lienSur(r.url)) return; t++; if (o[cleRess(c, r)]) n++; }); });
@@ -2769,6 +2789,75 @@ function revisionDuJour(cl){
   }); }); });
   return rev || best ? {it:rev || best, fini:true} : null;
 }
+/* ===== Révision du jour comptée en cartes (22.12.2026) : cartes de flashcards déjà commencées et dues, 20 par jour au plus, les plus anciennes d'abord.
+   Une carte jamais vue ne compte pas. La séance se prépare dans espace-cours-rdj-v1 (valable la journée, lue par les pages de flashcards, #jour). ===== */
+var CLE_RDJ = "espace-cours-rdj-v1", RDJ_MAX = 20, RDJ_DEBUT = 10;
+var FLASHCARDS = (function(){ try { var o = JSON.parse((document.getElementById("flashcards-data") || {}).textContent || "{}"); return o && typeof o === "object" ? o : {}; } catch(e){ return {}; } })();
+function minutesCartes(n){ return Math.max(1, Math.ceil(n / 3)); } /* environ 20 secondes par carte */
+function dansJours(n){ var d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + n); return jourDe(d); }
+function dateRappel(j){
+  if (j === dansJours(1)) return "demain";
+  var p = j.split("-"), d = new Date(+p[0], +p[1] - 1, +p[2], 12);
+  return j < dansJours(7) ? d.toLocaleDateString("fr-CH", {weekday:"long"}) : "le " + (d.getDate() === 1 ? "1er" : d.getDate()) + " " + d.toLocaleDateString("fr-CH", {month:"long"});
+}
+function cartesDuJour(cl){
+  var auj = dansJours(0), o = lire(CLE_RDJ), vus = {}, liste = [], premier = null;
+  if (!o || typeof o !== "object" || o.j !== auj) o = {j:auj};
+  if (!o.c || typeof o.c !== "object") o.c = {};
+  cl.cours.forEach(function(x){ chapitresPublics(x.c).forEach(function(ch){ ch.ressources.forEach(function(r){
+    var m = /^ressources\/(flashcards-[a-z0-9-]+)\.html#(c\d+)$/.exec(r.url || ""), ids = m && FLASHCARDS[m[1]] && FLASHCARDS[m[1]][m[2]];
+    if (!ids || vus[m[1] + m[2]]) return; vus[m[1] + m[2]] = 1;
+    if (!premier) premier = {page:m[1], paquet:m[2], n:Math.min(RDJ_DEBUT, ids.length), it:{c:x.c, ch:ch, r:r}};
+    var e = lire(m[1] + ":v1"), k = e && e.cartes && typeof e.cartes === "object" ? e.cartes : {};
+    ids.forEach(function(id){ var c = k[id]; if (c && typeof c.b === "number" && typeof c.d === "string") liste.push({p:m[1], c:x.c, d:c.d, b:c.b}); });
+  }); }); });
+  var fait = 0, fini = false;
+  Object.keys(o.c).forEach(function(p){ if (!liste.some(function(x){ return x.p === p; }) && !(premier && premier.page === p)) return; var f = o.c[p] || {}; fait += +f.n || 0; if (f.fini) fini = true; });
+  var dues = liste.filter(function(x){ return x.d <= auj && !(o.c[x.p] && o.c[x.p].fini); }).sort(function(a, b){ return a.d < b.d ? -1 : a.d > b.d ? 1 : a.b - b.b; });
+  var prises = dues.slice(0, Math.max(0, RDJ_MAX - fait)), plan = [];
+  prises.forEach(function(x){ var e = plan.filter(function(y){ return y.p === x.p; })[0]; if (e) e.n++; else plan.push({p:x.p, n:1, t:sansParenthese(x.c.titre)}); });
+  plan.sort(function(a, b){ return b.n - a.n; });
+  o.plan = plan; if (liste.length || premier) ecrire(CLE_RDJ, o);
+  /* Prochain rappel : demain s'il reste des cartes dues, sinon la première date à venir */
+  var reste = liste.some(function(x){ return x.d <= auj; }), quand = reste ? dansJours(1) : null;
+  if (!reste) liste.forEach(function(x){ if (!quand || x.d < quand) quand = x.d; });
+  return {n:prises.length, plan:plan, coupe:dues.length > prises.length, commence:liste.length > 0, fini:fini && !prises.length, premier:premier,
+    prochain: quand ? {d:quand, n:Math.min(RDJ_MAX, liste.filter(function(x){ return x.d <= quand; }).length)} : null};
+}
+/* L'élève a-t-il déjà ouvert ou coché quelque chose dans sa classe ? */
+function dejaVenu(cl){
+  var ids = cl.cours.map(function(x){ return x.c.id; }), o = faits();
+  return recents().some(function(it){ return ids.indexOf(it.c.id) !== -1; }) || Object.keys(o).some(function(k){ return ids.indexOf(k.split(":")[0]) !== -1; });
+}
+/* Absent depuis une semaine au moins */
+function longueAbsence(){ var s = serie().jours; for (var i = 0; i < 7; i++) if (s[dansJours(-i)]) return false; return true; }
+function boutonCartes(page, ancre, texte){ return h("a",{class:"g-btn sur-couleur",href:"ressources/" + page + ".html#" + ancre,onclick:noterJour},["Commencer", h("span",{class:"lecteur-seul",text:" " + texte}), ic("fleche")]); }
+function nombreCartes(n, mots){ return h("p",{class:"g-rdj-n"},[h("strong",{text:String(n)}), h("span",{},[" " + mots, h("br"), "environ " + minutesCartes(n) + " min"])]); }
+/* Titre de l'accueil et carte principale, selon la situation de l'élève */
+function carteDuJour(cl){
+  var j = cartesDuJour(cl), etape = revisionDuJour(cl);
+  function bloc(cls, etq, texte, enfants){ return h("section",{class:"g-rdj pile" + cls,"aria-labelledby":"rdj-t"},[h("h2",{class:"g-etiq " + etq,id:"rdj-t",text:texte})].concat(enfants)); }
+  function rappel(cls){ return j.prochain ? h("p",{class:cls,text:"Prochaines cartes à revoir " + dateRappel(j.prochain.d) + "."}) : null; }
+  if (j.n) return {titre: j.coupe && longueAbsence() ? "On reprend en douceur" : "Bonjour, on révise\u00a0?", carte: bloc("", "noire", "Révision du jour", [
+    nombreCartes(j.n, j.n > 1 ? "cartes à revoir" : "carte à revoir"),
+    j.coupe ? h("p",{class:"g-rdj-sous",text:"Les plus anciennes d'abord. Le reste attendra."}) : null,
+    h("ul",{class:"g-rdj-cours"}, j.plan.map(function(x){ return h("li",{},[h("span",{text:x.t}), h("strong",{text:pluriel(x.n, "carte", "cartes")})]); })),
+    boutonCartes(j.plan[0].p, "jour", "la révision du jour")])};
+  if (j.fini) return {titre:"C'est fait pour aujourd'hui", carte: bloc(" calme", "menthe", "Révision du jour, faite", [
+    j.prochain ? h("p",{class:"g-rdj-titre",text:"Prochaines cartes " + dateRappel(j.prochain.d)}) : h("p",{class:"g-rdj-titre",text:"Vous avez vu vos premières cartes"}),
+    j.prochain ? h("p",{class:"g-rdj-sous",text:(j.prochain.n > 1 ? j.prochain.n + " cartes vous attendront" : "Une carte vous attendra") + ", environ " + minutesCartes(j.prochain.n) + " min."}) : null,
+    etape ? lienRessource(etape.it, "g-btn contour", [etape.fini ? "Revoir une ressource" : "Continuer le cours", h("span",{class:"lecteur-seul",text:", " + etape.it.r.titre}), ic("fleche")]) : null])};
+  var neuf = !j.commence && !dejaVenu(cl);
+  if (neuf && j.premier) return {titre:"Par où commencer\u00a0?", carte: bloc("", "noire", "Pour commencer", [
+    nombreCartes(j.premier.n, "premières cartes"),
+    h("p",{class:"g-rdj-sous",text:sansParenthese(j.premier.it.c.titre) + ", " + j.premier.it.ch.titre + ". Une question, vous cherchez, puis vous vérifiez."}),
+    boutonCartes(j.premier.page, "debut-" + j.premier.paquet, "les premières cartes")])};
+  return {titre: neuf ? "Par où commencer\u00a0?" : "On continue\u00a0?", carte: etape ? bloc(" calme", "jaune", "Prochaine étape", [
+    h("p",{class:"g-rdj-titre",text:etape.it.r.titre}),
+    h("p",{class:"g-rdj-sous",text:(etape.fini ? "Tout est fait. La révision la plus récente, " : "") + sansParenthese(etape.it.c.titre) + ", " + etape.it.ch.titre}),
+    lienRessource(etape.it, "g-btn", [neuf ? "Commencer" : "Continuer", h("span",{class:"lecteur-seul",text:", " + etape.it.r.titre}), ic("fleche")]),
+    rappel("g-rdj-rappel")]) : null};
+}
 function lienRessource(it, cls, enfants){
   var u = lienSur(it.r.url);
   return h("a",{class:cls,href:u,target:lienExterne(u)?"_blank":null,rel:lienExterne(u)?"noopener":null,"data-depuis":depuisCours(it.c),onclick:function(){ noterRecent(it.r.url, it); }},enfants);
@@ -2795,19 +2884,12 @@ function carteSerie(){
   ]);
 }
 function accueilClasse(w, cl){
-  var nom = sansParenthese(cl.nom), rdj = revisionDuJour(cl);
-  var carte = rdj ? h("section",{class:"g-rdj","aria-labelledby":"rdj-t"},[
-      h("div",{class:"g-rdj-texte"},[
-        h("h2",{class:"g-etiq noire",id:"rdj-t",text:"Révision du jour"}),
-        h("p",{class:"g-rdj-titre",text:rdj.it.r.titre}),
-        h("p",{class:"g-rdj-sous",text:(rdj.fini ? "Tout est fait. La révision la plus récente : " : "") + rdj.it.c.titre + " · " + rdj.it.ch.titre})]),
-      lienRessource(rdj.it, "g-btn sur-couleur", ["Commencer", h("span",{class:"lecteur-seul",text:" : " + rdj.it.r.titre}), ic("fleche")])])
-    : null;
+  var nom = sansParenthese(cl.nom), jour = carteDuJour(cl);
   w.appendChild(h("section",{class:"g-accueil","aria-labelledby":"titre-accueil"},[
     h("div",{class:"g-accueil-gauche"},[
       h("span",{class:"g-etiq menthe",text:nom}),
-      h("h1",{id:"titre-accueil",text:"On reprend là où vous en étiez\u00a0?"}),
-      carte]),
+      h("h1",{id:"titre-accueil",text:jour.titre}),
+      jour.carte]),
     carteSerie()]));
   var fil = []; cl.cours.forEach(function(x){ if (fil.indexOf(x.f.id) === -1) fil.push(x.f.id); });
   sectionAnnonces(w, fil);

@@ -304,6 +304,15 @@ def avancements(noms):
 BRANCHES_ESPACEES = {"cfc-b4": "B4 Économie", "cfc-dco-e12": "DCO E1-E2", "cfc-comptabilite": "Comptabilité"}
 
 
+def cartes_flashcards():
+    """Identifiants des cartes de chaque paquet, pour que l'accueil compte les cartes à revoir (Révision du jour, 22.12.2026)."""
+    out = {}
+    for p in sorted((SRC / "ressources").glob("flashcards-*.html")):
+        m = re.search(r'<script[^>]*id="fc-data"[^>]*>(.*?)</script>', p.read_text(encoding="utf-8"), re.S)
+        if m: out[p.stem] = {q["id"]: [c["id"] for c in q["cartes"]] for q in json.loads(m.group(1))["paquets"]}
+    return out
+
+
 def liens_espacees(data):
     p = SRC / "ressources" / "revisions-espacees.html"
     if not p.exists(): return {}
@@ -338,6 +347,7 @@ def version_github(gabarit, data, noms):
     page = gabarit.replace("__SITE_DATA__", json_dans_html(donnees_publiques(data))).replace("__LIEN_SITE__", BASE)
     page = page.replace("__AVANCEMENT_DATA__", json_dans_html(avancements(noms)))
     page = page.replace("__ESPACEES_DATA__", json_dans_html(liens_espacees(data)))
+    page = page.replace("__FLASHCARDS_DATA__", json_dans_html(cartes_flashcards()))
     page = page.replace("<html>", '<html lang="fr">', 1)
     k = page.find("</head>")
     page = page[:k] + balises_partage("Espace cours", "Cours, exercices et révisions pour les classes de commerce, préqualifiant, AFP, CFC et maturité professionnelle. Correction immédiate, sans compte.", BASE) + page[k:]
