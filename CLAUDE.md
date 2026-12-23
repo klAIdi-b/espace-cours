@@ -4,6 +4,8 @@ Site de cours de Le K (enseignant en école de commerce à Genève, branches com
 
 Répondre en français, vouvoiement sur le site, jamais de tiret cadratin, deux-points seulement quand ils sont indispensables, ton sobre.
 
+Principes, à lire avant de concevoir une fonction : `PRODUCT.md` (pour qui, comment trancher, objectif suivi), `DESIGN.md` (charte), `SECURITY.md` (ce qu'on protège, risques acceptés).
+
 ## Ce que contient le dépôt
 
 ```
@@ -66,6 +68,8 @@ cd docs && python -m http.server 8080
 Ouvrir http://localhost:8080 au format téléphone et ordinateur. Le mode édition de l'ancien artefact n'existe pas sur GitHub, c'est normal.
 
 `construire.py` signale aussi les questions à choix à relire (« X ou Y ? » suivi d'autres réponses, consigne avant la situation, bonne réponse nettement plus longue, réponse fourre-tout). Corriger avant de publier. Il lance ensuite le filet de sécurité (`outils/verifier.py`, relançable seul). Ne publier que si le bilan finit par « Tout est bon » ou « Rien ne bloque ». Les ajouts (page, cours, clé) s'inscrivent dans `outils/reference_publication.json`, à committer avec le reste.
+
+Après chaque changement, `/verify` (`.claude/skills/verify/`) suit le parcours d'un élève sur téléphone et mesure le nombre de clics jusqu'aux révisions.
 
 ### Publier sur GitHub
 Double-cliquer sur `Publier le site.bat` à la racine du dépôt (ou `python outils/publier.py`). L'outil vérifie que `docs/` n'est pas tenu ouvert par un serveur local, récupère les changements en ligne (`git pull --ff-only`), construit, passe le filet de sécurité, montre ce qui va partir, demande « Publier sur GitHub ? (oui/non) » et une phrase, puis enregistre et envoie. Il attend la mise en ligne si `gh` est connecté et rappelle de republier l'artefact quand `artefact/index.html` a changé. Il s'arrête sans rien envoyer si le filet bloque ou si la récupération échoue. `--essai` (aussi `Publier le site.bat --essai`) fait tout sauf récupérer, enregistrer et envoyer.
