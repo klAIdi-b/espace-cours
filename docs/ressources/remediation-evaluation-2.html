@@ -328,12 +328,25 @@ if (!window.claude) window.claude = { use: function(nom){
     if (v !== "dark" && v !== "light") v = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
     d.setAttribute("data-theme", v === "dark" ? "light" : "dark");
   });
-  /* Identité Geist, étape 4 (10.12.2026) : ouvrir une ressource compte pour la série de jours (sur l'appareil seulement) */
-  try {
-    var dj = new Date(), jour = dj.getFullYear() + "-" + ("0" + (dj.getMonth() + 1)).slice(-2) + "-" + ("0" + dj.getDate()).slice(-2);
-    var jours = JSON.parse(localStorage.getItem("espace-cours-serie-v1") || "[]"); if (!Array.isArray(jours)) jours = [];
-    if (jours.indexOf(jour) < 0){ jours.push(jour); jours.sort(); localStorage.setItem("espace-cours-serie-v1", JSON.stringify(jours.slice(-60))); }
-  } catch(x){}
+  /* Série de jours (23.12.2026) : le jour compte après trois minutes de travail cumulées, pas à la simple ouverture. Une seconde compte si la page est visible
+     et si l'élève a agi depuis moins de 45 secondes. Les flashcards appellent EC_JOUR en fin de séance. Tout reste sur l'appareil. */
+  function jourLocal(){ var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  function jourCompte(){ try { return (JSON.parse(localStorage.getItem("espace-cours-serie-v1") || "[]") || []).indexOf(jourLocal()) >= 0; } catch(x){ return true; } }
+  window.EC_JOUR = function(){
+    try {
+      var jours = JSON.parse(localStorage.getItem("espace-cours-serie-v1") || "[]"); if (!Array.isArray(jours)) jours = [];
+      if (jours.indexOf(jourLocal()) < 0){ jours.push(jourLocal()); jours.sort(); localStorage.setItem("espace-cours-serie-v1", JSON.stringify(jours.slice(-60))); }
+    } catch(x){}
+  };
+  var agi = Date.now();
+  ["pointerdown", "keydown", "scroll", "input"].forEach(function(t){ addEventListener(t, function(){ agi = Date.now(); }, {passive:true, capture:true}); });
+  setInterval(function(){
+    if (document.hidden || Date.now() - agi > 45000 || jourCompte()) return;
+    try {
+      var t = JSON.parse(localStorage.getItem("espace-cours-travail-v1") || "null"); if (!t || t.j !== jourLocal() || !(t.s >= 0)) t = {j:jourLocal(), s:0};
+      t.s += 5; localStorage.setItem("espace-cours-travail-v1", JSON.stringify(t)); if (t.s >= 180) window.EC_JOUR();
+    } catch(x){}
+  }, 5000);
   /* Étape 9 (09.12.2026) : ouverte depuis un cours (?depuis=cfc-b4), la flèche ramène à ce cours */
   try { var dp = new URLSearchParams(location.search).get("depuis"); if (dp && /^[a-z0-9-]+$/.test(dp)) a.setAttribute("href", "../#" + dp); } catch(x){}
   a.addEventListener("click", function(e){

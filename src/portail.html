@@ -560,7 +560,7 @@ body::before{background:var(--entete)}
   .progression{font-size:var(--t-xs);gap:var(--e-1)}
   .chapitre h2{font-size:var(--t-l)}
   /* autres cours de la classe : une ligne qu'on fait glisser ; le fondu indique qu'il y a une suite */
-  .cours-voisins{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin:0 calc(-1 * var(--e-4));padding:var(--e-1) var(--e-4);-webkit-mask:linear-gradient(90deg,#000 85%,transparent);mask:linear-gradient(90deg,#000 85%,transparent)}
+  .cours-voisins{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin:0 -4%;padding:var(--e-1) 4%;-webkit-mask:linear-gradient(90deg,#000 85%,transparent);mask:linear-gradient(90deg,#000 85%,transparent)}
   .cours-voisins::-webkit-scrollbar{display:none}
   .cours-voisins a{flex:none;white-space:nowrap}
   .cours-voisins-titre{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -980,7 +980,24 @@ h1,h2,h3{font-family:var(--f-titre);font-weight:700;letter-spacing:-.035em;line-
 .pied-site .logo-espace{font-size:16px}.pied-site .logo-cours{font-size:21px;padding:0 8px 2px;border-radius:5px}
 .pied-site .pied-phrase{flex:1 1 320px}
 .pied-site .pied-liens{display:flex;flex-wrap:wrap;gap:8px 10px;flex-basis:100%;align-items:center}
-.pied-site .pied-maj{color:var(--doux)}
+.pied-site .pied-maj{margin-left:auto;color:var(--doux)}
+.pied-sites{flex-basis:100%;min-width:0;margin:10px 0 14px}
+.pied-sites .g-label{margin:0 0 14px;color:var(--doux-fort)}
+.pied-sites ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.pied-site-carte{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:104px;padding:20px 24px;border-radius:var(--r-carte);color:var(--noir);text-decoration:none;transition:transform var(--d-rapide) var(--sortie)}
+.pied-site-carte strong{min-width:0;font:700 clamp(26px,3.1vw,42px)/1 var(--f-titre);letter-spacing:-.035em}
+.pied-site-carte svg.ic{flex:none;box-sizing:border-box;width:44px;height:44px;padding:11px;border-radius:50%;background:var(--noir);color:var(--blanc);stroke-width:2.5;transition:transform var(--d-rapide) var(--sortie)}
+/* Chaque carte porte les couleurs du site qu'elle ouvre, identiques en clair et en sombre */
+.pied-site-carte.fiscalab{background:#FFD84D;color:#111014}
+.pied-site-carte.tacompta{background:#0B6E5F;color:#FFFFFF}
+.pied-site-carte.tacompta svg.ic{background:#FFFFFF;color:#0B6E5F}
+.pied-site-carte.oeconomia{background:#C8C2E8;color:#1E5A43}
+.pied-site-carte.oeconomia svg.ic{background:#1E5A43;color:#FFFFFF}
+@media (hover:hover){ .pied-site-carte:hover{box-shadow:inset 0 0 0 3px currentColor} .pied-site-carte:hover svg.ic{transform:translateX(4px)} }
+.pied-site-carte:active{transform:scale(.98)}
+.pied-site-carte:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+@media (max-width:760px){ .pied-sites ul{grid-template-columns:minmax(0,1fr);gap:10px} .pied-site-carte{min-height:76px;padding:14px 18px;border-radius:20px} .pied-site-carte strong{font-size:32px} }
+@media (prefers-reduced-motion:reduce){ .pied-site-carte,.pied-site-carte svg.ic{transition:none} .pied-site-carte:active,.pied-site-carte:hover svg.ic{transform:none} }
 .pied-site .btn.petit{min-height:44px;background:transparent;border:1.5px solid var(--trait-champ);color:var(--encre);font-weight:600}
 .pied-site .pied-effacer[data-confirme]{border-color:var(--danger);color:var(--danger)}
 .pied-site a.pied-haut{margin-left:auto;color:var(--encre);font-weight:700;text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center}
@@ -1008,6 +1025,8 @@ kbd{font-family:var(--f-texte)}
 .g-section-tete h2,.g-section>h2,.g-tete~.section .section-tete h2,.fil-section .section-tete h2{font-size:clamp(36px,4vw,48px)}
 .g-h2-petit{font-size:clamp(30px,3vw,36px)!important}
 /* Choix de la classe */
+/* 23.12.2026 : entre 621 et 1000 px, la grille des classes débordait de l'écran */
+.g-choix{min-width:0}
 .g-choix h1{font-size:clamp(44px,6.2vw,88px);max-width:14ch}
 .g-choix .chapeau{margin-top:18px;font-size:19px;line-height:1.45;max-width:56ch;color:var(--doux-fort)}
 .g-choix .g-label{margin-top:40px}
@@ -1029,6 +1048,12 @@ kbd{font-family:var(--f-texte)}
 .g-rdj-titre{margin:16px 0 6px;font:600 30px/1.08 var(--f-titre);letter-spacing:-.02em;overflow-wrap:anywhere}
 .g-rdj-sous{margin:0;font-size:16px;line-height:1.4}
 .g-rdj .g-btn:focus-visible{outline-color:var(--blanc)}
+.g-outil{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;min-width:0;padding:28px;border-radius:var(--r-carte);background:var(--m,var(--jaune));color:var(--noir)}
+.g-outil-texte{flex:1 1 320px;min-width:0}
+.g-outil h2{margin:14px 0 6px;font:700 38px/1.02 var(--f-titre);letter-spacing:-.035em;color:var(--noir)}
+.g-outil-texte p:last-child{margin:0;font-size:18px;line-height:1.4;max-width:46ch}
+.g-outil .g-btn:focus-visible{outline-color:var(--noir)}
+@media (max-width:620px){ .g-outil{padding:20px;border-radius:20px} .g-outil h2{font-size:32px} .g-outil .g-btn{width:100%} }
 /* Révision du jour comptée en cartes (22.12.2026) */
 .g-rdj.pile{display:block}
 .g-rdj.pile .g-btn{margin-top:20px}
@@ -1044,6 +1069,9 @@ kbd{font-family:var(--f-texte)}
 .g-rdj-cours li{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-top:1px solid rgba(255,255,255,.4)}
 .g-rdj-cours li span{min-width:0;overflow-wrap:anywhere}
 .g-rdj-cours strong{white-space:nowrap}
+.g-rdj-sous.fort{margin-top:6px;font-weight:600}
+.g-invite{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--trait);font-size:16px;line-height:1.5}
+.g-invite a{font-weight:700;color:inherit;text-decoration:underline;text-underline-offset:3px}
 .g-rdj-rappel{margin:14px 0 0;font-size:16px;line-height:1.4}
 .g-serie{flex:1 1 300px;background:var(--surface);color:var(--encre);border:2px solid var(--encre);border-radius:var(--r-carte);padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
 .g-serie-n{display:flex;align-items:flex-end;gap:14px;margin:0}
@@ -1165,6 +1193,15 @@ kbd{font-family:var(--f-texte)}
 .chap-corps{padding:0 22px 22px}
 .chapitre.carnet .liste{background:var(--fond);border-radius:var(--r-ligne);overflow:hidden}
 .chapitre.carnet .ress:first-child{border-top:0}
+/* Parcours par chapitre (23.12.2026) */
+.liste.parcours{list-style:none;margin:0;padding:0}
+.liste.parcours li+li{border-top:1.5px solid var(--trait)}
+.liste.parcours .ress-lien{grid-template-columns:148px minmax(0,1fr) auto}
+.etape-lab{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;color:var(--encre)}
+.etape-no{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--encre);color:var(--surface);font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
+.ress.fait .etape-no{background:none;color:var(--doux);box-shadow:inset 0 0 0 1.5px var(--trait-champ)}
+.etape-duree{font-size:15px;color:var(--doux)}
+.chap-corps .complement{margin:8px 0 0}
 .ress.prochain{box-shadow:inset 0 0 0 2px var(--encre);border-radius:var(--r-ligne);background:var(--surface)}
 .tag-prochain{border-radius:var(--r-etiquette);background:var(--jaune);color:var(--noir);font-weight:600}
 .ici-tag{border-radius:var(--r-etiquette)}
@@ -1185,6 +1222,8 @@ kbd{font-family:var(--f-texte)}
   .g-etape .g-btn{width:100%}
   .chap-tete{padding:16px}
   .chap-corps{padding:0 12px 14px}
+  .liste.parcours .ress-lien{grid-template-columns:minmax(0,1fr)}
+  .liste.parcours .etape-duree:empty{display:none}
 }
 /* Retours du test élève et du contrôle accessibilité (10.12.2026) */
 .cours-voisins a,.fil-section .section-tete h2>a,.section-tete h2>a{min-height:44px;display:inline-flex;align-items:center}
@@ -1265,7 +1304,7 @@ function appliPastilles(){
     var s = {}; ks.forEach(function(k){ s[new URL(k.url).pathname] = 1; });
     Array.prototype.forEach.call(document.querySelectorAll('#app a[href^="ressources/"]'), function(a){
       var p = new URL(a.getAttribute("href").split("?")[0], location.href).pathname;
-      if (!s[p] || a.classList.contains("g-btn") || a.querySelector(".ec-hl")) return;
+      if (!s[p] || a.classList.contains("g-btn") || a.closest(".pied-sites") || a.querySelector(".ec-hl")) return;
       var cible = a.querySelector(".ress-titre") || a;
       cible.appendChild(h("span",{class:"ec-hl"},[ic("telecharge"), "Hors connexion", h("span",{class:"lecteur-seul",text:", disponible sans réseau"})]));
     });
@@ -1849,10 +1888,10 @@ function suiteClasse(cl){
   if (!c) cl.cours.some(function(x){ if (prochaine(x.c)){ c = x.c; return true; } return false; });
   return c ? {c:c, r:prochaine(c)} : null;
 }
-function effacerProgression(){ try { localStorage.removeItem(CLE_FAITS); localStorage.removeItem(CLE_FAITS_V1); localStorage.removeItem(CLE_RECENTS); localStorage.removeItem(CLE_CLASSE); localStorage.removeItem("espace-cours-serie-v1"); localStorage.removeItem("espace-cours-rdj-v1"); } catch(e){} toast("Votre progression est effacée sur cet appareil."); rendre(); }
+function effacerProgression(){ try { localStorage.removeItem(CLE_FAITS); localStorage.removeItem(CLE_FAITS_V1); localStorage.removeItem(CLE_RECENTS); localStorage.removeItem(CLE_CLASSE); localStorage.removeItem("espace-cours-serie-v1"); localStorage.removeItem("espace-cours-rdj-v1"); localStorage.removeItem("espace-cours-travail-v1"); } catch(e){} toast("Votre progression est effacée sur cet appareil."); rendre(); }
 function progression(c){
   var t = 0, n = 0, o = faits();
-  chapitresPublics(c).forEach(function(ch){ ch.ressources.forEach(function(r){ if (!lienSur(r.url)) return; t++; if (o[cleRess(c, r)]) n++; }); });
+  chapitresPublics(c).forEach(function(ch){ etapesChap(ch).forEach(function(r){ if (!lienSur(r.url)) return; t++; if (o[cleRess(c, r)]) n++; }); });
   return {total:t, faits:n};
 }
 /* Ressource à reprendre dans un cours, et avancement sur tout le site */
@@ -1872,7 +1911,7 @@ function prochaine(c){
     chapitresPublics(c).forEach(function(ch){ ch.ressources.forEach(function(r){ var j = jour(r); if (lienSur(r.url) && j && j > best){ best = j; t = r; } }); });
     if (t) return t;
   }
-  chapitresPublics(c).some(function(ch){ return ch.ressources.some(function(r){ if (lienSur(r.url) && !o[cleRess(c, r)]){ t = r; return true; } return false; }); });
+  chapitresPublics(c).some(function(ch){ return etapesChap(ch).some(function(r){ if (lienSur(r.url) && !o[cleRess(c, r)]){ t = r; return true; } return false; }); });
   return t;
 }
 function progressionGlobale(){
@@ -2040,7 +2079,7 @@ function serie(){
 }
 function noterRecent(url, it){
   if (etat.edition) return;
-  noterJour();
+  if (lienExterne(url)) noterJour(); /* 23.12.2026 : ouvrir une page du site ne suffit plus, la barre commune compte le travail. Un autre site ne se mesure pas. */
   var l=lire(CLE_RECENTS); if (!Array.isArray(l)) l=[];
   var n = {url:url}; if (it && it.c && it.r){ n.c = it.c.id; n.r = it.r.id; }
   l=l.filter(function(x){ return x && !(x.url === url && (!n.c || !x.c || (x.c === n.c && x.r === n.r))); }); l.unshift(n);
@@ -2116,8 +2155,8 @@ function rendre(){
   /* Identité Geist, étape 2 (10.12.2026) : pied de page sur toute la largeur, hors du contenu principal */
   princ.appendChild(h("footer",{class:"pied-site"},[h("div",{class:"pied-in"},[
     logoTexte(),
-    h("span",{class:"pied-phrase",text:"Votre progression reste sur cet appareil."}),
     h("span",{class:"pied-maj",text:"Mise à jour le " + (DATA.site.maj||"")}),
+    liensAutresSites(),
     h("div",{class:"pied-liens"},[
     !etat.edition && (Object.keys(faits()).length || recents().length || lire(CLE_CLASSE)) ? confirmerEnDeuxTemps(h("button",{type:"button",class:"btn petit pied-effacer",text:"Effacer ma progression sur cet appareil"}), "Confirmer : tout effacer sur cet appareil", effacerProgression) : null,
     !etat.edition ? h("a",{class:"btn petit pied-transfert",href:"#ma-progression",text:"Transférer ma progression"}) : null,
@@ -2272,11 +2311,14 @@ function barreEdition(){
 function puce(type){ return h("span",{class:"puce "+(type||"document"),text:TYPES[type]||"Document"}); }
 
 /* Ligne de ressource */
-function ligneRessource(it, avecContexte, outils){
+function ligneRessource(it, avecContexte, outils, etape){
   var r = it.r, url = lienSur(r.url);
   var titre = h("span",{class:"ress-titre"},[r.titre, estNouveau(r) ? " " : null, estNouveau(r) ? h("span",{class:"etiquette nouveau",text:"Nouveau"}) : null]);
   if (avecContexte) titre.appendChild(h("span",{class:"ress-ou",text:it.c.titre + " · " + it.f.nom}));
   var corps = [puce(r.type), titre, h("span",{class:"ress-date"},[r.duree ? h("span",{class:"ress-duree",text:r.duree}) : null, r.date || "", url ? (lienExterne(url) ? ic("externe") : null) : h("span",{text:"Lien à venir"})])];
+  if (etape) corps = [
+    h("span",{class:"etape-lab"},[!etape.plus && etape.sur > 1 ? h("span",{class:"etape-no",text:String(etape.no)}) : null, h("span",{text:etape.nom})]), titre,
+    h("span",{class:"ress-date etape-duree"},[r.duree || "", url ? (lienExterne(url) ? ic("externe") : null) : h("span",{text:"Lien à venir"})])];
   /* Identité Geist, étape 3 (10.12.2026) : les ressources du site s'ouvrent dans le même onglet, seuls les autres sites dans un nouvel onglet */
   var lien = url
     ? h("a",{class:"ress-lien",href:url,target:lienExterne(url)?"_blank":null,rel:lienExterne(url)?"noopener":null,"data-depuis":depuisCours(it.c),onclick:function(){ noterRecent(r.url, it); }},corps)
@@ -2771,7 +2813,7 @@ function accueilChoix(w){
 /* Première ressource non faite d'un cours, dans l'ordre des chapitres */
 function premiereNonFaite(c){
   var o = faits(), t = null;
-  chapitresPublics(c).some(function(ch){ return ch.ressources.some(function(r){ if (lienSur(r.url) && !o[cleRess(c, r)]){ t = {c:c, ch:ch, r:r}; return true; } return false; }); });
+  chapitresPublics(c).some(function(ch){ return etapesChap(ch).some(function(r){ if (lienSur(r.url) && !o[cleRess(c, r)]){ t = {c:c, ch:ch, r:r}; return true; } return false; }); });
   return t;
 }
 function revisionDuJour(cl){
@@ -2801,18 +2843,18 @@ function dateRappel(j){
   return j < dansJours(7) ? d.toLocaleDateString("fr-CH", {weekday:"long"}) : "le " + (d.getDate() === 1 ? "1er" : d.getDate()) + " " + d.toLocaleDateString("fr-CH", {month:"long"});
 }
 function cartesDuJour(cl){
-  var auj = dansJours(0), o = lire(CLE_RDJ), vus = {}, liste = [], premier = null;
+  var auj = dansJours(0), o = lire(CLE_RDJ), vus = {}, liste = [], premier = null, paquets = [], pages = {};
   if (!o || typeof o !== "object" || o.j !== auj) o = {j:auj};
   if (!o.c || typeof o.c !== "object") o.c = {};
   cl.cours.forEach(function(x){ chapitresPublics(x.c).forEach(function(ch){ ch.ressources.forEach(function(r){
     var m = /^ressources\/(flashcards-[a-z0-9-]+)\.html#(c\d+)$/.exec(r.url || ""), ids = m && FLASHCARDS[m[1]] && FLASHCARDS[m[1]][m[2]];
     if (!ids || vus[m[1] + m[2]]) return; vus[m[1] + m[2]] = 1;
-    if (!premier) premier = {page:m[1], paquet:m[2], n:Math.min(RDJ_DEBUT, ids.length), it:{c:x.c, ch:ch, r:r}};
+    paquets.push({page:m[1], paquet:m[2], n:Math.min(RDJ_DEBUT, ids.length), it:{c:x.c, ch:ch, r:r}}); pages[m[1]] = 1; premier = paquets[0];
     var e = lire(m[1] + ":v1"), k = e && e.cartes && typeof e.cartes === "object" ? e.cartes : {};
     ids.forEach(function(id){ var c = k[id]; if (c && typeof c.b === "number" && typeof c.d === "string") liste.push({p:m[1], c:x.c, d:c.d, b:c.b}); });
   }); }); });
   var fait = 0, fini = false;
-  Object.keys(o.c).forEach(function(p){ if (!liste.some(function(x){ return x.p === p; }) && !(premier && premier.page === p)) return; var f = o.c[p] || {}; fait += +f.n || 0; if (f.fini) fini = true; });
+  Object.keys(o.c).forEach(function(p){ if (!pages[p]) return; var f = o.c[p] || {}; fait += +f.n || 0; if (f.fini) fini = true; });
   var dues = liste.filter(function(x){ return x.d <= auj && !(o.c[x.p] && o.c[x.p].fini); }).sort(function(a, b){ return a.d < b.d ? -1 : a.d > b.d ? 1 : a.b - b.b; });
   var prises = dues.slice(0, Math.max(0, RDJ_MAX - fait)), plan = [];
   prises.forEach(function(x){ var e = plan.filter(function(y){ return y.p === x.p; })[0]; if (e) e.n++; else plan.push({p:x.p, n:1, t:sansParenthese(x.c.titre)}); });
@@ -2821,7 +2863,7 @@ function cartesDuJour(cl){
   /* Prochain rappel : demain s'il reste des cartes dues, sinon la première date à venir */
   var reste = liste.some(function(x){ return x.d <= auj; }), quand = reste ? dansJours(1) : null;
   if (!reste) liste.forEach(function(x){ if (!quand || x.d < quand) quand = x.d; });
-  return {n:prises.length, plan:plan, coupe:dues.length > prises.length, commence:liste.length > 0, fini:fini && !prises.length, premier:premier,
+  return {n:prises.length, plan:plan, coupe:dues.length > prises.length, commence:liste.length > 0, fini:fini && !prises.length, essaye:fait > 0, paquets:paquets, premier:premier,
     prochain: quand ? {d:quand, n:Math.min(RDJ_MAX, liste.filter(function(x){ return x.d <= quand; }).length)} : null};
 }
 /* L'élève a-t-il déjà ouvert ou coché quelque chose dans sa classe ? */
@@ -2831,8 +2873,13 @@ function dejaVenu(cl){
 }
 /* Absent depuis une semaine au moins */
 function longueAbsence(){ var s = serie().jours; for (var i = 0; i < 7; i++) if (s[dansJours(-i)]) return false; return true; }
-function boutonCartes(page, ancre, texte){ return h("a",{class:"g-btn sur-couleur",href:"ressources/" + page + ".html#" + ancre,onclick:noterJour},["Commencer", h("span",{class:"lecteur-seul",text:" " + texte}), ic("fleche")]); }
+function boutonCartes(page, ancre, texte){ return h("a",{class:"g-btn sur-couleur",href:"ressources/" + page + ".html#" + ancre},["Commencer", h("span",{class:"lecteur-seul",text:" " + texte}), ic("fleche")]); }
 function nombreCartes(n, mots){ return h("p",{class:"g-rdj-n"},[h("strong",{text:String(n)}), h("span",{},[" " + mots, h("br"), "environ " + minutesCartes(n) + " min"])]); }
+/* Invitation aux flashcards (23.12.2026) : pour un élève déjà venu qui n'en a jamais fait, sur le chapitre de sa prochaine étape si possible */
+function inviteCartes(paquets, it){
+  var p = paquets.filter(function(x){ return x.it.ch === it.ch; })[0] || paquets.filter(function(x){ return x.it.c === it.c; })[0] || paquets[0]; if (!p) return null;
+  return h("p",{class:"g-invite"},[p.it.ch === it.ch ? "Pour mieux retenir ce chapitre, " : "Pour mieux retenir le cours, ", h("a",{href:"ressources/" + p.page + ".html#debut-" + p.paquet,text:"essayez " + p.n + " flashcards"}), ", environ " + minutesCartes(p.n) + " min."]);
+}
 /* Titre de l'accueil et carte principale, selon la situation de l'élève */
 function carteDuJour(cl){
   var j = cartesDuJour(cl), etape = revisionDuJour(cl);
@@ -2855,8 +2902,9 @@ function carteDuJour(cl){
   return {titre: neuf ? "Par où commencer\u00a0?" : "On continue\u00a0?", carte: etape ? bloc(" calme", "jaune", "Prochaine étape", [
     h("p",{class:"g-rdj-titre",text:etape.it.r.titre}),
     h("p",{class:"g-rdj-sous",text:(etape.fini ? "Tout est fait. La révision la plus récente, " : "") + sansParenthese(etape.it.c.titre) + ", " + etape.it.ch.titre}),
+    h("p",{class:"g-rdj-sous fort",text:texteEtape(etape.it.ch, etape.it.r) + (etape.it.r.duree ? " · " + etape.it.r.duree : "")}),
     lienRessource(etape.it, "g-btn", [neuf ? "Commencer" : "Continuer", h("span",{class:"lecteur-seul",text:", " + etape.it.r.titre}), ic("fleche")]),
-    rappel("g-rdj-rappel")]) : null};
+    rappel("g-rdj-rappel"), !j.commence && !j.essaye ? inviteCartes(j.paquets, etape.it) : null]) : null};
 }
 function lienRessource(it, cls, enfants){
   var u = lienSur(it.r.url);
@@ -2873,15 +2921,40 @@ function carteSerie(){
     sem.appendChild(h("li",{class:fait ? "fait" : auj ? "auj" : futur ? "futur" : null},[h("span",{"aria-hidden":"true",text:j[0]}),
       h("span",{class:"lecteur-seul",text:j[1] + (fait ? ", travaillé" : auj ? ", aujourd'hui, pas encore" : futur ? ", à venir" : ", pas travaillé")})]));
   });
-  var msg = !s.n ? "Ouvrez ou cochez une ressource aujourd'hui pour lancer votre série."
-    : s.aujourdhui ? "Une ressource demain, et la série passe à " + (s.n + 1) + "."
-    : "Ouvrez une ressource aujourd'hui pour garder votre série.";
+  /* 23.12.2026 : un jour compte après trois minutes de travail, une séance de flashcards finie ou une ressource cochée */
+  var tr = lire("espace-cours-travail-v1"), sec = tr && tr.j === jourDe(d) && tr.s > 0 ? +tr.s : 0, mn = Math.max(1, Math.ceil((180 - sec) / 60));
+  var msg = s.aujourdhui ? "Travaillez aussi demain, et la série passe à " + (s.n + 1) + "."
+    : sec ? "Encore " + (mn > 1 ? mn + " minutes" : "une minute") + " de travail pour " + (s.n ? "garder" : "lancer") + " votre série."
+    : "Trois minutes de travail ou une séance de flashcards suffisent pour " + (s.n ? "garder" : "lancer") + " votre série.";
   return h("section",{class:"g-serie","aria-labelledby":"serie-t"},[
     h("h2",{class:"g-label",id:"serie-t",text:"Votre série"}),
     h("p",{class:"g-serie-n"},[h("span",{class:"g-gros jaune",text:String(s.n)}), h("span",{class:"g-serie-mot",text:s.n > 1 ? "jours d'affilée" : s.n === 1 ? "jour d'affilée" : "jour pour l'instant"})]),
     h("p",{class:"g-serie-msg",text:msg}),
     sem
   ]);
+}
+/* Pied de page (23.12.2026, demande de Le K) : liens vers les trois sites de l'enseignant. L'adresse vient de la ressource du site, un lien retiré disparaît donc aussi d'ici. */
+var AUTRES_SITES = [["Fiscalab", "fiscalab", "ressources/fiscalab.html"], ["TaCompta", "tacompta", "https://klaidi-b.github.io/compta-pme/"], ["Œconomia", "oeconomia", "https://klaidi-b.github.io/oeconomia/"]];
+function liensAutresSites(){
+  if (etat.edition) return null;
+  var tout = toutesRessources(), l = AUTRES_SITES.map(function(x){
+    var it = tout.filter(function(y){ return (y.r.url || "") === x[2]; })[0];
+    return it ? h("li",{},[lienRessource(it, "pied-site-carte " + x[1], [h("strong",{text:x[0]}), lienExterne(x[2]) ? h("span",{class:"lecteur-seul",text:" (nouvel onglet)"}) : null, ic("fleche")])]) : null;
+  }).filter(Boolean);
+  return l.length ? h("nav",{class:"pied-sites","aria-labelledby":"pied-sites-t"},[h("p",{class:"g-label",id:"pied-sites-t",text:"À découvrir aussi"}), h("ul",{},l)]) : null;
+}
+/* Outils pour toutes les classes (23.12.2026) : un cours qui porte un « onglet » (Fiscalab) n'a plus d'onglet depuis la charte Geist.
+   Il a une carte sur la page Jouer, qui ouvre directement l'outil, et une autre au bas de chaque page (liensAutresSites). */
+function sectionOutils(w){
+  if (etat.edition) return;
+  coursOnglets().forEach(function(c){
+    var it = null;
+    chapitresPublics(c).some(function(ch){ return ch.ressources.some(function(r){ if (lienSur(r.url)){ it = {c:c, ch:ch, r:r}; return true; } return false; }); });
+    if (!it) return;
+    w.appendChild(h("section",{class:"g-outil",style:styleMatiere(c),"aria-labelledby":"outil-" + c.id},[
+      h("div",{class:"g-outil-texte"},[h("p",{class:"g-etiq noire petite",text:"Pour toutes les classes"}), h("h2",{id:"outil-" + c.id,text:c.onglet}), c.accroche ? h("p",{text:c.accroche}) : null]),
+      lienRessource(it, "g-btn sur-couleur", ["Essayer", h("span",{class:"lecteur-seul",text:" " + c.onglet}), ic("fleche")])]));
+  });
 }
 function accueilClasse(w, cl){
   var nom = sansParenthese(cl.nom), jour = carteDuJour(cl);
@@ -3019,6 +3092,7 @@ function pageJouer(w){
     if (b) w.appendChild(b);
     if (!j && !b) w.appendChild(h("p",{class:"vide-texte",text:"Pas encore de jeux pour la " + sansParenthese(ret.nom) + "."}));
   }
+  sectionOutils(w);
   var autres = h("nav",{class:"g-raccourcis","aria-labelledby":"jouer-autres"});
   fils.forEach(function(f){
     if (nbJeux(coursJeux(f))) autres.appendChild(h("a",{class:"g-raccourci",href:"#jeux-"+f.id},[h("strong",{text:"Mini-jeux"}), h("span",{text:f.nom})]));
@@ -3198,9 +3272,30 @@ function ligneAvancementReel(v){
   v.a.forEach(function(x){ s.appendChild(h("i",{class:x ? (x.best >= x.total ? "ok" : "part") : null, style:x && x.best < x.total ? "--p:" + Math.round(100 * x.best / x.total) + "%" : null})); });
   return h("span",{class:"av-reel"},[s, h("span",{text:v.texte})]);
 }
+/* ===== Parcours par chapitre (23.12.2026) : l'ordre conseillé se déduit du type et de la page, rien n'est à saisir.
+   Comprendre, S'entraîner, Mémoriser, Vérifier. Les compléments restent disponibles mais ne comptent pas dans l'avancement. ===== */
+var ETAPES = ["Comprendre", "S'entraîner", "Mémoriser", "Vérifier"];
+function pageRess(r){ var m = /^ressources\/([a-z0-9-]+)\.html/.exec(r.url || ""); return m ? m[1] : ""; }
+function estFlash(r){ return pageRess(r).indexOf("flashcards-") === 0; }
+function estComplement(ch, r){ return r.type === "remediation" || (pageRess(r) === "revisions-espacees" && ch.ressources.some(estFlash) && ch.ressources.some(function(x){ return rangEtape(x) !== 2 && x.type !== "remediation"; })); }
+function rangEtape(r){
+  if (estFlash(r) || pageRess(r) === "revisions-espacees") return 2;
+  if (pageRess(r).indexOf("maitrise-") === 0 || r.type === "ticket" || r.type === "quiz") return 3;
+  return r.type === "cours" || r.type === "video" || r.type === "document" ? 0 : 1;
+}
+function parcours(ch){
+  var l = ch.ressources.map(function(r, i){ return {r:r, i:i, rang:rangEtape(r), plus:estComplement(ch, r)}; });
+  l.sort(function(a, b){ return (a.plus ? 1 : 0) - (b.plus ? 1 : 0) || a.rang - b.rang || a.i - b.i; });
+  var n = l.filter(function(x){ return !x.plus; }).length;
+  l.forEach(function(x, i){ x.no = i + 1; x.sur = n; x.nom = x.r.type === "remediation" ? "Après l'évaluation" : ETAPES[x.rang]; });
+  return l;
+}
+function etapesChap(ch){ return parcours(ch).filter(function(x){ return !x.plus; }).map(function(x){ return x.r; }); }
+function etapeDe(ch, r){ return parcours(ch).filter(function(x){ return x.r === r; })[0] || null; }
+function texteEtape(ch, r){ var e = etapeDe(ch, r); return !e ? "" : e.plus ? "En complément" : e.sur > 1 ? "Étape " + e.no + " sur " + e.sur + ", " + e.nom.charAt(0).toLowerCase() + e.nom.slice(1) : e.nom; }
 function etatChapitre(c, ch){
   var t = 0, n = 0, o = faits();
-  ch.ressources.forEach(function(r){ if (!lienSur(r.url)) return; t++; if (o[cleRess(c, r)]) n++; });
+  etapesChap(ch).forEach(function(r){ if (!lienSur(r.url)) return; t++; if (o[cleRess(c, r)]) n++; });
   return {total:t, faits:n, cle:t && n === t ? "fait" : n ? "encours" : "afaire"};
 }
 function numChap(ch, i, n){ var m = /^chapitre\s+(\d+)/i.exec(ch.titre || ""), mot = (ch.titre || "").split(/[,:]/)[0].trim(); /* étape 9 (09.12.2026) : un chapitre sans numéro garde son nom (« Révision générale ») */
@@ -3283,7 +3378,7 @@ function carteEtape(c, chs, suite){
       h("p",{class:"g-etape-ou",text:"Avant l'évaluation, reprenez une révision dans les chapitres ci-dessous."})])]);
   var chS = null, iS = 0;
   chs.forEach(function(ch, i){ if (!chS && ch.ressources.indexOf(suite) !== -1){ chS = ch; iS = i; } });
-  var ou = (chS ? (/^chapitre\s/i.test(chS.titre) ? "" : numChap(chS, iS, chs.length).long + " · ") + chS.titre + " · " : "") + (TYPES[suite.type] || "Document") + (suite.duree ? " · " + suite.duree : "");
+  var ou = (chS ? (/^chapitre\s/i.test(chS.titre) ? "" : numChap(chS, iS, chs.length).long + " · ") + chS.titre + " · " : "") + (chS ? texteEtape(chS, suite) : TYPES[suite.type] || "Document") + (suite.duree ? " · " + suite.duree : "");
   return h("section",{class:"g-etape","aria-labelledby":"etape-t"},[
     h("div",{class:"g-etape-texte"},[h("p",{class:"g-etiq jaune",id:"etape-t",text:"Prochaine étape"}),
       h("p",{class:"g-etape-titre",text:suite.titre}), h("p",{class:"g-etape-ou",text:ou}), ligneAvancementReel(avancementReel(suite))]),
@@ -3333,7 +3428,7 @@ function pageCours(w, f, c){
     h("button",{class:"btn petit",onclick:function(){ c.archive = !c.archive; if (!c.archive) delete c.archive; marquer(); toast(c.archive ? "Cours archivé. Les élèves ne le verront plus après la publication." : "Cours désarchivé."); },text:c.archive ? "Désarchiver" : "Archiver"})
   ]));
   if (etat.edition || c.archive){ if (voisins) tete.appendChild(voisins); w.appendChild(tete); }
-  var lecture = !etat.edition;
+  var lecture = !etat.edition, etroit = matchMedia("(max-width:620px)").matches; /* 23.12.2026 : sur téléphone, seul le chapitre en cours est ouvert */
   if (lecture && chs.length > 1){
     var bande = h("nav",{class:"bande-chap","aria-label":"Chapitres du cours"});
     chs.forEach(function(ch, i){ var e = etatChapitre(c, ch); bande.appendChild(h("a",{href:"#"+c.id,"data-chap":"chap-" + ch.id,onclick:function(ev){ ev.preventDefault(); allerChapitre("chap-" + ch.id); }},[pointEtat(e, "som-pt"), numChap(ch, i, chs.length).court, h("span",{class:"lecteur-seul",text:" " + ch.titre + ", " + (e.cle === "fait" ? "fait" : e.faits + " fait sur " + e.total)})])); });
@@ -3352,8 +3447,8 @@ function pageCours(w, f, c){
     if (lecture){
       /* Chapitre fait : replié (le titre et le compte restent visibles, un toucher le rouvre) */
       if (chapOuvert.__cours !== c.id) chapOuvert = {__cours:c.id};  /* un chapitre qu'on vient de finir reste ouvert tant qu'on reste sur ce cours */
-      var cleOuv = c.id + ":" + ch.id, ouvert = cleOuv in chapOuvert ? chapOuvert[cleOuv] : !(ec.cle === "fait" && chs.length > 2);
-      chapOuvert[cleOuv] = ouvert;
+      var cleOuv = c.id + ":" + ch.id, ouvert = cleOuv in chapOuvert ? chapOuvert[cleOuv] : etroit && chs.length > 1 ? !!ici : !(ec.cle === "fait" && chs.length > 2);
+      if (ouvert) chapOuvert[cleOuv] = true;
       corpsChap = h("div",{class:"chap-corps",id:idSec + "-corps",hidden:ouvert ? null : true});
       var bt = h("button",{type:"button",class:"chap-tete","aria-expanded":ouvert ? "true" : "false","aria-controls":idSec + "-corps",onclick:function(){ var o = bt.getAttribute("aria-expanded") !== "true"; chapOuvert[cleOuv] = o; bt.setAttribute("aria-expanded", o ? "true" : "false"); corpsChap.hidden = !o; }},[
         pointEtat(ec, "chap-etat"),
@@ -3369,22 +3464,24 @@ function pageCours(w, f, c){
     if (ch.objectif) corpsChap.appendChild(h("p",{class:"objectif",text:ch.objectif}));
     if (etat.edition) sec.appendChild(h("p",{class:"code-pe"},[h("span",{class:"etiquette",text:"Plan d'études : " + (ch.code || "code à compléter")})]));
     if (ch.ressources.length){
-      var l = h("div",{class:"liste"});
-      ch.ressources.forEach(function(r, k){
+      var l = h(lecture ? "ol" : "div",{class:"liste" + (lecture ? " parcours" : "")}), plus = lecture ? h("ul",{class:"liste parcours"}) : null;
+      (lecture ? parcours(ch) : ch.ressources).forEach(function(x, k){
+        var r = lecture ? x.r : x;
         var outils = etat.edition ? h("span",{class:"outils"},[
           h("button",{class:"btn petit",onclick:function(){ deplacer(ch.ressources,k,-1); },"aria-label":"Monter",text:"↑"}),
           h("button",{class:"btn petit",onclick:function(){ editerRessource(ch,r); },text:"Modifier"}),
           r.par ? h("span",{class:"par",text:"Ajouté par " + nomDe(r.par)}) : null
         ]) : null;
-        var ligne = ligneRessource({r:r,ch:ch,c:c,f:f}, false, outils);
+        var ligne = ligneRessource({r:r,ch:ch,c:c,f:f}, false, outils, lecture ? x : null);
         if (lecture){
           var tt = ligne.querySelector(".ress-titre");
           if (r === suite){ ligne.classList.add("prochain"); if (tt) tt.insertBefore(h("span",{class:"tag-prochain",text:"Prochain"}), tt.childNodes[1] || null); }
           var av = ligneAvancementReel(avancementReel(r)); if (av && tt) tt.appendChild(av);
         }
-        l.appendChild(ligne);
+        if (lecture) (x.plus ? plus : l).appendChild(h("li",{},[ligne])); else l.appendChild(ligne);
       });
-      corpsChap.appendChild(l);
+      if (l.firstChild) corpsChap.appendChild(l);
+      if (plus && plus.firstChild){ if (l.firstChild) corpsChap.appendChild(h("p",{class:"g-label complement",text:"En complément"})); corpsChap.appendChild(plus); }
     } else corpsChap.appendChild(h("p",{class:"vide-texte",text:"Supports à venir."}));
     if (etat.edition) sec.appendChild(h("div",{class:"outils"},[
       h("button",{class:"btn petit",onclick:function(){ editerRessource(ch,null); },text:"+ Ressource"}),

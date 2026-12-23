@@ -340,6 +340,8 @@ a.btn{text-decoration:none}.btn.sec{background:transparent;color:var(--texte);bo
     ids.forEach(function(id){ if (r[id]) comptes[r[id]]++; else passees++; });
     seance = null;
     if (dujour && auBout) compterRdj(passees, true);
+    var notees = comptes[1] + comptes[2] + comptes[3]; /* série : séance menée au bout, ou dix cartes évaluées */
+    if (window.EC_JOUR && ((auBout && notees) || notees >= 10)) window.EC_JOUR();
     var n = dues(p).length, pr = prochain(p);
     var rappel = n ? "Il reste " + nbCartes(n) + " à revoir aujourd'hui." : pr ? "Prochain rappel " + dateLisible(pr) + "." : "";
     var l = h("ul", {"class":"fc-bilan"},
