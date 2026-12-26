@@ -16,81 +16,317 @@
    "id": "ie",
    "nom": "Interne ou externe",
    "cours": 1,
+   "pre": [],
    "rappel": [
     "Un changement interne découle d'une décision de l'entreprise elle-même.",
     "Un changement externe vient de son environnement. Il s'impose à elle.",
     "Un changement externe entraîne souvent un ou plusieurs changements internes."
-   ]
+   ],
+   "lecon": {
+    "objectif": "Dire si un changement est interne ou externe.",
+    "points": [
+     "Un changement interne vient d'une décision de l'entreprise.",
+     "Un changement externe vient de l'environnement. Il s'impose à l'entreprise.",
+     "Un changement externe entraîne souvent un changement interne."
+    ],
+    "exemple": {
+     "situation": "Les clients demandent de plus en plus à être livrés à domicile.",
+     "etapes": [
+      "La demande vient des clients, pas de l'entreprise. C'est un changement externe.",
+      "L'entreprise décide alors de créer un service de livraison. C'est un changement interne.",
+      "Le changement externe a entraîné un changement interne."
+     ]
+    },
+    "guide": {
+     "id": "g-ie",
+     "q": "La direction décide d'ouvrir le magasin le samedi. Quel est ce changement ?",
+     "a": [
+      "Interne",
+      "Externe"
+     ],
+     "h": "Qui a pris la décision ?",
+     "e": "C'est une décision de l'entreprise. Le changement est interne."
+    }
+   }
   },
   {
    "id": "pomoc",
    "nom": "Modèle POMOC",
    "cours": 1,
+   "pre": [
+    "ie"
+   ],
    "rappel": [
     "POMOC classe les changements internes en cinq types.",
     "Produit, de nouveaux produits ou services. Outil, des outils, des machines, des locaux. Métier, de nouvelles compétences à acquérir.",
     "Organisation, les structures, les processus, les personnes. Culture, les valeurs, les comportements, les priorités."
-   ]
+   ],
+   "lecon": {
+    "objectif": "Classer un changement interne avec le modèle POMOC.",
+    "points": [
+     "POMOC classe les changements internes en cinq types.",
+     "Produit, un nouveau produit ou service. Outil, une machine, un logiciel, des locaux. Métier, de nouvelles compétences à apprendre.",
+     "Organisation, les services, les processus, les personnes. Culture, les valeurs et les comportements."
+    ],
+    "exemple": {
+     "situation": "Le bureau s'équipe d'un nouveau logiciel de commandes, et les employés suivent une formation.",
+     "etapes": [
+      "Le logiciel est un outil de travail. C'est le type Outil.",
+      "Les employés doivent apprendre à l'utiliser. C'est le type Métier.",
+      "Un même changement peut toucher plusieurs types."
+     ]
+    },
+    "guide": {
+     "id": "g-pomoc",
+     "q": "Une boulangerie propose désormais des sandwichs véganes. Quel type POMOC ?",
+     "a": [
+      "Produit",
+      "Outil",
+      "Culture"
+     ],
+     "h": "Qu'est-ce qui est nouveau pour les clients ?",
+     "e": "Le sandwich végane est un nouveau produit. C'est le type Produit."
+    }
+   }
   },
   {
    "id": "micro",
    "nom": "Micro-environnement",
    "cours": 2,
+   "pre": [
+    "ie"
+   ],
    "rappel": [
     "Le micro-environnement regroupe les acteurs que l'entreprise peut influencer.",
     "Ils sont cinq. Les clients (ou bénéficiaires dans le secteur public), les concurrents, les fournisseurs, les fournisseurs de capitaux, les syndicats et le patronat.",
     "Le macro-environnement, lui, échappe à l'influence de l'entreprise."
-   ]
+   ],
+   "lecon": {
+    "objectif": "Reconnaître un acteur du micro-environnement.",
+    "points": [
+     "Le micro-environnement regroupe les acteurs que l'entreprise peut influencer.",
+     "Ils sont cinq. Les clients, les concurrents, les fournisseurs, les fournisseurs de capitaux, les syndicats et le patronat.",
+     "Le macro-environnement, lui, échappe à l'entreprise."
+    ],
+    "exemple": {
+     "situation": "Une entreprise voisine baisse ses prix de 20 %.",
+     "etapes": [
+      "Le changement vient d'une autre entreprise qui vend la même chose.",
+      "C'est un concurrent.",
+      "L'entreprise peut réagir, par exemple en changeant son offre. Le concurrent fait donc partie du micro-environnement."
+     ]
+    },
+    "guide": {
+     "id": "g-micro",
+     "q": "Un grossiste annonce des délais de livraison deux fois plus longs. Quel acteur est à l'origine du changement ?",
+     "a": [
+      "Un fournisseur",
+      "Un client",
+      "Un concurrent"
+     ],
+     "h": "Le grossiste vend quelque chose à l'entreprise.",
+     "e": "Le grossiste livre des marchandises à l'entreprise. C'est un fournisseur."
+    }
+   }
   },
   {
    "id": "pestel",
    "nom": "Modèle PESTEL",
    "cours": 2,
+   "pre": [
+    "micro"
+   ],
    "rappel": [
     "PESTEL sert à repérer les changements du macro-environnement.",
     "Politique, Économique, Socio-culturel, Technologique, Écologique, Légal.",
     "Une loi ou un règlement en vigueur relève du facteur Légal. Un débat ou une décision des autorités relève du facteur Politique."
-   ]
+   ],
+   "lecon": {
+    "objectif": "Classer un changement du macro-environnement avec PESTEL.",
+    "points": [
+     "PESTEL sert à repérer les changements du macro-environnement.",
+     "Politique, Économique, Socio-culturel, Technologique, Écologique, Légal.",
+     "Une loi en vigueur relève du facteur Légal. Un débat des autorités relève du facteur Politique."
+    ],
+    "exemple": {
+     "situation": "Le paiement par smartphone se généralise dans les commerces.",
+     "etapes": [
+      "Le changement vient d'une nouvelle façon de payer.",
+      "Il repose sur une technique nouvelle, le smartphone.",
+      "C'est le facteur Technologique."
+     ]
+    },
+    "guide": {
+     "id": "g-pestel",
+     "q": "Le chômage augmente et les ménages dépensent moins. Quel facteur PESTEL ?",
+     "a": [
+      "Économique",
+      "Socio-culturel",
+      "Politique"
+     ],
+     "h": "Le chômage et les dépenses concernent l'argent et l'emploi.",
+     "e": "Le chômage et les dépenses des ménages relèvent du facteur Économique."
+    }
+   }
   },
   {
    "id": "causes",
    "nom": "Causes et impacts",
    "cours": 2,
+   "pre": [
+    "pestel"
+   ],
    "rappel": [
     "Les changements sont interdépendants. Un changement peut en entraîner un autre.",
     "Un même changement peut être positif pour les uns et négatif pour les autres.",
     "Un changement a souvent plusieurs causes et plusieurs conséquences. Un impact positif est une opportunité, un impact négatif est un risque ou une menace."
-   ]
+   ],
+   "lecon": {
+    "objectif": "Repérer les causes et les impacts d'un changement.",
+    "points": [
+     "Un changement peut en entraîner un autre. Les changements sont liés.",
+     "Un même changement peut être positif pour les uns et négatif pour les autres.",
+     "Un impact positif est une opportunité. Un impact négatif est un risque ou une menace."
+    ],
+    "exemple": {
+     "situation": "Une entreprise de logistique installe des robots qui trient les colis.",
+     "etapes": [
+      "Pour l'entreprise, le tri est plus rapide. C'est positif.",
+      "Pour les employés du tri, le poste peut disparaître. C'est négatif.",
+      "Pour les clients, les livraisons sont plus rapides. C'est positif."
+     ]
+    },
+    "guide": {
+     "id": "g-causes",
+     "q": "Pendant le Covid, les restaurants ferment et les services de livraison se développent. Que montre cet exemple ?",
+     "a": [
+      "Un changement peut être positif pour les uns et négatif pour les autres",
+      "Un changement touche toujours tout le monde de la même façon",
+      "Un changement a une seule conséquence, toujours négative"
+     ],
+     "h": "Comparez la situation des restaurants et celle des livreurs.",
+     "e": "Le même changement est négatif pour les restaurants et positif pour la livraison."
+    }
+   }
   },
   {
    "id": "strat",
    "nom": "Stratégie, mission, vision",
    "cours": 3,
+   "pre": [
+    "causes"
+   ],
    "rappel": [
     "La stratégie est l'orientation à long terme. Ses décisions ont des effets sur plusieurs années.",
     "Les activités opérationnelles sont les tâches de tous les jours.",
     "La mission est la raison d'être actuelle. La vision décrit le futur visé. Les objectifs disent concrètement comment y arriver."
-   ]
+   ],
+   "lecon": {
+    "objectif": "Distinguer la stratégie, la mission et la vision.",
+    "points": [
+     "La stratégie est l'orientation à long terme. Ses décisions comptent sur plusieurs années.",
+     "Les activités opérationnelles sont les tâches de tous les jours.",
+     "La mission est la raison d'être. La vision décrit le futur visé. Les objectifs disent comment y arriver."
+    ],
+    "exemple": {
+     "situation": "LémanVélo SA vend et répare des vélos à Genève.",
+     "etapes": [
+      "« Nous vendons et entretenons des vélos à Genève. » C'est la mission, la raison d'être.",
+      "« Nous voulons devenir la référence du vélo dans le canton. » C'est la vision, le futur visé.",
+      "« Ouvrir un deuxième magasin d'ici trois ans » est une décision stratégique. Répondre à un courriel est une activité opérationnelle."
+     ]
+    },
+    "guide": {
+     "id": "g-strat",
+     "q": "Fusionner avec une entreprise concurrente. Est-ce stratégique ou opérationnel ?",
+     "a": [
+      "Stratégique",
+      "Opérationnel"
+     ],
+     "h": "Cette décision compte-t-elle pour un jour ou pour plusieurs années ?",
+     "e": "Une fusion change l'entreprise pour des années. C'est une décision stratégique."
+    }
+   }
   },
   {
    "id": "smart",
    "nom": "Objectifs SMART",
    "cours": 3,
+   "pre": [
+    "strat"
+   ],
    "rappel": [
     "Un objectif utile est SMART.",
     "Spécifique (précis), Mesurable (vérifiable avec un chiffre), Atteignable (possible avec les efforts prévus), Réaliste (les moyens existent), Temporel (une échéance précise).",
     "« Améliorer les ventes » n'est pas SMART. « Augmenter de 10 % les ventes entre janvier et décembre 2027 » l'est."
-   ]
+   ],
+   "lecon": {
+    "objectif": "Reconnaître et écrire un objectif SMART.",
+    "points": [
+     "Un objectif utile est SMART.",
+     "Spécifique (précis), Mesurable (avec un chiffre), Atteignable (possible), Réaliste (les moyens existent), Temporel (une date).",
+     "« Améliorer les ventes » n'est pas SMART. On ne sait ni de combien, ni pour quand."
+    ],
+    "exemple": {
+     "situation": "Objectif de départ, « Nous voulons plus de clients ».",
+     "etapes": [
+      "Combien de clients ? On ne sait pas. Il manque le critère Mesurable.",
+      "Pour quand ? On ne sait pas. Il manque le critère Temporel.",
+      "Version SMART, « Gagner 50 nouveaux clients réguliers d'ici le 30 juin 2027 »."
+     ]
+    },
+    "guide": {
+     "id": "g-smart",
+     "q": "« Réduire de 30 % la consommation de papier du bureau. » Quel critère SMART manque ?",
+     "a": [
+      "Temporel",
+      "Mesurable",
+      "Spécifique"
+     ],
+     "h": "Cherchez une date dans l'objectif.",
+     "e": "Il y a un chiffre, mais pas de date. Il manque le critère Temporel."
+    }
+   }
   },
   {
    "id": "resist",
    "nom": "Résistances et courbe",
    "cours": 3,
+   "pre": [
+    "strat"
+   ],
    "rappel": [
     "Six formes de résistance. Accepter sans s'investir, exagérer les risques, se montrer indisponible, critiquer les responsables, cacher des informations, donner la priorité à d'autres tâches.",
     "La courbe du changement a cinq phases. Déni, colère, marchandage, découragement, acceptation.",
     "Ces réactions sont normales et passagères."
-   ]
+   ],
+   "lecon": {
+    "objectif": "Reconnaître une résistance et une phase de la courbe du changement.",
+    "points": [
+     "Face à un changement, on résiste souvent au début. Par exemple refuser de s'investir, exagérer les risques ou se dire indisponible.",
+     "La courbe du changement a cinq phases. Déni, colère, marchandage, découragement, acceptation.",
+     "Ces réactions sont normales et passagères."
+    ],
+    "exemple": {
+     "situation": "Samir apprend qu'il travaillera un jour par semaine à la maison.",
+     "etapes": [
+      "« Dans six mois, on travaillera comme avant. » Il refuse d'y croire. C'est le déni.",
+      "« La direction décide tout sans nous ! » Il est fâché. C'est la colère.",
+      "« Finalement, je me concentre mieux à la maison. » Il y trouve des avantages. C'est l'acceptation."
+     ]
+    },
+    "guide": {
+     "id": "g-resist",
+     "q": "« D'accord pour le télétravail, mais seulement si je choisis mon jour. » Quelle phase de la courbe ?",
+     "a": [
+      "Le marchandage",
+      "Le déni",
+      "L'acceptation"
+     ],
+     "h": "Samir accepte, mais il pose une condition.",
+     "e": "Samir négocie une condition. C'est le marchandage."
+    }
+   }
   }
  ],
  "questions": [

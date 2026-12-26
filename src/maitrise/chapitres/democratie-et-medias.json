@@ -16,80 +16,317 @@
    "id": "suisse",
    "nom": "La Suisse en bref",
    "cours": 1,
+   "pre": [],
    "rappel": [
     "La Suisse compte 26 cantons.",
     "Elle a quatre langues nationales, l'allemand, le français, l'italien et le romanche.",
     "L'ancienne Confédération date de 1291 (Uri, Schwytz, Unterwald). La Suisse est un État fédéral depuis 1848, avec sa Constitution fédérale."
-   ]
+   ],
+   "lecon": {
+    "objectif": "Connaître les repères de base sur la Suisse.",
+    "points": [
+     "La Suisse compte 26 cantons.",
+     "Elle a quatre langues nationales, l'allemand, le français, l'italien et le romanche.",
+     "L'ancienne Confédération date de 1291. La Suisse est un État fédéral depuis 1848, avec sa Constitution fédérale."
+    ],
+    "exemple": {
+     "situation": "Une collègue venue de France vous demande comment la Suisse est organisée.",
+     "etapes": [
+      "Vous lui expliquez que le pays est divisé en 26 cantons, dont Genève.",
+      "Vous ajoutez qu'on y parle quatre langues nationales.",
+      "Vous précisez que la Suisse moderne, avec sa Constitution fédérale, date de 1848."
+     ]
+    },
+    "guide": {
+     "id": "g-suisse",
+     "q": "Combien de langues nationales la Suisse compte-t-elle ?",
+     "a": [
+      "Quatre",
+      "Trois",
+      "Deux"
+     ],
+     "h": "Pensez au romanche.",
+     "e": "Allemand, français, italien et romanche. Il y a quatre langues nationales."
+    }
+   }
   },
   {
    "id": "droit",
    "nom": "Le droit suisse",
    "cours": 1,
+   "pre": [
+    "suisse"
+   ],
    "rappel": [
     "Le droit privé règle les rapports entre les personnes, par exemple le contrat d'apprentissage. Le droit public règle l'organisation de l'État et les rapports entre les individus et l'État.",
     "La Constitution fédérale est au sommet. Viennent ensuite les lois, puis les ordonnances, puis les règlements.",
     "Un texte ne peut jamais contredire un texte placé au-dessus de lui."
-   ]
+   ],
+   "lecon": {
+    "objectif": "Distinguer le droit privé du droit public et ranger les textes du droit.",
+    "points": [
+     "Le droit privé règle les rapports entre les personnes, par exemple le contrat d'apprentissage.",
+     "Le droit public règle l'organisation de l'État et les rapports entre les individus et l'État.",
+     "La Constitution est au sommet, puis les lois, les ordonnances et les règlements. Un texte ne contredit jamais un texte placé au-dessus."
+    ],
+    "exemple": {
+     "situation": "Vous signez votre contrat d'apprentissage avec votre entreprise.",
+     "etapes": [
+      "Le contrat lie deux personnes, vous et votre employeur.",
+      "L'État n'est pas une des deux parties.",
+      "C'est donc du droit privé."
+     ]
+    },
+    "guide": {
+     "id": "g-droit",
+     "q": "Quel texte est placé tout en haut du droit suisse ?",
+     "a": [
+      "La Constitution fédérale",
+      "Une loi fédérale",
+      "Une ordonnance"
+     ],
+     "h": "C'est la « superloi ».",
+     "e": "La Constitution fédérale est au sommet. Les autres textes ne peuvent pas la contredire."
+    }
+   }
   },
   {
    "id": "fond",
    "nom": "Droits fondamentaux et devoirs",
    "cours": 1,
+   "pre": [
+    "droit"
+   ],
    "rappel": [
     "Les droits fondamentaux protègent chaque être humain. Droit à la vie (la peine de mort est interdite), protection des enfants et des jeunes, aide en cas de détresse, enseignement de base gratuit.",
     "Les devoirs des citoyens sont le respect de la loi, le devoir fiscal, le devoir militaire (ou service civil), le devoir scolaire et le devoir civique."
-   ]
+   ],
+   "lecon": {
+    "objectif": "Reconnaître un droit fondamental et un devoir du citoyen.",
+    "points": [
+     "Les droits fondamentaux protègent chaque être humain. Par exemple le droit à la vie (la peine de mort est interdite) ou un enseignement de base gratuit.",
+     "Ils figurent dans la Constitution fédérale.",
+     "Les devoirs des citoyens sont le respect de la loi, le devoir fiscal, le devoir militaire (ou service civil), le devoir scolaire et le devoir civique."
+    ],
+    "exemple": {
+     "situation": "Une personne n'a plus d'argent pour se nourrir et se loger.",
+     "etapes": [
+      "Elle est dans une situation de détresse.",
+      "La Constitution lui donne le droit d'être aidée.",
+      "C'est un droit fondamental, l'aide en cas de détresse."
+     ]
+    },
+    "guide": {
+     "id": "g-fond",
+     "q": "Payer ses impôts quand on a un revenu, c'est…",
+     "a": [
+      "Un devoir, le devoir fiscal",
+      "Un droit fondamental",
+      "Un droit politique"
+     ],
+     "h": "Est-ce quelque chose qu'on reçoit ou qu'on doit faire ?",
+     "e": "Payer ses impôts est une obligation. C'est le devoir fiscal."
+    }
+   }
   },
   {
    "id": "pol",
    "nom": "Droits politiques",
    "cours": 1,
+   "pre": [
+    "droit"
+   ],
    "rappel": [
     "Droit de vote, accepter, rejeter ou s'abstenir lors d'une votation. Droit d'élection, choisir ses représentants. Droit d'éligibilité, être candidat.",
     "Droit de référendum, demander une votation sur une loi déjà votée par le Parlement. Droit d'initiative, proposer de modifier la Constitution.",
     "La population, ce sont tous les habitants. Le peuple, ce sont les personnes qui ont le droit de voter et d'être élues."
-   ]
+   ],
+   "lecon": {
+    "objectif": "Reconnaître les droits politiques.",
+    "points": [
+     "Droit de vote, accepter, rejeter ou s'abstenir lors d'une votation. Droit d'élection, choisir ses représentants. Droit d'éligibilité, être candidat.",
+     "Droit de référendum, demander une votation sur une loi votée par le Parlement. Droit d'initiative, proposer de modifier la Constitution.",
+     "Le peuple, ce sont les personnes qui ont le droit de voter. La population, ce sont tous les habitants."
+    ],
+    "exemple": {
+     "situation": "Le Parlement vient d'adopter une loi. Des citoyens ne sont pas d'accord.",
+     "etapes": [
+      "La loi est déjà votée par le Parlement.",
+      "Les citoyens récoltent des signatures pour que le peuple vote sur cette loi.",
+      "Ils utilisent le droit de référendum."
+     ]
+    },
+    "guide": {
+     "id": "g-pol",
+     "q": "Des citoyens proposent d'ajouter un article à la Constitution. Quel droit utilisent-ils ?",
+     "a": [
+      "Le droit d'initiative",
+      "Le droit de référendum",
+      "Le droit d'éligibilité"
+     ],
+     "h": "Ils proposent quelque chose de nouveau. Ils ne réagissent pas à une loi.",
+     "e": "Proposer de modifier la Constitution, c'est le droit d'initiative."
+    }
+   }
   },
   {
    "id": "fede",
    "nom": "Le fédéralisme",
    "cours": 1,
+   "pre": [
+    "suisse"
+   ],
    "rappel": [
     "Le pouvoir est partagé entre la Confédération, les cantons et les communes.",
     "Confédération, par exemple l'armée, les relations avec l'étranger, les routes nationales. Canton, par exemple les écoles, les hôpitaux, la police. Commune, par exemple la voirie, les pompiers, la police municipale.",
     "Un État moderne réunit trois critères, un territoire, une population et un pouvoir politique."
-   ]
+   ],
+   "lecon": {
+    "objectif": "Dire quel niveau de l'État s'occupe d'une tâche.",
+    "points": [
+     "Le pouvoir est partagé entre la Confédération, les cantons et les communes.",
+     "Confédération, par exemple l'armée et les routes nationales. Canton, les écoles, les hôpitaux, la police. Commune, la voirie et les pompiers.",
+     "Un État réunit trois critères, un territoire, une population et un pouvoir politique."
+    ],
+    "exemple": {
+     "situation": "Vous habitez à Plan-les-Ouates. Qui s'occupe de l'école secondaire II ?",
+     "etapes": [
+      "L'école est une tâche que les cantons gèrent eux-mêmes.",
+      "C'est pourquoi les écoles ne sont pas les mêmes à Genève et en Valais.",
+      "Le niveau responsable est donc le canton."
+     ]
+    },
+    "guide": {
+     "id": "g-fede",
+     "q": "Qui s'occupe de l'armée ?",
+     "a": [
+      "La Confédération",
+      "Le canton",
+      "La commune"
+     ],
+     "h": "L'armée défend tout le pays.",
+     "e": "La défense du pays est une tâche de la Confédération."
+    }
+   }
   },
   {
    "id": "pouv",
    "nom": "La séparation des pouvoirs",
    "cours": 2,
+   "pre": [
+    "fede"
+   ],
    "rappel": [
     "Le pouvoir législatif élabore, modifie et adopte les lois.",
     "Le pouvoir exécutif met en œuvre les lois et gouverne. Le pouvoir judiciaire rend la justice en appliquant les lois.",
     "Séparer les pouvoirs évite qu'une seule personne ait tout le pouvoir et limite les abus. Chaque pouvoir contrôle les autres."
-   ]
+   ],
+   "lecon": {
+    "objectif": "Distinguer les trois pouvoirs.",
+    "points": [
+     "Le pouvoir législatif fait les lois.",
+     "Le pouvoir exécutif applique les lois et gouverne. Le pouvoir judiciaire rend la justice.",
+     "On sépare les pouvoirs pour qu'une seule personne n'ait pas tout le pouvoir. Chaque pouvoir contrôle les autres."
+    ],
+    "exemple": {
+     "situation": "Une nouvelle loi sur la circulation entre en vigueur.",
+     "etapes": [
+      "Le Parlement a voté la loi. C'est le pouvoir législatif.",
+      "Le gouvernement la met en œuvre. C'est le pouvoir exécutif.",
+      "Un tribunal juge une personne qui ne la respecte pas. C'est le pouvoir judiciaire."
+     ]
+    },
+    "guide": {
+     "id": "g-pouv",
+     "q": "Quel pouvoir rend la justice ?",
+     "a": [
+      "Le pouvoir judiciaire",
+      "Le pouvoir législatif",
+      "Le pouvoir exécutif"
+     ],
+     "h": "Pensez au mot « juge ».",
+     "e": "Les tribunaux rendent la justice. C'est le pouvoir judiciaire."
+    }
+   }
   },
   {
    "id": "auto",
    "nom": "Les autorités à chaque niveau",
    "cours": 2,
+   "pre": [
+    "pouv"
+   ],
    "rappel": [
     "Confédération. Le Parlement (Conseil national et Conseil des États), le Conseil fédéral (7 membres), le Tribunal fédéral.",
     "Canton de Genève. Le Grand Conseil, le Conseil d'État (7 membres), les tribunaux cantonaux.",
     "Commune. Le Conseil municipal, le Conseil administratif ou le maire. Il n'y a pas de pouvoir judiciaire communal."
-   ]
+   ],
+   "lecon": {
+    "objectif": "Nommer les autorités de chaque niveau.",
+    "points": [
+     "Confédération. Le Parlement (Conseil national et Conseil des États), le Conseil fédéral (7 membres), le Tribunal fédéral.",
+     "Canton de Genève. Le Grand Conseil, le Conseil d'État (7 membres), les tribunaux cantonaux.",
+     "Commune. Le Conseil municipal, et le Conseil administratif ou le maire. Il n'y a pas de tribunal communal."
+    ],
+    "exemple": {
+     "situation": "Qui fait les lois du canton de Genève ?",
+     "etapes": [
+      "Faire les lois, c'est le pouvoir législatif.",
+      "Au niveau du canton, le pouvoir législatif est le Grand Conseil.",
+      "Le Conseil d'État, lui, gouverne le canton. C'est l'exécutif."
+     ]
+    },
+    "guide": {
+     "id": "g-auto",
+     "q": "Quel est le gouvernement de la Suisse ?",
+     "a": [
+      "Le Conseil fédéral",
+      "Le Conseil national",
+      "Le Grand Conseil"
+     ],
+     "h": "Le gouvernement compte 7 membres au niveau fédéral.",
+     "e": "Le Conseil fédéral, avec ses 7 membres, est le gouvernement de la Suisse."
+    }
+   }
   },
   {
    "id": "demo",
    "nom": "Démocratie ou dictature",
    "cours": 1,
+   "pre": [
+    "pol"
+   ],
    "rappel": [
     "En démocratie, des élections libres ont lieu régulièrement, le peuple décide qui a le pouvoir et les médias sont libres de critiquer.",
     "En dictature (autocratie), il n'y a pas d'élections libres. Un petit groupe ou un chef unique a tout le pouvoir.",
     "Les médias y sont contrôlés, la critique est interdite et les opposants risquent la prison."
-   ]
+   ],
+   "lecon": {
+    "objectif": "Distinguer une démocratie d'une dictature.",
+    "points": [
+     "En démocratie, des élections libres ont lieu régulièrement. Le peuple décide qui a le pouvoir.",
+     "Les médias sont libres de critiquer les autorités.",
+     "En dictature, il n'y a pas d'élections libres. Un chef ou un petit groupe a tout le pouvoir, et les opposants risquent la prison."
+    ],
+    "exemple": {
+     "situation": "Pays imaginaire. Le même chef dirige depuis trente ans, sans élection, et un journal qui le critique est fermé.",
+     "etapes": [
+      "Il n'y a pas d'élections libres.",
+      "Les médias ne peuvent pas critiquer.",
+      "Ce pays est une dictature."
+     ]
+    },
+    "guide": {
+     "id": "g-demo",
+     "q": "Dans un pays, plusieurs partis se présentent aux élections tous les quatre ans. Quel système politique ?",
+     "a": [
+      "Une démocratie",
+      "Une dictature"
+     ],
+     "h": "Le peuple peut-il choisir ?",
+     "e": "Des élections libres et régulières sont la marque d'une démocratie."
+    }
+   }
   }
  ],
  "questions": [
