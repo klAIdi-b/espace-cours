@@ -1,0 +1,1176 @@
+{
+ "titre": "Décrire la croissance économique",
+ "classe": "3e CFC",
+ "cours": "cfc-b4",
+ "chapitre": "c4",
+ "config": {
+  "cible": 3,
+  "focus": 2,
+  "parFocus": 4,
+  "revisions": 2,
+  "ok2": 3,
+  "ok3": 4
+ },
+ "competences": [
+  {
+   "id": "crois",
+   "nom": "La croissance et ses sources",
+   "pre": [],
+   "rappel": [
+    "La croissance économique est l'augmentation durable de la valeur réelle des biens et services produits. On la mesure par l'évolution du PIB.",
+    "Trois sources, plus de travail (plus d'actifs ou d'heures), plus de capital (machines, bâtiments, infrastructures), plus de productivité (produire plus avec les mêmes ressources).",
+    "Les États tiennent à la croissance, car elle promet des emplois, des revenus et des recettes fiscales."
+   ],
+   "lecon": {
+    "objectif": "Définir la croissance économique et reconnaître ses sources.",
+    "points": [
+     "La croissance économique est l'augmentation durable de la valeur réelle des biens et services produits par une économie. On la mesure par l'évolution du PIB.",
+     "Elle a trois sources. Plus de travail (davantage d'actifs ou d'heures travaillées), plus de capital (machines, bâtiments, infrastructures) et plus de productivité (produire davantage avec les mêmes ressources, grâce à l'innovation, la formation ou l'organisation).",
+     "Les États y tiennent, car elle promet des emplois, des revenus et des recettes fiscales."
+    ],
+    "exemple": {
+     "situation": "Une entreprise d'horlogerie produit 10 % de montres en plus avec le même personnel, grâce à un nouveau logiciel de planification.",
+     "etapes": [
+      "Le nombre d'employés ne change pas. Ce n'est pas plus de travail.",
+      "Le logiciel organise mieux la production avec les mêmes ressources.",
+      "La source de croissance est la productivité."
+     ]
+    },
+    "guide": {
+     "id": "g-crois",
+     "q": "De nombreux frontaliers viennent travailler à Genève et la production du canton augmente. Quelle source de croissance ?",
+     "a": [
+      "Plus de travail",
+      "Plus de capital",
+      "Plus de productivité"
+     ],
+     "h": "Qu'est-ce qui augmente, les personnes, les machines ou l'efficacité ?",
+     "e": "Davantage de personnes actives, c'est plus de travail."
+    }
+   }
+  },
+  {
+   "id": "pib",
+   "nom": "Le PIB, ce qu'il compte",
+   "pre": [
+    "crois"
+   ],
+   "rappel": [
+    "Le PIB est la valeur de tous les biens et services finaux produits sur le territoire d'un pays pendant une période donnée, aux prix du marché.",
+    "Il compte ce qui est nouvellement produit, ce qui a un prix, ce qui est déclaré, ce qui est produit sur le territoire, par des Suisses ou des étrangers.",
+    "Ce que gagnent les Suisses à l'étranger entre dans le revenu national brut (RNB), pas dans le PIB."
+   ],
+   "lecon": {
+    "objectif": "Expliquer ce que le PIB compte et ce qu'il ne compte pas.",
+    "points": [
+     "Le produit intérieur brut (PIB) est la valeur de tous les biens et services finaux produits sur le territoire d'un pays pendant une période donnée, en général une année, aux prix du marché.",
+     "Il compte ce qui est nouvellement produit (même pour remplacer un bien détruit), seulement ce qui a un prix, seulement les activités déclarées, et tout ce qui est produit sur le territoire, par des Suisses ou des étrangers.",
+     "Le travail non payé (garder ses enfants) et le travail au noir n'y figurent pas. Ce que gagnent les Suisses à l'étranger entre dans le revenu national brut (RNB)."
+    ],
+    "exemple": {
+     "situation": "Une frontalière française travaille dans une fiduciaire genevoise.",
+     "etapes": [
+      "Le critère du PIB est le lieu de production, pas la nationalité.",
+      "Elle produit son travail sur le territoire suisse.",
+      "Sa production compte dans le PIB suisse."
+     ]
+    },
+    "guide": {
+     "id": "g-pib",
+     "q": "Un père garde lui-même ses enfants à la maison. Cette activité entre-t-elle dans le PIB ?",
+     "a": [
+      "Non, elle n'a pas de prix de marché",
+      "Oui, c'est une production de services",
+      "Oui, si le père est suisse"
+     ],
+     "h": "Le PIB ne compte que ce qui est vendu à un prix.",
+     "e": "La garde non rémunérée n'a pas de prix de marché. Elle n'entre pas dans le PIB."
+    }
+   }
+  },
+  {
+   "id": "calc",
+   "nom": "Taux de croissance et PIB réel",
+   "pre": [
+    "pib"
+   ],
+   "rappel": [
+    "Taux de croissance = (PIB N+1 moins PIB N) / PIB N × 100.",
+    "Le PIB nominal est calculé aux prix courants, inflation comprise. Le PIB réel retire l'inflation.",
+    "Règle pratique, croissance réelle ≈ croissance nominale moins inflation."
+   ],
+   "lecon": {
+    "objectif": "Calculer un taux de croissance et une croissance réelle.",
+    "points": [
+     "Taux de croissance en % = (PIB de l'année N+1 moins PIB de l'année N) / PIB de l'année N × 100.",
+     "Le PIB nominal utilise les prix courants. Il augmente aussi quand seuls les prix montent. Le PIB réel utilise les prix d'une année de référence et retire l'inflation.",
+     "Règle pratique, la croissance réelle est à peu près égale à la croissance nominale moins l'inflation."
+    ],
+    "exemple": {
+     "situation": "Le PIB nominal passe de 600 à 624 milliards de francs, et l'inflation est de 1,5 %.",
+     "etapes": [
+      "Croissance nominale, (624 moins 600) / 600 × 100 = 4 %.",
+      "Une partie de cette hausse vient seulement des prix.",
+      "Croissance réelle ≈ 4 moins 1,5 = 2,5 %."
+     ]
+    },
+    "guide": {
+     "id": "g-calc",
+     "q": "Le PIB passe de 800 à 820 milliards de francs. Quel est le taux de croissance ?",
+     "a": [
+      "2,5 %",
+      "20 %",
+      "2 %"
+     ],
+     "h": "Écart divisé par le PIB de départ, fois 100.",
+     "e": "(820 moins 800) / 800 × 100 = 2,5 %."
+    }
+   }
+  },
+  {
+   "id": "hab",
+   "nom": "PIB par habitant et comparaisons",
+   "pre": [
+    "calc"
+   ],
+   "rappel": [
+    "PIB par habitant = PIB / nombre d'habitants. Il donne une première idée du niveau de vie.",
+    "Croissance par habitant ≈ croissance du PIB moins croissance de la population.",
+    "PIB total pour la taille d'une économie, PIB par habitant pour la production moyenne, PIB par habitant en PPA pour le pouvoir d'achat réel, car la PPA corrige les différences de prix."
+   ],
+   "lecon": {
+    "objectif": "Calculer un PIB par habitant et choisir l'indicateur adapté pour comparer des pays.",
+    "points": [
+     "Le PIB par habitant s'obtient en divisant le PIB par le nombre d'habitants. Il indique ce que chaque habitant produit en moyenne.",
+     "Si la population augmente, la production se partage entre plus de personnes. Croissance par habitant ≈ croissance du PIB moins croissance de la population.",
+     "Pour comparer des pays, le PIB total mesure la taille d'une économie, le PIB par habitant la production moyenne, et le PIB par habitant en parité de pouvoir d'achat (PPA) le pouvoir d'achat réel, car la PPA corrige les différences de prix entre pays."
+    ],
+    "exemple": {
+     "situation": "Le PIB d'un pays augmente de 2,2 % et sa population de 1,4 %.",
+     "etapes": [
+      "On retire la croissance de la population de celle du PIB.",
+      "2,2 moins 1,4 = 0,8.",
+      "Le PIB par habitant progresse d'environ 0,8 %. Le niveau de vie moyen avance peu."
+     ]
+    },
+    "guide": {
+     "id": "g-hab",
+     "q": "Un pays produit 840 milliards de francs et compte 8,4 millions d'habitants. Quel est son PIB par habitant ?",
+     "a": [
+      "100 000 francs",
+      "10 000 francs",
+      "1 000 000 francs"
+     ],
+     "h": "Divisez le PIB par le nombre d'habitants, attention aux zéros.",
+     "e": "840 000 000 000 / 8 400 000 = 100 000 francs par habitant."
+    }
+   }
+  },
+  {
+   "id": "lim",
+   "nom": "Les limites du PIB",
+   "pre": [
+    "pib"
+   ],
+   "rappel": [
+    "Le PIB ne compte pas les activités non déclarées ou non payées (bénévolat, ménage, travail au noir).",
+    "Il augmente avec des dépenses qui réparent un dommage, et il ne déduit pas les dégâts sur l'environnement.",
+    "Il est quantitatif. Il ne mesure ni la santé, ni l'éducation, ni la répartition des revenus."
+   ],
+   "lecon": {
+    "objectif": "Expliquer les limites du PIB comme mesure du bien-être.",
+    "points": [
+     "Le PIB reste un bon indicateur de l'activité, mais il ne compte que les activités payées et déclarées. Le bénévolat, le ménage, la garde des enfants ou le travail au noir en sont absents.",
+     "Il se concentre sur la production. Réparer un dommage (reconstruire après une tempête) l'augmente, et les dégâts sur l'environnement ne sont pas déduits.",
+     "Il est quantitatif. Il ne mesure ni la santé, ni l'éducation, ni la liberté, et une moyenne cache les inégalités."
+    ],
+    "exemple": {
+     "situation": "Une tempête détruit des toits à Genève. Les entreprises de toiture travaillent pendant des mois.",
+     "etapes": [
+      "Les réparations sont produites et facturées. Le PIB augmente.",
+      "Mais on ne fait que remplacer ce qui existait déjà.",
+      "Le bien-être n'augmente pas. C'est la limite de la focalisation sur la production."
+     ]
+    },
+    "guide": {
+     "id": "g-lim",
+     "q": "Des milliers de bénévoles aident chaque semaine dans des associations. Pourquoi ce travail n'apparaît-il pas dans le PIB ?",
+     "a": [
+      "Il n'est pas rémunéré",
+      "Il n'est pas utile",
+      "Il est réalisé à l'étranger"
+     ],
+     "h": "Que faut-il pour qu'une activité entre dans le PIB ?",
+     "e": "Seules les activités qui ont un prix sont comptées. Le bénévolat n'est pas payé."
+    }
+   }
+  },
+  {
+   "id": "bien",
+   "nom": "Prospérité, bien-être et IDH",
+   "pre": [
+    "lim"
+   ],
+   "rappel": [
+    "La prospérité désigne l'aisance matérielle. Le bien-être est plus large, il comprend la santé, l'éducation, les relations, l'environnement.",
+    "L'indice de développement humain (IDH, PNUD) va de 0 à 1. Il combine la santé (espérance de vie), le savoir (scolarisation) et le niveau de vie (revenu par habitant en PPA).",
+    "D'autres indicateurs existent, le bonheur national brut, le classement du bonheur, l'indice de performance environnementale, MONET 2030 en Suisse."
+   ],
+   "lecon": {
+    "objectif": "Choisir un indicateur adapté pour mesurer le bien-être.",
+    "points": [
+     "La prospérité désigne surtout l'aisance matérielle. Le bien-être est plus large et comprend la santé, l'éducation, les relations sociales, l'environnement et la satisfaction de vie.",
+     "L'indice de développement humain (IDH), calculé par le PNUD, va de 0 à 1. Il combine trois dimensions, la santé (espérance de vie à la naissance), le savoir (durée de scolarisation) et le niveau de vie (revenu par habitant en PPA).",
+     "D'autres indicateurs complètent le PIB. Le bonheur national brut du Bhoutan, le classement mondial du bonheur (subjectif), l'indice de performance environnementale, et en Suisse le système MONET 2030 de l'OFS."
+    ],
+    "exemple": {
+     "situation": "Deux pays ont le même PIB par habitant. Dans le premier, l'espérance de vie est bien plus courte et beaucoup d'enfants ne vont pas à l'école.",
+     "etapes": [
+      "Le PIB par habitant ne voit pas cette différence.",
+      "L'IDH tient compte de la santé et du savoir.",
+      "Le premier pays aura un IDH plus bas. L'IDH mesure mieux le développement humain."
+     ]
+    },
+    "guide": {
+     "id": "g-bien",
+     "q": "Quelles dimensions l'IDH combine-t-il ?",
+     "a": [
+      "Santé, savoir et niveau de vie",
+      "Production, exportations et prix",
+      "Climat, ressources et biodiversité"
+     ],
+     "h": "Pensez à l'espérance de vie, à l'école et au revenu.",
+     "e": "L'IDH combine l'espérance de vie, la scolarisation et le revenu par habitant en PPA."
+    }
+   }
+  },
+  {
+   "id": "etat",
+   "nom": "Le rôle de la Confédération",
+   "pre": [
+    "crois"
+   ],
+   "rappel": [
+    "La politique conjoncturelle agit à court terme. Pour relancer, baisser le taux directeur, baisser les impôts, augmenter les dépenses. Pour freiner, l'inverse.",
+    "Surchauffe, croissance trop rapide et inflation. Récession, la production recule et le chômage augmente.",
+    "La politique structurelle agit à long terme sur les conditions-cadres, formation, recherche, infrastructures, stabilité politique, paix sociale, fiscalité."
+   ],
+   "lecon": {
+    "objectif": "Expliquer le rôle de la Confédération dans la croissance, à court et à long terme.",
+    "points": [
+     "La politique conjoncturelle agit à court terme, de quelques mois à trois ans. En récession, on relance (la BNS baisse son taux, l'État baisse les impôts ou augmente ses dépenses). En surchauffe, on freine avec les mesures inverses.",
+     "Une surchauffe est une croissance trop rapide, avec des facteurs de production saturés et de l'inflation. Une récession est un recul de la production, avec du chômage.",
+     "La politique structurelle agit à long terme sur les conditions-cadres. Stabilité politique, paix sociale, marchés flexibles, infrastructures, formation et recherche, fiscalité attrayante."
+    ],
+    "exemple": {
+     "situation": "La Confédération augmente durablement son soutien aux hautes écoles et à la recherche.",
+     "etapes": [
+      "La mesure ne vise pas à relancer l'économie dans les prochains mois.",
+      "Elle renforce les compétences et l'innovation pour les années à venir.",
+      "C'est de la politique structurelle."
+     ]
+    },
+    "guide": {
+     "id": "g-etat",
+     "q": "L'économie est en récession. Quelle mesure budgétaire peut relancer l'activité ?",
+     "a": [
+      "Augmenter les investissements publics",
+      "Augmenter les impôts",
+      "Réduire les dépenses publiques"
+     ],
+     "h": "Il faut ajouter de la demande dans l'économie.",
+     "e": "Des investissements publics créent des commandes et des emplois. Ils relancent l'activité."
+    }
+   }
+  },
+  {
+   "id": "dur",
+   "nom": "Effets négatifs et croissance durable",
+   "pre": [
+    "lim"
+   ],
+   "rappel": [
+    "Effets négatifs de la croissance, climat (gaz à effet de serre), ressources épuisées, biodiversité, inégalités et surconsommation.",
+    "Pistes, croissance verte (produire plus en polluant moins, le découplage), économie circulaire (réparer, réutiliser, recycler), croissance qualitative, décroissance.",
+    "En Suisse, la loi sur le climat et l'innovation vise zéro émission nette de gaz à effet de serre en 2050."
+   ],
+   "lecon": {
+    "objectif": "Citer des effets négatifs de la croissance et des pistes pour une croissance plus durable.",
+    "points": [
+     "La croissance a des effets négatifs. Émissions de gaz à effet de serre, épuisement des ressources, perte de biodiversité, inégalités et surconsommation.",
+     "Quatre pistes sont débattues. La croissance verte (produire plus en polluant moins grâce à la technique, c'est le découplage), l'économie circulaire (réparer, réutiliser, recycler), la croissance qualitative (viser la qualité de vie) et la décroissance (réduire volontairement production et consommation).",
+     "La Suisse vise zéro émission nette de gaz à effet de serre en 2050, selon la loi sur le climat et l'innovation acceptée par le peuple."
+    ],
+    "exemple": {
+     "situation": "Caféa SA reprend les capsules usagées de ses clients pour en recycler l'aluminium.",
+     "etapes": [
+      "L'entreprise ne jette pas la matière après usage.",
+      "Elle la récupère pour la réutiliser.",
+      "C'est une démarche d'économie circulaire."
+     ]
+    },
+    "guide": {
+     "id": "g-dur",
+     "q": "« Davantage d'énergie solaire pour produire plus en polluant moins. » Quelle piste vers une croissance durable est décrite ?",
+     "a": [
+      "La croissance verte",
+      "L'économie circulaire",
+      "La décroissance"
+     ],
+     "h": "On continue à produire plus, mais avec une autre technique.",
+     "e": "Produire plus en polluant moins grâce à la technique, c'est la croissance verte."
+    }
+   }
+  }
+ ],
+ "questions": [
+  {
+   "id": "cr1",
+   "c": "crois",
+   "k": "b",
+   "q": "Qu'est-ce que la croissance économique ?",
+   "a": [
+    "L'augmentation durable de la valeur réelle des biens et services produits",
+    "La hausse générale et durable des prix",
+    "L'augmentation du nombre d'entreprises dans un pays",
+    "La hausse des salaires pendant une année"
+   ],
+   "e": "On la mesure par l'évolution du PIB réel.",
+   "w": {
+    "1": "C'est l'inflation."
+   },
+   "d": 1
+  },
+  {
+   "id": "cr2",
+   "c": "crois",
+   "k": "b",
+   "q": "Quelles sont les trois sources de croissance ?",
+   "a": [
+    "Plus de travail, plus de capital, plus de productivité",
+    "Plus d'impôts, plus de dépenses, plus de dettes",
+    "Plus d'inflation, plus d'importations, plus de chômage",
+    "Plus de prix, plus de salaires, plus de loyers"
+   ],
+   "e": "La croissance vient de plus de facteurs de production ou d'une meilleure utilisation de ceux-ci."
+  },
+  {
+   "id": "cr3",
+   "c": "crois",
+   "k": "b",
+   "q": "Pourquoi les États tiennent-ils à la croissance ?",
+   "a": [
+    "Elle promet des emplois, des revenus et des recettes fiscales",
+    "Elle fait baisser tous les prix et protège ainsi le pouvoir d'achat",
+    "Elle supprime la pollution grâce aux nouvelles technologies",
+    "Elle réduit le nombre d'entreprises et donc la concurrence"
+   ],
+   "e": "La croissance crée des emplois et des revenus, donc aussi des impôts."
+  },
+  {
+   "id": "cr4",
+   "c": "crois",
+   "k": "t",
+   "q": "Une usine achète une nouvelle ligne de production pour fabriquer davantage. Quelle source de croissance ?",
+   "a": [
+    "Plus de capital",
+    "Plus de travail",
+    "Plus de productivité seulement",
+    "Aucune, c'est une dépense"
+   ],
+   "e": "De nouvelles machines augmentent le capital technique."
+  },
+  {
+   "id": "cr5",
+   "c": "crois",
+   "k": "t",
+   "q": "Le taux d'activité des femmes augmente fortement dans un pays. Quelle source de croissance ?",
+   "a": [
+    "Plus de travail",
+    "Plus de capital",
+    "Plus de productivité",
+    "Moins de travail"
+   ],
+   "e": "Davantage de personnes actives, c'est plus de travail."
+  },
+  {
+   "id": "cr6",
+   "c": "crois",
+   "k": "t",
+   "q": "Grâce à une formation, les employés d'une fiduciaire traitent 20 % de dossiers en plus dans le même temps. Quelle source de croissance ?",
+   "a": [
+    "Plus de productivité",
+    "Plus de travail",
+    "Plus de capital",
+    "Plus d'inflation"
+   ],
+   "e": "Produire plus avec les mêmes ressources, c'est la productivité."
+  },
+  {
+   "id": "cr7",
+   "c": "crois",
+   "k": "t",
+   "q": "Une banque accorde un crédit à une PME pour agrandir son atelier. Quel rôle joue la banque dans la croissance ?",
+   "a": [
+    "Elle finance des projets qui augmentent la production",
+    "Elle achète les exportations du pays",
+    "Elle consomme les biens produits",
+    "Elle encaisse les impôts"
+   ],
+   "e": "Le crédit permet d'investir sans disposer de toute la somme."
+  },
+  {
+   "id": "pi1",
+   "c": "pib",
+   "k": "b",
+   "q": "Que mesure le PIB ?",
+   "a": [
+    "La valeur des biens et services finaux produits sur le territoire pendant une période",
+    "La richesse totale accumulée par les habitants depuis leur naissance",
+    "Les revenus des Suisses partout dans le monde, y compris à l'étranger",
+    "Le nombre total d'heures travaillées dans le pays pendant une année"
+   ],
+   "e": "Le PIB mesure la production d'une période sur le territoire, aux prix du marché.",
+   "w": {
+    "2": "C'est plutôt l'idée du revenu national brut."
+   },
+   "d": 1
+  },
+  {
+   "id": "pi2",
+   "c": "pib",
+   "k": "b",
+   "q": "Quel critère décide si une production entre dans le PIB suisse ?",
+   "a": [
+    "Le lieu de production, en Suisse",
+    "La nationalité suisse du travailleur",
+    "Le siège de l'entreprise à l'étranger",
+    "La monnaie utilisée"
+   ],
+   "e": "Seul compte ce qui est produit sur le territoire, par des Suisses ou des étrangers."
+  },
+  {
+   "id": "pi3",
+   "c": "pib",
+   "k": "b",
+   "q": "Dans quel indicateur entrent les revenus que les Suisses gagnent à l'étranger ?",
+   "a": [
+    "Le revenu national brut (RNB)",
+    "Le PIB",
+    "L'IPC",
+    "L'IDH"
+   ],
+   "e": "Le RNB compte les revenus des résidents, y compris ceux gagnés à l'étranger."
+  },
+  {
+   "id": "pi4",
+   "c": "pib",
+   "k": "b",
+   "q": "Pourquoi le travail au noir n'est-il pas compté dans le PIB ?",
+   "a": [
+    "Le PIB ne compte que les activités déclarées",
+    "Il n'a aucune valeur",
+    "Il est toujours réalisé à l'étranger",
+    "Il ne concerne que les services"
+   ],
+   "e": "L'économie souterraine échappe aux statistiques."
+  },
+  {
+   "id": "pi5",
+   "c": "pib",
+   "k": "t",
+   "q": "Un cambrioleur casse une vitrine, qui est remplacée par un vitrier. Que devient le PIB ?",
+   "a": [
+    "Il augmente, car la réparation est produite et facturée",
+    "Il baisse, car un bien a été détruit",
+    "Il ne change pas",
+    "Il baisse du prix de la vitrine"
+   ],
+   "e": "Le PIB compte ce qui est nouvellement produit, même pour remplacer un bien détruit."
+  },
+  {
+   "id": "pi6",
+   "c": "pib",
+   "k": "t",
+   "q": "Une ingénieure suisse travaille un an dans une entreprise à Lyon. Sa production entre-t-elle dans le PIB suisse ?",
+   "a": [
+    "Non, elle entre dans le RNB suisse",
+    "Oui, car elle est suisse",
+    "Oui, si elle est payée en francs",
+    "Non, elle n'entre dans aucun indicateur"
+   ],
+   "e": "Elle produit en France. Son revenu compte dans le RNB suisse, pas dans le PIB."
+  },
+  {
+   "id": "pi7",
+   "c": "pib",
+   "k": "t",
+   "q": "Une personne cultive ses légumes dans son potager pour sa famille. Que compte le PIB ?",
+   "a": [
+    "Rien, car les légumes ne sont pas vendus",
+    "La valeur des légumes au prix du marché",
+    "Le temps passé au jardin",
+    "Le prix des graines seulement"
+   ],
+   "e": "Seul ce qui a un prix de marché est compté. Le potager familial n'est pas vendu.",
+   "w": {
+    "3": "Les graines achetées sont comptées là où elles sont produites et vendues, pas comme production du potager."
+   }
+  },
+  {
+   "id": "ca1",
+   "c": "calc",
+   "k": "b",
+   "q": "Comment calcule-t-on un taux de croissance du PIB ?",
+   "a": [
+    "(PIB N+1 moins PIB N) / PIB N × 100",
+    "(PIB N+1 moins PIB N) / PIB N+1 × 100",
+    "PIB N+1 / PIB N",
+    "(PIB N moins PIB N+1) × 100"
+   ],
+   "e": "On rapporte l'écart au PIB de l'année de départ.",
+   "d": 1
+  },
+  {
+   "id": "ca2",
+   "c": "calc",
+   "k": "b",
+   "q": "Qu'est-ce qui distingue le PIB réel du PIB nominal ?",
+   "a": [
+    "Le PIB réel retire l'effet de l'inflation",
+    "Le PIB réel compte aussi le travail au noir",
+    "Le PIB réel est calculé en dollars",
+    "Le PIB réel ajoute les revenus de l'étranger"
+   ],
+   "e": "Le PIB réel utilise les prix d'une année de référence."
+  },
+  {
+   "id": "ca3",
+   "c": "calc",
+   "k": "b",
+   "q": "Quelle règle pratique donne la croissance réelle ?",
+   "a": [
+    "Croissance nominale moins inflation",
+    "Croissance nominale plus inflation",
+    "Croissance nominale fois inflation",
+    "Inflation moins croissance nominale"
+   ],
+   "e": "On retire la part de la hausse qui vient seulement des prix."
+  },
+  {
+   "id": "ca4",
+   "c": "calc",
+   "k": "t",
+   "q": "Le PIB nominal passe de 600 à 624 milliards de francs. Quelle est la croissance nominale ?",
+   "a": [
+    "4 %",
+    "24 %",
+    "2,4 %",
+    "3,8 %"
+   ],
+   "e": "(624 moins 600) / 600 × 100 = 4 %.",
+   "w": {
+    "3": "3,8 % s'obtient en divisant par 624. On divise par le PIB de départ."
+   }
+  },
+  {
+   "id": "ca5",
+   "c": "calc",
+   "k": "t",
+   "q": "Le PIB nominal augmente de 5 % et les prix de 3 %. Quelle est la croissance réelle ?",
+   "a": [
+    "Environ 2 %",
+    "Environ 8 %",
+    "Environ 15 %",
+    "Environ 5 %"
+   ],
+   "e": "5 moins 3 = environ 2 % de croissance réelle."
+  },
+  {
+   "id": "ca6",
+   "c": "calc",
+   "k": "t",
+   "q": "Le PIB nominal augmente de 1 % alors que l'inflation est de 2 %. Que s'est-il passé en réalité ?",
+   "a": [
+    "La production réelle a baissé d'environ 1 %",
+    "La production réelle a augmenté de 3 %",
+    "La production réelle a augmenté de 1 %",
+    "On ne peut rien dire"
+   ],
+   "e": "1 moins 2 = environ moins 1 %. La hausse nominale vient seulement des prix."
+  },
+  {
+   "id": "ca7",
+   "c": "calc",
+   "k": "t",
+   "q": "Pourquoi utilise-t-on le PIB réel pour comparer deux années ?",
+   "a": [
+    "Parce que le PIB nominal peut augmenter seulement à cause des prix",
+    "Parce que le PIB réel est toujours plus élevé",
+    "Parce que le PIB nominal compte les importations",
+    "Parce que le PIB réel compte le bénévolat"
+   ],
+   "e": "Sans retirer l'inflation, la comparaison est faussée."
+  },
+  {
+   "id": "ca8",
+   "c": "calc",
+   "k": "t",
+   "q": "Le PIB passe de 500 à 515 milliards de francs. Quel est le taux de croissance ?",
+   "a": [
+    "3 %",
+    "15 %",
+    "1,5 %",
+    "0,3 %"
+   ],
+   "e": "(515 moins 500) / 500 × 100 = 3 %."
+  },
+  {
+   "id": "ha1",
+   "c": "hab",
+   "k": "b",
+   "q": "Comment calcule-t-on le PIB par habitant ?",
+   "a": [
+    "PIB / nombre d'habitants",
+    "PIB × nombre d'habitants",
+    "Nombre d'habitants / PIB",
+    "PIB / population active"
+   ],
+   "e": "On partage la production entre tous les habitants.",
+   "d": 1
+  },
+  {
+   "id": "ha2",
+   "c": "hab",
+   "k": "b",
+   "q": "Que corrige la parité de pouvoir d'achat (PPA) ?",
+   "a": [
+    "Les différences de prix entre pays",
+    "Les différences de population",
+    "L'inflation d'une année à l'autre",
+    "Les erreurs de statistiques"
+   ],
+   "e": "Avec la PPA, on compare ce qu'on peut réellement acheter dans chaque pays."
+  },
+  {
+   "id": "ha3",
+   "c": "hab",
+   "k": "b",
+   "q": "Quel indicateur mesure la taille et la puissance économique d'un pays ?",
+   "a": [
+    "Le PIB total",
+    "Le PIB par habitant",
+    "L'IDH",
+    "Le PIB par habitant en PPA"
+   ],
+   "e": "Le PIB total indique la taille de l'économie."
+  },
+  {
+   "id": "ha4",
+   "c": "hab",
+   "k": "t",
+   "q": "Le PIB d'un pays augmente de 2,2 % et sa population de 1,4 %. Que devient environ le PIB par habitant ?",
+   "a": [
+    "Il augmente de 0,8 %",
+    "Il augmente de 3,6 %",
+    "Il baisse de 0,8 %",
+    "Il augmente de 2,2 %"
+   ],
+   "e": "2,2 moins 1,4 = 0,8 %. La croissance vient surtout de la population.",
+   "h": "Retirez la croissance de la population."
+  },
+  {
+   "id": "ha5",
+   "c": "hab",
+   "k": "t",
+   "q": "Vous voulez comparer le niveau de vie réel des habitants de Suisse et du Brésil. Quel indicateur choisir ?",
+   "a": [
+    "Le PIB par habitant en PPA",
+    "Le PIB total",
+    "Le PIB nominal",
+    "Le nombre d'entreprises"
+   ],
+   "e": "La PPA tient compte des prix très différents entre les deux pays."
+  },
+  {
+   "id": "ha6",
+   "c": "hab",
+   "k": "t",
+   "q": "Un pays a un PIB total énorme mais une population immense. Que peut-on dire de son PIB par habitant ?",
+   "a": [
+    "Il peut être modeste",
+    "Il est forcément le plus élevé du monde",
+    "Il est égal au PIB total",
+    "Il ne peut pas être calculé"
+   ],
+   "e": "Une grande production partagée entre beaucoup d'habitants peut donner un PIB par habitant modeste."
+  },
+  {
+   "id": "ha7",
+   "c": "hab",
+   "k": "t",
+   "q": "Un Big Mac coûte bien plus cher en Suisse qu'au Brésil. Quelle idée cet exemple illustre-t-il ?",
+   "a": [
+    "La parité de pouvoir d'achat",
+    "Le taux de croissance",
+    "Le changement structurel",
+    "La croissance verte"
+   ],
+   "e": "Avec la même somme, on achète plus dans un pays où les prix sont bas. C'est l'idée de la PPA."
+  },
+  {
+   "id": "ha8",
+   "c": "hab",
+   "k": "t",
+   "q": "Le PIB d'un pays croît surtout parce que sa population augmente. Que devient le niveau de vie moyen ?",
+   "a": [
+    "Il progresse peu",
+    "Il progresse fortement",
+    "Il double",
+    "Il ne peut que baisser"
+   ],
+   "e": "La production se partage entre plus de personnes. Le PIB par habitant progresse peu."
+  },
+  {
+   "id": "li1",
+   "c": "lim",
+   "k": "b",
+   "q": "Quelle activité n'entre pas dans le PIB ?",
+   "a": [
+    "Le bénévolat dans une association",
+    "Une coupe chez le coiffeur",
+    "La vente d'un vélo",
+    "Un cours de langue payant"
+   ],
+   "e": "Seules les activités rémunérées et déclarées sont comptées.",
+   "d": 1
+  },
+  {
+   "id": "li2",
+   "c": "lim",
+   "k": "b",
+   "q": "Pourquoi dit-on que le PIB est un indicateur quantitatif ?",
+   "a": [
+    "Il mesure la quantité produite, pas la santé ni l'éducation",
+    "Il ne compte que les quantités exportées",
+    "Il mesure le nombre d'habitants",
+    "Il compte la qualité de vie"
+   ],
+   "e": "Il ne mesure ni la santé, ni l'éducation, ni la liberté."
+  },
+  {
+   "id": "li3",
+   "c": "lim",
+   "k": "b",
+   "q": "Pourquoi une moyenne comme le PIB par habitant peut-elle tromper ?",
+   "a": [
+    "Elle cache les inégalités entre habitants",
+    "Elle compte deux fois les riches",
+    "Elle ne compte que les pauvres",
+    "Elle change chaque jour"
+   ],
+   "e": "Un pays riche en moyenne peut avoir une partie de sa population pauvre."
+  },
+  {
+   "id": "li4",
+   "c": "lim",
+   "k": "t",
+   "q": "Une tempête détruit des toits et les réparations durent des mois. Que se passe-t-il ?",
+   "a": [
+    "Le PIB augmente, mais le bien-être n'augmente pas",
+    "Le PIB baisse et le bien-être aussi",
+    "Le PIB et le bien-être augmentent",
+    "Rien ne change"
+   ],
+   "e": "On produit et facture des réparations, mais on ne fait que remplacer l'existant."
+  },
+  {
+   "id": "li5",
+   "c": "lim",
+   "k": "t",
+   "q": "Une usine produit beaucoup et pollue fortement la rivière voisine. Comment le PIB traite-t-il cette pollution ?",
+   "a": [
+    "Il ne la déduit pas",
+    "Il la soustrait de la production",
+    "Il la compte deux fois",
+    "Il la convertit en dette"
+   ],
+   "e": "Le PIB ne tient pas compte des dégâts sur l'environnement."
+  },
+  {
+   "id": "li6",
+   "c": "lim",
+   "k": "t",
+   "q": "Deux pays ont le même PIB. Dans l'un, l'école est gratuite et la santé accessible à tous. Que montre cet exemple ?",
+   "a": [
+    "Le même PIB peut cacher une qualité de vie très différente",
+    "Les deux pays ont forcément le même bien-être",
+    "Le PIB mesure la qualité de l'école",
+    "Le pays à l'école gratuite produit moins"
+   ],
+   "e": "Le PIB ne mesure ni l'éducation ni la santé."
+  },
+  {
+   "id": "li7",
+   "c": "lim",
+   "k": "t",
+   "q": "Les habitants d'un pays font de plus en plus de travaux eux-mêmes au lieu de payer des artisans. Que devient le PIB ?",
+   "a": [
+    "Il baisse, même si le travail est fait",
+    "Il augmente",
+    "Il ne change pas",
+    "Il double"
+   ],
+   "e": "Le travail non rémunéré n'est pas compté. Ce qui était payé disparaît du PIB."
+  },
+  {
+   "id": "bi1",
+   "c": "bien",
+   "k": "b",
+   "q": "Qui calcule l'indice de développement humain (IDH) ?",
+   "a": [
+    "Le Programme des Nations unies pour le développement (PNUD)",
+    "L'Office fédéral de la statistique (OFS), à Neuchâtel",
+    "La Banque nationale suisse (BNS), dans son rapport annuel",
+    "Le Secrétariat d'État à l'économie (SECO), chaque trimestre"
+   ],
+   "e": "L'IDH est calculé chaque année par le PNUD.",
+   "d": 1
+  },
+  {
+   "id": "bi2",
+   "c": "bien",
+   "k": "b",
+   "q": "Entre quelles valeurs se situe l'IDH ?",
+   "a": [
+    "Entre 0 et 1",
+    "Entre 0 et 100",
+    "Entre 1 et 10",
+    "Entre moins 1 et 1"
+   ],
+   "e": "Plus l'IDH est proche de 1, plus le développement humain est élevé."
+  },
+  {
+   "id": "bi3",
+   "c": "bien",
+   "k": "b",
+   "q": "Quelle différence entre prospérité et bien-être ?",
+   "a": [
+    "La prospérité est matérielle, le bien-être est plus large",
+    "Ce sont deux mots pour la même chose",
+    "Le bien-être ne concerne que le revenu",
+    "La prospérité inclut la santé et les relations"
+   ],
+   "e": "Le bien-être comprend aussi la santé, l'éducation, les relations et l'environnement."
+  },
+  {
+   "id": "bi4",
+   "c": "bien",
+   "k": "t",
+   "q": "Un pays a un revenu élevé, mais une espérance de vie courte et une scolarisation faible. Quel indicateur le montrera le mieux ?",
+   "a": [
+    "L'IDH",
+    "Le PIB total",
+    "Le PIB nominal",
+    "Le taux de croissance"
+   ],
+   "e": "L'IDH combine revenu, santé et savoir."
+  },
+  {
+   "id": "bi5",
+   "c": "bien",
+   "k": "t",
+   "q": "Un classement demande aux habitants à quel point ils sont satisfaits de leur vie. Quelle est sa principale faiblesse ?",
+   "a": [
+    "Il est subjectif et influencé par la culture",
+    "Il ne compte que le PIB",
+    "Il ignore l'avis des habitants",
+    "Il ne concerne que l'environnement"
+   ],
+   "e": "La satisfaction déclarée dépend de la culture et de l'humeur."
+  },
+  {
+   "id": "bi6",
+   "c": "bien",
+   "k": "t",
+   "q": "La Suisse veut suivre son développement durable avec une centaine d'indicateurs. Quel système utilise-t-elle ?",
+   "a": [
+    "MONET 2030",
+    "L'IPC",
+    "Le Big Mac Index",
+    "Le bonheur national brut"
+   ],
+   "e": "MONET 2030, de l'OFS, suit le développement durable de la Suisse."
+  },
+  {
+   "id": "bi7",
+   "c": "bien",
+   "k": "t",
+   "q": "Un pays affiche un IDH de 0,62. Dans quelle catégorie se trouve-t-il ?",
+   "a": [
+    "Développement humain moyen",
+    "Développement humain très élevé",
+    "Développement humain élevé",
+    "Développement humain faible"
+   ],
+   "e": "De 0,550 à 0,699, le développement humain est moyen."
+  },
+  {
+   "id": "et1",
+   "c": "etat",
+   "k": "b",
+   "q": "Sur quelle durée agit la politique conjoncturelle ?",
+   "a": [
+    "À court terme, de quelques mois à trois ans",
+    "Sur plusieurs décennies",
+    "Une seule journée",
+    "Uniquement pendant les élections"
+   ],
+   "e": "Elle répond aux variations de la conjoncture.",
+   "d": 1
+  },
+  {
+   "id": "et2",
+   "c": "etat",
+   "k": "b",
+   "q": "Qu'est-ce qu'une surchauffe ?",
+   "a": [
+    "Une croissance trop rapide, avec des facteurs saturés et de l'inflation",
+    "Un recul de la production, avec une hausse du chômage",
+    "Une baisse générale et durable des prix pendant plusieurs trimestres",
+    "Une croissance nulle, avec des capacités de production inutilisées"
+   ],
+   "e": "En surchauffe, l'économie dépasse ses capacités et les prix montent.",
+   "w": {
+    "1": "C'est une récession."
+   }
+  },
+  {
+   "id": "et3",
+   "c": "etat",
+   "k": "b",
+   "q": "Quel exemple relève de la politique structurelle ?",
+   "a": [
+    "Développer la formation et la recherche",
+    "Baisser le taux directeur pour quelques mois",
+    "Verser une aide d'urgence pendant une crise",
+    "Augmenter les impôts pour freiner une surchauffe"
+   ],
+   "e": "Elle améliore durablement les conditions-cadres."
+  },
+  {
+   "id": "et4",
+   "c": "etat",
+   "k": "t",
+   "q": "L'économie est en surchauffe et l'inflation monte. Que peut faire la BNS ?",
+   "a": [
+    "Relever son taux directeur",
+    "Baisser son taux directeur",
+    "Augmenter les dépenses publiques",
+    "Baisser les impôts"
+   ],
+   "e": "Relever le taux renchérit le crédit et freine la demande."
+  },
+  {
+   "id": "et5",
+   "c": "etat",
+   "k": "t",
+   "q": "Pendant une récession, la Confédération baisse les impôts des ménages. Quel instrument utilise-t-elle ?",
+   "a": [
+    "La politique fiscale, pour relancer",
+    "La politique monétaire, pour freiner",
+    "La politique structurelle",
+    "La politique fiscale, pour freiner"
+   ],
+   "e": "Moins d'impôts laisse plus de revenu à dépenser. C'est une relance fiscale."
+  },
+  {
+   "id": "et6",
+   "c": "etat",
+   "k": "t",
+   "q": "La Suisse est souvent citée pour la qualité de ses transports publics et de sa formation duale. À quoi ces atouts correspondent-ils ?",
+   "a": [
+    "Des conditions-cadres favorables à la croissance",
+    "Des instruments de politique monétaire",
+    "Des effets négatifs de la croissance",
+    "Des mesures contre la surchauffe"
+   ],
+   "e": "Infrastructures et formation sont des conditions-cadres de la politique structurelle."
+  },
+  {
+   "id": "et7",
+   "c": "etat",
+   "k": "t",
+   "q": "Le chômage augmente et la production recule depuis plusieurs trimestres. Quelle politique budgétaire convient ?",
+   "a": [
+    "Augmenter les investissements et les aides",
+    "Réduire les dépenses publiques",
+    "Augmenter les impôts",
+    "Relever le taux directeur"
+   ],
+   "e": "En récession, il faut soutenir la demande."
+  },
+  {
+   "id": "du1",
+   "c": "dur",
+   "k": "b",
+   "q": "Qu'est-ce que le découplage ?",
+   "a": [
+    "Produire plus tout en polluant moins",
+    "Produire moins pour polluer moins",
+    "Séparer l'économie de l'État",
+    "Arrêter d'exporter"
+   ],
+   "e": "Le découplage est au cœur de la croissance verte.",
+   "d": 1
+  },
+  {
+   "id": "du2",
+   "c": "dur",
+   "k": "b",
+   "q": "Quelle piste propose de réduire volontairement la production et la consommation ?",
+   "a": [
+    "La décroissance",
+    "La croissance verte",
+    "L'économie circulaire",
+    "La croissance qualitative"
+   ],
+   "e": "La décroissance vise moins de production et de consommation."
+  },
+  {
+   "id": "du3",
+   "c": "dur",
+   "k": "b",
+   "q": "Quel est l'objectif climatique de la Suisse pour 2050 ?",
+   "a": [
+    "Zéro émission nette de gaz à effet de serre",
+    "Doubler le PIB",
+    "Supprimer toutes les voitures",
+    "Réduire la population"
+   ],
+   "e": "La loi sur le climat et l'innovation fixe cet objectif."
+  },
+  {
+   "id": "du4",
+   "c": "dur",
+   "k": "t",
+   "q": "« Caféa SA reprend les capsules usagées pour en recycler l'aluminium. » Quelle piste vers une croissance durable est décrite ?",
+   "a": [
+    "L'économie circulaire",
+    "La croissance verte",
+    "La décroissance",
+    "La politique conjoncturelle"
+   ],
+   "e": "Récupérer et recycler la matière, c'est l'économie circulaire."
+  },
+  {
+   "id": "du5",
+   "c": "dur",
+   "k": "t",
+   "q": "« Une commune développe des services de proximité et des produits durables plutôt que de viser la quantité produite. » Quelle piste est décrite ?",
+   "a": [
+    "La croissance qualitative",
+    "La décroissance",
+    "La croissance verte",
+    "L'économie circulaire"
+   ],
+   "e": "Viser la qualité de vie plutôt que la quantité, c'est la croissance qualitative."
+  },
+  {
+   "id": "du6",
+   "c": "dur",
+   "k": "t",
+   "q": "Quel risque principal est associé à la décroissance ?",
+   "a": [
+    "Moins d'emplois et de recettes fiscales",
+    "Plus de pollution",
+    "Une hausse de la production",
+    "Une surchauffe de l'économie"
+   ],
+   "e": "Produire moins réduit l'emploi et les impôts, ce qui pèse sur l'État."
+  },
+  {
+   "id": "du7",
+   "c": "dur",
+   "k": "t",
+   "q": "Un pays installe beaucoup de panneaux solaires, mais ses émissions totales baissent très peu car la production explose. Quelle limite de la croissance verte est illustrée ?",
+   "a": [
+    "Le découplage reste insuffisant",
+    "L'économie circulaire coûte trop cher",
+    "La décroissance crée du chômage",
+    "La PPA fausse les prix"
+   ],
+   "e": "La pollution par unité baisse, mais la hausse de la production compense le gain."
+  },
+  {
+   "id": "du8",
+   "c": "dur",
+   "k": "t",
+   "q": "Une PME voit ses ventes progresser fortement. Quel effet négatif doit-elle surveiller sur le plan environnemental ?",
+   "a": [
+    "Plus d'énergie, de ressources et de déchets",
+    "Moins de clients",
+    "Une baisse de ses coûts",
+    "Moins de recrutements"
+   ],
+   "e": "Produire davantage consomme plus d'énergie et de matières."
+  }
+ ],
+ "cas_final": {
+  "texte": "Situation fictive. Caféa SA, à Plan-les-Ouates, produit des capsules de café. En un an, ses ventes ont augmenté de 15 %. Elle a engagé deux personnes, acheté une nouvelle machine et lancé la reprise des capsules usagées. Au même moment, le PIB suisse progresse de 2 % en termes nominaux, avec une inflation de 0,5 %.",
+  "questions": [
+   {
+    "id": "c19a",
+    "c": "calc",
+    "k": "t",
+    "q": "Quelle est la croissance réelle approximative du PIB suisse cette année-là ?",
+    "a": [
+     "1,5 %",
+     "2,5 %",
+     "2 %",
+     "0,5 %"
+    ],
+    "e": "2 moins 0,5 = environ 1,5 % de croissance réelle."
+   },
+   {
+    "id": "c19b",
+    "c": "crois",
+    "k": "t",
+    "q": "L'achat de la nouvelle machine correspond à quelle source de croissance ?",
+    "a": [
+     "Plus de capital",
+     "Plus de travail",
+     "Plus de productivité seulement",
+     "Aucune source"
+    ],
+    "e": "Une nouvelle machine augmente le capital technique."
+   },
+   {
+    "id": "c19c",
+    "c": "dur",
+    "k": "t",
+    "q": "La reprise des capsules usagées relève de quelle piste ?",
+    "a": [
+     "L'économie circulaire",
+     "La décroissance",
+     "La croissance qualitative",
+     "La politique conjoncturelle"
+    ],
+    "e": "Récupérer et recycler, c'est l'économie circulaire."
+   },
+   {
+    "id": "c19d",
+    "c": "lim",
+    "k": "t",
+    "q": "Les émissions de CO2 liées à la hausse de production de Caféa apparaissent-elles dans le PIB ?",
+    "a": [
+     "Non, le PIB ne déduit pas les dégâts environnementaux",
+     "Oui, elles sont soustraites du PIB",
+     "Oui, elles sont ajoutées au PIB",
+     "Seulement dans le PIB par habitant"
+    ],
+    "e": "C'est une des limites du PIB."
+   }
+  ]
+ }
+}

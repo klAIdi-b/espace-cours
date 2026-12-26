@@ -35,9 +35,14 @@
   "le-telephone-sonne",
   "le-telephone-sonne-exercice",
   "les-priorites-du-lundi-matin",
+  "maitrise-conjoncture",
   "maitrise-contexte-economique",
+  "maitrise-croissance-economique",
   "maitrise-democratie-et-medias",
   "maitrise-gerer-les-changements",
+  "maitrise-marche-du-travail",
+  "maitrise-mecanismes-du-marche",
+  "maitrise-politiques-economiques",
   "mini-jeux-afp",
   "mini-jeux-cfc",
   "mini-jeux-cfc-3e",
@@ -682,6 +687,36 @@
    "espace-cours-theme-v1",
    "espace-cours-travail-v1",
    "maitrise-democratie-et-medias:v1"
+  ],
+  "ressources/maitrise-conjoncture.html": [
+   "espace-cours-serie-v1",
+   "espace-cours-theme-v1",
+   "espace-cours-travail-v1",
+   "maitrise-conjoncture:v1"
+  ],
+  "ressources/maitrise-croissance-economique.html": [
+   "espace-cours-serie-v1",
+   "espace-cours-theme-v1",
+   "espace-cours-travail-v1",
+   "maitrise-croissance-economique:v1"
+  ],
+  "ressources/maitrise-marche-du-travail.html": [
+   "espace-cours-serie-v1",
+   "espace-cours-theme-v1",
+   "espace-cours-travail-v1",
+   "maitrise-marche-du-travail:v1"
+  ],
+  "ressources/maitrise-mecanismes-du-marche.html": [
+   "espace-cours-serie-v1",
+   "espace-cours-theme-v1",
+   "espace-cours-travail-v1",
+   "maitrise-mecanismes-du-marche:v1"
+  ],
+  "ressources/maitrise-politiques-economiques.html": [
+   "espace-cours-serie-v1",
+   "espace-cours-theme-v1",
+   "espace-cours-travail-v1",
+   "maitrise-politiques-economiques:v1"
   ]
  },
  "cles_enseignant": [

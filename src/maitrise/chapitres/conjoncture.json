@@ -1,0 +1,997 @@
+{
+ "titre": "Évaluer l'impact de la conjoncture",
+ "classe": "3e CFC",
+ "cours": "cfc-b4",
+ "chapitre": "c5",
+ "config": {
+  "cible": 3,
+  "focus": 2,
+  "parFocus": 4,
+  "revisions": 2,
+  "ok2": 3,
+  "ok3": 4
+ },
+ "competences": [
+  {
+   "id": "conj",
+   "nom": "Conjoncture et indicateurs",
+   "pre": [],
+   "rappel": [
+    "La conjoncture est la situation générale de l'économie d'un pays à un moment donné.",
+    "Indicateurs avancés, ils annoncent les prochains mois (baromètre du KOF, indice des directeurs d'achat, moral des consommateurs, entrées de commandes).",
+    "Indicateurs coïncidents, ils décrivent le présent (PIB trimestriel, production industrielle). Indicateurs retardés, ils réagissent après quelques mois (chômage, faillites, salaires)."
+   ],
+   "lecon": {
+    "objectif": "Définir la conjoncture et classer ses indicateurs.",
+    "points": [
+     "La conjoncture représente la situation générale de l'économie d'un pays à un moment donné. À long terme, l'économie croît, mais pas régulièrement, elle ondule.",
+     "Les indicateurs avancés annoncent l'évolution des prochains mois. Par exemple le baromètre conjoncturel du KOF, l'indice des directeurs d'achat, le moral des consommateurs ou les entrées de commandes.",
+     "Les indicateurs coïncidents décrivent la situation actuelle (PIB trimestriel, production industrielle, chiffre d'affaires du commerce de détail). Les indicateurs retardés réagissent avec quelques mois de retard (chômage, faillites, salaires)."
+    ],
+    "exemple": {
+     "situation": "En automne, les entreprises industrielles reçoivent beaucoup moins de commandes qu'au printemps. Le chômage, lui, n'a pas encore bougé.",
+     "etapes": [
+      "Les commandes annoncent la production des prochains mois. C'est un indicateur avancé.",
+      "Le chômage réagit plus tard, quand les entreprises adaptent leur personnel. C'est un indicateur retardé.",
+      "Le recul des commandes laisse prévoir un ralentissement, avant même la hausse du chômage."
+     ]
+    },
+    "guide": {
+     "id": "g-conj",
+     "q": "Le taux de chômage augmente plusieurs mois après le début d'un ralentissement. Quel type d'indicateur est-il ?",
+     "a": [
+      "Un indicateur retardé",
+      "Un indicateur avancé",
+      "Un indicateur coïncident"
+     ],
+     "h": "Réagit-il avant, pendant ou après le mouvement de l'économie ?",
+     "e": "Le chômage réagit avec retard. C'est un indicateur retardé."
+    }
+   }
+  },
+  {
+   "id": "cycle",
+   "nom": "Le cycle conjoncturel",
+   "pre": [
+    "conj"
+   ],
+   "rappel": [
+    "Le cycle conjoncturel est une succession de phases de hausse et de baisse de la production.",
+    "Quatre phases, expansion, surchauffe (haute conjoncture), récession, dépression. Le point culminant marque le début de la crise, le plancher le début de la reprise.",
+    "On parle souvent de récession quand le PIB réel recule deux trimestres de suite."
+   ],
+   "lecon": {
+    "objectif": "Reconnaître les phases du cycle conjoncturel.",
+    "points": [
+     "Le cycle conjoncturel est une succession de phases de hausse et de baisse de la production autour de la tendance de long terme.",
+     "Il compte quatre phases. L'expansion (la production augmente), la surchauffe ou haute conjoncture (la demande est trop forte), la récession (la production baisse) et la dépression (recul profond et durable, chômage élevé). Le point culminant marque le début de la crise, le plancher le début de la reprise.",
+     "On parle souvent de récession quand le PIB réel recule pendant deux trimestres de suite."
+    ],
+    "exemple": {
+     "situation": "Le PIB réel d'un pays recule de 0,3 % au premier trimestre, puis de 0,5 % au deuxième.",
+     "etapes": [
+      "La production baisse.",
+      "Elle baisse deux trimestres de suite.",
+      "On parle de récession."
+     ]
+    },
+    "guide": {
+     "id": "g-cycle",
+     "q": "Comment appelle-t-on le point le plus haut du cycle, juste avant le retournement ?",
+     "a": [
+      "Le point culminant",
+      "Le plancher",
+      "La tendance"
+     ],
+     "h": "Le plancher est le point le plus bas.",
+     "e": "Le point culminant marque le sommet du cycle et le début de la crise."
+    }
+   }
+  },
+  {
+   "id": "cara",
+   "nom": "Caractéristiques des phases",
+   "pre": [
+    "cycle"
+   ],
+   "rappel": [
+    "En haut du cycle, les tendances sont inflationnistes. La demande dépasse l'offre, les prix montent, le chômage est très faible.",
+    "En bas du cycle, les tendances sont déflationnistes. L'offre dépasse la demande, les prix stagnent ou baissent, le chômage augmente.",
+    "Le moral des consommateurs suit le cycle, et l'épargne de précaution augmente quand la conjoncture se dégrade."
+   ],
+   "lecon": {
+    "objectif": "Décrire les caractéristiques de chaque phase du cycle.",
+    "points": [
+     "En expansion et en surchauffe, la production et la demande augmentent, le chômage recule jusqu'à la pénurie de main-d'œuvre, les salaires et les prix montent, le moral est optimiste et l'épargne de précaution diminue.",
+     "En récession et en dépression, la production et la demande baissent, le chômage partiel ou complet augmente, les salaires et les prix stagnent ou baissent, le moral est pessimiste et l'épargne de précaution augmente.",
+     "En haut du cycle, les tendances sont inflationnistes. En bas, elles sont déflationnistes."
+    ],
+    "exemple": {
+     "situation": "Les ménages reportent l'achat d'une voiture, les entreprises ajournent leurs investissements et le chômage partiel augmente.",
+     "etapes": [
+      "La consommation et les investissements reculent.",
+      "Le chômage partiel progresse.",
+      "Ces indices décrivent une récession."
+     ]
+    },
+    "guide": {
+     "id": "g-cara",
+     "q": "Les entreprises tournent au maximum de leurs capacités, ne trouvent plus de personnel qualifié et les prix montent fortement. Quelle phase ?",
+     "a": [
+      "La surchauffe",
+      "La récession",
+      "La dépression"
+     ],
+     "h": "La demande est-elle trop forte ou trop faible ?",
+     "e": "Capacités saturées, pénurie de main-d'œuvre et forte hausse des prix caractérisent la surchauffe."
+    }
+   }
+  },
+  {
+   "id": "entr",
+   "nom": "Effets sur les entreprises",
+   "pre": [
+    "cara"
+   ],
+   "rappel": [
+    "En haute conjoncture, les ventes augmentent, mais le personnel est difficile à trouver et les délais s'allongent.",
+    "En basse conjoncture, les ventes et les bénéfices baissent, les stocks sont trop élevés.",
+    "L'entreprise s'adapte, stocks, personnel, investissements, prix. La réduction de l'horaire de travail (RHT) permet de réduire les heures au lieu de licencier lors d'une baisse temporaire."
+   ],
+   "lecon": {
+    "objectif": "Évaluer les effets de la conjoncture sur une entreprise et son adaptation.",
+    "points": [
+     "En haute conjoncture, les ventes augmentent, mais les capacités sont saturées, le personnel est difficile à trouver, les délais et les coûts augmentent. L'entreprise recrute tôt, constitue des réserves et peut augmenter ses prix.",
+     "En basse conjoncture, les ventes, la production et les bénéfices diminuent et les stocks deviennent trop élevés. L'entreprise réduit ses stocks, gèle les embauches, reporte ses investissements et fait des promotions.",
+     "La réduction de l'horaire de travail (RHT) de l'assurance chômage permet de réduire les heures des employés au lieu de les licencier, lors d'une baisse d'activité temporaire. Elle ne convient pas à un changement structurel."
+    ],
+    "exemple": {
+     "situation": "Pendant une récession, une entreprise de machines voit ses commandes reculer de 30 % pendant quelques mois.",
+     "etapes": [
+      "La baisse est conjoncturelle et temporaire.",
+      "L'entreprise veut garder ses employés qualifiés pour la reprise.",
+      "Elle demande la RHT. L'assurance chômage compense une partie de la perte de salaire."
+     ]
+    },
+    "guide": {
+     "id": "g-entr",
+     "q": "En basse conjoncture, une entreprise a beaucoup de marchandises invendues. Que fait-elle probablement de ses stocks ?",
+     "a": [
+      "Elle les réduit pour libérer des liquidités",
+      "Elle les augmente",
+      "Elle recrute pour les gérer"
+     ],
+     "h": "Des stocks immobilisent de l'argent.",
+     "e": "Elle réduit ses stocks, par exemple avec des promotions, pour libérer des liquidités."
+    }
+   }
+  },
+  {
+   "id": "appr",
+   "nom": "Approches libérale et keynésienne",
+   "pre": [
+    "cycle"
+   ],
+   "rappel": [
+    "La politique conjoncturelle vise une croissance régulière, des prix stables et un chômage aussi faible que possible.",
+    "Approche libérale traditionnelle, le rôle de l'État est limité. Le marché s'ajuste de lui-même.",
+    "Approche keynésienne (John Maynard Keynes), l'État doit soutenir l'activité en agissant sur la demande, quitte à accepter un déficit en récession."
+   ],
+   "lecon": {
+    "objectif": "Présenter les deux approches sur le rôle de l'État face à la conjoncture.",
+    "points": [
+     "Les mesures de l'État et de la BNS contre les fluctuations forment la politique conjoncturelle. Elle vise une croissance régulière, des prix stables et un chômage aussi faible que possible.",
+     "L'approche libérale traditionnelle limite le rôle de l'État au minimum. Ses interventions sont jugées inefficaces, voire nuisibles, car le marché s'ajuste de lui-même. En récession, l'État laisse les prix et les salaires s'adapter.",
+     "L'approche keynésienne, de l'économiste anglais John Maynard Keynes, demande à l'État de soutenir et réguler l'activité en agissant surtout sur la demande. En récession, l'État augmente ses dépenses et accepte un déficit."
+    ],
+    "exemple": {
+     "situation": "Pendant une récession, un gouvernement lance un grand programme de rénovation des écoles financé par l'emprunt.",
+     "etapes": [
+      "L'État augmente ses dépenses pour soutenir la demande.",
+      "Il accepte un déficit budgétaire.",
+      "Il suit l'approche keynésienne."
+     ]
+    },
+    "guide": {
+     "id": "g-appr",
+     "q": "Selon l'approche libérale traditionnelle, que doit faire l'État en récession ?",
+     "a": [
+      "Laisser les prix et les salaires s'adapter",
+      "Augmenter fortement ses dépenses",
+      "Fixer tous les prix"
+     ],
+     "h": "Cette approche fait confiance au marché.",
+     "e": "L'approche libérale estime que le marché s'ajuste de lui-même."
+    }
+   }
+  },
+  {
+   "id": "mes",
+   "nom": "Mesures de l'État et de la BNS",
+   "pre": [
+    "appr"
+   ],
+   "rappel": [
+    "En surchauffe, l'État passe peu de contrats publics et dégage des excédents. La BNS réduit la monnaie et relève ses taux.",
+    "En récession et en dépression, l'État multiplie les contrats publics et accepte des déficits. La BNS augmente la monnaie et baisse ses taux.",
+    "Chaîne du taux directeur. Taux en hausse, crédits plus chers, consommation et investissements en baisse, demande en baisse, inflation en baisse."
+   ],
+   "lecon": {
+    "objectif": "Décrire les mesures de l'État et de la BNS selon la phase du cycle.",
+    "points": [
+     "En expansion et en surchauffe, l'État réduit ses contrats publics et son déficit, jusqu'à des excédents. La BNS limite la masse monétaire et relève ses taux.",
+     "En récession et en dépression, l'État augmente ses contrats publics et accepte des déficits. La BNS met plus de monnaie en circulation et baisse ses taux.",
+     "La chaîne du taux directeur. Si la BNS relève son taux, le crédit coûte plus cher aux entreprises et aux ménages, la consommation et les investissements diminuent, la demande baisse et l'inflation recule."
+    ],
+    "exemple": {
+     "situation": "L'inflation dépasse nettement 2 % et l'économie tourne à plein régime.",
+     "etapes": [
+      "C'est une situation de surchauffe.",
+      "La BNS relève son taux directeur, le crédit renchérit.",
+      "Les investissements et la consommation ralentissent, la demande baisse, l'inflation recule."
+     ]
+    },
+    "guide": {
+     "id": "g-mes",
+     "q": "L'économie est en dépression. Quelle mesure la BNS peut-elle prendre ?",
+     "a": [
+      "Baisser ses taux au plus bas",
+      "Relever ses taux au plus haut",
+      "Réduire la masse monétaire"
+     ],
+     "h": "En dépression, il faut relancer la demande.",
+     "e": "Des taux bas rendent le crédit bon marché et soutiennent la demande."
+    }
+   }
+  },
+  {
+   "id": "ouv",
+   "nom": "La Suisse, petite économie ouverte",
+   "pre": [
+    "conj"
+   ],
+   "rappel": [
+    "La Suisse exporte une grande partie de sa production (pharmacie, machines, horlogerie). Elle est fortement exposée à la conjoncture internationale.",
+    "L'Union européenne est son premier client. Un ralentissement en Europe fait reculer les exportations suisses.",
+    "Un franc fort rend les exportations plus chères et les importations moins chères. Une hausse du pétrole augmente les coûts et les prix."
+   ],
+   "lecon": {
+    "objectif": "Expliquer pourquoi la conjoncture suisse dépend de l'étranger.",
+    "points": [
+     "La Suisse est un petit pays très ouvert. Elle exporte une grande partie de sa production (pharmacie, machines, horlogerie) et sa place financière est importante. Elle est donc fortement exposée à la conjoncture internationale.",
+     "L'Union européenne est son premier client. Si l'Europe ralentit, les exportations suisses reculent. Des droits de douane étrangers font aussi perdre des ventes aux exportateurs.",
+     "Un franc fort rend les exportations plus chères et les importations moins chères. Une hausse du prix du pétrole augmente les coûts et les prix, et réduit le pouvoir d'achat."
+    ],
+    "exemple": {
+     "situation": "Le franc suisse se renforce fortement face à l'euro.",
+     "etapes": [
+      "Pour un client allemand, une montre suisse coûte plus d'euros.",
+      "Les horlogers vendent moins en Europe ou réduisent leurs marges.",
+      "Les produits importés d'Europe deviennent en revanche moins chers en Suisse."
+     ]
+    },
+    "guide": {
+     "id": "g-ouv",
+     "q": "L'économie allemande entre en récession. Quel effet probable sur les entreprises exportatrices suisses ?",
+     "a": [
+      "Leurs ventes reculent",
+      "Leurs ventes augmentent fortement",
+      "Aucun effet"
+     ],
+     "h": "L'Allemagne fait partie du premier client de la Suisse.",
+     "e": "L'Union européenne est le premier client de la Suisse. Si elle ralentit, les exportations reculent."
+    }
+   }
+  }
+ ],
+ "questions": [
+  {
+   "id": "cj1",
+   "c": "conj",
+   "k": "b",
+   "q": "Qu'est-ce que la conjoncture ?",
+   "a": [
+    "La situation générale de l'économie d'un pays à un moment donné",
+    "La croissance de l'économie sur un siècle",
+    "Le budget annuel de la Confédération",
+    "Le taux d'intérêt fixé par la BNS"
+   ],
+   "e": "Elle décrit l'état de l'économie à un moment donné.",
+   "d": 1
+  },
+  {
+   "id": "cj2",
+   "c": "conj",
+   "k": "b",
+   "q": "À quoi sert un indicateur avancé ?",
+   "a": [
+    "À annoncer l'évolution des prochains mois",
+    "À décrire la situation de l'année passée",
+    "À calculer l'inflation",
+    "À mesurer les faillites"
+   ],
+   "e": "Il donne une indication avant que la production ne change."
+  },
+  {
+   "id": "cj3",
+   "c": "conj",
+   "k": "b",
+   "q": "Quel indicateur est coïncident ?",
+   "a": [
+    "Le PIB trimestriel",
+    "Le baromètre conjoncturel du KOF",
+    "Le taux de chômage",
+    "Le nombre de faillites"
+   ],
+   "e": "Le PIB trimestriel décrit la situation actuelle de la production.",
+   "w": {
+    "1": "Le baromètre du KOF annonce l'avenir, il est avancé.",
+    "2": "Le chômage réagit avec retard."
+   }
+  },
+  {
+   "id": "cj4",
+   "c": "conj",
+   "k": "t",
+   "q": "Le moral des consommateurs mesuré par le SECO chute fortement. Que peut-on en attendre ?",
+   "a": [
+    "Un recul probable de la consommation dans les prochains mois",
+    "Une hausse immédiate du PIB grâce à l'épargne des ménages",
+    "Une baisse rapide du chômage dans tout le pays",
+    "Une hausse générale des salaires dès le mois suivant"
+   ],
+   "e": "Le moral est un indicateur avancé. Des ménages inquiets dépensent moins."
+  },
+  {
+   "id": "cj5",
+   "c": "conj",
+   "k": "t",
+   "q": "Le nombre de faillites d'entreprises augmente nettement. Quel type d'indicateur est-ce ?",
+   "a": [
+    "Un indicateur retardé",
+    "Un indicateur avancé",
+    "Un indicateur coïncident",
+    "Un indicateur de prix"
+   ],
+   "e": "Les faillites suivent les difficultés avec quelques mois de retard."
+  },
+  {
+   "id": "cj6",
+   "c": "conj",
+   "k": "t",
+   "q": "L'indice des directeurs d'achat de l'industrie remonte depuis trois mois. Que suggère cette évolution ?",
+   "a": [
+    "Une amélioration prochaine de l'activité",
+    "Une hausse immédiate du chômage",
+    "Une baisse des exportations",
+    "Une dépression en cours"
+   ],
+   "e": "C'est un indicateur avancé. Les entreprises prévoient d'acheter et de produire davantage."
+  },
+  {
+   "id": "cj7",
+   "c": "conj",
+   "k": "t",
+   "q": "Le chiffre d'affaires du commerce de détail recule ce mois-ci. Que décrit cet indicateur ?",
+   "a": [
+    "La situation actuelle de la consommation",
+    "L'évolution dans un an",
+    "Le moral des entreprises",
+    "Le taux directeur"
+   ],
+   "e": "C'est un indicateur coïncident, il décrit ce qui se passe maintenant."
+  },
+  {
+   "id": "cy1",
+   "c": "cycle",
+   "k": "b",
+   "q": "Quelles sont les quatre phases du cycle conjoncturel ?",
+   "a": [
+    "Expansion, surchauffe, récession, dépression",
+    "Création, croissance, maturité, déclin",
+    "Inflation, déflation, stagflation, reprise",
+    "Production, distribution, consommation, épargne"
+   ],
+   "e": "Le cycle alterne hausses et baisses de la production.",
+   "w": {
+    "1": "Ce sont les phases du cycle de vie d'un produit."
+   },
+   "d": 1
+  },
+  {
+   "id": "cy2",
+   "c": "cycle",
+   "k": "b",
+   "q": "Quand parle-t-on souvent de récession ?",
+   "a": [
+    "Quand le PIB réel recule deux trimestres de suite",
+    "Quand les prix montent de 2 %",
+    "Quand le chômage baisse",
+    "Quand le PIB augmente lentement"
+   ],
+   "e": "Deux trimestres de recul du PIB réel sont le repère habituel."
+  },
+  {
+   "id": "cy3",
+   "c": "cycle",
+   "k": "b",
+   "q": "Qu'est-ce qu'une dépression ?",
+   "a": [
+    "Un recul profond et durable de la production, avec un chômage élevé",
+    "Une légère baisse de la production pendant un trimestre",
+    "Une hausse rapide de la production",
+    "Un retournement brutal vers la hausse"
+   ],
+   "e": "La dépression est plus profonde et plus longue qu'une récession."
+  },
+  {
+   "id": "cy4",
+   "c": "cycle",
+   "k": "t",
+   "q": "Après des années de forte croissance, l'activité se retourne brutalement vers la baisse. Comment appelle-t-on ce retournement ?",
+   "a": [
+    "Une crise",
+    "Une reprise",
+    "Un plancher",
+    "Une expansion"
+   ],
+   "e": "La crise marque la fin de l'expansion."
+  },
+  {
+   "id": "cy5",
+   "c": "cycle",
+   "k": "t",
+   "q": "Après plusieurs trimestres de baisse, la production recommence à augmenter. Quel point du cycle vient d'être franchi ?",
+   "a": [
+    "Le plancher",
+    "Le point culminant",
+    "La crise",
+    "La surchauffe"
+   ],
+   "e": "Le plancher marque le début de la reprise."
+  },
+  {
+   "id": "cy6",
+   "c": "cycle",
+   "k": "t",
+   "q": "Pendant une pandémie, le PIB d'un pays chute très fortement en un trimestre. Quelle phase est en cours ?",
+   "a": [
+    "Une récession brutale",
+    "Une expansion",
+    "Une surchauffe",
+    "Une haute conjoncture"
+   ],
+   "e": "La production recule fortement. C'est une récession."
+  },
+  {
+   "id": "cy7",
+   "c": "cycle",
+   "k": "t",
+   "q": "La production augmente depuis plusieurs trimestres, sans tension sur les capacités. Quelle phase ?",
+   "a": [
+    "L'expansion",
+    "La surchauffe",
+    "La dépression",
+    "La crise"
+   ],
+   "e": "La production croît sans saturer les capacités. C'est l'expansion."
+  },
+  {
+   "id": "ct1",
+   "c": "cara",
+   "k": "b",
+   "q": "Quelle tendance domine en haut du cycle ?",
+   "a": [
+    "Une tendance inflationniste",
+    "Une tendance déflationniste",
+    "Une stabilité totale des prix",
+    "Une hausse du chômage"
+   ],
+   "e": "La demande dépasse l'offre et les prix montent.",
+   "d": 1
+  },
+  {
+   "id": "ct2",
+   "c": "cara",
+   "k": "b",
+   "q": "Que devient l'épargne de précaution des ménages en récession ?",
+   "a": [
+    "Elle augmente",
+    "Elle diminue",
+    "Elle disparaît",
+    "Elle ne change jamais"
+   ],
+   "e": "Inquiets, les ménages mettent de l'argent de côté."
+  },
+  {
+   "id": "ct3",
+   "c": "cara",
+   "k": "b",
+   "q": "Comment évolue le chômage en surchauffe ?",
+   "a": [
+    "Il est très faible, avec une pénurie de main-d'œuvre",
+    "Il est élevé",
+    "Il augmente fortement",
+    "Il ne dépend pas de la conjoncture"
+   ],
+   "e": "Les entreprises recrutent beaucoup et manquent de personnel qualifié."
+  },
+  {
+   "id": "ct4",
+   "c": "cara",
+   "k": "t",
+   "q": "Les consommateurs sont euphoriques, les importations dépassent les exportations et les prix montent fortement. Quelle phase ?",
+   "a": [
+    "La surchauffe",
+    "La dépression",
+    "La récession",
+    "Le plancher"
+   ],
+   "e": "Demande très élevée, déficit extérieur et forte hausse des prix caractérisent la surchauffe."
+  },
+  {
+   "id": "ct5",
+   "c": "cara",
+   "k": "t",
+   "q": "Les prix baissent, la demande est très faible et les ménages sont découragés. Quelle phase ?",
+   "a": [
+    "La dépression",
+    "L'expansion",
+    "La surchauffe",
+    "La reprise"
+   ],
+   "e": "Prix en baisse, demande faible et moral pessimiste caractérisent la dépression."
+  },
+  {
+   "id": "ct6",
+   "c": "cara",
+   "k": "t",
+   "q": "Les salaires sont au plus haut et les entreprises se disputent les candidats. Quelle tendance sur les prix peut-on attendre ?",
+   "a": [
+    "Une forte hausse",
+    "Une baisse",
+    "Une stagnation",
+    "Aucun effet"
+   ],
+   "e": "En haut du cycle, les coûts salariaux poussent les prix vers le haut."
+  },
+  {
+   "id": "ct7",
+   "c": "cara",
+   "k": "t",
+   "q": "Les commandes baissent et le chômage partiel progresse, mais les prix sont encore stables. Quelle phase commence ?",
+   "a": [
+    "La récession",
+    "La surchauffe",
+    "L'expansion",
+    "La haute conjoncture"
+   ],
+   "e": "Baisse de la demande et hausse du chômage partiel signalent une récession."
+  },
+  {
+   "id": "en1",
+   "c": "entr",
+   "k": "b",
+   "q": "Qu'est-ce que la réduction de l'horaire de travail (RHT) ?",
+   "a": [
+    "Une mesure qui permet de réduire les heures au lieu de licencier",
+    "Une baisse de salaire décidée par l'employeur seul",
+    "Un congé payé supplémentaire",
+    "Une retraite anticipée"
+   ],
+   "e": "L'assurance chômage compense une partie de la perte de salaire.",
+   "d": 1
+  },
+  {
+   "id": "en2",
+   "c": "entr",
+   "k": "b",
+   "q": "Pour quel type de difficulté la RHT est-elle adaptée ?",
+   "a": [
+    "Une baisse d'activité conjoncturelle et temporaire",
+    "Un changement structurel durable",
+    "Une hausse des ventes",
+    "Une faillite définitive"
+   ],
+   "e": "Elle ne convient pas à un métier qui disparaît."
+  },
+  {
+   "id": "en3",
+   "c": "entr",
+   "k": "b",
+   "q": "Que fait une entreprise en haute conjoncture pour son personnel ?",
+   "a": [
+    "Elle recrute tôt, fidélise et forme",
+    "Elle gèle les embauches",
+    "Elle demande la RHT",
+    "Elle licencie"
+   ],
+   "e": "Le personnel est rare, il faut le trouver et le garder."
+  },
+  {
+   "id": "en4",
+   "c": "entr",
+   "k": "t",
+   "q": "Une entreprise tourne au maximum de ses capacités et ses délais de livraison s'allongent. Quelle est sa situation ?",
+   "a": [
+    "Elle vend beaucoup, mais ses coûts et ses délais augmentent",
+    "Elle subit une récession et ses ventes reculent fortement",
+    "Elle a trop de stocks et doit faire des promotions",
+    "Elle doit demander la RHT pour éviter des licenciements"
+   ],
+   "e": "En surchauffe, les ventes sont bonnes mais les tensions augmentent coûts et délais."
+  },
+  {
+   "id": "en5",
+   "c": "entr",
+   "k": "t",
+   "q": "En pleine récession, une PME hésite à acheter une nouvelle machine. Que lui conseiller en général ?",
+   "a": [
+    "Reporter l'investissement, sauf projet d'avenir",
+    "Doubler ses capacités de production sans attendre",
+    "Augmenter fortement ses prix pour financer la machine",
+    "Recruter massivement pour préparer la reprise"
+   ],
+   "e": "En basse conjoncture, on reporte les investissements, sauf ceux qui préparent l'avenir."
+  },
+  {
+   "id": "en6",
+   "c": "entr",
+   "k": "t",
+   "q": "Un imprimeur perd durablement ses clients au profit du numérique. La RHT est-elle la bonne réponse ?",
+   "a": [
+    "Non, car le problème est structurel et non temporaire",
+    "Oui, elle règle tous les problèmes",
+    "Oui, car c'est une surchauffe",
+    "Non, car la RHT n'existe qu'en surchauffe"
+   ],
+   "e": "La RHT vise les baisses conjoncturelles temporaires, pas les changements structurels."
+  },
+  {
+   "id": "en7",
+   "c": "entr",
+   "k": "t",
+   "q": "En haute conjoncture, un fournisseur annonce des délais très longs. Que peut faire l'entreprise ?",
+   "a": [
+    "Constituer des réserves et sécuriser ses fournisseurs",
+    "Réduire ses stocks à zéro pour libérer des liquidités",
+    "Lancer des promotions pour écouler ses marchandises",
+    "Demander la RHT pour réduire les heures de travail"
+   ],
+   "e": "En haute conjoncture, on se protège des pénuries en constituant des réserves."
+  },
+  {
+   "id": "ap1",
+   "c": "appr",
+   "k": "b",
+   "q": "Selon l'approche keynésienne, que doit faire l'État en récession ?",
+   "a": [
+    "Augmenter ses dépenses et accepter un déficit",
+    "Ne rien faire et laisser le marché s'ajuster",
+    "Augmenter les impôts",
+    "Réduire ses dépenses"
+   ],
+   "e": "Keynes veut soutenir la demande pour relancer l'activité.",
+   "d": 1
+  },
+  {
+   "id": "ap2",
+   "c": "appr",
+   "k": "b",
+   "q": "Quel est le principe de l'approche libérale traditionnelle ?",
+   "a": [
+    "Le rôle de l'État est limité, le marché s'ajuste de lui-même",
+    "L'État doit fixer tous les prix",
+    "L'État doit financer toutes les entreprises",
+    "La BNS doit gouverner l'économie"
+   ],
+   "e": "Cette approche juge les interventions de l'État inefficaces, voire nuisibles."
+  },
+  {
+   "id": "ap3",
+   "c": "appr",
+   "k": "b",
+   "q": "Quels sont les buts de la politique conjoncturelle ?",
+   "a": [
+    "Une croissance régulière, des prix stables et un chômage faible",
+    "Une croissance maximale à tout prix, même avec de l'inflation",
+    "Des prix qui baissent chaque année pour tous les ménages",
+    "La suppression complète et définitive des cycles"
+   ],
+   "e": "Elle vise à atténuer les excès du cycle."
+  },
+  {
+   "id": "ap4",
+   "c": "appr",
+   "k": "t",
+   "q": "Un gouvernement lance de grands travaux financés par l'emprunt pendant une crise. Quelle approche suit-il ?",
+   "a": [
+    "L'approche keynésienne",
+    "L'approche libérale traditionnelle",
+    "L'économie planifiée",
+    "Aucune approche"
+   ],
+   "e": "Augmenter les dépenses pour soutenir la demande, c'est keynésien."
+  },
+  {
+   "id": "ap5",
+   "c": "appr",
+   "k": "t",
+   "q": "Un économiste affirme que les aides de l'État retardent l'adaptation des entreprises. Quelle approche défend-il ?",
+   "a": [
+    "L'approche libérale traditionnelle",
+    "L'approche keynésienne",
+    "La croissance verte",
+    "La politique structurelle"
+   ],
+   "e": "Il juge l'intervention de l'État nuisible au bon fonctionnement du marché."
+  },
+  {
+   "id": "ap6",
+   "c": "appr",
+   "k": "t",
+   "q": "Pourquoi l'approche keynésienne accepte-t-elle un déficit en récession ?",
+   "a": [
+    "Pour soutenir la demande quand les ménages et les entreprises dépensent moins",
+    "Pour faire baisser l'inflation, qui est très forte en récession",
+    "Parce que les impôts sont supprimés pendant les récessions",
+    "Pour réduire la dette publique le plus vite possible"
+   ],
+   "e": "L'État dépense quand le privé se retient, afin de relancer l'activité."
+  },
+  {
+   "id": "ap7",
+   "c": "appr",
+   "k": "t",
+   "q": "Qui a donné son nom à l'approche qui recommande d'agir sur la demande ?",
+   "a": [
+    "John Maynard Keynes",
+    "Adam Smith",
+    "L'OFS",
+    "La COMCO"
+   ],
+   "e": "L'économiste anglais John Maynard Keynes."
+  },
+  {
+   "id": "me1",
+   "c": "mes",
+   "k": "b",
+   "q": "Que fait la BNS pour freiner une surchauffe ?",
+   "a": [
+    "Elle réduit la monnaie et relève ses taux",
+    "Elle augmente la monnaie et baisse ses taux",
+    "Elle augmente les dépenses publiques",
+    "Elle baisse les impôts"
+   ],
+   "e": "Des taux élevés freinent le crédit et la demande.",
+   "d": 1
+  },
+  {
+   "id": "me2",
+   "c": "mes",
+   "k": "b",
+   "q": "Quelle est la suite de la chaîne quand la BNS relève son taux directeur ?",
+   "a": [
+    "Crédits plus chers, demande en baisse, inflation en baisse",
+    "Crédits moins chers, demande en hausse, inflation en hausse",
+    "Salaires en hausse, chômage en baisse",
+    "Exportations en hausse, prix en hausse"
+   ],
+   "e": "Le taux plus élevé renchérit le crédit et ralentit la demande."
+  },
+  {
+   "id": "me3",
+   "c": "mes",
+   "k": "b",
+   "q": "Que fait l'État en dépression ?",
+   "a": [
+    "Il multiplie les contrats publics et accepte des déficits",
+    "Il dégage de gros excédents en réduisant ses dépenses",
+    "Il réduit tous ses contrats pour équilibrer le budget",
+    "Il relève le taux directeur pour freiner les prix"
+   ],
+   "e": "Il soutient la demande par ses commandes."
+  },
+  {
+   "id": "me4",
+   "c": "mes",
+   "k": "t",
+   "q": "L'inflation monte fortement après une reprise rapide. Quelle mesure monétaire est probable ?",
+   "a": [
+    "Une hausse du taux directeur",
+    "Une baisse du taux directeur",
+    "Une hausse des contrats publics",
+    "Une baisse des impôts"
+   ],
+   "e": "Pour calmer les prix, la BNS renchérit le crédit."
+  },
+  {
+   "id": "me5",
+   "c": "mes",
+   "k": "t",
+   "q": "La BNS baisse son taux directeur. Quel effet pour une PME qui veut emprunter ?",
+   "a": [
+    "Son crédit devient moins cher",
+    "Son crédit devient plus cher",
+    "Elle ne peut plus emprunter",
+    "Aucun effet"
+   ],
+   "e": "Un taux plus bas réduit le coût du crédit."
+  },
+  {
+   "id": "me6",
+   "c": "mes",
+   "k": "t",
+   "q": "En surchauffe, l'État réduit ses commandes publiques. Pourquoi ?",
+   "a": [
+    "Pour ne pas ajouter de demande dans une économie déjà en tension",
+    "Pour relancer l'activité",
+    "Pour augmenter le chômage volontairement",
+    "Pour baisser les taux"
+   ],
+   "e": "En surchauffe, la demande est déjà trop forte."
+  },
+  {
+   "id": "me7",
+   "c": "mes",
+   "k": "t",
+   "q": "Bâtir Léman voit la demande de logements neufs baisser après une hausse des taux. Quel mécanisme est en jeu ?",
+   "a": [
+    "Les prêts hypothécaires plus chers réduisent la demande",
+    "Les matériaux deviennent gratuits",
+    "La BNS a baissé ses taux",
+    "L'État a augmenté ses contrats"
+   ],
+   "e": "Des taux plus élevés renchérissent les hypothèques. Moins de ménages achètent."
+  },
+  {
+   "id": "ou1",
+   "c": "ouv",
+   "k": "b",
+   "q": "Pourquoi la Suisse est-elle fortement exposée à la conjoncture internationale ?",
+   "a": [
+    "Elle exporte une grande partie de sa production",
+    "Elle n'a aucun échange avec l'étranger",
+    "Elle produit tout ce qu'elle consomme",
+    "Elle n'a pas de monnaie propre"
+   ],
+   "e": "Petite économie ouverte, elle dépend de ses clients étrangers.",
+   "d": 1
+  },
+  {
+   "id": "ou2",
+   "c": "ouv",
+   "k": "b",
+   "q": "Quel est le premier client de la Suisse ?",
+   "a": [
+    "L'Union européenne",
+    "Les États-Unis",
+    "La Chine",
+    "Le Japon"
+   ],
+   "e": "L'Union européenne achète la plus grande part des exportations suisses."
+  },
+  {
+   "id": "ou3",
+   "c": "ouv",
+   "k": "b",
+   "q": "Quel effet a un franc fort sur les exportations ?",
+   "a": [
+    "Elles deviennent plus chères pour les clients étrangers",
+    "Elles deviennent moins chères pour les clients étrangers",
+    "Le franc n'a aucun effet sur les exportations",
+    "Elles sont interdites par la Confédération"
+   ],
+   "e": "Un franc fort renchérit les produits suisses à l'étranger."
+  },
+  {
+   "id": "ou4",
+   "c": "ouv",
+   "k": "t",
+   "q": "Le prix du pétrole double. Quel effet sur l'économie suisse ?",
+   "a": [
+    "Les coûts et les prix augmentent, le pouvoir d'achat baisse",
+    "Les prix baissent",
+    "Les exportations augmentent fortement",
+    "Le chômage disparaît"
+   ],
+   "e": "La Suisse importe son pétrole. Les coûts montent et se répercutent sur les prix."
+  },
+  {
+   "id": "ou5",
+   "c": "ouv",
+   "k": "t",
+   "q": "Un grand pays impose des droits de douane élevés sur les produits suisses. Qui est touché en premier ?",
+   "a": [
+    "Les entreprises exportatrices suisses",
+    "Les consommateurs suisses",
+    "La BNS",
+    "Les communes"
+   ],
+   "e": "Les droits de douane rendent les produits suisses plus chers dans ce pays, les ventes reculent."
+  },
+  {
+   "id": "ou6",
+   "c": "ouv",
+   "k": "t",
+   "q": "Le franc se renforce. Quel avantage pour une entreprise suisse qui importe ses matières premières d'Europe ?",
+   "a": [
+    "Ses importations deviennent moins chères",
+    "Ses importations deviennent plus chères",
+    "Ses exportations deviennent moins chères",
+    "Aucun effet"
+   ],
+   "e": "Avec un franc fort, il faut moins de francs pour payer en euros."
+  },
+  {
+   "id": "ou7",
+   "c": "ouv",
+   "k": "t",
+   "q": "La Suisse obtient régulièrement un score élevé dans l'indice de la mondialisation du KOF. Que signifie ce résultat ?",
+   "a": [
+    "Elle est très ouverte et liée au reste du monde",
+    "Elle est fermée aux échanges",
+    "Elle n'a pas d'entreprises",
+    "Elle ne dépend que de son marché intérieur"
+   ],
+   "e": "Un score élevé traduit une forte intégration à l'économie mondiale."
+  }
+ ],
+ "cas_final": {
+  "texte": "Situation fictive. Bâtir Léman SA construit des logements haut de gamme à Genève. La BNS vient de relever son taux directeur, les prêts hypothécaires renchérissent et les commandes de logements neufs reculent depuis deux trimestres. Le prix des matériaux importés a aussi fortement augmenté.",
+  "questions": [
+   {
+    "id": "c20a",
+    "c": "mes",
+    "k": "t",
+    "q": "Pourquoi les commandes de Bâtir Léman reculent-elles ?",
+    "a": [
+     "Les hypothèques plus chères réduisent la demande de logements",
+     "Les ménages ont plus de revenus",
+     "La BNS a baissé ses taux",
+     "Les matériaux sont devenus moins chers"
+    ],
+    "e": "La hausse du taux directeur renchérit le crédit hypothécaire, la demande baisse."
+   },
+   {
+    "id": "c20b",
+    "c": "cara",
+    "k": "t",
+    "q": "Si le PIB recule aussi deux trimestres de suite, dans quelle phase l'économie est-elle ?",
+    "a": [
+     "La récession",
+     "La surchauffe",
+     "L'expansion",
+     "Le point culminant"
+    ],
+    "e": "Deux trimestres de recul du PIB réel signalent une récession."
+   },
+   {
+    "id": "c20c",
+    "c": "entr",
+    "k": "t",
+    "q": "La baisse des commandes est jugée temporaire. Quelle mesure permet à Bâtir Léman d'éviter des licenciements ?",
+    "a": [
+     "Demander la réduction de l'horaire de travail (RHT)",
+     "Augmenter fortement ses prix",
+     "Doubler ses stocks de matériaux",
+     "Recruter de nouveaux employés"
+    ],
+    "e": "La RHT réduit les heures au lieu de licencier, lors d'une baisse temporaire."
+   },
+   {
+    "id": "c20d",
+    "c": "ouv",
+    "k": "t",
+    "q": "Quel facteur externe a renchéri les matériaux importés ?",
+    "a": [
+     "La hausse des prix sur les marchés étrangers",
+     "La politique sociale suisse",
+     "La baisse du taux directeur",
+     "Le moral des consommateurs"
+    ],
+    "e": "Les matériaux importés dépendent des prix et de la conjoncture à l'étranger."
+   }
+  ]
+ }
+}

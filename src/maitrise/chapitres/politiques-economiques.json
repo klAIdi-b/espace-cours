@@ -1,0 +1,1134 @@
+{
+ "titre": "Connaître les politiques économiques",
+ "classe": "3e CFC",
+ "cours": "cfc-b4",
+ "chapitre": "c6",
+ "config": {
+  "cible": 3,
+  "focus": 2,
+  "parFocus": 4,
+  "revisions": 2,
+  "ok2": 3,
+  "ok3": 4
+ },
+ "competences": [
+  {
+   "id": "obj",
+   "nom": "Politique conjoncturelle et structurelle",
+   "pre": [],
+   "rappel": [
+    "La politique économique regroupe les interventions de l'État pour atteindre la croissance, le plein emploi, la stabilité des prix et la justice sociale.",
+    "La politique conjoncturelle agit à court terme pour atténuer les fluctuations (politiques monétaire, fiscale, budgétaire, sociale).",
+    "La politique structurelle agit à long terme sur le fonctionnement de l'économie (formation, recherche, infrastructures, aménagement du territoire, réformes)."
+   ],
+   "lecon": {
+    "objectif": "Distinguer la politique conjoncturelle de la politique structurelle.",
+    "points": [
+     "La politique économique regroupe les interventions de l'État sur l'activité économique pour atteindre la croissance, le plein emploi, la stabilité des prix et la justice sociale. On pose un diagnostic, on fixe des priorités, puis on choisit les instruments.",
+     "La politique conjoncturelle agit à court terme, de quelques mois à deux ou trois ans, pour atténuer les fluctuations. Ses instruments sont les politiques monétaire, fiscale, budgétaire et sociale.",
+     "La politique structurelle agit à long terme pour transformer le fonctionnement de l'économie. Formation, recherche, infrastructures, aménagement du territoire, réformes. Elle ne donne pas de résultats rapides."
+    ],
+    "exemple": {
+     "situation": "La Confédération finance une nouvelle ligne ferroviaire qui sera mise en service dans dix ans.",
+     "etapes": [
+      "L'effet attendu se situe dans plusieurs années.",
+      "La mesure améliore durablement la mobilité et l'attractivité des régions.",
+      "C'est de la politique structurelle."
+     ]
+    },
+    "guide": {
+     "id": "g-obj",
+     "q": "La BNS baisse son taux directeur pour soutenir l'activité dans les prochains mois. Quel type de politique ?",
+     "a": [
+      "La politique conjoncturelle",
+      "La politique structurelle",
+      "La politique agricole"
+     ],
+     "h": "L'effet est-il attendu à court ou à long terme ?",
+     "e": "Agir sur l'activité des prochains mois relève de la politique conjoncturelle."
+    }
+   }
+  },
+  {
+   "id": "carre",
+   "nom": "Carré et hexagone magiques",
+   "pre": [
+    "obj"
+   ],
+   "rappel": [
+    "Le carré magique de Kaldor représente quatre objectifs, croissance (PIB réel), plein emploi (chômage), stabilité des prix (IPC), équilibre extérieur (balance des transactions courantes).",
+    "Il est dit magique, car il est presque impossible d'atteindre les quatre objectifs en même temps.",
+    "L'hexagone magique ajoute l'équité sociale et la qualité de l'environnement. Une mesure qui sert un objectif en menace souvent un autre."
+   ],
+   "lecon": {
+    "objectif": "Montrer les conflits entre objectifs avec le carré et l'hexagone magiques.",
+    "points": [
+     "Le carré magique de l'économiste Nicholas Kaldor place quatre objectifs sur quatre axes. La croissance (taux de croissance du PIB réel), le plein emploi (taux de chômage), la stabilité des prix (inflation) et l'équilibre du commerce extérieur (solde de la balance des transactions courantes). Plus la surface est grande, meilleure est la santé économique.",
+     "Il est dit magique, car il est presque impossible d'atteindre les quatre objectifs en même temps.",
+     "L'hexagone magique ajoute deux objectifs, l'équité sociale et la qualité de l'environnement. Une mesure qui sert un objectif en menace souvent un autre."
+    ],
+    "exemple": {
+     "situation": "La BNS relève fortement son taux directeur pour combattre l'inflation.",
+     "etapes": [
+      "L'objectif servi est la stabilité des prix.",
+      "Le crédit plus cher freine les investissements et la consommation.",
+      "La croissance et l'emploi sont menacés. C'est un conflit d'objectifs."
+     ]
+    },
+    "guide": {
+     "id": "g-carre",
+     "q": "Quel indicateur mesure l'objectif de plein emploi dans le carré magique ?",
+     "a": [
+      "Le taux de chômage",
+      "Le taux d'inflation",
+      "Le taux de croissance du PIB"
+     ],
+     "h": "Le plein emploi concerne les personnes sans travail.",
+     "e": "Le plein emploi se mesure par le taux de chômage."
+    }
+   }
+  },
+  {
+   "id": "mon",
+   "nom": "Politique monétaire de la BNS",
+   "pre": [
+    "carre"
+   ],
+   "rappel": [
+    "La BNS, indépendante, mène la politique monétaire (Constitution, art. 99). Elle vise la stabilité des prix, une inflation entre 0 et 2 %.",
+    "Son instrument principal est le taux directeur. Elle peut aussi intervenir sur le marché des changes.",
+    "Contre l'inflation, elle relève son taux. Contre la déflation, elle le baisse."
+   ],
+   "lecon": {
+    "objectif": "Décrire les objectifs et les instruments de la politique monétaire.",
+    "points": [
+     "La Constitution (article 99) confie la politique monétaire à la Banque nationale suisse, qui agit de façon indépendante. Sa priorité est la stabilité des prix, qu'elle définit comme une inflation entre 0 et 2 %, sans déflation.",
+     "Son instrument principal est le taux directeur, le taux auquel elle prête aux banques commerciales, qui oriente leurs propres taux. Elle peut aussi intervenir sur le marché des changes pour influencer le cours du franc.",
+     "En cas de risque d'inflation, elle relève son taux, le crédit renchérit et la demande ralentit. En cas de risque de déflation, elle le baisse pour relancer emprunts, consommation et investissements."
+    ],
+    "exemple": {
+     "situation": "Les prix baissent depuis plusieurs trimestres et les ménages reportent leurs achats.",
+     "etapes": [
+      "C'est un risque de déflation.",
+      "La BNS baisse son taux directeur, les banques prêtent moins cher.",
+      "Les ménages et les entreprises empruntent, consomment et investissent davantage. Le danger s'éloigne."
+     ]
+    },
+    "guide": {
+     "id": "g-mon",
+     "q": "Comment la BNS définit-elle la stabilité des prix ?",
+     "a": [
+      "Une inflation entre 0 et 2 % par an",
+      "Une inflation entre 2 et 5 % par an",
+      "Des prix qui ne changent jamais"
+     ],
+     "h": "Elle veut éviter l'inflation, mais aussi la déflation.",
+     "e": "La BNS vise une hausse annuelle de l'IPC inférieure à 2 %, sans déflation."
+    }
+   }
+  },
+  {
+   "id": "fisc",
+   "nom": "Politique fiscale",
+   "pre": [
+    "carre"
+   ],
+   "rappel": [
+    "La fonction première des impôts est de financer les dépenses de l'État.",
+    "La politique fiscale régule aussi (baisser les impôts pour relancer, les augmenter pour freiner), incite (taxe sur le CO2, taxe au sac) et redistribue (impôt progressif, allocations, subsides).",
+    "Une baisse d'impôts laisse plus de revenu aux ménages et plus de bénéfice aux entreprises, ce qui soutient la demande."
+   ],
+   "lecon": {
+    "objectif": "Décrire les fonctions de la politique fiscale.",
+    "points": [
+     "Les impôts servent d'abord à financer les dépenses de l'État, par exemple les routes ou le salaire des enseignants.",
+     "La politique fiscale a trois autres fonctions. Réguler (baisser les impôts pour stimuler l'activité, les augmenter pour la freiner), inciter (encourager ou décourager un comportement, comme la taxe sur le CO2 ou la taxe au sac poubelle) et redistribuer (réduire les inégalités, par exemple avec l'impôt progressif).",
+     "Une baisse d'impôts donne plus de revenu disponible aux ménages et plus de bénéfice aux entreprises. La demande et la production augmentent."
+    ],
+    "exemple": {
+     "situation": "Une commune introduit une taxe sur chaque sac poubelle.",
+     "etapes": [
+      "La taxe ne vise pas d'abord à remplir les caisses.",
+      "Elle pousse les habitants à trier et à moins jeter.",
+      "C'est la fonction d'incitation."
+     ]
+    },
+    "guide": {
+     "id": "g-fisc",
+     "q": "Plus le revenu est élevé, plus le taux d'impôt augmente. Quelle fonction de la politique fiscale est servie ?",
+     "a": [
+      "Redistribuer",
+      "Inciter",
+      "Réguler"
+     ],
+     "h": "Le but est de réduire les écarts entre revenus.",
+     "e": "L'impôt progressif réduit les inégalités. C'est la redistribution."
+    }
+   }
+  },
+  {
+   "id": "budg",
+   "nom": "Politique budgétaire",
+   "pre": [
+    "fisc"
+   ],
+   "rappel": [
+    "La politique budgétaire utilise les recettes et les dépenses de l'État pour agir sur la conjoncture. Solde budgétaire = recettes moins dépenses.",
+    "Excédent, recettes supérieures aux dépenses, adapté à la haute conjoncture. Déficit, dépenses supérieures aux recettes, adapté à la récession.",
+    "Relance, l'État augmente ses dépenses et accepte un déficit. Rigueur, il diminue ses dépenses et constitue des excédents."
+   ],
+   "lecon": {
+    "objectif": "Expliquer la politique budgétaire de relance et de rigueur.",
+    "points": [
+     "La politique budgétaire utilise le budget de l'État pour agir sur la conjoncture. Les recettes sont les impôts, la TVA, les redevances. Les dépenses comprennent les salaires des fonctionnaires, les investissements et les subventions. Solde budgétaire = recettes moins dépenses.",
+     "Un excédent (recettes supérieures aux dépenses) convient à la haute conjoncture. Un déficit (dépenses supérieures aux recettes) convient à la récession.",
+     "En crise, la politique de relance augmente les dépenses et accepte un déficit. En forte croissance avec risque d'inflation, la politique de rigueur diminue les dépenses et constitue des excédents."
+    ],
+    "exemple": {
+     "situation": "Pendant la pandémie, la Confédération débloque très vite des milliards pour la RHT et les crédits aux entreprises.",
+     "etapes": [
+      "L'État augmente fortement ses dépenses pendant une crise.",
+      "Ses dépenses dépassent ses recettes, il accepte un déficit.",
+      "C'est une politique budgétaire de relance."
+     ]
+    },
+    "guide": {
+     "id": "g-budg",
+     "q": "Un canton encaisse 9 milliards de recettes et dépense 9,5 milliards. Quel est son solde budgétaire ?",
+     "a": [
+      "Un déficit de 0,5 milliard",
+      "Un excédent de 0,5 milliard",
+      "L'équilibre"
+     ],
+     "h": "Solde = recettes moins dépenses.",
+     "e": "9 moins 9,5 = moins 0,5. C'est un déficit de 0,5 milliard."
+    }
+   }
+  },
+  {
+   "id": "frein",
+   "nom": "Le frein à l'endettement",
+   "pre": [
+    "budg"
+   ],
+   "rappel": [
+    "Le frein à l'endettement (Constitution, art. 126) a été accepté par le peuple en 2001 et s'applique depuis 2003.",
+    "Sur un cycle conjoncturel, les dépenses de la Confédération ne doivent pas dépasser ses recettes. Déficits limités en ralentissement, excédents exigés en haute conjoncture.",
+    "Ses partisans y voient la garantie de finances saines. Ses critiques estiment qu'il limite trop les investissements publics."
+   ],
+   "lecon": {
+    "objectif": "Expliquer le principe du frein à l'endettement et le débat qu'il suscite.",
+    "points": [
+     "Le frein à l'endettement figure dans la Constitution (article 126). Le peuple l'a accepté en 2001, après une forte hausse de la dette dans les années 1990, et il s'applique depuis 2003.",
+     "Sur l'ensemble d'un cycle conjoncturel, les dépenses de la Confédération ne doivent pas dépasser ses recettes. Il autorise des déficits limités en période de ralentissement et exige des excédents en haute conjoncture.",
+     "Il vise des finances publiques saines tout en laissant compenser les fluctuations. Ses partisans saluent une dette faible, ses critiques jugent qu'il freine trop les investissements, par exemple pour le climat."
+    ],
+    "exemple": {
+     "situation": "En haute conjoncture, les recettes fiscales de la Confédération augmentent fortement.",
+     "etapes": [
+      "Le frein exige des excédents dans cette phase.",
+      "La Confédération ne dépense pas toute la hausse des recettes.",
+      "Les excédents compenseront les déficits autorisés lors du prochain ralentissement."
+     ]
+    },
+    "guide": {
+     "id": "g-frein",
+     "q": "Que permet le frein à l'endettement en période de ralentissement ?",
+     "a": [
+      "Des déficits limités",
+      "Des déficits illimités",
+      "Aucune dépense nouvelle"
+     ],
+     "h": "Le frein cherche l'équilibre sur tout le cycle, pas chaque année.",
+     "e": "Il autorise des déficits limités en ralentissement, compensés par des excédents en haute conjoncture."
+    }
+   }
+  },
+  {
+   "id": "socp",
+   "nom": "Politique sociale et stabilisateurs automatiques",
+   "pre": [
+    "obj"
+   ],
+   "rappel": [
+    "La politique sociale vise à prévenir ou atténuer les situations de détresse et à favoriser le bien-être des groupes fragiles.",
+    "Elle passe par les assurances sociales, l'aide sociale, la politique de l'emploi, la formation, la santé et le logement.",
+    "En récession, l'assurance chômage et la RHT versent des indemnités. Les ménages continuent de consommer et la crise est amortie sans nouvelle décision, c'est un stabilisateur automatique."
+   ],
+   "lecon": {
+    "objectif": "Expliquer le rôle de la politique sociale et des stabilisateurs automatiques.",
+    "points": [
+     "La politique sociale vise à prévenir, supprimer ou atténuer les situations de détresse et à favoriser le bien-être des groupes les plus fragiles.",
+     "Elle passe par les assurances sociales, l'aide sociale, la politique de l'emploi, la formation, la santé et le logement.",
+     "En récession, l'assurance chômage et la réduction de l'horaire de travail versent des indemnités. Les ménages touchés gardent une partie de leur revenu et continuent de consommer. La crise est amortie sans nouvelle décision politique, c'est un stabilisateur automatique."
+    ],
+    "exemple": {
+     "situation": "Une récession frappe. Des milliers d'employés passent en RHT et reçoivent des indemnités de l'assurance chômage.",
+     "etapes": [
+      "Leur revenu baisse, mais ne disparaît pas.",
+      "Ils continuent d'acheter, la demande baisse moins.",
+      "Le mécanisme joue de lui-même. C'est un stabilisateur automatique."
+     ]
+    },
+    "guide": {
+     "id": "g-socp",
+     "q": "Pourquoi parle-t-on de stabilisateur « automatique » pour l'assurance chômage ?",
+     "a": [
+      "Il agit sans nouvelle décision politique",
+      "La BNS le déclenche chaque mois",
+      "Il fonctionne seulement en surchauffe"
+     ],
+     "h": "Faut-il voter une loi à chaque récession ?",
+     "e": "Les indemnités sont versées selon les règles existantes, sans nouvelle décision."
+    }
+   }
+  },
+  {
+   "id": "eff",
+   "nom": "Effets sur les entreprises",
+   "pre": [
+    "mon"
+   ],
+   "rappel": [
+    "Pour évaluer une mesure, trois étapes. La mesure (qui décide quoi), le mécanisme (taux, prix, revenus, demande), les effets (ventes, coûts, financement, emploi).",
+    "Une hausse du taux directeur renchérit le crédit, peut renforcer le franc et freine la construction.",
+    "Une même mesure n'a pas le même effet sur toutes les entreprises. Un importateur profite d'un franc fort, un exportateur en souffre."
+   ],
+   "lecon": {
+    "objectif": "Évaluer les effets d'une politique économique sur une entreprise.",
+    "points": [
+     "On évalue une mesure en trois étapes. La mesure (qui décide quoi), le mécanisme (par quel chemin elle agit, taux, prix, revenus, demande) et les effets (ventes, coûts, financement, emploi de l'entreprise).",
+     "Si la BNS relève son taux, le crédit renchérit pour toutes les entreprises. Les prêts hypothécaires montent et la construction ralentit. Le franc peut se renforcer.",
+     "Une même mesure n'a pas le même effet partout. Un exportateur souffre d'un franc plus fort, un distributeur qui importe paie ses achats moins cher."
+    ],
+    "exemple": {
+     "situation": "La BNS relève son taux directeur de 0,5 point. Le franc se renforce.",
+     "etapes": [
+      "Pour une PME exportatrice de machines, le crédit est plus cher et ses produits coûtent plus à l'étranger.",
+      "Pour une entreprise de construction, les clients font moins construire, car les hypothèques renchérissent.",
+      "Pour un distributeur qui importe, les achats à l'étranger coûtent moins cher."
+     ]
+    },
+    "guide": {
+     "id": "g-eff",
+     "q": "La BNS baisse son taux directeur. Quel effet direct pour une entreprise qui finance ses investissements par crédit ?",
+     "a": [
+      "Ses crédits coûtent moins cher",
+      "Ses crédits coûtent plus cher",
+      "Ses ventes à l'étranger sont interdites"
+     ],
+     "h": "Suivez le mécanisme, taux directeur puis taux des banques.",
+     "e": "Un taux directeur plus bas fait baisser les taux des banques. Le crédit coûte moins cher."
+    }
+   }
+  }
+ ],
+ "questions": [
+  {
+   "id": "ob1",
+   "c": "obj",
+   "k": "b",
+   "q": "Quelle est la durée d'action de la politique conjoncturelle ?",
+   "a": [
+    "Le court terme, de quelques mois à deux ou trois ans",
+    "Le long terme, plusieurs décennies",
+    "Une seule journée",
+    "Uniquement la durée d'une législature"
+   ],
+   "e": "Elle atténue les fluctuations de la conjoncture.",
+   "d": 1
+  },
+  {
+   "id": "ob2",
+   "c": "obj",
+   "k": "b",
+   "q": "Quel instrument relève de la politique structurelle ?",
+   "a": [
+    "Le soutien à la formation et à la recherche",
+    "Une baisse temporaire du taux directeur",
+    "Une aide d'urgence pendant une récession",
+    "Une hausse d'impôts pour freiner une surchauffe"
+   ],
+   "e": "Elle transforme durablement le fonctionnement de l'économie."
+  },
+  {
+   "id": "ob3",
+   "c": "obj",
+   "k": "b",
+   "q": "Que demande l'article 100 de la Constitution à la Confédération ?",
+   "a": [
+    "Assurer une évolution régulière de la conjoncture",
+    "Fixer le prix de tous les biens",
+    "Supprimer les impôts",
+    "Gérer la politique monétaire à la place de la BNS"
+   ],
+   "e": "Elle doit en particulier prévenir et combattre le chômage et le renchérissement."
+  },
+  {
+   "id": "ob4",
+   "c": "obj",
+   "k": "t",
+   "q": "Le relèvement de l'âge de la retraite vise à long terme plus de main-d'œuvre et une AVS soulagée. Quel type de politique ?",
+   "a": [
+    "La politique structurelle",
+    "La politique conjoncturelle",
+    "La politique monétaire",
+    "La politique de change"
+   ],
+   "e": "Une réforme aux effets durables relève de la politique structurelle."
+  },
+  {
+   "id": "ob5",
+   "c": "obj",
+   "k": "t",
+   "q": "Le Canton modifie son plan d'aménagement pour créer de nouvelles zones résidentielles. Quel type de politique ?",
+   "a": [
+    "La politique structurelle",
+    "La politique monétaire",
+    "La politique conjoncturelle",
+    "La politique sociale d'urgence"
+   ],
+   "e": "L'aménagement du territoire agit sur le long terme."
+  },
+  {
+   "id": "ob6",
+   "c": "obj",
+   "k": "t",
+   "q": "Pendant une récession, la Confédération avance des commandes publiques prévues pour plus tard. Quel type de politique ?",
+   "a": [
+    "La politique conjoncturelle",
+    "La politique structurelle",
+    "La politique agricole",
+    "La politique monétaire"
+   ],
+   "e": "Soutenir l'activité à court terme, c'est la politique conjoncturelle."
+  },
+  {
+   "id": "ob7",
+   "c": "obj",
+   "k": "t",
+   "q": "L'imposition minimale de 15 % des grandes entreprises modifie durablement les conditions-cadres. Comment la classer ?",
+   "a": [
+    "Une réforme structurelle de la fiscalité",
+    "Une mesure de politique monétaire",
+    "Une mesure conjoncturelle de relance",
+    "Une mesure de la politique sociale"
+   ],
+   "e": "Elle change durablement les règles fiscales."
+  },
+  {
+   "id": "ka1",
+   "c": "carre",
+   "k": "b",
+   "q": "Quels sont les quatre objectifs du carré magique ?",
+   "a": [
+    "Croissance, plein emploi, stabilité des prix, équilibre extérieur",
+    "Croissance, équité, environnement, santé",
+    "Impôts, dépenses, dette, épargne",
+    "Production, distribution, consommation, épargne"
+   ],
+   "e": "Kaldor a placé ces quatre objectifs sur quatre axes.",
+   "d": 1
+  },
+  {
+   "id": "ka2",
+   "c": "carre",
+   "k": "b",
+   "q": "Pourquoi le carré est-il dit magique ?",
+   "a": [
+    "Il est presque impossible d'atteindre les quatre objectifs en même temps",
+    "Il a été dessiné par un économiste qui pratiquait la magie",
+    "Il garantit une croissance forte à tous les pays qui l'utilisent",
+    "Ses quatre côtés sont toujours égaux, quelle que soit la situation"
+   ],
+   "e": "Les objectifs entrent souvent en conflit."
+  },
+  {
+   "id": "ka3",
+   "c": "carre",
+   "k": "b",
+   "q": "Quels objectifs l'hexagone magique ajoute-t-il au carré ?",
+   "a": [
+    "L'équité sociale et la qualité de l'environnement",
+    "L'inflation et le chômage",
+    "Les impôts et les dépenses",
+    "Les exportations et les importations"
+   ],
+   "e": "Avec le développement durable, on ajoute ces deux objectifs."
+  },
+  {
+   "id": "ka4",
+   "c": "carre",
+   "k": "b",
+   "q": "Quel indicateur mesure l'équilibre du commerce extérieur ?",
+   "a": [
+    "Le solde de la balance des transactions courantes",
+    "Le taux d'inflation mesuré par l'IPC",
+    "Le taux de chômage publié par le SECO",
+    "Le PIB par habitant en parité de pouvoir d'achat"
+   ],
+   "e": "Un solde positif ou équilibré est jugé favorable."
+  },
+  {
+   "id": "ka5",
+   "c": "carre",
+   "k": "t",
+   "q": "L'État lance de grands chantiers pour relancer l'économie. Quel objectif risque d'être menacé ?",
+   "a": [
+    "La stabilité des prix",
+    "Le plein emploi",
+    "La croissance",
+    "L'équilibre budgétaire de la BNS"
+   ],
+   "e": "Une forte relance peut pousser les prix à la hausse et peser sur l'environnement."
+  },
+  {
+   "id": "ka6",
+   "c": "carre",
+   "k": "t",
+   "q": "Un canton baisse fortement l'impôt des entreprises pour attirer des sociétés. Quel objectif de l'hexagone est menacé ?",
+   "a": [
+    "L'équité sociale",
+    "La croissance",
+    "Le plein emploi",
+    "L'équilibre extérieur"
+   ],
+   "e": "Moins de recettes peut réduire la redistribution."
+  },
+  {
+   "id": "ka7",
+   "c": "carre",
+   "k": "t",
+   "q": "Une taxe élevée sur les carburants est introduite. Quel objectif sert-elle en priorité ?",
+   "a": [
+    "La qualité de l'environnement",
+    "La croissance à court terme",
+    "Le pouvoir d'achat",
+    "Le plein emploi"
+   ],
+   "e": "Elle réduit la pollution, mais pèse sur le pouvoir d'achat et la croissance à court terme."
+  },
+  {
+   "id": "ka8",
+   "c": "carre",
+   "k": "t",
+   "q": "Sur le carré magique d'un pays, la surface du quadrilatère est très petite. Que peut-on en conclure ?",
+   "a": [
+    "La santé économique du pays est médiocre",
+    "Le pays atteint tous ses objectifs",
+    "Le pays n'a pas de chômage",
+    "Le pays a une inflation nulle"
+   ],
+   "e": "Plus la surface est grande, meilleure est la situation. Une petite surface signale des objectifs mal atteints."
+  },
+  {
+   "id": "mo1",
+   "c": "mon",
+   "k": "b",
+   "q": "Qui mène la politique monétaire en Suisse ?",
+   "a": [
+    "La Banque nationale suisse, de façon indépendante",
+    "Le Conseil fédéral, sur proposition du SECO",
+    "Le Parlement, lors du vote du budget",
+    "Les banques cantonales, chacune pour son canton"
+   ],
+   "e": "La Constitution (art. 99) confie cette tâche à la BNS.",
+   "d": 1
+  },
+  {
+   "id": "mo2",
+   "c": "mon",
+   "k": "b",
+   "q": "Quel est l'instrument principal de la BNS ?",
+   "a": [
+    "Le taux directeur",
+    "La TVA",
+    "Le budget de la Confédération",
+    "Le salaire minimum"
+   ],
+   "e": "Le taux directeur oriente les taux pratiqués par les banques."
+  },
+  {
+   "id": "mo3",
+   "c": "mon",
+   "k": "b",
+   "q": "Quelle est la priorité de la politique monétaire ?",
+   "a": [
+    "La stabilité des prix",
+    "Le plein emploi à tout prix",
+    "L'équilibre du budget fédéral",
+    "La hausse des exportations"
+   ],
+   "e": "La BNS vise une inflation entre 0 et 2 %."
+  },
+  {
+   "id": "mo4",
+   "c": "mon",
+   "k": "t",
+   "q": "L'inflation dépasse durablement 2 %. Que fait probablement la BNS ?",
+   "a": [
+    "Elle relève son taux directeur",
+    "Elle baisse son taux directeur",
+    "Elle augmente la TVA",
+    "Elle verse des subventions"
+   ],
+   "e": "Relever le taux freine le crédit et la demande, donc les prix."
+  },
+  {
+   "id": "mo5",
+   "c": "mon",
+   "k": "t",
+   "q": "Pourquoi la déflation est-elle dangereuse ?",
+   "a": [
+    "Elle peut déclencher une spirale de reports d'achats et de chômage",
+    "Elle fait monter les prix trop vite pour les ménages",
+    "Elle pousse les salaires à la hausse dans toutes les branches",
+    "Elle supprime l'épargne des ménages en quelques mois"
+   ],
+   "e": "Les ménages attendent des prix plus bas, la production baisse, le chômage augmente."
+  },
+  {
+   "id": "mo6",
+   "c": "mon",
+   "k": "t",
+   "q": "La BNS achète des devises sur le marché des changes pour éviter un franc trop fort. Quel aspect de la stabilité monétaire vise-t-elle ?",
+   "a": [
+    "La stabilité externe, le cours du franc",
+    "La stabilité interne, le niveau des prix",
+    "Le frein à l'endettement",
+    "La redistribution"
+   ],
+   "e": "La stabilité externe concerne le taux de change du franc."
+  },
+  {
+   "id": "mo7",
+   "c": "mon",
+   "k": "t",
+   "q": "Après une baisse du taux directeur, que font en général les ménages et les entreprises ?",
+   "a": [
+    "Ils empruntent, consomment et investissent davantage",
+    "Ils épargnent tout leur revenu",
+    "Ils remboursent toutes leurs dettes",
+    "Ils réduisent leurs achats"
+   ],
+   "e": "Le crédit moins cher encourage la demande."
+  },
+  {
+   "id": "fi1",
+   "c": "fisc",
+   "k": "b",
+   "q": "Quelle est la fonction première des impôts ?",
+   "a": [
+    "Financer les dépenses de l'État",
+    "Punir les entreprises",
+    "Fixer le taux directeur",
+    "Augmenter les prix"
+   ],
+   "e": "Les impôts couvrent les besoins financiers de l'État.",
+   "d": 1
+  },
+  {
+   "id": "fi2",
+   "c": "fisc",
+   "k": "b",
+   "q": "Que signifie la fonction d'incitation de l'impôt ?",
+   "a": [
+    "Encourager ou décourager un comportement",
+    "Financer les routes",
+    "Freiner la conjoncture",
+    "Calculer le PIB"
+   ],
+   "e": "Une taxe peut pousser à moins polluer ou à trier ses déchets."
+  },
+  {
+   "id": "fi3",
+   "c": "fisc",
+   "k": "b",
+   "q": "Comment l'État peut-il freiner une conjoncture trop forte par les impôts ?",
+   "a": [
+    "En augmentant les impôts",
+    "En baissant les impôts",
+    "En supprimant la TVA",
+    "En versant des allocations"
+   ],
+   "e": "Plus d'impôts réduit le revenu disponible et la demande."
+  },
+  {
+   "id": "fi4",
+   "c": "fisc",
+   "k": "t",
+   "q": "Pourquoi une baisse des impôts peut-elle relancer l'activité ?",
+   "a": [
+    "Les ménages consomment et les entreprises investissent davantage",
+    "Les prix baissent automatiquement dans tous les magasins",
+    "La BNS est obligée de baisser son taux directeur",
+    "Les importations disparaissent au profit des produits suisses"
+   ],
+   "e": "Plus de revenu disponible et plus de bénéfice augmentent la demande et la production."
+  },
+  {
+   "id": "fi5",
+   "c": "fisc",
+   "k": "t",
+   "q": "La Confédération prélève une taxe sur le CO2 des combustibles. Quelle fonction de la politique fiscale ?",
+   "a": [
+    "Inciter",
+    "Redistribuer",
+    "Réguler la conjoncture",
+    "Financer uniquement"
+   ],
+   "e": "La taxe pousse à consommer moins d'énergies fossiles."
+  },
+  {
+   "id": "fi6",
+   "c": "fisc",
+   "k": "t",
+   "q": "Une partie des recettes fiscales sert à verser des subsides d'assurance maladie aux ménages modestes. Quelle fonction ?",
+   "a": [
+    "Redistribuer",
+    "Inciter",
+    "Freiner",
+    "Exporter"
+   ],
+   "e": "Transférer des recettes vers les ménages modestes réduit les inégalités."
+  },
+  {
+   "id": "fi7",
+   "c": "fisc",
+   "k": "t",
+   "q": "Pendant une récession, un pays baisse temporairement la TVA. Quelle fonction de la politique fiscale est mobilisée ?",
+   "a": [
+    "Réguler la conjoncture",
+    "Inciter à trier les déchets",
+    "Redistribuer vers les retraités",
+    "Financer l'armée"
+   ],
+   "e": "Baisser un impôt pour stimuler l'activité, c'est la fonction de régulation."
+  },
+  {
+   "id": "bu1",
+   "c": "budg",
+   "k": "b",
+   "q": "Comment calcule-t-on le solde budgétaire ?",
+   "a": [
+    "Recettes moins dépenses",
+    "Dépenses moins recettes",
+    "Recettes plus dépenses",
+    "Dette divisée par le PIB"
+   ],
+   "e": "Un solde positif est un excédent, un solde négatif un déficit.",
+   "d": 1
+  },
+  {
+   "id": "bu2",
+   "c": "budg",
+   "k": "b",
+   "q": "Dans quelle phase un déficit budgétaire est-il adapté ?",
+   "a": [
+    "La récession",
+    "La surchauffe",
+    "La haute conjoncture",
+    "L'expansion forte"
+   ],
+   "e": "En récession, l'État soutient la demande en dépensant plus qu'il n'encaisse."
+  },
+  {
+   "id": "bu3",
+   "c": "budg",
+   "k": "b",
+   "q": "Que fait l'État dans une politique de rigueur ?",
+   "a": [
+    "Il diminue ses dépenses et constitue des excédents",
+    "Il augmente ses dépenses et accepte un déficit",
+    "Il baisse le taux directeur",
+    "Il supprime les impôts"
+   ],
+   "e": "La rigueur convient à la forte croissance avec risque d'inflation."
+  },
+  {
+   "id": "bu4",
+   "c": "budg",
+   "k": "t",
+   "q": "Un canton encaisse 9 milliards et dépense 9,5 milliards. Quel est son solde ?",
+   "a": [
+    "Un déficit de 0,5 milliard",
+    "Un excédent de 0,5 milliard",
+    "Un excédent de 18,5 milliards",
+    "L'équilibre"
+   ],
+   "e": "9 moins 9,5 = moins 0,5 milliard."
+  },
+  {
+   "id": "bu5",
+   "c": "budg",
+   "k": "t",
+   "q": "L'économie est en surchauffe et l'inflation monte. Quelle orientation budgétaire convient ?",
+   "a": [
+    "La rigueur",
+    "La relance",
+    "Une hausse des subventions",
+    "Un grand programme de chantiers"
+   ],
+   "e": "Il faut réduire la demande publique."
+  },
+  {
+   "id": "bu6",
+   "c": "budg",
+   "k": "t",
+   "q": "La Confédération augmente fortement ses dépenses pendant une crise sanitaire. Comment s'appelle cette politique ?",
+   "a": [
+    "Une politique budgétaire de relance",
+    "Une politique de rigueur",
+    "Une politique monétaire restrictive",
+    "Une politique structurelle"
+   ],
+   "e": "Augmenter les dépenses en crise, c'est la relance."
+  },
+  {
+   "id": "bu7",
+   "c": "budg",
+   "k": "t",
+   "q": "Quel élément fait partie des recettes de l'État ?",
+   "a": [
+    "La TVA",
+    "Le salaire des fonctionnaires",
+    "Les subventions agricoles",
+    "La construction d'une autoroute"
+   ],
+   "e": "La TVA est une recette. Les trois autres sont des dépenses."
+  },
+  {
+   "id": "fr1",
+   "c": "frein",
+   "k": "b",
+   "q": "Quel est le principe du frein à l'endettement ?",
+   "a": [
+    "Sur un cycle, les dépenses ne doivent pas dépasser les recettes",
+    "Chaque année, la dette doit baisser de moitié",
+    "L'État n'a jamais le droit d'emprunter",
+    "La BNS fixe le budget de la Confédération"
+   ],
+   "e": "L'équilibre est exigé sur l'ensemble du cycle conjoncturel.",
+   "d": 1
+  },
+  {
+   "id": "fr2",
+   "c": "frein",
+   "k": "b",
+   "q": "Où le frein à l'endettement est-il inscrit ?",
+   "a": [
+    "Dans la Constitution fédérale",
+    "Dans une ordonnance du SECO",
+    "Dans le règlement de la BNS",
+    "Dans une CCT"
+   ],
+   "e": "Il figure à l'article 126 de la Constitution, accepté par le peuple."
+  },
+  {
+   "id": "fr3",
+   "c": "frein",
+   "k": "b",
+   "q": "Qu'exige le frein à l'endettement en haute conjoncture ?",
+   "a": [
+    "Des excédents",
+    "Des déficits",
+    "Une baisse des impôts",
+    "Aucune règle"
+   ],
+   "e": "Les excédents compensent les déficits autorisés en ralentissement."
+  },
+  {
+   "id": "fr4",
+   "c": "frein",
+   "k": "t",
+   "q": "Quel argument avancent les partisans du frein à l'endettement ?",
+   "a": [
+    "Il garantit des finances saines et une dette faible",
+    "Il permet de dépenser sans limite",
+    "Il supprime les impôts",
+    "Il fixe le taux directeur"
+   ],
+   "e": "Une dette faible en comparaison internationale est leur argument principal."
+  },
+  {
+   "id": "fr5",
+   "c": "frein",
+   "k": "t",
+   "q": "Quel argument avancent ses critiques ?",
+   "a": [
+    "Il limite trop les investissements publics",
+    "Il augmente trop la dette",
+    "Il interdit les excédents",
+    "Il supprime l'assurance chômage"
+   ],
+   "e": "Ils estiment qu'il freine des investissements nécessaires, par exemple pour le climat."
+  },
+  {
+   "id": "fr6",
+   "c": "frein",
+   "k": "t",
+   "q": "La Confédération prévoit un léger déficit pendant un ralentissement économique. Le frein le permet-il ?",
+   "a": [
+    "Oui, des déficits limités sont autorisés en ralentissement",
+    "Non, aucun déficit n'est jamais autorisé",
+    "Oui, sans aucune limite",
+    "Non, car seule la BNS peut décider"
+   ],
+   "e": "Le frein tolère des déficits limités, compensés plus tard."
+  },
+  {
+   "id": "fr7",
+   "c": "frein",
+   "k": "t",
+   "q": "Pourquoi le frein à l'endettement a-t-il été introduit ?",
+   "a": [
+    "Après une forte hausse de la dette dans les années 1990",
+    "Pour augmenter les dépenses militaires",
+    "Pour remplacer la BNS",
+    "Pour financer la 13e rente AVS"
+   ],
+   "e": "Il répondait à la forte progression de la dette fédérale."
+  },
+  {
+   "id": "sp1",
+   "c": "socp",
+   "k": "b",
+   "q": "Qu'est-ce qu'un stabilisateur automatique ?",
+   "a": [
+    "Un mécanisme qui amortit une crise sans nouvelle décision politique",
+    "Une décision de la BNS prise chaque mois",
+    "Une loi votée à chaque récession",
+    "Une taxe sur les importations"
+   ],
+   "e": "L'assurance chômage verse des indemnités selon les règles existantes.",
+   "d": 1
+  },
+  {
+   "id": "sp2",
+   "c": "socp",
+   "k": "b",
+   "q": "Par quels moyens passe la politique sociale ?",
+   "a": [
+    "Assurances sociales, aide sociale, emploi, formation, santé, logement",
+    "Le taux directeur et les interventions sur le marché des changes",
+    "Les droits de douane et les quotas d'importation",
+    "Les prix minimum et les prix maximum fixés par l'État"
+   ],
+   "e": "Elle combine plusieurs domaines pour protéger les plus fragiles."
+  },
+  {
+   "id": "sp3",
+   "c": "socp",
+   "k": "b",
+   "q": "Quel est l'objectif de la politique sociale ?",
+   "a": [
+    "Prévenir ou atténuer les situations de détresse",
+    "Maximiser les bénéfices des entreprises",
+    "Fixer le cours du franc",
+    "Réduire les dépenses de l'État à zéro"
+   ],
+   "e": "Elle vise le bien-être des groupes les plus fragiles."
+  },
+  {
+   "id": "sp4",
+   "c": "socp",
+   "k": "t",
+   "q": "En récession, des milliers de personnes touchent des indemnités de chômage. Quel effet sur l'économie ?",
+   "a": [
+    "La consommation baisse moins, la crise est amortie",
+    "La consommation s'arrête complètement",
+    "Les prix montent fortement",
+    "La BNS doit relever son taux"
+   ],
+   "e": "Les ménages gardent une partie de leur revenu et continuent de consommer."
+  },
+  {
+   "id": "sp5",
+   "c": "socp",
+   "k": "t",
+   "q": "Le financement de la 13e rente AVS par une hausse de la TVA touche quelles politiques ?",
+   "a": [
+    "La politique sociale et la politique fiscale",
+    "La politique monétaire seulement",
+    "La politique structurelle agricole",
+    "Le frein à l'endettement seulement"
+   ],
+   "e": "Les rentes relèvent du social, la TVA du fiscal."
+  },
+  {
+   "id": "sp6",
+   "c": "socp",
+   "k": "t",
+   "q": "Pourquoi la RHT agit-elle comme un stabilisateur pendant une crise ?",
+   "a": [
+    "Elle maintient une partie des salaires et évite des licenciements",
+    "Elle augmente les impôts des entreprises",
+    "Elle baisse le taux directeur",
+    "Elle supprime les cotisations"
+   ],
+   "e": "Les employés gardent leur emploi et une partie de leur revenu."
+  },
+  {
+   "id": "sp7",
+   "c": "socp",
+   "k": "t",
+   "q": "Un pays n'a pas d'assurance chômage. Que se passe-t-il probablement en récession ?",
+   "a": [
+    "La consommation chute davantage",
+    "La crise est mieux amortie",
+    "Les prix augmentent",
+    "Le chômage disparaît"
+   ],
+   "e": "Sans indemnités, les chômeurs réduisent fortement leurs achats, ce qui aggrave la crise."
+  },
+  {
+   "id": "ef1",
+   "c": "eff",
+   "k": "b",
+   "q": "Quelles sont les trois étapes pour évaluer l'effet d'une mesure sur une entreprise ?",
+   "a": [
+    "La mesure, le mécanisme, les effets",
+    "Le prix, la quantité, le stock",
+    "Les recettes, les dépenses, le solde",
+    "L'offre, la demande, l'équilibre"
+   ],
+   "e": "On identifie qui décide quoi, par quel chemin, et avec quelles conséquences.",
+   "d": 1
+  },
+  {
+   "id": "ef2",
+   "c": "eff",
+   "k": "b",
+   "q": "Une même mesure de politique économique a-t-elle le même effet sur toutes les entreprises ?",
+   "a": [
+    "Non, l'effet dépend de la situation de chaque entreprise",
+    "Oui, toujours",
+    "Oui, si elle vient de la BNS",
+    "Non, elle ne touche que les banques"
+   ],
+   "e": "Un exportateur et un importateur ne réagissent pas de la même façon."
+  },
+  {
+   "id": "ef3",
+   "c": "eff",
+   "k": "b",
+   "q": "Quels aspects de l'entreprise examine-t-on dans l'étape des effets ?",
+   "a": [
+    "Ventes, coûts, financement et emploi",
+    "Couleur du logo et slogan",
+    "Nombre d'actionnaires uniquement",
+    "Uniquement le bénéfice de l'année passée"
+   ],
+   "e": "Ce sont les quatre domaines touchés par une politique économique."
+  },
+  {
+   "id": "ef4",
+   "c": "eff",
+   "k": "t",
+   "q": "La BNS relève son taux et le franc se renforce. Quel effet pour une PME qui exporte des machines ?",
+   "a": [
+    "Crédit plus cher et produits plus chers à l'étranger",
+    "Crédit moins cher et produits moins chers",
+    "Aucun effet",
+    "Hausse automatique des ventes"
+   ],
+   "e": "Le crédit renchérit et le franc fort pénalise les exportations."
+  },
+  {
+   "id": "ef5",
+   "c": "eff",
+   "k": "t",
+   "q": "Même situation. Quel effet pour un distributeur qui importe ses produits d'Europe ?",
+   "a": [
+    "Ses achats à l'étranger coûtent moins cher",
+    "Ses achats coûtent plus cher",
+    "Ses ventes sont interdites",
+    "Ses salaires baissent automatiquement"
+   ],
+   "e": "Avec un franc fort, il faut moins de francs pour payer en euros."
+  },
+  {
+   "id": "ef6",
+   "c": "eff",
+   "k": "t",
+   "q": "La BNS relève son taux. Pourquoi une entreprise de construction de logements est-elle touchée ?",
+   "a": [
+    "Les hypothèques renchérissent, moins de clients font construire",
+    "Les matériaux de construction deviennent gratuits",
+    "Les impôts des entreprises de construction baissent",
+    "Le franc s'affaiblit et les matériaux importés coûtent moins"
+   ],
+   "e": "Le crédit hypothécaire plus cher réduit la demande de logements."
+  },
+  {
+   "id": "ef7",
+   "c": "eff",
+   "k": "t",
+   "q": "Le Canton augmente ses commandes publiques de rénovation d'écoles. Quelle entreprise en profite directement ?",
+   "a": [
+    "Une entreprise de construction genevoise",
+    "Un exportateur de montres",
+    "Une agence de voyages",
+    "Une banque étrangère"
+   ],
+   "e": "Plus de commandes publiques signifie plus de chiffre d'affaires pour la construction."
+  }
+ ],
+ "cas_final": {
+  "texte": "Situation fictive. Bâtir Léman SA sort d'une période difficile. La BNS vient de baisser son taux directeur pour écarter un risque de déflation. Le Canton annonce un programme de rénovation des écoles. La Confédération, tenue par le frein à l'endettement, prévoit un léger déficit pendant le ralentissement.",
+  "questions": [
+   {
+    "id": "c21a",
+    "c": "eff",
+    "k": "t",
+    "q": "Quel effet la baisse du taux directeur a-t-elle sur les clients de Bâtir Léman ?",
+    "a": [
+     "Les hypothèques deviennent moins chères, la demande de logements peut repartir",
+     "Les hypothèques deviennent plus chères, la demande de logements recule encore",
+     "Les clients doivent payer plus d'impôts pour financer les écoles",
+     "La mesure n'a aucun effet sur les clients d'une entreprise de construction"
+    ],
+    "e": "Un taux plus bas renchérit moins le crédit hypothécaire. La demande peut repartir."
+   },
+   {
+    "id": "c21b",
+    "c": "budg",
+    "k": "t",
+    "q": "Le programme de rénovation des écoles relève de quelle orientation budgétaire ?",
+    "a": [
+     "La relance",
+     "La rigueur",
+     "L'austérité",
+     "La politique monétaire"
+    ],
+    "e": "Augmenter les dépenses publiques en ralentissement, c'est la relance."
+   },
+   {
+    "id": "c21c",
+    "c": "frein",
+    "k": "t",
+    "q": "Le léger déficit prévu par la Confédération respecte-t-il le frein à l'endettement ?",
+    "a": [
+     "Oui, un déficit limité est permis en ralentissement",
+     "Non, tout déficit est interdit",
+     "Oui, car le frein ne vaut que pour les cantons",
+     "Non, car la BNS l'interdit"
+    ],
+    "e": "Le frein autorise des déficits limités en ralentissement, compensés par des excédents."
+   },
+   {
+    "id": "c21d",
+    "c": "mon",
+    "k": "t",
+    "q": "Pourquoi la BNS baisse-t-elle son taux face au risque de déflation ?",
+    "a": [
+     "Pour encourager emprunts, consommation et investissements",
+     "Pour faire baisser encore les prix",
+     "Pour freiner la demande",
+     "Pour augmenter le chômage"
+    ],
+    "e": "Le crédit moins cher relance la demande et écarte la déflation."
+   }
+  ]
+ }
+}

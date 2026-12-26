@@ -1,0 +1,1166 @@
+{
+ "titre": "Marché du travail et politique sociale",
+ "classe": "3e CFC",
+ "cours": "cfc-b4",
+ "chapitre": "c3",
+ "config": {
+  "cible": 3,
+  "focus": 2,
+  "parFocus": 4,
+  "revisions": 2,
+  "ok2": 3,
+  "ok3": 4
+ },
+ "competences": [
+  {
+   "id": "trav",
+   "nom": "Le marché du travail et ses types",
+   "pre": [],
+   "rappel": [
+    "Sur le marché du travail, les personnes offrent leur travail et les employeurs le demandent. Le salaire est le prix du travail.",
+    "Marché primaire (stable, bien payé) ou secondaire (précaire). Formel (déclaré) ou informel (travail au noir). Interne ou externe à l'entreprise. Permanent ou temporaire.",
+    "Le salaire dépend aussi des négociations entre partenaires sociaux et des lois."
+   ],
+   "lecon": {
+    "objectif": "Décrire le marché du travail et reconnaître ses différents types.",
+    "points": [
+     "Le marché du travail met en relation l'offre de travail, celle des personnes qui proposent leurs compétences, et la demande de travail, celle des employeurs qui recrutent. Le salaire est le prix du travail.",
+     "On distingue le marché primaire (emplois stables, bien rémunérés) et secondaire (emplois précaires), le marché formel (déclaré) et informel (travail au noir), le marché interne (promotions) et externe, le travail permanent (CDI) et temporaire (CDD, intérim, saisonnier).",
+     "Le salaire ne dépend pas seulement de l'offre et de la demande, mais aussi des négociations et des lois."
+    ],
+    "exemple": {
+     "situation": "Les hôpitaux genevois cherchent des infirmières, mais peu de candidates sont disponibles.",
+     "etapes": [
+      "Les hôpitaux recrutent, c'est la demande de travail. Elle est forte.",
+      "Les infirmières disponibles forment l'offre de travail. Elle est faible.",
+      "C'est une pénurie de main-d'œuvre, qui pousse les salaires et les conditions de travail à la hausse."
+     ]
+    },
+    "guide": {
+     "id": "g-trav",
+     "q": "Une personne travaille dans un restaurant sans contrat ni cotisations sociales. Sur quel marché du travail se trouve-t-elle ?",
+     "a": [
+      "Le marché informel",
+      "Le marché primaire",
+      "Le marché interne"
+     ],
+     "h": "Son travail est-il déclaré ?",
+     "e": "Un travail non déclaré, sans protection sociale, relève du marché informel."
+    }
+   }
+  },
+  {
+   "id": "sal",
+   "nom": "Acteurs et fixation des salaires",
+   "pre": [
+    "trav"
+   ],
+   "rappel": [
+    "Acteurs, employés, employeurs, État (lois, ORP, SECO), syndicats et patronat.",
+    "Une CCT est un accord entre syndicats et associations patronales. Elle fixe salaires minimaux, durée du travail et vacances d'une branche, avec la paix du travail.",
+    "Trois mécanismes fixent les salaires, le marché, la CCT et la loi (salaire minimum légal)."
+   ],
+   "lecon": {
+    "objectif": "Décrire les acteurs du marché du travail et expliquer comment se fixent les salaires.",
+    "points": [
+     "Les employés offrent leur travail, les employeurs le demandent. L'État fixe les lois du travail et organise l'assurance chômage et les ORP. Le SECO pilote la politique du marché du travail.",
+     "Les syndicats défendent les salariés, les associations patronales les employeurs. Ensemble, ils négocient des conventions collectives de travail (CCT), qui fixent pour une branche les salaires minimaux, la durée du travail et les vacances. Pendant la CCT, ils respectent la paix du travail.",
+     "Les salaires se fixent par le marché (les compétences rares sont mieux payées), par la CCT (salaires minimaux par branche) ou par la loi (salaire minimum légal, comme à Genève)."
+    ],
+    "exemple": {
+     "situation": "Un spécialiste en cybersécurité reçoit plusieurs offres d'emploi bien payées.",
+     "etapes": [
+      "Les entreprises recherchent beaucoup ce profil.",
+      "Peu de personnes ont ces compétences.",
+      "C'est le marché qui fixe ici un salaire élevé, car les compétences sont rares."
+     ]
+    },
+    "guide": {
+     "id": "g-sal",
+     "q": "Les syndicats et l'association patronale de l'hôtellerie signent un accord sur les salaires minimaux de la branche. De quoi s'agit-il ?",
+     "a": [
+      "Une convention collective de travail",
+      "Un salaire minimum légal",
+      "Un contrat individuel de travail"
+     ],
+     "h": "Qui signe l'accord, et pour qui vaut-il ?",
+     "e": "Un accord entre partenaires sociaux pour toute une branche est une CCT."
+    }
+   }
+  },
+  {
+   "id": "cho",
+   "nom": "Mesurer le chômage",
+   "pre": [
+    "trav"
+   ],
+   "rappel": [
+    "Taux de chômage = nombre de chômeurs / population active × 100. La population active regroupe les personnes en emploi et les chômeurs.",
+    "Le SECO compte chaque mois les personnes inscrites dans un ORP.",
+    "Le BIT (calculé par l'OFS) compte toutes les personnes sans emploi qui cherchent et sont disponibles, inscrites ou non. Son taux est plus élevé."
+   ],
+   "lecon": {
+    "objectif": "Calculer un taux de chômage et distinguer le taux SECO du taux BIT.",
+    "points": [
+     "Le taux de chômage indique la part de la population active qui est sans emploi et cherche du travail. La population active regroupe les personnes qui ont un emploi et les chômeurs.",
+     "Taux de chômage en % = nombre de chômeurs / population active × 100.",
+     "Le SECO compte chaque mois les personnes inscrites dans un ORP. Le taux BIT, calculé par l'OFS par une enquête trimestrielle, compte aussi celles qui cherchent sans être inscrites. Il est donc plus élevé et permet les comparaisons internationales."
+    ],
+    "exemple": {
+     "situation": "Une région compte 50 000 actifs et 1 500 chômeurs.",
+     "etapes": [
+      "On divise les chômeurs par la population active, 1 500 / 50 000 = 0,03.",
+      "On multiplie par 100.",
+      "Le taux de chômage est de 3 %."
+     ]
+    },
+    "guide": {
+     "id": "g-cho",
+     "q": "Une commune compte 8 000 actifs, dont 400 chômeurs. Quel est le taux de chômage ?",
+     "a": [
+      "5 %",
+      "4 %",
+      "0,5 %"
+     ],
+     "h": "Chômeurs divisés par actifs, fois 100.",
+     "e": "400 / 8 000 × 100 = 5 %."
+    }
+   }
+  },
+  {
+   "id": "form",
+   "nom": "Les formes de chômage",
+   "pre": [
+    "cho"
+   ],
+   "rappel": [
+    "Frictionnel, le temps de passer d'un emploi à l'autre, généralement court.",
+    "Saisonnier, l'activité varie selon les saisons. Conjoncturel, l'économie ralentit et les entreprises ont besoin de moins de personnel.",
+    "Structurel, les compétences ne correspondent plus aux besoins de l'économie."
+   ],
+   "lecon": {
+    "objectif": "Reconnaître la forme de chômage dans une situation concrète.",
+    "points": [
+     "Le chômage frictionnel correspond au temps nécessaire pour passer d'un emploi à l'autre. Il est généralement court.",
+     "Le chômage saisonnier vient des variations de l'activité selon les saisons (hôtellerie de montagne, construction en hiver). Le chômage conjoncturel vient d'un ralentissement de l'économie.",
+     "Le chômage structurel apparaît quand les compétences des personnes ne correspondent plus aux besoins de l'économie, par exemple dans des métiers remplacés par le numérique."
+    ],
+    "exemple": {
+     "situation": "Un typographe a perdu son emploi. Son imprimerie a fermé, et les journaux se font désormais en ligne.",
+     "etapes": [
+      "Ce n'est pas une question de saison ni un passage court entre deux emplois.",
+      "Son métier n'est plus demandé, car la technique a changé.",
+      "C'est du chômage structurel. Il devra se former à un autre métier."
+     ]
+    },
+    "guide": {
+     "id": "g-form",
+     "q": "Un serveur d'un hôtel de montagne est sans emploi entre la fin de la saison d'hiver et le début de l'été. Quelle forme de chômage ?",
+     "a": [
+      "Le chômage saisonnier",
+      "Le chômage structurel",
+      "Le chômage conjoncturel"
+     ],
+     "h": "Le chômage revient-il chaque année au même moment ?",
+     "e": "Il dépend des saisons touristiques. C'est du chômage saisonnier."
+    }
+   }
+  },
+  {
+   "id": "struct",
+   "nom": "Changements structurels",
+   "pre": [
+    "form"
+   ],
+   "rappel": [
+    "Secteur primaire, ressources naturelles. Secondaire, industrie et construction. Tertiaire, services.",
+    "Le changement structurel désigne les transformations profondes et durables d'une économie. En Suisse, environ trois actifs sur quatre travaillent dans le tertiaire.",
+    "Trois facteurs, les nouvelles technologies, l'évolution démographique et la mondialisation."
+   ],
+   "lecon": {
+    "objectif": "Expliquer les causes et les conséquences des changements structurels.",
+    "points": [
+     "Le secteur primaire exploite les ressources naturelles, le secondaire transforme la matière (industrie, construction), le tertiaire fournit des services (commerce, finance, santé).",
+     "Le changement structurel désigne les transformations profondes et durables de la structure d'une économie. En Suisse, la part du primaire s'est effondrée, et environ trois actifs sur quatre travaillent aujourd'hui dans le tertiaire.",
+     "Trois facteurs l'expliquent aujourd'hui. Les nouvelles technologies (automatisation, intelligence artificielle), le vieillissement de la population (pénuries de main-d'œuvre) et la mondialisation (concurrence, délocalisations)."
+    ],
+    "exemple": {
+     "situation": "Une banque remplace une partie de ses guichets par une application et engage des spécialistes en données.",
+     "etapes": [
+      "Des tâches disparaissent au guichet.",
+      "D'autres apparaissent dans l'informatique.",
+      "C'est un effet des nouvelles technologies. La formation continue devient indispensable."
+     ]
+    },
+    "guide": {
+     "id": "g-struct",
+     "q": "Dans quel secteur se trouve une entreprise d'horlogerie ?",
+     "a": [
+      "Le secteur secondaire",
+      "Le secteur primaire",
+      "Le secteur tertiaire"
+     ],
+     "h": "L'horlogerie transforme-t-elle de la matière ?",
+     "e": "Fabriquer des montres, c'est transformer de la matière. C'est le secteur secondaire."
+    }
+   }
+  },
+  {
+   "id": "soc",
+   "nom": "Politique sociale et assurances sociales",
+   "pre": [
+    "sal"
+   ],
+   "rappel": [
+    "La politique sociale poursuit deux objectifs, la justice sociale (améliorer la situation des personnes défavorisées) et la sécurité sociale (protéger contre les risques de la vie).",
+    "Les assurances sociales sont obligatoires et financées surtout par des cotisations.",
+    "AVS vieillesse, AI invalidité, AC chômage, LAMal maladie, assurance accidents, APG perte de gain (service, maternité, paternité)."
+   ],
+   "lecon": {
+    "objectif": "Décrire les objectifs de la politique sociale et le risque couvert par chaque assurance sociale.",
+    "points": [
+     "La politique sociale vise à prévenir ou atténuer les situations de détresse. Elle poursuit la justice sociale, améliorer la situation des personnes défavorisées, et la sécurité sociale, protéger contre les risques de la vie.",
+     "Les assurances sociales en sont le cœur. Elles sont obligatoires et financées surtout par des cotisations.",
+     "L'AVS couvre la vieillesse et le décès, l'AI l'invalidité, l'AC le chômage, la LAMal la maladie, l'assurance accidents les accidents, et les APG la perte de gain pendant le service militaire ou civil, la maternité et la paternité."
+    ],
+    "exemple": {
+     "situation": "Une jeune mère prend son congé maternité après la naissance de son enfant.",
+     "etapes": [
+      "Pendant ce congé, elle ne travaille pas et perd une partie de son revenu.",
+      "Il s'agit d'une perte de gain liée à la maternité.",
+      "C'est l'APG qui la couvre."
+     ]
+    },
+    "guide": {
+     "id": "g-soc",
+     "q": "Un salarié se casse la jambe en faisant du ski le week-end. Quelle assurance sociale intervient ?",
+     "a": [
+      "L'assurance accidents",
+      "L'AI",
+      "L'AVS"
+     ],
+     "h": "Est-ce une maladie, un accident ou la vieillesse ?",
+     "e": "Pour les salariés, l'assurance accidents couvre aussi les accidents non professionnels."
+    }
+   }
+  },
+  {
+   "id": "ac",
+   "nom": "Assurance chômage et autres instruments",
+   "pre": [
+    "soc"
+   ],
+   "rappel": [
+    "En cas de chômage, s'inscrire à l'ORP, chercher activement et prouver ses recherches, suivre les mesures proposées.",
+    "Indemnités de 70 % du gain assuré, ou 80 % avec des enfants à charge ou un salaire modeste.",
+    "Autres instruments, aide sociale (dernier filet, organisée par les cantons), allocations familiales, subsides d'assurance maladie, réinsertion, aides au logement."
+   ],
+   "lecon": {
+    "objectif": "Expliquer le fonctionnement de l'assurance chômage et le rôle des autres instruments sociaux.",
+    "points": [
+     "La personne qui perd son emploi s'inscrit dès que possible à l'office régional de placement (ORP), cherche activement un emploi, en apporte les preuves et suit les mesures proposées.",
+     "Elle reçoit des indemnités de 70 % du gain assuré, ou de 80 % avec des enfants à charge ou un salaire modeste.",
+     "D'autres instruments complètent les assurances. L'aide sociale est le dernier filet de sécurité, organisée par les cantons. S'y ajoutent les allocations familiales, les subsides d'assurance maladie, les programmes de réinsertion et les aides au logement."
+    ],
+    "exemple": {
+     "situation": "Gain assuré de 5 000 francs par mois, sans enfant.",
+     "etapes": [
+      "Sans enfant et avec ce salaire, le taux est de 70 %.",
+      "0,70 × 5 000 = 3 500.",
+      "L'indemnité mensuelle est d'environ 3 500 francs brut."
+     ]
+    },
+    "guide": {
+     "id": "g-ac",
+     "q": "Gain assuré de 4 200 francs par mois, avec une enfant à charge. Quelle indemnité mensuelle ?",
+     "a": [
+      "3 360 francs",
+      "2 940 francs",
+      "4 200 francs"
+     ],
+     "h": "Avec un enfant à charge, le taux est plus élevé.",
+     "e": "Avec un enfant à charge, le taux est de 80 %. 0,80 × 4 200 = 3 360 francs."
+    }
+   }
+  },
+  {
+   "id": "conf",
+   "nom": "Défis et conflits d'objectifs",
+   "pre": [
+    "soc"
+   ],
+   "rappel": [
+    "Défis, le vieillissement (moins de cotisants par rentier), la hausse des coûts de la santé, la pauvreté et les inégalités, le logement abordable.",
+    "Les objectifs économiques et sociaux peuvent s'opposer. Par exemple la flexibilité du marché du travail et la sécurité de l'emploi.",
+    "L'arbitrage dépend des choix politiques. Le développement durable cherche à concilier économie, social et environnement."
+   ],
+   "lecon": {
+    "objectif": "Montrer les conflits entre objectifs économiques et sociaux.",
+    "points": [
+     "La politique sociale fait face à plusieurs défis. Le vieillissement réduit le nombre de cotisants par rentier, les coûts de la santé augmentent, la pauvreté touche certains groupes et le logement abordable manque dans les villes.",
+     "Les objectifs économiques et sociaux peuvent entrer en conflit. Faciliter les licenciements peut favoriser l'embauche mais rend l'emploi plus précaire. Des impôts bas attirent les entreprises mais réduisent les recettes pour le social.",
+     "Trancher relève des choix politiques. Le développement durable cherche à concilier les objectifs économiques, sociaux et environnementaux."
+    ],
+    "exemple": {
+     "situation": "Un canton veut baisser fortement l'impôt des entreprises pour attirer de nouvelles sociétés.",
+     "etapes": [
+      "Objectif économique, attirer des entreprises et des emplois.",
+      "Risque social, moins de recettes pour financer l'aide sociale et les subsides.",
+      "C'est un conflit d'objectifs. Le choix final est politique."
+     ]
+    },
+    "guide": {
+     "id": "g-conf",
+     "q": "Pourquoi le vieillissement de la population met-il l'AVS sous pression ?",
+     "a": [
+      "Il y a moins de cotisants pour chaque rentier",
+      "Les jeunes cotisent davantage",
+      "Les rentes diminuent automatiquement"
+     ],
+     "h": "Comparez le nombre de personnes qui paient et le nombre de personnes qui reçoivent.",
+     "e": "Avec plus de retraités et moins d'actifs, chaque rentier est financé par moins de cotisants."
+    }
+   }
+  }
+ ],
+ "questions": [
+  {
+   "id": "tr1",
+   "c": "trav",
+   "k": "b",
+   "q": "Sur le marché du travail, qui représente la demande de travail ?",
+   "a": [
+    "Les employeurs qui recrutent",
+    "Les personnes qui cherchent un emploi",
+    "Les syndicats",
+    "Les chômeurs inscrits à l'ORP"
+   ],
+   "e": "Les employeurs demandent du travail. Les personnes qui cherchent un emploi l'offrent.",
+   "w": {
+    "1": "Elles offrent leur travail, c'est l'offre."
+   },
+   "d": 1
+  },
+  {
+   "id": "tr2",
+   "c": "trav",
+   "k": "b",
+   "q": "Qu'est-ce que le salaire sur le marché du travail ?",
+   "a": [
+    "Le prix du travail",
+    "Le bénéfice de l'entreprise",
+    "Une cotisation sociale",
+    "Une subvention de l'État"
+   ],
+   "e": "Le salaire rémunère le travail. C'est son prix."
+  },
+  {
+   "id": "tr3",
+   "c": "trav",
+   "k": "b",
+   "q": "Quelle est la caractéristique du marché secondaire du travail ?",
+   "a": [
+    "Des emplois précaires, mal rémunérés, avec peu de perspectives",
+    "Des emplois stables et bien rémunérés",
+    "Des postes pourvus par promotion interne",
+    "Des emplois uniquement à l'étranger"
+   ],
+   "e": "Le marché secondaire regroupe les emplois précaires."
+  },
+  {
+   "id": "tr4",
+   "c": "trav",
+   "k": "t",
+   "q": "Un employé devient chef d'équipe dans son entreprise. Sur quel marché ce poste a-t-il été pourvu ?",
+   "a": [
+    "Le marché interne",
+    "Le marché externe",
+    "Le marché informel",
+    "Le marché secondaire"
+   ],
+   "e": "Une promotion à l'intérieur de l'entreprise relève du marché interne."
+  },
+  {
+   "id": "tr5",
+   "c": "trav",
+   "k": "t",
+   "q": "Une personne travaille quelques heures sur appel, sans horaire fixe ni perspective d'évolution. Sur quel marché se trouve-t-elle ?",
+   "a": [
+    "Le marché secondaire",
+    "Le marché primaire",
+    "Le marché interne",
+    "Le marché informel"
+   ],
+   "e": "Le travail est déclaré mais précaire. C'est le marché secondaire.",
+   "w": {
+    "3": "Le travail sur appel est déclaré. Informel signifie non déclaré."
+   }
+  },
+  {
+   "id": "tr6",
+   "c": "trav",
+   "k": "t",
+   "q": "Une entreprise engage un vendeur avec un contrat de six mois pour remplacer une absence. Quel type de travail ?",
+   "a": [
+    "Temporaire",
+    "Permanent",
+    "Informel",
+    "Interne"
+   ],
+   "e": "Un contrat à durée déterminée relève du travail temporaire."
+  },
+  {
+   "id": "tr7",
+   "c": "trav",
+   "k": "t",
+   "q": "Beaucoup de candidats se présentent pour peu de postes de réceptionniste. Quel effet sur les salaires de ce métier ?",
+   "a": [
+    "Ils ont tendance à rester bas",
+    "Ils ont tendance à monter",
+    "Ils sont fixés par l'ORP",
+    "Ils doublent"
+   ],
+   "e": "L'offre de travail dépasse la demande. Les salaires sont tirés vers le bas, sauf CCT ou salaire minimum."
+  },
+  {
+   "id": "sa1",
+   "c": "sal",
+   "k": "b",
+   "q": "Qu'est-ce qu'une convention collective de travail (CCT) ?",
+   "a": [
+    "Un accord entre syndicats et associations patronales pour une branche",
+    "Un contrat entre un employé et son employeur",
+    "Une loi fédérale sur les salaires",
+    "Un règlement interne d'entreprise"
+   ],
+   "e": "La CCT est négociée par les partenaires sociaux et vaut pour toute une branche.",
+   "w": {
+    "1": "C'est le contrat individuel de travail."
+   },
+   "d": 1
+  },
+  {
+   "id": "sa2",
+   "c": "sal",
+   "k": "b",
+   "q": "Que signifie la paix du travail pendant une CCT ?",
+   "a": [
+    "Les parties renoncent à la grève et au lock-out et négocient",
+    "Les salaires ne peuvent jamais changer",
+    "L'État interdit les syndicats",
+    "Les licenciements sont interdits"
+   ],
+   "e": "Pendant la CCT, les conflits se règlent par la négociation."
+  },
+  {
+   "id": "sa3",
+   "c": "sal",
+   "k": "b",
+   "q": "Quel organisme pilote la politique du marché du travail en Suisse ?",
+   "a": [
+    "Le SECO",
+    "La BNS",
+    "La COMCO",
+    "L'AVS"
+   ],
+   "e": "Le Secrétariat d'État à l'économie pilote la politique du marché du travail."
+  },
+  {
+   "id": "sa4",
+   "c": "sal",
+   "k": "b",
+   "q": "Quel rôle jouent les syndicats ?",
+   "a": [
+    "Défendre les intérêts des salariés et négocier les CCT",
+    "Représenter les employeurs",
+    "Verser les indemnités de chômage",
+    "Fixer le taux directeur"
+   ],
+   "e": "Les syndicats défendent les salariés face aux associations patronales."
+  },
+  {
+   "id": "sa5",
+   "c": "sal",
+   "k": "t",
+   "q": "Un canton introduit un salaire horaire minimum valable pour tous les employeurs. Par quel mécanisme le salaire est-il fixé ?",
+   "a": [
+    "La loi",
+    "La CCT",
+    "Le marché",
+    "Le contrat individuel"
+   ],
+   "e": "Un salaire minimum légal s'applique à tous. C'est la loi qui fixe ce plancher."
+  },
+  {
+   "id": "sa6",
+   "c": "sal",
+   "k": "t",
+   "q": "Un salaire minimum vaut 25 francs de l'heure. Quel est le salaire brut d'une semaine de 40 heures ?",
+   "a": [
+    "1 000 francs",
+    "625 francs",
+    "2 500 francs",
+    "4 000 francs"
+   ],
+   "e": "40 × 25 = 1 000 francs brut.",
+   "h": "Multipliez les heures par le salaire horaire."
+  },
+  {
+   "id": "sa7",
+   "c": "sal",
+   "k": "t",
+   "q": "Dans une branche, les salaires minimaux, les vacances et la durée du travail sont les mêmes dans toutes les entreprises. Qu'est-ce qui l'explique le plus probablement ?",
+   "a": [
+    "Une CCT",
+    "Le salaire minimum fédéral",
+    "Le hasard du marché",
+    "L'assurance chômage"
+   ],
+   "e": "Une CCT fixe ces conditions pour toute la branche. La Suisse n'a pas de salaire minimum national.",
+   "w": {
+    "1": "Il n'existe pas de salaire minimum national en Suisse."
+   }
+  },
+  {
+   "id": "sa8",
+   "c": "sal",
+   "k": "t",
+   "q": "Une association patronale négocie avec un syndicat. Quel acteur représente-t-elle ?",
+   "a": [
+    "Les employeurs",
+    "Les salariés",
+    "L'État",
+    "Les chômeurs"
+   ],
+   "e": "Le patronat défend les intérêts des employeurs."
+  },
+  {
+   "id": "ch1",
+   "c": "cho",
+   "k": "b",
+   "q": "Comment calcule-t-on le taux de chômage ?",
+   "a": [
+    "Chômeurs / population active × 100",
+    "Chômeurs / population totale × 100",
+    "Population active / chômeurs × 100",
+    "Chômeurs / personnes en emploi × 100"
+   ],
+   "e": "On rapporte les chômeurs à la population active, qui inclut les chômeurs.",
+   "w": {
+    "1": "La population totale inclut les enfants et les retraités."
+   },
+   "d": 1
+  },
+  {
+   "id": "ch2",
+   "c": "cho",
+   "k": "b",
+   "q": "Qui est compté dans le taux de chômage du SECO ?",
+   "a": [
+    "Les personnes inscrites comme chômeuses dans un ORP",
+    "Toutes les personnes sans emploi",
+    "Les personnes à la retraite",
+    "Les personnes qui travaillent à temps partiel"
+   ],
+   "e": "Le SECO compte chaque mois les inscrits à l'ORP."
+  },
+  {
+   "id": "ch3",
+   "c": "cho",
+   "k": "b",
+   "q": "Pourquoi le taux BIT est-il plus élevé que le taux SECO ?",
+   "a": [
+    "Il compte aussi les personnes qui cherchent un emploi sans être inscrites",
+    "Il compte aussi les retraités et les étudiants qui ne cherchent pas d'emploi",
+    "Il est calculé sur une seule région, celle où le chômage est le plus fort",
+    "Il ne compte que les jeunes de moins de 25 ans inscrits à l'ORP"
+   ],
+   "e": "Le BIT inclut toutes les personnes sans emploi, disponibles et en recherche, inscrites ou non."
+  },
+  {
+   "id": "ch4",
+   "c": "cho",
+   "k": "b",
+   "q": "Qui fait partie de la population active ?",
+   "a": [
+    "Les personnes en emploi et les chômeurs",
+    "Seulement les personnes en emploi",
+    "Tous les habitants",
+    "Les retraités et les étudiants"
+   ],
+   "e": "La population active regroupe les personnes qui travaillent et celles qui cherchent un emploi."
+  },
+  {
+   "id": "ch5",
+   "c": "cho",
+   "k": "t",
+   "q": "Une région compte 50 000 actifs et 1 500 chômeurs. Quel est le taux de chômage ?",
+   "a": [
+    "3 %",
+    "1,5 %",
+    "33 %",
+    "0,3 %"
+   ],
+   "e": "1 500 / 50 000 × 100 = 3 %."
+  },
+  {
+   "id": "ch6",
+   "c": "cho",
+   "k": "t",
+   "q": "Une jeune diplômée cherche activement un emploi sans s'être inscrite à l'ORP. Dans quel taux est-elle comptée ?",
+   "a": [
+    "Dans le taux BIT seulement",
+    "Dans le taux SECO seulement",
+    "Dans les deux taux",
+    "Dans aucun des deux"
+   ],
+   "e": "Le SECO ne compte que les inscrits. Le BIT compte toutes les personnes qui cherchent."
+  },
+  {
+   "id": "ch7",
+   "c": "cho",
+   "k": "t",
+   "q": "Un canton compte 250 000 actifs, dont 12 500 chômeurs. Quel est le taux de chômage ?",
+   "a": [
+    "5 %",
+    "12,5 %",
+    "2,5 %",
+    "20 %"
+   ],
+   "e": "12 500 / 250 000 × 100 = 5 %."
+  },
+  {
+   "id": "ch8",
+   "c": "cho",
+   "k": "t",
+   "q": "Pour comparer le chômage de la Suisse avec celui d'autres pays, quel taux utilise-t-on ?",
+   "a": [
+    "Le taux BIT",
+    "Le taux SECO",
+    "Le taux de vacance",
+    "L'IPC"
+   ],
+   "e": "La définition du BIT est commune à de nombreux pays et permet les comparaisons."
+  },
+  {
+   "id": "fo1",
+   "c": "form",
+   "k": "b",
+   "q": "Qu'est-ce que le chômage frictionnel ?",
+   "a": [
+    "Le temps nécessaire pour passer d'un emploi à l'autre",
+    "Un chômage causé par un ralentissement de l'économie",
+    "Un chômage lié aux saisons",
+    "Un chômage causé par des métiers qui disparaissent"
+   ],
+   "e": "Il correspond au temps de recherche entre deux emplois. Il est généralement court.",
+   "d": 1
+  },
+  {
+   "id": "fo2",
+   "c": "form",
+   "k": "b",
+   "q": "Quelle est la cause du chômage conjoncturel ?",
+   "a": [
+    "Un ralentissement de l'économie",
+    "Le changement de saison",
+    "Le passage d'un emploi à l'autre",
+    "Des compétences qui ne correspondent plus aux besoins"
+   ],
+   "e": "Quand l'économie ralentit, les entreprises ont besoin de moins de personnel."
+  },
+  {
+   "id": "fo3",
+   "c": "form",
+   "k": "b",
+   "q": "Quelle forme de chômage est la plus longue à résorber en général ?",
+   "a": [
+    "Le chômage structurel",
+    "Le chômage frictionnel",
+    "Le chômage saisonnier",
+    "Le chômage entre deux contrats"
+   ],
+   "e": "Il faut souvent changer de métier ou se former, ce qui prend du temps."
+  },
+  {
+   "id": "fo4",
+   "c": "form",
+   "k": "t",
+   "q": "Un jeune titulaire d'un CFC cherche son premier emploi pendant deux mois. Quelle forme de chômage ?",
+   "a": [
+    "Le chômage frictionnel",
+    "Le chômage structurel",
+    "Le chômage conjoncturel",
+    "Le chômage saisonnier"
+   ],
+   "e": "C'est le temps de passer de la formation à l'emploi. Le chômage est frictionnel."
+  },
+  {
+   "id": "fo5",
+   "c": "form",
+   "k": "t",
+   "q": "Pendant une récession, une entreprise d'exportation licencie vingt personnes faute de commandes. Quelle forme de chômage ?",
+   "a": [
+    "Le chômage conjoncturel",
+    "Le chômage saisonnier",
+    "Le chômage frictionnel",
+    "Le chômage structurel"
+   ],
+   "e": "Le chômage vient du ralentissement de l'économie."
+  },
+  {
+   "id": "fo6",
+   "c": "form",
+   "k": "t",
+   "q": "Des ouvriers du bâtiment sont sans travail chaque hiver quand les chantiers s'arrêtent. Quelle forme de chômage ?",
+   "a": [
+    "Le chômage saisonnier",
+    "Le chômage conjoncturel",
+    "Le chômage structurel",
+    "Le chômage frictionnel"
+   ],
+   "e": "L'activité varie selon les saisons."
+  },
+  {
+   "id": "fo7",
+   "c": "form",
+   "k": "t",
+   "q": "Des employées de saisie sont licenciées parce qu'un logiciel lit désormais les factures automatiquement. Quelle forme de chômage ?",
+   "a": [
+    "Le chômage structurel",
+    "Le chômage conjoncturel",
+    "Le chômage saisonnier",
+    "Le chômage frictionnel"
+   ],
+   "e": "Leurs compétences ne correspondent plus aux besoins. Le chômage est structurel."
+  },
+  {
+   "id": "st1",
+   "c": "struct",
+   "k": "b",
+   "q": "Qu'est-ce que le changement structurel ?",
+   "a": [
+    "Une transformation profonde et durable de la structure d'une économie",
+    "Une baisse passagère de l'activité pendant quelques trimestres",
+    "Une hausse générale et durable du niveau des prix",
+    "Une réforme de l'AVS décidée par le peuple"
+   ],
+   "e": "Il s'agit d'un déplacement durable des activités et des emplois.",
+   "d": 1
+  },
+  {
+   "id": "st2",
+   "c": "struct",
+   "k": "b",
+   "q": "Dans quel secteur travaille aujourd'hui la majorité des actifs en Suisse ?",
+   "a": [
+    "Le secteur tertiaire",
+    "Le secteur primaire",
+    "Le secteur secondaire",
+    "Les trois à parts égales"
+   ],
+   "e": "Environ trois actifs sur quatre travaillent dans les services."
+  },
+  {
+   "id": "st3",
+   "c": "struct",
+   "k": "b",
+   "q": "Quel secteur exploite les ressources naturelles ?",
+   "a": [
+    "Le secteur primaire",
+    "Le secteur secondaire",
+    "Le secteur tertiaire",
+    "Le secteur public"
+   ],
+   "e": "Agriculture, viticulture et exploitation des ressources forment le primaire."
+  },
+  {
+   "id": "st4",
+   "c": "struct",
+   "k": "t",
+   "q": "Une assurance vend désormais la plupart de ses contrats en ligne et ferme des agences. Quel facteur de changement structurel est en cause ?",
+   "a": [
+    "Les nouvelles technologies",
+    "L'évolution démographique",
+    "La mondialisation",
+    "La conjoncture saisonnière"
+   ],
+   "e": "La numérisation change la façon de travailler et les emplois."
+  },
+  {
+   "id": "st5",
+   "c": "struct",
+   "k": "t",
+   "q": "De nombreux employés partent à la retraite et peu de jeunes arrivent sur le marché. Quelle conséquence probable ?",
+   "a": [
+    "Des pénuries de main-d'œuvre",
+    "Une hausse du chômage frictionnel des retraités",
+    "La disparition du secteur tertiaire",
+    "Une baisse des besoins en soins"
+   ],
+   "e": "Le vieillissement réduit le nombre de travailleurs disponibles."
+  },
+  {
+   "id": "st6",
+   "c": "struct",
+   "k": "t",
+   "q": "Une entreprise textile suisse déplace sa production dans un pays où les salaires sont plus bas. Quel facteur explique ce choix ?",
+   "a": [
+    "La mondialisation",
+    "L'évolution démographique",
+    "Le chômage saisonnier",
+    "La politique sociale"
+   ],
+   "e": "La concurrence internationale pousse certaines entreprises à délocaliser."
+  },
+  {
+   "id": "st7",
+   "c": "struct",
+   "k": "t",
+   "q": "Pourquoi la formation continue devient-elle indispensable avec les changements structurels ?",
+   "a": [
+    "Les tâches changent et de nouvelles compétences sont demandées",
+    "Elle est obligatoire pour toucher l'AVS",
+    "Les salaires baissent pour tous",
+    "Le secteur primaire se développe"
+   ],
+   "e": "Certaines tâches disparaissent, d'autres apparaissent. Se former permet de rester employable."
+  },
+  {
+   "id": "so1",
+   "c": "soc",
+   "k": "b",
+   "q": "Quels sont les deux objectifs de la politique sociale ?",
+   "a": [
+    "La justice sociale et la sécurité sociale",
+    "La croissance et la stabilité des prix",
+    "Le plein-emploi et l'équilibre extérieur",
+    "La concurrence et la liberté d'entreprendre"
+   ],
+   "e": "Améliorer la situation des personnes défavorisées et protéger contre les risques de la vie.",
+   "d": 1
+  },
+  {
+   "id": "so2",
+   "c": "soc",
+   "k": "b",
+   "q": "Quel risque couvre l'AI ?",
+   "a": [
+    "L'invalidité",
+    "La vieillesse",
+    "Le chômage",
+    "La maternité"
+   ],
+   "e": "L'assurance invalidité aide les personnes qui ne peuvent plus travailler, notamment par la réadaptation."
+  },
+  {
+   "id": "so3",
+   "c": "soc",
+   "k": "b",
+   "q": "Comment les assurances sociales sont-elles surtout financées ?",
+   "a": [
+    "Par des cotisations",
+    "Par la vente de produits",
+    "Par des dons",
+    "Par les amendes de la COMCO"
+   ],
+   "e": "Elles sont obligatoires et financées surtout par les cotisations des salariés et des employeurs."
+  },
+  {
+   "id": "so4",
+   "c": "soc",
+   "k": "t",
+   "q": "Un jeune homme fait son service civil pendant trois mois. Quelle assurance compense sa perte de revenu ?",
+   "a": [
+    "L'APG",
+    "L'AC",
+    "L'AI",
+    "La LAMal"
+   ],
+   "e": "Les allocations pour perte de gain couvrent le service militaire et civil."
+  },
+  {
+   "id": "so5",
+   "c": "soc",
+   "k": "t",
+   "q": "Une personne de 66 ans touche une rente chaque mois. Quelle assurance la verse ?",
+   "a": [
+    "L'AVS",
+    "L'AI",
+    "L'AC",
+    "L'APG"
+   ],
+   "e": "L'assurance vieillesse et survivants verse les rentes de vieillesse."
+  },
+  {
+   "id": "so6",
+   "c": "soc",
+   "k": "t",
+   "q": "Une apprentie consulte un médecin pour une grippe. Quelle assurance prend en charge les soins de base ?",
+   "a": [
+    "La LAMal",
+    "L'assurance accidents",
+    "L'AI",
+    "L'APG"
+   ],
+   "e": "L'assurance maladie obligatoire couvre les soins de base."
+  },
+  {
+   "id": "so7",
+   "c": "soc",
+   "k": "t",
+   "q": "Le Canton aide les familles modestes à payer leurs primes d'assurance maladie. Quel objectif de la politique sociale est visé en priorité ?",
+   "a": [
+    "La justice sociale",
+    "La sécurité sociale",
+    "La stabilité des prix",
+    "La compétitivité"
+   ],
+   "e": "L'aide vise à améliorer la situation des ménages défavorisés. C'est la justice sociale."
+  },
+  {
+   "id": "ac1",
+   "c": "ac",
+   "k": "b",
+   "q": "Quelle est la première démarche à faire quand on perd son emploi ?",
+   "a": [
+    "S'inscrire à l'ORP dès que possible",
+    "Demander une rente AVS",
+    "Attendre trois mois",
+    "S'adresser à la COMCO"
+   ],
+   "e": "L'inscription rapide à l'office régional de placement ouvre le droit aux indemnités.",
+   "d": 1
+  },
+  {
+   "id": "ac2",
+   "c": "ac",
+   "k": "b",
+   "q": "Quel est le taux d'indemnité de base de l'assurance chômage ?",
+   "a": [
+    "70 % du gain assuré",
+    "100 % du gain assuré",
+    "50 % du gain assuré",
+    "90 % du gain assuré"
+   ],
+   "e": "Il est de 70 %, ou de 80 % avec des enfants à charge ou un salaire modeste."
+  },
+  {
+   "id": "ac3",
+   "c": "ac",
+   "k": "b",
+   "q": "Qu'est-ce que l'aide sociale ?",
+   "a": [
+    "Le dernier filet de sécurité, organisé par les cantons",
+    "Une assurance financée par des cotisations",
+    "Une rente versée à 65 ans",
+    "Une indemnité de chômage"
+   ],
+   "e": "Elle intervient quand une personne n'a plus de moyens suffisants."
+  },
+  {
+   "id": "ac4",
+   "c": "ac",
+   "k": "t",
+   "q": "Gain assuré de 5 000 francs, sans enfant. Quelle indemnité mensuelle ?",
+   "a": [
+    "3 500 francs",
+    "4 000 francs",
+    "5 000 francs",
+    "2 500 francs"
+   ],
+   "e": "0,70 × 5 000 = 3 500 francs brut."
+  },
+  {
+   "id": "ac5",
+   "c": "ac",
+   "k": "t",
+   "q": "Gain assuré de 4 200 francs, avec une enfant à charge. Quelle indemnité mensuelle ?",
+   "a": [
+    "3 360 francs",
+    "2 940 francs",
+    "4 200 francs",
+    "3 780 francs"
+   ],
+   "e": "Avec un enfant à charge, le taux est de 80 %. 0,80 × 4 200 = 3 360 francs.",
+   "w": {
+    "1": "2 940 correspond au taux de 70 %, sans enfant."
+   }
+  },
+  {
+   "id": "ac6",
+   "c": "ac",
+   "k": "t",
+   "q": "Un chômeur refuse de prouver ses recherches d'emploi. Que risque-t-il ?",
+   "a": [
+    "Une réduction ou suspension de ses indemnités",
+    "Une hausse de ses indemnités",
+    "Une rente AI",
+    "Rien du tout"
+   ],
+   "e": "Chercher activement et le prouver est une condition des indemnités."
+  },
+  {
+   "id": "ac7",
+   "c": "ac",
+   "k": "t",
+   "q": "Une personne a épuisé son droit au chômage et n'a plus de moyens. Vers quel instrument se tourne-t-elle ?",
+   "a": [
+    "L'aide sociale",
+    "L'AVS",
+    "L'APG",
+    "L'assurance accidents"
+   ],
+   "e": "L'aide sociale est le dernier filet de sécurité."
+  },
+  {
+   "id": "co1",
+   "c": "conf",
+   "k": "b",
+   "q": "Quel défi le vieillissement pose-t-il à l'AVS ?",
+   "a": [
+    "Moins de cotisants pour chaque rentier",
+    "Plus de cotisants pour chaque rentier",
+    "La disparition des rentes",
+    "La baisse des coûts de santé"
+   ],
+   "e": "Plus de retraités et moins d'actifs mettent le financement sous pression.",
+   "d": 1
+  },
+  {
+   "id": "co2",
+   "c": "conf",
+   "k": "b",
+   "q": "Que cherche à concilier le développement durable ?",
+   "a": [
+    "Les objectifs économiques, sociaux et environnementaux",
+    "Les salaires et les prix",
+    "Les exportations et les importations",
+    "Les syndicats et les ORP"
+   ],
+   "e": "Il vise un équilibre entre les trois dimensions."
+  },
+  {
+   "id": "co3",
+   "c": "conf",
+   "k": "b",
+   "q": "Qui tranche finalement entre des objectifs économiques et sociaux opposés ?",
+   "a": [
+    "Les autorités politiques, selon leurs choix",
+    "La BNS",
+    "Les entreprises seules",
+    "L'OFS"
+   ],
+   "e": "L'arbitrage dépend des choix politiques."
+  },
+  {
+   "id": "co4",
+   "c": "conf",
+   "k": "t",
+   "q": "Un pays facilite fortement les licenciements. Quel conflit d'objectifs apparaît ?",
+   "a": [
+    "La flexibilité du marché du travail contre la sécurité de l'emploi",
+    "La stabilité des prix contre la croissance",
+    "Les exportations contre les importations",
+    "La justice sociale contre l'aide sociale"
+   ],
+   "e": "Licencier plus facilement peut favoriser l'embauche, mais rend l'emploi plus précaire."
+  },
+  {
+   "id": "co5",
+   "c": "conf",
+   "k": "t",
+   "q": "Un canton augmente fortement l'impôt des entreprises pour financer la redistribution. Quel risque économique ?",
+   "a": [
+    "Que certaines entreprises partent",
+    "Que les inégalités augmentent",
+    "Que le chômage frictionnel disparaisse",
+    "Que les prix baissent"
+   ],
+   "e": "Des impôts élevés financent le social mais peuvent pousser des entreprises à partir."
+  },
+  {
+   "id": "co6",
+   "c": "conf",
+   "k": "t",
+   "q": "Les primes maladie augmentent chaque année plus vite que les salaires. Quelle mesure sociale répond à ce défi pour les ménages modestes ?",
+   "a": [
+    "Les subsides d'assurance maladie",
+    "La hausse du taux directeur",
+    "La suppression de la LAMal",
+    "Le chômage partiel"
+   ],
+   "e": "Les subsides réduisent la prime des ménages modestes."
+  },
+  {
+   "id": "co7",
+   "c": "conf",
+   "k": "t",
+   "q": "Une entreprise genevoise doit verser un salaire minimum légal plus élevé que ce qu'elle payait. Quel effet économique craint-elle ?",
+   "a": [
+    "Une hausse de ses coûts salariaux",
+    "Une baisse de ses coûts",
+    "La fin de ses cotisations",
+    "Une hausse de la paix du travail"
+   ],
+   "e": "Le salaire minimum améliore le revenu des employés mais augmente les coûts de l'entreprise."
+  }
+ ],
+ "cas_final": {
+  "texte": "Situation fictive. Imprimerie Léman Print, à Genève, compte trente employés. Ses clients commandent de moins en moins de brochures papier et passent au numérique. La direction annonce la suppression de six postes de typographes. L'entreprise applique la CCT de l'industrie graphique.",
+  "questions": [
+   {
+    "id": "c18a",
+    "c": "form",
+    "k": "t",
+    "q": "De quelle forme de chômage les typographes licenciés risquent-ils de souffrir ?",
+    "a": [
+     "Le chômage structurel",
+     "Le chômage saisonnier",
+     "Le chômage frictionnel",
+     "Aucun chômage"
+    ],
+    "e": "Leur métier est moins demandé à cause du numérique. Le chômage est structurel."
+   },
+   {
+    "id": "c18b",
+    "c": "struct",
+    "k": "t",
+    "q": "Quel facteur de changement structurel touche Léman Print ?",
+    "a": [
+     "Les nouvelles technologies",
+     "L'évolution démographique",
+     "Les saisons",
+     "La paix du travail"
+    ],
+    "e": "Le passage au numérique est un changement technologique."
+   },
+   {
+    "id": "c18c",
+    "c": "ac",
+    "k": "t",
+    "q": "Un typographe avait un gain assuré de 6 000 francs, sans enfant. Quelle indemnité mensuelle peut-il attendre ?",
+    "a": [
+     "4 200 francs",
+     "4 800 francs",
+     "6 000 francs",
+     "3 000 francs"
+    ],
+    "e": "0,70 × 6 000 = 4 200 francs brut."
+   },
+   {
+    "id": "c18d",
+    "c": "sal",
+    "k": "t",
+    "q": "Qui a négocié les salaires minimaux appliqués par Léman Print ?",
+    "a": [
+     "Les syndicats et l'association patronale de la branche",
+     "Le SECO, seul, pour toutes les imprimeries de Suisse",
+     "La direction de Léman Print, seule, chaque année",
+     "L'office régional de placement du canton de Genève"
+    ],
+    "e": "La CCT est négociée par les partenaires sociaux de la branche."
+   }
+  ]
+ }
+}

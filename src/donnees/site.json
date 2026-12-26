@@ -4,7 +4,7 @@
   "soustitre": "",
   "titreAccueil": "Vos cours, vos exercices, votre rythme",
   "message": "Choisissez votre classe et commencez. Chaque exercice se corrige tout de suite, sur ordinateur comme sur téléphone.",
-  "maj": "23.12.2026",
+  "maj": "26.12.2026",
   "rev": "fiscalab041226",
   "aliasClasses": {
    "classe-3e-annee-cfc": "3e CFC",
@@ -1099,6 +1099,14 @@
          "url": "ressources/flashcards-cfc-b4.html#c2",
          "date": "11.12.2026",
          "duree": "10 min"
+        },
+        {
+         "id": "rb3a962ab",
+         "titre": "Mode maîtrise, Comprendre les mécanismes du marché",
+         "type": "revision",
+         "url": "ressources/maitrise-mecanismes-du-marche.html",
+         "date": "26.12.2026",
+         "duree": "10 min par séance"
         }
        ]
       },
@@ -1135,6 +1143,14 @@
          "url": "ressources/flashcards-cfc-b4.html#c3",
          "date": "11.12.2026",
          "duree": "10 min"
+        },
+        {
+         "id": "rb3a962c6",
+         "titre": "Mode maîtrise, Marché du travail et politique sociale",
+         "type": "revision",
+         "url": "ressources/maitrise-marche-du-travail.html",
+         "date": "26.12.2026",
+         "duree": "10 min par séance"
         }
        ]
       },
@@ -1171,6 +1187,14 @@
          "url": "ressources/flashcards-cfc-b4.html#c4",
          "date": "11.12.2026",
          "duree": "10 min"
+        },
+        {
+         "id": "rb3a962e1",
+         "titre": "Mode maîtrise, Décrire la croissance économique",
+         "type": "revision",
+         "url": "ressources/maitrise-croissance-economique.html",
+         "date": "26.12.2026",
+         "duree": "10 min par séance"
         }
        ]
       },
@@ -1207,6 +1231,14 @@
          "url": "ressources/flashcards-cfc-b4.html#c5",
          "date": "11.12.2026",
          "duree": "10 min"
+        },
+        {
+         "id": "rb3a962fb",
+         "titre": "Mode maîtrise, Évaluer l’impact de la conjoncture",
+         "type": "revision",
+         "url": "ressources/maitrise-conjoncture.html",
+         "date": "26.12.2026",
+         "duree": "10 min par séance"
         }
        ]
       },
@@ -1243,6 +1275,14 @@
          "url": "ressources/flashcards-cfc-b4.html#c6",
          "date": "11.12.2026",
          "duree": "10 min"
+        },
+        {
+         "id": "rb3a96316",
+         "titre": "Mode maîtrise, Connaître les politiques économiques",
+         "type": "revision",
+         "url": "ressources/maitrise-politiques-economiques.html",
+         "date": "26.12.2026",
+         "duree": "10 min par séance"
         }
        ]
       },
@@ -2137,6 +2177,26 @@
   {
    "quand": "2026-12-13T13:35:18.000Z",
    "resume": "1 ressource ajoutée (Mode maîtrise, Décrire le contexte économique)"
+  },
+  {
+   "quand": "2026-12-26T18:42:32.000Z",
+   "resume": "1 ressource ajoutée (Mode maîtrise, Comprendre les mécanismes du marché)"
+  },
+  {
+   "quand": "2026-12-26T18:42:32.000Z",
+   "resume": "1 ressource ajoutée (Mode maîtrise, Marché du travail et politique sociale)"
+  },
+  {
+   "quand": "2026-12-26T18:42:32.000Z",
+   "resume": "1 ressource ajoutée (Mode maîtrise, Décrire la croissance économique)"
+  },
+  {
+   "quand": "2026-12-26T18:42:32.000Z",
+   "resume": "1 ressource ajoutée (Mode maîtrise, Évaluer l’impact de la conjoncture)"
+  },
+  {
+   "quand": "2026-12-26T18:42:32.000Z",
+   "resume": "1 ressource ajoutée (Mode maîtrise, Connaître les politiques économiques)"
   }
  ]
 }

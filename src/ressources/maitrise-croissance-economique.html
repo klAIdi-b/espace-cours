@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<!-- GÉNÉRÉ par outils/maitrise.py à partir de src/maitrise/moteur.html et de src/maitrise/chapitres/croissance-economique.json. Ne pas modifier cette page à la main. -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mode maîtrise, Décrire la croissance économique</title>
+<!-- Mode maîtrise (13.12.2026). Moteur commun, src/maitrise/moteur.html. Les pages maitrise-*.html de src/ressources/
+     sont GÉNÉRÉES par outils/maitrise.py à partir de ce moteur et d'un fichier de src/maitrise/chapitres/. -->
+<style>
+/* Variables propres au mode maîtrise (préfixe --mm-), valeurs de la charte Geist (DESIGN.md) */
+:root{--mm-fond:#F5F2EC;--mm-surface:#FFFFFF;--mm-surface-2:#EAE5DC;--mm-encre:#111014;--mm-doux:#5E5966;--mm-trait:#DDD7CC;--mm-trait-champ:#8A8495;--mm-action:#111014;--mm-sur-action:#FFFFFF;--mm-signal:#2FD39A;--mm-jaune:#FFD84D;--mm-ok:#0F7A57;--mm-ok-pale:#DDF5E6;--mm-ko:#B3261E;--mm-ko-pale:#FCE8E6;--mm-focus:#111014}
+:root[data-theme="dark"]{--mm-fond:#121016;--mm-surface:#1C1A22;--mm-surface-2:#26232D;--mm-encre:#F3F0EA;--mm-doux:#ADA8B8;--mm-trait:#34303C;--mm-trait-champ:#7E7A8A;--mm-action:#F3F0EA;--mm-sur-action:#121016;--mm-ok:#5FE3B2;--mm-ok-pale:#173A27;--mm-ko:#F2A099;--mm-ko-pale:#3A1F1D;--mm-focus:#F3F0EA}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--mm-fond);color:var(--mm-encre);font:16px/1.5 "Geist","Segoe UI",Roboto,system-ui,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.mm{max-width:760px;margin:0 auto;padding:24px 16px 48px}
+.mm-tete{margin-bottom:22px}
+.mm-etiquette{font-size:13px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--mm-doux)}
+.mm-tete h1{margin:6px 0 0;font-size:clamp(34px,6vw,48px);line-height:1.02;letter-spacing:-.035em;font-weight:700}
+.mm-carte{background:var(--mm-surface);border:1px solid var(--mm-trait);border-radius:22px;padding:22px;margin-bottom:16px}
+.mm-carte h2{margin:0 0 10px;font-size:1.5rem;line-height:1.1;letter-spacing:-.02em}
+.mm-carte p{margin:0 0 10px}
+.mm-doux{color:var(--mm-doux)}
+.mm-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:999px;border:2px solid var(--mm-action);background:var(--mm-action);color:var(--mm-sur-action);font-family:inherit;font-weight:700;font-size:16px;line-height:1.2;cursor:pointer;touch-action:manipulation}
+.mm-btn.mm-second{background:transparent;color:var(--mm-encre)}
+.mm-btn:disabled{opacity:.4;cursor:not-allowed}
+.mm-petit{min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--mm-encre);background:transparent;color:var(--mm-encre);font-family:inherit;font-weight:600;font-size:14px;line-height:1.2;cursor:pointer}
+.mm :focus-visible{outline:3px solid var(--mm-focus);outline-offset:2px}
+.mm-rang{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.mm-global{display:flex;align-items:center;gap:14px;margin:4px 0 14px}
+.mm-piste{flex:1;height:14px;background:var(--mm-surface-2);border:1.5px solid var(--mm-encre);border-radius:999px;overflow:hidden}
+.mm-plein{height:100%;background:var(--mm-signal)}
+.mm-pct{font-size:28px;font-weight:700;line-height:1}
+.mm-comp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:14px 0;border-top:1px solid var(--mm-trait)}
+.mm-nom{font-weight:700}
+.mm-nom small{font-weight:400;color:var(--mm-doux)}
+.mm-suite{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:7px;background:var(--mm-jaune);color:#111014;font-size:13px;font-weight:600}
+.mm-niv{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mm-cases{display:flex;gap:4px}
+.mm-case{width:26px;height:14px;border-radius:4px;background:var(--mm-surface-2);border:1.5px solid var(--mm-trait)}
+.mm-case.mm-on{background:var(--mm-signal);border-color:var(--mm-encre)}
+.mm-case.mm-cible{border-width:2.5px;border-color:var(--mm-encre)}
+.mm-libniv{font-size:14px;color:var(--mm-doux)}
+.mm-comp .mm-petit{grid-column:2;grid-row:1/3}
+.mm-legende{margin:10px 0 0;padding-left:18px;color:var(--mm-doux);font-size:15px}
+.mm-legende li{margin:3px 0}
+.mm-avance{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--mm-doux);margin-bottom:10px}
+.mm-theme{display:inline-block;padding:2px 10px;border-radius:7px;border:1.5px solid var(--mm-encre);font-size:13px;font-weight:600}
+.mm-q{font-size:1.2rem;font-weight:700;line-height:1.35;margin:14px 0 16px}
+.mm-cas{background:var(--mm-surface-2);border-radius:14px;padding:12px 14px;margin-top:12px}
+.mm-choix{display:grid;gap:10px}
+.mm-c{text-align:left;width:100%;min-height:52px;padding:12px 16px;border-radius:14px;border:1.5px solid var(--mm-trait-champ);background:var(--mm-surface);color:var(--mm-encre);font-family:inherit;font-size:16px;line-height:1.35;cursor:pointer}
+.mm-c.mm-sel{border:2.5px solid var(--mm-encre);background:var(--mm-surface-2)}
+.mm-c.mm-juste{border:2.5px solid var(--mm-ok);background:var(--mm-ok-pale)}
+.mm-c.mm-faux{border:2.5px solid var(--mm-ko);background:var(--mm-ko-pale)}
+.mm-item{display:grid;gap:6px;padding:10px 0;border-top:1px solid var(--mm-trait)}
+.mm-item:first-child{border-top:0}
+.mm select{width:100%;min-height:48px;padding:8px 12px;border-radius:14px;border:1.5px solid var(--mm-trait-champ);background:var(--mm-surface);color:var(--mm-encre);font-family:inherit;font-size:16px}
+.mm select.mm-juste{border:2.5px solid var(--mm-ok)} .mm select.mm-faux{border:2.5px solid var(--mm-ko)}
+.mm-attendu{font-size:14px;font-weight:600;color:var(--mm-ok)}
+.mm-retour{border-radius:14px;padding:14px 16px;margin-top:16px}
+.mm-retour.mm-ok{background:var(--mm-ok-pale)} .mm-retour.mm-ko{background:var(--mm-ko-pale)}
+.mm-retour strong{display:block}
+.mm-retour.mm-ok strong{color:var(--mm-ok)} .mm-retour.mm-ko strong{color:var(--mm-ko)}
+.mm-retour p{margin:6px 0 0}
+.mm-indice{margin-top:12px;padding:10px 14px;border-left:4px solid var(--mm-encre);background:var(--mm-surface-2);border-radius:8px}
+.mm-rappel li{margin:6px 0}
+.mm-changes{list-style:none;padding:0;margin:8px 0}
+.mm-changes li{padding:8px 0;border-top:1px solid var(--mm-trait)}
+.mm-ens{margin-top:24px;font-size:14px;color:var(--mm-doux)}
+.mm-ens .mm-rang{margin-top:8px}
+/* Carte des notions (26.12.2026), affichée seulement si le chapitre déclare des prérequis ou des leçons */
+.mm-graphe{position:relative;margin:6px 0 4px;padding:4px 0}
+.mm-graphe svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.mm-graphe path{fill:none;stroke:var(--mm-trait-champ);stroke-width:1.5}
+.mm-couche{position:relative;display:flex;justify-content:center;gap:10px;margin:0 0 26px}
+.mm-couche:last-of-type{margin-bottom:0}
+.mm-noeud{flex:0 1 200px;min-height:58px;padding:9px 10px;border-radius:14px;border:1.5px solid var(--mm-trait-champ);background:var(--mm-surface);color:var(--mm-encre);font-family:inherit;font-size:14px;font-weight:700;line-height:1.25;text-align:center;cursor:pointer;touch-action:manipulation}
+.mm-noeud small{display:block;margin-top:3px;font-size:12px;font-weight:500;color:var(--mm-doux)}
+.mm-noeud.mm-acquis{background:var(--mm-ok-pale);border-color:var(--mm-ok)}
+.mm-noeud.mm-acquis small{color:var(--mm-ok)}
+.mm-noeud.mm-encours{border:2.5px solid var(--mm-encre)}
+.mm-noeud.mm-verrou{background:var(--mm-surface-2);border-style:dashed;color:var(--mm-doux)}
+.mm-noeud[aria-pressed="true"]{outline:3px solid var(--mm-focus);outline-offset:2px}
+.mm-etats{display:flex;flex-wrap:wrap;gap:6px 16px;margin:14px 0 0;padding:0;list-style:none;font-size:13px;color:var(--mm-doux)}
+.mm-etats li{display:flex;align-items:center;gap:6px}
+.mm-pastille{display:inline-block;width:16px;height:12px;border-radius:4px;border:1.5px solid var(--mm-trait-champ);background:var(--mm-surface)}
+.mm-pastille.mm-acquis{background:var(--mm-ok-pale);border-color:var(--mm-ok)}
+.mm-pastille.mm-encours{border:2.5px solid var(--mm-encre)}
+.mm-pastille.mm-verrou{background:var(--mm-surface-2);border-style:dashed}
+.mm-detail{margin-top:16px;padding:16px;border-radius:14px;background:var(--mm-surface-2)}
+.mm-detail h3{margin:0 0 6px;font-size:1.15rem}
+.mm-detail p{margin:6px 0}
+.mm-lien{display:inline;padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
+.mm-lecon h3{margin:18px 0 6px;font-size:1rem;letter-spacing:.02em}
+.mm-lecon ul,.mm-lecon ol{margin:6px 0;padding-left:20px}
+.mm-lecon li{margin:6px 0}
+.mm-exemple{margin-top:10px;padding:14px 16px;border-radius:14px;background:var(--mm-surface-2)}
+@media (max-width:480px){.mm-noeud{font-size:13px;padding:8px 6px}.mm-couche{gap:6px}}
+@media (max-width:480px){.mm-case{width:18px}.mm-btn{width:100%}.mm-carte{padding:18px}}
+</style>
+</head>
+<body>
+<div class="mm">
+  <header class="mm-tete">
+    <div class="mm-etiquette">Mode maîtrise · 3e CFC</div>
+    <h1>Décrire la croissance économique</h1>
+  </header>
+  <main id="mm-app"></main>
+  <footer class="mm-ens" id="mm-ens"></footer>
+</div>
+<script type="application/json" id="mm-donnees">{"titre":"Décrire la croissance économique","classe":"3e CFC","cours":"cfc-b4","chapitre":"c4","config":{"cible":3,"focus":2,"parFocus":4,"revisions":2,"ok2":3,"ok3":4},"competences":[{"id":"crois","nom":"La croissance et ses sources","pre":[],"rappel":["La croissance économique est l'augmentation durable de la valeur réelle des biens et services produits. On la mesure par l'évolution du PIB.","Trois sources, plus de travail (plus d'actifs ou d'heures), plus de capital (machines, bâtiments, infrastructures), plus de productivité (produire plus avec les mêmes ressources).","Les États tiennent à la croissance, car elle promet des emplois, des revenus et des recettes fiscales."],"lecon":{"objectif":"Définir la croissance économique et reconnaître ses sources.","points":["La croissance économique est l'augmentation durable de la valeur réelle des biens et services produits par une économie. On la mesure par l'évolution du PIB.","Elle a trois sources. Plus de travail (davantage d'actifs ou d'heures travaillées), plus de capital (machines, bâtiments, infrastructures) et plus de productivité (produire davantage avec les mêmes ressources, grâce à l'innovation, la formation ou l'organisation).","Les États y tiennent, car elle promet des emplois, des revenus et des recettes fiscales."],"exemple":{"situation":"Une entreprise d'horlogerie produit 10 % de montres en plus avec le même personnel, grâce à un nouveau logiciel de planification.","etapes":["Le nombre d'employés ne change pas. Ce n'est pas plus de travail.","Le logiciel organise mieux la production avec les mêmes ressources.","La source de croissance est la productivité."]},"guide":{"id":"g-crois","q":"De nombreux frontaliers viennent travailler à Genève et la production du canton augmente. Quelle source de croissance ?","a":["Plus de travail","Plus de capital","Plus de productivité"],"h":"Qu'est-ce qui augmente, les personnes, les machines ou l'efficacité ?","e":"Davantage de personnes actives, c'est plus de travail."}}},{"id":"pib","nom":"Le PIB, ce qu'il compte","pre":["crois"],"rappel":["Le PIB est la valeur de tous les biens et services finaux produits sur le territoire d'un pays pendant une période donnée, aux prix du marché.","Il compte ce qui est nouvellement produit, ce qui a un prix, ce qui est déclaré, ce qui est produit sur le territoire, par des Suisses ou des étrangers.","Ce que gagnent les Suisses à l'étranger entre dans le revenu national brut (RNB), pas dans le PIB."],"lecon":{"objectif":"Expliquer ce que le PIB compte et ce qu'il ne compte pas.","points":["Le produit intérieur brut (PIB) est la valeur de tous les biens et services finaux produits sur le territoire d'un pays pendant une période donnée, en général une année, aux prix du marché.","Il compte ce qui est nouvellement produit (même pour remplacer un bien détruit), seulement ce qui a un prix, seulement les activités déclarées, et tout ce qui est produit sur le territoire, par des Suisses ou des étrangers.","Le travail non payé (garder ses enfants) et le travail au noir n'y figurent pas. Ce que gagnent les Suisses à l'étranger entre dans le revenu national brut (RNB)."],"exemple":{"situation":"Une frontalière française travaille dans une fiduciaire genevoise.","etapes":["Le critère du PIB est le lieu de production, pas la nationalité.","Elle produit son travail sur le territoire suisse.","Sa production compte dans le PIB suisse."]},"guide":{"id":"g-pib","q":"Un père garde lui-même ses enfants à la maison. Cette activité entre-t-elle dans le PIB ?","a":["Non, elle n'a pas de prix de marché","Oui, c'est une production de services","Oui, si le père est suisse"],"h":"Le PIB ne compte que ce qui est vendu à un prix.","e":"La garde non rémunérée n'a pas de prix de marché. Elle n'entre pas dans le PIB."}}},{"id":"calc","nom":"Taux de croissance et PIB réel","pre":["pib"],"rappel":["Taux de croissance = (PIB N+1 moins PIB N) / PIB N × 100.","Le PIB nominal est calculé aux prix courants, inflation comprise. Le PIB réel retire l'inflation.","Règle pratique, croissance réelle ≈ croissance nominale moins inflation."],"lecon":{"objectif":"Calculer un taux de croissance et une croissance réelle.","points":["Taux de croissance en % = (PIB de l'année N+1 moins PIB de l'année N) / PIB de l'année N × 100.","Le PIB nominal utilise les prix courants. Il augmente aussi quand seuls les prix montent. Le PIB réel utilise les prix d'une année de référence et retire l'inflation.","Règle pratique, la croissance réelle est à peu près égale à la croissance nominale moins l'inflation."],"exemple":{"situation":"Le PIB nominal passe de 600 à 624 milliards de francs, et l'inflation est de 1,5 %.","etapes":["Croissance nominale, (624 moins 600) / 600 × 100 = 4 %.","Une partie de cette hausse vient seulement des prix.","Croissance réelle ≈ 4 moins 1,5 = 2,5 %."]},"guide":{"id":"g-calc","q":"Le PIB passe de 800 à 820 milliards de francs. Quel est le taux de croissance ?","a":["2,5 %","20 %","2 %"],"h":"Écart divisé par le PIB de départ, fois 100.","e":"(820 moins 800) / 800 × 100 = 2,5 %."}}},{"id":"hab","nom":"PIB par habitant et comparaisons","pre":["calc"],"rappel":["PIB par habitant = PIB / nombre d'habitants. Il donne une première idée du niveau de vie.","Croissance par habitant ≈ croissance du PIB moins croissance de la population.","PIB total pour la taille d'une économie, PIB par habitant pour la production moyenne, PIB par habitant en PPA pour le pouvoir d'achat réel, car la PPA corrige les différences de prix."],"lecon":{"objectif":"Calculer un PIB par habitant et choisir l'indicateur adapté pour comparer des pays.","points":["Le PIB par habitant s'obtient en divisant le PIB par le nombre d'habitants. Il indique ce que chaque habitant produit en moyenne.","Si la population augmente, la production se partage entre plus de personnes. Croissance par habitant ≈ croissance du PIB moins croissance de la population.","Pour comparer des pays, le PIB total mesure la taille d'une économie, le PIB par habitant la production moyenne, et le PIB par habitant en parité de pouvoir d'achat (PPA) le pouvoir d'achat réel, car la PPA corrige les différences de prix entre pays."],"exemple":{"situation":"Le PIB d'un pays augmente de 2,2 % et sa population de 1,4 %.","etapes":["On retire la croissance de la population de celle du PIB.","2,2 moins 1,4 = 0,8.","Le PIB par habitant progresse d'environ 0,8 %. Le niveau de vie moyen avance peu."]},"guide":{"id":"g-hab","q":"Un pays produit 840 milliards de francs et compte 8,4 millions d'habitants. Quel est son PIB par habitant ?","a":["100 000 francs","10 000 francs","1 000 000 francs"],"h":"Divisez le PIB par le nombre d'habitants, attention aux zéros.","e":"840 000 000 000 / 8 400 000 = 100 000 francs par habitant."}}},{"id":"lim","nom":"Les limites du PIB","pre":["pib"],"rappel":["Le PIB ne compte pas les activités non déclarées ou non payées (bénévolat, ménage, travail au noir).","Il augmente avec des dépenses qui réparent un dommage, et il ne déduit pas les dégâts sur l'environnement.","Il est quantitatif. Il ne mesure ni la santé, ni l'éducation, ni la répartition des revenus."],"lecon":{"objectif":"Expliquer les limites du PIB comme mesure du bien-être.","points":["Le PIB reste un bon indicateur de l'activité, mais il ne compte que les activités payées et déclarées. Le bénévolat, le ménage, la garde des enfants ou le travail au noir en sont absents.","Il se concentre sur la production. Réparer un dommage (reconstruire après une tempête) l'augmente, et les dégâts sur l'environnement ne sont pas déduits.","Il est quantitatif. Il ne mesure ni la santé, ni l'éducation, ni la liberté, et une moyenne cache les inégalités."],"exemple":{"situation":"Une tempête détruit des toits à Genève. Les entreprises de toiture travaillent pendant des mois.","etapes":["Les réparations sont produites et facturées. Le PIB augmente.","Mais on ne fait que remplacer ce qui existait déjà.","Le bien-être n'augmente pas. C'est la limite de la focalisation sur la production."]},"guide":{"id":"g-lim","q":"Des milliers de bénévoles aident chaque semaine dans des associations. Pourquoi ce travail n'apparaît-il pas dans le PIB ?","a":["Il n'est pas rémunéré","Il n'est pas utile","Il est réalisé à l'étranger"],"h":"Que faut-il pour qu'une activité entre dans le PIB ?","e":"Seules les activités qui ont un prix sont comptées. Le bénévolat n'est pas payé."}}},{"id":"bien","nom":"Prospérité, bien-être et IDH","pre":["lim"],"rappel":["La prospérité désigne l'aisance matérielle. Le bien-être est plus large, il comprend la santé, l'éducation, les relations, l'environnement.","L'indice de développement humain (IDH, PNUD) va de 0 à 1. Il combine la santé (espérance de vie), le savoir (scolarisation) et le niveau de vie (revenu par habitant en PPA).","D'autres indicateurs existent, le bonheur national brut, le classement du bonheur, l'indice de performance environnementale, MONET 2030 en Suisse."],"lecon":{"objectif":"Choisir un indicateur adapté pour mesurer le bien-être.","points":["La prospérité désigne surtout l'aisance matérielle. Le bien-être est plus large et comprend la santé, l'éducation, les relations sociales, l'environnement et la satisfaction de vie.","L'indice de développement humain (IDH), calculé par le PNUD, va de 0 à 1. Il combine trois dimensions, la santé (espérance de vie à la naissance), le savoir (durée de scolarisation) et le niveau de vie (revenu par habitant en PPA).","D'autres indicateurs complètent le PIB. Le bonheur national brut du Bhoutan, le classement mondial du bonheur (subjectif), l'indice de performance environnementale, et en Suisse le système MONET 2030 de l'OFS."],"exemple":{"situation":"Deux pays ont le même PIB par habitant. Dans le premier, l'espérance de vie est bien plus courte et beaucoup d'enfants ne vont pas à l'école.","etapes":["Le PIB par habitant ne voit pas cette différence.","L'IDH tient compte de la santé et du savoir.","Le premier pays aura un IDH plus bas. L'IDH mesure mieux le développement humain."]},"guide":{"id":"g-bien","q":"Quelles dimensions l'IDH combine-t-il ?","a":["Santé, savoir et niveau de vie","Production, exportations et prix","Climat, ressources et biodiversité"],"h":"Pensez à l'espérance de vie, à l'école et au revenu.","e":"L'IDH combine l'espérance de vie, la scolarisation et le revenu par habitant en PPA."}}},{"id":"etat","nom":"Le rôle de la Confédération","pre":["crois"],"rappel":["La politique conjoncturelle agit à court terme. Pour relancer, baisser le taux directeur, baisser les impôts, augmenter les dépenses. Pour freiner, l'inverse.","Surchauffe, croissance trop rapide et inflation. Récession, la production recule et le chômage augmente.","La politique structurelle agit à long terme sur les conditions-cadres, formation, recherche, infrastructures, stabilité politique, paix sociale, fiscalité."],"lecon":{"objectif":"Expliquer le rôle de la Confédération dans la croissance, à court et à long terme.","points":["La politique conjoncturelle agit à court terme, de quelques mois à trois ans. En récession, on relance (la BNS baisse son taux, l'État baisse les impôts ou augmente ses dépenses). En surchauffe, on freine avec les mesures inverses.","Une surchauffe est une croissance trop rapide, avec des facteurs de production saturés et de l'inflation. Une récession est un recul de la production, avec du chômage.","La politique structurelle agit à long terme sur les conditions-cadres. Stabilité politique, paix sociale, marchés flexibles, infrastructures, formation et recherche, fiscalité attrayante."],"exemple":{"situation":"La Confédération augmente durablement son soutien aux hautes écoles et à la recherche.","etapes":["La mesure ne vise pas à relancer l'économie dans les prochains mois.","Elle renforce les compétences et l'innovation pour les années à venir.","C'est de la politique structurelle."]},"guide":{"id":"g-etat","q":"L'économie est en récession. Quelle mesure budgétaire peut relancer l'activité ?","a":["Augmenter les investissements publics","Augmenter les impôts","Réduire les dépenses publiques"],"h":"Il faut ajouter de la demande dans l'économie.","e":"Des investissements publics créent des commandes et des emplois. Ils relancent l'activité."}}},{"id":"dur","nom":"Effets négatifs et croissance durable","pre":["lim"],"rappel":["Effets négatifs de la croissance, climat (gaz à effet de serre), ressources épuisées, biodiversité, inégalités et surconsommation.","Pistes, croissance verte (produire plus en polluant moins, le découplage), économie circulaire (réparer, réutiliser, recycler), croissance qualitative, décroissance.","En Suisse, la loi sur le climat et l'innovation vise zéro émission nette de gaz à effet de serre en 2050."],"lecon":{"objectif":"Citer des effets négatifs de la croissance et des pistes pour une croissance plus durable.","points":["La croissance a des effets négatifs. Émissions de gaz à effet de serre, épuisement des ressources, perte de biodiversité, inégalités et surconsommation.","Quatre pistes sont débattues. La croissance verte (produire plus en polluant moins grâce à la technique, c'est le découplage), l'économie circulaire (réparer, réutiliser, recycler), la croissance qualitative (viser la qualité de vie) et la décroissance (réduire volontairement production et consommation).","La Suisse vise zéro émission nette de gaz à effet de serre en 2050, selon la loi sur le climat et l'innovation acceptée par le peuple."],"exemple":{"situation":"Caféa SA reprend les capsules usagées de ses clients pour en recycler l'aluminium.","etapes":["L'entreprise ne jette pas la matière après usage.","Elle la récupère pour la réutiliser.","C'est une démarche d'économie circulaire."]},"guide":{"id":"g-dur","q":"« Davantage d'énergie solaire pour produire plus en polluant moins. » Quelle piste vers une croissance durable est décrite ?","a":["La croissance verte","L'économie circulaire","La décroissance"],"h":"On continue à produire plus, mais avec une autre technique.","e":"Produire plus en polluant moins grâce à la technique, c'est la croissance verte."}}}],"questions":[{"id":"cr1","c":"crois","k":"b","q":"Qu'est-ce que la croissance économique ?","a":["L'augmentation durable de la valeur réelle des biens et services produits","La hausse générale et durable des prix","L'augmentation du nombre d'entreprises dans un pays","La hausse des salaires pendant une année"],"e":"On la mesure par l'évolution du PIB réel.","w":{"1":"C'est l'inflation."},"d":1},{"id":"cr2","c":"crois","k":"b","q":"Quelles sont les trois sources de croissance ?","a":["Plus de travail, plus de capital, plus de productivité","Plus d'impôts, plus de dépenses, plus de dettes","Plus d'inflation, plus d'importations, plus de chômage","Plus de prix, plus de salaires, plus de loyers"],"e":"La croissance vient de plus de facteurs de production ou d'une meilleure utilisation de ceux-ci."},{"id":"cr3","c":"crois","k":"b","q":"Pourquoi les États tiennent-ils à la croissance ?","a":["Elle promet des emplois, des revenus et des recettes fiscales","Elle fait baisser tous les prix et protège ainsi le pouvoir d'achat","Elle supprime la pollution grâce aux nouvelles technologies","Elle réduit le nombre d'entreprises et donc la concurrence"],"e":"La croissance crée des emplois et des revenus, donc aussi des impôts."},{"id":"cr4","c":"crois","k":"t","q":"Une usine achète une nouvelle ligne de production pour fabriquer davantage. Quelle source de croissance ?","a":["Plus de capital","Plus de travail","Plus de productivité seulement","Aucune, c'est une dépense"],"e":"De nouvelles machines augmentent le capital technique."},{"id":"cr5","c":"crois","k":"t","q":"Le taux d'activité des femmes augmente fortement dans un pays. Quelle source de croissance ?","a":["Plus de travail","Plus de capital","Plus de productivité","Moins de travail"],"e":"Davantage de personnes actives, c'est plus de travail."},{"id":"cr6","c":"crois","k":"t","q":"Grâce à une formation, les employés d'une fiduciaire traitent 20 % de dossiers en plus dans le même temps. Quelle source de croissance ?","a":["Plus de productivité","Plus de travail","Plus de capital","Plus d'inflation"],"e":"Produire plus avec les mêmes ressources, c'est la productivité."},{"id":"cr7","c":"crois","k":"t","q":"Une banque accorde un crédit à une PME pour agrandir son atelier. Quel rôle joue la banque dans la croissance ?","a":["Elle finance des projets qui augmentent la production","Elle achète les exportations du pays","Elle consomme les biens produits","Elle encaisse les impôts"],"e":"Le crédit permet d'investir sans disposer de toute la somme."},{"id":"pi1","c":"pib","k":"b","q":"Que mesure le PIB ?","a":["La valeur des biens et services finaux produits sur le territoire pendant une période","La richesse totale accumulée par les habitants depuis leur naissance","Les revenus des Suisses partout dans le monde, y compris à l'étranger","Le nombre total d'heures travaillées dans le pays pendant une année"],"e":"Le PIB mesure la production d'une période sur le territoire, aux prix du marché.","w":{"2":"C'est plutôt l'idée du revenu national brut."},"d":1},{"id":"pi2","c":"pib","k":"b","q":"Quel critère décide si une production entre dans le PIB suisse ?","a":["Le lieu de production, en Suisse","La nationalité suisse du travailleur","Le siège de l'entreprise à l'étranger","La monnaie utilisée"],"e":"Seul compte ce qui est produit sur le territoire, par des Suisses ou des étrangers."},{"id":"pi3","c":"pib","k":"b","q":"Dans quel indicateur entrent les revenus que les Suisses gagnent à l'étranger ?","a":["Le revenu national brut (RNB)","Le PIB","L'IPC","L'IDH"],"e":"Le RNB compte les revenus des résidents, y compris ceux gagnés à l'étranger."},{"id":"pi4","c":"pib","k":"b","q":"Pourquoi le travail au noir n'est-il pas compté dans le PIB ?","a":["Le PIB ne compte que les activités déclarées","Il n'a aucune valeur","Il est toujours réalisé à l'étranger","Il ne concerne que les services"],"e":"L'économie souterraine échappe aux statistiques."},{"id":"pi5","c":"pib","k":"t","q":"Un cambrioleur casse une vitrine, qui est remplacée par un vitrier. Que devient le PIB ?","a":["Il augmente, car la réparation est produite et facturée","Il baisse, car un bien a été détruit","Il ne change pas","Il baisse du prix de la vitrine"],"e":"Le PIB compte ce qui est nouvellement produit, même pour remplacer un bien détruit."},{"id":"pi6","c":"pib","k":"t","q":"Une ingénieure suisse travaille un an dans une entreprise à Lyon. Sa production entre-t-elle dans le PIB suisse ?","a":["Non, elle entre dans le RNB suisse","Oui, car elle est suisse","Oui, si elle est payée en francs","Non, elle n'entre dans aucun indicateur"],"e":"Elle produit en France. Son revenu compte dans le RNB suisse, pas dans le PIB."},{"id":"pi7","c":"pib","k":"t","q":"Une personne cultive ses légumes dans son potager pour sa famille. Que compte le PIB ?","a":["Rien, car les légumes ne sont pas vendus","La valeur des légumes au prix du marché","Le temps passé au jardin","Le prix des graines seulement"],"e":"Seul ce qui a un prix de marché est compté. Le potager familial n'est pas vendu.","w":{"3":"Les graines achetées sont comptées là où elles sont produites et vendues, pas comme production du potager."}},{"id":"ca1","c":"calc","k":"b","q":"Comment calcule-t-on un taux de croissance du PIB ?","a":["(PIB N+1 moins PIB N) / PIB N × 100","(PIB N+1 moins PIB N) / PIB N+1 × 100","PIB N+1 / PIB N","(PIB N moins PIB N+1) × 100"],"e":"On rapporte l'écart au PIB de l'année de départ.","d":1},{"id":"ca2","c":"calc","k":"b","q":"Qu'est-ce qui distingue le PIB réel du PIB nominal ?","a":["Le PIB réel retire l'effet de l'inflation","Le PIB réel compte aussi le travail au noir","Le PIB réel est calculé en dollars","Le PIB réel ajoute les revenus de l'étranger"],"e":"Le PIB réel utilise les prix d'une année de référence."},{"id":"ca3","c":"calc","k":"b","q":"Quelle règle pratique donne la croissance réelle ?","a":["Croissance nominale moins inflation","Croissance nominale plus inflation","Croissance nominale fois inflation","Inflation moins croissance nominale"],"e":"On retire la part de la hausse qui vient seulement des prix."},{"id":"ca4","c":"calc","k":"t","q":"Le PIB nominal passe de 600 à 624 milliards de francs. Quelle est la croissance nominale ?","a":["4 %","24 %","2,4 %","3,8 %"],"e":"(624 moins 600) / 600 × 100 = 4 %.","w":{"3":"3,8 % s'obtient en divisant par 624. On divise par le PIB de départ."}},{"id":"ca5","c":"calc","k":"t","q":"Le PIB nominal augmente de 5 % et les prix de 3 %. Quelle est la croissance réelle ?","a":["Environ 2 %","Environ 8 %","Environ 15 %","Environ 5 %"],"e":"5 moins 3 = environ 2 % de croissance réelle."},{"id":"ca6","c":"calc","k":"t","q":"Le PIB nominal augmente de 1 % alors que l'inflation est de 2 %. Que s'est-il passé en réalité ?","a":["La production réelle a baissé d'environ 1 %","La production réelle a augmenté de 3 %","La production réelle a augmenté de 1 %","On ne peut rien dire"],"e":"1 moins 2 = environ moins 1 %. La hausse nominale vient seulement des prix."},{"id":"ca7","c":"calc","k":"t","q":"Pourquoi utilise-t-on le PIB réel pour comparer deux années ?","a":["Parce que le PIB nominal peut augmenter seulement à cause des prix","Parce que le PIB réel est toujours plus élevé","Parce que le PIB nominal compte les importations","Parce que le PIB réel compte le bénévolat"],"e":"Sans retirer l'inflation, la comparaison est faussée."},{"id":"ca8","c":"calc","k":"t","q":"Le PIB passe de 500 à 515 milliards de francs. Quel est le taux de croissance ?","a":["3 %","15 %","1,5 %","0,3 %"],"e":"(515 moins 500) / 500 × 100 = 3 %."},{"id":"ha1","c":"hab","k":"b","q":"Comment calcule-t-on le PIB par habitant ?","a":["PIB / nombre d'habitants","PIB × nombre d'habitants","Nombre d'habitants / PIB","PIB / population active"],"e":"On partage la production entre tous les habitants.","d":1},{"id":"ha2","c":"hab","k":"b","q":"Que corrige la parité de pouvoir d'achat (PPA) ?","a":["Les différences de prix entre pays","Les différences de population","L'inflation d'une année à l'autre","Les erreurs de statistiques"],"e":"Avec la PPA, on compare ce qu'on peut réellement acheter dans chaque pays."},{"id":"ha3","c":"hab","k":"b","q":"Quel indicateur mesure la taille et la puissance économique d'un pays ?","a":["Le PIB total","Le PIB par habitant","L'IDH","Le PIB par habitant en PPA"],"e":"Le PIB total indique la taille de l'économie."},{"id":"ha4","c":"hab","k":"t","q":"Le PIB d'un pays augmente de 2,2 % et sa population de 1,4 %. Que devient environ le PIB par habitant ?","a":["Il augmente de 0,8 %","Il augmente de 3,6 %","Il baisse de 0,8 %","Il augmente de 2,2 %"],"e":"2,2 moins 1,4 = 0,8 %. La croissance vient surtout de la population.","h":"Retirez la croissance de la population."},{"id":"ha5","c":"hab","k":"t","q":"Vous voulez comparer le niveau de vie réel des habitants de Suisse et du Brésil. Quel indicateur choisir ?","a":["Le PIB par habitant en PPA","Le PIB total","Le PIB nominal","Le nombre d'entreprises"],"e":"La PPA tient compte des prix très différents entre les deux pays."},{"id":"ha6","c":"hab","k":"t","q":"Un pays a un PIB total énorme mais une population immense. Que peut-on dire de son PIB par habitant ?","a":["Il peut être modeste","Il est forcément le plus élevé du monde","Il est égal au PIB total","Il ne peut pas être calculé"],"e":"Une grande production partagée entre beaucoup d'habitants peut donner un PIB par habitant modeste."},{"id":"ha7","c":"hab","k":"t","q":"Un Big Mac coûte bien plus cher en Suisse qu'au Brésil. Quelle idée cet exemple illustre-t-il ?","a":["La parité de pouvoir d'achat","Le taux de croissance","Le changement structurel","La croissance verte"],"e":"Avec la même somme, on achète plus dans un pays où les prix sont bas. C'est l'idée de la PPA."},{"id":"ha8","c":"hab","k":"t","q":"Le PIB d'un pays croît surtout parce que sa population augmente. Que devient le niveau de vie moyen ?","a":["Il progresse peu","Il progresse fortement","Il double","Il ne peut que baisser"],"e":"La production se partage entre plus de personnes. Le PIB par habitant progresse peu."},{"id":"li1","c":"lim","k":"b","q":"Quelle activité n'entre pas dans le PIB ?","a":["Le bénévolat dans une association","Une coupe chez le coiffeur","La vente d'un vélo","Un cours de langue payant"],"e":"Seules les activités rémunérées et déclarées sont comptées.","d":1},{"id":"li2","c":"lim","k":"b","q":"Pourquoi dit-on que le PIB est un indicateur quantitatif ?","a":["Il mesure la quantité produite, pas la santé ni l'éducation","Il ne compte que les quantités exportées","Il mesure le nombre d'habitants","Il compte la qualité de vie"],"e":"Il ne mesure ni la santé, ni l'éducation, ni la liberté."},{"id":"li3","c":"lim","k":"b","q":"Pourquoi une moyenne comme le PIB par habitant peut-elle tromper ?","a":["Elle cache les inégalités entre habitants","Elle compte deux fois les riches","Elle ne compte que les pauvres","Elle change chaque jour"],"e":"Un pays riche en moyenne peut avoir une partie de sa population pauvre."},{"id":"li4","c":"lim","k":"t","q":"Une tempête détruit des toits et les réparations durent des mois. Que se passe-t-il ?","a":["Le PIB augmente, mais le bien-être n'augmente pas","Le PIB baisse et le bien-être aussi","Le PIB et le bien-être augmentent","Rien ne change"],"e":"On produit et facture des réparations, mais on ne fait que remplacer l'existant."},{"id":"li5","c":"lim","k":"t","q":"Une usine produit beaucoup et pollue fortement la rivière voisine. Comment le PIB traite-t-il cette pollution ?","a":["Il ne la déduit pas","Il la soustrait de la production","Il la compte deux fois","Il la convertit en dette"],"e":"Le PIB ne tient pas compte des dégâts sur l'environnement."},{"id":"li6","c":"lim","k":"t","q":"Deux pays ont le même PIB. Dans l'un, l'école est gratuite et la santé accessible à tous. Que montre cet exemple ?","a":["Le même PIB peut cacher une qualité de vie très différente","Les deux pays ont forcément le même bien-être","Le PIB mesure la qualité de l'école","Le pays à l'école gratuite produit moins"],"e":"Le PIB ne mesure ni l'éducation ni la santé."},{"id":"li7","c":"lim","k":"t","q":"Les habitants d'un pays font de plus en plus de travaux eux-mêmes au lieu de payer des artisans. Que devient le PIB ?","a":["Il baisse, même si le travail est fait","Il augmente","Il ne change pas","Il double"],"e":"Le travail non rémunéré n'est pas compté. Ce qui était payé disparaît du PIB."},{"id":"bi1","c":"bien","k":"b","q":"Qui calcule l'indice de développement humain (IDH) ?","a":["Le Programme des Nations unies pour le développement (PNUD)","L'Office fédéral de la statistique (OFS), à Neuchâtel","La Banque nationale suisse (BNS), dans son rapport annuel","Le Secrétariat d'État à l'économie (SECO), chaque trimestre"],"e":"L'IDH est calculé chaque année par le PNUD.","d":1},{"id":"bi2","c":"bien","k":"b","q":"Entre quelles valeurs se situe l'IDH ?","a":["Entre 0 et 1","Entre 0 et 100","Entre 1 et 10","Entre moins 1 et 1"],"e":"Plus l'IDH est proche de 1, plus le développement humain est élevé."},{"id":"bi3","c":"bien","k":"b","q":"Quelle différence entre prospérité et bien-être ?","a":["La prospérité est matérielle, le bien-être est plus large","Ce sont deux mots pour la même chose","Le bien-être ne concerne que le revenu","La prospérité inclut la santé et les relations"],"e":"Le bien-être comprend aussi la santé, l'éducation, les relations et l'environnement."},{"id":"bi4","c":"bien","k":"t","q":"Un pays a un revenu élevé, mais une espérance de vie courte et une scolarisation faible. Quel indicateur le montrera le mieux ?","a":["L'IDH","Le PIB total","Le PIB nominal","Le taux de croissance"],"e":"L'IDH combine revenu, santé et savoir."},{"id":"bi5","c":"bien","k":"t","q":"Un classement demande aux habitants à quel point ils sont satisfaits de leur vie. Quelle est sa principale faiblesse ?","a":["Il est subjectif et influencé par la culture","Il ne compte que le PIB","Il ignore l'avis des habitants","Il ne concerne que l'environnement"],"e":"La satisfaction déclarée dépend de la culture et de l'humeur."},{"id":"bi6","c":"bien","k":"t","q":"La Suisse veut suivre son développement durable avec une centaine d'indicateurs. Quel système utilise-t-elle ?","a":["MONET 2030","L'IPC","Le Big Mac Index","Le bonheur national brut"],"e":"MONET 2030, de l'OFS, suit le développement durable de la Suisse."},{"id":"bi7","c":"bien","k":"t","q":"Un pays affiche un IDH de 0,62. Dans quelle catégorie se trouve-t-il ?","a":["Développement humain moyen","Développement humain très élevé","Développement humain élevé","Développement humain faible"],"e":"De 0,550 à 0,699, le développement humain est moyen."},{"id":"et1","c":"etat","k":"b","q":"Sur quelle durée agit la politique conjoncturelle ?","a":["À court terme, de quelques mois à trois ans","Sur plusieurs décennies","Une seule journée","Uniquement pendant les élections"],"e":"Elle répond aux variations de la conjoncture.","d":1},{"id":"et2","c":"etat","k":"b","q":"Qu'est-ce qu'une surchauffe ?","a":["Une croissance trop rapide, avec des facteurs saturés et de l'inflation","Un recul de la production, avec une hausse du chômage","Une baisse générale et durable des prix pendant plusieurs trimestres","Une croissance nulle, avec des capacités de production inutilisées"],"e":"En surchauffe, l'économie dépasse ses capacités et les prix montent.","w":{"1":"C'est une récession."}},{"id":"et3","c":"etat","k":"b","q":"Quel exemple relève de la politique structurelle ?","a":["Développer la formation et la recherche","Baisser le taux directeur pour quelques mois","Verser une aide d'urgence pendant une crise","Augmenter les impôts pour freiner une surchauffe"],"e":"Elle améliore durablement les conditions-cadres."},{"id":"et4","c":"etat","k":"t","q":"L'économie est en surchauffe et l'inflation monte. Que peut faire la BNS ?","a":["Relever son taux directeur","Baisser son taux directeur","Augmenter les dépenses publiques","Baisser les impôts"],"e":"Relever le taux renchérit le crédit et freine la demande."},{"id":"et5","c":"etat","k":"t","q":"Pendant une récession, la Confédération baisse les impôts des ménages. Quel instrument utilise-t-elle ?","a":["La politique fiscale, pour relancer","La politique monétaire, pour freiner","La politique structurelle","La politique fiscale, pour freiner"],"e":"Moins d'impôts laisse plus de revenu à dépenser. C'est une relance fiscale."},{"id":"et6","c":"etat","k":"t","q":"La Suisse est souvent citée pour la qualité de ses transports publics et de sa formation duale. À quoi ces atouts correspondent-ils ?","a":["Des conditions-cadres favorables à la croissance","Des instruments de politique monétaire","Des effets négatifs de la croissance","Des mesures contre la surchauffe"],"e":"Infrastructures et formation sont des conditions-cadres de la politique structurelle."},{"id":"et7","c":"etat","k":"t","q":"Le chômage augmente et la production recule depuis plusieurs trimestres. Quelle politique budgétaire convient ?","a":["Augmenter les investissements et les aides","Réduire les dépenses publiques","Augmenter les impôts","Relever le taux directeur"],"e":"En récession, il faut soutenir la demande."},{"id":"du1","c":"dur","k":"b","q":"Qu'est-ce que le découplage ?","a":["Produire plus tout en polluant moins","Produire moins pour polluer moins","Séparer l'économie de l'État","Arrêter d'exporter"],"e":"Le découplage est au cœur de la croissance verte.","d":1},{"id":"du2","c":"dur","k":"b","q":"Quelle piste propose de réduire volontairement la production et la consommation ?","a":["La décroissance","La croissance verte","L'économie circulaire","La croissance qualitative"],"e":"La décroissance vise moins de production et de consommation."},{"id":"du3","c":"dur","k":"b","q":"Quel est l'objectif climatique de la Suisse pour 2050 ?","a":["Zéro émission nette de gaz à effet de serre","Doubler le PIB","Supprimer toutes les voitures","Réduire la population"],"e":"La loi sur le climat et l'innovation fixe cet objectif."},{"id":"du4","c":"dur","k":"t","q":"« Caféa SA reprend les capsules usagées pour en recycler l'aluminium. » Quelle piste vers une croissance durable est décrite ?","a":["L'économie circulaire","La croissance verte","La décroissance","La politique conjoncturelle"],"e":"Récupérer et recycler la matière, c'est l'économie circulaire."},{"id":"du5","c":"dur","k":"t","q":"« Une commune développe des services de proximité et des produits durables plutôt que de viser la quantité produite. » Quelle piste est décrite ?","a":["La croissance qualitative","La décroissance","La croissance verte","L'économie circulaire"],"e":"Viser la qualité de vie plutôt que la quantité, c'est la croissance qualitative."},{"id":"du6","c":"dur","k":"t","q":"Quel risque principal est associé à la décroissance ?","a":["Moins d'emplois et de recettes fiscales","Plus de pollution","Une hausse de la production","Une surchauffe de l'économie"],"e":"Produire moins réduit l'emploi et les impôts, ce qui pèse sur l'État."},{"id":"du7","c":"dur","k":"t","q":"Un pays installe beaucoup de panneaux solaires, mais ses émissions totales baissent très peu car la production explose. Quelle limite de la croissance verte est illustrée ?","a":["Le découplage reste insuffisant","L'économie circulaire coûte trop cher","La décroissance crée du chômage","La PPA fausse les prix"],"e":"La pollution par unité baisse, mais la hausse de la production compense le gain."},{"id":"du8","c":"dur","k":"t","q":"Une PME voit ses ventes progresser fortement. Quel effet négatif doit-elle surveiller sur le plan environnemental ?","a":["Plus d'énergie, de ressources et de déchets","Moins de clients","Une baisse de ses coûts","Moins de recrutements"],"e":"Produire davantage consomme plus d'énergie et de matières."}],"cas_final":{"texte":"Situation fictive. Caféa SA, à Plan-les-Ouates, produit des capsules de café. En un an, ses ventes ont augmenté de 15 %. Elle a engagé deux personnes, acheté une nouvelle machine et lancé la reprise des capsules usagées. Au même moment, le PIB suisse progresse de 2 % en termes nominaux, avec une inflation de 0,5 %.","questions":[{"id":"c19a","c":"calc","k":"t","q":"Quelle est la croissance réelle approximative du PIB suisse cette année-là ?","a":["1,5 %","2,5 %","2 %","0,5 %"],"e":"2 moins 0,5 = environ 1,5 % de croissance réelle."},{"id":"c19b","c":"crois","k":"t","q":"L'achat de la nouvelle machine correspond à quelle source de croissance ?","a":["Plus de capital","Plus de travail","Plus de productivité seulement","Aucune source"],"e":"Une nouvelle machine augmente le capital technique."},{"id":"c19c","c":"dur","k":"t","q":"La reprise des capsules usagées relève de quelle piste ?","a":["L'économie circulaire","La décroissance","La croissance qualitative","La politique conjoncturelle"],"e":"Récupérer et recycler, c'est l'économie circulaire."},{"id":"c19d","c":"lim","k":"t","q":"Les émissions de CO2 liées à la hausse de production de Caféa apparaissent-elles dans le PIB ?","a":["Non, le PIB ne déduit pas les dégâts environnementaux","Oui, elles sont soustraites du PIB","Oui, elles sont ajoutées au PIB","Seulement dans le PIB par habitant"],"e":"C'est une des limites du PIB."}]}}</script>
+<script>
+(function(){
+"use strict";
+var CLE = "maitrise-croissance-economique:v1";
+var D = JSON.parse(document.getElementById("mm-donnees").textContent);
+var COMPETENCES = D.competences, QUESTIONS = D.questions, CAS_FINAL = D.cas_final;
+var CFG = Object.assign({cible:3,focus:2,parFocus:3,revisions:2,ok2:2,ok3:3}, D.config || {});
+var CIBLE = CFG.cible, memoire = null;
+var LIBELLES = ["À découvrir","Premiers pas","En progrès","Acquis","Solide dans le temps","Validé à l'oral"];
+function lire(){ try { var s = localStorage.getItem(CLE); if (s) return JSON.parse(s); } catch(e){} return memoire; }
+function ecrire(){ memoire = S; try { localStorage.setItem(CLE, JSON.stringify(S)); } catch(e){} }
+function neuf(){ var a = {}; COMPETENCES.forEach(function(c){ a[c.id] = []; }); return {v:1, diag:false, att:a, seen:{}, off:0, final:null, lu:{}, dok:{}}; }
+var S = lire() || neuf();
+COMPETENCES.forEach(function(c){ if (!S.att[c.id]) S.att[c.id] = []; });
+if (!S.lu) S.lu = {}; if (!S.dok) S.dok = {};
+/* Carte des notions (26.12.2026). Active seulement si le chapitre déclare des prérequis (pre) ou des leçons (lecon). Sinon, rien ne change. */
+var CARTE = COMPETENCES.some(function(c){ return (c.pre && c.pre.length) || c.lecon; });
+var app = document.getElementById("mm-app");
+var PARID = {}; QUESTIONS.concat(CAS_FINAL ? CAS_FINAL.questions : []).forEach(function(q){ PARID[q.id] = q; });
+function aujourdhui(){ var d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000) + (S.off || 0); }
+function el(t, a, k){ var e = document.createElement(t); if (a) for (var n in a){ if (n === "text") e.textContent = a[n]; else if (n === "cls") e.className = a[n]; else if (n.slice(0,2) === "on") e.addEventListener(n.slice(2), a[n]); else e.setAttribute(n, a[n]); } (k || []).forEach(function(c){ if (c) e.appendChild(typeof c === "string" ? document.createTextNode(c) : c); }); return e; }
+function melange(a){ a = a.slice(); for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function comp(id){ for (var i = 0; i < COMPETENCES.length; i++) if (COMPETENCES[i].id === id) return COMPETENCES[i]; }
+function vider(){ app.innerHTML = ""; window.scrollTo(0, 0); }
+
+/* ---------- niveaux, recalculés à partir de l'historique ---------- */
+function niveau(cid){
+  var A = S.att[cid] || []; if (!A.length) return 0;
+  var ok = A.filter(function(x){ return x.ok; });
+  var jours = {}; ok.forEach(function(x){ jours[x.d] = 1; }); var nj = Object.keys(jours).length;
+  var der = A.slice(-4), taux = der.filter(function(x){ return x.ok; }).length / der.length;
+  var L = 0;
+  if (ok.length >= 1) L = 1;
+  if (ok.length >= CFG.ok2 && taux >= 0.5 && ok.some(function(x){ return !x.h; })) L = 2;
+  if (L >= 2 && nj >= 2 && taux >= 0.75 && ok.length >= CFG.ok3) L = 3;
+  if (L >= 3 && nj >= 3 && taux >= 0.75 && ok.some(function(x){ return x.k === "t" && !x.h; }) && ok.some(function(x){ return x.rv; })) L = 4;
+  return L;
+}
+function attendUnJour(cid){
+  var A = S.att[cid] || [], ok = A.filter(function(x){ return x.ok; }), jours = {}; ok.forEach(function(x){ jours[x.d] = 1; });
+  var der = A.slice(-4), taux = der.length ? der.filter(function(x){ return x.ok; }).length / der.length : 0, L = niveau(cid), nj = Object.keys(jours).length;
+  return (L === 2 && nj < 2 && taux >= 0.75 && ok.length >= CFG.ok3) || (L === 3 && nj < 3 && taux >= 0.75);
+}
+function base(cid){ return niveau(cid) >= 2 || !!S.dok[cid]; }
+function ouvert(cid){ if (!CARTE) return true; return (S.att[cid] || []).length > 0 || (comp(cid).pre || []).every(base); }  /* une notion déjà travaillée reste ouverte (progressions antérieures à la carte) */
+function ouverts(){ var o = {}; COMPETENCES.forEach(function(c){ o[c.id] = ouvert(c.id); }); return o; }
+var PROF = {}; function prof(cid){ if (PROF[cid] !== undefined) return PROF[cid]; PROF[cid] = 0; var p = comp(cid).pre || []; var m = p.length ? 1 + Math.max.apply(null, p.map(prof)) : 0; PROF[cid] = m; return m; }
+function etatNotion(cid){ var L = niveau(cid); if (L >= CIBLE) return "acquis"; if (L >= 1 || S.dok[cid]) return "encours"; return ouvert(cid) ? "dispo" : "verrou"; }
+var LIB_ETAT = {acquis:"Acquis", encours:"En cours", dispo:"Disponible", verrou:"À débloquer"};
+function debloque(cid){ return COMPETENCES.filter(function(c){ return (c.pre || []).indexOf(cid) >= 0; }); }
+function niveaux(){ var o = {}; COMPETENCES.forEach(function(c){ o[c.id] = niveau(c.id); }); return o; }
+function noter(q, ok, o){ S.att[q.c].push({d:aujourdhui(), ok:ok, k:q.k, h:!!o.h, rv:!!o.rv}); S.seen[q.id] = aujourdhui(); ecrire(); }
+
+/* ---------- choix des questions ---------- */
+function reserve(cid){ return QUESTIONS.filter(function(q){ return q.c === cid; }); }
+function choisir(cid, n, exclure){
+  var L = niveau(cid), t = aujourdhui();
+  var p = melange(reserve(cid).filter(function(q){ return !exclure[q.id]; })).sort(function(a, b){
+    var sa = S.seen[a.id] === undefined ? -1 : S.seen[a.id], sb = S.seen[b.id] === undefined ? -1 : S.seen[b.id];
+    var ta = sa === t ? 1 : 0, tb = sb === t ? 1 : 0; if (ta !== tb) return ta - tb;
+    var ka = L < 2 ? (a.k === "b" ? 0 : 1) : (a.k === "t" ? 0 : 1), kb = L < 2 ? (b.k === "b" ? 0 : 1) : (b.k === "t" ? 0 : 1); if (ka !== kb) return ka - kb;
+    return sa - sb;
+  });
+  var r = p.slice(0, n); r.sort(function(a, b){ return (a.k === "b" ? 0 : 1) - (b.k === "b" ? 0 : 1); });
+  r.forEach(function(q){ exclure[q.id] = 1; }); return r;
+}
+function dernierJour(cid){ var A = S.att[cid]; return A.length ? A[A.length - 1].d : -1; }
+function seance(seule){
+  var lv = niveaux(), ex = {}, focus = [];
+  if (seule) focus = [seule];
+  else {
+    var ordre = COMPETENCES.slice();
+    if (CARTE) ordre = ordre.filter(function(c){ return ouvert(c.id); }).sort(function(a, b){ return ((lv[a.id] > 0 ? 0 : 1) - (lv[b.id] > 0 ? 0 : 1)) || (prof(a.id) - prof(b.id)) || (COMPETENCES.indexOf(a) - COMPETENCES.indexOf(b)); });
+    ordre.forEach(function(c){ if (focus.length < CFG.focus && lv[c.id] < CIBLE) focus.push(c.id); });
+    if (!focus.length){ var bas = COMPETENCES.filter(function(c){ return ouvert(c.id); }).sort(function(a, b){ return lv[a.id] - lv[b.id]; })[0]; if (lv[bas.id] < 4) focus = [bas.id]; }
+  }
+  var par = seule ? 6 : (focus.length === 1 ? CFG.parFocus * CFG.focus : CFG.parFocus);
+  var groupes = focus.map(function(f){ return choisir(f, par, ex).map(function(q){ return {q:q, rv:false}; }); });
+  var items = [], mx = Math.max.apply(null, groupes.map(function(g){ return g.length; }).concat([0]));
+  for (var i = 0; i < mx; i++) groupes.forEach(function(g){ if (g[i]) items.push(g[i]); });
+  var autres = COMPETENCES.filter(function(c){ return focus.indexOf(c.id) < 0 && S.att[c.id].length; }).sort(function(a, b){ return dernierJour(a.id) - dernierJour(b.id); });
+  var nrev = focus.length ? CFG.revisions : 8, rev = [], k = 0;
+  while (rev.length < nrev && autres.length && k < 20){ var c = autres[k % autres.length]; var pris = choisir(c.id, 1, ex); if (pris.length) rev.push(pris[0]); k++; }
+  var R = rev.map(function(q){ return {q:q, rv:true}; });
+  if (!focus.length) return {focus:[], items:melange(R)};
+  R.forEach(function(r, j){ var pos = Math.round((j + 1) * items.length / (R.length + 1)) + j; items.splice(Math.min(pos, items.length), 0, r); });
+  return {focus:focus, items:items};
+}
+
+/* ---------- carte des compétences ---------- */
+function cases(L){ var d = el("div", {cls:"mm-cases", "aria-hidden":"true"}); for (var i = 1; i <= 5; i++) d.appendChild(el("span", {cls:"mm-case" + (i <= L ? " mm-on" : "") + (i === CIBLE ? " mm-cible" : "")})); return d; }
+function accueil(msg){
+  vider(); var lv = niveaux();
+  if (!S.diag){
+    app.appendChild(el("section", {cls:"mm-carte"}, [
+      el("h2", {text:"Où en êtes-vous\u00a0?"}),
+      el("p", {text:"Ce parcours vous fait travailler les " + COMPETENCES.length + " compétences du chapitre jusqu'à ce qu'elles soient acquises, en quelques séances de dix minutes."}),
+      el("p", {text:"On commence par " + COMPETENCES.length + " questions, une par compétence, pour voir ce que vous savez déjà. Répondez seul·e, sans votre dossier. Se tromper ici n'a aucune conséquence."}),
+      CARTE ? el("p", {text:"Les notions du chapitre forment une carte. Chacune s'appuie sur les précédentes. Ce que vous savez déjà ouvre directement les notions suivantes, et chaque nouvelle notion commence par une courte leçon."}) : null,
+      el("div", {cls:"mm-rang"}, [el("button", {cls:"mm-btn", type:"button", text:"Commencer le diagnostic →", onclick:diagnostic})])
+    ])); outils(); return;
+  }
+  var somme = 0; COMPETENCES.forEach(function(c){ somme += Math.min(lv[c.id], CIBLE); });
+  var pct = Math.round(somme / (COMPETENCES.length * CIBLE) * 100);
+  var tout = COMPETENCES.every(function(c){ return lv[c.id] >= CIBLE; });
+  var s = seance(null);
+  var carte = el("section", {cls:"mm-carte"});
+  if (msg) carte.appendChild(el("p", {text:msg}));
+  carte.appendChild(el("h2", {text:CARTE ? "Ma carte des notions" : "Ma carte de compétences"}));
+  carte.appendChild(el("div", {cls:"mm-global"}, [el("div", {cls:"mm-piste", role:"img", "aria-label":"Objectif du chapitre atteint à " + pct + " %"}, [el("div", {cls:"mm-plein", style:"width:" + pct + "%"})]), el("span", {cls:"mm-pct", text:pct + " %"})]));
+  if (CARTE){ carte.appendChild(graphe(s)); carte.appendChild(el("h3", {style:"margin:22px 0 0;font-size:1.1rem", text:"Mes niveaux"})); }
+  COMPETENCES.forEach(function(c){
+    var L = lv[c.id], ouv = ouvert(c.id);
+    var nom = el("div", {cls:"mm-nom"}, [c.nom + " ", c.cours ? el("small", {text:"(cours " + c.cours + ")"}) : null]);
+    if (s.focus.indexOf(c.id) >= 0) nom.appendChild(el("span", {cls:"mm-suite", text:"prochaine séance"}));
+    carte.appendChild(el("div", {cls:"mm-comp"}, [
+      nom,
+      ouv ? el("button", {cls:"mm-petit", type:"button", text:"S'entraîner", "aria-label":"S'entraîner, " + c.nom, onclick:function(){ lancer(c.id); }})
+          : el("span", {cls:"mm-libniv", style:"grid-column:2;grid-row:1/3", text:"À débloquer"}),
+      el("div", {cls:"mm-niv"}, [cases(L), el("span", {cls:"mm-libniv", text:"Niveau " + L + " sur 5, " + LIBELLES[L].toLowerCase()})])
+    ]));
+  });
+  var bf = el("button", {cls:"mm-btn mm-second", type:"button", text:tout ? "Évaluation finale →" : "Évaluation finale (à débloquer)", onclick:finale});
+  if (!tout || !CAS_FINAL){ bf.disabled = true; bf.title = "Toutes les compétences doivent atteindre le niveau " + CIBLE + "."; }
+  carte.appendChild(el("div", {cls:"mm-rang"}, [el("button", {cls:"mm-btn", type:"button", text:"Séance du jour →", onclick:function(){ lancer(null); }}), bf]));
+  if (S.final && S.final.ok) carte.appendChild(el("p", {cls:"mm-doux", style:"margin-top:12px", text:"Évaluation finale réussie (" + S.final.score + " sur " + S.final.sur + "). Continuez les séances pour garder vos acquis."}));
+  app.appendChild(carte);
+  if (CARTE) tracerLiens();
+  var leg = el("ul", {cls:"mm-legende"});
+  [["1","au moins une bonne réponse"],["2",CFG.ok2 + " bonnes réponses, dont une sans indice"],["3","réussi lors de deux jours différents, avec au moins " + CFG.ok3 + " bonnes réponses. C'est l'objectif du chapitre (case bordée de noir)"],["4","réussi lors de trois jours différents, avec une question difficile et une révision"],["5","validé à l'oral avec votre enseignant"]].forEach(function(x){ leg.appendChild(el("li", {text:"Niveau " + x[0] + ", " + x[1] + "."})); });
+  app.appendChild(el("section", {cls:"mm-carte"}, [el("h2", {text:"Comment monter de niveau\u00a0?"}), el("p", {cls:"mm-doux", text:"Les niveaux se gagnent en répondant juste plusieurs fois, sur plusieurs jours. Des questions sur les compétences déjà travaillées reviennent sans prévenir. Si vous ne les réussissez plus, le niveau redescend. Votre progression reste sur cet appareil. Pour la reprendre ailleurs, utilisez «\u00a0Transférer ma progression\u00a0» sur l'accueil d'Espace cours."}), leg]));
+  outils();
+}
+
+/* ---------- carte des notions (graphe des prérequis) ---------- */
+var CHOIX = null;
+function graphe(s){
+  var g = el("div", {cls:"mm-graphe", id:"mm-graphe"}), couches = [];
+  COMPETENCES.forEach(function(c){ var p = prof(c.id); (couches[p] = couches[p] || []).push(c); });
+  /* ordre dans chaque rangée selon la position moyenne des prérequis, pour éviter que les liens se croisent */
+  var pos = {};
+  couches.forEach(function(couche, k){
+    if (k > 0) couche.sort(function(a, b){
+      function m(c){ var p = (c.pre || []).filter(function(x){ return pos[x] !== undefined; }); return p.length ? p.reduce(function(s, x){ return s + pos[x]; }, 0) / p.length : 0.5; }
+      return m(a) - m(b);
+    });
+    couche.forEach(function(c, i){ pos[c.id] = (i + 0.5) / couche.length; });
+  });
+  if (!CHOIX || !comp(CHOIX)) CHOIX = s.focus[0] || COMPETENCES[0].id;
+  g.appendChild(document.createElementNS("http://www.w3.org/2000/svg", "svg")).setAttribute("aria-hidden", "true");
+  couches.forEach(function(couche){
+    var r = el("div", {cls:"mm-couche"});
+    couche.forEach(function(c){
+      var e = etatNotion(c.id);
+      r.appendChild(el("button", {cls:"mm-noeud mm-" + e, type:"button", "data-id":c.id, "aria-pressed":String(c.id === CHOIX), "aria-label":c.nom + ", " + LIB_ETAT[e], onclick:function(){ CHOIX = c.id; Array.prototype.forEach.call(document.querySelectorAll(".mm-noeud"), function(x){ x.setAttribute("aria-pressed", String(x.getAttribute("data-id") === c.id)); }); var ancien = document.querySelector(".mm-detail"); if (ancien) ancien.parentNode.replaceChild(detail(c.id), ancien); }}, [c.nom, el("small", {text:(e === "verrou" ? "🔒 " : e === "acquis" ? "✓ " : "") + LIB_ETAT[e]})]));
+    });
+    g.appendChild(r);
+  });
+  var bloc = el("div", {}, [g]);
+  var leg = el("ul", {cls:"mm-etats", "aria-label":"Légende"});
+  ["acquis","encours","dispo","verrou"].forEach(function(e){ leg.appendChild(el("li", {}, [el("span", {cls:"mm-pastille mm-" + e, "aria-hidden":"true"}), LIB_ETAT[e]])); });
+  bloc.appendChild(leg);
+  bloc.appendChild(detail(CHOIX));
+  return bloc;
+}
+function nomsListe(l){ return l.map(function(c){ return c.nom; }).join(", "); }
+function detail(cid){
+  var c = comp(cid), e = etatNotion(cid), d = el("div", {cls:"mm-detail", "aria-live":"polite"});
+  d.appendChild(el("span", {cls:"mm-theme", text:LIB_ETAT[e]}));
+  d.appendChild(el("h3", {style:"margin-top:10px", text:c.nom}));
+  if (c.lecon && c.lecon.objectif) d.appendChild(el("p", {text:"Objectif. " + c.lecon.objectif}));
+  var pre = (c.pre || []).map(comp);
+  if (pre.length) d.appendChild(el("p", {cls:"mm-doux", text:"S'appuie sur " + nomsListe(pre) + "."}));
+  var sui = debloque(cid);
+  if (sui.length) d.appendChild(el("p", {cls:"mm-doux", text:"Ouvre ensuite " + nomsListe(sui) + "."}));
+  if (e === "verrou"){
+    var manque = pre.filter(function(p){ return !base(p.id); });
+    d.appendChild(el("p", {text:"Pour l'ouvrir, atteignez le niveau 2 en " + nomsListe(manque) + "."}));
+  } else {
+    var rang = el("div", {cls:"mm-rang", style:"margin-top:10px"});
+    if (c.lecon) rang.appendChild(el("button", {cls:"mm-petit", type:"button", text:S.lu[cid] !== undefined ? "Revoir la leçon" : "Voir la leçon", onclick:function(){ lecon(cid, true); }}));
+    rang.appendChild(el("button", {cls:"mm-petit", type:"button", text:"S'entraîner sur cette notion", onclick:function(){ lancer(cid); }}));
+    d.appendChild(rang);
+  }
+  return d;
+}
+function tracerLiens(){
+  var g = document.getElementById("mm-graphe"); if (!g) return;
+  var svg = g.querySelector("svg"), b = g.getBoundingClientRect(); svg.innerHTML = "";
+  COMPETENCES.forEach(function(c){
+    var n = g.querySelector('[data-id="' + c.id + '"]'); if (!n) return; var r = n.getBoundingClientRect();
+    (c.pre || []).forEach(function(pid){
+      var m = g.querySelector('[data-id="' + pid + '"]'); if (!m) return; var q = m.getBoundingClientRect();
+      var x1 = q.left + q.width / 2 - b.left, y1 = q.bottom - b.top, x2 = r.left + r.width / 2 - b.left, y2 = r.top - b.top, ym = (y1 + y2) / 2;
+      var path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      path.setAttribute("d", "M" + x1 + " " + y1 + " C" + x1 + " " + ym + " " + x2 + " " + ym + " " + x2 + " " + y2); svg.appendChild(path);
+    });
+  });
+}
+addEventListener("resize", function(){ if (!R) tracerLiens(); });
+function lecon(cid, seule){
+  vider(); var c = comp(cid), L = c.lecon; S.lu[cid] = aujourdhui(); ecrire();
+  var pts = el("ul"); L.points.forEach(function(t){ pts.appendChild(el("li", {text:t})); });
+  var et = el("ol"); L.exemple.etapes.forEach(function(t){ et.appendChild(el("li", {text:t})); });
+  var carte = el("section", {cls:"mm-carte mm-lecon"}, [
+    R && !seule ? el("div", {cls:"mm-avance"}, [el("span", {text:"Nouvelle notion"}), el("span", {text:"Leçon"})]) : null,
+    el("span", {cls:"mm-theme", text:c.nom}),
+    el("h2", {style:"margin-top:12px", text:"Ce que vous allez apprendre"}),
+    el("p", {text:L.objectif}),
+    el("h3", {text:"L'essentiel"}), pts,
+    el("h3", {text:"Exemple commenté"}),
+    el("div", {cls:"mm-exemple"}, [el("p", {style:"font-weight:600", text:L.exemple.situation}), et]),
+    L.guide && !seule ? el("p", {cls:"mm-doux", style:"margin-top:14px", text:"À vous maintenant. La première question est accompagnée d'un indice."}) : null
+  ]);
+  var b = seule ? el("button", {cls:"mm-btn", type:"button", text:"Retour à ma carte →", onclick:function(){ accueil(); }})
+                : el("button", {cls:"mm-btn", type:"button", text:"J'ai compris, à moi →", onclick:function(){ R.i++; var n2 = R.items[R.i]; if (n2 && n2.guidee) R.indice = true; suivante(); }});
+  carte.appendChild(el("div", {cls:"mm-rang"}, [b]));
+  app.appendChild(carte); b.focus();
+}
+
+/* ---------- moteur des questions ---------- */
+var R = null;
+function diagnostic(){
+  var items = COMPETENCES.map(function(c){ return {q:QUESTIONS.filter(function(x){ return x.c === c.id && x.d; })[0], rv:false}; }).filter(function(it){ return it.q; });
+  R = {mode:"diag", items:items, i:0, ok:0, avant:niveaux(), ouv:ouverts(), serie:{}}; suivante();
+}
+function lancer(seule){
+  if (seule && !ouvert(seule)){ accueil("Cette notion est encore verrouillée."); return; }
+  var s = seance(seule);
+  if (!s.items.length){ accueil("Aucune question disponible pour le moment."); return; }
+  if (CARTE){
+    var avec = [], faite = {};
+    s.items.forEach(function(it){
+      var c = comp(it.q.c);
+      if (!it.rv && !faite[c.id] && c.lecon && S.lu[c.id] === undefined && !S.dok[c.id] && niveau(c.id) < 2){
+        faite[c.id] = 1; avec.push({lecon:c.id});
+        if (c.lecon.guide) avec.push({q:Object.assign({c:c.id, k:"b"}, c.lecon.guide), rv:false, guidee:true});
+      }
+      avec.push(it);
+    });
+    s.items = avec;
+  }
+  R = {mode:"seance", items:s.items, i:0, ok:0, avant:niveaux(), ouv:ouverts(), serie:{}, indice:false, pris:{}};
+  s.items.forEach(function(it){ if (it.q) R.pris[it.q.id] = 1; }); suivante();
+}
+function finale(){
+  var items = [];
+  COMPETENCES.forEach(function(c){ var p = reserve(c.id).filter(function(q){ return q.k === "t"; }); var q = melange(p).sort(function(a, b){ return (S.seen[a.id] === aujourdhui() ? 1 : 0) - (S.seen[b.id] === aujourdhui() ? 1 : 0); })[0]; if (q) items.push({q:q, rv:true}); });
+  items = melange(items);
+  CAS_FINAL.questions.forEach(function(q){ items.push({q:q, rv:true, cas:true}); });
+  R = {mode:"finale", items:items, i:0, ok:0, avant:niveaux(), serie:{}}; suivante();
+}
+function nbQuestions(){ return R.items.filter(function(x){ return x.q; }).length; }
+function suivante(){ if (R.i >= R.items.length){ bilan(); return; } var it = R.items[R.i]; if (it.lecon) lecon(it.lecon, false); else if (it.rappel) rappel(it.rappel, it.base); else question(it); }
+function rappel(cid, bas){
+  vider(); var c = comp(cid), ul = el("ul", {cls:"mm-rappel"}); c.rappel.forEach(function(t){ ul.appendChild(el("li", {text:t})); });
+  app.appendChild(el("section", {cls:"mm-carte"}, [
+    el("span", {cls:"mm-theme", text:c.nom}),
+    el("h2", {style:"margin-top:12px", text:"Petit rappel avant de continuer"}),
+    el("p", {cls:"mm-doux", text:"Deux erreurs de suite sur cette compétence. Relisez l'essentiel, puis réessayez."}), ul,
+    bas ? el("p", {text:"Cette notion s'appuie sur «\u00a0" + comp(bas).nom + "\u00a0». La prochaine question vérifie cette base."}) : null,
+    el("div", {cls:"mm-rang"}, [el("button", {cls:"mm-btn", type:"button", text:"J'ai lu, je continue →", onclick:function(){ R.i++; suivante(); }})])
+  ]));
+  app.querySelector(".mm-btn").focus();
+}
+function question(it){
+  vider(); var q = it.q, c = comp(q.c), total = nbQuestions();
+  var n = R.items.slice(0, R.i + 1).filter(function(x){ return x.q; }).length;
+  var titre = R.mode === "diag" ? "Diagnostic" : R.mode === "finale" ? "Évaluation finale" : "Séance";
+  var carte = el("section", {cls:"mm-carte"});
+  carte.appendChild(el("div", {cls:"mm-avance"}, [el("span", {text:titre}), el("span", {text:"Question " + n + " sur " + total})]));
+  carte.appendChild(el("span", {cls:"mm-theme", text:it.cas ? "Cas pratique" : c.nom}));
+  if (it.cas) carte.appendChild(el("div", {cls:"mm-cas", text:CAS_FINAL.texte}));
+  carte.appendChild(el("div", {cls:"mm-q", id:"mm-enonce", text:q.q}));
+  var etat = {sel:null, indice:false, fini:false}, zone, listes = [];
+  if (q.type === "m"){
+    zone = el("div");
+    q.items.forEach(function(item){
+      var s = el("select", {"aria-label":item[0]}); s.appendChild(el("option", {value:"", text:"Choisir…"}));
+      q.opts.forEach(function(o, oi){ s.appendChild(el("option", {value:String(oi), text:o})); });
+      s.addEventListener("change", pret); listes.push(s);
+      zone.appendChild(el("div", {cls:"mm-item"}, [el("span", {text:item[0]}), s]));
+    });
+  } else {
+    zone = el("div", {cls:"mm-choix", role:"radiogroup", "aria-labelledby":"mm-enonce"});
+    melange(q.a.map(function(t, i){ return i; })).forEach(function(i){
+      var b = el("button", {cls:"mm-c", type:"button", role:"radio", "aria-checked":"false", text:q.a[i], onclick:function(){
+        if (etat.fini) return; etat.sel = i;
+        Array.prototype.forEach.call(zone.children, function(x){ x.classList.remove("mm-sel"); x.setAttribute("aria-checked", "false"); });
+        b.classList.add("mm-sel"); b.setAttribute("aria-checked", "true"); pret();
+      }});
+      b.dataset.i = i; zone.appendChild(b);
+    });
+  }
+  carte.appendChild(zone);
+  var boite = el("div"); carte.appendChild(boite);
+  if (q.h && R.mode === "seance"){
+    if (R.indice || niveau(q.c) < 1){ etat.indice = true; boite.appendChild(el("div", {cls:"mm-indice", text:"Indice. " + q.h})); }
+    else boite.appendChild(el("button", {cls:"mm-petit", type:"button", style:"margin-top:12px", text:"Voir un indice", onclick:function(){ etat.indice = true; boite.innerHTML = ""; boite.appendChild(el("div", {cls:"mm-indice", text:"Indice. " + q.h})); }}));
+  }
+  var bSur = el("button", {cls:"mm-btn", type:"button", text:R.mode === "diag" ? "Valider" : "Valider, je suis sûr·e", onclick:function(){ valider(true); }});
+  var bPas = el("button", {cls:"mm-btn mm-second", type:"button", text:"Valider, pas sûr·e", onclick:function(){ valider(false); }});
+  bSur.disabled = true; bPas.disabled = true;
+  var actions = el("div", {cls:"mm-rang"}, [bSur, R.mode === "diag" ? null : bPas]);
+  carte.appendChild(actions);
+  var fb = el("div", {"aria-live":"polite"}); carte.appendChild(fb);
+  app.appendChild(carte);
+  function pret(){ var ok = q.type === "m" ? listes.every(function(s){ return s.value !== ""; }) : etat.sel !== null; bSur.disabled = !ok; bPas.disabled = !ok; }
+  function valider(sur){
+    if (etat.fini) return; etat.fini = true; actions.remove();
+    var ok, pourquoi = null;
+    if (q.type === "m"){
+      ok = true;
+      listes.forEach(function(s, ix){ var bon = Number(s.value) === q.items[ix][1]; s.disabled = true; s.classList.add(bon ? "mm-juste" : "mm-faux"); if (!bon){ ok = false; s.parentNode.appendChild(el("span", {cls:"mm-attendu", text:"Réponse attendue, " + q.opts[q.items[ix][1]]})); } });
+    } else {
+      ok = etat.sel === 0;
+      Array.prototype.forEach.call(zone.children, function(b){ b.disabled = true; var i = Number(b.dataset.i); if (i === 0) b.classList.add("mm-juste"); else if (i === etat.sel) b.classList.add("mm-faux"); });
+      if (!ok && q.w && q.w[etat.sel]) pourquoi = q.w[etat.sel];
+    }
+    noter(q, ok, {h:etat.indice, rv:it.rv});
+    if (R.mode === "diag" && ok){ S.dok[q.c] = 1; ecrire(); }
+    if (ok) R.ok++;
+    var r = el("div", {cls:"mm-retour " + (ok ? "mm-ok" : "mm-ko")}, [el("strong", {text:ok ? "Juste." : "Pas encore."})]);
+    if (pourquoi) r.appendChild(el("p", {text:"Votre réponse. " + pourquoi}));
+    r.appendChild(el("p", {text:q.e}));
+    if (!ok && sur && R.mode !== "diag") r.appendChild(el("p", {text:"Vous étiez sûr·e de vous. Lisez bien l'explication, ce genre d'erreur est souvent celui qu'on retient le mieux ensuite."}));
+    if (ok && !sur) r.appendChild(el("p", {text:"Juste, mais vous n'étiez pas sûr·e. Cette question reviendra pour consolider."}));
+    fb.appendChild(r);
+    R.indice = false;
+    if (R.mode === "seance" && !it.rv && !it.base){
+      R.serie[q.c] = ok ? 0 : (R.serie[q.c] || 0) + 1;
+      if (R.serie[q.c] >= 2){
+        R.serie[q.c] = 0;
+        var g = reserve(q.c).filter(function(x){ return !R.pris[x.id] && x.k === "b"; }), guidee = g.filter(function(x){ return x.h; })[0] || g[0];
+        var bas = null;
+        if (CARTE) (comp(q.c).pre || []).forEach(function(p){ if (niveau(p) < CIBLE && (!bas || niveau(p) < niveau(bas))) bas = p; });
+        var qb = bas ? reserve(bas).filter(function(x){ return !R.pris[x.id] && x.k === "b"; })[0] : null;
+        var ajout = [{rappel:q.c, base:qb ? bas : null}];
+        if (qb){ R.pris[qb.id] = 1; ajout.push({q:qb, rv:false, base:bas}); }
+        if (guidee){ R.pris[guidee.id] = 1; ajout.push({q:guidee, rv:false, guidee:true}); }
+        Array.prototype.splice.apply(R.items, [R.i + 1, 0].concat(ajout));
+      }
+    }
+    var b = el("button", {cls:"mm-btn", type:"button", text:R.i + 1 >= R.items.length ? "Voir le bilan →" : "Continuer →", onclick:function(){ R.i++; var n2 = R.items[R.i]; if (n2 && n2.guidee) R.indice = true; suivante(); }});
+    fb.appendChild(el("div", {cls:"mm-rang"}, [b])); b.focus();
+  }
+}
+function bilan(){
+  vider(); var apres = niveaux(), n = nbQuestions(), carte = el("section", {cls:"mm-carte"});
+  if (R.mode === "finale"){
+    var seuil = Math.ceil(n * 0.75), reussi = R.ok >= seuil;
+    S.final = {ok:reussi || !!(S.final && S.final.ok), score:R.ok, sur:n, d:aujourdhui()}; ecrire();
+    carte.appendChild(el("h2", {text:reussi ? "Chapitre validé" : "Pas encore validé"}));
+    carte.appendChild(el("p", {text:R.ok + " réponses justes sur " + n + ". Il en faut au moins " + seuil + "."}));
+    carte.appendChild(el("p", {text:reussi ? "Vous maîtrisez les compétences du chapitre. Le niveau 5 se valide à l'oral avec votre enseignant." : "Reprenez les séances du jour. L'évaluation finale reste disponible tant que vos compétences sont au niveau " + CIBLE + "."}));
+  } else {
+    if (R.mode === "diag"){ S.diag = true; ecrire(); }
+    carte.appendChild(el("h2", {text:R.mode === "diag" ? "Voici votre point de départ" : "Bilan de la séance"}));
+    carte.appendChild(el("p", {text:R.ok + " réponses justes sur " + n + "."}));
+    var ul = el("ul", {cls:"mm-changes"}), change = false;
+    COMPETENCES.forEach(function(c){ var a = R.avant[c.id], b = apres[c.id]; if (a !== b){ change = true; ul.appendChild(el("li", {text:c.nom + ", niveau " + a + " → " + b + (b > a ? ", en hausse" : ", en baisse")})); } });
+    if (change) carte.appendChild(ul); else if (R.mode !== "diag") carte.appendChild(el("p", {cls:"mm-doux", text:"Pas de changement de niveau cette fois."}));
+    if (CARTE){ var nouv = COMPETENCES.filter(function(c){ return !R.ouv[c.id] && ouvert(c.id); }); if (nouv.length) carte.appendChild(el("p", {style:"font-weight:600", text:(nouv.length > 1 ? "Nouvelles notions ouvertes, " : "Nouvelle notion ouverte, ") + nomsListe(nouv) + "."})); }
+    var attente = COMPETENCES.filter(function(c){ return attendUnJour(c.id); });
+    if (attente.length) carte.appendChild(el("p", {text:"Prêt pour le niveau suivant en " + attente.map(function(c){ return c.nom; }).join(", ") + ". Il faut le confirmer un autre jour. Revenez demain, la mémoire se consolide entre deux séances."}));
+  }
+  carte.appendChild(el("div", {cls:"mm-rang"}, [el("button", {cls:"mm-btn", type:"button", text:"Retour à ma carte →", onclick:function(){ R = null; accueil(); }})]));
+  app.appendChild(carte); carte.querySelector(".mm-btn").focus();
+}
+
+/* ---------- outils de l'enseignant, visibles seulement avec #enseignant à la fin de l'adresse ---------- */
+var confirmer = false;
+function outils(){
+  var f = document.getElementById("mm-ens"); f.innerHTML = "";
+  if (location.hash !== "#enseignant") return;
+  f.appendChild(el("p", {text:"Outils de démonstration. Progression enregistrée seulement dans ce navigateur. Jours simulés, " + (S.off || 0) + "."}));
+  f.appendChild(el("div", {cls:"mm-rang"}, [
+    el("button", {cls:"mm-petit", type:"button", text:"Simuler le jour suivant", onclick:function(){ S.off = (S.off || 0) + 1; ecrire(); accueil("Jour simulé, +" + S.off + "."); }}),
+    el("button", {cls:"mm-petit", type:"button", text:confirmer ? "Confirmer l'effacement" : "Effacer la progression", onclick:function(){ if (!confirmer){ confirmer = true; outils(); return; } S = neuf(); ecrire(); confirmer = false; accueil(); }})
+  ]));
+}
+addEventListener("hashchange", function(){ if (!R) outils(); });
+window.__mm = {etat:function(){ return S; }, niveau:niveau, parId:PARID, ouvert:ouvert, carte:CARTE};
+accueil();
+})();
+</script>
+</body>
+</html>
