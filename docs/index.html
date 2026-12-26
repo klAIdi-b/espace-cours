@@ -16,7 +16,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <script id="ec-appli">
 /* Application installable (09.12.2026) : service worker de /espace-cours/, aucune donnée envoyée */
-window.EC_APPLI = true; window.EC_VERSION = "v-9c02a2244ca3";
+window.EC_APPLI = true; window.EC_VERSION = "v-f6b3b6f4c164";
 addEventListener("beforeinstallprompt", function(e){ e.preventDefault(); window.EC_INSTALL = e; try { document.dispatchEvent(new Event("ec-install")); } catch(x){} });
 if ("serviceWorker" in navigator) addEventListener("load", function(){ navigator.serviceWorker.register("sw.js", {scope:"./", updateViaCache:"none"}).catch(function(){}); });
 </script>
