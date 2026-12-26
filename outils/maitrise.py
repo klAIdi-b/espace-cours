@@ -28,6 +28,17 @@ def textes_eleve(d):
     for c in d.get("competences", []):
         yield f"compétence {c.get('id')}, nom", c.get("nom", "")
         for i, t in enumerate(c.get("rappel", [])): yield f"compétence {c.get('id')}, rappel {i + 1}", t
+        le = c.get("lecon") or {}
+        o = f"compétence {c.get('id')}, leçon"
+        if le.get("objectif"): yield f"{o}, objectif", le["objectif"]
+        for i, t in enumerate(le.get("points", [])): yield f"{o}, point {i + 1}", t
+        ex = le.get("exemple") or {}
+        if ex.get("situation"): yield f"{o}, exemple", ex["situation"]
+        for i, t in enumerate(ex.get("etapes", [])): yield f"{o}, étape {i + 1}", t
+        g = le.get("guide") or {}
+        for cle in ("q", "e", "h"):
+            if g.get(cle): yield f"{o}, question guidée {cle}", g[cle]
+        for i, t in enumerate(g.get("a", [])): yield f"{o}, question guidée réponse {i + 1}", t
     for q in d.get("questions", []) + cas.get("questions", []):
         o = f"question {q.get('id')}"
         for cle in ("q", "e", "h"):
@@ -63,8 +74,32 @@ def verifier_chapitre(chemin):
         comps[cid] = c
         if not c.get("nom"): err.append(f"compétence « {cid} » sans « nom »")
         if not c.get("rappel"): err.append(f"compétence « {cid} » sans « rappel » (affiché après deux erreurs de suite)")
+    # Carte des notions (26.12.2026) : prérequis et leçons, facultatifs
+    for cid, c in comps.items():
+        for p in c.get("pre", []):
+            if p not in comps: err.append(f"compétence « {cid} » : prérequis « {p} » inconnu")
+            if p == cid: err.append(f"compétence « {cid} » : elle ne peut pas être son propre prérequis")
+        le = c.get("lecon")
+        if le is not None:
+            if not le.get("objectif"): err.append(f"compétence « {cid} », leçon sans « objectif »")
+            if not 2 <= len(le.get("points", [])) <= 4: err.append(f"compétence « {cid} », leçon : de 2 à 4 « points »")
+            ex = le.get("exemple") or {}
+            if not ex.get("situation") or not ex.get("etapes"): err.append(f"compétence « {cid} », leçon : « exemple » avec « situation » et « etapes »")
+            g = le.get("guide") or {}
+            if not (g.get("id") and g.get("q") and len(g.get("a", [])) >= 2 and g.get("e") and g.get("h")):
+                err.append(f"compétence « {cid} », leçon : « guide » avec id, q, a (la première est la bonne), e et h")
+    if any(c.get("pre") for c in comps.values()):
+        etat = {}
+        def cycle(x):
+            if etat.get(x) == 1: return True
+            if etat.get(x) == 2: return False
+            etat[x] = 1
+            r = any(cycle(p) for p in comps[x].get("pre", []) if p in comps)
+            etat[x] = 2; return r
+        if any(cycle(x) for x in comps): err.append("prérequis en boucle, une notion finit par dépendre d'elle-même")
+        if not any(not c.get("pre") for c in comps.values()): err.append("au moins une compétence doit être sans prérequis")
     cas = d.get("cas_final") or {}
-    ids = set()
+    ids = set((c.get("lecon") or {}).get("guide", {}).get("id") for c in comps.values()) - {None}
     for q in d["questions"] + cas.get("questions", []):
         qid = q.get("id") or "?"
         o = f"question « {qid} »"
@@ -101,7 +136,8 @@ def verifier_chapitre(chemin):
     if not cas: av.append("pas de cas_final : l'évaluation finale restera indisponible")
     # Qualité des questions à choix (14.12.2026), mêmes règles que outils/qualite_questions.py
     import qualite_questions as qq
-    for q in d["questions"] + cas.get("questions", []):
+    guides = [dict((c.get("lecon") or {}).get("guide"), c=c["id"]) for c in d["competences"] if (c.get("lecon") or {}).get("guide")]
+    for q in d["questions"] + cas.get("questions", []) + guides:
         if q.get("type") != "m" and q.get("a"):
             for defaut in qq.defauts(q.get("q", ""), q["a"], 0):
                 av.append(f"question « {q.get('id')} » : {defaut}")
