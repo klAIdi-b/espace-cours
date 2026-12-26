@@ -15,65 +15,274 @@
   {
    "id": "eco",
    "nom": "Économie politique, micro et macro",
+   "pre": [],
    "rappel": [
     "L'économie politique est la science sociale qui étudie comment les êtres humains utilisent des ressources rares pour satisfaire des besoins multiples.",
     "La rareté oblige à choisir. Choisir une chose, c'est renoncer à une autre.",
     "La microéconomie étudie les choix d'un agent pris isolément (un ménage, une entreprise). La macroéconomie étudie l'économie d'un pays dans son ensemble (chômage, inflation, croissance)."
-   ]
+   ],
+   "lecon": {
+    "objectif": "Définir l'économie politique et distinguer la microéconomie de la macroéconomie.",
+    "points": [
+     "L'économie politique est la science sociale qui étudie comment les êtres humains utilisent des ressources rares pour satisfaire des besoins multiples.",
+     "Le temps, l'argent, les matières premières et le travail ne suffisent pas pour tout. Il faut choisir, et choisir une chose, c'est renoncer à une autre.",
+     "La microéconomie étudie les choix d'un agent pris isolément, un ménage ou une entreprise. La macroéconomie étudie l'économie d'un pays dans son ensemble."
+    ],
+    "exemple": {
+     "situation": "Inès dispose de 150 francs pour le mois. Elle hésite entre des baskets à 120 francs et un concert avec ses amis.",
+     "etapes": [
+      "Ses ressources sont limitées, 150 francs ne suffisent pas pour les deux. La rareté l'oblige à choisir.",
+      "Si elle prend les baskets, elle renonce au concert. Tout choix a un prix, ce à quoi on renonce.",
+      "La question porte sur un seul agent, Inès. C'est de la microéconomie. Le chômage en Suisse, lui, relèverait de la macroéconomie."
+     ]
+    },
+    "guide": {
+     "q": "« Pourquoi les prix augmentent-ils en Suisse ? » À quelle branche de l'économie politique cette question appartient-elle ?",
+     "a": [
+      "La macroéconomie",
+      "La microéconomie",
+      "La gestion d'entreprise"
+     ],
+     "h": "Demandez-vous si la question porte sur un seul agent ou sur tout le pays.",
+     "e": "La hausse des prix concerne l'économie du pays entier. C'est une question de macroéconomie.",
+     "id": "g-eco"
+    }
+   }
   },
   {
    "id": "bes",
    "nom": "Les besoins",
+   "pre": [
+    "eco"
+   ],
    "rappel": [
     "Un besoin est un sentiment de manque que l'on cherche à faire disparaître en consommant un bien ou un service.",
     "Par priorité, besoins vitaux (se nourrir, se loger, se soigner), sociaux ou culturels (se déplacer, aller à l'école), de luxe (résidence secondaire).",
     "Un besoin individuel est satisfait pour une personne, un besoin collectif pour tous en même temps (éclairage public, sécurité). Les besoins évoluent avec le temps et le lieu."
-   ]
+   ],
+   "lecon": {
+    "objectif": "Classer un besoin selon sa priorité et dire s'il est individuel ou collectif.",
+    "points": [
+     "Un besoin est un sentiment de manque que l'on cherche à faire disparaître en consommant un bien ou un service.",
+     "Par priorité, on distingue les besoins vitaux (se nourrir, se loger, se soigner), sociaux ou culturels (se déplacer, aller à l'école) et de luxe (une résidence secondaire).",
+     "Un besoin individuel est satisfait pour une personne. Un besoin collectif est satisfait pour tous en même temps, comme l'éclairage public. Les besoins évoluent avec le temps et le lieu."
+    ],
+    "exemple": {
+     "situation": "Inès achète un abonnement mensuel des TPG pour aller au travail.",
+     "etapes": [
+      "Se déplacer est nécessaire pour travailler à Genève, mais sa survie n'en dépend pas. C'est un besoin social ou culturel.",
+      "L'abonnement sert à Inès seule. Le besoin est individuel.",
+      "Le réseau de tram, lui, sert à tous les habitants en même temps. Il répond à un besoin collectif."
+     ]
+    },
+    "guide": {
+     "q": "« Profiter de la patinoire publique en plein air de sa commune. » Comment classer ce besoin ?",
+     "a": [
+      "Social ou culturel, et collectif",
+      "Vital, et individuel",
+      "De luxe, et individuel"
+     ],
+     "h": "Se demander d'abord si la survie en dépend, puis à combien de personnes la patinoire sert.",
+     "e": "C'est un loisir, donc un besoin social ou culturel. La patinoire sert à tous les habitants, le besoin est collectif.",
+     "id": "g-bes"
+    }
+   }
   },
   {
    "id": "bien",
    "nom": "Classer les biens",
+   "pre": [
+    "bes"
+   ],
    "rappel": [
     "Libre (gratuit, illimité, comme l'air) ou économique (utile, rare, coûteux à produire).",
     "Matériel (un objet) ou service (immatériel).",
     "De consommation (satisfait directement un besoin, immédiat ou durable) ou de production (sert à produire d'autres biens). C'est l'usage qui décide."
-   ]
+   ],
+   "lecon": {
+    "objectif": "Classer un bien selon trois critères, en tenant compte de son usage.",
+    "points": [
+     "Un bien est libre (gratuit et illimité, comme l'air) ou économique (utile, rare et coûteux à produire).",
+     "Un bien est matériel (un objet) ou immatériel (un service).",
+     "Un bien de consommation satisfait directement un besoin, un bien de production sert à produire d'autres biens. C'est l'usage qui décide. Un ordinateur sert à jouer chez un élève, à tenir des comptabilités dans une fiduciaire."
+    ],
+    "exemple": {
+     "situation": "Une famille achète un paquet de café en grains à la boutique de la Torréfaction.",
+     "etapes": [
+      "Le café est produit, vendu et disponible en quantité limitée. C'est un bien économique.",
+      "On peut le toucher. C'est un bien matériel.",
+      "La famille le boit et il disparaît. C'est un bien de consommation immédiate."
+     ]
+    },
+    "guide": {
+     "q": "Comment classer le site de vente en ligne de la Torréfaction ?",
+     "a": [
+      "Économique, immatériel, de production",
+      "Libre, immatériel, de consommation",
+      "Économique, matériel, de consommation"
+     ],
+     "h": "A-t-il coûté quelque chose à créer ? Peut-on le toucher ? Sert-il à la famille ou à l'entreprise pour vendre ?",
+     "e": "Le site a coûté à créer (économique), on ne le touche pas (immatériel) et il sert à vendre le café (production).",
+     "id": "g-bien"
+    }
+   }
   },
   {
    "id": "fact",
    "nom": "Facteurs de production",
+   "pre": [
+    "bes"
+   ],
    "rappel": [
     "Le sol (terre, matières premières, énergie, emplacement) est rémunéré par le loyer ou la rente.",
     "Le travail est rémunéré par le salaire.",
     "Le capital (technique, immatériel, financier) est rémunéré par les intérêts pour le prêteur et le bénéfice pour le propriétaire. Toute économie doit décider que produire, comment produire et pour qui produire."
-   ]
+   ],
+   "lecon": {
+    "objectif": "Associer chaque facteur de production à sa rémunération.",
+    "points": [
+     "Pour produire, une entreprise utilise trois facteurs de production, le sol, le travail et le capital.",
+     "Le sol (terre, matières premières, énergie, emplacement) est rémunéré par le loyer ou la rente. Le travail est rémunéré par le salaire.",
+     "Le capital peut être technique (machines), immatériel (marque, brevet) ou financier. Il rapporte des intérêts au prêteur et un bénéfice au propriétaire."
+    ],
+    "exemple": {
+     "situation": "La Torréfaction du Léman torréfie du café vert dans un local à Carouge, avec douze collaborateurs et une machine achetée à crédit.",
+     "etapes": [
+      "Le local et le café vert relèvent du sol. Le propriétaire du local touche un loyer.",
+      "Les torréfacteurs, la vendeuse et Inès apportent leur travail. Ils touchent un salaire.",
+      "La machine est du capital technique. La banque qui l'a financée touche des intérêts, les propriétaires de l'entreprise espèrent un bénéfice."
+     ]
+    },
+    "guide": {
+     "q": "La Torréfaction verse chaque mois une somme à la banque qui a financé sa machine. De quelle rémunération s'agit-il ?",
+     "a": [
+      "Des intérêts, qui rémunèrent le capital prêté",
+      "Un loyer, qui rémunère le sol",
+      "Un salaire, qui rémunère le travail"
+     ],
+     "h": "La banque a prêté de l'argent. Quel facteur de production apporte-t-elle ?",
+     "e": "La banque apporte du capital financier. Elle est rémunérée par des intérêts.",
+     "id": "g-fact"
+    }
+   }
   },
   {
    "id": "agent",
    "nom": "Les agents économiques",
+   "pre": [
+    "bien",
+    "fact"
+   ],
    "rappel": [
     "Ménages, ils fournissent leur travail, consomment, épargnent et paient des impôts.",
     "Entreprises, elles produisent, emploient et investissent. Banques, elles collectent l'épargne et accordent des crédits.",
     "État (Confédération, cantons, communes), il prélève impôts et cotisations, fournit des services collectifs et redistribue. Reste du monde, il achète nos exportations et nous vend nos importations."
-   ]
+   ],
+   "lecon": {
+    "objectif": "Identifier les cinq agents économiques et leurs fonctions.",
+    "points": [
+     "Les ménages fournissent leur travail, consomment, épargnent et paient des impôts. Les entreprises produisent, emploient et investissent.",
+     "Les banques collectent l'épargne et accordent des crédits.",
+     "L'État (Confédération, cantons, communes) prélève impôts et cotisations, fournit des services collectifs et redistribue. Le reste du monde achète nos exportations et nous vend nos importations."
+    ],
+    "exemple": {
+     "situation": "Autour de la Torréfaction du Léman, plusieurs acteurs interviennent.",
+     "etapes": [
+      "Inès et sa famille forment un ménage. Elle apporte son travail et consomme.",
+      "La Torréfaction est une entreprise. La banque qui finance sa machine est une banque.",
+      "La commune de Carouge et le Canton sont l'État. Les producteurs de café du Brésil appartiennent au reste du monde."
+     ]
+    },
+    "guide": {
+     "q": "Quel agent économique est la caisse de pension où Inès cotise pour sa retraite ?",
+     "a": [
+      "Une banque",
+      "L'État",
+      "Une entreprise"
+     ],
+     "h": "Cet agent collecte l'épargne. Relisez la fonction des banques.",
+     "e": "Les banques, les assurances et les caisses de pension forment ensemble l'agent « banques ». Elles collectent l'épargne.",
+     "id": "g-agent"
+    }
+   }
   },
   {
    "id": "flux",
    "nom": "Flux et circuit économique",
+   "pre": [
+    "agent"
+   ],
    "rappel": [
     "Un flux réel est un échange de biens, de services ou de travail.",
     "Un flux monétaire est un paiement, le plus souvent la contrepartie d'un flux réel, en sens inverse. S'il résulte d'une épargne ou d'un crédit, on parle de flux financier.",
     "Le circuit économique élargi relie les cinq agents. Le PIB est la valeur de tout ce qui est produit dans une économie pendant une période donnée."
-   ]
+   ],
+   "lecon": {
+    "objectif": "Distinguer flux réels et flux monétaires et les placer dans le circuit économique.",
+    "points": [
+     "Un flux réel est un échange de biens, de services ou de travail.",
+     "Un flux monétaire est un paiement. Il est le plus souvent la contrepartie d'un flux réel, en sens inverse. S'il résulte d'une épargne ou d'un crédit, on parle de flux financier.",
+     "Le circuit économique élargi relie les cinq agents par ces flux. La valeur de tout ce qui est produit dans le pays pendant une période forme le PIB."
+    ],
+    "exemple": {
+     "situation": "Inès travaille à la Torréfaction et reçoit un salaire à la fin du mois.",
+     "etapes": [
+      "Inès fournit son travail à l'entreprise. C'est un flux réel, du ménage vers l'entreprise.",
+      "L'entreprise lui verse un salaire. C'est un flux monétaire, en sens inverse.",
+      "Les deux flux sont réciproques. L'un est la contrepartie de l'autre."
+     ]
+    },
+    "guide": {
+     "q": "Inès paie son loyer à sa régie. Quel est le flux réel dans cet échange ?",
+     "a": [
+      "La mise à disposition du logement, de la régie vers Inès",
+      "Le paiement du loyer, d'Inès vers la régie",
+      "Le salaire versé à Inès par la Torréfaction"
+     ],
+     "h": "Le flux réel est ce qui n'est pas de l'argent. Que reçoit Inès en échange de son loyer ?",
+     "e": "Le logement mis à disposition est le flux réel. Le loyer payé est le flux monétaire, en sens inverse.",
+     "id": "g-flux"
+    }
+   }
   },
   {
    "id": "polec",
    "nom": "Politique économique et leviers",
+   "pre": [
+    "flux"
+   ],
    "rappel": [
     "L'économie politique est une science qui décrit et explique. La politique économique est un ensemble d'actions de l'État et de la banque centrale pour agir sur l'économie.",
     "Objectifs, croissance, plein-emploi, stabilité des prix, équilibre des échanges avec l'étranger, auxquels s'ajoutent la justice sociale et la protection de l'environnement.",
     "Leviers. Politique budgétaire (dépenses publiques et impôts, Confédération, cantons, communes). Politique monétaire (taux directeur, BNS). Politique sociale (redistribution, assurances sociales)."
-   ]
+   ],
+   "lecon": {
+    "objectif": "Distinguer l'économie politique de la politique économique et décrire les trois leviers de l'État.",
+    "points": [
+     "L'économie politique est une science qui décrit et explique. La politique économique est un ensemble d'actions de l'État et de la banque centrale pour agir sur l'économie.",
+     "Ses objectifs sont la croissance, le plein-emploi, la stabilité des prix et l'équilibre des échanges avec l'étranger, auxquels s'ajoutent la justice sociale et la protection de l'environnement.",
+     "Trois leviers. La politique budgétaire (dépenses publiques et impôts) est décidée par la Confédération, les cantons et les communes. La politique monétaire (taux directeur) est menée par la BNS. La politique sociale redistribue les revenus et protège contre les risques."
+    ],
+    "exemple": {
+     "situation": "Le Canton de Genève décide de rénover plusieurs écoles et augmente ses dépenses.",
+     "etapes": [
+      "C'est une action de l'État, pas une explication. On est dans la politique économique.",
+      "Le Canton agit sur ses dépenses publiques. C'est la politique budgétaire.",
+      "Une entreprise de construction genevoise reçoit plus de commandes. Son chiffre d'affaires augmente, elle engagera peut-être."
+     ]
+    },
+    "guide": {
+     "q": "« La BNS baisse son taux directeur. » Quel levier de politique économique est utilisé ?",
+     "a": [
+      "La politique monétaire",
+      "La politique budgétaire",
+      "La politique sociale"
+     ],
+     "h": "Qui décide ici, l'État ou la banque centrale ?",
+     "e": "La BNS agit sur le taux directeur, donc sur le prix du crédit. C'est la politique monétaire.",
+     "id": "g-polec"
+    }
+   }
   }
  ],
  "questions": [

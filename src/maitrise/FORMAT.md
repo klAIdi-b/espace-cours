@@ -64,6 +64,25 @@ Le niveau 3 exige toujours d'avoir réussi lors de deux jours différents. Le ni
 
 Entre 4 et 10 compétences par chapitre.
 
+### Carte des notions (facultatif, depuis le 26.12.2026)
+
+Deux champs de plus dans une compétence transforment la liste en carte des notions. Sans eux, le chapitre fonctionne comme avant.
+
+```json
+{ "id": "bien", "nom": "Classer les biens", "pre": ["bes"],
+  "rappel": ["…"],
+  "lecon": {
+    "objectif": "Classer un bien selon trois critères, en tenant compte de son usage.",
+    "points": ["Point essentiel 1.", "Point essentiel 2.", "Point essentiel 3."],
+    "exemple": { "situation": "Une situation concrète tirée du dossier.",
+                 "etapes": ["Raisonnement, étape 1.", "Étape 2.", "Étape 3."] },
+    "guide": { "id": "g-bien", "q": "…", "a": ["Bonne réponse", "…", "…"], "h": "Indice affiché d'office.", "e": "Explication." } } }
+```
+
+- `pre` les compétences à connaître avant celle-ci. Une notion s'ouvre quand chacun de ses prérequis atteint le niveau 2, ou a été réussi au diagnostic. Au moins une compétence est sans prérequis, et aucune boucle n'est permise. Éviter les liens qui sautent une rangée, la carte reste plus lisible.
+- `lecon` affichée avant la première question d'une notion nouvelle, selon l'enseignement explicite. L'objectif et l'essentiel, puis un exemple commenté (je fais), puis la question guidée `guide` avec son indice (nous faisons), puis les questions de la séance (vous faites). La leçon n'apparaît pas si la notion a été réussie au diagnostic, mais reste consultable depuis la carte.
+- Après deux erreurs de suite, le rappel renvoie aussi vers le prérequis le plus fragile, avec une question de base sur celui-ci.
+
 ### Une question à choix
 
 ```json
