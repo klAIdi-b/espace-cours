@@ -11,6 +11,7 @@
   "entrainement-besoins-et-entreprise",
   "entrainement-charges-et-produits",
   "entrainement-comptes-debit-credit",
+  "entrainement-contrats",
   "entrainement-environnement-proche",
   "entrainement-journal-et-cloture",
   "entrainement-salaire-budget-endettement",
@@ -25,6 +26,7 @@
   "flashcards-cfc-b4",
   "flashcards-cfc-c6",
   "flashcards-cfc-comptabilite",
+  "flashcards-cfc-contrats",
   "flashcards-cfc-dco-e12",
   "flashcards-cfc-dco-e3",
   "flashcards-cfc-finances",
@@ -44,6 +46,7 @@
   "maitrise-comptes-debit-credit",
   "maitrise-conjoncture",
   "maitrise-contexte-economique",
+  "maitrise-contrats",
   "maitrise-croissance-economique",
   "maitrise-democratie-et-medias",
   "maitrise-gerer-les-changements",
@@ -109,6 +112,7 @@
   "cfc-b4",
   "cfc-c6",
   "cfc-comptabilite",
+  "cfc-contrats",
   "cfc-dco-e12",
   "cfc-dco-e3",
   "cfc-finances-personnelles",
@@ -143,6 +147,7 @@
    "e3-ch12-v1",
    "entrainement-charges-et-produits:v1",
    "entrainement-comptes-debit-credit:v1",
+   "entrainement-contrats:v1",
    "entrainement-journal-et-cloture:v1",
    "entrainement-salaire-budget-endettement:v1",
    "espace-cours-avant-import-v1",
@@ -166,6 +171,7 @@
    "flashcards-cfc-b4:v1",
    "flashcards-cfc-c6:v1",
    "flashcards-cfc-comptabilite:v1",
+   "flashcards-cfc-contrats:v1",
    "flashcards-cfc-dco-e12:v1",
    "flashcards-cfc-dco-e3:v1",
    "flashcards-cfc-finances:v1",
@@ -788,6 +794,25 @@
    "espace-cours-theme-v1",
    "espace-cours-travail-v1",
    "maitrise-salaire-budget-endettement:v1"
+  ],
+  "ressources/entrainement-contrats.html": [
+   "entrainement-contrats:v1",
+   "espace-cours-serie-v1",
+   "espace-cours-theme-v1",
+   "espace-cours-travail-v1"
+  ],
+  "ressources/flashcards-cfc-contrats.html": [
+   "espace-cours-rdj-v1",
+   "espace-cours-serie-v1",
+   "espace-cours-theme-v1",
+   "espace-cours-travail-v1",
+   "flashcards-cfc-contrats:v1"
+  ],
+  "ressources/maitrise-contrats.html": [
+   "espace-cours-serie-v1",
+   "espace-cours-theme-v1",
+   "espace-cours-travail-v1",
+   "maitrise-contrats:v1"
   ]
  },
  "cles_enseignant": [

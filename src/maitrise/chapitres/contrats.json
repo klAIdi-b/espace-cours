@@ -1,0 +1,1275 @@
+{
+ "titre": "Les contrats",
+ "classe": "1re CFC",
+ "cours": "cfc-contrats",
+ "chapitre": "c1",
+ "config": {
+  "cible": 3,
+  "focus": 2,
+  "parFocus": 4,
+  "revisions": 2,
+  "ok2": 3,
+  "ok3": 4
+ },
+ "competences": [
+  {
+   "id": "fo",
+   "nom": "Former un contrat",
+   "pre": [],
+   "rappel": [
+    "Un contrat est conclu quand les parties sont d'accord sur les points essentiels.",
+    "La forme est libre, sauf si la loi exige l'écrit.",
+    "Avant 18 ans, il faut en principe l'accord du représentant légal."
+   ],
+   "lecon": {
+    "objectif": "Dire si un contrat est conclu et valable.",
+    "points": [
+     "Un contrat naît de l'accord des parties. Cet accord peut être écrit, oral, ou résulter d'un comportement (CO art. 1).",
+     "La forme est libre en général (CO art. 11). La loi exige l'écrit pour certains contrats, par exemple le contrat d'apprentissage.",
+     "Un contrat dont l'objet est impossible ou illicite est nul (CO art. 20). Une personne mineure s'engage en principe avec l'accord de son représentant légal. Elle dispose toutefois elle-même de son argent de poche et de son propre salaire."
+    ],
+    "exemple": {
+     "situation": "Au téléphone, Rita vend son vélo à Paul pour 200.00. Ils fixent l'heure de la remise.",
+     "etapes": [
+      "Ils sont d'accord sur l'objet et sur le prix.",
+      "La loi n'exige pas l'écrit pour vendre un vélo.",
+      "Le contrat est conclu, même sans signature."
+     ]
+    },
+    "guide": {
+     "id": "g-fo",
+     "q": "Un employeur et une candidate se mettent d'accord sur le poste et le salaire. Rien n'est encore signé. Le contrat de travail est-il conclu ?",
+     "a": [
+      "Oui, l'accord oral suffit",
+      "Non, il faut un écrit",
+      "Non, il faut un témoin"
+     ],
+     "h": "La forme du contrat individuel de travail est libre.",
+     "e": "Le contrat de travail peut être oral (CO art. 320). L'écrit sert surtout de preuve."
+    }
+   }
+  },
+  {
+   "id": "ap",
+   "nom": "Le contrat d'apprentissage",
+   "pre": [
+    "fo"
+   ],
+   "rappel": [
+    "Il n'est valable que par écrit.",
+    "Le temps d'essai dure de un à trois mois, trois mois si le contrat n'en dit rien.",
+    "Jusqu'à 20 ans, au moins cinq semaines de vacances par année."
+   ],
+   "lecon": {
+    "objectif": "Connaître les éléments du contrat d'apprentissage et les obligations de chacun.",
+    "points": [
+     "L'employeur s'engage à former. La personne en formation s'engage à travailler pour apprendre le métier (CO art. 344). Si elle est mineure, son représentant légal signe aussi.",
+     "Le contrat règle la formation et sa durée, le salaire, le temps d'essai, l'horaire et les vacances (CO art. 344a).",
+     "L'employeur laisse le temps nécessaire pour l'école et les cours interentreprises, sans réduire le salaire. À la fin, il remet un certificat d'apprentissage."
+    ],
+    "exemple": {
+     "situation": "Le contrat de Mélia, 16 ans, ne dit rien sur le temps d'essai. Elle a commencé il y a dix semaines et doute de son choix.",
+     "etapes": [
+      "Sans indication, le temps d'essai est de trois mois.",
+      "Dix semaines, c'est moins de trois mois. Elle est encore en temps d'essai.",
+      "Elle peut résilier avec un délai de congé de sept jours."
+     ]
+    },
+    "guide": {
+     "id": "g-ap",
+     "q": "Un employeur déduit du salaire les heures passées à l'école professionnelle. En a-t-il le droit ?",
+     "a": [
+      "Non",
+      "Oui, toujours",
+      "Oui, pendant le temps d'essai"
+     ],
+     "h": "L'école fait partie de la formation.",
+     "e": "L'employeur laisse ce temps sans réduction de salaire (CO art. 345a)."
+    }
+   }
+  },
+  {
+   "id": "tr",
+   "nom": "Droits et obligations au travail",
+   "pre": [
+    "fo"
+   ],
+   "rappel": [
+    "Le travailleur exécute son travail avec soin et garde les secrets d'affaires.",
+    "L'employeur paie le salaire, protège la personnalité et accorde les vacances.",
+    "Une heure supplémentaire se compense par un congé ou se paie avec 25 % de plus, sauf autre accord écrit."
+   ],
+   "lecon": {
+    "objectif": "Appliquer les règles sur les heures supplémentaires, les vacances et la maladie.",
+    "points": [
+     "Le travailleur travaille personnellement, avec soin, et reste loyal. L'employeur paie le salaire, fournit le matériel et protège la santé et la personnalité.",
+     "Les heures supplémentaires nécessaires sont dues si on peut raisonnablement les demander. Elles se compensent par un congé de même durée, si le travailleur est d'accord, ou se paient avec un quart de plus (CO art. 321c).",
+     "Chacun a droit à quatre semaines de vacances au moins, cinq jusqu'à 20 ans. En cas de maladie, le salaire est versé pendant un temps limité, qui augmente avec les années de service."
+    ],
+    "exemple": {
+     "situation": "Hugo a fait 4 heures supplémentaires. Son salaire horaire est de 28.00. Rien n'est prévu par écrit.",
+     "etapes": [
+      "Heure majorée, 28.00 × 1,25 = 35.00.",
+      "Pour 4 heures, 35.00 × 4 = 140.00.",
+      "Il peut aussi accepter 4 heures de congé."
+     ]
+    },
+    "guide": {
+     "id": "g-tr",
+     "q": "Une heure normale est payée 24.00. Combien vaut une heure supplémentaire payée, sans autre accord écrit ?",
+     "a": [
+      "30.00",
+      "24.00",
+      "26.50"
+     ],
+     "h": "Ajoutez un quart du salaire horaire.",
+     "e": "24.00 × 1,25 = 30.00."
+    }
+   }
+  },
+  {
+   "id": "re",
+   "nom": "Mettre fin au contrat de travail",
+   "pre": [
+    "tr"
+   ],
+   "rappel": [
+    "Pendant le temps d'essai, le délai de congé est de sept jours.",
+    "Ensuite, un mois la 1re année, deux mois de la 2e à la 9e, trois mois dès la 10e, pour la fin d'un mois.",
+    "C'est la réception du congé qui compte, pas la date d'envoi."
+   ],
+   "lecon": {
+    "objectif": "Trouver la date de fin d'un contrat et reconnaître un congé nul ou abusif.",
+    "points": [
+     "Un contrat de durée déterminée prend fin à la date prévue, sans congé. Un contrat de durée indéterminée se résilie, par l'un ou par l'autre.",
+     "Le délai commence après le mois où le congé est reçu et se termine à la fin d'un mois. Un contrat ou une convention collective peut prévoir un autre délai.",
+     "Un licenciement donné pendant une période de protection, par exemple une grossesse, est nul. Un licenciement donné pour un motif injuste est abusif. Il reste valable, mais peut donner droit à une indemnité."
+    ],
+    "exemple": {
+     "situation": "Nadia est dans sa 4e année de service. Son congé est reçu le 9 mars.",
+     "etapes": [
+      "4e année, le délai est de deux mois.",
+      "Mars se termine, puis on compte avril et mai.",
+      "Le contrat prend fin le 31 mai."
+     ]
+    },
+    "guide": {
+     "id": "g-re",
+     "q": "Un employé est dans sa 1re année, après le temps d'essai. Sa démission est reçue le 14 octobre. Quand part-il ?",
+     "a": [
+      "Le 30 novembre",
+      "Le 14 novembre",
+      "Le 31 octobre"
+     ],
+     "h": "Un mois complet, pour la fin d'un mois.",
+     "e": "Octobre se termine, puis le délai d'un mois court en novembre."
+    }
+   }
+  },
+  {
+   "id": "ve",
+   "nom": "Acheter et louer",
+   "pre": [
+    "fo"
+   ],
+   "rappel": [
+    "Vente, une chose contre un prix. Location, l'usage d'une chose contre un loyer.",
+    "Pour un achat neuf, la garantie dure en principe deux ans.",
+    "Pour un logement, le congé se donne par écrit, au moins trois mois à l'avance."
+   ],
+   "lecon": {
+    "objectif": "Connaître les droits de l'acheteur et du locataire.",
+    "points": [
+     "Le vendeur livre la chose et transfère la propriété. L'acheteur paie le prix, vérifie la chose et signale vite un défaut (CO art. 184 et 201).",
+     "En Suisse, la loi ne donne pas de droit général de rendre un achat fait en magasin ou en ligne. Un droit de 14 jours existe pour le démarchage à domicile ou par téléphone, au-dessus de 100 francs.",
+     "Le bailleur cède l'usage d'un logement contre un loyer (CO art. 253). Il ne peut pas demander plus de trois mois de loyer en garantie. Le locataire signale les défauts et peut demander une réparation."
+    ],
+    "exemple": {
+     "situation": "Un casque neuf tombe en panne après huit mois. Le contrat ne dit rien sur la garantie.",
+     "etapes": [
+      "La garantie légale dure en principe deux ans.",
+      "Huit mois, c'est moins de deux ans.",
+      "L'acheteur signale tout de suite le défaut au vendeur."
+     ]
+    },
+    "guide": {
+     "id": "g-ve",
+     "q": "Un pull acheté en ligne ne plaît plus. Le vendeur n'annonce aucun droit de retour. La loi suisse oblige-t-elle à le reprendre ?",
+     "a": [
+      "Non",
+      "Oui, pendant 14 jours",
+      "Oui, pendant 30 jours"
+     ],
+     "h": "Le démarchage par téléphone suit une autre règle.",
+     "e": "Il n'existe pas de droit général de retour en ligne. On lit donc les conditions avant de payer."
+    }
+   }
+  },
+  {
+   "id": "au",
+   "nom": "Les autres contrats courants",
+   "pre": [
+    "ve"
+   ],
+   "rappel": [
+    "Mandat, on rend un service avec soin. Contrat d'entreprise, on doit un résultat.",
+    "Prêt, on rend la chose ou la même somme. Leasing, on paie pour utiliser.",
+    "Société simple, plusieurs personnes unissent leurs efforts pour un but commun."
+   ],
+   "lecon": {
+    "objectif": "Reconnaître le contrat qui correspond à une situation.",
+    "points": [
+     "Le mandataire rend un service avec soin, sans promettre un résultat, par exemple un avocat ou un médecin (CO art. 394). L'entrepreneur livre un ouvrage terminé, par exemple une peinture ou un meuble sur mesure (CO art. 363).",
+     "Le prêt à usage est gratuit, et l'on rend le même objet. Le prêt de consommation porte sur de l'argent ou des choses remplaçables, et l'on rend la même quantité.",
+     "Avec un leasing, une société finance un bien et le client paie pour l'utiliser. Dans une société simple, les associés mettent en commun de l'argent ou du travail, et répondent ensemble des dettes communes."
+    ],
+    "exemple": {
+     "situation": "Un menuisier fabrique une bibliothèque sur mesure pour 1'800.00.",
+     "etapes": [
+      "Le client attend un objet terminé.",
+      "Le menuisier doit un résultat, contre un prix.",
+      "C'est un contrat d'entreprise."
+     ]
+    },
+    "guide": {
+     "id": "g-au",
+     "q": "Une fiduciaire conseille un client pour sa déclaration d'impôts. De quel contrat s'agit-il ?",
+     "a": [
+      "Un mandat",
+      "Une vente",
+      "Un contrat d'entreprise"
+     ],
+     "h": "Le client paie un service rendu avec soin.",
+     "e": "Le conseil est un service. La fiduciaire ne promet pas un montant d'impôt."
+    }
+   }
+  },
+  {
+   "id": "do",
+   "nom": "Vérifier les documents du personnel",
+   "pre": [
+    "tr",
+    "re"
+   ],
+   "rappel": [
+    "Un document complet nomme les parties, la date, l'objet et porte les signatures nécessaires.",
+    "Certificat complet, activité, durée, qualité du travail et conduite.",
+    "On contrôle le fond, puis les noms, les dates, les montants et la langue."
+   ],
+   "lecon": {
+    "objectif": "Contrôler le contenu et la forme d'un contrat, d'un congé ou d'un certificat.",
+    "points": [
+     "Pour un contrat de travail de plus d'un mois, l'employeur informe par écrit sur les parties, la date de début, la fonction, le salaire et la durée du travail (CO art. 330b).",
+     "Le certificat de travail peut être demandé en tout temps. Il est complet, ou limité à la nature et à la durée du travail si la personne le demande (CO art. 330a). Il doit être vrai et bienveillant.",
+     "Une lettre de résiliation indique clairement la volonté de mettre fin au contrat et la date de fin. Elle ne laisse aucun doute."
+    ],
+    "exemple": {
+     "situation": "Une lettre dit « Je pense peut-être quitter mon poste bientôt ».",
+     "etapes": [
+      "La volonté n'est pas claire.",
+      "La date de fin manque.",
+      "On écrit plutôt « Je résilie mon contrat de travail pour le 30 juin 2027 »."
+     ]
+    },
+    "guide": {
+     "id": "g-do",
+     "q": "Un certificat de travail complet indique la fonction, les dates et la conduite. Que manque-t-il ?",
+     "a": [
+      "La qualité du travail",
+      "Le salaire",
+      "L'adresse privée du chef"
+     ],
+     "h": "Comparez avec les quatre éléments du certificat complet.",
+     "e": "Le certificat complet porte sur l'activité, la durée, la qualité du travail et la conduite."
+    }
+   }
+  }
+ ],
+ "questions": [
+  {
+   "id": "fo1",
+   "c": "fo",
+   "k": "b",
+   "q": "Quand un contrat est-il conclu ?",
+   "a": [
+    "Quand les parties sont d'accord",
+    "Quand la facture est payée",
+    "Quand un juge le confirme",
+    "Quand un témoin est présent"
+   ],
+   "e": "L'accord des parties sur les points essentiels suffit (CO art. 1 et 2).",
+   "w": {
+    "1": "Le paiement exécute le contrat. Il était déjà conclu avant."
+   },
+   "d": 1
+  },
+  {
+   "id": "fo2",
+   "c": "fo",
+   "k": "b",
+   "type": "m",
+   "q": "L'écrit est-il exigé par la loi ?",
+   "opts": [
+    "Oui",
+    "Non"
+   ],
+   "items": [
+    [
+     "Contrat d'apprentissage",
+     0
+    ],
+    [
+     "Vente d'un livre",
+     1
+    ],
+    [
+     "Contrat individuel de travail",
+     1
+    ],
+    [
+     "Interdiction de concurrence après le contrat",
+     0
+    ]
+   ],
+   "e": "L'écrit est exigé pour l'apprentissage (CO art. 344a) et pour l'interdiction de concurrence (CO art. 340)."
+  },
+  {
+   "id": "fo3",
+   "c": "fo",
+   "k": "b",
+   "q": "À quoi sert surtout un contrat écrit, quand la loi ne l'exige pas ?",
+   "a": [
+    "À prouver ce qui a été convenu",
+    "À rendre l'accord valable",
+    "À éviter les impôts",
+    "À augmenter le prix"
+   ],
+   "e": "L'accord oral est valable, mais il est difficile à prouver.",
+   "w": {
+    "1": "Il est déjà valable sans écrit, sauf si la loi exige cette forme."
+   }
+  },
+  {
+   "id": "fo4",
+   "c": "fo",
+   "k": "b",
+   "q": "Que vaut un contrat dont l'objet est illicite ?",
+   "a": [
+    "Il est nul",
+    "Il est valable un an",
+    "Il est valable s'il est écrit",
+    "Il est valable entre amis"
+   ],
+   "e": "Un contrat impossible, illicite ou contraire aux mœurs est nul (CO art. 20)."
+  },
+  {
+   "id": "fo5",
+   "c": "fo",
+   "k": "t",
+   "q": "Lors d'un entretien, Olga accepte le poste et le salaire proposés. Le lendemain, elle reçoit une meilleure offre. Que faut-il en penser ?",
+   "a": [
+    "Un contrat existe déjà avec le premier employeur",
+    "Elle est libre tant qu'elle n'a pas signé",
+    "Le contrat commence après le temps d'essai",
+    "L'offre la mieux payée l'emporte"
+   ],
+   "e": "L'accord oral suffit. Pour partir, elle doit résilier ou trouver un arrangement.",
+   "w": {
+    "1": "C'est l'idée la plus répandue, mais la signature n'est pas nécessaire ici."
+   }
+  },
+  {
+   "id": "fo6",
+   "c": "fo",
+   "k": "t",
+   "q": "Malik, 16 ans, signe seul un abonnement de fitness de 1'200.00 par an, que son salaire ne couvre pas. Que se passe-t-il ?",
+   "a": [
+    "Ses parents peuvent refuser l'engagement",
+    "L'abonnement est valable dans tous les cas",
+    "Il doit payer la moitié du prix",
+    "Le fitness choisit la durée"
+   ],
+   "e": "Une personne mineure s'engage en principe avec l'accord de son représentant légal (CC art. 19)."
+  },
+  {
+   "id": "fo7",
+   "c": "fo",
+   "k": "t",
+   "q": "Une boulangerie sert un café. Le client le boit et paie, sans parler de contrat. Y a-t-il un contrat ?",
+   "a": [
+    "Oui, par leur comportement",
+    "Non, rien n'a été dit",
+    "Non, le montant est trop faible",
+    "Oui, grâce au ticket de caisse"
+   ],
+   "e": "L'accord peut être tacite. Le comportement des deux montre leur volonté (CO art. 1)."
+  },
+  {
+   "id": "fo8",
+   "c": "fo",
+   "k": "t",
+   "q": "Un étudiant travaille tout l'été dans un magasin. Le gérant refuse de le payer, car rien n'a été écrit. A-t-il raison ?",
+   "a": [
+    "Non, ce travail se paie normalement",
+    "Oui, l'écrit est obligatoire",
+    "Oui, c'était un stage",
+    "Non, mais il ne doit que la moitié"
+   ],
+   "e": "Le contrat est réputé conclu quand l'employeur accepte un travail qui se fait contre un salaire (CO art. 320)."
+  },
+  {
+   "id": "ap1",
+   "c": "ap",
+   "k": "b",
+   "q": "Sous quelle forme conclut-on un contrat d'apprentissage ?",
+   "a": [
+    "Par écrit",
+    "Oralement",
+    "Librement",
+    "Devant un notaire"
+   ],
+   "e": "Sans écrit, il n'est pas valable (CO art. 344a).",
+   "w": {
+    "2": "La forme est libre pour le contrat individuel de travail, pas pour l'apprentissage."
+   },
+   "d": 1
+  },
+  {
+   "id": "ap2",
+   "c": "ap",
+   "k": "b",
+   "q": "Le contrat ne dit rien sur le temps d'essai. Combien de temps dure-t-il ?",
+   "a": [
+    "Trois mois",
+    "Un mois",
+    "Deux mois",
+    "Six mois"
+   ],
+   "e": "Il dure de un à trois mois, et trois mois sans indication (CO art. 344a).",
+   "w": {
+    "1": "Un mois est le minimum. C'est aussi la règle du contrat de travail ordinaire."
+   }
+  },
+  {
+   "id": "ap3",
+   "c": "ap",
+   "k": "b",
+   "type": "m",
+   "q": "Qui a cette obligation ?",
+   "opts": [
+    "L'employeur",
+    "La personne en formation"
+   ],
+   "items": [
+    [
+     "Désigner une personne compétente pour former",
+     0
+    ],
+    [
+     "Tout faire pour atteindre le but de l'apprentissage",
+     1
+    ],
+    [
+     "Laisser le temps de suivre l'école",
+     0
+    ],
+    [
+     "Travailler au service de l'entreprise",
+     1
+    ]
+   ],
+   "e": "L'employeur forme. La personne en formation travaille et apprend (CO art. 344 à 345a)."
+  },
+  {
+   "id": "ap4",
+   "c": "ap",
+   "k": "b",
+   "q": "Qui signe le contrat d'un apprenti de 16 ans ?",
+   "a": [
+    "L'employeur, l'apprenti et son représentant légal",
+    "L'employeur et l'école",
+    "L'apprenti et ses collègues",
+    "L'employeur et le canton seulement"
+   ],
+   "e": "L'apprenti est mineur. Son représentant légal signe avec lui. Le canton approuve ensuite le contrat."
+  },
+  {
+   "id": "ap5",
+   "c": "ap",
+   "k": "t",
+   "q": "Noa, 17 ans, demande sa cinquième semaine de vacances. Sa cheffe répond que toute l'équipe a quatre semaines. Qui a raison ?",
+   "a": [
+    "Noa",
+    "La cheffe",
+    "Les deux, elles partagent la semaine",
+    "Personne, le canton décide"
+   ],
+   "e": "Jusqu'à 20 ans, le minimum est de cinq semaines (CO art. 345a)."
+  },
+  {
+   "id": "ap6",
+   "c": "ap",
+   "k": "t",
+   "q": "Après deux ans, un apprenti veut arrêter sans motif grave. Son employeur n'est pas d'accord. Peut-il partir avec un délai de sept jours ?",
+   "a": [
+    "Non, ce délai vaut pendant le temps d'essai",
+    "Oui, à tout moment",
+    "Oui, s'il a plus de 18 ans",
+    "Oui, si l'école est d'accord"
+   ],
+   "e": "Après le temps d'essai, il faut un accord des deux parties ou de justes motifs (CO art. 346)."
+  },
+  {
+   "id": "ap7",
+   "c": "ap",
+   "k": "t",
+   "q": "À la fin de son apprentissage, Zoé reçoit un certificat avec le métier appris et la durée. Elle veut que son bon travail y figure. Que fait-elle ?",
+   "a": [
+    "Elle le demande à l'employeur",
+    "Elle l'ajoute elle-même",
+    "Elle demande à l'école de le réécrire",
+    "Elle attend cinq ans"
+   ],
+   "e": "À sa demande, le certificat porte aussi sur ses aptitudes, son travail et sa conduite (CO art. 346a)."
+  },
+  {
+   "id": "ap8",
+   "c": "ap",
+   "k": "t",
+   "q": "Un contrat oblige l'apprentie à rester trois ans dans l'entreprise après son CFC. Que vaut cette clause ?",
+   "a": [
+    "Elle est nulle",
+    "Elle est valable un an",
+    "Elle est valable si elle a signé",
+    "Elle est valable avec une prime"
+   ],
+   "e": "La personne en formation choisit librement son activité après l'apprentissage (CO art. 344a).",
+   "w": {
+    "2": "Une signature ne rend pas valable une clause interdite par la loi."
+   }
+  },
+  {
+   "id": "tr1",
+   "c": "tr",
+   "k": "b",
+   "type": "m",
+   "q": "Obligation de l'employeur ou du travailleur ?",
+   "opts": [
+    "Employeur",
+    "Travailleur"
+   ],
+   "items": [
+    [
+     "Payer le salaire",
+     0
+    ],
+    [
+     "Garder les secrets d'affaires",
+     1
+    ],
+    [
+     "Protéger la personnalité",
+     0
+    ],
+    [
+     "Exécuter le travail avec soin",
+     1
+    ]
+   ],
+   "e": "Le CO répartit les obligations. Articles 321 et suivants pour le travailleur, 322 et suivants pour l'employeur.",
+   "d": 1
+  },
+  {
+   "id": "tr2",
+   "c": "tr",
+   "k": "b",
+   "q": "Combien de semaines de vacances une employée de 30 ans a-t-elle au minimum par année ?",
+   "a": [
+    "Quatre",
+    "Trois",
+    "Cinq",
+    "Six"
+   ],
+   "e": "Quatre semaines au moins, cinq jusqu'à 20 ans (CO art. 329a).",
+   "w": {
+    "2": "Cinq semaines, c'est le minimum légal jusqu'à 20 ans."
+   }
+  },
+  {
+   "id": "tr3",
+   "c": "tr",
+   "k": "b",
+   "q": "Quel supplément est prévu par la loi pour une heure supplémentaire payée ?",
+   "a": [
+    "25 %",
+    "10 %",
+    "50 %",
+    "100 %"
+   ],
+   "e": "Le salaire normal est majoré d'un quart au moins, sauf autre accord écrit (CO art. 321c)."
+  },
+  {
+   "id": "tr4",
+   "c": "tr",
+   "k": "b",
+   "q": "Le contrat de travail ordinaire ne parle pas du temps d'essai. Quelle est sa durée ?",
+   "a": [
+    "Un mois",
+    "Trois mois",
+    "Deux semaines",
+    "Il n'y en a pas"
+   ],
+   "e": "Le premier mois sert de temps d'essai. Un accord écrit peut le porter à trois mois au plus (CO art. 335b).",
+   "w": {
+    "1": "Trois mois sans indication, c'est la règle de l'apprentissage."
+   }
+  },
+  {
+   "id": "tr5",
+   "c": "tr",
+   "k": "t",
+   "q": "Iris gagne 32.00 par heure et fait 5 heures supplémentaires, payées selon la loi. Combien reçoit-elle pour ces heures ?",
+   "a": [
+    "200.00",
+    "160.00",
+    "40.00",
+    "165.00"
+   ],
+   "e": "32.00 × 1,25 = 40.00. 40.00 × 5 = 200.00.",
+   "w": {
+    "1": "Le supplément de 25 % manque.",
+    "2": "C'est le montant pour une seule heure."
+   }
+  },
+  {
+   "id": "tr6",
+   "c": "tr",
+   "k": "t",
+   "q": "Un vendeur travaille le dimanche pour le concurrent direct de son employeur. Quelle obligation ne respecte-t-il pas ?",
+   "a": [
+    "La fidélité",
+    "La ponctualité",
+    "La restitution",
+    "Le paiement du salaire"
+   ],
+   "e": "Pendant le contrat, il ne doit pas faire concurrence à son employeur (CO art. 321a)."
+  },
+  {
+   "id": "tr7",
+   "c": "tr",
+   "k": "t",
+   "q": "Tina commence le 1er juillet. Elle a droit à 20 jours de vacances par année civile complète. Combien de jours a-t-elle jusqu'au 31 décembre ?",
+   "a": [
+    "10 jours",
+    "20 jours",
+    "5 jours",
+    "Aucun"
+   ],
+   "e": "Six mois sur douze, donc 20 × 6 ÷ 12 = 10 jours (CO art. 329a)."
+  },
+  {
+   "id": "tr8",
+   "c": "tr",
+   "k": "t",
+   "q": "Un employeur propose de payer les vacances en argent au lieu de les accorder. Le contrat continue. Est-ce permis ?",
+   "a": [
+    "Non, elles servent au repos",
+    "Oui, si le montant est doublé",
+    "Oui, avec un accord oral",
+    "Oui, pour les moins de 20 ans"
+   ],
+   "e": "Pendant les rapports de travail, les vacances ne se remplacent pas par de l'argent (CO art. 329d)."
+  },
+  {
+   "id": "re1",
+   "c": "re",
+   "k": "b",
+   "q": "Quel est le délai de congé pendant le temps d'essai ?",
+   "a": [
+    "Sept jours",
+    "Un mois",
+    "Deux semaines",
+    "Aucun délai"
+   ],
+   "e": "Sept jours, pour l'une et l'autre partie (CO art. 335b).",
+   "d": 1
+  },
+  {
+   "id": "re2",
+   "c": "re",
+   "k": "b",
+   "type": "m",
+   "q": "Quel est le délai légal après le temps d'essai ?",
+   "opts": [
+    "Un mois",
+    "Deux mois",
+    "Trois mois"
+   ],
+   "items": [
+    [
+     "1re année de service",
+     0
+    ],
+    [
+     "3e année",
+     1
+    ],
+    [
+     "9e année",
+     1
+    ],
+    [
+     "12e année",
+     2
+    ]
+   ],
+   "e": "Un mois la 1re année, deux mois de la 2e à la 9e, trois mois ensuite (CO art. 335c)."
+  },
+  {
+   "id": "re3",
+   "c": "re",
+   "k": "b",
+   "q": "Comment prend fin un contrat de durée déterminée ?",
+   "a": [
+    "À la date prévue, sans congé",
+    "Après un délai d'un mois",
+    "Par une lettre recommandée",
+    "Quand le travailleur le souhaite"
+   ],
+   "e": "La fin est fixée dès le départ (CO art. 334)."
+  },
+  {
+   "id": "re4",
+   "c": "re",
+   "k": "b",
+   "q": "Que permettent les justes motifs ?",
+   "a": [
+    "Une résiliation immédiate",
+    "Un délai de congé doublé",
+    "Un nouveau temps d'essai",
+    "Une hausse de salaire"
+   ],
+   "e": "Une faute grave, comme un vol, peut rendre la suite du contrat impossible (CO art. 337)."
+  },
+  {
+   "id": "re5",
+   "c": "re",
+   "k": "t",
+   "q": "Samir est dans sa 3e année. Sa lettre de démission est postée le 30 avril et reçue le 3 mai. Quand finit son contrat, selon les délais légaux ?",
+   "a": [
+    "Le 31 juillet",
+    "Le 30 juin",
+    "Le 3 juillet",
+    "Le 31 mai"
+   ],
+   "e": "C'est la réception qui compte. Le délai de deux mois court en juin et en juillet.",
+   "w": {
+    "1": "Ce serait juste si la lettre était arrivée en avril.",
+    "2": "Le contrat se termine à la fin d'un mois."
+   }
+  },
+  {
+   "id": "re6",
+   "c": "re",
+   "k": "t",
+   "q": "Après le temps d'essai, une entreprise licencie une employée enceinte. Que vaut ce congé ?",
+   "a": [
+    "Il est nul",
+    "Il est valable après deux mois",
+    "Il est abusif, mais valable",
+    "Il est valable avec une indemnité"
+   ],
+   "e": "La grossesse et les 16 semaines après l'accouchement sont protégées (CO art. 336c).",
+   "w": {
+    "2": "Un congé abusif reste valable. Ici, le congé n'a aucun effet."
+   }
+  },
+  {
+   "id": "re7",
+   "c": "re",
+   "k": "t",
+   "q": "Un employé réclame des heures supplémentaires dues. Son chef le licencie pour cette raison. Comment qualifier ce congé ?",
+   "a": [
+    "Abusif",
+    "Nul",
+    "Immédiat",
+    "Sans défaut"
+   ],
+   "e": "Il est donné parce que l'employé a fait valoir ses droits (CO art. 336). Le contrat prend fin, mais une indemnité est possible.",
+   "w": {
+    "1": "Il serait nul pendant une période de protection, par exemple une maladie."
+   }
+  },
+  {
+   "id": "re8",
+   "c": "re",
+   "k": "t",
+   "q": "Un contrat de six mois est arrivé à sa fin. L'employée continue à travailler et personne ne dit rien. Que devient le contrat ?",
+   "a": [
+    "Il devient de durée indéterminée",
+    "Il recommence pour six mois",
+    "Il devient un mandat",
+    "Il n'existe plus"
+   ],
+   "e": "Un contrat reconduit tacitement est réputé de durée indéterminée (CO art. 334)."
+  },
+  {
+   "id": "ve1",
+   "c": "ve",
+   "k": "b",
+   "type": "m",
+   "q": "Qui a cette obligation ?",
+   "opts": [
+    "Vendeur",
+    "Acheteur",
+    "Bailleur",
+    "Locataire"
+   ],
+   "items": [
+    [
+     "Transférer la propriété de la chose",
+     0
+    ],
+    [
+     "Vérifier la chose reçue",
+     1
+    ],
+    [
+     "Céder l'usage d'un logement",
+     2
+    ],
+    [
+     "Payer le loyer",
+     3
+    ]
+   ],
+   "e": "La vente transfère la propriété contre un prix. La location cède l'usage contre un loyer.",
+   "d": 1
+  },
+  {
+   "id": "ve2",
+   "c": "ve",
+   "k": "b",
+   "q": "Combien de temps dure en principe la garantie légale d'un appareil neuf ?",
+   "a": [
+    "Deux ans",
+    "Six mois",
+    "Un an",
+    "Cinq ans"
+   ],
+   "e": "Deux ans dès la livraison (CO art. 210). Lisez aussi les conditions du vendeur, qui peuvent prévoir une réparation plutôt qu'un remboursement."
+  },
+  {
+   "id": "ve3",
+   "c": "ve",
+   "k": "b",
+   "q": "Quelle garantie le bailleur d'un logement peut-il demander au maximum ?",
+   "a": [
+    "Trois mois de loyer",
+    "Un mois de loyer",
+    "Six mois de loyer",
+    "Un an de loyer"
+   ],
+   "e": "Le plafond est de trois mois. L'argent est déposé sur un compte au nom du locataire (CO art. 257e)."
+  },
+  {
+   "id": "ve4",
+   "c": "ve",
+   "k": "b",
+   "q": "Comment résilie-t-on le bail d'un logement ?",
+   "a": [
+    "Par écrit",
+    "Oralement",
+    "En rendant les clés",
+    "En arrêtant de payer"
+   ],
+   "e": "L'écrit est obligatoire pour les deux parties (CO art. 266l).",
+   "w": {
+    "2": "Rendre les clés ne met pas fin au bail."
+   }
+  },
+  {
+   "id": "ve5",
+   "c": "ve",
+   "k": "t",
+   "q": "Un vendeur appelle Rosa chez elle et lui vend un aspirateur à 450.00. Elle regrette le lendemain. Que peut-elle faire ?",
+   "a": [
+    "Révoquer le contrat dans les 14 jours",
+    "Rien, un accord oral engage toujours",
+    "Attendre une panne",
+    "Rendre l'appareil après deux ans"
+   ],
+   "e": "Le démarchage par téléphone donne 14 jours, si le prix dépasse 100 francs (CO art. 40a et suivants)."
+  },
+  {
+   "id": "ve6",
+   "c": "ve",
+   "k": "t",
+   "q": "Un colis contient une lampe cassée. L'acheteur le remarque aussitôt, mais écrit au vendeur six mois plus tard. Quel est le risque ?",
+   "a": [
+    "La lampe est considérée comme acceptée",
+    "La garantie est prolongée",
+    "Le vendeur doit payer le double",
+    "Le contrat devient un prêt"
+   ],
+   "e": "Un défaut visible se signale sans délai (CO art. 201).",
+   "w": {
+    "1": "La garantie de deux ans ne dispense pas de signaler vite le défaut."
+   }
+  },
+  {
+   "id": "ve7",
+   "c": "ve",
+   "k": "t",
+   "q": "Le chauffage d'un appartement ne marche plus. Que fait d'abord le locataire ?",
+   "a": [
+    "Il avertit le bailleur par écrit",
+    "Il arrête de payer son loyer",
+    "Il quitte le logement sans rien dire",
+    "Il change la chaudière à ses frais"
+   ],
+   "e": "Il peut demander la réparation et une réduction du loyer (CO art. 259a). Ne plus payer l'expose à une résiliation."
+  },
+  {
+   "id": "ve8",
+   "c": "ve",
+   "k": "t",
+   "q": "Un loyer est de 1'350.00. Une régie demande 5'400.00 de garantie. Quel montant est de trop ?",
+   "a": [
+    "1'350.00",
+    "4'050.00",
+    "2'700.00",
+    "Aucun"
+   ],
+   "e": "Maximum, 1'350.00 × 3 = 4'050.00. 5'400.00 − 4'050.00 = 1'350.00.",
+   "w": {
+    "1": "C'est le maximum permis, pas la différence."
+   }
+  },
+  {
+   "id": "au1",
+   "c": "au",
+   "k": "b",
+   "type": "m",
+   "q": "Quel est le contrat ?",
+   "opts": [
+    "Mandat",
+    "Contrat d'entreprise",
+    "Prêt",
+    "Société simple"
+   ],
+   "items": [
+    [
+     "Une avocate défend un client",
+     0
+    ],
+    [
+     "Un peintre refait un bureau",
+     1
+    ],
+    [
+     "Un ami confie sa tente pour le week-end",
+     2
+    ],
+    [
+     "Trois amies organisent ensemble un marché",
+     3
+    ]
+   ],
+   "e": "Service rendu avec soin, ouvrage terminé, chose à rendre, but commun.",
+   "d": 1
+  },
+  {
+   "id": "au2",
+   "c": "au",
+   "k": "b",
+   "q": "Que doit l'entrepreneur, dans un contrat d'entreprise ?",
+   "a": [
+    "Un résultat",
+    "Un simple conseil",
+    "Un loyer",
+    "Un apport"
+   ],
+   "e": "Il livre un ouvrage, contre un prix (CO art. 363)."
+  },
+  {
+   "id": "au3",
+   "c": "au",
+   "k": "b",
+   "q": "À qui appartient une photocopieuse en leasing ?",
+   "a": [
+    "À la société de leasing",
+    "À l'entreprise qui l'utilise",
+    "Au fabricant",
+    "À la banque cantonale"
+   ],
+   "e": "Le client paie pour l'utiliser, pas pour en devenir propriétaire."
+  },
+  {
+   "id": "au4",
+   "c": "au",
+   "k": "b",
+   "q": "Que rend-on à la fin d'un prêt de consommation, par exemple une somme d'argent ?",
+   "a": [
+    "La même somme",
+    "Exactement les mêmes billets",
+    "Une chose de valeur double",
+    "Rien"
+   ],
+   "e": "On rend autant, de même espèce et qualité (CO art. 312).",
+   "w": {
+    "1": "C'est le prêt à usage qui oblige à rendre le même objet."
+   }
+  },
+  {
+   "id": "au5",
+   "c": "au",
+   "k": "t",
+   "q": "Un médecin soigne une patiente avec soin, mais elle ne guérit pas. Doit-il être payé ?",
+   "a": [
+    "Oui, il devait ses soins, pas la guérison",
+    "Non, le résultat manque",
+    "Non, le contrat est nul",
+    "Oui, mais la moitié"
+   ],
+   "e": "C'est un mandat. Le médecin répond de la bonne exécution, pas du succès (CO art. 398).",
+   "w": {
+    "1": "Le résultat est dû dans un contrat d'entreprise."
+   }
+  },
+  {
+   "id": "au6",
+   "c": "au",
+   "k": "t",
+   "q": "Un carreleur livre un sol mal posé, mais réparable à peu de frais. Que peut demander le client ?",
+   "a": [
+    "La réparation du sol",
+    "Un nouveau temps d'essai",
+    "La fin du bail",
+    "Un certificat de travail"
+   ],
+   "e": "Il peut exiger la réparation ou une baisse du prix (CO art. 368)."
+  },
+  {
+   "id": "au7",
+   "c": "au",
+   "k": "t",
+   "q": "Ali et Jo ouvrent un stand et partagent les frais et les gains. Ils commandent ensemble pour 900.00 de boissons. Qui le fournisseur peut-il faire payer ?",
+   "a": [
+    "Ali ou Jo, pour tout le montant",
+    "Seulement celui qui a téléphoné",
+    "Ali et Jo, 450.00 au plus chacun",
+    "Personne, le stand est une société"
+   ],
+   "e": "Les associés d'une société simple sont solidaires (CO art. 544). Ils règlent ensuite le partage entre eux.",
+   "w": {
+    "2": "Ce partage vaut entre eux, pas envers le fournisseur."
+   }
+  },
+  {
+   "id": "au8",
+   "c": "au",
+   "k": "t",
+   "q": "Une cliente veut changer d'avocate au milieu d'une affaire. Que dit la loi ?",
+   "a": [
+    "Elle peut mettre fin au mandat en tout temps",
+    "Elle doit attendre deux mois",
+    "Elle doit prouver une faute grave",
+    "Elle doit attendre le jugement"
+   ],
+   "e": "Le mandat se révoque en tout temps (CO art. 404). Si le moment est mal choisi, un dommage peut être à payer."
+  },
+  {
+   "id": "do1",
+   "c": "do",
+   "k": "b",
+   "type": "m",
+   "q": "Cette information figure-t-elle dans un certificat de travail complet ?",
+   "opts": [
+    "Oui",
+    "Non"
+   ],
+   "items": [
+    [
+     "La nature et la durée du travail",
+     0
+    ],
+    [
+     "La qualité du travail",
+     0
+    ],
+    [
+     "La conduite",
+     0
+    ],
+    [
+     "Le parti politique",
+     1
+    ]
+   ],
+   "e": "Le certificat porte sur le travail et la conduite. La vie privée n'y a pas sa place.",
+   "d": 1
+  },
+  {
+   "id": "do2",
+   "c": "do",
+   "k": "b",
+   "q": "Quand un employé peut-il demander un certificat de travail ?",
+   "a": [
+    "En tout temps",
+    "Seulement à son départ",
+    "Après dix ans",
+    "Une seule fois"
+   ],
+   "e": "La demande est possible en tout temps (CO art. 330a). Pendant le contrat, on parle souvent de certificat intermédiaire."
+  },
+  {
+   "id": "do3",
+   "c": "do",
+   "k": "b",
+   "q": "Quelle information l'employeur doit-il donner par écrit pour un contrat de plus d'un mois ?",
+   "a": [
+    "La durée hebdomadaire du travail",
+    "Le nom des autres candidats",
+    "Le bénéfice de l'entreprise",
+    "Le salaire des collègues"
+   ],
+   "e": "S'y ajoutent les parties, la date de début, la fonction et le salaire (CO art. 330b)."
+  },
+  {
+   "id": "do4",
+   "c": "do",
+   "k": "b",
+   "q": "Comment appelle-t-on la résiliation donnée par l'employé ?",
+   "a": [
+    "Une démission",
+    "Un licenciement",
+    "Une résolution",
+    "Une révocation"
+   ],
+   "e": "L'employé démissionne. L'employeur licencie.",
+   "w": {
+    "1": "Le licenciement vient de l'employeur."
+   }
+  },
+  {
+   "id": "do5",
+   "c": "do",
+   "k": "t",
+   "q": "Quelle phrase convient à une lettre de démission ?",
+   "a": [
+    "Je résilie mon contrat de travail pour le 31 août 2027.",
+    "J'aimerais bien peut-être arrêter cet été.",
+    "Vous êtes licencié pour le 31 août 2027.",
+    "Je ne viendrai plus, ne m'appelez pas."
+   ],
+   "e": "La volonté est claire, la date est précise et le ton reste professionnel."
+  },
+  {
+   "id": "do6",
+   "c": "do",
+   "k": "t",
+   "q": "Un contrat d'employée indique « Temps d'essai, quatre mois ». Que faut-il corriger ?",
+   "a": [
+    "La durée, trois mois au maximum",
+    "Le mot essai, remplacé par stage",
+    "Rien, les parties sont libres",
+    "La durée, deux semaines au maximum"
+   ],
+   "e": "La loi fixe un maximum de trois mois (CO art. 335b).",
+   "w": {
+    "2": "La liberté des parties s'arrête aux limites de la loi."
+   }
+  },
+  {
+   "id": "do7",
+   "c": "do",
+   "k": "t",
+   "q": "Quelle phrase de certificat est correctement écrite ?",
+   "a": [
+    "Mme Roy a travaillé avec soin et a respecté les délais.",
+    "Mme Roy à travailler avec soin et respecter les délais.",
+    "Mme Roy a travaillée avec soin et à respecté les délais.",
+    "Mme Roy a travaillé avec soins et a respectés les délais."
+   ],
+   "e": "Avec l'auxiliaire avoir, le participe ne s'accorde pas avec le sujet. « A » prend un accent seulement quand il est une préposition."
+  },
+  {
+   "id": "do8",
+   "c": "do",
+   "k": "t",
+   "q": "Un contrat annonce 4'200.00 en première page et 4'020.00 en annexe. Que fait l'assistante avant l'envoi ?",
+   "a": [
+    "Elle fait confirmer le bon montant",
+    "Elle garde le plus petit montant",
+    "Elle calcule la moyenne",
+    "Elle envoie et attend une question"
+   ],
+   "e": "Deux chiffres inversés suffisent à créer un litige. On vérifie auprès de la personne responsable, sans deviner."
+  }
+ ],
+ "cas_final": {
+  "texte": "Situation fictive. Lara, 23 ans, travaille chez Nivelo SA depuis le 1er février 2025. Son contrat, de durée indéterminée, ne prévoit rien de spécial sur les délais ni sur les heures supplémentaires. En mars 2027, elle fait 6 heures supplémentaires. Son salaire horaire est de 28.00. Elle trouve un nouveau poste, et sa lettre de démission est reçue le 20 avril 2027. Elle quittera aussi son appartement.",
+  "questions": [
+   {
+    "id": "fi1",
+    "c": "tr",
+    "k": "t",
+    "q": "Ses heures supplémentaires sont payées. Quel montant reçoit-elle ?",
+    "a": [
+     "210.00",
+     "168.00",
+     "35.00",
+     "193.00"
+    ],
+    "e": "28.00 × 1,25 = 35.00. 35.00 × 6 = 210.00.",
+    "w": {
+     "1": "Le supplément d'un quart manque."
+    }
+   },
+   {
+    "id": "fi2",
+    "c": "re",
+    "k": "t",
+    "q": "Quand son contrat de travail prend-il fin ?",
+    "a": [
+     "Le 30 juin 2027",
+     "Le 31 mai 2027",
+     "Le 20 juin 2027",
+     "Le 31 juillet 2027"
+    ],
+    "e": "Elle est dans sa 3e année, le délai est de deux mois. Il court en mai et en juin.",
+    "w": {
+     "1": "Un mois, c'est le délai de la 1re année.",
+     "2": "Le contrat se termine à la fin d'un mois."
+    }
+   },
+   {
+    "id": "fi3",
+    "c": "do",
+    "k": "t",
+    "q": "Quel document demande-t-elle à Nivelo SA pour ses prochaines candidatures ?",
+    "a": [
+     "Un certificat de travail",
+     "Une attestation de loyer",
+     "Un contrat de mandat",
+     "Une copie du registre du commerce"
+    ],
+    "e": "Il montre son activité, la durée, la qualité de son travail et sa conduite."
+   },
+   {
+    "id": "fi4",
+    "c": "ve",
+    "k": "t",
+    "q": "Comment annonce-t-elle son départ à la régie ?",
+    "a": [
+     "Par écrit, en respectant le délai du bail",
+     "Par téléphone, la veille du départ",
+     "Par un message à un voisin",
+     "En ne payant plus son loyer"
+    ],
+    "e": "Le congé d'un logement se donne par écrit (CO art. 266l), au moins trois mois à l'avance et pour une échéance du bail."
+   }
+  ]
+ }
+}

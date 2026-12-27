@@ -1876,6 +1876,49 @@
      ]
     },
     {
+     "id": "cfc-contrats",
+     "titre": "Contrats",
+     "classe": "1re CFC",
+     "matiere": "entreprise",
+     "description": "Apprentissage, travail, vente, location et documents du personnel, avec des situations fictives.",
+     "chapitres": [
+      {
+       "id": "c1",
+       "titre": "Les contrats",
+       "resume": "Du contrat d'apprentissage aux contrats courants, puis le contrôle des documents du personnel.",
+       "objectif": "À la fin, vous saurez : reconnaître un contrat, appliquer les règles du travail et vérifier un document.",
+       "code": "DCO C CA4",
+       "visible": true,
+       "ressources": [
+        {
+         "id": "r8fbc408e",
+         "titre": "Entraînement, Les contrats",
+         "type": "entrainement",
+         "url": "ressources/entrainement-contrats.html",
+         "date": "27.12.2026",
+         "duree": "10 à 12 min par série"
+        },
+        {
+         "id": "r30f96ec4",
+         "titre": "Flashcards, Les contrats",
+         "type": "revision",
+         "url": "ressources/flashcards-cfc-contrats.html#c1",
+         "date": "27.12.2026",
+         "duree": "10 min"
+        },
+        {
+         "id": "r00350384",
+         "titre": "Mode maîtrise, Les contrats",
+         "type": "revision",
+         "url": "ressources/maitrise-contrats.html",
+         "date": "27.12.2026",
+         "duree": "10 min par séance"
+        }
+       ]
+      }
+     ]
+    },
+    {
      "id": "cfc-au-bureau-1re",
      "titre": "Au bureau",
      "classe": "1re CFC",
