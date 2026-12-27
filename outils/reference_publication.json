@@ -9,7 +9,10 @@
   "commande-urgente-de-materiel",
   "commande-urgente-exercice",
   "entrainement-besoins-et-entreprise",
+  "entrainement-charges-et-produits",
+  "entrainement-comptes-debit-credit",
   "entrainement-environnement-proche",
+  "entrainement-journal-et-cloture",
   "erreur-de-livraison",
   "erreur-de-livraison-exercice",
   "facture-en-double-exercice",
@@ -35,11 +38,14 @@
   "le-telephone-sonne",
   "le-telephone-sonne-exercice",
   "les-priorites-du-lundi-matin",
+  "maitrise-charges-et-produits",
+  "maitrise-comptes-debit-credit",
   "maitrise-conjoncture",
   "maitrise-contexte-economique",
   "maitrise-croissance-economique",
   "maitrise-democratie-et-medias",
   "maitrise-gerer-les-changements",
+  "maitrise-journal-et-cloture",
   "maitrise-marche-du-travail",
   "maitrise-mecanismes-du-marche",
   "maitrise-politiques-economiques",
@@ -94,6 +100,7 @@
   "afp-d1",
   "afp-mini-jeux",
   "afp2-a",
+  "cfc-au-bureau-1re",
   "cfc-au-bureau-2e",
   "cfc-au-bureau-3e",
   "cfc-b4",
@@ -130,6 +137,9 @@
    "dc-eval2-remediation-v1",
    "dc-eval2-revision-v1",
    "e3-ch12-v1",
+   "entrainement-charges-et-produits:v1",
+   "entrainement-comptes-debit-credit:v1",
+   "entrainement-journal-et-cloture:v1",
    "espace-cours-avant-import-v1",
    "espace-cours-classe-v1",
    "espace-cours-ecran-accueil-masque-v1",
@@ -717,6 +727,42 @@
    "espace-cours-theme-v1",
    "espace-cours-travail-v1",
    "maitrise-politiques-economiques:v1"
+  ],
+  "ressources/entrainement-charges-et-produits.html": [
+   "entrainement-charges-et-produits:v1",
+   "espace-cours-serie-v1",
+   "espace-cours-theme-v1",
+   "espace-cours-travail-v1"
+  ],
+  "ressources/entrainement-comptes-debit-credit.html": [
+   "entrainement-comptes-debit-credit:v1",
+   "espace-cours-serie-v1",
+   "espace-cours-theme-v1",
+   "espace-cours-travail-v1"
+  ],
+  "ressources/entrainement-journal-et-cloture.html": [
+   "entrainement-journal-et-cloture:v1",
+   "espace-cours-serie-v1",
+   "espace-cours-theme-v1",
+   "espace-cours-travail-v1"
+  ],
+  "ressources/maitrise-charges-et-produits.html": [
+   "espace-cours-serie-v1",
+   "espace-cours-theme-v1",
+   "espace-cours-travail-v1",
+   "maitrise-charges-et-produits:v1"
+  ],
+  "ressources/maitrise-comptes-debit-credit.html": [
+   "espace-cours-serie-v1",
+   "espace-cours-theme-v1",
+   "espace-cours-travail-v1",
+   "maitrise-comptes-debit-credit:v1"
+  ],
+  "ressources/maitrise-journal-et-cloture.html": [
+   "espace-cours-serie-v1",
+   "espace-cours-theme-v1",
+   "espace-cours-travail-v1",
+   "maitrise-journal-et-cloture:v1"
   ]
  },
  "cles_enseignant": [

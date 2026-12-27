@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Entraînement, Charges, produits et résultat</title>
+<style>
+/* Entraînement à la comptabilité (27.12.2026). Même style et mêmes variables que les flashcards, reconnus par la couche commune. */
+:root{
+  --bleu:#111014; --orange:#111014; --action:#111014; --sur-action:#FFFFFF; --clair:#EAE5DC;
+  --fond:#F5F2EC; --surface:#FFFFFF; --texte:#111014; --doux:#5E5966; --bord:#DDD7CC;
+  --juste:#0F7A57; --juste-fond:#DDF5E6; --faux:#B3261E; --faux-fond:#FCE8E6;
+  --segment:#EAE5DC; --titre:#111014;
+  --police:"Geist",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bleu:#F3F0EA; --orange:#F3F0EA; --action:#F3F0EA; --sur-action:#121016; --clair:#26232D;
+  --fond:#121016; --surface:#1C1A22; --texte:#F3F0EA; --doux:#ADA8B8; --bord:#34303C;
+  --juste:#5FE3B2; --juste-fond:#173A27; --faux:#F2A099; --faux-fond:#3A1F1D;
+  --segment:#26232D; --titre:#F3F0EA; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fond);color:var(--texte);font-family:var(--police);font-size:17px;line-height:1.5;overflow-wrap:break-word}
+.fc{max-width:760px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
+.fc-tete{margin:4px 0 18px}
+.fc-sur{margin:0 0 4px;font-size:14px;font-weight:600;color:var(--doux)}
+.fc h1{margin:0;font-size:clamp(30px,7vw,44px);line-height:1.05;letter-spacing:-.03em;color:var(--titre)}
+.fc h2{margin:0 0 6px;font-size:clamp(24px,5.5vw,32px);line-height:1.1;letter-spacing:-.02em;color:var(--titre)}
+.fc p{margin:0 0 10px}
+.fc-doux{color:var(--doux)}
+.fc-liste{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.fc-paquet{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:16px 18px;background:var(--surface);border:1.5px solid var(--bord);border-radius:22px}
+.fc-paquet h3{margin:0;font-size:20px;line-height:1.2;color:var(--titre)}
+.fc-paquet p{margin:2px 0 0;color:var(--doux);font-size:16px}
+.fc-bloc{background:var(--surface);border:1.5px solid var(--bord);border-radius:22px;padding:18px}
+.fc-chiffre{font-size:52px;font-weight:700;line-height:1;letter-spacing:-.02em;margin:0 0 4px}
+.fc-actions{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0}
+button,.fc-lien{font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;min-width:44px;padding:10px 20px;border-radius:999px;border:2px solid var(--action);background:var(--action);color:var(--sur-action);font-weight:700;font-size:17px;line-height:1.2;text-align:center}
+a.btn{text-decoration:none}.btn.sec{background:transparent;color:var(--texte);border-color:var(--texte)}
+.btn.discret{background:transparent;color:var(--texte);border-color:var(--bord)}
+.btn[disabled]{opacity:.45;cursor:default}
+.btn:focus-visible,.fc-carte:focus-visible,.fc-retour:focus-visible{outline:3px solid var(--texte);outline-offset:3px}
+@media (hover:hover){.btn:not([disabled]):hover{filter:brightness(1.15)}.btn.sec:hover,.btn.discret:hover{background:var(--segment);filter:none}}
+.fc-retour{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;margin:0 0 8px;background:none;border:0;color:var(--texte);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.fc-boites{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:12px 0 4px;padding:0;list-style:none}
+.fc-boites li{display:grid;gap:2px;justify-items:center;padding:8px 4px;border-radius:14px;background:var(--segment);font-size:14px;color:var(--doux);text-align:center}
+.fc-boites b{font-size:20px;color:var(--texte)}
+.fc-pos{margin:0;font-weight:600;color:var(--doux)}
+.fc-piste{height:8px;border-radius:99px;background:var(--segment);overflow:hidden;margin:0 0 14px}
+.fc-piste i{display:block;height:100%;background:var(--texte);border-radius:99px;transition:width 220ms ease}
+.fc-etiq{margin:0;font-size:13px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--doux)}
+.fc-vc{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;margin:-1px!important;padding:0!important;border:0!important}
+.fc-q{margin:4px 0 0;font-size:clamp(20px,4.6vw,24px);line-height:1.3;font-weight:650;color:var(--titre)}
+.fc-q:focus,.fc h1:focus,.ec-verdict:focus,.fc h2:focus{outline:none}
+.fc-note{margin:14px 0 0;font-size:15px;color:var(--doux)}
+.fc .ec-intro{margin:0 0 16px;color:var(--doux);font-size:18px}
+.ec-h{font-size:22px!important;margin:0!important}
+.ec-pq{flex:1 1 300px;min-width:0}.fc .ec-niv{margin:0 0 2px;font-size:14px;font-weight:600}.fc .ec-av{color:var(--texte);font-weight:600}
+.ec-act{margin:0}
+.fc .ec-sit{margin:0 0 14px;padding:14px 16px;border-radius:16px;background:var(--segment)}
+.ec-zone{margin-top:14px}
+.ec-trois{margin:0 0 14px;padding:12px 16px;border-radius:16px;background:var(--segment)}
+.fc .ec-t3{margin:0 0 4px;font-weight:700}.ec-trois ol{margin:0;padding-left:22px}
+.ec-form fieldset{margin:0 0 12px;padding:0;border:0;min-width:0}
+.ec-form legend{padding:0;margin:0 0 6px;font-weight:700;font-size:17px}
+.ec-lig{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,150px);gap:8px;align-items:center;margin:0 0 8px}
+.ec-form select,.ec-form input{width:100%;min-width:0;min-height:48px;padding:8px 12px;font:inherit;font-size:17px;color:var(--texte);background:var(--fond);border:1.5px solid var(--doux);border-radius:14px}
+.ec-form select:focus-visible,.ec-form input:focus-visible,.ec-gl summary:focus-visible{outline:3px solid var(--texte);outline-offset:2px}
+.ec-form input,.ec-mt,.n,.ec-t td{font-variant-numeric:tabular-nums}
+.ec-form input,.ec-mt{text-align:right}.ec-mt{font-weight:650;padding-right:4px}
+.ec-form select:disabled,.ec-form input:disabled{opacity:1;border-color:var(--bord)}
+.ec-tri{list-style:none;margin:0;padding:0}.ec-tri li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,240px);gap:4px 12px;align-items:center;padding:10px 0;border-top:1.5px solid var(--bord)}
+.ec-tri li:first-child{border-top:0}.ec-ok{grid-column:2;font-size:15px;font-weight:650}.ec-ok:empty{display:none}
+.ec-tri .ok .ec-ok{color:var(--juste)}.ec-tri .ko .ec-ok{color:var(--faux)}
+.ec-ret:empty{display:none}.ec-ret{margin-top:14px;padding:14px 16px;border-radius:16px;background:var(--segment)}
+.ec-ret.juste{background:var(--juste-fond)}.ec-ret.faux{background:var(--faux-fond)}.ec-ret p:last-child{margin-bottom:0}
+.fc .ec-verdict{font-weight:700;font-size:19px;margin-bottom:6px}.fc .ec-rep{font-size:22px;font-weight:700}
+.ec-pq2{margin:0 0 10px;padding-left:20px}
+.ec-jo{width:100%;border-collapse:collapse;margin:0 0 12px}.ec-jo th,.ec-jo td{padding:8px 6px;border-bottom:1.5px solid var(--bord);text-align:left;font-weight:600}.ec-jo thead th{font-size:14px;color:var(--doux)}.ec-jo .n{text-align:right}.ec-jo .cr{padding-left:20px}
+.ec-gl{margin-top:14px;background:var(--surface);border:1.5px solid var(--bord);border-radius:22px;padding:4px 18px}
+.ec-gl summary{min-height:48px;display:flex;align-items:center;gap:10px;font-weight:700;cursor:pointer;list-style:none}.ec-gl summary::-webkit-details-marker{display:none}
+.ec-gl summary::before{content:"+";font-size:22px;line-height:1;width:16px}.ec-gl[open] summary::before{content:"−"}
+.fc .ec-lg{font-size:15px;color:var(--doux)}
+.ec-ts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:18px;padding:0 0 16px}
+.ec-t{width:100%;border-collapse:collapse;table-layout:fixed;align-self:start}.ec-t caption{font-weight:700;padding:0 0 4px;border-bottom:2px solid var(--texte)}
+.ec-t th{font-size:13px;font-weight:600;color:var(--doux);text-align:left;padding:3px 6px}.ec-t th+th,.ec-t td+td{border-left:2px solid var(--texte)}
+.ec-t td{padding:3px 6px;font-size:15px;text-align:right}.ec-no{float:left;color:var(--doux);font-size:13px}
+@media (max-width:520px){.ec-tri li{grid-template-columns:minmax(0,1fr)}.ec-ok{grid-column:1}.ec-lig{grid-template-columns:minmax(0,1fr) minmax(0,118px)}.ec-form select,.ec-form input{padding:8px 10px;font-size:16px}}
+.fc .ec-lig.fixe{grid-template-columns:minmax(0,1fr) auto}
+@media (prefers-reduced-motion:reduce){.fc-piste i{transition:none}}
+</style>
+</head>
+<body>
+<main class="fc" id="fc">
+  <header class="fc-tete">
+    <p class="fc-sur">1re CFC · Comptabilité · Entraînement</p>
+    <h1 id="fc-titre" tabindex="-1">Charges, produits et résultat</h1>
+  </header>
+  <div id="fc-vue"></div>
+  <div class="fc-vc" id="fc-annonce" role="status" aria-live="polite"></div>
+</main>
+<script type="application/json" id="ec-data">{"cle": "entrainement-charges-et-produits:v1", "titreOnglet": "Entraînement, Charges, produits et résultat", "titre": "Charges, produits et résultat", "intro": "Trois séries, du tri des comptes au résultat d'une entreprise. Deux essais par question, puis la correction expliquée.", "series": [{"id": "s1", "titre": "Trier les comptes", "niveau": "les bases", "duree": 6, "resume": "Reconnaître une charge, un produit ou un compte de bilan.", "comptes": {}, "etapes": [{"t": "tri", "q": "À quelle famille appartient chaque compte ?", "opts": ["Bilan", "Charge", "Produit"], "items": [["Salaires", 1], ["Honoraires", 2], ["Mobilier", 0], ["Publicité", 1], ["Capital", 0], ["Ventes de marchandises", 2]], "e": "Les charges sont consommées, les produits sont gagnés. Le mobilier et le capital figurent au bilan."}, {"t": "tri", "q": "Quel compte de charge utilise-t-on ?", "opts": ["Frais de véhicules", "Frais d'administration", "Charges financières", "Publicité"], "items": [["Essence de la camionnette", 0], ["Papier pour l'imprimante", 1], ["Intérêts de l'emprunt", 2], ["Affiches pour une promotion", 3], ["Abonnement de téléphone du bureau", 1]], "e": "Le compte dépend de la nature de la dépense, pas de la façon de payer."}, {"t": "tri", "q": "Quel compte de produit utilise-t-on ?", "opts": ["Ventes de marchandises", "Honoraires", "Produits des travaux", "Produits des courses"], "items": [["Un taxi conduit une cliente à l'aéroport", 3], ["Une avocate donne un conseil", 1], ["Un garage répare un moteur", 2], ["Une épicerie vend des fruits", 0]], "e": "Le compte de produit dépend du métier de l'entreprise."}, {"t": "tri", "q": "Quel est l'effet sur le résultat ?", "opts": ["Il augmente", "Il diminue", "Aucun effet"], "items": [["Paiement du loyer du mois", 1], ["Encaissement d'une facture déjà comptabilisée", 2], ["Vente au comptant", 0], ["Achat d'une machine à crédit", 2], ["Amortissement du mobilier", 1]], "e": "Seuls les charges et les produits changent le résultat."}]}, {"id": "s2", "titre": "Fiduciaire Arve Conseils", "niveau": "guidée", "duree": 12, "groupes": 1, "resume": "Neuf opérations, puis le calcul du résultat.", "situation": "Situation fictive. Une petite fiduciaire enregistre ses opérations du mois. À la fin, vous calculez son résultat.", "comptes": {"Caisse": "A", "Banque (n/avoir)": "A", "Créances clients": "A", "Infrastructure informatique": "A", "Autres dettes": "P", "Capital": "P", "Salaires": "C", "Loyers": "C", "Frais d'administration": "C", "Publicité": "C", "Charges financières": "C", "Amortissements": "C", "Honoraires": "R", "Produits financiers": "R"}, "si": {"Caisse": 800, "Banque (n/avoir)": 22000, "Créances clients": 5200, "Infrastructure informatique": 6000, "Autres dettes": 3000, "Capital": 31000}, "etapes": [{"t": "op", "q": "Nous envoyons des factures d'honoraires à nos clients pour 7'500.00.", "d": [["Créances clients", 7500]], "c": [["Honoraires", 7500]], "ex": 1, "e": "Le produit compte dès l'envoi de la facture, même si les clients n'ont pas encore payé."}, {"t": "op", "q": "Paiement du loyer par la banque, 2'100.00.", "d": [["Loyers", 2100]], "c": [["Banque (n/avoir)", 2100]], "g": 1}, {"t": "op", "q": "Paiement des salaires par la banque, 4'600.00.", "d": [["Salaires", 4600]], "c": [["Banque (n/avoir)", 4600]], "g": 1}, {"t": "op", "q": "Nous recevons la facture d'une campagne de publicité, 650.00, à payer dans 30 jours.", "d": [["Publicité", 650]], "c": [["Autres dettes", 650]], "g": 1}, {"t": "op", "q": "Achat de papier et de classeurs payé en espèces, 120.00.", "d": [["Frais d'administration", 120]], "c": [["Caisse", 120]]}, {"t": "op", "q": "Un client paie tout de suite un conseil par la banque, 1'800.00. Aucune facture n'avait été comptabilisée.", "d": [["Banque (n/avoir)", 1800]], "c": [["Honoraires", 1800]], "i": "Aucune créance n'existe pour ce conseil."}, {"t": "op", "q": "Nous recevons la facture de téléphone et d'Internet, 90.00.", "d": [["Frais d'administration", 90]], "c": [["Autres dettes", 90]]}, {"t": "op", "q": "La banque nous verse 35.00 d'intérêts.", "d": [["Banque (n/avoir)", 35]], "c": [["Produits financiers", 35]]}, {"t": "op", "q": "Amortissement du matériel informatique, 1'500.00.", "d": [["Amortissements", 1500]], "c": [["Infrastructure informatique", 1500]], "i": "Aucun argent ne sort. Quel actif perd de la valeur ?"}, {"t": "num", "q": "Quel est le total des charges ?", "total": "C", "i": "Additionnez les comptes de charges du grand livre, sans oublier l'amortissement."}, {"t": "num", "q": "Quel est le total des produits ?", "total": "R", "i": "Il y a deux comptes de produits."}, {"t": "num", "q": "Quel est le résultat du mois ?", "res": 1, "i": "Résultat = produits − charges."}]}, {"id": "s3", "titre": "Taxi Rive Gauche", "niveau": "autonome", "duree": 12, "montants": 1, "resume": "Huit opérations sans aide, puis le résultat.", "situation": "Situation fictive. Un taxi indépendant fait ses comptes après un mois difficile. Vous écrivez les comptes et les montants.", "comptes": {"Caisse": "A", "Banque (n/avoir)": "A", "Créances clients": "A", "Véhicules": "A", "Autres dettes": "P", "Emprunt bancaire": "P", "Capital": "P", "Frais de véhicules": "C", "Publicité": "C", "Charges financières": "C", "Amortissements": "C", "Produits des courses": "R"}, "si": {"Caisse": 1500, "Banque (n/avoir)": 9000, "Véhicules": 42000, "Autres dettes": 1200, "Emprunt bancaire": 20000, "Capital": 31300}, "etapes": [{"t": "op", "q": "Courses encaissées en espèces, 2'850.00.", "d": [["Caisse", 2850]], "c": [["Produits des courses", 2850]]}, {"t": "op", "q": "Facture envoyée à un hôtel pour les courses de ses clients, 1'200.00.", "d": [["Créances clients", 1200]], "c": [["Produits des courses", 1200]]}, {"t": "op", "q": "Essence payée en espèces, 480.00.", "d": [["Frais de véhicules", 480]], "c": [["Caisse", 480]]}, {"t": "op", "q": "Facture du garage pour les freins, 1'350.00, à payer dans 30 jours.", "d": [["Frais de véhicules", 1350]], "c": [["Autres dettes", 1350]], "i": "Une réparation n'augmente pas la valeur du véhicule."}, {"t": "op", "q": "Paiement par la banque de l'assurance du véhicule, 900.00. La facture n'était pas comptabilisée.", "d": [["Frais de véhicules", 900]], "c": [["Banque (n/avoir)", 900]], "i": "L'assurance d'un véhicule fait partie des frais du véhicule."}, {"t": "op", "q": "Versement de 1'075.00 à la banque prêteuse, par le compte bancaire. Il comprend 1'000.00 de remboursement et 75.00 d'intérêts.", "d": [["Emprunt bancaire", 1000], ["Charges financières", 75]], "c": [["Banque (n/avoir)", 1075]], "i": "Seuls les intérêts sont une charge."}, {"t": "op", "q": "Annonce sur un site Internet payée par la banque, 220.00.", "d": [["Publicité", 220]], "c": [["Banque (n/avoir)", 220]]}, {"t": "op", "q": "Amortissement du véhicule, 3'500.00.", "d": [["Amortissements", 3500]], "c": [["Véhicules", 3500]]}, {"t": "num", "q": "Quel est le total des charges ?", "total": "C"}, {"t": "num", "q": "Quel est le résultat du mois ?", "res": 1, "i": "Résultat = produits − charges. Regardez lequel des deux est le plus élevé."}, {"t": "num", "q": "Combien vaut le véhicule au bilan final ?", "solde": "Véhicules"}]}]}</script>
+<script>
+/* Moteur d'entraînement à la comptabilité (27.12.2026). Même moteur dans toutes les pages entrainement-*-compta et voisines,
+   seules les données (#ec-data) changent. Les soldes, totaux et explications sont calculés à partir des écritures. */
+(function(){
+  "use strict";
+  var DATA = JSON.parse(document.getElementById("ec-data").textContent), CLE = DATA.cle;
+  var vue = document.getElementById("fc-vue"), annonce = document.getElementById("fc-annonce"), titre = document.getElementById("fc-titre");
+  var etat = lire(), memoireSeule = false, S = null;
+  var TYPES = {A:"Actifs", P:"Passifs", C:"Charges", R:"Produits", X:"Clôture"}, NOMTYPE = {A:"un compte d'actif", P:"un compte de passif", C:"un compte de charge", R:"un compte de produit"};
+  function lire(){ try { var o = JSON.parse(localStorage.getItem(CLE) || "null"); if (o && o.s && typeof o.s === "object") return o; } catch(e){} return {v:1, s:{}}; }
+  function ecrire(){ try { localStorage.setItem(CLE, JSON.stringify(etat)); memoireSeule = false; } catch(e){ memoireSeule = true; } }
+  function h(tag, attrs){
+    var e = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function(k){ var v = attrs[k]; if (v == null || v === false) return; if (k === "texte") e.textContent = String(v).replace(/ ([?!;])/g, "\u00a0$1"); else if (k === "clic") e.addEventListener("click", v); else e.setAttribute(k, v === true ? "" : v); });
+    for (var i = 2; i < arguments.length; i++){ var x = arguments[i]; if (x == null) continue; if (Array.isArray(x)) x.forEach(function(y){ if (y) e.appendChild(y); }); else e.appendChild(typeof x === "string" ? document.createTextNode(x) : x); }
+    return e;
+  }
+  function vider(){ vue.textContent = ""; }
+  function dire(t){ annonce.textContent = ""; setTimeout(function(){ annonce.textContent = t; }, 50); }
+  function focaliser(el){ if (!el) return; if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "-1"); el.focus({preventScroll:true}); }
+  function haut(){ try { window.scrollTo(0, 0); } catch(e){} }
+  function chf(n){ var s = Math.abs(n).toFixed(2).split("."); return (n < 0 ? "− " : "") + s[0].replace(/\B(?=(\d{3})+$)/g, "'") + "." + s[1]; }
+  function nombre(t){ t = String(t).replace(/chf/i, "").replace(/['’`\s\u00a0\u202f]/g, "").replace(/[.\-–]+$/, "").replace(",", "."); return /^\d+(\.\d+)?$/.test(t) ? +t : NaN; }
+  function melanger(t){ t = t.slice(); for (var i = t.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)), x = t[i]; t[i] = t[j]; t[j] = x; } return t; }
+
+  /* ---------- comptabilité ---------- */
+  function type(se, c){ return se.comptes[c]; }
+  function gaucheFort(ty){ return ty === "A" || ty === "C"; }
+  function livre(se, n){
+    var g = {}; Object.keys(se.comptes).forEach(function(c){ g[c] = {d:[], c:[]}; });
+    Object.keys(se.si || {}).forEach(function(c){ g[c][gaucheFort(type(se, c)) ? "d" : "c"].push(["SI", se.si[c]]); });
+    se.etapes.slice(0, n).forEach(function(e, i){ if (e.t !== "op") return; e.d.forEach(function(l){ g[l[0]].d.push([e.no, l[1]]); }); e.c.forEach(function(l){ g[l[0]].c.push([e.no, l[1]]); }); });
+    return g;
+  }
+  function somme(l){ return l.reduce(function(a, x){ return a + x[1]; }, 0); }
+  function solde(se, g, c){ var v = somme(g[c].d) - somme(g[c].c); return gaucheFort(type(se, c)) ? v : -v; }
+  function totalType(se, g, ty){ return Object.keys(se.comptes).reduce(function(a, c){ return a + (type(se, c) === ty ? solde(se, g, c) : 0); }, 0); }
+  function attendu(se, e, n){
+    var g = livre(se, n), detail, v;
+    if (e.solde){
+      v = solde(se, g, e.solde); var fort = gaucheFort(type(se, e.solde)), plus = g[e.solde][fort ? "d" : "c"], moins = g[e.solde][fort ? "c" : "d"];
+      detail = plus.map(function(x){ return chf(x[1]); }).join(" + ") + moins.map(function(x){ return " − " + chf(x[1]); }).join("") + " = " + chf(v) + ".";
+    } else if (e.total){
+      v = totalType(se, g, e.total);
+      detail = Object.keys(se.comptes).filter(function(c){ return type(se, c) === e.total && solde(se, g, c); }).map(function(c){ return c + " " + chf(solde(se, g, c)); }).join(", ") + ". Total " + chf(v) + ".";
+    } else if (e.res){
+      var p = totalType(se, g, "R"), k = totalType(se, g, "C"); v = p - k;
+      detail = "Produits " + chf(p) + " − charges " + chf(k) + " = " + chf(v) + ". " + (v >= 0 ? "C'est un bénéfice." : "C'est une perte.");
+    } else if (e.bilan){
+      v = totalType(se, g, "A");
+      detail = Object.keys(se.comptes).filter(function(c){ return type(se, c) === "A" && solde(se, g, c); }).map(function(c){ return c + " " + chf(solde(se, g, c)); }).join(", ") + ". Total " + chf(v) + ", identique au passif.";
+    }
+    return {v:v, detail:detail};
+  }
+  function pourquoi(se, c, cote){
+    var ty = type(se, c);
+    if (c === "Compte de résultat") return "Compte de résultat est soldé, le résultat passe dans Privé.";
+    if (c === "Privé") return cote === "d" ? "Privé est débité, la part du propriétaire diminue ou son solde est viré." : "Privé est crédité, la part du propriétaire augmente ou son solde est viré.";
+    var plus = (cote === "d") === gaucheFort(ty);
+    return c + " est " + NOMTYPE[ty] + ". Il " + (plus ? "augmente" : "diminue") + ", donc " + (cote === "d" ? "débit." : "crédit.");
+  }
+
+  /* ---------- accueil ---------- */
+  function info(se){ return etat.s[se.id] || {i:0, r:[], fini:false}; }
+  function accueil(){
+    S = null; vider(); titre.textContent = DATA.titre; document.title = DATA.titreOnglet;
+    vue.appendChild(h("p", {"class":"ec-intro", texte:DATA.intro}));
+    var l = h("ol", {"class":"fc-liste"});
+    DATA.series.forEach(function(se, n){
+      var x = info(se), tot = se.etapes.length, encours = !x.fini && x.i > 0;
+      l.appendChild(h("li", {"class":"fc-paquet"},
+        h("div", {"class":"ec-pq"}, h("p", {"class":"ec-niv", texte:"Série " + (n + 1) + ", " + se.niveau}), h("h2", {"class":"ec-h", texte:se.titre}), h("p", {texte:se.resume}),
+          h("p", {"class":"ec-av", texte: x.fini ? "Terminée, " + justes(se, x) : encours ? "En cours, étape " + (x.i + 1) + " sur " + tot : tot + " étapes, environ " + se.duree + " min"})),
+        h("div", {"class":"fc-actions ec-act"},
+          h("button", {type:"button", "class":"btn" + (x.fini ? " sec" : ""), "aria-label":(x.fini ? "Refaire" : encours ? "Continuer" : "Commencer") + " la série " + se.titre, clic:function(){ if (x.fini) delete etat.s[se.id]; ouvrir(se); }}, x.fini ? "Refaire" : encours ? "Continuer" : "Commencer"),
+          x.fini && ratees(se, x).length ? h("button", {type:"button", "class":"btn", clic:function(){ ouvrir(se, ratees(se, x)); }}, "Revoir mes erreurs") : null)));
+    });
+    vue.appendChild(l);
+    if (memoireSeule) vue.appendChild(h("p", {"class":"fc-note", texte:"Votre progression ne peut pas être enregistrée sur cet appareil. Les exercices restent utilisables pendant cette visite."}));
+  }
+  function evaluees(se){ return se.etapes.filter(function(e){ return !e.ex; }).length; }
+  function ratees(se, x){ var l = []; se.etapes.forEach(function(e, i){ if (!e.ex && x.r[i] > 1) l.push(i); }); return l; }
+  function justes(se, x){ var n = 0; se.etapes.forEach(function(e, i){ if (!e.ex && x.r[i] === 1) n++; }); return n + " sur " + evaluees(se) + " du premier coup"; }
+
+  /* ---------- séance ---------- */
+  function ouvrir(se, liste){
+    var x = info(se); S = {se:se, liste:liste || se.etapes.map(function(e, i){ return i; }), pos:liste ? 0 : x.i, reprise:!!liste, essais:0, fini:false};
+    etape(true);
+  }
+  function etape(){
+    if (S.pos >= S.liste.length) return bilan();
+    var se = S.se, n = S.liste[S.pos], e = se.etapes[n]; S.essais = 0; S.fini = false; S.n = n;
+    vider(); titre.textContent = se.titre; document.title = se.titre + ", " + DATA.titreOnglet;
+    vue.appendChild(h("button", {type:"button", "class":"fc-retour", clic:function(){ accueil(); haut(); focaliser(titre); }}, "← Toutes les séries"));
+    vue.appendChild(h("p", {"class":"fc-pos", texte:"Étape " + (S.pos + 1) + " sur " + S.liste.length}));
+    vue.appendChild(h("div", {"class":"fc-piste", "aria-hidden":"true"}, h("i", {style:"width:" + Math.round(S.pos / S.liste.length * 100) + "%"})));
+    if (S.pos === 0 && se.situation && !S.reprise) vue.appendChild(h("p", {"class":"ec-sit", texte:se.situation}));
+    var b = h("section", {"class":"fc-bloc"}); vue.appendChild(b);
+    b.appendChild(h("p", {"class":"fc-etiq", texte:e.ex ? "Exemple résolu" : e.t === "op" ? "Opération" + (se.si || se.gl ? " " + e.no : "") : e.t === "tri" ? "Classement" : "Calcul"}));
+    var q = h("h2", {"class":"fc-q", id:"ec-q", texte:e.q}); b.appendChild(q);
+    var z = h("div", {"class":"ec-zone"}), f = h("div", {"class":"ec-ret", role:"status"}); b.appendChild(z); b.appendChild(f); S.zone = z; S.ret = f;
+    if (e.ex) exemple(e); else if (e.t === "op") operation(e); else if (e.t === "tri") tri(e); else calcul(e);
+    if (se.si || se.gl) vue.appendChild(grandLivre(se, n, e.t === "num"));
+    haut(); focaliser(q);
+  }
+  function suivant(){
+    var se = S.se, x = etat.s[se.id] || {i:0, r:[], fini:false};
+    S.pos++;
+    if (!S.reprise){ x.i = S.pos; if (S.pos >= S.liste.length) x.fini = true; etat.s[se.id] = x; ecrire(); }
+    etape();
+  }
+  function noter(v){ var x = etat.s[S.se.id] || {i:S.pos, r:[], fini:false}; x.r[S.n] = v; etat.s[S.se.id] = x; ecrire(); }
+  function boutonSuite(){
+    var dernier = S.pos === S.liste.length - 1;
+    var b = h("button", {type:"button", "class":"btn", clic:suivant}, dernier ? "Voir le bilan de la série" : "Suivante →");
+    return h("div", {"class":"fc-actions"}, b);
+  }
+  function aide3(e){
+    return h("div", {"class":"ec-trois"}, h("p", {"class":"ec-t3", texte:"Les trois questions"}),
+      h("ol", null, h("li", {texte:"Quels comptes sont touchés ?"}), h("li", {texte:"De quel type est chaque compte ?"}), h("li", {texte:"Augmente-t-il ou diminue-t-il ?"})));
+  }
+  function journal(se, e){
+    var t = h("table", {"class":"ec-jo"}, h("caption", {"class":"fc-vc", texte:"Écriture juste"}), h("thead", null, h("tr", null, h("th", {scope:"col", texte:"Compte"}), h("th", {scope:"col", "class":"n", texte:"Débit"}), h("th", {scope:"col", "class":"n", texte:"Crédit"}))));
+    var b = h("tbody"); t.appendChild(b);
+    e.d.forEach(function(l){ b.appendChild(h("tr", null, h("th", {scope:"row", texte:l[0]}), h("td", {"class":"n", texte:chf(l[1])}), h("td"))); });
+    e.c.forEach(function(l){ b.appendChild(h("tr", null, h("th", {scope:"row", "class":"cr", texte:l[0]}), h("td"), h("td", {"class":"n", texte:chf(l[1])}))); });
+    return t;
+  }
+  function raisons(se, e){
+    var u = h("ul", {"class":"ec-pq2"});
+    e.d.forEach(function(l){ u.appendChild(h("li", {texte:pourquoi(se, l[0], "d")})); });
+    e.c.forEach(function(l){ u.appendChild(h("li", {texte:pourquoi(se, l[0], "c")})); });
+    return u;
+  }
+  function exemple(e){
+    S.zone.appendChild(raisons(S.se, e)); S.zone.appendChild(journal(S.se, e)); if (e.e) S.zone.appendChild(h("p", {"class":"ec-e", texte:e.e}));
+    S.zone.appendChild(boutonSuite());
+  }
+  function options(se, sel){
+    sel.appendChild(h("option", {value:"", texte:"Choisir un compte"}));
+    var noms = Object.keys(se.comptes);
+    if (se.groupes){
+      ["A", "P", "C", "R", "X"].forEach(function(ty){ var l = noms.filter(function(c){ return type(se, c) === ty; }); if (!l.length) return; var g = h("optgroup", {label:TYPES[ty]}); l.sort(tri2).forEach(function(c){ g.appendChild(h("option", {value:c, texte:c})); }); sel.appendChild(g); });
+    } else noms.sort(tri2).forEach(function(c){ sel.appendChild(h("option", {value:c, texte:c})); });
+  }
+  function tri2(a, b){ return a.localeCompare(b, "fr"); }
+  function operation(e){
+    var se = S.se, saisir = se.montants || e.d.length + e.c.length > 2, champs = {d:[], c:[]};
+    if (e.g) S.zone.appendChild(aide3(e));
+    var f = h("form", {"class":"ec-form", novalidate:true, "aria-labelledby":"ec-q"});
+    [["d", "Débit"], ["c", "Crédit"]].forEach(function(k){
+      var fs = h("fieldset", null, h("legend", {texte:k[1]}));
+      e[k[0]].forEach(function(l, i){
+        var suff = e[k[0]].length > 1 ? " " + (i + 1) : "", id = "ec-" + k[0] + i;
+        var s = h("select", {id:id, "aria-label":"Compte au " + k[1].toLowerCase() + suff}); options(se, s);
+        var m = saisir ? h("input", {type:"text", inputmode:"decimal", autocomplete:"off", placeholder:"Montant", "aria-label":"Montant au " + k[1].toLowerCase() + suff}) : null;
+        champs[k[0]].push({s:s, m:m, v:l[1]});
+        fs.appendChild(h("div", {"class":"ec-lig" + (m ? "" : " fixe")}, s, m || h("span", {"class":"ec-mt", texte:chf(l[1])})));
+      });
+      f.appendChild(fs);
+    });
+    var bt = h("button", {type:"submit", "class":"btn"}, "Vérifier"); f.appendChild(h("div", {"class":"fc-actions"}, bt));
+    f.addEventListener("submit", function(ev){
+      ev.preventDefault(); if (S.fini) return;
+      var vide = null, rep = {d:[], c:[]};
+      ["d", "c"].forEach(function(k){ champs[k].forEach(function(x){ var v = x.m ? nombre(x.m.value) : x.v; if (!x.s.value) vide = vide || x.s; else if (x.m && !x.m.value.trim()) vide = vide || x.m; rep[k].push([x.s.value, v]); }); });
+      if (vide){ message("Complétez chaque ligne avant de vérifier.", ""); vide.focus(); return; }
+      S.essais++;
+      if (pareil(rep.d, e.d) && pareil(rep.c, e.c)) return finir(e, true, f);
+      if (S.essais >= 2) return finir(e, false, f);
+      message(indice(se, e, rep), "faux");
+    });
+    S.zone.appendChild(f);
+  }
+  function cles(l){ return l.map(function(x){ return x[0] + "|" + (Math.round(x[1] * 100) / 100); }).sort().join(";"); }
+  function noms(l){ return l.map(function(x){ return x[0]; }).sort().join(";"); }
+  function pareil(a, b){ return cles(a) === cles(b); }
+  function indice(se, e, r){
+    if (noms(r.d) === noms(e.d) && noms(r.c) === noms(e.c)) return "Les comptes sont justes. Contrôlez les montants, le total des débits doit être égal au total des crédits.";
+    if (noms(r.d) === noms(e.c) && noms(r.c) === noms(e.d)) return "Les comptes sont justes, mais le débit et le crédit sont inversés. Chaque compte augmente-t-il ou diminue-t-il ?";
+    var ok = []; ["d", "c"].forEach(function(k){ var l = e[k].map(function(x){ return x[0]; }); r[k].forEach(function(x){ if (l.indexOf(x[0]) >= 0) ok.push(x[0] + " au " + (k === "d" ? "débit" : "crédit")); }); });
+    return (ok.length ? "C'est juste pour " + ok.join(" et ") + ". Revoyez l'autre côté." : "Ce n'est pas encore ça.") + " " + (e.i || "Quels comptes sont touchés, et chacun augmente-t-il ou diminue-t-il ?") + " Il vous reste un essai.";
+  }
+  function message(t, c){ S.ret.className = "ec-ret" + (c ? " " + c : " info"); S.ret.textContent = ""; S.ret.appendChild(h("p", {texte:t})); }
+  function verrouiller(f){ Array.prototype.forEach.call(f.querySelectorAll("select,input"), function(x){ x.disabled = true; }); var b = f.querySelector("button[type=submit]"); if (b) b.parentNode.remove(); }
+  function finir(e, juste, f){
+    S.fini = true; noter(juste ? S.essais : 3); verrouiller(f);
+    var r = S.ret; r.className = "ec-ret " + (juste ? "juste" : "faux"); r.textContent = "";
+    var t = h("p", {"class":"ec-verdict", texte: juste ? (S.essais === 1 ? "Juste." : "Juste, au deuxième essai.") : e.t === "op" ? "Voici l'écriture juste." : "Voici la réponse."}); r.appendChild(t);
+    if (e.t === "op"){ if (!juste) r.appendChild(journal(S.se, e)); r.appendChild(raisons(S.se, e)); }
+    if (e.t === "num"){ var a = attendu(S.se, e, S.n); if (!juste) r.appendChild(h("p", {"class":"ec-rep", texte:e.res ? (a.v >= 0 ? "Bénéfice de " : "Perte de ") + chf(Math.abs(a.v)) : chf(a.v)})); r.appendChild(h("p", {texte:a.detail})); }
+    if (e.e) r.appendChild(h("p", {"class":"ec-e", texte:e.e}));
+    r.appendChild(boutonSuite());
+    var g = document.getElementById("ec-gl"); if (g && e.t === "op"){ var o = g.open; g.replaceWith(grandLivre(S.se, S.n + 1, o)); }
+    focaliser(t); try { r.scrollIntoView({block:"nearest"}); } catch(x){}
+  }
+  function tri(e){
+    var f = h("form", {"class":"ec-form", novalidate:true, "aria-labelledby":"ec-q"}), u = h("ul", {"class":"ec-tri"}), items = melanger(e.items), sels = [];
+    items.forEach(function(it, i){
+      var s = h("select", {id:"ec-t" + i}); s.appendChild(h("option", {value:"", texte:"Choisir"})); e.opts.forEach(function(o, j){ s.appendChild(h("option", {value:String(j), texte:o})); });
+      sels.push(s); u.appendChild(h("li", null, h("label", {"for":"ec-t" + i, texte:it[0]}), s, h("span", {"class":"ec-ok"})));
+    });
+    f.appendChild(u); f.appendChild(h("div", {"class":"fc-actions"}, h("button", {type:"submit", "class":"btn"}, "Vérifier")));
+    f.addEventListener("submit", function(ev){
+      ev.preventDefault(); if (S.fini) return;
+      var vide = sels.filter(function(s){ return !s.value; })[0]; if (vide){ message("Répondez à chaque ligne avant de vérifier.", ""); vide.focus(); return; }
+      S.essais++; var faux = 0;
+      sels.forEach(function(s, i){ var ok = +s.value === items[i][1], li = s.parentNode; if (!ok) faux++; li.className = ok ? "ok" : "ko"; li.lastChild.textContent = ok ? "Juste" : "À revoir"; });
+      if (!faux) return finir(e, true, f);
+      if (S.essais >= 2){ sels.forEach(function(s, i){ var li = s.parentNode; if (+s.value !== items[i][1]) li.lastChild.textContent = "Réponse, " + e.opts[items[i][1]]; }); return finir(e, false, f); }
+      message((faux > 1 ? faux + " lignes sont à revoir." : "Une ligne est à revoir.") + " Il vous reste un essai.", "faux");
+    });
+    S.zone.appendChild(f);
+  }
+  function calcul(e){
+    var a = attendu(S.se, e, S.n), f = h("form", {"class":"ec-form", novalidate:true, "aria-labelledby":"ec-q"}), s = null;
+    if (e.res){ s = h("select", {"aria-label":"Bénéfice ou perte"}, h("option", {value:"", texte:"Choisir"}), h("option", {value:"1", texte:"Bénéfice"}), h("option", {value:"-1", texte:"Perte"})); }
+    var m = h("input", {type:"text", inputmode:"decimal", autocomplete:"off", placeholder:"Montant", "aria-label":"Montant en francs"});
+    f.appendChild(h("div", {"class":"ec-lig"}, s, m)); f.appendChild(h("div", {"class":"fc-actions"}, h("button", {type:"submit", "class":"btn"}, "Vérifier")));
+    f.addEventListener("submit", function(ev){
+      ev.preventDefault(); if (S.fini) return;
+      if (s && !s.value){ message("Choisissez bénéfice ou perte.", ""); s.focus(); return; }
+      var v = nombre(m.value); if (isNaN(v)){ message("Écrivez un montant, par exemple 1'250.00.", ""); m.focus(); return; }
+      S.essais++;
+      if (Math.abs(v - Math.abs(a.v)) < 0.005 && (!s || (+s.value > 0) === (a.v >= 0))) return finir(e, true, f);
+      if (S.essais >= 2) return finir(e, false, f);
+      message((e.i || "Reprenez les montants dans le grand livre, plus bas.") + " Il vous reste un essai.", "faux");
+    });
+    S.zone.appendChild(f);
+  }
+  /* ---------- grand livre, comptes en T ---------- */
+  function grandLivre(se, n, ouvert){
+    var g = livre(se, n), d = h("details", {"class":"ec-gl", id:"ec-gl", open:ouvert}), z = h("div", {"class":"ec-ts"});
+    d.appendChild(h("summary", {texte:"Grand livre"}));
+    Object.keys(se.comptes).forEach(function(c){
+      var x = g[c]; if (!x.d.length && !x.c.length) return;
+      var t = h("table", {"class":"ec-t"}, h("caption", {texte:c}), h("thead", null, h("tr", null, h("th", {scope:"col", texte:"Débit"}), h("th", {scope:"col", texte:"Crédit"})))), b = h("tbody"); t.appendChild(b);
+      function cel(l){ return l ? h("td", null, h("span", {"class":"ec-no", texte:l[0] === "SI" ? "SI" : l[0] + "."}), h("span", {texte:chf(l[1])})) : h("td"); }
+      for (var i = 0; i < Math.max(x.d.length, x.c.length); i++) b.appendChild(h("tr", null, cel(x.d[i]), cel(x.c[i])));
+      z.appendChild(t);
+    });
+    d.appendChild(h("p", {"class":"ec-lg", texte:"SI, solde initial. Les numéros renvoient aux opérations."})); d.appendChild(z);
+    return d;
+  }
+  function bilan(){
+    var se = S.se, x = info(se), rep = S.reprise, liste = S.liste;
+    vider(); titre.textContent = se.titre;
+    var ra = ratees(se, x), b = h("section", {"class":"fc-bloc"}), t = h("h2", {texte: rep ? "Erreurs revues" : "Série terminée"}); b.appendChild(t);
+    b.appendChild(h("p", {"class":"fc-chiffre", texte:justes(se, x).split(" ")[0] + " / " + evaluees(se)})); b.appendChild(h("p", {texte:"réponses justes du premier coup"}));
+    if (ra.length) b.appendChild(h("p", {"class":"fc-doux", texte:"Revenez sur " + (ra.length > 1 ? "les " + ra.length + " étapes ratées" : "l'étape ratée") + " tout de suite, puis refaites la série dans quelques jours."}));
+    else b.appendChild(h("p", {"class":"fc-doux", texte:"Tout est juste du premier coup. Passez à la suite, puis revenez dans quelques jours pour vérifier que c'est resté."}));
+    var i = DATA.series.indexOf(se), suite = DATA.series[i + 1];
+    b.appendChild(h("div", {"class":"fc-actions"},
+      ra.length ? h("button", {type:"button", "class":"btn", clic:function(){ ouvrir(se, ra); }}, "Revoir mes erreurs") : null,
+      suite ? h("button", {type:"button", "class":"btn" + (ra.length ? " sec" : ""), clic:function(){ if (info(suite).fini) delete etat.s[suite.id]; ouvrir(suite); }}, "Série suivante") : null,
+      h("button", {type:"button", "class":"btn discret", clic:function(){ accueil(); haut(); focaliser(titre); }}, "Toutes les séries")));
+    vue.appendChild(b); haut(); focaliser(t); dire(justes(se, x));
+  }
+  DATA.series.forEach(function(se){ var k = 0; se.etapes.forEach(function(e){ if (e.t === "op") e.no = ++k; }); });
+  if (typeof window.__EC_TEST === "function") window.__EC_TEST({DATA:DATA, livre:livre, solde:solde, totalType:totalType, attendu:attendu});
+  accueil();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,965 @@
+{
+ "titre": "Le journal, le grand livre et la clôture",
+ "classe": "1re CFC",
+ "cours": "cfc-comptabilite",
+ "chapitre": "c5",
+ "config": {
+  "cible": 3,
+  "focus": 2,
+  "parFocus": 4,
+  "revisions": 2,
+  "ok2": 3,
+  "ok3": 4
+ },
+ "competences": [
+  {
+   "id": "jo",
+   "nom": "Le journal et le grand livre",
+   "pre": [],
+   "rappel": [
+    "Le journal enregistre les opérations dans l'ordre du temps.",
+    "Le grand livre range les mêmes montants compte par compte.",
+    "Une écriture contient la date, le numéro de pièce, le libellé, les comptes et le montant."
+   ],
+   "lecon": {
+    "objectif": "Passer une écriture au journal et la reporter au grand livre.",
+    "points": [
+     "Le journal suit l'ordre chronologique. Une ligne par opération, avec le compte débité et le compte crédité.",
+     "Le grand livre réunit tous les comptes. Chaque montant du journal y est reporté du même côté.",
+     "Chaque écriture s'appuie sur une pièce, par exemple une facture ou un relevé."
+    ],
+    "exemple": {
+     "situation": "Le 4 mars, l'entreprise paie son loyer de 1'600.00 par la banque.",
+     "etapes": [
+      "Au journal, 4 mars, Débit Loyers / Crédit Banque (n/avoir), 1'600.00.",
+      "Au grand livre, 1'600.00 au débit du compte Loyers.",
+      "Au grand livre toujours, 1'600.00 au crédit du compte Banque (n/avoir)."
+     ]
+    },
+    "guide": {
+     "id": "g-jo",
+     "q": "Où regarde-t-on pour connaître le solde de la caisse ?",
+     "a": [
+      "Au grand livre",
+      "Au journal",
+      "Dans la dernière facture"
+     ],
+     "h": "Quel document range les montants par compte ?",
+     "e": "Le grand livre réunit tous les mouvements d'un même compte."
+    }
+   }
+  },
+  {
+   "id": "co",
+   "nom": "L'écriture composée",
+   "pre": [
+    "jo"
+   ],
+   "rappel": [
+    "Une écriture composée touche plus de deux comptes.",
+    "Le total des débits est toujours égal au total des crédits.",
+    "Un bien acheté entre pour son prix total, même s'il est payé en plusieurs fois."
+   ],
+   "lecon": {
+    "objectif": "Enregistrer une opération qui touche plus de deux comptes.",
+    "points": [
+     "Certaines opérations touchent trois comptes ou plus. On les enregistre en une seule écriture composée.",
+     "Commencez par le montant total, puis répartissez-le entre les autres comptes.",
+     "Contrôlez à la fin. Le total des débits doit être égal au total des crédits."
+    ],
+    "exemple": {
+     "situation": "Un véhicule de 25'000.00 est acheté. Le garage reprend l'ancien pour 6'000.00, le solde est payé par la banque.",
+     "etapes": [
+      "Le nouveau véhicule entre. Débit Véhicules, 25'000.00.",
+      "L'ancien sort. Crédit Véhicules, 6'000.00.",
+      "Le solde est payé. Crédit Banque (n/avoir), 19'000.00. Les crédits font aussi 25'000.00."
+     ]
+    },
+    "guide": {
+     "id": "g-co",
+     "q": "Un bureau de 2'000.00 est payé 500.00 en espèces, le solde à crédit. Quel montant inscrit-on au débit de Mobilier ?",
+     "a": [
+      "2'000.00",
+      "500.00",
+      "1'500.00"
+     ],
+     "h": "Combien vaut le bureau ?",
+     "e": "Le bureau entre pour son prix total. Les crédits sont Caisse 500.00 et Autres dettes 1'500.00."
+    }
+   }
+  },
+  {
+   "id": "fa",
+   "nom": "Facture comptabilisée ou non",
+   "pre": [
+    "jo"
+   ],
+   "rappel": [
+    "Facture déjà comptabilisée, le paiement solde la dette ou la créance.",
+    "Facture pas encore comptabilisée, on passe la charge ou le produit directement contre l'argent.",
+    "Ne comptez jamais deux fois la même charge."
+   ],
+   "lecon": {
+    "objectif": "Choisir la bonne écriture au moment d'un paiement.",
+    "points": [
+     "Quand la facture est déjà comptabilisée, la dette existe. Le paiement débite cette dette.",
+     "Quand la facture n'a pas été comptabilisée, le paiement débite directement la charge ou l'actif.",
+     "Pour les clients, le raisonnement est le même avec Créances clients et le compte de produit."
+    ],
+    "exemple": {
+     "situation": "L'entreprise paie 350.00 de publicité par la banque.",
+     "etapes": [
+      "Si la facture était comptabilisée, Débit Autres dettes / Crédit Banque (n/avoir).",
+      "Si elle ne l'était pas, Débit Publicité / Crédit Banque (n/avoir).",
+      "Dans les deux cas, la charge n'apparaît qu'une seule fois."
+     ]
+    },
+    "guide": {
+     "id": "g-fa",
+     "q": "Un client paie en espèces une facture déjà comptabilisée. Quel compte est crédité ?",
+     "a": [
+      "Créances clients",
+      "Ventes de marchandises",
+      "Caisse"
+     ],
+     "h": "Le produit a-t-il déjà été enregistré ?",
+     "e": "La vente a été enregistrée à l'envoi de la facture. Le paiement solde la créance."
+    }
+   }
+  },
+  {
+   "id": "ex",
+   "nom": "Corriger une erreur",
+   "pre": [
+    "jo"
+   ],
+   "rappel": [
+    "Une écriture validée ne s'efface pas.",
+    "L'extourne reprend l'écriture fausse avec le débit et le crédit inversés.",
+    "On passe ensuite l'écriture juste."
+   ],
+   "lecon": {
+    "objectif": "Corriger une écriture fausse par une extourne.",
+    "points": [
+     "On n'efface jamais une écriture validée. Le journal doit garder la trace de la correction.",
+     "L'extourne est la même écriture avec débit et crédit inversés. Elle annule l'erreur.",
+     "On passe ensuite l'écriture juste."
+    ],
+    "exemple": {
+     "situation": "Une facture de téléphone de 90.00 a été passée Débit Publicité / Crédit Autres dettes.",
+     "etapes": [
+      "Extourne, Débit Autres dettes / Crédit Publicité, 90.00.",
+      "Écriture juste, Débit Frais d'administration / Crédit Autres dettes, 90.00.",
+      "Publicité revient à zéro, la charge est dans le bon compte."
+     ]
+    },
+    "guide": {
+     "id": "g-ex",
+     "q": "L'écriture fausse est Débit Caisse / Crédit Poste. Quelle est son extourne ?",
+     "a": [
+      "Débit Poste / Crédit Caisse",
+      "Débit Caisse / Crédit Poste",
+      "Débit Caisse / Crédit Banque (n/avoir)"
+     ],
+     "h": "Inversez les deux côtés.",
+     "e": "L'extourne inverse le débit et le crédit, elle annule l'écriture fausse."
+    }
+   }
+  },
+  {
+   "id": "pv",
+   "nom": "Le compte Privé",
+   "pre": [
+    "jo"
+   ],
+   "rappel": [
+    "Le compte Privé enregistre ce que le propriétaire prélève pour ses besoins personnels.",
+    "Un prélèvement s'inscrit au débit de Privé.",
+    "Un prélèvement n'est ni un salaire ni une charge."
+   ],
+   "lecon": {
+    "objectif": "Enregistrer les prélèvements du propriétaire.",
+    "points": [
+     "Dans une raison individuelle, le propriétaire ne reçoit pas de salaire. Il prélève de l'argent ou des marchandises.",
+     "Chaque prélèvement s'inscrit au débit du compte Privé.",
+     "Ce n'est pas une charge, donc le résultat ne change pas."
+    ],
+    "exemple": {
+     "situation": "Le propriétaire d'un kiosque prend 200.00 dans la caisse pour ses courses.",
+     "etapes": [
+      "L'argent sort pour un besoin personnel, pas pour l'entreprise.",
+      "Débit Privé, 200.00.",
+      "Crédit Caisse, 200.00. Le résultat du kiosque ne change pas."
+     ]
+    },
+    "guide": {
+     "id": "g-pv",
+     "q": "La propriétaire paie ses vacances avec le compte bancaire de l'entreprise. Quel compte est débité ?",
+     "a": [
+      "Privé",
+      "Salaires",
+      "Autres charges d'exploitation"
+     ],
+     "h": "Est-ce une dépense de l'entreprise ?",
+     "e": "Les vacances sont une dépense personnelle. On débite Privé."
+    }
+   }
+  },
+  {
+   "id": "bo",
+   "nom": "Le bouclement",
+   "pre": [
+    "pv",
+    "co"
+   ],
+   "rappel": [
+    "Le bénéfice est viré au crédit de Privé, une perte à son débit.",
+    "Le solde de Privé est ensuite viré au Capital.",
+    "Ce solde montre la variation de la fortune nette."
+   ],
+   "lecon": {
+    "objectif": "Passer du résultat au nouveau capital.",
+    "points": [
+     "Premier virement, le résultat va dans Privé. Un bénéfice s'inscrit au crédit, une perte au débit.",
+     "Deuxième virement, le solde de Privé va dans Capital.",
+     "Ce solde réunit le résultat et les prélèvements. Il montre la variation de la fortune nette."
+    ],
+    "exemple": {
+     "situation": "Capital initial 30'000.00, bénéfice 12'000.00, prélèvements 9'000.00.",
+     "etapes": [
+      "Débit Compte de résultat / Crédit Privé, 12'000.00.",
+      "Solde de Privé, 12'000.00 − 9'000.00 = 3'000.00. Débit Privé / Crédit Capital, 3'000.00.",
+      "Nouveau capital, 33'000.00."
+     ]
+    },
+    "guide": {
+     "id": "g-bo",
+     "q": "Bénéfice 8'000.00, prélèvements 10'000.00. Que devient le capital ?",
+     "a": [
+      "Il diminue de 2'000.00",
+      "Il augmente de 8'000.00",
+      "Il diminue de 10'000.00"
+     ],
+     "h": "Comparez le bénéfice et les prélèvements.",
+     "e": "8'000.00 − 10'000.00 = − 2'000.00. Le propriétaire a prélevé plus que le bénéfice."
+    }
+   }
+  }
+ ],
+ "questions": [
+  {
+   "id": "jo1",
+   "c": "jo",
+   "k": "b",
+   "q": "Dans quel document trouve-t-on les opérations dans l'ordre des dates ?",
+   "a": [
+    "Le journal",
+    "Le grand livre",
+    "Le bilan",
+    "Le compte de résultat"
+   ],
+   "e": "Le journal suit l'ordre chronologique.",
+   "d": 1
+  },
+  {
+   "id": "jo2",
+   "c": "jo",
+   "k": "b",
+   "q": "Que fait-on après avoir passé une écriture au journal ?",
+   "a": [
+    "On la reporte au grand livre",
+    "On établit le bilan final",
+    "On détruit la facture",
+    "On ferme les comptes"
+   ],
+   "e": "Chaque montant du journal est reporté dans les comptes touchés."
+  },
+  {
+   "id": "jo3",
+   "c": "jo",
+   "k": "b",
+   "q": "À quoi sert le numéro de pièce dans une écriture ?",
+   "a": [
+    "À retrouver le justificatif",
+    "À calculer le solde",
+    "À classer les comptes",
+    "À fixer la date du paiement"
+   ],
+   "e": "Il relie l'écriture à la facture, à la quittance ou au relevé."
+  },
+  {
+   "id": "jo4",
+   "c": "jo",
+   "k": "b",
+   "q": "L'entreprise paie les salaires par la banque. Quelle est l'écriture au journal ?",
+   "a": [
+    "Débit Salaires / Crédit Banque (n/avoir)",
+    "Débit Banque (n/avoir) / Crédit Salaires",
+    "Débit Privé / Crédit Banque (n/avoir)",
+    "Débit Salaires / Crédit Caisse"
+   ],
+   "e": "Les salaires sont une charge, au débit. La banque diminue au crédit."
+  },
+  {
+   "id": "jo5",
+   "c": "jo",
+   "k": "t",
+   "q": "Au journal, une écriture indique 700.00 au débit de Caisse. Au grand livre, on lit 700.00 au crédit de Caisse. Que constatez-vous ?",
+   "a": [
+    "Une erreur de report",
+    "Une écriture composée",
+    "Une extourne correcte",
+    "Un solde final"
+   ],
+   "e": "Le montant se reporte toujours du même côté qu'au journal."
+  },
+  {
+   "id": "jo6",
+   "c": "jo",
+   "k": "t",
+   "q": "Voici une écriture. Débit Créances clients / Crédit Honoraires, 1'100.00. Quel libellé convient ?",
+   "a": [
+    "Facture envoyée à une cliente",
+    "Paiement reçu d'une cliente",
+    "Facture reçue d'un fournisseur",
+    "Conseil payé en espèces"
+   ],
+   "e": "La créance augmente et le produit est enregistré. La cliente n'a pas encore payé."
+  },
+  {
+   "id": "jo7",
+   "c": "jo",
+   "k": "t",
+   "q": "Un chef veut savoir combien l'entreprise a dépensé en publicité cette année. Que lui conseillez-vous ?",
+   "a": [
+    "Lire le compte Publicité au grand livre",
+    "Lire tout le journal depuis janvier",
+    "Lire le compte Caisse",
+    "Lire le bilan initial"
+   ],
+   "e": "Le grand livre réunit toutes les écritures de publicité dans un seul compte."
+  },
+  {
+   "id": "jo8",
+   "c": "jo",
+   "k": "t",
+   "q": "Voici un relevé bancaire. Débit pour la prime d'assurance du local, 640.00. La facture n'était pas comptabilisée. Quelle est l'écriture dans vos comptes ?",
+   "a": [
+    "Débit Assurances / Crédit Banque (n/avoir)",
+    "Débit Banque (n/avoir) / Crédit Assurances",
+    "Débit Autres dettes / Crédit Banque (n/avoir)",
+    "Débit Frais de véhicules / Crédit Banque (n/avoir)"
+   ],
+   "e": "L'assurance du local est une charge. La banque diminue au crédit.",
+   "w": {
+    "1": "Le mot débit du relevé est écrit du point de vue de la banque. Chez vous, la banque diminue, donc crédit."
+   }
+  },
+  {
+   "id": "co1",
+   "c": "co",
+   "k": "b",
+   "q": "Quand utilise-t-on une écriture composée ?",
+   "a": [
+    "Quand l'opération touche plus de deux comptes",
+    "Quand le montant dépasse 1'000.00",
+    "Quand le client paie en retard",
+    "Quand on corrige une erreur"
+   ],
+   "e": "Par exemple, un achat payé en partie par la banque et en partie à crédit.",
+   "d": 1
+  },
+  {
+   "id": "co2",
+   "c": "co",
+   "k": "b",
+   "q": "Quelle règle vaut pour toute écriture composée ?",
+   "a": [
+    "Le total des débits égale celui des crédits",
+    "Il y a autant de comptes débités que crédités",
+    "Le premier compte est toujours la caisse",
+    "Les montants sont tous différents"
+   ],
+   "e": "Le nombre de comptes peut être différent de chaque côté, mais pas le total."
+  },
+  {
+   "id": "co3",
+   "c": "co",
+   "k": "b",
+   "q": "Une machine de 6'000.00 est payée 2'500.00 par la banque, le solde à crédit. Quel montant va au crédit d'Autres dettes ?",
+   "a": [
+    "3'500.00",
+    "6'000.00",
+    "2'500.00",
+    "8'500.00"
+   ],
+   "e": "6'000.00 − 2'500.00 = 3'500.00."
+  },
+  {
+   "id": "co4",
+   "c": "co",
+   "k": "b",
+   "q": "Un immeuble de 500'000.00 est financé par une hypothèque de 380'000.00, le solde par la banque. Combien sort de la banque ?",
+   "a": [
+    "120'000.00",
+    "380'000.00",
+    "500'000.00",
+    "880'000.00"
+   ],
+   "e": "500'000.00 − 380'000.00 = 120'000.00."
+  },
+  {
+   "id": "co5",
+   "c": "co",
+   "k": "t",
+   "q": "Un véhicule de 28'000.00 est acheté. L'ancien est repris pour 9'000.00 et 4'000.00 sont payés par la banque. Combien reste-t-il à payer ?",
+   "a": [
+    "15'000.00",
+    "19'000.00",
+    "24'000.00",
+    "13'000.00"
+   ],
+   "e": "28'000.00 − 9'000.00 − 4'000.00 = 15'000.00, au crédit d'Autres dettes."
+  },
+  {
+   "id": "co6",
+   "c": "co",
+   "k": "t",
+   "q": "Voici une écriture. Débit Mobilier 1'200.00 et Frais d'administration 80.00, crédit Banque (n/avoir) 1'250.00. Que faut-il corriger ?",
+   "a": [
+    "Les débits et les crédits ne sont pas égaux",
+    "Il manque un compte de produit",
+    "Le mobilier doit être au crédit",
+    "Une écriture ne peut pas avoir deux débits"
+   ],
+   "e": "1'200.00 + 80.00 = 1'280.00. Il manque 30.00 au crédit, ou un montant est faux."
+  },
+  {
+   "id": "co7",
+   "c": "co",
+   "k": "t",
+   "q": "L'entreprise paie à la banque 900.00 d'amortissement d'emprunt et 100.00 d'intérêts. Quels comptes sont débités ?",
+   "a": [
+    "Emprunt bancaire 900.00 et Charges financières 100.00",
+    "Charges financières 1'000.00",
+    "Emprunt bancaire 1'000.00",
+    "Amortissements 900.00 et Charges financières 100.00"
+   ],
+   "e": "Rembourser un emprunt diminue la dette. Seuls les intérêts sont une charge.",
+   "w": {
+    "3": "Le compte Amortissements mesure la perte de valeur d'un bien. Ici, on rembourse une dette."
+   }
+  },
+  {
+   "id": "co8",
+   "c": "co",
+   "k": "t",
+   "q": "Un client paie sa facture comptabilisée de 1'500.00, dont 400.00 en espèces et le reste par la banque. Combien inscrit-on au crédit de Créances clients ?",
+   "a": [
+    "1'500.00",
+    "400.00",
+    "1'100.00",
+    "1'900.00"
+   ],
+   "e": "La créance disparaît entièrement. Au débit, Caisse 400.00 et Banque (n/avoir) 1'100.00."
+  },
+  {
+   "id": "fa1",
+   "c": "fa",
+   "k": "b",
+   "q": "L'entreprise paie une facture déjà comptabilisée. Que solde le paiement ?",
+   "a": [
+    "La dette enregistrée à la réception",
+    "La charge enregistrée à la réception",
+    "Le capital du propriétaire",
+    "La créance envers le client"
+   ],
+   "e": "La charge a été comptée à la réception. Il reste seulement la dette à solder.",
+   "d": 1
+  },
+  {
+   "id": "fa2",
+   "c": "fa",
+   "k": "b",
+   "q": "La facture du garage n'a pas été comptabilisée. Vous la payez en espèces. Quel compte est débité ?",
+   "a": [
+    "Frais de véhicules",
+    "Autres dettes",
+    "Caisse",
+    "Véhicules"
+   ],
+   "e": "Aucune dette n'a été enregistrée. La charge passe directement contre la caisse."
+  },
+  {
+   "id": "fa3",
+   "c": "fa",
+   "k": "b",
+   "q": "Un magasin comptabilise une facture reçue pour des marchandises. Quelle est l'écriture ?",
+   "a": [
+    "Débit Achats de marchandises / Crédit Dettes fournisseurs",
+    "Débit Dettes fournisseurs / Crédit Achats de marchandises",
+    "Débit Achats de marchandises / Crédit Banque (n/avoir)",
+    "Débit Ventes de marchandises / Crédit Dettes fournisseurs"
+   ],
+   "e": "L'achat est une charge, au débit. La dette augmente au crédit."
+  },
+  {
+   "id": "fa4",
+   "c": "fa",
+   "k": "b",
+   "q": "Le même magasin paie cette facture de marchandises par la banque. Quelle est l'écriture ?",
+   "a": [
+    "Débit Dettes fournisseurs / Crédit Banque (n/avoir)",
+    "Débit Achats de marchandises / Crédit Banque (n/avoir)",
+    "Débit Banque (n/avoir) / Crédit Dettes fournisseurs",
+    "Débit Autres dettes / Crédit Banque (n/avoir)"
+   ],
+   "e": "La dette diminue au débit, la banque au crédit.",
+   "w": {
+    "1": "L'achat a déjà été enregistré à la réception de la facture."
+   }
+  },
+  {
+   "id": "fa5",
+   "c": "fa",
+   "k": "t",
+   "q": "Une facture de publicité de 800.00 est passée en charge à la réception, puis une deuxième fois au paiement. Quelle est la conséquence ?",
+   "a": [
+    "Le résultat est trop faible de 800.00",
+    "Le résultat est trop élevé de 800.00",
+    "Le résultat est juste",
+    "La caisse est trop élevée de 800.00"
+   ],
+   "e": "La charge est comptée deux fois. De plus, la dette reste ouverte alors qu'elle est payée."
+  },
+  {
+   "id": "fa6",
+   "c": "fa",
+   "k": "t",
+   "q": "Un client paie par la poste une vente de marchandises qui n'a pas été comptabilisée. Quelle est l'écriture ?",
+   "a": [
+    "Débit Poste / Crédit Ventes de marchandises",
+    "Débit Poste / Crédit Créances clients",
+    "Débit Créances clients / Crédit Ventes de marchandises",
+    "Débit Ventes de marchandises / Crédit Poste"
+   ],
+   "e": "Aucune créance n'existe. Le produit passe directement contre la poste."
+  },
+  {
+   "id": "fa7",
+   "c": "fa",
+   "k": "t",
+   "q": "Le compte Autres dettes montre encore 450.00 pour une facture payée le mois passé. Quelle est l'erreur la plus probable ?",
+   "a": [
+    "Le paiement a été débité dans une charge",
+    "Le paiement a été débité dans Autres dettes",
+    "La facture n'a pas été comptabilisée",
+    "Le fournisseur a envoyé un rappel"
+   ],
+   "e": "La dette n'a pas été soldée. Le paiement a sans doute été inscrit une deuxième fois en charge."
+  },
+  {
+   "id": "fa8",
+   "c": "fa",
+   "k": "t",
+   "q": "Le vendeur accorde un rabais de 60.00 sur un meuble acheté à crédit et déjà comptabilisé. Quelle est l'écriture ?",
+   "a": [
+    "Débit Autres dettes / Crédit Mobilier",
+    "Débit Mobilier / Crédit Autres dettes",
+    "Débit Caisse / Crédit Mobilier",
+    "Débit Autres dettes / Crédit Ventes de marchandises"
+   ],
+   "e": "La dette diminue au débit. Le meuble a coûté moins cher, Mobilier diminue au crédit."
+  },
+  {
+   "id": "ex1",
+   "c": "ex",
+   "k": "b",
+   "q": "Comment annule-t-on une écriture fausse ?",
+   "a": [
+    "En l'inversant par une extourne",
+    "En l'effaçant du journal",
+    "En modifiant son montant",
+    "En changeant sa date"
+   ],
+   "e": "L'extourne annule l'erreur et le journal garde la trace.",
+   "d": 1
+  },
+  {
+   "id": "ex2",
+   "c": "ex",
+   "k": "b",
+   "q": "L'écriture fausse est Débit Loyers / Crédit Banque (n/avoir). Quelle est son extourne ?",
+   "a": [
+    "Débit Banque (n/avoir) / Crédit Loyers",
+    "Débit Loyers / Crédit Banque (n/avoir)",
+    "Débit Loyers / Crédit Caisse",
+    "Débit Caisse / Crédit Loyers"
+   ],
+   "e": "L'extourne inverse le débit et le crédit."
+  },
+  {
+   "id": "ex3",
+   "c": "ex",
+   "k": "b",
+   "q": "Que passe-t-on après l'extourne ?",
+   "a": [
+    "L'écriture juste",
+    "Une deuxième extourne",
+    "Le bilan final",
+    "Rien, la correction est terminée"
+   ],
+   "e": "L'extourne remet les comptes à zéro. Il faut encore enregistrer la vraie opération."
+  },
+  {
+   "id": "ex4",
+   "c": "ex",
+   "k": "b",
+   "q": "Pourquoi ne peut-on pas effacer une écriture validée ?",
+   "a": [
+    "Il faut garder une trace des corrections",
+    "Le journal est imprimé chaque jour",
+    "Le client doit donner son accord",
+    "La banque conserve une copie"
+   ],
+   "e": "Une comptabilité doit rester vérifiable. La correction est visible, avec sa raison."
+  },
+  {
+   "id": "ex5",
+   "c": "ex",
+   "k": "t",
+   "q": "Un achat de mobilier à crédit de 300.00 a été passé Débit Frais d'administration / Crédit Autres dettes. Quel compte est crédité dans l'extourne ?",
+   "a": [
+    "Frais d'administration",
+    "Mobilier",
+    "Autres dettes",
+    "Caisse"
+   ],
+   "e": "L'extourne est Débit Autres dettes / Crédit Frais d'administration."
+  },
+  {
+   "id": "ex6",
+   "c": "ex",
+   "k": "t",
+   "q": "Une facture de 540.00 a été enregistrée pour 450.00, dans les bons comptes. Quelle est la méthode de correction ?",
+   "a": [
+    "Extourner 450.00, puis passer 540.00",
+    "Extourner 540.00, puis passer 450.00",
+    "Effacer 450.00 et écrire 540.00",
+    "Attendre la facture suivante"
+   ],
+   "e": "On annule ce qui a été écrit, donc 450.00. On enregistre ensuite le montant juste."
+  },
+  {
+   "id": "ex7",
+   "c": "ex",
+   "k": "t",
+   "q": "Après une extourne, le compte Publicité montre 120.00 au débit et 120.00 au crédit. Que signifie ce résultat ?",
+   "a": [
+    "L'erreur est annulée dans ce compte",
+    "Il manque encore une extourne",
+    "L'entreprise a gagné 120.00",
+    "Le compte est faux de 240.00"
+   ],
+   "e": "Les deux montants se compensent. Le solde du compte est nul."
+  },
+  {
+   "id": "ex8",
+   "c": "ex",
+   "k": "t",
+   "q": "Un apprenti a payé le loyer par la banque, mais l'a crédité à la Poste. Il veut seulement passer Débit Loyers / Crédit Banque (n/avoir). Que lui manque-t-il ?",
+   "a": [
+    "L'extourne de la première écriture",
+    "Une écriture au compte Privé",
+    "Une deuxième facture du propriétaire",
+    "Rien, sa correction suffit"
+   ],
+   "e": "Sans extourne, le loyer serait compté deux fois et la poste resterait fausse."
+  },
+  {
+   "id": "pv1",
+   "c": "pv",
+   "k": "b",
+   "q": "Que reçoit le compte Privé pendant l'année ?",
+   "a": [
+    "Les prélèvements personnels du propriétaire",
+    "Les salaires des employés",
+    "Les bénéfices des clients",
+    "Les achats de marchandises"
+   ],
+   "e": "Le propriétaire y inscrit ce qu'il prend pour lui.",
+   "d": 1
+  },
+  {
+   "id": "pv2",
+   "c": "pv",
+   "k": "b",
+   "q": "La propriétaire retire 700.00 de la banque pour ses besoins personnels. Quelle est l'écriture ?",
+   "a": [
+    "Débit Privé / Crédit Banque (n/avoir)",
+    "Débit Salaires / Crédit Banque (n/avoir)",
+    "Débit Banque (n/avoir) / Crédit Privé",
+    "Débit Capital / Crédit Caisse"
+   ],
+   "e": "Le prélèvement s'inscrit au débit de Privé. La banque diminue au crédit."
+  },
+  {
+   "id": "pv3",
+   "c": "pv",
+   "k": "b",
+   "q": "Quel est l'effet d'un prélèvement privé sur le résultat ?",
+   "a": [
+    "Aucun effet",
+    "Il diminue",
+    "Il augmente"
+   ],
+   "e": "Privé n'est pas un compte de charge."
+  },
+  {
+   "id": "pv4",
+   "c": "pv",
+   "k": "b",
+   "q": "Dans une raison individuelle, comment le propriétaire est-il rémunéré ?",
+   "a": [
+    "Par des prélèvements, au compte Privé",
+    "Par un salaire, au compte Salaires",
+    "Par des honoraires, au compte Honoraires",
+    "Par un prêt, au compte Autres dettes"
+   ],
+   "e": "Le propriétaire ne se verse pas de salaire. Son revenu est le bénéfice."
+  },
+  {
+   "id": "pv5",
+   "c": "pv",
+   "k": "t",
+   "q": "Un indépendant inscrit le loyer de son appartement dans Loyers. Quelle est la conséquence ?",
+   "a": [
+    "Le résultat est trop faible",
+    "Le résultat est trop élevé",
+    "Le résultat est juste",
+    "Le capital est trop élevé"
+   ],
+   "e": "Une dépense personnelle a été comptée comme charge. Elle devait être débitée dans Privé."
+  },
+  {
+   "id": "pv6",
+   "c": "pv",
+   "k": "t",
+   "q": "Un boulanger paie en espèces sa facture de dentiste avec l'argent de la caisse. Quelle est l'écriture ?",
+   "a": [
+    "Débit Privé / Crédit Caisse",
+    "Débit Autres charges d'exploitation / Crédit Caisse",
+    "Débit Caisse / Crédit Privé",
+    "Débit Assurances / Crédit Caisse"
+   ],
+   "e": "Le dentiste est une dépense personnelle du propriétaire."
+  },
+  {
+   "id": "pv7",
+   "c": "pv",
+   "k": "t",
+   "type": "m",
+   "q": "Quel compte débite-t-on pour chaque sortie d'argent ?",
+   "opts": [
+    "Privé",
+    "Salaires",
+    "Loyers"
+   ],
+   "items": [
+    [
+     "Les courses du propriétaire",
+     0
+    ],
+    [
+     "La paie de l'employée",
+     1
+    ],
+    [
+     "Le local commercial",
+     2
+    ],
+    [
+     "Le cadeau d'anniversaire du fils du propriétaire",
+     0
+    ]
+   ],
+   "e": "Demandez-vous si la dépense sert à l'entreprise ou au propriétaire."
+  },
+  {
+   "id": "pv8",
+   "c": "pv",
+   "k": "t",
+   "q": "Pendant l'année, un propriétaire a prélevé 24'000.00. Où retrouve-t-on ce montant ?",
+   "a": [
+    "Au débit du compte Privé",
+    "Au débit du compte Salaires",
+    "Au crédit du compte Capital",
+    "Dans les charges du compte de résultat"
+   ],
+   "e": "Les prélèvements s'accumulent au débit de Privé jusqu'au bouclement."
+  },
+  {
+   "id": "bo1",
+   "c": "bo",
+   "k": "b",
+   "q": "Où vire-t-on le bénéfice d'une raison individuelle ?",
+   "a": [
+    "Au crédit du compte Privé",
+    "Au débit du compte Privé",
+    "Au crédit de la caisse",
+    "Au débit du compte Salaires"
+   ],
+   "e": "Le bénéfice appartient au propriétaire. Débit Compte de résultat / Crédit Privé.",
+   "d": 1
+  },
+  {
+   "id": "bo2",
+   "c": "bo",
+   "k": "b",
+   "q": "Que fait-on ensuite avec le solde du compte Privé ?",
+   "a": [
+    "On le vire au Capital",
+    "On le verse à la caisse",
+    "On le reporte au journal suivant",
+    "On le vire aux Salaires"
+   ],
+   "e": "Le solde montre la variation de la fortune nette. Il modifie le capital."
+  },
+  {
+   "id": "bo3",
+   "c": "bo",
+   "k": "b",
+   "q": "L'entreprise réalise une perte. De quel côté du compte Privé inscrit-on cette perte ?",
+   "a": [
+    "Au débit",
+    "Au crédit"
+   ],
+   "e": "La perte a coûté au propriétaire. Débit Privé / Crédit Compte de résultat."
+  },
+  {
+   "id": "bo4",
+   "c": "bo",
+   "k": "b",
+   "q": "Dans quel ordre se déroule la clôture ?",
+   "a": [
+    "Résultat, puis Privé, puis Capital, puis bilan final",
+    "Bilan final, puis résultat, puis Capital, puis Privé",
+    "Capital, puis Privé, puis résultat, puis bilan final",
+    "Privé, puis Capital, puis résultat, puis bilan final"
+   ],
+   "e": "Le résultat va dans Privé, le solde de Privé dans Capital, et le capital au bilan final."
+  },
+  {
+   "id": "bo5",
+   "c": "bo",
+   "k": "t",
+   "q": "Capital initial 50'000.00, bénéfice 21'000.00, prélèvements 16'000.00. Quel est le capital final ?",
+   "a": [
+    "55'000.00",
+    "71'000.00",
+    "34'000.00",
+    "45'000.00"
+   ],
+   "e": "50'000.00 + 21'000.00 − 16'000.00 = 55'000.00.",
+   "w": {
+    "1": "Vous avez oublié les prélèvements du propriétaire."
+   }
+  },
+  {
+   "id": "bo6",
+   "c": "bo",
+   "k": "t",
+   "q": "Capital initial 40'000.00, perte 3'000.00, prélèvements 5'000.00. Quel est le capital final ?",
+   "a": [
+    "32'000.00",
+    "42'000.00",
+    "38'000.00",
+    "48'000.00"
+   ],
+   "e": "40'000.00 − 3'000.00 − 5'000.00 = 32'000.00. La perte et les prélèvements diminuent la fortune nette."
+  },
+  {
+   "id": "bo7",
+   "c": "bo",
+   "k": "t",
+   "q": "Le compte Privé a un solde débiteur de 2'500.00 avant le virement au Capital. Quelle est l'écriture ?",
+   "a": [
+    "Débit Capital / Crédit Privé",
+    "Débit Privé / Crédit Capital",
+    "Débit Compte de résultat / Crédit Privé",
+    "Débit Privé / Crédit Caisse"
+   ],
+   "e": "Privé est soldé au crédit. Le capital diminue au débit."
+  },
+  {
+   "id": "bo8",
+   "c": "bo",
+   "k": "t",
+   "q": "Une propriétaire réalise un bénéfice de 30'000.00, mais son capital diminue de 4'000.00. Combien a-t-elle prélevé ?",
+   "a": [
+    "34'000.00",
+    "26'000.00",
+    "30'000.00",
+    "4'000.00"
+   ],
+   "e": "Bénéfice − prélèvements = variation. 30'000.00 − 34'000.00 = − 4'000.00."
+  }
+ ],
+ "cas_final": {
+  "texte": "Situation fictive. Lina tient une petite papeterie à Versoix, en raison individuelle. Son capital initial est de 25'000.00. Pendant l'année, ses produits s'élèvent à 86'000.00 et ses charges à 63'000.00. Elle a prélevé 18'000.00 pour ses besoins personnels. En contrôlant le journal, elle voit qu'une facture de téléphone de 200.00 a été inscrite dans Publicité.",
+  "questions": [
+   {
+    "id": "fi1",
+    "c": "ex",
+    "k": "t",
+    "q": "La facture de téléphone avait été passée Débit Publicité / Crédit Autres dettes. Quelle est l'extourne ?",
+    "a": [
+     "Débit Autres dettes / Crédit Publicité",
+     "Débit Publicité / Crédit Autres dettes",
+     "Débit Frais d'administration / Crédit Autres dettes",
+     "Débit Autres dettes / Crédit Frais d'administration"
+    ],
+    "e": "L'extourne inverse l'écriture fausse. On passe ensuite l'écriture juste dans Frais d'administration."
+   },
+   {
+    "id": "fi2",
+    "c": "ex",
+    "k": "t",
+    "q": "Quel est l'effet de cette correction sur le résultat de Lina ?",
+    "a": [
+     "Aucun effet",
+     "Il augmente de 200.00",
+     "Il diminue de 200.00",
+     "Il diminue de 400.00"
+    ],
+    "e": "Une charge remplace une autre charge du même montant."
+   },
+   {
+    "id": "fi3",
+    "c": "bo",
+    "k": "t",
+    "q": "Quelle est la première écriture de bouclement ?",
+    "a": [
+     "Débit Compte de résultat / Crédit Privé, 23'000.00",
+     "Débit Privé / Crédit Compte de résultat, 23'000.00",
+     "Débit Compte de résultat / Crédit Capital, 18'000.00",
+     "Débit Privé / Crédit Capital, 86'000.00"
+    ],
+    "e": "Bénéfice, 86'000.00 − 63'000.00 = 23'000.00. Il est viré au crédit de Privé."
+   },
+   {
+    "id": "fi4",
+    "c": "bo",
+    "k": "t",
+    "q": "Quel est le capital de Lina au bilan final ?",
+    "a": [
+     "30'000.00",
+     "48'000.00",
+     "7'000.00",
+     "43'000.00"
+    ],
+    "e": "25'000.00 + 23'000.00 − 18'000.00 = 30'000.00."
+   }
+  ]
+ }
+}

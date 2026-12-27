@@ -4,7 +4,7 @@
   "soustitre": "",
   "titreAccueil": "Vos cours, vos exercices, votre rythme",
   "message": "Choisissez votre classe et commencez. Chaque exercice se corrige tout de suite, sur ordinateur comme sur téléphone.",
-  "maj": "26.12.2026",
+  "maj": "27.12.2026",
   "rev": "fiscalab041226",
   "aliasClasses": {
    "classe-3e-annee-cfc": "3e CFC",
@@ -1653,7 +1653,7 @@
      "titre": "Comptabilité",
      "classe": "1re CFC",
      "matiere": "finances",
-     "description": "Comptabilité en partie double, révisions espacées dix minutes par jour.",
+     "description": "Du bilan à la clôture des comptes, avec des entreprises fictives et une correction immédiate.",
      "chapitres": [
       {
        "id": "c1",
@@ -1683,6 +1683,132 @@
        ]
       },
       {
+       "id": "c3",
+       "titre": "Les comptes, débit et crédit",
+       "resume": "Le compte en T, la règle du débit et du crédit, du bilan initial au bilan final.",
+       "objectif": "À la fin, vous saurez : inscrire une opération dans les comptes de bilan et clôturer ces comptes.",
+       "code": "c5.ep1a, c5.ep1b",
+       "visible": true,
+       "ressources": [
+        {
+         "id": "rb37bc92b",
+         "titre": "Entraînement, débit et crédit",
+         "type": "entrainement",
+         "url": "ressources/entrainement-comptes-debit-credit.html",
+         "date": "27.12.2026",
+         "duree": "5 à 12 min par série"
+        },
+        {
+         "id": "rceaac34b",
+         "titre": "Flashcards, Débit et crédit",
+         "type": "revision",
+         "url": "ressources/flashcards-cfc-comptabilite.html#c3",
+         "date": "27.12.2026",
+         "duree": "8 min"
+        },
+        {
+         "id": "rcb8038ed",
+         "titre": "Mode maîtrise, Les comptes, débit et crédit",
+         "type": "revision",
+         "url": "ressources/maitrise-comptes-debit-credit.html",
+         "date": "27.12.2026",
+         "duree": "10 min par séance"
+        },
+        {
+         "id": "rb81c81f0",
+         "titre": "Révisions espacées, les comptes, débit et crédit",
+         "type": "revision",
+         "url": "ressources/revisions-espacees.html",
+         "date": "27.12.2026",
+         "duree": "10 min par jour"
+        }
+       ]
+      },
+      {
+       "id": "c4",
+       "titre": "Charges, produits et compte de résultat",
+       "resume": "Choisir le bon compte de charge ou de produit, amortir, calculer un bénéfice ou une perte.",
+       "objectif": "À la fin, vous saurez : établir un compte de résultat et expliquer l'effet d'une opération sur le résultat.",
+       "code": "c5.ep1b",
+       "visible": true,
+       "ressources": [
+        {
+         "id": "rbf7d38fc",
+         "titre": "Entraînement, charges et produits",
+         "type": "entrainement",
+         "url": "ressources/entrainement-charges-et-produits.html",
+         "date": "27.12.2026",
+         "duree": "6 à 12 min par série"
+        },
+        {
+         "id": "r4f059ac2",
+         "titre": "Flashcards, Charges et produits",
+         "type": "revision",
+         "url": "ressources/flashcards-cfc-comptabilite.html#c4",
+         "date": "27.12.2026",
+         "duree": "8 min"
+        },
+        {
+         "id": "r5f43b9e6",
+         "titre": "Mode maîtrise, Charges, produits et compte de résultat",
+         "type": "revision",
+         "url": "ressources/maitrise-charges-et-produits.html",
+         "date": "27.12.2026",
+         "duree": "10 min par séance"
+        }
+       ]
+      },
+      {
+       "id": "c5",
+       "titre": "Le journal, le grand livre et la clôture",
+       "resume": "Écritures simples et composées, extourne, compte Privé et bouclement d'une raison individuelle.",
+       "objectif": "À la fin, vous saurez : tenir un journal, reporter au grand livre et boucler un exercice.",
+       "code": "c5.ep1c",
+       "visible": true,
+       "ressources": [
+        {
+         "id": "r5ef3aeb6",
+         "titre": "Entraînement, journal et clôture",
+         "type": "entrainement",
+         "url": "ressources/entrainement-journal-et-cloture.html",
+         "date": "27.12.2026",
+         "duree": "10 à 18 min par série"
+        },
+        {
+         "id": "rfa787cf5",
+         "titre": "Flashcards, Journal et clôture",
+         "type": "revision",
+         "url": "ressources/flashcards-cfc-comptabilite.html#c5",
+         "date": "27.12.2026",
+         "duree": "8 min"
+        },
+        {
+         "id": "r769cec60",
+         "titre": "Mode maîtrise, Le journal, le grand livre et la clôture",
+         "type": "revision",
+         "url": "ressources/maitrise-journal-et-cloture.html",
+         "date": "27.12.2026",
+         "duree": "10 min par séance"
+        },
+        {
+         "id": "re3b0b95e",
+         "titre": "Révisions espacées, le journal et les écritures",
+         "type": "revision",
+         "url": "ressources/revisions-espacees.html",
+         "date": "27.12.2026",
+         "duree": "10 min par jour"
+        },
+        {
+         "id": "r2bc36ff9",
+         "titre": "Révisions espacées, compte de résultat, compte privé et bouclement",
+         "type": "revision",
+         "url": "ressources/revisions-espacees.html",
+         "date": "27.12.2026",
+         "duree": "10 min par jour"
+        }
+       ]
+      },
+      {
        "id": "c2",
        "titre": "S'entraîner avec TaCompta",
        "resume": "Des notions courtes, des dossiers d'entreprises fictives et une correction immédiate, pour pratiquer la comptabilité suisse à votre rythme.",
@@ -1705,6 +1831,59 @@
        "ressources": []
       }
      ]
+    },
+    {
+     "id": "cfc-au-bureau-1re",
+     "titre": "Au bureau",
+     "classe": "1re CFC",
+     "description": "Des situations réelles d'un bureau de PME. Choisissez vos réactions, comparez avec un professionnel, puis rédigez un court message.",
+     "chapitres": [
+      {
+       "id": "b-cfc1",
+       "titre": "CFC 1re année",
+       "resume": "",
+       "visible": true,
+       "ressources": [
+        {
+         "id": "rb6",
+         "titre": "Un client réclame par e-mail",
+         "type": "entrainement",
+         "url": "ressources/reclamation-client-exercice.html",
+         "exemple": "ressources/un-client-reclame-par-e-mail.html",
+         "note": "Production : Réponse écrite à la réclamation",
+         "duree": "20 à 25 min",
+         "date": "21.11.2026",
+         "artefact": "https://claude.ai/artifact/WgpjpH5vnWLu6FUesamsTx",
+         "exempleArtefact": "https://claude.ai/artifact/S3pmrzHf5wtnn7VLbDryJx"
+        },
+        {
+         "id": "rb7",
+         "titre": "Les priorités du lundi matin",
+         "type": "entrainement",
+         "url": "ressources/priorites-du-lundi-exercice.html",
+         "exemple": "ressources/les-priorites-du-lundi-matin.html",
+         "note": "Production : Liste de priorités justifiée",
+         "duree": "20 à 25 min",
+         "date": "21.11.2026",
+         "artefact": "https://claude.ai/artifact/Bp9EqnsGfUvYiYD1BnWwkb",
+         "exempleArtefact": "https://claude.ai/artifact/X5jh19eqwdtFcYmZZPqg6y"
+        },
+        {
+         "id": "rb8",
+         "titre": "Organiser une séance d'équipe",
+         "type": "entrainement",
+         "url": "ressources/seance-d-equipe-exercice.html",
+         "exemple": "ressources/organiser-une-seance-d-equipe.html",
+         "note": "Production : Convocation et ordre du jour",
+         "duree": "20 à 25 min",
+         "date": "21.11.2026",
+         "artefact": "https://claude.ai/artifact/HzTdXWGtA43nkVB13B8ctT",
+         "exempleArtefact": "https://claude.ai/artifact/HtQiErM4nap7gWqvEW1LCE"
+        }
+       ]
+      }
+     ],
+     "bureau": true
     },
     {
      "id": "cfc-r3",

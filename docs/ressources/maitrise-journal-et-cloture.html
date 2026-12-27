@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<!-- GÉNÉRÉ par outils/maitrise.py à partir de src/maitrise/moteur.html et de src/maitrise/chapitres/journal-et-cloture.json. Ne pas modifier cette page à la main. -->
+<html lang="fr">
+<head>
+<meta name="description" content="1re CFC, Comptabilité. Ressource interactive, à ouvrir sans compte, sur téléphone ou ordinateur.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Espace cours">
+<meta property="og:locale" content="fr_CH">
+<meta property="og:title" content="Mode maîtrise, Le journal, le grand livre et la clôture">
+<meta property="og:description" content="1re CFC, Comptabilité. Ressource interactive, à ouvrir sans compte, sur téléphone ou ordinateur.">
+<meta property="og:url" content="https://klaidi-b.github.io/espace-cours/ressources/maitrise-journal-et-cloture.html">
+<meta property="og:image" content="https://klaidi-b.github.io/espace-cours/partage/apercu.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Espace cours">
+<meta name="twitter:card" content="summary_large_image">
+
+<script id="ec-theme">
+(function(){try{
+  var L = localStorage, d = document.documentElement, K = "espace-cours-theme-v1", ANCIENNES = ["rev_theme", "revisions-espacees:theme"], t = null;
+  try { t = JSON.parse(L.getItem(K)); } catch(e){}
+  if (t !== "dark" && t !== "light"){
+    for (var i = 0; i < ANCIENNES.length && t === null; i++){ var a = L.getItem(ANCIENNES[i]); if (a === "dark" || a === "light") t = a; }
+    if (t) L.setItem(K, JSON.stringify(t));
+  }
+  function garder(v){ try { L.setItem(K, JSON.stringify(v)); ANCIENNES.forEach(function(c){ L.setItem(c, v); }); } catch(e){} }
+  if (t === "dark" || t === "light"){ d.setAttribute("data-theme", t); garder(t); }
+  /* 10.12.2026 : sans choix de l'élève, thème clair par défaut (et non le réglage de l'appareil). Enregistré pour que
+     les pages qui lisent elles-mêmes rev_theme ou le réglage de l'appareil restent aussi en clair. */
+  else { t = "light"; d.setAttribute("data-theme", t); garder(t); }
+  /* Après le chargement seulement : un changement de thème vient alors de l'élève (bouton de la page ou de la barre) */
+  addEventListener("load", function(){
+    new MutationObserver(function(){ var v = d.getAttribute("data-theme"); if (v === "dark" || v === "light") garder(v); })
+      .observe(d, { attributes: true, attributeFilter: ["data-theme"] });
+  });
+}catch(e){}})();
+</script>
+<!-- Identité Geist, étape 6 (10.12.2026) : Geist partout. Les anciens noms (Atkinson, Bricolage) encore écrits dans
+     certaines pages désignent désormais le même fichier Geist, sans toucher la page. -->
+<style id="ec-polices">
+@font-face{font-family:"Geist";src:url("../polices/geist-variable.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible Next";src:url("../polices/geist-variable.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Bricolage Grotesque";src:url("../polices/geist-variable.woff2") format("woff2");font-weight:100 900;font-display:swap}
+body :is(button,input,select,textarea){font-family:inherit}
+</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cg transform='rotate(-3 24 24)'%3E%3Crect x='5' y='5' width='38' height='38' rx='9' fill='%236B4EFF'/%3E%3Cpath fill='%23fff' transform='translate(24 24.5) scale(.05 -.05) translate(-310 -269)' d='M314 -12Q230 -12 167 23Q104 58 69 121Q34 184 34 269Q34 354 69 417Q104 479 166 515Q229 550 313 550Q397 550 458 514Q520 479 553 413Q586 347 586 256V224H212Q215 168 243 140Q272 113 317 113Q351 113 374 126Q397 140 407 171L579 161Q557 77 486 33Q415 -12 314 -12ZM212 322H412Q410 375 383 402Q356 428 313 428Q272 428 244 400Q217 372 212 322Z'/%3E%3C/g%3E%3C/svg%3E">
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mode maîtrise, Le journal, le grand livre et la clôture</title>
+<!-- Mode maîtrise (13.12.2026). Moteur commun, src/maitrise/moteur.html. Les pages maitrise-*.html de src/ressources/
+     sont GÉNÉRÉES par outils/maitrise.py à partir de ce moteur et d'un fichier de src/maitrise/chapitres/. -->
+<style>
+/* Variables propres au mode maîtrise (préfixe --mm-), valeurs de la charte Geist (DESIGN.md) */
+:root{--mm-fond:#F5F2EC;--mm-surface:#FFFFFF;--mm-surface-2:#EAE5DC;--mm-encre:#111014;--mm-doux:#5E5966;--mm-trait:#DDD7CC;--mm-trait-champ:#8A8495;--mm-action:#111014;--mm-sur-action:#FFFFFF;--mm-signal:#2FD39A;--mm-jaune:#FFD84D;--mm-ok:#0F7A57;--mm-ok-pale:#DDF5E6;--mm-ko:#B3261E;--mm-ko-pale:#FCE8E6;--mm-focus:#111014}
+:root[data-theme="dark"]{--mm-fond:#121016;--mm-surface:#1C1A22;--mm-surface-2:#26232D;--mm-encre:#F3F0EA;--mm-doux:#ADA8B8;--mm-trait:#34303C;--mm-trait-champ:#7E7A8A;--mm-action:#F3F0EA;--mm-sur-action:#121016;--mm-ok:#5FE3B2;--mm-ok-pale:#173A27;--mm-ko:#F2A099;--mm-ko-pale:#3A1F1D;--mm-focus:#F3F0EA}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--mm-fond);color:var(--mm-encre);font:16px/1.5 "Geist","Geist","Segoe UI",Roboto,system-ui,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.mm{max-width:760px;margin:0 auto;padding:24px 16px 48px}
+.mm-tete{margin-bottom:22px}
+.mm-etiquette{font-size:13px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--mm-doux)}
+.mm-tete h1{margin:6px 0 0;font-size:clamp(34px,6vw,48px);line-height:1.02;letter-spacing:-.035em;font-weight:700}
+.mm-carte{background:var(--mm-surface);border:1px solid var(--mm-trait);border-radius:22px;padding:22px;margin-bottom:16px}
+.mm-carte h2{margin:0 0 10px;font-size:1.5rem;line-height:1.1;letter-spacing:-.02em}
+.mm-carte p{margin:0 0 10px}
+.mm-doux{color:var(--mm-doux)}
+.mm-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:999px;border:2px solid var(--mm-action);background:var(--mm-action);color:var(--mm-sur-action);font-family:inherit;font-weight:700;font-size:16px;line-height:1.2;cursor:pointer;touch-action:manipulation}
+.mm-btn.mm-second{background:transparent;color:var(--mm-encre)}
+.mm-btn:disabled{opacity:.4;cursor:not-allowed}
+.mm-petit{min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--mm-encre);background:transparent;color:var(--mm-encre);font-family:inherit;font-weight:600;font-size:14px;line-height:1.2;cursor:pointer}
+.mm :focus-visible{outline:3px solid var(--mm-focus);outline-offset:2px}
+.mm-rang{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.mm-global{display:flex;align-items:center;gap:14px;margin:4px 0 14px}
+.mm-piste{flex:1;height:14px;background:var(--mm-surface-2);border:1.5px solid var(--mm-encre);border-radius:999px;overflow:hidden}
+.mm-plein{height:100%;background:var(--mm-signal)}
+.mm-pct{font-size:28px;font-weight:700;line-height:1}
+.mm-comp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:14px 0;border-top:1px solid var(--mm-trait)}
+.mm-nom{font-weight:700}
+.mm-nom small{font-weight:400;color:var(--mm-doux)}
+.mm-suite{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:7px;background:var(--mm-jaune);color:#111014;font-size:13px;font-weight:600}
+.mm-niv{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mm-cases{display:flex;gap:4px}
+.mm-case{width:26px;height:14px;border-radius:4px;background:var(--mm-surface-2);border:1.5px solid var(--mm-trait)}
+.mm-case.mm-on{background:var(--mm-signal);border-color:var(--mm-encre)}
+.mm-case.mm-cible{border-width:2.5px;border-color:var(--mm-encre)}
+.mm-libniv{font-size:14px;color:var(--mm-doux)}
+.mm-comp .mm-petit{grid-column:2;grid-row:1/3}
+.mm-legende{margin:10px 0 0;padding-left:18px;color:var(--mm-doux);font-size:15px}
+.mm-legende li{margin:3px 0}
+.mm-avance{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--mm-doux);margin-bottom:10px}
+.mm-theme{display:inline-block;padding:2px 10px;border-radius:7px;border:1.5px solid var(--mm-encre);font-size:13px;font-weight:600}
+.mm-q{font-size:1.2rem;font-weight:700;line-height:1.35;margin:14px 0 16px}
+.mm-cas{background:var(--mm-surface-2);border-radius:14px;padding:12px 14px;margin-top:12px}
+.mm-choix{display:grid;gap:10px}
+.mm-c{text-align:left;width:100%;min-height:52px;padding:12px 16px;border-radius:14px;border:1.5px solid var(--mm-trait-champ);background:var(--mm-surface);color:var(--mm-encre);font-family:inherit;font-size:16px;line-height:1.35;cursor:pointer}
+.mm-c.mm-sel{border:2.5px solid var(--mm-encre);background:var(--mm-surface-2)}
+.mm-c.mm-juste{border:2.5px solid var(--mm-ok);background:var(--mm-ok-pale)}
+.mm-c.mm-faux{border:2.5px solid var(--mm-ko);background:var(--mm-ko-pale)}
+.mm-item{display:grid;gap:6px;padding:10px 0;border-top:1px solid var(--mm-trait)}
+.mm-item:first-child{border-top:0}
+.mm select{width:100%;min-height:48px;padding:8px 12px;border-radius:14px;border:1.5px solid var(--mm-trait-champ);background:var(--mm-surface);color:var(--mm-encre);font-family:inherit;font-size:16px}
+.mm select.mm-juste{border:2.5px solid var(--mm-ok)} .mm select.mm-faux{border:2.5px solid var(--mm-ko)}
+.mm-attendu{font-size:14px;font-weight:600;color:var(--mm-ok)}
+.mm-retour{border-radius:14px;padding:14px 16px;margin-top:16px}
+.mm-retour.mm-ok{background:var(--mm-ok-pale)} .mm-retour.mm-ko{background:var(--mm-ko-pale)}
+.mm-retour strong{display:block}
+.mm-retour.mm-ok strong{color:var(--mm-ok)} .mm-retour.mm-ko strong{color:var(--mm-ko)}
+.mm-retour p{margin:6px 0 0}
+.mm-indice{margin-top:12px;padding:10px 14px;border-left:4px solid var(--mm-encre);background:var(--mm-surface-2);border-radius:8px}
+.mm-rappel li{margin:6px 0}
+.mm-changes{list-style:none;padding:0;margin:8px 0}
+.mm-changes li{padding:8px 0;border-top:1px solid var(--mm-trait)}
+.mm-ens{margin-top:24px;font-size:14px;color:var(--mm-doux)}
+.mm-ens .mm-rang{margin-top:8px}
+/* Carte des notions (26.12.2026), affichée seulement si le chapitre déclare des prérequis ou des leçons */
+.mm-graphe{position:relative;margin:6px 0 4px;padding:4px 0}
+.mm-graphe svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.mm-graphe path{fill:none;stroke:var(--mm-trait-champ);stroke-width:1.5}
+.mm-couche{position:relative;display:flex;justify-content:center;gap:10px;margin:0 0 26px}
+.mm-couche:last-of-type{margin-bottom:0}
+.mm-noeud{flex:0 1 200px;min-height:58px;padding:9px 10px;border-radius:14px;border:1.5px solid var(--mm-trait-champ);background:var(--mm-surface);color:var(--mm-encre);font-family:inherit;font-size:14px;font-weight:700;line-height:1.25;text-align:center;cursor:pointer;touch-action:manipulation}
+.mm-noeud small{display:block;margin-top:3px;font-size:12px;font-weight:500;color:var(--mm-doux)}
+.mm-noeud.mm-acquis{background:var(--mm-ok-pale);border-color:var(--mm-ok)}
+.mm-noeud.mm-acquis small{color:var(--mm-ok)}
+.mm-noeud.mm-encours{border:2.5px solid var(--mm-encre)}
+.mm-noeud.mm-verrou{background:var(--mm-surface-2);border-style:dashed;color:var(--mm-doux)}
+.mm-noeud[aria-pressed="true"]{outline:3px solid var(--mm-focus);outline-offset:2px}
+.mm-etats{display:flex;flex-wrap:wrap;gap:6px 16px;margin:14px 0 0;padding:0;list-style:none;font-size:13px;color:var(--mm-doux)}
+.mm-etats li{display:flex;align-items:center;gap:6px}
+.mm-pastille{display:inline-block;width:16px;height:12px;border-radius:4px;border:1.5px solid var(--mm-trait-champ);background:var(--mm-surface)}
+.mm-pastille.mm-acquis{background:var(--mm-ok-pale);border-color:var(--mm-ok)}
+.mm-pastille.mm-encours{border:2.5px solid var(--mm-encre)}
+.mm-pastille.mm-verrou{background:var(--mm-surface-2);border-style:dashed}
+.mm-detail{margin-top:16px;padding:16px;border-radius:14px;background:var(--mm-surface-2)}
+.mm-detail h3{margin:0 0 6px;font-size:1.15rem}
+.mm-detail p{margin:6px 0}
+.mm-lien{display:inline;padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
+.mm-lecon h3{margin:18px 0 6px;font-size:1rem;letter-spacing:.02em}
+.mm-lecon ul,.mm-lecon ol{margin:6px 0;padding-left:20px}
+.mm-lecon li{margin:6px 0}
+.mm-exemple{margin-top:10px;padding:14px 16px;border-radius:14px;background:var(--mm-surface-2)}
+@media (max-width:480px){.mm-noeud{font-size:13px;padding:8px 6px}.mm-couche{gap:6px}}
+@media (max-width:480px){.mm-case{width:18px}.mm-btn{width:100%}.mm-carte{padding:18px}}
+</style>
+<style id="ec-commun-css">
+/* ===== Carnet vif, étape 9 (09.12.2026) : corrections communes ===== */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}  /* étape 11 : M7, toutes les pages */
+:root{--ec-trait-champ:#8A8794}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ec-trait-champ:#7E7C88}}
+:root[data-theme="dark"]{--ec-trait-champ:#7E7C88}
+/* Questions « Associer » coupées à droite sur téléphone : la grille ne s'élargit plus à la plus longue option */
+.stage-body{grid-template-columns:minmax(0,1fr);min-width:0}
+.stage-body>*{min-width:0;max-width:100%}
+.stage-body *{overflow-wrap:break-word}
+.rows{grid-template-columns:minmax(0,1fr)}.row,.row .lbl{min-width:0}
+.stage select,.row select{max-width:100%;min-width:0;text-overflow:ellipsis}
+/* Contours des champs lisibles (3:1 au moins), sauf quand ils montrent juste ou faux */
+input:not([type]):not(.is-ok):not(.is-ko):not(.ok):not(.ko),input[type=text]:not(.is-ok):not(.is-ko):not(.ok):not(.ko),input[type=number]:not(.is-ok):not(.is-ko):not(.ok):not(.ko),input[type=search],input[type=email],select:not(.is-ok):not(.is-ko):not(.ok):not(.ko),textarea:not(.is-ok):not(.is-ko):not(.ok):not(.ko){border-color:var(--ec-trait-champ)!important}
+/* Lignes d'environ 70 caractères au plus */
+p{max-width:70ch}
+/* Boutons de phase du cycle conjoncturel */
+.zb[aria-pressed="true"]{box-shadow:inset 0 0 0 2.5px currentColor;font-weight:800}
+.ec-vc{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;margin:-1px!important;padding:0!important;border:0!important}
+</style>
+<script id="ec-commun">
+/* Carnet vif, étape 9 (09.12.2026) : texte d'au moins 16 px, correction annoncée, focus gardé après une réponse,
+   boutons nommés avec leur carte, niveaux de titres sans saut, choix sélectionné annoncé. Lecture de l'affichage seulement. */
+(function(){
+  var FB = ".fb,.feedback,.expl";
+  var COMPACT = false;
+  var region = null, dernierFb = null, clavier = 0, attente = 0;
+  function zone(){
+    if (region && region.isConnected) return region;
+    region = document.createElement("div"); region.className = "ec-vc"; region.id = "ec-annonce";
+    region.setAttribute("role", "status"); region.setAttribute("aria-live", "polite");
+    document.body.appendChild(region); return region;
+  }
+  function annoncer(el){
+    if (!el || el.closest("[aria-live],[role=status],[role=alert]")) { dernierFb = el; return; }
+    var t = (el.textContent || "").replace(/\s+/g, " ").trim(); if (!t) return;
+    dernierFb = el; var r = zone(); r.textContent = "";
+    setTimeout(function(){ r.textContent = t.length > 400 ? t.slice(0, 400) + "…" : t; }, 60);
+  }
+  function visible(el){ return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length); }
+  function agrandir(){
+    var l = document.querySelectorAll("p,li,dd,td,th,label,blockquote,figcaption,.fb,.feedback,.expl,.hint,.muted,.mu,.ctx");
+    for (var i = 0; i < l.length; i++){
+      var e = l[i]; if (e.hasAttribute("data-ec-16") || e.closest("#ec-retour,svg,.slide,.deck,#ec-annonce")) continue;
+      var fs = parseFloat(getComputedStyle(e).fontSize);
+      if (fs && fs < 16 && (e.textContent || "").trim().length > 24){ e.style.setProperty("font-size", "16px"); e.setAttribute("data-ec-16", ""); }
+    }
+  }
+  function niveaux(){
+    var hs = document.querySelectorAll("h1,h2,h3,h4,h5,h6"), prec = 0;
+    for (var i = 0; i < hs.length; i++){
+      var e = hs[i]; if (e.closest("#ec-retour") || !visible(e)) continue;
+      if (e.hasAttribute("data-ec-niv")){ e.removeAttribute("aria-level"); e.removeAttribute("data-ec-niv"); }
+      var n = +e.tagName.charAt(1), v = Math.min(n, prec + 1);
+      if (v !== n){ e.setAttribute("aria-level", String(v)); e.setAttribute("data-ec-niv", ""); }
+      prec = v;
+    }
+  }
+  function nommer(){
+    var bs = document.querySelectorAll("button,a[href]"), par = {};
+    for (var i = 0; i < bs.length; i++){
+      var b = bs[i]; if (b.closest("#ec-retour") || !visible(b)) continue;
+      if (b.hasAttribute("aria-label") && !b.hasAttribute("data-ec-nom")) continue;
+      var t = (b.textContent || "").replace(/\s+/g, " ").trim(); if (!t || t.length > 40) continue;
+      (par[t] = par[t] || []).push(b);
+    }
+    Object.keys(par).forEach(function(t){
+      var l = par[t]; if (l.length < 2) return;
+      l.forEach(function(b){
+        var a = b.parentElement, nom = "";
+        for (var k = 0; a && k < 5 && !nom; k++, a = a.parentElement){
+          var hs = a.querySelectorAll("h2,h3,h4,h5,strong,b,.title,.t");
+          for (var j = 0; j < hs.length; j++){ if (!hs[j].contains(b) && !b.contains(hs[j])){ nom = (hs[j].textContent || "").replace(/\s+/g, " ").trim(); break; } }
+          if (nom){ var memes = 0; a.querySelectorAll("button,a[href]").forEach(function(x){ if ((x.textContent || "").replace(/\s+/g, " ").trim() === t) memes++; }); if (memes > 1) nom = ""; }
+        }
+        if (nom && nom !== t){ b.setAttribute("aria-label", t + " : " + nom.slice(0, 80)); b.setAttribute("data-ec-nom", ""); }
+      });
+    });
+  }
+  function choix(){
+    if (!COMPACT) return;
+    document.querySelectorAll("button.chip,button.opt").forEach(function(b){
+      if (b.hasAttribute("aria-pressed") && !b.hasAttribute("data-ec-ap")) return;
+      b.setAttribute("aria-pressed", b.classList.contains("sel") ? "true" : "false"); b.setAttribute("data-ec-ap", "");
+    });
+  }
+  /* Étape 11 (09.12.2026) : étoiles des mini-jeux lues comme une image, point actif d'une suite de points annoncé */
+  function etats(){
+    Array.prototype.forEach.call(document.querySelectorAll("span.etoiles[aria-label]:not([role])"), function(s){ s.setAttribute("role", "img"); });
+    Array.prototype.forEach.call(document.querySelectorAll(".dots .dot"), function(d){ if (d.classList.contains("on")) d.setAttribute("aria-current", "step"); else d.removeAttribute("aria-current"); });
+  }
+  function tout(){ attente = 0; try { agrandir(); niveaux(); nommer(); choix(); etats(); } catch(e){} }
+  function plus_tard(){ if (!attente) attente = requestAnimationFrame(tout); }
+  function observer(){
+    tout();
+    new MutationObserver(function(ms){
+      ms.forEach(function(m){
+        if (m.type === "childList") m.addedNodes.forEach(function(n){
+          if (n.nodeType !== 1 || n.id === "ec-annonce") return;
+          var f = n.matches(FB) ? n : n.querySelector(FB);
+          if (f && !f.hidden && visible(f)) annoncer(f);
+        });
+        else if (m.attributeName === "hidden" && m.target.matches && m.target.matches(FB) && !m.target.hidden) annoncer(m.target);
+      });
+      plus_tard();
+    }).observe(document.body, {childList:true, subtree:true, attributes:true, attributeFilter:["hidden","class"]});
+  }
+  /* Après « Valider » au clavier : si le bouton a disparu au nouveau rendu, le focus va à la correction, sinon au titre */
+  document.addEventListener("click", function(e){
+    if (e.detail !== 0 || !e.target.closest || !e.target.closest("button")) return;
+    clavier = Date.now();
+    setTimeout(function(){
+      var a = document.activeElement; if (a && a !== document.body && a.isConnected) return;
+      var cible = dernierFb && dernierFb.isConnected && visible(dernierFb) ? dernierFb : null;
+      if (!cible){ var hs = document.querySelectorAll("#app h1,#app h2,#app h3,main h1,main h2,main h3,h1,h2"); for (var i = 0; i < hs.length; i++) if (visible(hs[i]) && !hs[i].closest("#ec-retour")){ cible = hs[i]; break; } }
+      if (cible){ if (!cible.hasAttribute("tabindex")) cible.setAttribute("tabindex", "-1"); cible.focus({preventScroll:false}); }
+    }, 120);
+  }, true);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", observer); else observer();
+})();
+</script>
+</head>
+<body>
+<nav id="ec-retour" aria-label="Espace cours" style="--ec-m:#FFD84D"><a href="../#cfc-comptabilite"><span class="ec-fleche" aria-hidden="true">&larr;</span><span class="ec-logo" aria-hidden="true"><span class="ec-espace">espace</span><span class="ec-cours">COURS</span></span><span class="ec-lib">Espace cours</span></a><button type="button" id="ec-theme-btn" aria-label="Changer de thème (clair ou sombre)" title="Thème clair ou sombre"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 1 0 9 9A7 7 0 0 1 12 3z"/></svg></button></nav>
+<style>
+#ec-retour{all:initial;box-shadow:inset 0 4px 0 var(--ec-m,#D9D2C5);padding-top:10px!important;--ec-fond:#F5F2EC;--ec-encre:#111014;--ec-trait:#DDD7CC;--ec-focus:#111014;--ec-violet:#6B4EFF;display:flex;align-items:center;justify-content:space-between;gap:12px;box-sizing:border-box;background:var(--ec-fond);color:var(--ec-encre);border-bottom:1px solid var(--ec-trait);padding:6px 12px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px));font:700 15px/1.3 "Geist","Segoe UI",Roboto,system-ui,sans-serif}
+:root[data-theme="dark"] #ec-retour{--ec-fond:#121016;--ec-encre:#F3F0EA;--ec-trait:#34303C;--ec-focus:#F3F0EA}
+#ec-retour a,#ec-retour button{all:initial;box-sizing:border-box;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 8px;border-radius:999px;color:var(--ec-encre);font:inherit;cursor:pointer}
+#ec-retour svg{width:24px;height:24px;flex:none;display:block}
+#ec-retour .ec-fleche{font-size:20px;line-height:1}
+#ec-retour .ec-logo{display:inline-flex;align-items:center;gap:5px;font:700 16px/1 "Geist","Segoe UI",system-ui,sans-serif}
+#ec-retour .ec-cours{display:inline-block;font-size:20px;letter-spacing:.03em;background:var(--ec-violet);color:#FFFFFF;padding:1px 7px 3px;border-radius:5px;transform:rotate(-3deg)}
+#ec-retour .ec-lib{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#ec-retour button{width:44px;justify-content:center;padding:0;box-shadow:inset 0 0 0 1.5px var(--ec-trait)}
+#ec-retour button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media (hover:hover){#ec-retour a:hover .ec-espace{text-decoration:underline;text-underline-offset:3px}}
+#ec-retour a:focus-visible,#ec-retour button:focus-visible{outline:3px solid var(--ec-focus);outline-offset:2px}
+@media (pointer:coarse){#ec-retour a,#ec-retour button{min-height:44px}#ec-retour button{width:44px}}
+@media print{#ec-retour{display:none}}
+</style>
+<script>
+/* Hors de claude.ai : l'enregistrement d'un fichier (capacité « downloads ») passe par un téléchargement ordinaire */
+if (!window.claude) window.claude = { use: function(nom){
+  if (nom !== "downloads") return Promise.resolve(null);
+  return Promise.resolve({ save: function(o){
+    var type = /\.html?$/i.test(o.filename) ? "text/html" : /\.json$/i.test(o.filename) ? "application/json" : "text/plain";
+    var url = URL.createObjectURL(o.data instanceof Blob ? o.data : new Blob([o.data], { type: type + ";charset=utf-8" }));
+    var a = document.createElement("a"); a.href = url; a.download = o.filename || "fichier.txt";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+    return Promise.resolve();
+  } });
+} };
+(function(){
+  var nav = document.getElementById("ec-retour"), a = nav.querySelector("a");
+  /* Barre sur toute la largeur, quelle que soit la marge de la page */
+  /* Calcul après chargement des styles de la page, qui peuvent venir après la barre */
+  function ajuster(){
+    try {
+      var b = getComputedStyle(document.body), px = function(v){ return parseFloat(v) || 0; };
+      var haut = px(b.paddingTop) + px(b.marginTop), g = px(b.paddingLeft) + px(b.marginLeft), d = px(b.paddingRight) + px(b.marginRight);
+      if (g > 64 || d > 64) g = d = 0; /* page centrée par ses marges : on laisse la barre dans la colonne */
+      nav.style.margin = (-haut) + "px " + (-d) + "px " + haut + "px " + (-g) + "px";
+    } catch(x){}
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ajuster); else ajuster();
+  addEventListener("load", ajuster); addEventListener("resize", ajuster);
+  var bt = document.getElementById("ec-theme-btn");
+  if (bt) bt.addEventListener("click", function(){
+    var d = document.documentElement, v = d.getAttribute("data-theme");
+    if (v !== "dark" && v !== "light") v = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    d.setAttribute("data-theme", v === "dark" ? "light" : "dark");
+  });
+  /* Série de jours (23.12.2026) : le jour compte après trois minutes de travail cumulées, pas à la simple ouverture. Une seconde compte si la page est visible
+     et si l'élève a agi depuis moins de 45 secondes. Les flashcards appellent EC_JOUR en fin de séance. Tout reste sur l'appareil. */
+  function jourLocal(){ var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  function jourCompte(){ try { return (JSON.parse(localStorage.getItem("espace-cours-serie-v1") || "[]") || []).indexOf(jourLocal()) >= 0; } catch(x){ return true; } }
+  window.EC_JOUR = function(){
+    try {
+      var jours = JSON.parse(localStorage.getItem("espace-cours-serie-v1") || "[]"); if (!Array.isArray(jours)) jours = [];
+      if (jours.indexOf(jourLocal()) < 0){ jours.push(jourLocal()); jours.sort(); localStorage.setItem("espace-cours-serie-v1", JSON.stringify(jours.slice(-60))); }
+    } catch(x){}
+  };
+  var agi = Date.now();
+  ["pointerdown", "keydown", "scroll", "input"].forEach(function(t){ addEventListener(t, function(){ agi = Date.now(); }, {passive:true, capture:true}); });
+  setInterval(function(){
+    if (document.hidden || Date.now() - agi > 45000 || jourCompte()) return;
+    try {
+      var t = JSON.parse(localStorage.getItem("espace-cours-travail-v1") || "null"); if (!t || t.j !== jourLocal() || !(t.s >= 0)) t = {j:jourLocal(), s:0};
+      t.s += 5; localStorage.setItem("espace-cours-travail-v1", JSON.stringify(t)); if (t.s >= 180) window.EC_JOUR();
+    } catch(x){}
+  }, 5000);
+  /* Étape 9 (09.12.2026) : ouverte depuis un cours (?depuis=cfc-b4), la flèche ramène à ce cours */
+  try { var dp = new URLSearchParams(location.search).get("depuis"); if (dp && /^[a-z0-9-]+$/.test(dp)) a.setAttribute("href", "../#" + dp); } catch(x){}
+  a.addEventListener("click", function(e){
+    try {
+      var r = document.referrer;
+      if (r && new URL(r).origin === location.origin && history.length > 1){ e.preventDefault(); history.back(); }
+    } catch(x){}
+  });
+})();
+</script>
+<script id="ec-appli">if ("serviceWorker" in navigator) addEventListener("load", function(){ navigator.serviceWorker.register("../sw.js", {scope:"../", updateViaCache:"none"}).catch(function(){}); });</script>
+
+<div class="mm">
+  <header class="mm-tete">
+    <div class="mm-etiquette">Mode maîtrise · 1re CFC</div>
+    <h1>Le journal, le grand livre et la clôture</h1>
+  </header>
+  <main id="mm-app"></main>
+  <footer class="mm-ens" id="mm-ens"></footer>
+</div>
+<script type="application/json" id="mm-donnees">{"titre":"Le journal, le grand livre et la clôture","classe":"1re CFC","cours":"cfc-comptabilite","chapitre":"c5","config":{"cible":3,"focus":2,"parFocus":4,"revisions":2,"ok2":3,"ok3":4},"competences":[{"id":"jo","nom":"Le journal et le grand livre","pre":[],"rappel":["Le journal enregistre les opérations dans l'ordre du temps.","Le grand livre range les mêmes montants compte par compte.","Une écriture contient la date, le numéro de pièce, le libellé, les comptes et le montant."],"lecon":{"objectif":"Passer une écriture au journal et la reporter au grand livre.","points":["Le journal suit l'ordre chronologique. Une ligne par opération, avec le compte débité et le compte crédité.","Le grand livre réunit tous les comptes. Chaque montant du journal y est reporté du même côté.","Chaque écriture s'appuie sur une pièce, par exemple une facture ou un relevé."],"exemple":{"situation":"Le 4 mars, l'entreprise paie son loyer de 1'600.00 par la banque.","etapes":["Au journal, 4 mars, Débit Loyers / Crédit Banque (n/avoir), 1'600.00.","Au grand livre, 1'600.00 au débit du compte Loyers.","Au grand livre toujours, 1'600.00 au crédit du compte Banque (n/avoir)."]},"guide":{"id":"g-jo","q":"Où regarde-t-on pour connaître le solde de la caisse ?","a":["Au grand livre","Au journal","Dans la dernière facture"],"h":"Quel document range les montants par compte ?","e":"Le grand livre réunit tous les mouvements d'un même compte."}}},{"id":"co","nom":"L'écriture composée","pre":["jo"],"rappel":["Une écriture composée touche plus de deux comptes.","Le total des débits est toujours égal au total des crédits.","Un bien acheté entre pour son prix total, même s'il est payé en plusieurs fois."],"lecon":{"objectif":"Enregistrer une opération qui touche plus de deux comptes.","points":["Certaines opérations touchent trois comptes ou plus. On les enregistre en une seule écriture composée.","Commencez par le montant total, puis répartissez-le entre les autres comptes.","Contrôlez à la fin. Le total des débits doit être égal au total des crédits."],"exemple":{"situation":"Un véhicule de 25'000.00 est acheté. Le garage reprend l'ancien pour 6'000.00, le solde est payé par la banque.","etapes":["Le nouveau véhicule entre. Débit Véhicules, 25'000.00.","L'ancien sort. Crédit Véhicules, 6'000.00.","Le solde est payé. Crédit Banque (n/avoir), 19'000.00. Les crédits font aussi 25'000.00."]},"guide":{"id":"g-co","q":"Un bureau de 2'000.00 est payé 500.00 en espèces, le solde à crédit. Quel montant inscrit-on au débit de Mobilier ?","a":["2'000.00","500.00","1'500.00"],"h":"Combien vaut le bureau ?","e":"Le bureau entre pour son prix total. Les crédits sont Caisse 500.00 et Autres dettes 1'500.00."}}},{"id":"fa","nom":"Facture comptabilisée ou non","pre":["jo"],"rappel":["Facture déjà comptabilisée, le paiement solde la dette ou la créance.","Facture pas encore comptabilisée, on passe la charge ou le produit directement contre l'argent.","Ne comptez jamais deux fois la même charge."],"lecon":{"objectif":"Choisir la bonne écriture au moment d'un paiement.","points":["Quand la facture est déjà comptabilisée, la dette existe. Le paiement débite cette dette.","Quand la facture n'a pas été comptabilisée, le paiement débite directement la charge ou l'actif.","Pour les clients, le raisonnement est le même avec Créances clients et le compte de produit."],"exemple":{"situation":"L'entreprise paie 350.00 de publicité par la banque.","etapes":["Si la facture était comptabilisée, Débit Autres dettes / Crédit Banque (n/avoir).","Si elle ne l'était pas, Débit Publicité / Crédit Banque (n/avoir).","Dans les deux cas, la charge n'apparaît qu'une seule fois."]},"guide":{"id":"g-fa","q":"Un client paie en espèces une facture déjà comptabilisée. Quel compte est crédité ?","a":["Créances clients","Ventes de marchandises","Caisse"],"h":"Le produit a-t-il déjà été enregistré ?","e":"La vente a été enregistrée à l'envoi de la facture. Le paiement solde la créance."}}},{"id":"ex","nom":"Corriger une erreur","pre":["jo"],"rappel":["Une écriture validée ne s'efface pas.","L'extourne reprend l'écriture fausse avec le débit et le crédit inversés.","On passe ensuite l'écriture juste."],"lecon":{"objectif":"Corriger une écriture fausse par une extourne.","points":["On n'efface jamais une écriture validée. Le journal doit garder la trace de la correction.","L'extourne est la même écriture avec débit et crédit inversés. Elle annule l'erreur.","On passe ensuite l'écriture juste."],"exemple":{"situation":"Une facture de téléphone de 90.00 a été passée Débit Publicité / Crédit Autres dettes.","etapes":["Extourne, Débit Autres dettes / Crédit Publicité, 90.00.","Écriture juste, Débit Frais d'administration / Crédit Autres dettes, 90.00.","Publicité revient à zéro, la charge est dans le bon compte."]},"guide":{"id":"g-ex","q":"L'écriture fausse est Débit Caisse / Crédit Poste. Quelle est son extourne ?","a":["Débit Poste / Crédit Caisse","Débit Caisse / Crédit Poste","Débit Caisse / Crédit Banque (n/avoir)"],"h":"Inversez les deux côtés.","e":"L'extourne inverse le débit et le crédit, elle annule l'écriture fausse."}}},{"id":"pv","nom":"Le compte Privé","pre":["jo"],"rappel":["Le compte Privé enregistre ce que le propriétaire prélève pour ses besoins personnels.","Un prélèvement s'inscrit au débit de Privé.","Un prélèvement n'est ni un salaire ni une charge."],"lecon":{"objectif":"Enregistrer les prélèvements du propriétaire.","points":["Dans une raison individuelle, le propriétaire ne reçoit pas de salaire. Il prélève de l'argent ou des marchandises.","Chaque prélèvement s'inscrit au débit du compte Privé.","Ce n'est pas une charge, donc le résultat ne change pas."],"exemple":{"situation":"Le propriétaire d'un kiosque prend 200.00 dans la caisse pour ses courses.","etapes":["L'argent sort pour un besoin personnel, pas pour l'entreprise.","Débit Privé, 200.00.","Crédit Caisse, 200.00. Le résultat du kiosque ne change pas."]},"guide":{"id":"g-pv","q":"La propriétaire paie ses vacances avec le compte bancaire de l'entreprise. Quel compte est débité ?","a":["Privé","Salaires","Autres charges d'exploitation"],"h":"Est-ce une dépense de l'entreprise ?","e":"Les vacances sont une dépense personnelle. On débite Privé."}}},{"id":"bo","nom":"Le bouclement","pre":["pv","co"],"rappel":["Le bénéfice est viré au crédit de Privé, une perte à son débit.","Le solde de Privé est ensuite viré au Capital.","Ce solde montre la variation de la fortune nette."],"lecon":{"objectif":"Passer du résultat au nouveau capital.","points":["Premier virement, le résultat va dans Privé. Un bénéfice s'inscrit au crédit, une perte au débit.","Deuxième virement, le solde de Privé va dans Capital.","Ce solde réunit le résultat et les prélèvements. Il montre la variation de la fortune nette."],"exemple":{"situation":"Capital initial 30'000.00, bénéfice 12'000.00, prélèvements 9'000.00.","etapes":["Débit Compte de résultat / Crédit Privé, 12'000.00.","Solde de Privé, 12'000.00 − 9'000.00 = 3'000.00. Débit Privé / Crédit Capital, 3'000.00.","Nouveau capital, 33'000.00."]},"guide":{"id":"g-bo","q":"Bénéfice 8'000.00, prélèvements 10'000.00. Que devient le capital ?","a":["Il diminue de 2'000.00","Il augmente de 8'000.00","Il diminue de 10'000.00"],"h":"Comparez le bénéfice et les prélèvements.","e":"8'000.00 − 10'000.00 = − 2'000.00. Le propriétaire a prélevé plus que le bénéfice."}}}],"questions":[{"id":"jo1","c":"jo","k":"b","q":"Dans quel document trouve-t-on les opérations dans l'ordre des dates ?","a":["Le journal","Le grand livre","Le bilan","Le compte de résultat"],"e":"Le journal suit l'ordre chronologique.","d":1},{"id":"jo2","c":"jo","k":"b","q":"Que fait-on après avoir passé une écriture au journal ?","a":["On la reporte au grand livre","On établit le bilan final","On détruit la facture","On ferme les comptes"],"e":"Chaque montant du journal est reporté dans les comptes touchés."},{"id":"jo3","c":"jo","k":"b","q":"À quoi sert le numéro de pièce dans une écriture ?","a":["À retrouver le justificatif","À calculer le solde","À classer les comptes","À fixer la date du paiement"],"e":"Il relie l'écriture à la facture, à la quittance ou au relevé."},{"id":"jo4","c":"jo","k":"b","q":"L'entreprise paie les salaires par la banque. Quelle est l'écriture au journal ?","a":["Débit Salaires / Crédit Banque (n/avoir)","Débit Banque (n/avoir) / Crédit Salaires","Débit Privé / Crédit Banque (n/avoir)","Débit Salaires / Crédit Caisse"],"e":"Les salaires sont une charge, au débit. La banque diminue au crédit."},{"id":"jo5","c":"jo","k":"t","q":"Au journal, une écriture indique 700.00 au débit de Caisse. Au grand livre, on lit 700.00 au crédit de Caisse. Que constatez-vous ?","a":["Une erreur de report","Une écriture composée","Une extourne correcte","Un solde final"],"e":"Le montant se reporte toujours du même côté qu'au journal."},{"id":"jo6","c":"jo","k":"t","q":"Voici une écriture. Débit Créances clients / Crédit Honoraires, 1'100.00. Quel libellé convient ?","a":["Facture envoyée à une cliente","Paiement reçu d'une cliente","Facture reçue d'un fournisseur","Conseil payé en espèces"],"e":"La créance augmente et le produit est enregistré. La cliente n'a pas encore payé."},{"id":"jo7","c":"jo","k":"t","q":"Un chef veut savoir combien l'entreprise a dépensé en publicité cette année. Que lui conseillez-vous ?","a":["Lire le compte Publicité au grand livre","Lire tout le journal depuis janvier","Lire le compte Caisse","Lire le bilan initial"],"e":"Le grand livre réunit toutes les écritures de publicité dans un seul compte."},{"id":"jo8","c":"jo","k":"t","q":"Voici un relevé bancaire. Débit pour la prime d'assurance du local, 640.00. La facture n'était pas comptabilisée. Quelle est l'écriture dans vos comptes ?","a":["Débit Assurances / Crédit Banque (n/avoir)","Débit Banque (n/avoir) / Crédit Assurances","Débit Autres dettes / Crédit Banque (n/avoir)","Débit Frais de véhicules / Crédit Banque (n/avoir)"],"e":"L'assurance du local est une charge. La banque diminue au crédit.","w":{"1":"Le mot débit du relevé est écrit du point de vue de la banque. Chez vous, la banque diminue, donc crédit."}},{"id":"co1","c":"co","k":"b","q":"Quand utilise-t-on une écriture composée ?","a":["Quand l'opération touche plus de deux comptes","Quand le montant dépasse 1'000.00","Quand le client paie en retard","Quand on corrige une erreur"],"e":"Par exemple, un achat payé en partie par la banque et en partie à crédit.","d":1},{"id":"co2","c":"co","k":"b","q":"Quelle règle vaut pour toute écriture composée ?","a":["Le total des débits égale celui des crédits","Il y a autant de comptes débités que crédités","Le premier compte est toujours la caisse","Les montants sont tous différents"],"e":"Le nombre de comptes peut être différent de chaque côté, mais pas le total."},{"id":"co3","c":"co","k":"b","q":"Une machine de 6'000.00 est payée 2'500.00 par la banque, le solde à crédit. Quel montant va au crédit d'Autres dettes ?","a":["3'500.00","6'000.00","2'500.00","8'500.00"],"e":"6'000.00 − 2'500.00 = 3'500.00."},{"id":"co4","c":"co","k":"b","q":"Un immeuble de 500'000.00 est financé par une hypothèque de 380'000.00, le solde par la banque. Combien sort de la banque ?","a":["120'000.00","380'000.00","500'000.00","880'000.00"],"e":"500'000.00 − 380'000.00 = 120'000.00."},{"id":"co5","c":"co","k":"t","q":"Un véhicule de 28'000.00 est acheté. L'ancien est repris pour 9'000.00 et 4'000.00 sont payés par la banque. Combien reste-t-il à payer ?","a":["15'000.00","19'000.00","24'000.00","13'000.00"],"e":"28'000.00 − 9'000.00 − 4'000.00 = 15'000.00, au crédit d'Autres dettes."},{"id":"co6","c":"co","k":"t","q":"Voici une écriture. Débit Mobilier 1'200.00 et Frais d'administration 80.00, crédit Banque (n/avoir) 1'250.00. Que faut-il corriger ?","a":["Les débits et les crédits ne sont pas égaux","Il manque un compte de produit","Le mobilier doit être au crédit","Une écriture ne peut pas avoir deux débits"],"e":"1'200.00 + 80.00 = 1'280.00. Il manque 30.00 au crédit, ou un montant est faux."},{"id":"co7","c":"co","k":"t","q":"L'entreprise paie à la banque 900.00 d'amortissement d'emprunt et 100.00 d'intérêts. Quels comptes sont débités ?","a":["Emprunt bancaire 900.00 et Charges financières 100.00","Charges financières 1'000.00","Emprunt bancaire 1'000.00","Amortissements 900.00 et Charges financières 100.00"],"e":"Rembourser un emprunt diminue la dette. Seuls les intérêts sont une charge.","w":{"3":"Le compte Amortissements mesure la perte de valeur d'un bien. Ici, on rembourse une dette."}},{"id":"co8","c":"co","k":"t","q":"Un client paie sa facture comptabilisée de 1'500.00, dont 400.00 en espèces et le reste par la banque. Combien inscrit-on au crédit de Créances clients ?","a":["1'500.00","400.00","1'100.00","1'900.00"],"e":"La créance disparaît entièrement. Au débit, Caisse 400.00 et Banque (n/avoir) 1'100.00."},{"id":"fa1","c":"fa","k":"b","q":"L'entreprise paie une facture déjà comptabilisée. Que solde le paiement ?","a":["La dette enregistrée à la réception","La charge enregistrée à la réception","Le capital du propriétaire","La créance envers le client"],"e":"La charge a été comptée à la réception. Il reste seulement la dette à solder.","d":1},{"id":"fa2","c":"fa","k":"b","q":"La facture du garage n'a pas été comptabilisée. Vous la payez en espèces. Quel compte est débité ?","a":["Frais de véhicules","Autres dettes","Caisse","Véhicules"],"e":"Aucune dette n'a été enregistrée. La charge passe directement contre la caisse."},{"id":"fa3","c":"fa","k":"b","q":"Un magasin comptabilise une facture reçue pour des marchandises. Quelle est l'écriture ?","a":["Débit Achats de marchandises / Crédit Dettes fournisseurs","Débit Dettes fournisseurs / Crédit Achats de marchandises","Débit Achats de marchandises / Crédit Banque (n/avoir)","Débit Ventes de marchandises / Crédit Dettes fournisseurs"],"e":"L'achat est une charge, au débit. La dette augmente au crédit."},{"id":"fa4","c":"fa","k":"b","q":"Le même magasin paie cette facture de marchandises par la banque. Quelle est l'écriture ?","a":["Débit Dettes fournisseurs / Crédit Banque (n/avoir)","Débit Achats de marchandises / Crédit Banque (n/avoir)","Débit Banque (n/avoir) / Crédit Dettes fournisseurs","Débit Autres dettes / Crédit Banque (n/avoir)"],"e":"La dette diminue au débit, la banque au crédit.","w":{"1":"L'achat a déjà été enregistré à la réception de la facture."}},{"id":"fa5","c":"fa","k":"t","q":"Une facture de publicité de 800.00 est passée en charge à la réception, puis une deuxième fois au paiement. Quelle est la conséquence ?","a":["Le résultat est trop faible de 800.00","Le résultat est trop élevé de 800.00","Le résultat est juste","La caisse est trop élevée de 800.00"],"e":"La charge est comptée deux fois. De plus, la dette reste ouverte alors qu'elle est payée."},{"id":"fa6","c":"fa","k":"t","q":"Un client paie par la poste une vente de marchandises qui n'a pas été comptabilisée. Quelle est l'écriture ?","a":["Débit Poste / Crédit Ventes de marchandises","Débit Poste / Crédit Créances clients","Débit Créances clients / Crédit Ventes de marchandises","Débit Ventes de marchandises / Crédit Poste"],"e":"Aucune créance n'existe. Le produit passe directement contre la poste."},{"id":"fa7","c":"fa","k":"t","q":"Le compte Autres dettes montre encore 450.00 pour une facture payée le mois passé. Quelle est l'erreur la plus probable ?","a":["Le paiement a été débité dans une charge","Le paiement a été débité dans Autres dettes","La facture n'a pas été comptabilisée","Le fournisseur a envoyé un rappel"],"e":"La dette n'a pas été soldée. Le paiement a sans doute été inscrit une deuxième fois en charge."},{"id":"fa8","c":"fa","k":"t","q":"Le vendeur accorde un rabais de 60.00 sur un meuble acheté à crédit et déjà comptabilisé. Quelle est l'écriture ?","a":["Débit Autres dettes / Crédit Mobilier","Débit Mobilier / Crédit Autres dettes","Débit Caisse / Crédit Mobilier","Débit Autres dettes / Crédit Ventes de marchandises"],"e":"La dette diminue au débit. Le meuble a coûté moins cher, Mobilier diminue au crédit."},{"id":"ex1","c":"ex","k":"b","q":"Comment annule-t-on une écriture fausse ?","a":["En l'inversant par une extourne","En l'effaçant du journal","En modifiant son montant","En changeant sa date"],"e":"L'extourne annule l'erreur et le journal garde la trace.","d":1},{"id":"ex2","c":"ex","k":"b","q":"L'écriture fausse est Débit Loyers / Crédit Banque (n/avoir). Quelle est son extourne ?","a":["Débit Banque (n/avoir) / Crédit Loyers","Débit Loyers / Crédit Banque (n/avoir)","Débit Loyers / Crédit Caisse","Débit Caisse / Crédit Loyers"],"e":"L'extourne inverse le débit et le crédit."},{"id":"ex3","c":"ex","k":"b","q":"Que passe-t-on après l'extourne ?","a":["L'écriture juste","Une deuxième extourne","Le bilan final","Rien, la correction est terminée"],"e":"L'extourne remet les comptes à zéro. Il faut encore enregistrer la vraie opération."},{"id":"ex4","c":"ex","k":"b","q":"Pourquoi ne peut-on pas effacer une écriture validée ?","a":["Il faut garder une trace des corrections","Le journal est imprimé chaque jour","Le client doit donner son accord","La banque conserve une copie"],"e":"Une comptabilité doit rester vérifiable. La correction est visible, avec sa raison."},{"id":"ex5","c":"ex","k":"t","q":"Un achat de mobilier à crédit de 300.00 a été passé Débit Frais d'administration / Crédit Autres dettes. Quel compte est crédité dans l'extourne ?","a":["Frais d'administration","Mobilier","Autres dettes","Caisse"],"e":"L'extourne est Débit Autres dettes / Crédit Frais d'administration."},{"id":"ex6","c":"ex","k":"t","q":"Une facture de 540.00 a été enregistrée pour 450.00, dans les bons comptes. Quelle est la méthode de correction ?","a":["Extourner 450.00, puis passer 540.00","Extourner 540.00, puis passer 450.00","Effacer 450.00 et écrire 540.00","Attendre la facture suivante"],"e":"On annule ce qui a été écrit, donc 450.00. On enregistre ensuite le montant juste."},{"id":"ex7","c":"ex","k":"t","q":"Après une extourne, le compte Publicité montre 120.00 au débit et 120.00 au crédit. Que signifie ce résultat ?","a":["L'erreur est annulée dans ce compte","Il manque encore une extourne","L'entreprise a gagné 120.00","Le compte est faux de 240.00"],"e":"Les deux montants se compensent. Le solde du compte est nul."},{"id":"ex8","c":"ex","k":"t","q":"Un apprenti a payé le loyer par la banque, mais l'a crédité à la Poste. Il veut seulement passer Débit Loyers / Crédit Banque (n/avoir). Que lui manque-t-il ?","a":["L'extourne de la première écriture","Une écriture au compte Privé","Une deuxième facture du propriétaire","Rien, sa correction suffit"],"e":"Sans extourne, le loyer serait compté deux fois et la poste resterait fausse."},{"id":"pv1","c":"pv","k":"b","q":"Que reçoit le compte Privé pendant l'année ?","a":["Les prélèvements personnels du propriétaire","Les salaires des employés","Les bénéfices des clients","Les achats de marchandises"],"e":"Le propriétaire y inscrit ce qu'il prend pour lui.","d":1},{"id":"pv2","c":"pv","k":"b","q":"La propriétaire retire 700.00 de la banque pour ses besoins personnels. Quelle est l'écriture ?","a":["Débit Privé / Crédit Banque (n/avoir)","Débit Salaires / Crédit Banque (n/avoir)","Débit Banque (n/avoir) / Crédit Privé","Débit Capital / Crédit Caisse"],"e":"Le prélèvement s'inscrit au débit de Privé. La banque diminue au crédit."},{"id":"pv3","c":"pv","k":"b","q":"Quel est l'effet d'un prélèvement privé sur le résultat ?","a":["Aucun effet","Il diminue","Il augmente"],"e":"Privé n'est pas un compte de charge."},{"id":"pv4","c":"pv","k":"b","q":"Dans une raison individuelle, comment le propriétaire est-il rémunéré ?","a":["Par des prélèvements, au compte Privé","Par un salaire, au compte Salaires","Par des honoraires, au compte Honoraires","Par un prêt, au compte Autres dettes"],"e":"Le propriétaire ne se verse pas de salaire. Son revenu est le bénéfice."},{"id":"pv5","c":"pv","k":"t","q":"Un indépendant inscrit le loyer de son appartement dans Loyers. Quelle est la conséquence ?","a":["Le résultat est trop faible","Le résultat est trop élevé","Le résultat est juste","Le capital est trop élevé"],"e":"Une dépense personnelle a été comptée comme charge. Elle devait être débitée dans Privé."},{"id":"pv6","c":"pv","k":"t","q":"Un boulanger paie en espèces sa facture de dentiste avec l'argent de la caisse. Quelle est l'écriture ?","a":["Débit Privé / Crédit Caisse","Débit Autres charges d'exploitation / Crédit Caisse","Débit Caisse / Crédit Privé","Débit Assurances / Crédit Caisse"],"e":"Le dentiste est une dépense personnelle du propriétaire."},{"id":"pv7","c":"pv","k":"t","type":"m","q":"Quel compte débite-t-on pour chaque sortie d'argent ?","opts":["Privé","Salaires","Loyers"],"items":[["Les courses du propriétaire",0],["La paie de l'employée",1],["Le local commercial",2],["Le cadeau d'anniversaire du fils du propriétaire",0]],"e":"Demandez-vous si la dépense sert à l'entreprise ou au propriétaire."},{"id":"pv8","c":"pv","k":"t","q":"Pendant l'année, un propriétaire a prélevé 24'000.00. Où retrouve-t-on ce montant ?","a":["Au débit du compte Privé","Au débit du compte Salaires","Au crédit du compte Capital","Dans les charges du compte de résultat"],"e":"Les prélèvements s'accumulent au débit de Privé jusqu'au bouclement."},{"id":"bo1","c":"bo","k":"b","q":"Où vire-t-on le bénéfice d'une raison individuelle ?","a":["Au crédit du compte Privé","Au débit du compte Privé","Au crédit de la caisse","Au débit du compte Salaires"],"e":"Le bénéfice appartient au propriétaire. Débit Compte de résultat / Crédit Privé.","d":1},{"id":"bo2","c":"bo","k":"b","q":"Que fait-on ensuite avec le solde du compte Privé ?","a":["On le vire au Capital","On le verse à la caisse","On le reporte au journal suivant","On le vire aux Salaires"],"e":"Le solde montre la variation de la fortune nette. Il modifie le capital."},{"id":"bo3","c":"bo","k":"b","q":"L'entreprise réalise une perte. De quel côté du compte Privé inscrit-on cette perte ?","a":["Au débit","Au crédit"],"e":"La perte a coûté au propriétaire. Débit Privé / Crédit Compte de résultat."},{"id":"bo4","c":"bo","k":"b","q":"Dans quel ordre se déroule la clôture ?","a":["Résultat, puis Privé, puis Capital, puis bilan final","Bilan final, puis résultat, puis Capital, puis Privé","Capital, puis Privé, puis résultat, puis bilan final","Privé, puis Capital, puis résultat, puis bilan final"],"e":"Le résultat va dans Privé, le solde de Privé dans Capital, et le capital au bilan final."},{"id":"bo5","c":"bo","k":"t","q":"Capital initial 50'000.00, bénéfice 21'000.00, prélèvements 16'000.00. Quel est le capital final ?","a":["55'000.00","71'000.00","34'000.00","45'000.00"],"e":"50'000.00 + 21'000.00 − 16'000.00 = 55'000.00.","w":{"1":"Vous avez oublié les prélèvements du propriétaire."}},{"id":"bo6","c":"bo","k":"t","q":"Capital initial 40'000.00, perte 3'000.00, prélèvements 5'000.00. Quel est le capital final ?","a":["32'000.00","42'000.00","38'000.00","48'000.00"],"e":"40'000.00 − 3'000.00 − 5'000.00 = 32'000.00. La perte et les prélèvements diminuent la fortune nette."},{"id":"bo7","c":"bo","k":"t","q":"Le compte Privé a un solde débiteur de 2'500.00 avant le virement au Capital. Quelle est l'écriture ?","a":["Débit Capital / Crédit Privé","Débit Privé / Crédit Capital","Débit Compte de résultat / Crédit Privé","Débit Privé / Crédit Caisse"],"e":"Privé est soldé au crédit. Le capital diminue au débit."},{"id":"bo8","c":"bo","k":"t","q":"Une propriétaire réalise un bénéfice de 30'000.00, mais son capital diminue de 4'000.00. Combien a-t-elle prélevé ?","a":["34'000.00","26'000.00","30'000.00","4'000.00"],"e":"Bénéfice − prélèvements = variation. 30'000.00 − 34'000.00 = − 4'000.00."}],"cas_final":{"texte":"Situation fictive. Lina tient une petite papeterie à Versoix, en raison individuelle. Son capital initial est de 25'000.00. Pendant l'année, ses produits s'élèvent à 86'000.00 et ses charges à 63'000.00. Elle a prélevé 18'000.00 pour ses besoins personnels. En contrôlant le journal, elle voit qu'une facture de téléphone de 200.00 a été inscrite dans Publicité.","questions":[{"id":"fi1","c":"ex","k":"t","q":"La facture de téléphone avait été passée Débit Publicité / Crédit Autres dettes. Quelle est l'extourne ?","a":["Débit Autres dettes / Crédit Publicité","Débit Publicité / Crédit Autres dettes","Débit Frais d'administration / Crédit Autres dettes","Débit Autres dettes / Crédit Frais d'administration"],"e":"L'extourne inverse l'écriture fausse. On passe ensuite l'écriture juste dans Frais d'administration."},{"id":"fi2","c":"ex","k":"t","q":"Quel est l'effet de cette correction sur le résultat de Lina ?","a":["Aucun effet","Il augmente de 200.00","Il diminue de 200.00","Il diminue de 400.00"],"e":"Une charge remplace une autre charge du même montant."},{"id":"fi3","c":"bo","k":"t","q":"Quelle est la première écriture de bouclement ?","a":["Débit Compte de résultat / Crédit Privé, 23'000.00","Débit Privé / Crédit Compte de résultat, 23'000.00","Débit Compte de résultat / Crédit Capital, 18'000.00","Débit Privé / Crédit Capital, 86'000.00"],"e":"Bénéfice, 86'000.00 − 63'000.00 = 23'000.00. Il est viré au crédit de Privé."},{"id":"fi4","c":"bo","k":"t","q":"Quel est le capital de Lina au bilan final ?","a":["30'000.00","48'000.00","7'000.00","43'000.00"],"e":"25'000.00 + 23'000.00 − 18'000.00 = 30'000.00."}]}}</script>
+<script>
+(function(){
+"use strict";
+var CLE = "maitrise-journal-et-cloture:v1";
+var D = JSON.parse(document.getElementById("mm-donnees").textContent);
+var COMPETENCES = D.competences, QUESTIONS = D.questions, CAS_FINAL = D.cas_final;
+var CFG = Object.assign({cible:3,focus:2,parFocus:3,revisions:2,ok2:2,ok3:3}, D.config || {});
+var CIBLE = CFG.cible, memoire = null;
+var LIBELLES = ["À découvrir","Premiers pas","En progrès","Acquis","Solide dans le temps","Validé à l'oral"];
+function lire(){ try { var s = localStorage.getItem(CLE); if (s) return JSON.parse(s); } catch(e){} return memoire; }
+function ecrire(){ memoire = S; try { localStorage.setItem(CLE, JSON.stringify(S)); } catch(e){} }
+function neuf(){ var a = {}; COMPETENCES.forEach(function(c){ a[c.id] = []; }); return {v:1, diag:false, att:a, seen:{}, off:0, final:null, lu:{}, dok:{}}; }
+var S = lire() || neuf();
+COMPETENCES.forEach(function(c){ if (!S.att[c.id]) S.att[c.id] = []; });
+if (!S.lu) S.lu = {}; if (!S.dok) S.dok = {};
+/* Carte des notions (26.12.2026). Active seulement si le chapitre déclare des prérequis (pre) ou des leçons (lecon). Sinon, rien ne change. */
+var CARTE = COMPETENCES.some(function(c){ return (c.pre && c.pre.length) || c.lecon; });
+var app = document.getElementById("mm-app");
+var PARID = {}; QUESTIONS.concat(CAS_FINAL ? CAS_FINAL.questions : []).forEach(function(q){ PARID[q.id] = q; });
+function aujourdhui(){ var d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000) + (S.off || 0); }
+function el(t, a, k){ var e = document.createElement(t); if (a) for (var n in a){ if (n === "text") e.textContent = a[n]; else if (n === "cls") e.className = a[n]; else if (n.slice(0,2) === "on") e.addEventListener(n.slice(2), a[n]); else e.setAttribute(n, a[n]); } (k || []).forEach(function(c){ if (c) e.appendChild(typeof c === "string" ? document.createTextNode(c) : c); }); return e; }
+function melange(a){ a = a.slice(); for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function comp(id){ for (var i = 0; i < COMPETENCES.length; i++) if (COMPETENCES[i].id === id) return COMPETENCES[i]; }
+function vider(){ app.innerHTML = ""; window.scrollTo(0, 0); }
+
+/* ---------- niveaux, recalculés à partir de l'historique ---------- */
+function niveau(cid){
+  var A = S.att[cid] || []; if (!A.length) return 0;
+  var ok = A.filter(function(x){ return x.ok; });
+  var jours = {}; ok.forEach(function(x){ jours[x.d] = 1; }); var nj = Object.keys(jours).length;
+  var der = A.slice(-4), taux = der.filter(function(x){ return x.ok; }).length / der.length;
+  var L = 0;
+  if (ok.length >= 1) L = 1;
+  if (ok.length >= CFG.ok2 && taux >= 0.5 && ok.some(function(x){ return !x.h; })) L = 2;
+  if (L >= 2 && nj >= 2 && taux >= 0.75 && ok.length >= CFG.ok3) L = 3;
+  if (L >= 3 && nj >= 3 && taux >= 0.75 && ok.some(function(x){ return x.k === "t" && !x.h; }) && ok.some(function(x){ return x.rv; })) L = 4;
+  return L;
+}
+function attendUnJour(cid){
+  var A = S.att[cid] || [], ok = A.filter(function(x){ return x.ok; }), jours = {}; ok.forEach(function(x){ jours[x.d] = 1; });
+  var der = A.slice(-4), taux = der.length ? der.filter(function(x){ return x.ok; }).length / der.length : 0, L = niveau(cid), nj = Object.keys(jours).length;
+  return (L === 2 && nj < 2 && taux >= 0.75 && ok.length >= CFG.ok3) || (L === 3 && nj < 3 && taux >= 0.75);
+}
+function base(cid){ return niveau(cid) >= 2 || !!S.dok[cid]; }
+function ouvert(cid){ if (!CARTE) return true; return (S.att[cid] || []).length > 0 || (comp(cid).pre || []).every(base); }  /* une notion déjà travaillée reste ouverte (progressions antérieures à la carte) */
+function ouverts(){ var o = {}; COMPETENCES.forEach(function(c){ o[c.id] = ouvert(c.id); }); return o; }
+var PROF = {}; function prof(cid){ if (PROF[cid] !== undefined) return PROF[cid]; PROF[cid] = 0; var p = comp(cid).pre || []; var m = p.length ? 1 + Math.max.apply(null, p.map(prof)) : 0; PROF[cid] = m; return m; }
+function etatNotion(cid){ var L = niveau(cid); if (L >= CIBLE) return "acquis"; if (L >= 1 || S.dok[cid]) return "encours"; return ouvert(cid) ? "dispo" : "verrou"; }
+var LIB_ETAT = {acquis:"Acquis", encours:"En cours", dispo:"Disponible", verrou:"À débloquer"};
+function debloque(cid){ return COMPETENCES.filter(function(c){ return (c.pre || []).indexOf(cid) >= 0; }); }
+function niveaux(){ var o = {}; COMPETENCES.forEach(function(c){ o[c.id] = niveau(c.id); }); return o; }
+function noter(q, ok, o){ S.att[q.c].push({d:aujourdhui(), ok:ok, k:q.k, h:!!o.h, rv:!!o.rv}); S.seen[q.id] = aujourdhui(); ecrire(); }
+
+/* ---------- choix des questions ---------- */
+function reserve(cid){ return QUESTIONS.filter(function(q){ return q.c === cid; }); }
+function choisir(cid, n, exclure){
+  var L = niveau(cid), t = aujourdhui();
+  var p = melange(reserve(cid).filter(function(q){ return !exclure[q.id]; })).sort(function(a, b){
+    var sa = S.seen[a.id] === undefined ? -1 : S.seen[a.id], sb = S.seen[b.id] === undefined ? -1 : S.seen[b.id];
+    var ta = sa === t ? 1 : 0, tb = sb === t ? 1 : 0; if (ta !== tb) return ta - tb;
+    var ka = L < 2 ? (a.k === "b" ? 0 : 1) : (a.k === "t" ? 0 : 1), kb = L < 2 ? (b.k === "b" ? 0 : 1) : (b.k === "t" ? 0 : 1); if (ka !== kb) return ka - kb;
+    return sa - sb;
+  });
+  var r = p.slice(0, n); r.sort(function(a, b){ return (a.k === "b" ? 0 : 1) - (b.k === "b" ? 0 : 1); });
+  r.forEach(function(q){ exclure[q.id] = 1; }); return r;
+}
+function dernierJour(cid){ var A = S.att[cid]; return A.length ? A[A.length - 1].d : -1; }
+function seance(seule){
+  var lv = niveaux(), ex = {}, focus = [];
+  if (seule) focus = [seule];
+  else {
+    var ordre = COMPETENCES.slice();
+    if (CARTE) ordre = ordre.filter(function(c){ return ouvert(c.id); }).sort(function(a, b){ return ((lv[a.id] > 0 ? 0 : 1) - (lv[b.id] > 0 ? 0 : 1)) || (prof(a.id) - prof(b.id)) || (COMPETENCES.indexOf(a) - COMPETENCES.indexOf(b)); });
+    ordre.forEach(function(c){ if (focus.length < CFG.focus && lv[c.id] < CIBLE) focus.push(c.id); });
+    if (!focus.length){ var bas = COMPETENCES.filter(function(c){ return ouvert(c.id); }).sort(function(a, b){ return lv[a.id] - lv[b.id]; })[0]; if (lv[bas.id] < 4) focus = [bas.id]; }
+  }
+  var par = seule ? 6 : (focus.length === 1 ? CFG.parFocus * CFG.focus : CFG.parFocus);
+  var groupes = focus.map(function(f){ return choisir(f, par, ex).map(function(q){ return {q:q, rv:false}; }); });
+  var items = [], mx = Math.max.apply(null, groupes.map(function(g){ return g.length; }).concat([0]));
+  for (var i = 0; i < mx; i++) groupes.forEach(function(g){ if (g[i]) items.push(g[i]); });
+  var autres = COMPETENCES.filter(function(c){ return focus.indexOf(c.id) < 0 && S.att[c.id].length; }).sort(function(a, b){ return dernierJour(a.id) - dernierJour(b.id); });
+  var nrev = focus.length ? CFG.revisions : 8, rev = [], k = 0;
+  while (rev.length < nrev && autres.length && k < 20){ var c = autres[k % autres.length]; var pris = choisir(c.id, 1, ex); if (pris.length) rev.push(pris[0]); k++; }
+  var R = rev.map(function(q){ return {q:q, rv:true}; });
+  if (!focus.length) return {focus:[], items:melange(R)};
+  R.forEach(function(r, j){ var pos = Math.round((j + 1) * items.length / (R.length + 1)) + j; items.splice(Math.min(pos, items.length), 0, r); });
+  return {focus:focus, items:items};
+}
+
+/* ---------- carte des compétences ---------- */
+function cases(L){ var d = el("div", {cls:"mm-cases", "aria-hidden":"true"}); for (var i = 1; i <= 5; i++) d.appendChild(el("span", {cls:"mm-case" + (i <= L ? " mm-on" : "") + (i === CIBLE ? " mm-cible" : "")})); return d; }
+function accueil(msg){
+  vider(); var lv = niveaux();
+  if (!S.diag){
+    app.appendChild(el("section", {cls:"mm-carte"}, [
+      el("h2", {text:"Où en êtes-vous\u00a0?"}),
+      el("p", {text:"Ce parcours vous fait travailler les " + COMPETENCES.length + " compétences du chapitre jusqu'à ce qu'elles soient acquises, en quelques séances de dix minutes."}),
+      el("p", {text:"On commence par " + COMPETENCES.length + " questions, une par compétence, pour voir ce que vous savez déjà. Répondez seul·e, sans votre dossier. Se tromper ici n'a aucune conséquence."}),
+      CARTE ? el("p", {text:"Les notions du chapitre forment une carte. Chacune s'appuie sur les précédentes. Ce que vous savez déjà ouvre directement les notions suivantes, et chaque nouvelle notion commence par une courte leçon."}) : null,
+      el("div", {cls:"mm-rang"}, [el("button", {cls:"mm-btn", type:"button", text:"Commencer le diagnostic →", onclick:diagnostic})])
+    ])); outils(); return;
+  }
+  var somme = 0; COMPETENCES.forEach(function(c){ somme += Math.min(lv[c.id], CIBLE); });
+  var pct = Math.round(somme / (COMPETENCES.length * CIBLE) * 100);
+  var tout = COMPETENCES.every(function(c){ return lv[c.id] >= CIBLE; });
+  var s = seance(null);
+  var carte = el("section", {cls:"mm-carte"});
+  if (msg) carte.appendChild(el("p", {text:msg}));
+  carte.appendChild(el("h2", {text:CARTE ? "Ma carte des notions" : "Ma carte de compétences"}));
+  carte.appendChild(el("div", {cls:"mm-global"}, [el("div", {cls:"mm-piste", role:"img", "aria-label":"Objectif du chapitre atteint à " + pct + " %"}, [el("div", {cls:"mm-plein", style:"width:" + pct + "%"})]), el("span", {cls:"mm-pct", text:pct + " %"})]));
+  if (CARTE){ carte.appendChild(graphe(s)); carte.appendChild(el("h3", {style:"margin:22px 0 0;font-size:1.1rem", text:"Mes niveaux"})); }
+  COMPETENCES.forEach(function(c){
+    var L = lv[c.id], ouv = ouvert(c.id);
+    var nom = el("div", {cls:"mm-nom"}, [c.nom + " ", c.cours ? el("small", {text:"(cours " + c.cours + ")"}) : null]);
+    if (s.focus.indexOf(c.id) >= 0) nom.appendChild(el("span", {cls:"mm-suite", text:"prochaine séance"}));
+    carte.appendChild(el("div", {cls:"mm-comp"}, [
+      nom,
+      ouv ? el("button", {cls:"mm-petit", type:"button", text:"S'entraîner", "aria-label":"S'entraîner, " + c.nom, onclick:function(){ lancer(c.id); }})
+          : el("span", {cls:"mm-libniv", style:"grid-column:2;grid-row:1/3", text:"À débloquer"}),
+      el("div", {cls:"mm-niv"}, [cases(L), el("span", {cls:"mm-libniv", text:"Niveau " + L + " sur 5, " + LIBELLES[L].toLowerCase()})])
+    ]));
+  });
+  var bf = el("button", {cls:"mm-btn mm-second", type:"button", text:tout ? "Évaluation finale →" : "Évaluation finale (à débloquer)", onclick:finale});
+  if (!tout || !CAS_FINAL){ bf.disabled = true; bf.title = "Toutes les compétences doivent atteindre le niveau " + CIBLE + "."; }
+  carte.appendChild(el("div", {cls:"mm-rang"}, [el("button", {cls:"mm-btn", type:"button", text:"Séance du jour →", onclick:function(){ lancer(null); }}), bf]));
+  if (S.final && S.final.ok) carte.appendChild(el("p", {cls:"mm-doux", style:"margin-top:12px", text:"Évaluation finale réussie (" + S.final.score + " sur " + S.final.sur + "). Continuez les séances pour garder vos acquis."}));
+  app.appendChild(carte);
+  if (CARTE) tracerLiens();
+  var leg = el("ul", {cls:"mm-legende"});
+  [["1","au moins une bonne réponse"],["2",CFG.ok2 + " bonnes réponses, dont une sans indice"],["3","réussi lors de deux jours différents, avec au moins " + CFG.ok3 + " bonnes réponses. C'est l'objectif du chapitre (case bordée de noir)"],["4","réussi lors de trois jours différents, avec une question difficile et une révision"],["5","validé à l'oral avec votre enseignant"]].forEach(function(x){ leg.appendChild(el("li", {text:"Niveau " + x[0] + ", " + x[1] + "."})); });
+  app.appendChild(el("section", {cls:"mm-carte"}, [el("h2", {text:"Comment monter de niveau\u00a0?"}), el("p", {cls:"mm-doux", text:"Les niveaux se gagnent en répondant juste plusieurs fois, sur plusieurs jours. Des questions sur les compétences déjà travaillées reviennent sans prévenir. Si vous ne les réussissez plus, le niveau redescend. Votre progression reste sur cet appareil. Pour la reprendre ailleurs, utilisez «\u00a0Transférer ma progression\u00a0» sur l'accueil d'Espace cours."}), leg]));
+  outils();
+}
+
+/* ---------- carte des notions (graphe des prérequis) ---------- */
+var CHOIX = null;
+function graphe(s){
+  var g = el("div", {cls:"mm-graphe", id:"mm-graphe"}), couches = [];
+  COMPETENCES.forEach(function(c){ var p = prof(c.id); (couches[p] = couches[p] || []).push(c); });
+  /* ordre dans chaque rangée selon la position moyenne des prérequis, pour éviter que les liens se croisent */
+  var pos = {};
+  couches.forEach(function(couche, k){
+    if (k > 0) couche.sort(function(a, b){
+      function m(c){ var p = (c.pre || []).filter(function(x){ return pos[x] !== undefined; }); return p.length ? p.reduce(function(s, x){ return s + pos[x]; }, 0) / p.length : 0.5; }
+      return m(a) - m(b);
+    });
+    couche.forEach(function(c, i){ pos[c.id] = (i + 0.5) / couche.length; });
+  });
+  if (!CHOIX || !comp(CHOIX)) CHOIX = s.focus[0] || COMPETENCES[0].id;
+  g.appendChild(document.createElementNS("http://www.w3.org/2000/svg", "svg")).setAttribute("aria-hidden", "true");
+  couches.forEach(function(couche){
+    var r = el("div", {cls:"mm-couche"});
+    couche.forEach(function(c){
+      var e = etatNotion(c.id);
+      r.appendChild(el("button", {cls:"mm-noeud mm-" + e, type:"button", "data-id":c.id, "aria-pressed":String(c.id === CHOIX), "aria-label":c.nom + ", " + LIB_ETAT[e], onclick:function(){ CHOIX = c.id; Array.prototype.forEach.call(document.querySelectorAll(".mm-noeud"), function(x){ x.setAttribute("aria-pressed", String(x.getAttribute("data-id") === c.id)); }); var ancien = document.querySelector(".mm-detail"); if (ancien) ancien.parentNode.replaceChild(detail(c.id), ancien); }}, [c.nom, el("small", {text:(e === "verrou" ? "🔒 " : e === "acquis" ? "✓ " : "") + LIB_ETAT[e]})]));
+    });
+    g.appendChild(r);
+  });
+  var bloc = el("div", {}, [g]);
+  var leg = el("ul", {cls:"mm-etats", "aria-label":"Légende"});
+  ["acquis","encours","dispo","verrou"].forEach(function(e){ leg.appendChild(el("li", {}, [el("span", {cls:"mm-pastille mm-" + e, "aria-hidden":"true"}), LIB_ETAT[e]])); });
+  bloc.appendChild(leg);
+  bloc.appendChild(detail(CHOIX));
+  return bloc;
+}
+function nomsListe(l){ return l.map(function(c){ return c.nom; }).join(", "); }
+function detail(cid){
+  var c = comp(cid), e = etatNotion(cid), d = el("div", {cls:"mm-detail", "aria-live":"polite"});
+  d.appendChild(el("span", {cls:"mm-theme", text:LIB_ETAT[e]}));
+  d.appendChild(el("h3", {style:"margin-top:10px", text:c.nom}));
+  if (c.lecon && c.lecon.objectif) d.appendChild(el("p", {text:"Objectif. " + c.lecon.objectif}));
+  var pre = (c.pre || []).map(comp);
+  if (pre.length) d.appendChild(el("p", {cls:"mm-doux", text:"S'appuie sur " + nomsListe(pre) + "."}));
+  var sui = debloque(cid);
+  if (sui.length) d.appendChild(el("p", {cls:"mm-doux", text:"Ouvre ensuite " + nomsListe(sui) + "."}));
+  if (e === "verrou"){
+    var manque = pre.filter(function(p){ return !base(p.id); });
+    d.appendChild(el("p", {text:"Pour l'ouvrir, atteignez le niveau 2 en " + nomsListe(manque) + "."}));
+  } else {
+    var rang = el("div", {cls:"mm-rang", style:"margin-top:10px"});
+    if (c.lecon) rang.appendChild(el("button", {cls:"mm-petit", type:"button", text:S.lu[cid] !== undefined ? "Revoir la leçon" : "Voir la leçon", onclick:function(){ lecon(cid, true); }}));
+    rang.appendChild(el("button", {cls:"mm-petit", type:"button", text:"S'entraîner sur cette notion", onclick:function(){ lancer(cid); }}));
+    d.appendChild(rang);
+  }
+  return d;
+}
+function tracerLiens(){
+  var g = document.getElementById("mm-graphe"); if (!g) return;
+  var svg = g.querySelector("svg"), b = g.getBoundingClientRect(); svg.innerHTML = "";
+  COMPETENCES.forEach(function(c){
+    var n = g.querySelector('[data-id="' + c.id + '"]'); if (!n) return; var r = n.getBoundingClientRect();
+    (c.pre || []).forEach(function(pid){
+      var m = g.querySelector('[data-id="' + pid + '"]'); if (!m) return; var q = m.getBoundingClientRect();
+      var x1 = q.left + q.width / 2 - b.left, y1 = q.bottom - b.top, x2 = r.left + r.width / 2 - b.left, y2 = r.top - b.top, ym = (y1 + y2) / 2;
+      var path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      path.setAttribute("d", "M" + x1 + " " + y1 + " C" + x1 + " " + ym + " " + x2 + " " + ym + " " + x2 + " " + y2); svg.appendChild(path);
+    });
+  });
+}
+addEventListener("resize", function(){ if (!R) tracerLiens(); });
+function lecon(cid, seule){
+  vider(); var c = comp(cid), L = c.lecon; S.lu[cid] = aujourdhui(); ecrire();
+  var pts = el("ul"); L.points.forEach(function(t){ pts.appendChild(el("li", {text:t})); });
+  var et = el("ol"); L.exemple.etapes.forEach(function(t){ et.appendChild(el("li", {text:t})); });
+  var carte = el("section", {cls:"mm-carte mm-lecon"}, [
+    R && !seule ? el("div", {cls:"mm-avance"}, [el("span", {text:"Nouvelle notion"}), el("span", {text:"Leçon"})]) : null,
+    el("span", {cls:"mm-theme", text:c.nom}),
+    el("h2", {style:"margin-top:12px", text:"Ce que vous allez apprendre"}),
+    el("p", {text:L.objectif}),
+    el("h3", {text:"L'essentiel"}), pts,
+    el("h3", {text:"Exemple commenté"}),
+    el("div", {cls:"mm-exemple"}, [el("p", {style:"font-weight:600", text:L.exemple.situation}), et]),
+    L.guide && !seule ? el("p", {cls:"mm-doux", style:"margin-top:14px", text:"À vous maintenant. La première question est accompagnée d'un indice."}) : null
+  ]);
+  var b = seule ? el("button", {cls:"mm-btn", type:"button", text:"Retour à ma carte →", onclick:function(){ accueil(); }})
+                : el("button", {cls:"mm-btn", type:"button", text:"J'ai compris, à moi →", onclick:function(){ R.i++; var n2 = R.items[R.i]; if (n2 && n2.guidee) R.indice = true; suivante(); }});
+  carte.appendChild(el("div", {cls:"mm-rang"}, [b]));
+  app.appendChild(carte); b.focus();
+}
+
+/* ---------- moteur des questions ---------- */
+var R = null;
+function diagnostic(){
+  var items = COMPETENCES.map(function(c){ return {q:QUESTIONS.filter(function(x){ return x.c === c.id && x.d; })[0], rv:false}; }).filter(function(it){ return it.q; });
+  R = {mode:"diag", items:items, i:0, ok:0, avant:niveaux(), ouv:ouverts(), serie:{}}; suivante();
+}
+function lancer(seule){
+  if (seule && !ouvert(seule)){ accueil("Cette notion est encore verrouillée."); return; }
+  var s = seance(seule);
+  if (!s.items.length){ accueil("Aucune question disponible pour le moment."); return; }
+  if (CARTE){
+    var avec = [], faite = {};
+    s.items.forEach(function(it){
+      var c = comp(it.q.c);
+      if (!it.rv && !faite[c.id] && c.lecon && S.lu[c.id] === undefined && !S.dok[c.id] && niveau(c.id) < 2){
+        faite[c.id] = 1; avec.push({lecon:c.id});
+        if (c.lecon.guide) avec.push({q:Object.assign({c:c.id, k:"b"}, c.lecon.guide), rv:false, guidee:true});
+      }
+      avec.push(it);
+    });
+    s.items = avec;
+  }
+  R = {mode:"seance", items:s.items, i:0, ok:0, avant:niveaux(), ouv:ouverts(), serie:{}, indice:false, pris:{}};
+  s.items.forEach(function(it){ if (it.q) R.pris[it.q.id] = 1; }); suivante();
+}
+function finale(){
+  var items = [];
+  COMPETENCES.forEach(function(c){ var p = reserve(c.id).filter(function(q){ return q.k === "t"; }); var q = melange(p).sort(function(a, b){ return (S.seen[a.id] === aujourdhui() ? 1 : 0) - (S.seen[b.id] === aujourdhui() ? 1 : 0); })[0]; if (q) items.push({q:q, rv:true}); });
+  items = melange(items);
+  CAS_FINAL.questions.forEach(function(q){ items.push({q:q, rv:true, cas:true}); });
+  R = {mode:"finale", items:items, i:0, ok:0, avant:niveaux(), serie:{}}; suivante();
+}
+function nbQuestions(){ return R.items.filter(function(x){ return x.q; }).length; }
+function suivante(){ if (R.i >= R.items.length){ bilan(); return; } var it = R.items[R.i]; if (it.lecon) lecon(it.lecon, false); else if (it.rappel) rappel(it.rappel, it.base); else question(it); }
+function rappel(cid, bas){
+  vider(); var c = comp(cid), ul = el("ul", {cls:"mm-rappel"}); c.rappel.forEach(function(t){ ul.appendChild(el("li", {text:t})); });
+  app.appendChild(el("section", {cls:"mm-carte"}, [
+    el("span", {cls:"mm-theme", text:c.nom}),
+    el("h2", {style:"margin-top:12px", text:"Petit rappel avant de continuer"}),
+    el("p", {cls:"mm-doux", text:"Deux erreurs de suite sur cette compétence. Relisez l'essentiel, puis réessayez."}), ul,
+    bas ? el("p", {text:"Cette notion s'appuie sur «\u00a0" + comp(bas).nom + "\u00a0». La prochaine question vérifie cette base."}) : null,
+    el("div", {cls:"mm-rang"}, [el("button", {cls:"mm-btn", type:"button", text:"J'ai lu, je continue →", onclick:function(){ R.i++; suivante(); }})])
+  ]));
+  app.querySelector(".mm-btn").focus();
+}
+function question(it){
+  vider(); var q = it.q, c = comp(q.c), total = nbQuestions();
+  var n = R.items.slice(0, R.i + 1).filter(function(x){ return x.q; }).length;
+  var titre = R.mode === "diag" ? "Diagnostic" : R.mode === "finale" ? "Évaluation finale" : "Séance";
+  var carte = el("section", {cls:"mm-carte"});
+  carte.appendChild(el("div", {cls:"mm-avance"}, [el("span", {text:titre}), el("span", {text:"Question " + n + " sur " + total})]));
+  carte.appendChild(el("span", {cls:"mm-theme", text:it.cas ? "Cas pratique" : c.nom}));
+  if (it.cas) carte.appendChild(el("div", {cls:"mm-cas", text:CAS_FINAL.texte}));
+  carte.appendChild(el("div", {cls:"mm-q", id:"mm-enonce", text:q.q}));
+  var etat = {sel:null, indice:false, fini:false}, zone, listes = [];
+  if (q.type === "m"){
+    zone = el("div");
+    q.items.forEach(function(item){
+      var s = el("select", {"aria-label":item[0]}); s.appendChild(el("option", {value:"", text:"Choisir…"}));
+      q.opts.forEach(function(o, oi){ s.appendChild(el("option", {value:String(oi), text:o})); });
+      s.addEventListener("change", pret); listes.push(s);
+      zone.appendChild(el("div", {cls:"mm-item"}, [el("span", {text:item[0]}), s]));
+    });
+  } else {
+    zone = el("div", {cls:"mm-choix", role:"radiogroup", "aria-labelledby":"mm-enonce"});
+    melange(q.a.map(function(t, i){ return i; })).forEach(function(i){
+      var b = el("button", {cls:"mm-c", type:"button", role:"radio", "aria-checked":"false", text:q.a[i], onclick:function(){
+        if (etat.fini) return; etat.sel = i;
+        Array.prototype.forEach.call(zone.children, function(x){ x.classList.remove("mm-sel"); x.setAttribute("aria-checked", "false"); });
+        b.classList.add("mm-sel"); b.setAttribute("aria-checked", "true"); pret();
+      }});
+      b.dataset.i = i; zone.appendChild(b);
+    });
+  }
+  carte.appendChild(zone);
+  var boite = el("div"); carte.appendChild(boite);
+  if (q.h && R.mode === "seance"){
+    if (R.indice || niveau(q.c) < 1){ etat.indice = true; boite.appendChild(el("div", {cls:"mm-indice", text:"Indice. " + q.h})); }
+    else boite.appendChild(el("button", {cls:"mm-petit", type:"button", style:"margin-top:12px", text:"Voir un indice", onclick:function(){ etat.indice = true; boite.innerHTML = ""; boite.appendChild(el("div", {cls:"mm-indice", text:"Indice. " + q.h})); }}));
+  }
+  var bSur = el("button", {cls:"mm-btn", type:"button", text:R.mode === "diag" ? "Valider" : "Valider, je suis sûr·e", onclick:function(){ valider(true); }});
+  var bPas = el("button", {cls:"mm-btn mm-second", type:"button", text:"Valider, pas sûr·e", onclick:function(){ valider(false); }});
+  bSur.disabled = true; bPas.disabled = true;
+  var actions = el("div", {cls:"mm-rang"}, [bSur, R.mode === "diag" ? null : bPas]);
+  carte.appendChild(actions);
+  var fb = el("div", {"aria-live":"polite"}); carte.appendChild(fb);
+  app.appendChild(carte);
+  function pret(){ var ok = q.type === "m" ? listes.every(function(s){ return s.value !== ""; }) : etat.sel !== null; bSur.disabled = !ok; bPas.disabled = !ok; }
+  function valider(sur){
+    if (etat.fini) return; etat.fini = true; actions.remove();
+    var ok, pourquoi = null;
+    if (q.type === "m"){
+      ok = true;
+      listes.forEach(function(s, ix){ var bon = Number(s.value) === q.items[ix][1]; s.disabled = true; s.classList.add(bon ? "mm-juste" : "mm-faux"); if (!bon){ ok = false; s.parentNode.appendChild(el("span", {cls:"mm-attendu", text:"Réponse attendue, " + q.opts[q.items[ix][1]]})); } });
+    } else {
+      ok = etat.sel === 0;
+      Array.prototype.forEach.call(zone.children, function(b){ b.disabled = true; var i = Number(b.dataset.i); if (i === 0) b.classList.add("mm-juste"); else if (i === etat.sel) b.classList.add("mm-faux"); });
+      if (!ok && q.w && q.w[etat.sel]) pourquoi = q.w[etat.sel];
+    }
+    noter(q, ok, {h:etat.indice, rv:it.rv});
+    if (R.mode === "diag" && ok){ S.dok[q.c] = 1; ecrire(); }
+    if (ok) R.ok++;
+    var r = el("div", {cls:"mm-retour " + (ok ? "mm-ok" : "mm-ko")}, [el("strong", {text:ok ? "Juste." : "Pas encore."})]);
+    if (pourquoi) r.appendChild(el("p", {text:"Votre réponse. " + pourquoi}));
+    r.appendChild(el("p", {text:q.e}));
+    if (!ok && sur && R.mode !== "diag") r.appendChild(el("p", {text:"Vous étiez sûr·e de vous. Lisez bien l'explication, ce genre d'erreur est souvent celui qu'on retient le mieux ensuite."}));
+    if (ok && !sur) r.appendChild(el("p", {text:"Juste, mais vous n'étiez pas sûr·e. Cette question reviendra pour consolider."}));
+    fb.appendChild(r);
+    R.indice = false;
+    if (R.mode === "seance" && !it.rv && !it.base){
+      R.serie[q.c] = ok ? 0 : (R.serie[q.c] || 0) + 1;
+      if (R.serie[q.c] >= 2){
+        R.serie[q.c] = 0;
+        var g = reserve(q.c).filter(function(x){ return !R.pris[x.id] && x.k === "b"; }), guidee = g.filter(function(x){ return x.h; })[0] || g[0];
+        var bas = null;
+        if (CARTE) (comp(q.c).pre || []).forEach(function(p){ if (niveau(p) < CIBLE && (!bas || niveau(p) < niveau(bas))) bas = p; });
+        var qb = bas ? reserve(bas).filter(function(x){ return !R.pris[x.id] && x.k === "b"; })[0] : null;
+        var ajout = [{rappel:q.c, base:qb ? bas : null}];
+        if (qb){ R.pris[qb.id] = 1; ajout.push({q:qb, rv:false, base:bas}); }
+        if (guidee){ R.pris[guidee.id] = 1; ajout.push({q:guidee, rv:false, guidee:true}); }
+        Array.prototype.splice.apply(R.items, [R.i + 1, 0].concat(ajout));
+      }
+    }
+    var b = el("button", {cls:"mm-btn", type:"button", text:R.i + 1 >= R.items.length ? "Voir le bilan →" : "Continuer →", onclick:function(){ R.i++; var n2 = R.items[R.i]; if (n2 && n2.guidee) R.indice = true; suivante(); }});
+    fb.appendChild(el("div", {cls:"mm-rang"}, [b])); b.focus();
+  }
+}
+function bilan(){
+  vider(); var apres = niveaux(), n = nbQuestions(), carte = el("section", {cls:"mm-carte"});
+  if (R.mode === "finale"){
+    var seuil = Math.ceil(n * 0.75), reussi = R.ok >= seuil;
+    S.final = {ok:reussi || !!(S.final && S.final.ok), score:R.ok, sur:n, d:aujourdhui()}; ecrire();
+    carte.appendChild(el("h2", {text:reussi ? "Chapitre validé" : "Pas encore validé"}));
+    carte.appendChild(el("p", {text:R.ok + " réponses justes sur " + n + ". Il en faut au moins " + seuil + "."}));
+    carte.appendChild(el("p", {text:reussi ? "Vous maîtrisez les compétences du chapitre. Le niveau 5 se valide à l'oral avec votre enseignant." : "Reprenez les séances du jour. L'évaluation finale reste disponible tant que vos compétences sont au niveau " + CIBLE + "."}));
+  } else {
+    if (R.mode === "diag"){ S.diag = true; ecrire(); }
+    carte.appendChild(el("h2", {text:R.mode === "diag" ? "Voici votre point de départ" : "Bilan de la séance"}));
+    carte.appendChild(el("p", {text:R.ok + " réponses justes sur " + n + "."}));
+    var ul = el("ul", {cls:"mm-changes"}), change = false;
+    COMPETENCES.forEach(function(c){ var a = R.avant[c.id], b = apres[c.id]; if (a !== b){ change = true; ul.appendChild(el("li", {text:c.nom + ", niveau " + a + " → " + b + (b > a ? ", en hausse" : ", en baisse")})); } });
+    if (change) carte.appendChild(ul); else if (R.mode !== "diag") carte.appendChild(el("p", {cls:"mm-doux", text:"Pas de changement de niveau cette fois."}));
+    if (CARTE){ var nouv = COMPETENCES.filter(function(c){ return !R.ouv[c.id] && ouvert(c.id); }); if (nouv.length) carte.appendChild(el("p", {style:"font-weight:600", text:(nouv.length > 1 ? "Nouvelles notions ouvertes, " : "Nouvelle notion ouverte, ") + nomsListe(nouv) + "."})); }
+    var attente = COMPETENCES.filter(function(c){ return attendUnJour(c.id); });
+    if (attente.length) carte.appendChild(el("p", {text:"Prêt pour le niveau suivant en " + attente.map(function(c){ return c.nom; }).join(", ") + ". Il faut le confirmer un autre jour. Revenez demain, la mémoire se consolide entre deux séances."}));
+  }
+  carte.appendChild(el("div", {cls:"mm-rang"}, [el("button", {cls:"mm-btn", type:"button", text:"Retour à ma carte →", onclick:function(){ R = null; accueil(); }})]));
+  app.appendChild(carte); carte.querySelector(".mm-btn").focus();
+}
+
+/* ---------- outils de l'enseignant, visibles seulement avec #enseignant à la fin de l'adresse ---------- */
+var confirmer = false;
+function outils(){
+  var f = document.getElementById("mm-ens"); f.innerHTML = "";
+  if (location.hash !== "#enseignant") return;
+  f.appendChild(el("p", {text:"Outils de démonstration. Progression enregistrée seulement dans ce navigateur. Jours simulés, " + (S.off || 0) + "."}));
+  f.appendChild(el("div", {cls:"mm-rang"}, [
+    el("button", {cls:"mm-petit", type:"button", text:"Simuler le jour suivant", onclick:function(){ S.off = (S.off || 0) + 1; ecrire(); accueil("Jour simulé, +" + S.off + "."); }}),
+    el("button", {cls:"mm-petit", type:"button", text:confirmer ? "Confirmer l'effacement" : "Effacer la progression", onclick:function(){ if (!confirmer){ confirmer = true; outils(); return; } S = neuf(); ecrire(); confirmer = false; accueil(); }})
+  ]));
+}
+addEventListener("hashchange", function(){ if (!R) outils(); });
+window.__mm = {etat:function(){ return S; }, niveau:niveau, parId:PARID, ouvert:ouvert, carte:CARTE};
+accueil();
+})();
+</script>
+</body>
+</html>

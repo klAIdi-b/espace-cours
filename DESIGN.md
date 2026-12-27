@@ -138,3 +138,7 @@ Inchangés dans leur fonctionnement (voir l'historique dans `rapports/maquettes/
 ## Ce qu'on s'interdit
 
 Traceurs, polices ou scripts chargés d'un autre site, dégradés, émojis, couleurs vives en grand aplat derrière du texte long, texte jaune ou bleu ciel sur fond clair, titres en capitales, étiquettes penchées en série, animations qui récompensent artificiellement, tiret cadratin.
+
+## Entraînements de comptabilité (27.12.2026)
+
+Trois pages, `entrainement-comptes-debit-credit`, `entrainement-charges-et-produits` et `entrainement-journal-et-cloture`, partagent le même moteur et le style des flashcards. Seul le bloc `#ec-data` change. Les étapes sont des classements (`tri`), des écritures (`op`, comptes au débit et au crédit) ou des calculs (`num`). Les soldes, totaux, résultats et explications sont calculés à partir des écritures, jamais saisis à la main. Séries du plus guidé au plus autonome, deux essais par étape, grand livre en T toujours disponible.
