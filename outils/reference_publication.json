@@ -13,6 +13,7 @@
   "entrainement-comptes-debit-credit",
   "entrainement-environnement-proche",
   "entrainement-journal-et-cloture",
+  "entrainement-salaire-budget-endettement",
   "erreur-de-livraison",
   "erreur-de-livraison-exercice",
   "facture-en-double-exercice",
@@ -26,6 +27,7 @@
   "flashcards-cfc-comptabilite",
   "flashcards-cfc-dco-e12",
   "flashcards-cfc-dco-e3",
+  "flashcards-cfc-finances",
   "flashcards-prequalifiant-cg1-cg2",
   "flashcards-prequalifiant-cg3",
   "flashcards-prequalifiant-cg4",
@@ -49,6 +51,7 @@
   "maitrise-marche-du-travail",
   "maitrise-mecanismes-du-marche",
   "maitrise-politiques-economiques",
+  "maitrise-salaire-budget-endettement",
   "mini-jeux-afp",
   "mini-jeux-cfc",
   "mini-jeux-cfc-3e",
@@ -108,6 +111,7 @@
   "cfc-comptabilite",
   "cfc-dco-e12",
   "cfc-dco-e3",
+  "cfc-finances-personnelles",
   "cfc-mini-jeux-2e",
   "cfc-mini-jeux-3e",
   "cfc-r3",
@@ -140,6 +144,7 @@
    "entrainement-charges-et-produits:v1",
    "entrainement-comptes-debit-credit:v1",
    "entrainement-journal-et-cloture:v1",
+   "entrainement-salaire-budget-endettement:v1",
    "espace-cours-avant-import-v1",
    "espace-cours-classe-v1",
    "espace-cours-ecran-accueil-masque-v1",
@@ -163,6 +168,7 @@
    "flashcards-cfc-comptabilite:v1",
    "flashcards-cfc-dco-e12:v1",
    "flashcards-cfc-dco-e3:v1",
+   "flashcards-cfc-finances:v1",
    "flashcards-prequalifiant-cg1-cg2:v1",
    "flashcards-prequalifiant-cg3:v1",
    "flashcards-prequalifiant-cg4:v1",
@@ -763,6 +769,25 @@
    "espace-cours-theme-v1",
    "espace-cours-travail-v1",
    "maitrise-journal-et-cloture:v1"
+  ],
+  "ressources/entrainement-salaire-budget-endettement.html": [
+   "entrainement-salaire-budget-endettement:v1",
+   "espace-cours-serie-v1",
+   "espace-cours-theme-v1",
+   "espace-cours-travail-v1"
+  ],
+  "ressources/flashcards-cfc-finances.html": [
+   "espace-cours-rdj-v1",
+   "espace-cours-serie-v1",
+   "espace-cours-theme-v1",
+   "espace-cours-travail-v1",
+   "flashcards-cfc-finances:v1"
+  ],
+  "ressources/maitrise-salaire-budget-endettement.html": [
+   "espace-cours-serie-v1",
+   "espace-cours-theme-v1",
+   "espace-cours-travail-v1",
+   "maitrise-salaire-budget-endettement:v1"
   ]
  },
  "cles_enseignant": [

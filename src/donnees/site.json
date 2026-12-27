@@ -1833,6 +1833,49 @@
      ]
     },
     {
+     "id": "cfc-finances-personnelles",
+     "titre": "Finances personnelles",
+     "classe": "1re CFC",
+     "matiere": "finances",
+     "description": "Votre salaire, votre budget et les pièges du crédit, avec des situations fictives.",
+     "chapitres": [
+      {
+       "id": "c1",
+       "titre": "Salaire, budget et endettement",
+       "resume": "De la fiche de salaire au budget mensuel, puis le crédit, le leasing et les dettes.",
+       "objectif": "À la fin, vous saurez : lire votre fiche de salaire, établir un budget mensuel et réagir à une dette.",
+       "code": "DCO A CA2b",
+       "visible": true,
+       "ressources": [
+        {
+         "id": "rbd9eeb5f",
+         "titre": "Entraînement, salaire, budget et endettement",
+         "type": "entrainement",
+         "url": "ressources/entrainement-salaire-budget-endettement.html",
+         "date": "27.12.2026",
+         "duree": "10 à 14 min par série"
+        },
+        {
+         "id": "r3ca5be28",
+         "titre": "Flashcards, Salaire, budget et endettement",
+         "type": "revision",
+         "url": "ressources/flashcards-cfc-finances.html#c1",
+         "date": "27.12.2026",
+         "duree": "10 min"
+        },
+        {
+         "id": "r246a2626",
+         "titre": "Mode maîtrise, Salaire, budget et endettement",
+         "type": "revision",
+         "url": "ressources/maitrise-salaire-budget-endettement.html",
+         "date": "27.12.2026",
+         "duree": "10 min par séance"
+        }
+       ]
+      }
+     ]
+    },
+    {
      "id": "cfc-au-bureau-1re",
      "titre": "Au bureau",
      "classe": "1re CFC",

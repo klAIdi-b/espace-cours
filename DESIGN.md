@@ -142,3 +142,5 @@ Traceurs, polices ou scripts chargés d'un autre site, dégradés, émojis, coul
 ## Entraînements de comptabilité (27.12.2026)
 
 Trois pages, `entrainement-comptes-debit-credit`, `entrainement-charges-et-produits` et `entrainement-journal-et-cloture`, partagent le même moteur et le style des flashcards. Seul le bloc `#ec-data` change. Les étapes sont des classements (`tri`), des écritures (`op`, comptes au débit et au crédit) ou des calculs (`num`). Les soldes, totaux, résultats et explications sont calculés à partir des écritures, jamais saisis à la main. Séries du plus guidé au plus autonome, deux essais par étape, grand livre en T toujours disponible.
+
+La page `entrainement-salaire-budget-endettement` reprend ce moteur avec trois ajouts, une question à choix (`qcm`, bonne réponse en premier dans les données, ordre mélangé à l'écran), un calcul à réponse fixe (`v` et `detail`) et un tableau affiché avec la question (`doc`). Les taux de cotisation y figurent dans l'énoncé, à revoir chaque année en janvier.

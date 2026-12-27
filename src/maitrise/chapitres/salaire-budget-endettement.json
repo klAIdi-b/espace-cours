@@ -1,0 +1,1093 @@
+{
+ "titre": "Salaire, budget et endettement",
+ "classe": "1re CFC",
+ "cours": "cfc-finances-personnelles",
+ "chapitre": "c1",
+ "config": {
+  "cible": 3,
+  "focus": 2,
+  "parFocus": 4,
+  "revisions": 2,
+  "ok2": 3,
+  "ok3": 4
+ },
+ "competences": [
+  {
+   "id": "sa",
+   "nom": "Du salaire brut au salaire net",
+   "pre": [],
+   "rappel": [
+    "Le salaire brut est le montant inscrit dans le contrat de travail.",
+    "Salaire net = salaire brut − déductions sociales.",
+    "Une allocation familiale ou de formation s'ajoute après les déductions."
+   ],
+   "lecon": {
+    "objectif": "Passer du salaire brut au montant versé.",
+    "points": [
+     "Le salaire brut est la rémunération convenue dans le contrat. Une prime s'ajoute au brut et compte dans le salaire déterminant AVS.",
+     "Les déductions sociales se calculent en pourcentage du salaire déterminant. On les soustrait pour obtenir le salaire net.",
+     "Une allocation familiale ou de formation ne subit pas ces déductions. Elle s'ajoute au salaire net."
+    ],
+    "exemple": {
+     "situation": "Contrat de 2'000.00 brut, 150.00 de déductions sociales, 300.00 d'allocation de formation.",
+     "etapes": [
+      "Salaire net, 2'000.00 − 150.00 = 1'850.00.",
+      "L'allocation s'ajoute ensuite.",
+      "Montant versé, 1'850.00 + 300.00 = 2'150.00."
+     ]
+    },
+    "guide": {
+     "id": "g-sa",
+     "q": "Un salaire brut est de 1'100.00 et les déductions sociales font 80.00. Quel est le salaire net ?",
+     "a": [
+      "1'020.00",
+      "1'180.00",
+      "1'100.00"
+     ],
+     "h": "Les déductions diminuent le montant reçu.",
+     "e": "1'100.00 − 80.00 = 1'020.00."
+    }
+   }
+  },
+  {
+   "id": "co",
+   "nom": "Les cotisations sociales",
+   "pre": [
+    "sa"
+   ],
+   "rappel": [
+    "AVS, AI, APG et AC sont payées à moitié par le salarié, à moitié par l'employeur.",
+    "L'accident professionnel est à la charge de l'employeur, l'accident non professionnel en principe à la charge du salarié.",
+    "On cotise à l'AVS dès le 1er janvier qui suit les 17 ans."
+   ],
+   "lecon": {
+    "objectif": "Savoir à quoi servent les cotisations et qui les paie.",
+    "points": [
+     "L'AVS verse des rentes à la retraite et aux survivants. L'AI couvre l'invalidité, l'APG la perte de gain au service ou lors d'une naissance, l'AC le chômage.",
+     "Pour ces quatre assurances, l'employeur paie autant que le salarié. Il paie aussi l'assurance contre les accidents professionnels.",
+     "Un jeune qui travaille cotise à l'AVS dès le 1er janvier qui suit ses 17 ans. L'épargne pour la retraite du 2e pilier commence plus tard, vers 25 ans."
+    ],
+    "exemple": {
+     "situation": "Un salaire de 2'000.00 est soumis à une cotisation AC de 1,1 % pour le salarié.",
+     "etapes": [
+      "Part du salarié, 2'000.00 × 1,1 % = 22.00.",
+      "L'employeur paie la même part, 22.00.",
+      "L'assurance-chômage reçoit donc 44.00."
+     ]
+    },
+    "guide": {
+     "id": "g-co",
+     "q": "Un apprenti se casse le bras en faisant du ski le dimanche. Quelle assurance intervient, s'il travaille au moins huit heures par semaine ?",
+     "a": [
+      "Accidents non professionnels",
+      "Accidents professionnels",
+      "Assurance-chômage"
+     ],
+     "h": "L'accident a lieu pendant ses loisirs.",
+     "e": "L'accident a lieu hors du travail. L'assurance contre les accidents non professionnels intervient."
+    }
+   }
+  },
+  {
+   "id": "bu",
+   "nom": "Construire un budget",
+   "pre": [
+    "sa"
+   ],
+   "rappel": [
+    "Un budget compare les revenus et les dépenses d'une période.",
+    "Une dépense annuelle se divise par douze pour obtenir sa part mensuelle.",
+    "Revenus − dépenses = montant disponible, ou montant manquant."
+   ],
+   "lecon": {
+    "objectif": "Établir un budget mensuel et trouver le montant disponible ou manquant.",
+    "points": [
+     "On commence par les revenus nets. Le salaire brut ne sert pas, car on ne le reçoit pas en entier.",
+     "Les charges fixes reviennent chaque mois au même montant. Les charges variables changent. Les charges périodiques arrivent une ou deux fois par an. Les provisions préparent les frais à venir.",
+     "Si les dépenses dépassent les revenus, il faut d'abord agir sur les dépenses que l'on peut changer."
+    ],
+    "exemple": {
+     "situation": "Lou reçoit 1'300.00 net. Les dépenses du mois font 1'150.00, et l'assurance du scooter coûte 240.00 par an.",
+     "etapes": [
+      "Assurance par mois, 240.00 ÷ 12 = 20.00.",
+      "Dépenses totales, 1'150.00 + 20.00 = 1'170.00.",
+      "Montant disponible, 1'300.00 − 1'170.00 = 130.00."
+     ]
+    },
+    "guide": {
+     "id": "g-bu",
+     "q": "Un abonnement de train coûte 600.00 par an. Quel montant inscrit-on dans le budget mensuel ?",
+     "a": [
+      "50.00",
+      "600.00",
+      "60.00"
+     ],
+     "h": "Une année compte douze mois.",
+     "e": "600.00 ÷ 12 = 50.00 par mois."
+    }
+   }
+  },
+  {
+   "id": "de",
+   "nom": "L'endettement et ses causes",
+   "pre": [
+    "bu"
+   ],
+   "rappel": [
+    "S'endetter, c'est devoir de l'argent. Être surendetté, c'est ne plus pouvoir payer ses dettes dans un délai raisonnable.",
+    "Les causes sont souvent des imprévus, un revenu trop bas ou des achats à crédit.",
+    "Taux d'endettement = (loyer + crédits + leasing + pensions) ÷ revenus × 100."
+   ],
+   "lecon": {
+    "objectif": "Distinguer endettement et surendettement, et calculer un taux d'endettement.",
+    "points": [
+     "Une dette n'est pas toujours un problème. Elle le devient quand les revenus ne suffisent plus pour la rembourser et vivre.",
+     "Chômage, maladie, séparation ou accident peuvent faire basculer un budget. Les achats impulsifs et le cumul des crédits aussi.",
+     "Le taux d'endettement compare le loyer, les crédits, le leasing et les pensions à verser avec les revenus. Au-dessus d'un tiers environ, la situation devient risquée."
+    ],
+    "exemple": {
+     "situation": "Revenus de 4'000.00, loyer de 1'000.00, leasing de 200.00, courses de 600.00.",
+     "etapes": [
+      "On garde le loyer et le leasing, 1'000.00 + 200.00 = 1'200.00. Les courses n'entrent pas dans ce calcul.",
+      "1'200.00 ÷ 4'000.00 × 100 = 30 %.",
+      "Le taux reste sous un tiers."
+     ]
+    },
+    "guide": {
+     "id": "g-de",
+     "q": "Quel montant entre dans le calcul du taux d'endettement ?",
+     "a": [
+      "La mensualité d'un crédit",
+      "Les courses",
+      "Les sorties"
+     ],
+     "h": "Le taux retient le loyer, les crédits, le leasing et les pensions.",
+     "e": "La mensualité d'un crédit entre dans le calcul. Les courses et les sorties n'y entrent pas."
+    }
+   }
+  },
+  {
+   "id": "cr",
+   "nom": "Crédit et leasing",
+   "pre": [
+    "bu"
+   ],
+   "rappel": [
+    "Un crédit coûte plus cher que l'achat au comptant, à cause des intérêts et des frais.",
+    "Le bien en leasing appartient à la société de leasing.",
+    "La loi donne en principe 14 jours pour renoncer à un crédit à la consommation."
+   ],
+   "lecon": {
+    "objectif": "Mesurer l'engagement que représentent un crédit et un leasing.",
+    "points": [
+     "Avec un crédit, on achète aujourd'hui avec le revenu de demain. Les intérêts s'ajoutent au prix.",
+     "Avec un leasing, on paie pour utiliser un bien qui reste la propriété de la société de leasing. Assurance casco complète, entretien et pneus s'ajoutent en général à la mensualité.",
+     "Un leasing engage pour plusieurs années. Le rompre avant la fin coûte cher. Pour un crédit à la consommation, on peut en principe se rétracter par écrit dans les 14 jours."
+    ],
+    "exemple": {
+     "situation": "Leasing de 250.00 par mois pendant 36 mois, avec un premier versement de 2'000.00.",
+     "etapes": [
+      "Mensualités, 250.00 × 36 = 9'000.00.",
+      "Avec le premier versement, 11'000.00.",
+      "À la fin, la voiture n'appartient toujours pas à la personne, sauf si elle la rachète et que le contrat le prévoit."
+     ]
+    },
+    "guide": {
+     "id": "g-cr",
+     "q": "À qui appartient une voiture en leasing pendant le contrat ?",
+     "a": [
+      "À la société de leasing",
+      "À la personne qui la conduit",
+      "Au garage qui la répare"
+     ],
+     "h": "La personne paie pour l'utiliser.",
+     "e": "La voiture reste la propriété de la société de leasing jusqu'à la fin du contrat."
+    }
+   }
+  },
+  {
+   "id": "po",
+   "nom": "Poursuite, faillite et solutions",
+   "pre": [
+    "de"
+   ],
+   "rappel": [
+    "Un commandement de payer donne 20 jours pour payer et 10 jours pour faire opposition.",
+    "La faillite personnelle arrête les saisies, mais n'efface pas les dettes.",
+    "Le premier réflexe est d'ouvrir son courrier et de contacter ses créanciers."
+   ],
+   "lecon": {
+    "objectif": "Réagir correctement à une dette impayée et connaître la faillite personnelle.",
+    "points": [
+     "Le créancier peut lancer une poursuite. L'office envoie un commandement de payer. On paie dans les 20 jours si la dette est juste, on fait opposition dans les 10 jours si on la conteste.",
+     "Si rien ne se passe, l'office peut saisir la part du salaire qui dépasse le minimum vital. Les poursuites peuvent rester visibles cinq ans et compliquer la recherche d'un logement.",
+     "Une personne surendettée peut demander sa faillite personnelle au tribunal. Les saisies et les poursuites s'arrêtent, mais il faut avancer des frais et les dettes peuvent être réclamées plus tard."
+    ],
+    "exemple": {
+     "situation": "Mira reçoit un commandement de payer pour un abonnement qu'elle n'a jamais signé.",
+     "etapes": [
+      "Elle conteste la dette.",
+      "Elle fait opposition auprès de l'office des poursuites dans les 10 jours. Elle n'a pas besoin de se justifier.",
+      "Le créancier doit alors prouver son droit devant la justice pour continuer."
+     ]
+    },
+    "guide": {
+     "id": "g-po",
+     "q": "Une facture est juste, mais on ne peut pas la payer ce mois. Que fait-on d'abord ?",
+     "a": [
+      "Contacter le créancier",
+      "Attendre le rappel",
+      "Prendre un petit crédit"
+     ],
+     "h": "Un arrangement se demande tôt.",
+     "e": "Le créancier accepte souvent un délai ou des paiements échelonnés si on le contacte rapidement."
+    }
+   }
+  }
+ ],
+ "questions": [
+  {
+   "id": "sa1",
+   "c": "sa",
+   "k": "b",
+   "q": "Où trouve-t-on le salaire brut convenu ?",
+   "a": [
+    "Dans le contrat de travail",
+    "Sur le relevé bancaire",
+    "Dans la police d'assurance",
+    "Sur la carte AVS"
+   ],
+   "e": "Le salaire brut est la rémunération inscrite dans le contrat.",
+   "w": {
+    "1": "Le relevé bancaire montre le montant versé, après les déductions."
+   },
+   "d": 1
+  },
+  {
+   "id": "sa2",
+   "c": "sa",
+   "k": "b",
+   "q": "Comment calcule-t-on le salaire net ?",
+   "a": [
+    "Brut − déductions sociales",
+    "Brut + déductions sociales",
+    "Brut − dépenses du mois",
+    "Brut ÷ 12"
+   ],
+   "e": "On soustrait les déductions sociales du salaire brut.",
+   "w": {
+    "2": "Les dépenses privées concernent le budget, pas la fiche de salaire."
+   }
+  },
+  {
+   "id": "sa3",
+   "c": "sa",
+   "k": "b",
+   "type": "m",
+   "q": "Quel est l'effet de chaque élément sur le montant versé ?",
+   "opts": [
+    "Il augmente",
+    "Il diminue"
+   ],
+   "items": [
+    [
+     "Prime de fin d'année",
+     0
+    ],
+    [
+     "Cotisation AVS",
+     1
+    ],
+    [
+     "Allocation de formation",
+     0
+    ],
+    [
+     "Cotisation accidents non professionnels",
+     1
+    ]
+   ],
+   "e": "Les primes et les allocations augmentent le versement. Les cotisations le diminuent."
+  },
+  {
+   "id": "sa4",
+   "c": "sa",
+   "k": "b",
+   "q": "Qu'est-ce que le salaire déterminant AVS ?",
+   "a": [
+    "Le montant sur lequel on calcule les cotisations",
+    "Le montant versé sur le compte",
+    "La rente reçue à la retraite",
+    "Le salaire minimum du canton"
+   ],
+   "e": "Il comprend le salaire brut et, par exemple, les primes."
+  },
+  {
+   "id": "sa5",
+   "c": "sa",
+   "k": "t",
+   "q": "Le brut est de 1'500.00 et les déductions totales font 7,6 %. Quel est le salaire net ?",
+   "a": [
+    "1'386.00",
+    "1'614.00",
+    "1'492.40",
+    "1'424.00"
+   ],
+   "e": "1'500.00 × 7,6 % = 114.00. 1'500.00 − 114.00 = 1'386.00.",
+   "w": {
+    "1": "Les déductions se soustraient.",
+    "2": "7,6 % ne veut pas dire 7.60 francs."
+   }
+  },
+  {
+   "id": "sa6",
+   "c": "sa",
+   "k": "t",
+   "q": "Une apprentie gagne 1'000.00 brut et reçoit une prime de 200.00. Sur quel montant calcule-t-on les cotisations ?",
+   "a": [
+    "1'200.00",
+    "1'000.00",
+    "800.00",
+    "200.00"
+   ],
+   "e": "La prime fait partie du salaire déterminant AVS. 1'000.00 + 200.00 = 1'200.00.",
+   "w": {
+    "1": "La prime est aussi soumise aux cotisations."
+   }
+  },
+  {
+   "id": "sa7",
+   "c": "sa",
+   "k": "t",
+   "q": "Salaire net de 1'170.00, allocation de formation de 300.00 versée avec le salaire. Quel montant arrive sur le compte ?",
+   "a": [
+    "1'470.00",
+    "1'170.00",
+    "870.00",
+    "1'447.20"
+   ],
+   "e": "L'allocation s'ajoute au net, sans déduction. 1'170.00 + 300.00 = 1'470.00.",
+   "w": {
+    "3": "L'allocation ne subit pas les déductions sociales."
+   }
+  },
+  {
+   "id": "sa8",
+   "c": "sa",
+   "k": "t",
+   "q": "Un ami compare deux offres, 4'600.00 brut et 4'500.00 net. Laquelle rapporte le plus chaque mois, si les déductions font environ 10 % ?",
+   "a": [
+    "Celle de 4'500.00 net",
+    "Celle de 4'600.00 brut",
+    "Les deux sont égales"
+   ],
+   "e": "4'600.00 brut donne environ 4'140.00 net. Il faut comparer deux montants nets."
+  },
+  {
+   "id": "co1",
+   "c": "co",
+   "k": "b",
+   "type": "m",
+   "q": "À quoi sert chaque assurance ?",
+   "opts": [
+    "Retraite et survivants",
+    "Invalidité",
+    "Service ou naissance",
+    "Chômage"
+   ],
+   "items": [
+    [
+     "AVS",
+     0
+    ],
+    [
+     "AI",
+     1
+    ],
+    [
+     "APG",
+     2
+    ],
+    [
+     "AC",
+     3
+    ]
+   ],
+   "e": "AVS pour la vieillesse et les survivants, AI pour l'invalidité, APG pour la perte de gain, AC pour le chômage.",
+   "d": 1
+  },
+  {
+   "id": "co2",
+   "c": "co",
+   "k": "b",
+   "q": "Qui paie les cotisations AVS ?",
+   "a": [
+    "L'employeur et le salarié, à parts égales",
+    "Le salarié seulement",
+    "L'employeur seulement",
+    "Le canton"
+   ],
+   "e": "Chacun paie la moitié. Seule la part du salarié est déduite de son salaire.",
+   "w": {
+    "1": "La fiche de salaire montre surtout la part du salarié. L'employeur en paie autant."
+   }
+  },
+  {
+   "id": "co3",
+   "c": "co",
+   "k": "b",
+   "q": "Qui paie l'assurance contre les accidents professionnels ?",
+   "a": [
+    "L'employeur",
+    "Le salarié",
+    "La caisse-maladie",
+    "Les deux à moitié"
+   ],
+   "e": "L'accident professionnel est entièrement à la charge de l'employeur."
+  },
+  {
+   "id": "co4",
+   "c": "co",
+   "k": "b",
+   "q": "Dès quand un apprenti cotise-t-il à l'AVS ?",
+   "a": [
+    "Le 1er janvier qui suit ses 17 ans",
+    "Le premier jour de l'apprentissage, à tout âge",
+    "Le jour de ses 20 ans",
+    "À la fin de l'apprentissage"
+   ],
+   "e": "Avant cette date, un jeune qui travaille ne paie pas de cotisation AVS."
+  },
+  {
+   "id": "co5",
+   "c": "co",
+   "k": "t",
+   "q": "Le salaire est de 1'200.00 et le taux AVS du salarié est de 4,35 %. Quelle est la cotisation ?",
+   "a": [
+    "52.20",
+    "5.22",
+    "522.00",
+    "43.50"
+   ],
+   "e": "1'200.00 × 4,35 ÷ 100 = 52.20."
+  },
+  {
+   "id": "co6",
+   "c": "co",
+   "k": "t",
+   "q": "Sur sa fiche, Yann voit une déduction de 40.00 pour l'AVS. Combien l'assurance reçoit-elle en tout pour lui ?",
+   "a": [
+    "80.00",
+    "40.00",
+    "20.00",
+    "120.00"
+   ],
+   "e": "L'employeur verse le même montant. 40.00 + 40.00 = 80.00."
+  },
+  {
+   "id": "co7",
+   "c": "co",
+   "k": "t",
+   "q": "Aïcha a eu 16 ans en mars et commence son apprentissage en août. Que voit-on sur sa fiche de salaire ?",
+   "a": [
+    "Aucune cotisation AVS",
+    "Une cotisation AVS réduite de moitié",
+    "Une cotisation de prévoyance professionnelle",
+    "Une cotisation AVS complète"
+   ],
+   "e": "Elle cotisera dès le 1er janvier qui suit ses 17 ans. L'assurance accidents non professionnels peut déjà figurer sur la fiche."
+  },
+  {
+   "id": "co8",
+   "c": "co",
+   "k": "t",
+   "q": "Un collègue dit que les cotisations sont de l'argent perdu. Quelle réponse est juste ?",
+   "a": [
+    "Elles donnent droit à des prestations en cas de risque",
+    "Elles sont remboursées chaque année",
+    "Elles servent à payer les vacances",
+    "Elles reviennent à l'employeur"
+   ],
+   "e": "Retraite, invalidité, chômage, maternité, accident. Les cotisations financent une protection."
+  },
+  {
+   "id": "bu1",
+   "c": "bu",
+   "k": "b",
+   "type": "m",
+   "q": "De quel type de charge s'agit-il ?",
+   "opts": [
+    "Fixe",
+    "Variable",
+    "Périodique",
+    "Provision"
+   ],
+   "items": [
+    [
+     "Abonnement de téléphone mensuel",
+     0
+    ],
+    [
+     "Sorties entre amis",
+     1
+    ],
+    [
+     "Assurance du scooter, une fois par an",
+     2
+    ],
+    [
+     "Argent mis de côté pour le dentiste",
+     3
+    ]
+   ],
+   "e": "Fixe, le même montant chaque mois. Variable, il change. Périodique, quelques fois par an. Provision, pour un frais à venir.",
+   "d": 1
+  },
+  {
+   "id": "bu2",
+   "c": "bu",
+   "k": "b",
+   "q": "Quel revenu inscrit-on dans un budget ?",
+   "a": [
+    "Le salaire net",
+    "Le salaire brut",
+    "Le salaire annuel brut",
+    "Les cotisations sociales"
+   ],
+   "e": "On ne peut dépenser que ce que l'on reçoit.",
+   "w": {
+    "1": "Une partie du brut est déduite avant le versement."
+   }
+  },
+  {
+   "id": "bu3",
+   "c": "bu",
+   "k": "b",
+   "q": "À quoi sert une provision ?",
+   "a": [
+    "À préparer un frais à venir",
+    "À payer une dette ancienne",
+    "À augmenter le salaire",
+    "À remplacer une assurance"
+   ],
+   "e": "On met un montant de côté chaque mois pour un dentiste, une réparation ou un imprévu."
+  },
+  {
+   "id": "bu4",
+   "c": "bu",
+   "k": "b",
+   "q": "Que signifie un budget en déficit ?",
+   "a": [
+    "Les dépenses dépassent les revenus",
+    "Les revenus dépassent les dépenses",
+    "Il ne contient aucune épargne",
+    "Il est établi pour un an"
+   ],
+   "e": "Il manque de l'argent à la fin de la période."
+  },
+  {
+   "id": "bu5",
+   "c": "bu",
+   "k": "t",
+   "q": "Revenus de 1'450.00, dépenses de 1'280.00 et abonnement de sport de 360.00 par an, pas encore compté. Que reste-t-il par mois ?",
+   "a": [
+    "140.00",
+    "170.00",
+    "30.00",
+    "−190.00"
+   ],
+   "e": "360.00 ÷ 12 = 30.00. 1'450.00 − 1'280.00 − 30.00 = 140.00.",
+   "w": {
+    "1": "L'abonnement de sport n'est pas déduit."
+   }
+  },
+  {
+   "id": "bu6",
+   "c": "bu",
+   "k": "t",
+   "q": "Tom peut épargner 125.00 par mois. En combien de mois paie-t-il un permis de 2'000.00 ?",
+   "a": [
+    "16 mois",
+    "12 mois",
+    "20 mois",
+    "25 mois"
+   ],
+   "e": "2'000.00 ÷ 125.00 = 16."
+  },
+  {
+   "id": "bu7",
+   "c": "bu",
+   "k": "t",
+   "q": "Il manque 90.00 par mois à Jana. Quelle mesure agit le plus vite sur son budget ?",
+   "a": [
+    "Réduire ses repas à l'extérieur",
+    "Payer avec une carte de crédit",
+    "Repousser le paiement de l'assurance-maladie",
+    "Attendre l'augmentation de l'an prochain"
+   ],
+   "e": "Les charges variables se changent tout de suite. La carte et les retards créent une dette."
+  },
+  {
+   "id": "bu8",
+   "c": "bu",
+   "k": "t",
+   "q": "Une personne oublie les frais annuels dans son budget. Que risque-t-elle ?",
+   "a": [
+    "De manquer d'argent le mois où la facture arrive",
+    "De payer trop de cotisations",
+    "De recevoir un salaire plus bas",
+    "De perdre son allocation"
+   ],
+   "e": "Le budget paraît équilibré pendant des mois, puis une grosse facture le fait basculer."
+  },
+  {
+   "id": "de1",
+   "c": "de",
+   "k": "b",
+   "q": "Quelle est la différence entre endettement et surendettement ?",
+   "a": [
+    "Une personne surendettée n'arrive plus à payer ses dettes",
+    "Une personne surendettée a plusieurs comptes bancaires",
+    "L'endettement est interdit, le surendettement est permis",
+    "Il n'y a aucune différence"
+   ],
+   "e": "Une dette que l'on rembourse comme prévu est une situation courante. Le surendettement met en difficulté durable.",
+   "d": 1
+  },
+  {
+   "id": "de2",
+   "c": "de",
+   "k": "b",
+   "type": "m",
+   "q": "Cause ou conséquence du surendettement ?",
+   "opts": [
+    "Cause",
+    "Conséquence"
+   ],
+   "items": [
+    [
+     "Perte d'emploi",
+     0
+    ],
+    [
+     "Inscription au registre des poursuites",
+     1
+    ],
+    [
+     "Achats impulsifs",
+     0
+    ],
+    [
+     "Difficulté à trouver un logement",
+     1
+    ]
+   ],
+   "e": "Les causes viennent avant et font basculer le budget. Les conséquences apparaissent ensuite."
+  },
+  {
+   "id": "de3",
+   "c": "de",
+   "k": "b",
+   "q": "Que compare le taux d'endettement ?",
+   "a": [
+    "Le loyer, les crédits et les pensions avec les revenus",
+    "Les courses avec les sorties",
+    "Le salaire brut avec le salaire net",
+    "L'épargne avec les impôts"
+   ],
+   "e": "Il montre quelle part des revenus est déjà engagée."
+  },
+  {
+   "id": "de4",
+   "c": "de",
+   "k": "b",
+   "q": "Qu'est-ce que la spirale des crédits ?",
+   "a": [
+    "Prendre un nouveau crédit pour rembourser les anciens",
+    "Payer une facture avant son échéance",
+    "Recevoir un crédit sans intérêts",
+    "Rembourser deux mensualités à la fois"
+   ],
+   "e": "Chaque nouveau crédit ajoute des intérêts. La dette grandit."
+  },
+  {
+   "id": "de5",
+   "c": "de",
+   "k": "t",
+   "q": "Revenus de 5'000.00, loyer de 1'300.00, crédit de 250.00, assurance-maladie de 400.00. Quel est le taux d'endettement ?",
+   "a": [
+    "31 %",
+    "39 %",
+    "26 %",
+    "5 %"
+   ],
+   "e": "(1'300.00 + 250.00) ÷ 5'000.00 × 100 = 31 %.",
+   "w": {
+    "1": "L'assurance-maladie n'entre pas dans ce calcul.",
+    "2": "Le crédit doit être ajouté au loyer."
+   }
+  },
+  {
+   "id": "de6",
+   "c": "de",
+   "k": "t",
+   "q": "Un couple paie toutes ses factures avec deux salaires. L'un perd son emploi. Pourquoi le taux d'endettement augmente-t-il ?",
+   "a": [
+    "Les revenus baissent",
+    "Le loyer augmente",
+    "Les crédits disparaissent",
+    "Les courses coûtent plus cher"
+   ],
+   "e": "Les engagements restent les mêmes, mais les revenus diminuent. Leur part devient plus grande."
+  },
+  {
+   "id": "de7",
+   "c": "de",
+   "k": "t",
+   "q": "Qui est surendetté ?",
+   "a": [
+    "Léa, qui ne peut plus payer son loyer ni ses crédits",
+    "Paul, qui rembourse son crédit chaque mois",
+    "Mina, qui paie sa facture à 30 jours",
+    "Hugo, qui rend 50.00 à un ami"
+   ],
+   "e": "Léa ne peut plus faire face à ses engagements. Les autres paient comme prévu."
+  },
+  {
+   "id": "de8",
+   "c": "de",
+   "k": "t",
+   "q": "Un taux d'endettement est de 38 %. Que peut-on en dire ?",
+   "a": [
+    "La situation est risquée en cas d'imprévu",
+    "La personne est déjà en faillite",
+    "Tout va bien, il est sous 50 %",
+    "La personne n'a pas de loyer à payer"
+   ],
+   "e": "La limite indicative est d'environ un tiers des revenus. Au-delà, il reste peu de marge."
+  },
+  {
+   "id": "cr1",
+   "c": "cr",
+   "k": "b",
+   "q": "Pourquoi un achat à crédit coûte-t-il en général plus cher ?",
+   "a": [
+    "Il faut payer des intérêts et parfois des frais",
+    "Le magasin augmente le prix affiché",
+    "La TVA est doublée",
+    "La garantie est supprimée"
+   ],
+   "e": "On rembourse le prix du bien et le prix de l'argent emprunté.",
+   "d": 1
+  },
+  {
+   "id": "cr2",
+   "c": "cr",
+   "k": "b",
+   "q": "Que devient la voiture à la fin d'un leasing ordinaire ?",
+   "a": [
+    "Elle est rendue à la société de leasing",
+    "Elle appartient automatiquement au conducteur",
+    "Elle est vendue par l'office des poursuites",
+    "Elle est donnée au garage"
+   ],
+   "e": "Les mensualités paient l'utilisation, pas la propriété.",
+   "w": {
+    "1": "Un rachat est parfois possible, mais il se paie en plus."
+   }
+  },
+  {
+   "id": "cr3",
+   "c": "cr",
+   "k": "b",
+   "q": "Quel délai permet en principe de renoncer à un crédit à la consommation ?",
+   "a": [
+    "14 jours",
+    "24 heures",
+    "3 mois",
+    "1 an"
+   ],
+   "e": "La loi prévoit un droit de révocation de 14 jours, par écrit."
+  },
+  {
+   "id": "cr4",
+   "c": "cr",
+   "k": "b",
+   "type": "m",
+   "q": "Ces frais s'ajoutent-ils en général à la mensualité d'un leasing de voiture ?",
+   "opts": [
+    "Oui",
+    "Non"
+   ],
+   "items": [
+    [
+     "Assurance casco complète",
+     0
+    ],
+    [
+     "Pneus et entretien",
+     0
+    ],
+    [
+     "Essence ou électricité",
+     0
+    ],
+    [
+     "Salaire du vendeur",
+     1
+    ]
+   ],
+   "e": "La mensualité n'est qu'une partie du coût. Assurance, entretien et énergie restent à payer."
+  },
+  {
+   "id": "cr5",
+   "c": "cr",
+   "k": "t",
+   "q": "Un leasing coûte 280.00 par mois pendant 48 mois, plus 1'500.00 au départ. Quel est l'engagement total ?",
+   "a": [
+    "14'940.00",
+    "13'440.00",
+    "1'780.00",
+    "4'860.00"
+   ],
+   "e": "280.00 × 48 = 13'440.00. Avec 1'500.00, le total est de 14'940.00.",
+   "w": {
+    "1": "Le premier versement manque."
+   }
+  },
+  {
+   "id": "cr6",
+   "c": "cr",
+   "k": "t",
+   "q": "Un téléphone coûte 900.00 au comptant, ou 24 mensualités de 45.00. Combien coûte le paiement échelonné en plus ?",
+   "a": [
+    "180.00",
+    "1'080.00",
+    "45.00",
+    "0.00"
+   ],
+   "e": "24 × 45.00 = 1'080.00. 1'080.00 − 900.00 = 180.00.",
+   "w": {
+    "1": "C'est le prix total, pas la différence."
+   }
+  },
+  {
+   "id": "cr7",
+   "c": "cr",
+   "k": "t",
+   "q": "Eva perd son emploi après un an d'un leasing de quatre ans. Quel est le problème ?",
+   "a": [
+    "Rendre la voiture plus tôt lui coûtera cher",
+    "Le contrat s'arrête sans frais",
+    "La société baisse la mensualité",
+    "La voiture lui appartient déjà"
+   ],
+   "e": "Un leasing engage sur la durée. La rupture anticipée entraîne en général un supplément important."
+  },
+  {
+   "id": "cr8",
+   "c": "cr",
+   "k": "t",
+   "q": "Une publicité annonce « 99.00 par mois seulement ». Que faut-il vérifier d'abord ?",
+   "a": [
+    "Le coût total et la durée",
+    "La couleur du produit",
+    "Le nombre de clients",
+    "Le nom du vendeur"
+   ],
+   "e": "Une petite mensualité peut cacher une longue durée et un coût total élevé."
+  },
+  {
+   "id": "po1",
+   "c": "po",
+   "k": "b",
+   "q": "Vous contestez une dette et recevez un commandement de payer. Quel est le délai pour faire opposition ?",
+   "a": [
+    "10 jours",
+    "20 jours",
+    "30 jours",
+    "1 an"
+   ],
+   "e": "L'opposition se fait dans les 10 jours auprès de l'office des poursuites, sans devoir se justifier.",
+   "w": {
+    "1": "20 jours, c'est le délai pour payer."
+   },
+   "d": 1
+  },
+  {
+   "id": "po2",
+   "c": "po",
+   "k": "b",
+   "q": "Que laisse une saisie de salaire à la personne endettée ?",
+   "a": [
+    "Le minimum vital",
+    "La moitié du salaire",
+    "Le salaire brut",
+    "Rien"
+   ],
+   "e": "Seule la part du revenu qui dépasse le minimum vital peut être saisie."
+  },
+  {
+   "id": "po3",
+   "c": "po",
+   "k": "b",
+   "q": "Que se passe-t-il avec les dettes après une faillite personnelle ?",
+   "a": [
+    "Elles restent, mais les poursuites sont suspendues",
+    "Elles sont toutes effacées",
+    "Le canton les paie",
+    "Elles passent à la famille"
+   ],
+   "e": "Les créanciers peuvent réclamer leur argent plus tard, si la personne revient à meilleure fortune.",
+   "w": {
+    "1": "C'est une idée fausse fréquente. Les dettes ne disparaissent pas."
+   }
+  },
+  {
+   "id": "po4",
+   "c": "po",
+   "k": "b",
+   "type": "m",
+   "q": "Avantage ou inconvénient d'une faillite personnelle ?",
+   "opts": [
+    "Avantage",
+    "Inconvénient"
+   ],
+   "items": [
+    [
+     "Les saisies de salaire s'arrêtent",
+     0
+    ],
+    [
+     "Il faut avancer plusieurs milliers de francs",
+     1
+    ],
+    [
+     "La personne retrouve son salaire entier",
+     0
+    ],
+    [
+     "Obtenir un crédit ou un logement devient difficile",
+     1
+    ]
+   ],
+   "e": "Elle donne un répit, mais elle coûte cher et laisse des traces."
+  },
+  {
+   "id": "po5",
+   "c": "po",
+   "k": "t",
+   "q": "Karim n'ouvre plus son courrier car il craint les factures. Quel est le premier pas utile ?",
+   "a": [
+    "Ouvrir les lettres et lister les dettes",
+    "Attendre que les créanciers abandonnent",
+    "Changer d'adresse",
+    "Prendre un crédit pour tout payer"
+   ],
+   "e": "On ne peut agir que sur ce que l'on connaît. La liste sert ensuite à négocier et à demander de l'aide."
+  },
+  {
+   "id": "po6",
+   "c": "po",
+   "k": "t",
+   "q": "Une facture de 300.00 est juste, mais Sofia ne peut payer que 100.00 par mois. Que propose-t-elle ?",
+   "a": [
+    "Un paiement en trois fois, demandé par écrit",
+    "Une opposition au commandement de payer",
+    "De ne rien payer pendant un an",
+    "Une faillite personnelle"
+   ],
+   "e": "Un arrangement écrit évite souvent la poursuite et ses frais. L'opposition sert à contester une dette."
+  },
+  {
+   "id": "po7",
+   "c": "po",
+   "k": "t",
+   "q": "Pourquoi une poursuite gêne-t-elle la recherche d'un appartement ?",
+   "a": [
+    "Le bailleur demande souvent un extrait du registre",
+    "L'office interdit de déménager",
+    "Le loyer double automatiquement",
+    "La banque bloque tous les comptes"
+   ],
+   "e": "L'extrait du registre montre les poursuites récentes. Un bailleur peut craindre des loyers impayés."
+  },
+  {
+   "id": "po8",
+   "c": "po",
+   "k": "t",
+   "q": "Un jeune a trois crédits qu'il ne peut plus payer. Quelle aide est gratuite à Genève ?",
+   "a": [
+    "Un service social spécialisé, comme Caritas ou le CSP",
+    "Une société qui propose un quatrième crédit",
+    "Une société de recouvrement",
+    "Un vendeur de cartes de crédit"
+   ],
+   "e": "Ces services aident à établir un budget et à négocier avec les créanciers. Les sociétés privées de désendettement font souvent payer leurs services."
+  }
+ ],
+ "cas_final": {
+  "texte": "Situation fictive. Elena, 22 ans, vient de finir son CFC. Son salaire brut est de 4'500.00 et ses déductions font 500.00. Elle paie 1'100.00 de loyer, 300.00 de leasing et 200.00 pour un crédit. Ses autres dépenses font 2'250.00. Elle reçoit un commandement de payer pour une facture de téléphone de 180.00, qui est juste.",
+  "questions": [
+   {
+    "id": "fi1",
+    "c": "sa",
+    "k": "t",
+    "q": "Quel est le salaire net d'Elena ?",
+    "a": [
+     "4'000.00",
+     "5'000.00",
+     "4'500.00",
+     "3'500.00"
+    ],
+    "e": "4'500.00 − 500.00 = 4'000.00."
+   },
+   {
+    "id": "fi2",
+    "c": "bu",
+    "k": "t",
+    "q": "Quel montant reste-t-il à la fin du mois, avant la facture de téléphone ?",
+    "a": [
+     "150.00",
+     "650.00",
+     "2'400.00",
+     "350.00"
+    ],
+    "e": "1'100.00 + 300.00 + 200.00 + 2'250.00 = 3'850.00. 4'000.00 − 3'850.00 = 150.00.",
+    "w": {
+     "1": "Ce calcul part du salaire brut."
+    }
+   },
+   {
+    "id": "fi3",
+    "c": "de",
+    "k": "t",
+    "q": "Quel est son taux d'endettement ?",
+    "a": [
+     "40 %",
+     "96 %",
+     "27,5 %",
+     "36 %"
+    ],
+    "e": "(1'100.00 + 300.00 + 200.00) ÷ 4'000.00 × 100 = 40 %. Elle dépasse un tiers de ses revenus.",
+    "w": {
+     "2": "Le leasing et le crédit entrent aussi dans le calcul.",
+     "3": "On divise par le revenu net, pas par le brut."
+    }
+   },
+   {
+    "id": "fi4",
+    "c": "po",
+    "k": "t",
+    "q": "Que doit-elle faire avec le commandement de payer ?",
+    "a": [
+     "Payer dans les 20 jours ou demander un arrangement",
+     "Faire opposition car elle manque d'argent",
+     "Le jeter, le montant est petit",
+     "Demander sa faillite"
+    ],
+    "e": "La facture est juste. Elle a 20 jours pour payer et peut proposer un paiement en deux fois."
+   }
+  ]
+ }
+}
