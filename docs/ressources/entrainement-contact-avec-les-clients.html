@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta name="description" content="1re CFC, Relation clientèle. Ressource interactive, à ouvrir sans compte, sur téléphone ou ordinateur.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Espace cours">
+<meta property="og:locale" content="fr_CH">
+<meta property="og:title" content="Entraînement, Le contact avec les clients">
+<meta property="og:description" content="1re CFC, Relation clientèle. Ressource interactive, à ouvrir sans compte, sur téléphone ou ordinateur.">
+<meta property="og:url" content="https://klaidi-b.github.io/espace-cours/ressources/entrainement-contact-avec-les-clients.html">
+<meta property="og:image" content="https://klaidi-b.github.io/espace-cours/partage/apercu.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Espace cours">
+<meta name="twitter:card" content="summary_large_image">
+
+<script id="ec-theme">
+(function(){try{
+  var L = localStorage, d = document.documentElement, K = "espace-cours-theme-v1", ANCIENNES = ["rev_theme", "revisions-espacees:theme"], t = null;
+  try { t = JSON.parse(L.getItem(K)); } catch(e){}
+  if (t !== "dark" && t !== "light"){
+    for (var i = 0; i < ANCIENNES.length && t === null; i++){ var a = L.getItem(ANCIENNES[i]); if (a === "dark" || a === "light") t = a; }
+    if (t) L.setItem(K, JSON.stringify(t));
+  }
+  function garder(v){ try { L.setItem(K, JSON.stringify(v)); ANCIENNES.forEach(function(c){ L.setItem(c, v); }); } catch(e){} }
+  if (t === "dark" || t === "light"){ d.setAttribute("data-theme", t); garder(t); }
+  /* 10.12.2026 : sans choix de l'élève, thème clair par défaut (et non le réglage de l'appareil). Enregistré pour que
+     les pages qui lisent elles-mêmes rev_theme ou le réglage de l'appareil restent aussi en clair. */
+  else { t = "light"; d.setAttribute("data-theme", t); garder(t); }
+  /* Après le chargement seulement : un changement de thème vient alors de l'élève (bouton de la page ou de la barre) */
+  addEventListener("load", function(){
+    new MutationObserver(function(){ var v = d.getAttribute("data-theme"); if (v === "dark" || v === "light") garder(v); })
+      .observe(d, { attributes: true, attributeFilter: ["data-theme"] });
+  });
+}catch(e){}})();
+</script>
+<!-- Identité Geist, étape 6 (10.12.2026) : Geist partout. Les anciens noms (Atkinson, Bricolage) encore écrits dans
+     certaines pages désignent désormais le même fichier Geist, sans toucher la page. -->
+<style id="ec-polices">
+@font-face{font-family:"Geist";src:url("../polices/geist-variable.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible Next";src:url("../polices/geist-variable.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Bricolage Grotesque";src:url("../polices/geist-variable.woff2") format("woff2");font-weight:100 900;font-display:swap}
+body :is(button,input,select,textarea){font-family:inherit}
+</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cg transform='rotate(-3 24 24)'%3E%3Crect x='5' y='5' width='38' height='38' rx='9' fill='%236B4EFF'/%3E%3Cpath fill='%23fff' transform='translate(24 24.5) scale(.05 -.05) translate(-310 -269)' d='M314 -12Q230 -12 167 23Q104 58 69 121Q34 184 34 269Q34 354 69 417Q104 479 166 515Q229 550 313 550Q397 550 458 514Q520 479 553 413Q586 347 586 256V224H212Q215 168 243 140Q272 113 317 113Q351 113 374 126Q397 140 407 171L579 161Q557 77 486 33Q415 -12 314 -12ZM212 322H412Q410 375 383 402Q356 428 313 428Q272 428 244 400Q217 372 212 322Z'/%3E%3C/g%3E%3C/svg%3E">
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Entraînement, Le contact avec les clients</title>
+<style>
+/* Entraînement au contact avec les clients (28.12.2026). Même style et mêmes variables que les flashcards, reconnus par la couche commune. */
+:root{
+  --bleu:#111014; --orange:#111014; --action:#111014; --sur-action:#FFFFFF; --clair:#EAE5DC;
+  --fond:#F5F2EC; --surface:#FFFFFF; --texte:#111014; --doux:#5E5966; --bord:#DDD7CC;
+  --juste:#0F7A57; --juste-fond:#DDF5E6; --faux:#B3261E; --faux-fond:#FCE8E6;
+  --segment:#EAE5DC; --titre:#111014;
+  --police:"Geist","Geist",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bleu:#F3F0EA; --orange:#F3F0EA; --action:#F3F0EA; --sur-action:#121016; --clair:#26232D;
+  --fond:#121016; --surface:#1C1A22; --texte:#F3F0EA; --doux:#ADA8B8; --bord:#34303C;
+  --juste:#5FE3B2; --juste-fond:#173A27; --faux:#F2A099; --faux-fond:#3A1F1D;
+  --segment:#26232D; --titre:#F3F0EA; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fond);color:var(--texte);font-family:var(--police);font-size:17px;line-height:1.5;overflow-wrap:break-word}
+.fc{max-width:760px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
+.fc-tete{margin:4px 0 18px}
+.fc-sur{margin:0 0 4px;font-size:14px;font-weight:600;color:var(--doux)}
+.fc h1{margin:0;font-size:clamp(30px,7vw,44px);line-height:1.05;letter-spacing:-.03em;color:var(--titre)}
+.fc h2{margin:0 0 6px;font-size:clamp(24px,5.5vw,32px);line-height:1.1;letter-spacing:-.02em;color:var(--titre)}
+.fc p{margin:0 0 10px}
+.fc-doux{color:var(--doux)}
+.fc-liste{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.fc-paquet{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:16px 18px;background:var(--surface);border:1.5px solid var(--bord);border-radius:22px}
+.fc-paquet h3{margin:0;font-size:20px;line-height:1.2;color:var(--titre)}
+.fc-paquet p{margin:2px 0 0;color:var(--doux);font-size:16px}
+.fc-bloc{background:var(--surface);border:1.5px solid var(--bord);border-radius:22px;padding:18px}
+.fc-chiffre{font-size:52px;font-weight:700;line-height:1;letter-spacing:-.02em;margin:0 0 4px}
+.fc-actions{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0}
+button,.fc-lien{font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;min-width:44px;padding:10px 20px;border-radius:999px;border:2px solid var(--action);background:var(--action);color:var(--sur-action);font-weight:700;font-size:17px;line-height:1.2;text-align:center}
+a.btn{text-decoration:none}.btn.sec{background:transparent;color:var(--texte);border-color:var(--texte)}
+.btn.discret{background:transparent;color:var(--texte);border-color:var(--bord)}
+.btn[disabled]{opacity:.45;cursor:default}
+.btn:focus-visible,.fc-carte:focus-visible,.fc-retour:focus-visible{outline:3px solid var(--texte);outline-offset:3px}
+@media (hover:hover){.btn:not([disabled]):hover{filter:brightness(1.15)}.btn.sec:hover,.btn.discret:hover{background:var(--segment);filter:none}}
+.fc-retour{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;margin:0 0 8px;background:none;border:0;color:var(--texte);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.fc-boites{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:12px 0 4px;padding:0;list-style:none}
+.fc-boites li{display:grid;gap:2px;justify-items:center;padding:8px 4px;border-radius:14px;background:var(--segment);font-size:14px;color:var(--doux);text-align:center}
+.fc-boites b{font-size:20px;color:var(--texte)}
+.fc-pos{margin:0;font-weight:600;color:var(--doux)}
+.fc-piste{height:8px;border-radius:99px;background:var(--segment);overflow:hidden;margin:0 0 14px}
+.fc-piste i{display:block;height:100%;background:var(--texte);border-radius:99px;transition:width 220ms ease}
+.fc-etiq{margin:0;font-size:13px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--doux)}
+.fc-vc{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;margin:-1px!important;padding:0!important;border:0!important}
+.fc-q{margin:4px 0 0;font-size:clamp(20px,4.6vw,24px);line-height:1.3;font-weight:650;color:var(--titre)}
+.fc-q:focus,.fc h1:focus,.ec-verdict:focus,.fc h2:focus{outline:none}
+.fc-note{margin:14px 0 0;font-size:15px;color:var(--doux)}
+.fc .ec-intro{margin:0 0 16px;color:var(--doux);font-size:18px}
+.ec-h{font-size:22px!important;margin:0!important}
+.ec-pq{flex:1 1 300px;min-width:0}.fc .ec-niv{margin:0 0 2px;font-size:14px;font-weight:600}.fc .ec-av{color:var(--texte);font-weight:600}
+.ec-act{margin:0}
+.fc .ec-sit{margin:0 0 14px;padding:14px 16px;border-radius:16px;background:var(--segment)}
+.ec-zone{margin-top:14px}
+.ec-trois{margin:0 0 14px;padding:12px 16px;border-radius:16px;background:var(--segment)}
+.fc .ec-t3{margin:0 0 4px;font-weight:700}.ec-trois ol{margin:0;padding-left:22px}
+.ec-form fieldset{margin:0 0 12px;padding:0;border:0;min-width:0}
+.ec-form legend{padding:0;margin:0 0 6px;font-weight:700;font-size:17px}
+.ec-lig{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,150px);gap:8px;align-items:center;margin:0 0 8px}
+.ec-form select,.ec-form input{width:100%;min-width:0;min-height:48px;padding:8px 12px;font:inherit;font-size:17px;color:var(--texte);background:var(--fond);border:1.5px solid var(--doux);border-radius:14px}
+.ec-form select:focus-visible,.ec-form input:focus-visible,.ec-gl summary:focus-visible{outline:3px solid var(--texte);outline-offset:2px}
+.ec-form input,.ec-mt,.n,.ec-t td{font-variant-numeric:tabular-nums}
+.ec-form input,.ec-mt{text-align:right}.ec-mt{font-weight:650;padding-right:4px}
+.ec-form select:disabled,.ec-form input:disabled{opacity:1;border-color:var(--bord)}
+.ec-tri{list-style:none;margin:0;padding:0}.ec-tri li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,240px);gap:4px 12px;align-items:center;padding:10px 0;border-top:1.5px solid var(--bord)}
+.ec-tri li:first-child{border-top:0}.ec-ok{grid-column:2;font-size:15px;font-weight:650}.ec-ok:empty{display:none}
+.ec-tri .ok .ec-ok{color:var(--juste)}.ec-tri .ko .ec-ok{color:var(--faux)}
+.ec-ret:empty{display:none}.ec-ret{margin-top:14px;padding:14px 16px;border-radius:16px;background:var(--segment)}
+.ec-ret.juste{background:var(--juste-fond)}.ec-ret.faux{background:var(--faux-fond)}.ec-ret p:last-child{margin-bottom:0}
+.fc .ec-verdict{font-weight:700;font-size:19px;margin-bottom:6px}.fc .ec-rep{font-size:22px;font-weight:700}
+.ec-pq2{margin:0 0 10px;padding-left:20px}
+.ec-jo{width:100%;border-collapse:collapse;margin:0 0 12px}.ec-jo th,.ec-jo td{padding:8px 6px;border-bottom:1.5px solid var(--bord);text-align:left;font-weight:600}.ec-jo thead th{font-size:14px;color:var(--doux)}.ec-jo .n{text-align:right}.ec-jo .cr{padding-left:20px}
+.ec-gl{margin-top:14px;background:var(--surface);border:1.5px solid var(--bord);border-radius:22px;padding:4px 18px}
+.ec-gl summary{min-height:48px;display:flex;align-items:center;gap:10px;font-weight:700;cursor:pointer;list-style:none}.ec-gl summary::-webkit-details-marker{display:none}
+.ec-gl summary::before{content:"+";font-size:22px;line-height:1;width:16px}.ec-gl[open] summary::before{content:"−"}
+.fc .ec-lg{font-size:15px;color:var(--doux)}
+.ec-ts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:18px;padding:0 0 16px}
+.ec-t{width:100%;border-collapse:collapse;table-layout:fixed;align-self:start}.ec-t caption{font-weight:700;padding:0 0 4px;border-bottom:2px solid var(--texte)}
+.ec-t th{font-size:13px;font-weight:600;color:var(--doux);text-align:left;padding:3px 6px}.ec-t th+th,.ec-t td+td{border-left:2px solid var(--texte)}
+.ec-t td{padding:3px 6px;font-size:15px;text-align:right}.ec-no{float:left;color:var(--doux);font-size:13px}
+@media (max-width:520px){.ec-tri li{grid-template-columns:minmax(0,1fr)}.ec-ok{grid-column:1}.ec-lig{grid-template-columns:minmax(0,1fr) minmax(0,118px)}.ec-form select,.ec-form input{padding:8px 10px;font-size:16px}}
+.fc .ec-lig.fixe{grid-template-columns:minmax(0,1fr) auto}
+@media (prefers-reduced-motion:reduce){.fc-piste i{transition:none}}
+.ec-doc{margin:14px 0 0}.ec-doc .n{white-space:nowrap}.ec-doc caption{text-align:left;font-weight:700;padding:0 0 4px}.ec-doc th,.ec-doc td{padding:6px 6px}.ec-doc tbody th,.ec-doc td{font-weight:500}.ec-doc .tot th,.ec-doc .tot td{font-weight:700}
+.ec-doc.txt td,.ec-doc.txt th{text-align:left;vertical-align:top;white-space:normal}.ec-doc.txt th{width:38%}
+.ec-qcm label{display:flex;gap:12px;align-items:center;min-height:48px;padding:10px 14px;margin:0 0 8px;border:1.5px solid var(--doux);border-radius:14px;cursor:pointer;background:var(--fond)}
+.ec-form .ec-qcm input{flex:none;width:22px;min-height:22px;height:22px;margin:0;padding:0;accent-color:var(--action)}
+.ec-qcm label:focus-within{outline:3px solid var(--texte);outline-offset:2px}.ec-qcm .ok{border-color:var(--juste);background:var(--juste-fond)}.ec-qcm .ko{border-color:var(--faux);background:var(--faux-fond)}
+.ec-qcm .ok span::after{content:"  Juste";font-weight:700;color:var(--juste)}.ec-qcm .ko span::after{content:"  Faux";font-weight:700;color:var(--faux)}
+</style>
+<style id="ec-carnet">
+/* ===== Carnet vif, étape 6 (08.12.2026) : couleurs du carnet pour « mini-jeux » ===== */
+html:root{--fond:#F5F2EC;--surface:#FFFFFF;--texte:#111014;--doux:#5E5966;--bord:#DDD7CC;--titre:#111014;--bleu:#111014;--clair:#EAE5DC;--segment:#EAE5DC;--orange:#111014;--action:#111014;--juste:#0F7A57;--juste-fond:#DDF5E6;--faux:#B3261E;--faux-fond:#FCE8E6;--ec-sur-action:#FFFFFF;--ec-action:#111014;--ec-focus:#111014;--ec-titre:#111014;--ec-bande:#F5F2EC;--ec-trait:#DDD7CC}
+@media (prefers-color-scheme:dark){html:root:not([data-theme="light"]){--fond:#121016;--surface:#1C1A22;--texte:#F3F0EA;--doux:#ADA8B8;--bord:#34303C;--titre:#F3F0EA;--bleu:#F3F0EA;--clair:#26232D;--segment:#26232D;--orange:#F3F0EA;--action:#F3F0EA;--juste:#5FE3B2;--juste-fond:#173A27;--faux:#F2A099;--faux-fond:#3A1F1D;--ec-sur-action:#121016;--ec-action:#F3F0EA;--ec-focus:#F3F0EA;--ec-titre:#F3F0EA;--ec-bande:#121016;--ec-trait:#34303C}}
+html:root[data-theme="dark"]{--fond:#121016;--surface:#1C1A22;--texte:#F3F0EA;--doux:#ADA8B8;--bord:#34303C;--titre:#F3F0EA;--bleu:#F3F0EA;--clair:#26232D;--segment:#26232D;--orange:#F3F0EA;--action:#F3F0EA;--juste:#5FE3B2;--juste-fond:#173A27;--faux:#F2A099;--faux-fond:#3A1F1D;--ec-sur-action:#121016;--ec-action:#F3F0EA;--ec-focus:#F3F0EA;--ec-titre:#F3F0EA;--ec-bande:#121016;--ec-trait:#34303C}
+body h1,body h2{font-family:"Geist",system-ui,sans-serif;letter-spacing:-.02em}
+:focus-visible{outline-color:var(--ec-focus)}
+.suivi-ec a{background:var(--ec-action)!important;color:var(--ec-sur-action)!important;border-radius:999px!important;font-family:"Geist",Arial,sans-serif!important}
+
+.btn{border-radius:999px!important}
+</style>
+<style id="ec-commun-css">
+/* ===== Carnet vif, étape 9 (09.12.2026) : corrections communes ===== */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}  /* étape 11 : M7, toutes les pages */
+:root{--ec-trait-champ:#8A8794}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ec-trait-champ:#7E7C88}}
+:root[data-theme="dark"]{--ec-trait-champ:#7E7C88}
+/* Questions « Associer » coupées à droite sur téléphone : la grille ne s'élargit plus à la plus longue option */
+.stage-body{grid-template-columns:minmax(0,1fr);min-width:0}
+.stage-body>*{min-width:0;max-width:100%}
+.stage-body *{overflow-wrap:break-word}
+.rows{grid-template-columns:minmax(0,1fr)}.row,.row .lbl{min-width:0}
+.stage select,.row select{max-width:100%;min-width:0;text-overflow:ellipsis}
+/* Contours des champs lisibles (3:1 au moins), sauf quand ils montrent juste ou faux */
+input:not([type]):not(.is-ok):not(.is-ko):not(.ok):not(.ko),input[type=text]:not(.is-ok):not(.is-ko):not(.ok):not(.ko),input[type=number]:not(.is-ok):not(.is-ko):not(.ok):not(.ko),input[type=search],input[type=email],select:not(.is-ok):not(.is-ko):not(.ok):not(.ko),textarea:not(.is-ok):not(.is-ko):not(.ok):not(.ko){border-color:var(--ec-trait-champ)!important}
+/* Lignes d'environ 70 caractères au plus */
+p{max-width:70ch}
+/* Boutons de phase du cycle conjoncturel */
+.zb[aria-pressed="true"]{box-shadow:inset 0 0 0 2.5px currentColor;font-weight:800}
+.ec-vc{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;margin:-1px!important;padding:0!important;border:0!important}
+</style>
+<script id="ec-commun">
+/* Carnet vif, étape 9 (09.12.2026) : texte d'au moins 16 px, correction annoncée, focus gardé après une réponse,
+   boutons nommés avec leur carte, niveaux de titres sans saut, choix sélectionné annoncé. Lecture de l'affichage seulement. */
+(function(){
+  var FB = ".fb,.feedback,.expl";
+  var COMPACT = false;
+  var region = null, dernierFb = null, clavier = 0, attente = 0;
+  function zone(){
+    if (region && region.isConnected) return region;
+    region = document.createElement("div"); region.className = "ec-vc"; region.id = "ec-annonce";
+    region.setAttribute("role", "status"); region.setAttribute("aria-live", "polite");
+    document.body.appendChild(region); return region;
+  }
+  function annoncer(el){
+    if (!el || el.closest("[aria-live],[role=status],[role=alert]")) { dernierFb = el; return; }
+    var t = (el.textContent || "").replace(/\s+/g, " ").trim(); if (!t) return;
+    dernierFb = el; var r = zone(); r.textContent = "";
+    setTimeout(function(){ r.textContent = t.length > 400 ? t.slice(0, 400) + "…" : t; }, 60);
+  }
+  function visible(el){ return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length); }
+  function agrandir(){
+    var l = document.querySelectorAll("p,li,dd,td,th,label,blockquote,figcaption,.fb,.feedback,.expl,.hint,.muted,.mu,.ctx");
+    for (var i = 0; i < l.length; i++){
+      var e = l[i]; if (e.hasAttribute("data-ec-16") || e.closest("#ec-retour,svg,.slide,.deck,#ec-annonce")) continue;
+      var fs = parseFloat(getComputedStyle(e).fontSize);
+      if (fs && fs < 16 && (e.textContent || "").trim().length > 24){ e.style.setProperty("font-size", "16px"); e.setAttribute("data-ec-16", ""); }
+    }
+  }
+  function niveaux(){
+    var hs = document.querySelectorAll("h1,h2,h3,h4,h5,h6"), prec = 0;
+    for (var i = 0; i < hs.length; i++){
+      var e = hs[i]; if (e.closest("#ec-retour") || !visible(e)) continue;
+      if (e.hasAttribute("data-ec-niv")){ e.removeAttribute("aria-level"); e.removeAttribute("data-ec-niv"); }
+      var n = +e.tagName.charAt(1), v = Math.min(n, prec + 1);
+      if (v !== n){ e.setAttribute("aria-level", String(v)); e.setAttribute("data-ec-niv", ""); }
+      prec = v;
+    }
+  }
+  function nommer(){
+    var bs = document.querySelectorAll("button,a[href]"), par = {};
+    for (var i = 0; i < bs.length; i++){
+      var b = bs[i]; if (b.closest("#ec-retour") || !visible(b)) continue;
+      if (b.hasAttribute("aria-label") && !b.hasAttribute("data-ec-nom")) continue;
+      var t = (b.textContent || "").replace(/\s+/g, " ").trim(); if (!t || t.length > 40) continue;
+      (par[t] = par[t] || []).push(b);
+    }
+    Object.keys(par).forEach(function(t){
+      var l = par[t]; if (l.length < 2) return;
+      l.forEach(function(b){
+        var a = b.parentElement, nom = "";
+        for (var k = 0; a && k < 5 && !nom; k++, a = a.parentElement){
+          var hs = a.querySelectorAll("h2,h3,h4,h5,strong,b,.title,.t");
+          for (var j = 0; j < hs.length; j++){ if (!hs[j].contains(b) && !b.contains(hs[j])){ nom = (hs[j].textContent || "").replace(/\s+/g, " ").trim(); break; } }
+          if (nom){ var memes = 0; a.querySelectorAll("button,a[href]").forEach(function(x){ if ((x.textContent || "").replace(/\s+/g, " ").trim() === t) memes++; }); if (memes > 1) nom = ""; }
+        }
+        if (nom && nom !== t){ b.setAttribute("aria-label", t + " : " + nom.slice(0, 80)); b.setAttribute("data-ec-nom", ""); }
+      });
+    });
+  }
+  function choix(){
+    if (!COMPACT) return;
+    document.querySelectorAll("button.chip,button.opt").forEach(function(b){
+      if (b.hasAttribute("aria-pressed") && !b.hasAttribute("data-ec-ap")) return;
+      b.setAttribute("aria-pressed", b.classList.contains("sel") ? "true" : "false"); b.setAttribute("data-ec-ap", "");
+    });
+  }
+  /* Étape 11 (09.12.2026) : étoiles des mini-jeux lues comme une image, point actif d'une suite de points annoncé */
+  function etats(){
+    Array.prototype.forEach.call(document.querySelectorAll("span.etoiles[aria-label]:not([role])"), function(s){ s.setAttribute("role", "img"); });
+    Array.prototype.forEach.call(document.querySelectorAll(".dots .dot"), function(d){ if (d.classList.contains("on")) d.setAttribute("aria-current", "step"); else d.removeAttribute("aria-current"); });
+  }
+  function tout(){ attente = 0; try { agrandir(); niveaux(); nommer(); choix(); etats(); } catch(e){} }
+  function plus_tard(){ if (!attente) attente = requestAnimationFrame(tout); }
+  function observer(){
+    tout();
+    new MutationObserver(function(ms){
+      ms.forEach(function(m){
+        if (m.type === "childList") m.addedNodes.forEach(function(n){
+          if (n.nodeType !== 1 || n.id === "ec-annonce") return;
+          var f = n.matches(FB) ? n : n.querySelector(FB);
+          if (f && !f.hidden && visible(f)) annoncer(f);
+        });
+        else if (m.attributeName === "hidden" && m.target.matches && m.target.matches(FB) && !m.target.hidden) annoncer(m.target);
+      });
+      plus_tard();
+    }).observe(document.body, {childList:true, subtree:true, attributes:true, attributeFilter:["hidden","class"]});
+  }
+  /* Après « Valider » au clavier : si le bouton a disparu au nouveau rendu, le focus va à la correction, sinon au titre */
+  document.addEventListener("click", function(e){
+    if (e.detail !== 0 || !e.target.closest || !e.target.closest("button")) return;
+    clavier = Date.now();
+    setTimeout(function(){
+      var a = document.activeElement; if (a && a !== document.body && a.isConnected) return;
+      var cible = dernierFb && dernierFb.isConnected && visible(dernierFb) ? dernierFb : null;
+      if (!cible){ var hs = document.querySelectorAll("#app h1,#app h2,#app h3,main h1,main h2,main h3,h1,h2"); for (var i = 0; i < hs.length; i++) if (visible(hs[i]) && !hs[i].closest("#ec-retour")){ cible = hs[i]; break; } }
+      if (cible){ if (!cible.hasAttribute("tabindex")) cible.setAttribute("tabindex", "-1"); cible.focus({preventScroll:false}); }
+    }, 120);
+  }, true);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", observer); else observer();
+})();
+</script>
+</head>
+<body>
+<nav id="ec-retour" aria-label="Espace cours" style="--ec-m:#C9BBFF"><a href="../#cfc-clients"><span class="ec-fleche" aria-hidden="true">&larr;</span><span class="ec-logo" aria-hidden="true"><span class="ec-espace">espace</span><span class="ec-cours">COURS</span></span><span class="ec-lib">Espace cours</span></a><button type="button" id="ec-theme-btn" aria-label="Changer de thème (clair ou sombre)" title="Thème clair ou sombre"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 1 0 9 9A7 7 0 0 1 12 3z"/></svg></button></nav>
+<style>
+#ec-retour{all:initial;box-shadow:inset 0 4px 0 var(--ec-m,#D9D2C5);padding-top:10px!important;--ec-fond:#F5F2EC;--ec-encre:#111014;--ec-trait:#DDD7CC;--ec-focus:#111014;--ec-violet:#6B4EFF;display:flex;align-items:center;justify-content:space-between;gap:12px;box-sizing:border-box;background:var(--ec-fond);color:var(--ec-encre);border-bottom:1px solid var(--ec-trait);padding:6px 12px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px));font:700 15px/1.3 "Geist","Segoe UI",Roboto,system-ui,sans-serif}
+:root[data-theme="dark"] #ec-retour{--ec-fond:#121016;--ec-encre:#F3F0EA;--ec-trait:#34303C;--ec-focus:#F3F0EA}
+#ec-retour a,#ec-retour button{all:initial;box-sizing:border-box;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 8px;border-radius:999px;color:var(--ec-encre);font:inherit;cursor:pointer}
+#ec-retour svg{width:24px;height:24px;flex:none;display:block}
+#ec-retour .ec-fleche{font-size:20px;line-height:1}
+#ec-retour .ec-logo{display:inline-flex;align-items:center;gap:5px;font:700 16px/1 "Geist","Segoe UI",system-ui,sans-serif}
+#ec-retour .ec-cours{display:inline-block;font-size:20px;letter-spacing:.03em;background:var(--ec-violet);color:#FFFFFF;padding:1px 7px 3px;border-radius:5px;transform:rotate(-3deg)}
+#ec-retour .ec-lib{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#ec-retour button{width:44px;justify-content:center;padding:0;box-shadow:inset 0 0 0 1.5px var(--ec-trait)}
+#ec-retour button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media (hover:hover){#ec-retour a:hover .ec-espace{text-decoration:underline;text-underline-offset:3px}}
+#ec-retour a:focus-visible,#ec-retour button:focus-visible{outline:3px solid var(--ec-focus);outline-offset:2px}
+@media (pointer:coarse){#ec-retour a,#ec-retour button{min-height:44px}#ec-retour button{width:44px}}
+@media print{#ec-retour{display:none}}
+</style>
+<script>
+/* Hors de claude.ai : l'enregistrement d'un fichier (capacité « downloads ») passe par un téléchargement ordinaire */
+if (!window.claude) window.claude = { use: function(nom){
+  if (nom !== "downloads") return Promise.resolve(null);
+  return Promise.resolve({ save: function(o){
+    var type = /\.html?$/i.test(o.filename) ? "text/html" : /\.json$/i.test(o.filename) ? "application/json" : "text/plain";
+    var url = URL.createObjectURL(o.data instanceof Blob ? o.data : new Blob([o.data], { type: type + ";charset=utf-8" }));
+    var a = document.createElement("a"); a.href = url; a.download = o.filename || "fichier.txt";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+    return Promise.resolve();
+  } });
+} };
+(function(){
+  var nav = document.getElementById("ec-retour"), a = nav.querySelector("a");
+  /* Barre sur toute la largeur, quelle que soit la marge de la page */
+  /* Calcul après chargement des styles de la page, qui peuvent venir après la barre */
+  function ajuster(){
+    try {
+      var b = getComputedStyle(document.body), px = function(v){ return parseFloat(v) || 0; };
+      var haut = px(b.paddingTop) + px(b.marginTop), g = px(b.paddingLeft) + px(b.marginLeft), d = px(b.paddingRight) + px(b.marginRight);
+      if (g > 64 || d > 64) g = d = 0; /* page centrée par ses marges : on laisse la barre dans la colonne */
+      nav.style.margin = (-haut) + "px " + (-d) + "px " + haut + "px " + (-g) + "px";
+    } catch(x){}
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ajuster); else ajuster();
+  addEventListener("load", ajuster); addEventListener("resize", ajuster);
+  var bt = document.getElementById("ec-theme-btn");
+  if (bt) bt.addEventListener("click", function(){
+    var d = document.documentElement, v = d.getAttribute("data-theme");
+    if (v !== "dark" && v !== "light") v = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    d.setAttribute("data-theme", v === "dark" ? "light" : "dark");
+  });
+  /* Série de jours (23.12.2026) : le jour compte après trois minutes de travail cumulées, pas à la simple ouverture. Une seconde compte si la page est visible
+     et si l'élève a agi depuis moins de 45 secondes. Les flashcards appellent EC_JOUR en fin de séance. Tout reste sur l'appareil. */
+  function jourLocal(){ var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  function jourCompte(){ try { return (JSON.parse(localStorage.getItem("espace-cours-serie-v1") || "[]") || []).indexOf(jourLocal()) >= 0; } catch(x){ return true; } }
+  window.EC_JOUR = function(){
+    try {
+      var jours = JSON.parse(localStorage.getItem("espace-cours-serie-v1") || "[]"); if (!Array.isArray(jours)) jours = [];
+      if (jours.indexOf(jourLocal()) < 0){ jours.push(jourLocal()); jours.sort(); localStorage.setItem("espace-cours-serie-v1", JSON.stringify(jours.slice(-60))); }
+    } catch(x){}
+  };
+  var agi = Date.now();
+  ["pointerdown", "keydown", "scroll", "input"].forEach(function(t){ addEventListener(t, function(){ agi = Date.now(); }, {passive:true, capture:true}); });
+  setInterval(function(){
+    if (document.hidden || Date.now() - agi > 45000 || jourCompte()) return;
+    try {
+      var t = JSON.parse(localStorage.getItem("espace-cours-travail-v1") || "null"); if (!t || t.j !== jourLocal() || !(t.s >= 0)) t = {j:jourLocal(), s:0};
+      t.s += 5; localStorage.setItem("espace-cours-travail-v1", JSON.stringify(t)); if (t.s >= 180) window.EC_JOUR();
+    } catch(x){}
+  }, 5000);
+  /* Étape 9 (09.12.2026) : ouverte depuis un cours (?depuis=cfc-b4), la flèche ramène à ce cours */
+  try { var dp = new URLSearchParams(location.search).get("depuis"); if (dp && /^[a-z0-9-]+$/.test(dp)) a.setAttribute("href", "../#" + dp); } catch(x){}
+  a.addEventListener("click", function(e){
+    try {
+      var r = document.referrer;
+      if (r && new URL(r).origin === location.origin && history.length > 1){ e.preventDefault(); history.back(); }
+    } catch(x){}
+  });
+})();
+</script>
+<script id="ec-appli">if ("serviceWorker" in navigator) addEventListener("load", function(){ navigator.serviceWorker.register("../sw.js", {scope:"../", updateViaCache:"none"}).catch(function(){}); });</script>
+
+<main class="fc" id="fc">
+  <header class="fc-tete">
+    <p class="fc-sur">1re CFC · Relation clientèle · Entraînement</p>
+    <h1 id="fc-titre" tabindex="-1">Le contact avec les clients</h1>
+  </header>
+  <div id="fc-vue"></div>
+  <div class="fc-vc" id="fc-annonce" role="status" aria-live="polite"></div>
+</main>
+<script type="application/json" id="ec-data">{"cle": "entrainement-contact-avec-les-clients:v1", "titreOnglet": "Entraînement, Le contact avec les clients", "titre": "Le contact avec les clients", "intro": "Quatre séries, du premier appel à la réclamation. Deux essais par question, puis la correction expliquée.", "series": [{"id": "s1", "titre": "Premier appel de la journée", "niveau": "guidée", "duree": 10, "resume": "Accueillir, poser les bonnes questions et répondre avec clarté.", "situation": "Situation fictive. Vous commencez au service clientèle de Solenne Voyages SA, une agence de Genève. À 8 h 30, le téléphone sonne.", "etapes": [{"t": "qcm", "q": "Quelle phrase convient pour décrocher ?", "a": ["Solenne Voyages, Nina Costa, bonjour.", "Allô, oui, c'est pour quoi ?", "Bonjour, ne quittez pas.", "Service clientèle, je vous écoute vite."], "e": "Le client sait tout de suite où il est et avec qui il parle.", "i": "Le client doit savoir quelle entreprise et quelle personne répond."}, {"t": "tri", "q": "De quel type est chaque question ?", "opts": ["Ouverte", "Fermée", "Alternative", "Suggestive"], "items": [["Quel genre de voyage imaginez-vous ?", 0], ["Avez-vous déjà réservé un vol ?", 1], ["Préférez-vous le train ou l'avion ?", 2], ["Vous prendrez bien l'assurance, n'est-ce pas ?", 3]], "e": "Réponse libre, oui ou non, choix entre deux, réponse déjà soufflée.", "i": "Demandez-vous quelle réponse la question permet."}, {"t": "qcm", "q": "Le client dit « Je voudrais partir au printemps ». Quelle question posez-vous d'abord ?", "a": ["Qu'est-ce qui est important pour vous dans ce voyage ?", "Voulez-vous profiter de notre offre à 890.00 ?", "Vous aimez la mer, comme tout le monde ?", "Payez-vous par carte ou par facture ?"], "e": "Une question ouverte fait apparaître le besoin, avant toute offre.", "i": "Il est trop tôt pour proposer."}, {"t": "qcm", "q": "Il répond longuement. Comment montrez-vous que vous écoutez ?", "a": ["Je note et je relance avec une courte question", "Je termine ses phrases pour l'aider", "Je lis mes courriels en attendant", "Je reste muet jusqu'à la fin de l'appel"], "e": "L'écoute active se voit et s'entend. Au téléphone, un silence complet inquiète."}, {"t": "qcm", "q": "« Nous serons quatre, dont deux enfants, du 10 au 17 avril. » Quelle reformulation est juste ?", "a": ["Deux adultes et deux enfants, du 10 au 17 avril, c'est bien cela ?", "Quatre adultes et deux enfants, du 10 au 17 avril, c'est bien cela ?", "Deux adultes et deux enfants, dix jours en avril, c'est bien cela ?", "Une famille qui veut partir au soleil, c'est bien cela ?"], "e": "Quatre personnes en tout, dont deux enfants. La dernière phrase ajoute une idée que le client n'a pas dite.", "i": "Comptez les personnes et relisez les dates."}, {"t": "qcm", "q": "Il demande si l'hôtel accepte les chiens. Vous ne le savez pas. Que répondez-vous ?", "a": ["Je demande à l'hôtel et je vous rappelle avant midi", "Je pense que oui, la plupart acceptent", "Il faudrait que vous appeliez l'hôtel vous-même", "Je ne m'occupe pas des chiens"], "e": "On vérifie et on annonce un délai que l'on peut tenir."}, {"t": "tri", "q": "Que fait-on à chaque étape de l'appel ?", "opts": ["Accueillir", "Clarifier", "Informer", "Conclure"], "items": [["Se présenter", 0], ["Demander les dates et le budget", 1], ["Expliquer les conditions d'annulation", 2], ["Rappeler qui fait quoi et pour quand", 3]], "e": "Le client raccroche en sachant ce qui va se passer."}, {"t": "qcm", "q": "Une autre personne appelle. « Je suis le voisin de M. Rey, quand rentre-t-il de voyage ? » Que dites-vous ?", "a": ["Je ne peux pas vous le dire, mais je peux lui transmettre un message", "Il rentre dimanche soir, vers 20 h", "Donnez-moi son adresse exacte et je vérifie la date tout de suite", "Rappelez demain, mon collègue vous le dira"], "e": "Les dates d'un voyage sont des données personnelles. Elles pourraient aussi servir à un cambriolage.", "i": "À qui appartiennent ces informations ?"}], "comptes": {}}, {"id": "s2", "titre": "Au guichet", "niveau": "guidée", "duree": 10, "resume": "Observer sans juger, vérifier et choisir le bon canal.", "situation": "Situation fictive. L'après-midi, vous recevez les clients au guichet de Solenne Voyages SA. Certains disent peu de choses, mais leur attitude parle.", "etapes": [{"t": "tri", "q": "Que montre chaque élément ?", "opts": ["Les mots", "La voix", "Le corps"], "items": [["« C'est noté, merci »", 0], ["Un ton sec", 1], ["Des sourcils froncés", 2], ["Un long silence avant de répondre", 1], ["Des yeux tournés vers l'horloge", 2]], "e": "Les trois se complètent. Quand ils se contredisent, on vérifie.", "i": "Au téléphone, lesquels resteraient perceptibles ?"}, {"t": "qcm", "q": "Une cliente croise les bras pendant votre explication. Que faites-vous ?", "a": ["Je lui demande si un point la préoccupe", "Je conclus qu'elle refuse l'offre", "Je lui conseille de se détendre", "Je parle plus vite pour finir"], "e": "Elle a peut-être froid, un doute ou l'habitude de se tenir ainsi. Seule une question le dit.", "i": "Un geste est un indice, pas une preuve."}, {"t": "tri", "q": "Est-ce un fait observé ou une interprétation ?", "opts": ["Fait observé", "Interprétation"], "items": [["Il regarde sa montre", 0], ["Il s'ennuie", 1], ["Elle parle doucement", 0], ["Elle n'est pas sûre d'elle", 1]], "e": "On part du fait, puis on vérifie l'interprétation avec une question."}, {"t": "qcm", "q": "Un client regarde sa montre pour la troisième fois. Quelle phrase aide le plus ?", "a": ["Souhaitez-vous que je vous envoie un résumé par courriel ?", "Vous êtes pressé, je vois bien que je vous ennuie.", "Encore dix minutes et nous aurons fini.", "Pourquoi regardez-vous votre montre ?"], "e": "La proposition tient compte du signal sans mettre la personne mal à l'aise."}, {"t": "tri", "q": "Quel canal convient le mieux ?", "opts": ["Appel", "Courriel", "Entretien sur place"], "items": [["Prévenir qu'un train part dans une heure", 0], ["Envoyer un programme de trois pages", 1], ["Conseiller une famille sur un grand voyage", 2], ["Confirmer un prix et des conditions", 1]], "e": "Urgence, appel. Détails et trace, courriel. Besoin complexe, entretien."}, {"t": "qcm", "q": "Quel courriel de confirmation est le plus clair ?", "a": ["Votre départ est confirmé pour le 10 avril à 9 h 12, quai 4.", "Tout est OK pour votre départ, on se tient au courant.", "Suite à notre échange, les éléments sont en cours de traitement.", "Votre départ aura lieu comme convenu, sauf changement éventuel."], "e": "La date, l'heure et le quai y sont. Le client n'a pas besoin de rappeler.", "i": "Cherchez les informations dont le client a besoin."}, {"t": "num", "q": "En une semaine, 40 clients ont donné leur avis et 34 sont satisfaits. Quel est le taux de satisfaction ?", "v": 85, "detail": "34 ÷ 40 × 100 = 85 %.", "u": "%", "i": "Divisez les clients satisfaits par le total."}, {"t": "qcm", "q": "Six clients ne sont pas satisfaits. Que fait l'équipe de cette information ?", "a": ["Elle cherche les causes et choisit une amélioration", "Elle retire les six avis du calcul", "Elle conclut que 85 % suffisent", "Elle demande à ces clients de changer d'avis"], "e": "Un avis négatif montre ce qui peut être amélioré."}], "comptes": {}}, {"id": "s3", "titre": "Conseiller Mme Keller", "niveau": "autonome", "duree": 12, "resume": "Préparer un conseil, comparer deux solutions et répondre à une objection.", "situation": "Situation fictive. Mme Keller dirige une petite entreprise. Elle veut organiser une sortie pour son équipe et vous a donné rendez-vous.", "etapes": [{"t": "tri", "q": "Quand faites-vous cela ?", "opts": ["Avant l'entretien", "Pendant", "Après"], "items": [["Relire le dossier de la cliente", 0], ["Résumer son besoin et le faire confirmer", 1], ["Noter ce que je ferai mieux la prochaine fois", 2], ["Préparer deux solutions possibles", 0], ["Envoyer l'offre promise", 2]], "e": "Un bon conseil commence avant l'accueil et continue après le départ de la cliente."}, {"t": "num", "q": "Quel est son budget total maximum ?", "v": 3600, "detail": "300.00 × 12 = 3'600.00.", "doc": {"titre": "Notes sur la demande de Mme Keller", "lignes": [["Participants", "12 collaborateurs"], ["But", "Renforcer l'équipe"], ["Durée", "2 jours, en juin"], ["Budget", "300.00 par personne au maximum"], ["Souhait", "Arriver en transports publics"]], "txt": 1}}, {"t": "qcm", "q": "Quelle solution répond à tous ses critères ?", "a": ["Lac", "Montagne", "Les deux", "Aucune"], "e": "260.00 est sous la limite de 300.00, et l'on y arrive en train. La montagne dépasse le budget et demande une voiture.", "doc": {"titre": "Deux solutions, par personne", "lignes": [["Prix", "260.00", "310.00"], ["Accès", "Train", "Voiture"], ["Activité", "Randonnée guidée", "Karting"], ["Repas", "Compris", "À part"]], "txt": 1, "tete": ["", "Lac", "Montagne"]}}, {"t": "tri", "q": "Vous présentez la solution Lac. De quoi s'agit-il ?", "opts": ["Caractéristique", "Avantage", "Bénéfice pour Mme Keller"], "items": [["Le repas est compris dans le prix", 0], ["Il n'y a pas de restaurant à réserver", 1], ["Vous n'avez rien à organiser à midi et vous restez avec votre équipe", 2]], "e": "On part du produit, on montre ce qu'il permet, puis ce que cette cliente y gagne."}, {"t": "qcm", "q": "Quel argument répond le mieux à son but ?", "a": ["La randonnée guidée fait avancer l'équipe ensemble", "Le lac est très beau en été", "L'agence organise des sorties depuis vingt ans", "Le prix est affiché en francs suisses"], "e": "Son but est de renforcer l'équipe. L'argument part de là."}, {"t": "qcm", "q": "Elle dit « Je crains la pluie ». Que faites-vous d'abord ?", "a": ["Je reconnais ce souci et je demande ce qui la gênerait le plus", "Je lui assure qu'il ne pleut jamais en juin", "Je propose aussitôt 20 % de rabais", "Je lui dis que la pluie n'est pas un vrai problème"], "e": "Une objection cache une question. On la comprend avant d'y répondre, par exemple avec un programme à l'abri."}, {"t": "qcm", "q": "Elle hésite encore. Comment concluez-vous ?", "a": ["Je résume, je propose d'envoyer l'offre ce soir et de l'appeler jeudi", "Je lui dis que l'offre expire dans cinq minutes et qu'il faut signer", "Je signe la réservation pour lui éviter l'attente", "Je la laisse partir sans rien fixer"], "e": "La suite est claire et elle garde sa liberté de choix. Une fausse urgence détruit la confiance."}, {"t": "num", "q": "Elle choisit le lac pour 12 personnes. Quel est le montant de l'offre ?", "v": 3120, "detail": "260.00 × 12 = 3'120.00."}], "comptes": {}}, {"id": "s4", "titre": "Une réclamation à suivre", "niveau": "autonome", "duree": 12, "resume": "Écouter un client mécontent, rédiger une note et assurer le suivi.", "situation": "Situation fictive. Un collègue de Solenne Voyages SA est absent. Vous reprenez ses dossiers, et l'un d'eux est une réclamation.", "etapes": [{"t": "qcm", "q": "Quelle information manque le plus dans cette note ?", "a": ["Le nom et le numéro du client", "L'âge du client", "Le temps qu'il faisait", "L'avis du collègue sur la facture"], "e": "Sans nom ni numéro, on ne peut pas rappeler.", "doc": {"titre": "Note laissée par un collègue", "lignes": [["Client", "Un monsieur"], ["Date", "Ce matin"], ["Demande", "Problème avec sa facture"], ["Remarque", "Pas commode"], ["Suite", "À rappeler"]], "txt": 1}}, {"t": "tri", "q": "Que faites-vous de chaque élément de la note ?", "opts": ["Le garder", "Le préciser", "Le supprimer"], "items": [["Problème avec sa facture", 1], ["Pas commode", 2], ["À rappeler, sans délai indiqué", 1], ["Facture 3312, reçue le 4 mai", 0]], "e": "On garde les faits, on précise le vague et on supprime les jugements. Le client peut demander à lire ses données."}, {"t": "qcm", "q": "Le client rappelle, furieux. « On m'a compté deux fois l'assurance ! » Que faites-vous en premier ?", "a": ["Je le laisse s'exprimer et je prends des notes", "Je lui demande de rester poli", "Je lui explique le système de facturation", "Je lui promets un remboursement immédiat"], "e": "Il a besoin d'être entendu. Les explications et les solutions viennent ensuite."}, {"t": "qcm", "q": "Quelle phrase montre que vous comprenez, sans accuser personne ?", "a": ["Je comprends que cette facture vous contrarie, regardons-la ensemble", "Mon collègue fait souvent ce genre d'erreur, je suis désolé", "Vous avez sûrement mal lu la facture, regardons-la ensemble", "Ce n'est qu'une petite somme, nous allons trouver une solution"], "e": "On reconnaît la gêne et l'on passe à l'action. Accuser un collègue nuit à toute l'entreprise."}, {"t": "num", "q": "L'assurance de 65.00 est bien comptée deux fois sur une facture de 945.00. Quel est le montant correct ?", "v": 880, "detail": "On retire l'assurance une fois. 945.00 − 65.00 = 880.00."}, {"t": "qcm", "q": "Seule la comptabilité peut corriger la facture. Que dites-vous au client ?", "a": ["La comptabilité corrige la facture, vous la recevrez d'ici demain soir", "Appelez la comptabilité, elle est ouverte jusqu'à 17 h", "La facture sera corrigée dès que quelqu'un aura le temps", "Payez d'abord, nous verrons la différence ensuite"], "e": "Vous restez son contact, avec un délai clair. Vérifiez ce délai auprès de la comptabilité avant de le promettre."}, {"t": "qcm", "q": "Le lendemain soir, que faites-vous ?", "a": ["Je contrôle que la facture corrigée est partie", "J'attends un nouvel appel du client", "Je supprime la réclamation du dossier", "Je considère que la comptabilité s'en charge"], "e": "Le suivi évite une deuxième réclamation."}, {"t": "tri", "q": "Cette action règle-t-elle ce cas ou évite-t-elle les prochains ?", "opts": ["Régler ce cas", "Éviter les prochains"], "items": [["Envoyer la facture corrigée", 0], ["Ajouter un contrôle avant l'envoi des factures", 1], ["Présenter des excuses au client", 0], ["Noter la cause et en parler à l'équipe", 1]], "e": "Une réclamation bien traitée sert aussi à s'améliorer."}], "comptes": {}}]}</script>
+<script>
+/* Moteur des pages d'entraînement (27.12.2026), d'après celui des entraînements de comptabilité.
+   Ajouts, question à choix (qcm), calcul à réponse fixe (v) et tableau affiché avec la question (doc). */
+(function(){
+  "use strict";
+  var DATA = JSON.parse(document.getElementById("ec-data").textContent), CLE = DATA.cle;
+  var vue = document.getElementById("fc-vue"), annonce = document.getElementById("fc-annonce"), titre = document.getElementById("fc-titre");
+  var etat = lire(), memoireSeule = false, S = null;
+  var TYPES = {A:"Actifs", P:"Passifs", C:"Charges", R:"Produits", X:"Clôture"}, NOMTYPE = {A:"un compte d'actif", P:"un compte de passif", C:"un compte de charge", R:"un compte de produit"};
+  function lire(){ try { var o = JSON.parse(localStorage.getItem(CLE) || "null"); if (o && o.s && typeof o.s === "object") return o; } catch(e){} return {v:1, s:{}}; }
+  function ecrire(){ try { localStorage.setItem(CLE, JSON.stringify(etat)); memoireSeule = false; } catch(e){ memoireSeule = true; } }
+  function h(tag, attrs){
+    var e = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function(k){ var v = attrs[k]; if (v == null || v === false) return; if (k === "texte") e.textContent = String(v).replace(/ ([?!;])/g, "\u00a0$1"); else if (k === "clic") e.addEventListener("click", v); else e.setAttribute(k, v === true ? "" : v); });
+    for (var i = 2; i < arguments.length; i++){ var x = arguments[i]; if (x == null) continue; if (Array.isArray(x)) x.forEach(function(y){ if (y) e.appendChild(y); }); else e.appendChild(typeof x === "string" ? document.createTextNode(x) : x); }
+    return e;
+  }
+  function vider(){ vue.textContent = ""; }
+  function dire(t){ annonce.textContent = ""; setTimeout(function(){ annonce.textContent = t; }, 50); }
+  function focaliser(el){ if (!el) return; if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "-1"); el.focus({preventScroll:true}); }
+  function haut(){ try { window.scrollTo(0, 0); } catch(e){} }
+  function chf(n){ var s = Math.abs(n).toFixed(2).split("."); return (n < 0 ? "− " : "") + s[0].replace(/\B(?=(\d{3})+$)/g, "'") + "." + s[1]; }
+  function nombre(t){ t = String(t).replace(/chf|mois|jours?|semaines?|heures?|minutes?|min|%/i, "").replace(/['’`\s\u00a0\u202f]/g, "").replace(/[.\-–]+$/, "").replace(",", "."); return /^\d+(\.\d+)?$/.test(t) ? +t : NaN; }
+  function melanger(t){ t = t.slice(); for (var i = t.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)), x = t[i]; t[i] = t[j]; t[j] = x; } return t; }
+
+  /* ---------- comptabilité ---------- */
+  function type(se, c){ return se.comptes[c]; }
+  function gaucheFort(ty){ return ty === "A" || ty === "C"; }
+  function livre(se, n){
+    var g = {}; Object.keys(se.comptes).forEach(function(c){ g[c] = {d:[], c:[]}; });
+    Object.keys(se.si || {}).forEach(function(c){ g[c][gaucheFort(type(se, c)) ? "d" : "c"].push(["SI", se.si[c]]); });
+    se.etapes.slice(0, n).forEach(function(e, i){ if (e.t !== "op") return; e.d.forEach(function(l){ g[l[0]].d.push([e.no, l[1]]); }); e.c.forEach(function(l){ g[l[0]].c.push([e.no, l[1]]); }); });
+    return g;
+  }
+  function somme(l){ return l.reduce(function(a, x){ return a + x[1]; }, 0); }
+  function solde(se, g, c){ var v = somme(g[c].d) - somme(g[c].c); return gaucheFort(type(se, c)) ? v : -v; }
+  function totalType(se, g, ty){ return Object.keys(se.comptes).reduce(function(a, c){ return a + (type(se, c) === ty ? solde(se, g, c) : 0); }, 0); }
+  function attendu(se, e, n){
+    if (e.v != null) return {v:e.v, detail:e.detail};
+    var g = livre(se, n), detail, v;
+    if (e.solde){
+      v = solde(se, g, e.solde); var fort = gaucheFort(type(se, e.solde)), plus = g[e.solde][fort ? "d" : "c"], moins = g[e.solde][fort ? "c" : "d"];
+      detail = plus.map(function(x){ return chf(x[1]); }).join(" + ") + moins.map(function(x){ return " − " + chf(x[1]); }).join("") + " = " + chf(v) + ".";
+    } else if (e.total){
+      v = totalType(se, g, e.total);
+      detail = Object.keys(se.comptes).filter(function(c){ return type(se, c) === e.total && solde(se, g, c); }).map(function(c){ return c + " " + chf(solde(se, g, c)); }).join(", ") + ". Total " + chf(v) + ".";
+    } else if (e.res){
+      var p = totalType(se, g, "R"), k = totalType(se, g, "C"); v = p - k;
+      detail = "Produits " + chf(p) + " − charges " + chf(k) + " = " + chf(v) + ". " + (v >= 0 ? "C'est un bénéfice." : "C'est une perte.");
+    } else if (e.bilan){
+      v = totalType(se, g, "A");
+      detail = Object.keys(se.comptes).filter(function(c){ return type(se, c) === "A" && solde(se, g, c); }).map(function(c){ return c + " " + chf(solde(se, g, c)); }).join(", ") + ". Total " + chf(v) + ", identique au passif.";
+    }
+    return {v:v, detail:detail};
+  }
+  function pourquoi(se, c, cote){
+    var ty = type(se, c);
+    if (c === "Compte de résultat") return "Compte de résultat est soldé, le résultat passe dans Privé.";
+    if (c === "Privé") return cote === "d" ? "Privé est débité, la part du propriétaire diminue ou son solde est viré." : "Privé est crédité, la part du propriétaire augmente ou son solde est viré.";
+    var plus = (cote === "d") === gaucheFort(ty);
+    return c + " est " + NOMTYPE[ty] + ". Il " + (plus ? "augmente" : "diminue") + ", donc " + (cote === "d" ? "débit." : "crédit.");
+  }
+
+  /* ---------- accueil ---------- */
+  function info(se){ return etat.s[se.id] || {i:0, r:[], fini:false}; }
+  function accueil(){
+    S = null; vider(); titre.textContent = DATA.titre; document.title = DATA.titreOnglet;
+    vue.appendChild(h("p", {"class":"ec-intro", texte:DATA.intro}));
+    var l = h("ol", {"class":"fc-liste"});
+    DATA.series.forEach(function(se, n){
+      var x = info(se), tot = se.etapes.length, encours = !x.fini && x.i > 0;
+      l.appendChild(h("li", {"class":"fc-paquet"},
+        h("div", {"class":"ec-pq"}, h("p", {"class":"ec-niv", texte:"Série " + (n + 1) + ", " + se.niveau}), h("h2", {"class":"ec-h", texte:se.titre}), h("p", {texte:se.resume}),
+          h("p", {"class":"ec-av", texte: x.fini ? "Terminée, " + justes(se, x) : encours ? "En cours, étape " + (x.i + 1) + " sur " + tot : tot + " étapes, environ " + se.duree + " min"})),
+        h("div", {"class":"fc-actions ec-act"},
+          h("button", {type:"button", "class":"btn" + (x.fini ? " sec" : ""), "aria-label":(x.fini ? "Refaire" : encours ? "Continuer" : "Commencer") + " la série " + se.titre, clic:function(){ if (x.fini) delete etat.s[se.id]; ouvrir(se); }}, x.fini ? "Refaire" : encours ? "Continuer" : "Commencer"),
+          x.fini && ratees(se, x).length ? h("button", {type:"button", "class":"btn", clic:function(){ ouvrir(se, ratees(se, x)); }}, "Revoir mes erreurs") : null)));
+    });
+    vue.appendChild(l);
+    if (memoireSeule) vue.appendChild(h("p", {"class":"fc-note", texte:"Votre progression ne peut pas être enregistrée sur cet appareil. Les exercices restent utilisables pendant cette visite."}));
+  }
+  function evaluees(se){ return se.etapes.filter(function(e){ return !e.ex; }).length; }
+  function ratees(se, x){ var l = []; se.etapes.forEach(function(e, i){ if (!e.ex && x.r[i] > 1) l.push(i); }); return l; }
+  function justes(se, x){ var n = 0; se.etapes.forEach(function(e, i){ if (!e.ex && x.r[i] === 1) n++; }); return n + " sur " + evaluees(se) + " du premier coup"; }
+
+  /* ---------- séance ---------- */
+  function ouvrir(se, liste){
+    var x = info(se); S = {se:se, liste:liste || se.etapes.map(function(e, i){ return i; }), pos:liste ? 0 : x.i, reprise:!!liste, essais:0, fini:false};
+    etape(true);
+  }
+  function etape(){
+    if (S.pos >= S.liste.length) return bilan();
+    var se = S.se, n = S.liste[S.pos], e = se.etapes[n]; S.essais = 0; S.fini = false; S.n = n;
+    vider(); titre.textContent = se.titre; document.title = se.titre + ", " + DATA.titreOnglet;
+    vue.appendChild(h("button", {type:"button", "class":"fc-retour", clic:function(){ accueil(); haut(); focaliser(titre); }}, "← Toutes les séries"));
+    vue.appendChild(h("p", {"class":"fc-pos", texte:"Étape " + (S.pos + 1) + " sur " + S.liste.length}));
+    vue.appendChild(h("div", {"class":"fc-piste", "aria-hidden":"true"}, h("i", {style:"width:" + Math.round(S.pos / S.liste.length * 100) + "%"})));
+    if (S.pos === 0 && se.situation && !S.reprise) vue.appendChild(h("p", {"class":"ec-sit", texte:se.situation}));
+    var b = h("section", {"class":"fc-bloc"}); vue.appendChild(b);
+    b.appendChild(h("p", {"class":"fc-etiq", texte:e.ex ? "Exemple résolu" : e.t === "op" ? "Opération" + (se.si || se.gl ? " " + e.no : "") : e.t === "tri" ? "Classement" : e.t === "qcm" ? "Décision" : "Calcul"}));
+    var q = h("h2", {"class":"fc-q", id:"ec-q", texte:e.q}); b.appendChild(q);
+    if (e.doc) b.appendChild(tableau(e.doc)); var z = h("div", {"class":"ec-zone"}), f = h("div", {"class":"ec-ret", role:"status"}); b.appendChild(z); b.appendChild(f); S.zone = z; S.ret = f;
+    if (e.ex) exemple(e); else if (e.t === "op") operation(e); else if (e.t === "tri") tri(e); else if (e.t === "qcm") qcm(e); else calcul(e);
+    if (se.si || se.gl) vue.appendChild(grandLivre(se, n, e.t === "num"));
+    haut(); focaliser(q);
+  }
+  function suivant(){
+    var se = S.se, x = etat.s[se.id] || {i:0, r:[], fini:false};
+    S.pos++;
+    if (!S.reprise){ x.i = S.pos; if (S.pos >= S.liste.length) x.fini = true; etat.s[se.id] = x; ecrire(); }
+    etape();
+  }
+  function noter(v){ var x = etat.s[S.se.id] || {i:S.pos, r:[], fini:false}; x.r[S.n] = v; etat.s[S.se.id] = x; ecrire(); }
+  function boutonSuite(){
+    var dernier = S.pos === S.liste.length - 1;
+    var b = h("button", {type:"button", "class":"btn", clic:suivant}, dernier ? "Voir le bilan de la série" : "Suivante →");
+    return h("div", {"class":"fc-actions"}, b);
+  }
+  function aide3(e){
+    return h("div", {"class":"ec-trois"}, h("p", {"class":"ec-t3", texte:"Les trois questions"}),
+      h("ol", null, h("li", {texte:"Quels comptes sont touchés ?"}), h("li", {texte:"De quel type est chaque compte ?"}), h("li", {texte:"Augmente-t-il ou diminue-t-il ?"})));
+  }
+  function journal(se, e){
+    var t = h("table", {"class":"ec-jo"}, h("caption", {"class":"fc-vc", texte:"Écriture juste"}), h("thead", null, h("tr", null, h("th", {scope:"col", texte:"Compte"}), h("th", {scope:"col", "class":"n", texte:"Débit"}), h("th", {scope:"col", "class":"n", texte:"Crédit"}))));
+    var b = h("tbody"); t.appendChild(b);
+    e.d.forEach(function(l){ b.appendChild(h("tr", null, h("th", {scope:"row", texte:l[0]}), h("td", {"class":"n", texte:chf(l[1])}), h("td"))); });
+    e.c.forEach(function(l){ b.appendChild(h("tr", null, h("th", {scope:"row", "class":"cr", texte:l[0]}), h("td"), h("td", {"class":"n", texte:chf(l[1])}))); });
+    return t;
+  }
+  function raisons(se, e){
+    var u = h("ul", {"class":"ec-pq2"});
+    e.d.forEach(function(l){ u.appendChild(h("li", {texte:pourquoi(se, l[0], "d")})); });
+    e.c.forEach(function(l){ u.appendChild(h("li", {texte:pourquoi(se, l[0], "c")})); });
+    return u;
+  }
+  function exemple(e){
+    S.zone.appendChild(raisons(S.se, e)); S.zone.appendChild(journal(S.se, e)); if (e.e) S.zone.appendChild(h("p", {"class":"ec-e", texte:e.e}));
+    S.zone.appendChild(boutonSuite());
+  }
+  function options(se, sel){
+    sel.appendChild(h("option", {value:"", texte:"Choisir un compte"}));
+    var noms = Object.keys(se.comptes);
+    if (se.groupes){
+      ["A", "P", "C", "R", "X"].forEach(function(ty){ var l = noms.filter(function(c){ return type(se, c) === ty; }); if (!l.length) return; var g = h("optgroup", {label:TYPES[ty]}); l.sort(tri2).forEach(function(c){ g.appendChild(h("option", {value:c, texte:c})); }); sel.appendChild(g); });
+    } else noms.sort(tri2).forEach(function(c){ sel.appendChild(h("option", {value:c, texte:c})); });
+  }
+  function tri2(a, b){ return a.localeCompare(b, "fr"); }
+  function operation(e){
+    var se = S.se, saisir = se.montants || e.d.length + e.c.length > 2, champs = {d:[], c:[]};
+    if (e.g) S.zone.appendChild(aide3(e));
+    var f = h("form", {"class":"ec-form", novalidate:true, "aria-labelledby":"ec-q"});
+    [["d", "Débit"], ["c", "Crédit"]].forEach(function(k){
+      var fs = h("fieldset", null, h("legend", {texte:k[1]}));
+      e[k[0]].forEach(function(l, i){
+        var suff = e[k[0]].length > 1 ? " " + (i + 1) : "", id = "ec-" + k[0] + i;
+        var s = h("select", {id:id, "aria-label":"Compte au " + k[1].toLowerCase() + suff}); options(se, s);
+        var m = saisir ? h("input", {type:"text", inputmode:"decimal", autocomplete:"off", placeholder:"Montant", "aria-label":"Montant au " + k[1].toLowerCase() + suff}) : null;
+        champs[k[0]].push({s:s, m:m, v:l[1]});
+        fs.appendChild(h("div", {"class":"ec-lig" + (m ? "" : " fixe")}, s, m || h("span", {"class":"ec-mt", texte:chf(l[1])})));
+      });
+      f.appendChild(fs);
+    });
+    var bt = h("button", {type:"submit", "class":"btn"}, "Vérifier"); f.appendChild(h("div", {"class":"fc-actions"}, bt));
+    f.addEventListener("submit", function(ev){
+      ev.preventDefault(); if (S.fini) return;
+      var vide = null, rep = {d:[], c:[]};
+      ["d", "c"].forEach(function(k){ champs[k].forEach(function(x){ var v = x.m ? nombre(x.m.value) : x.v; if (!x.s.value) vide = vide || x.s; else if (x.m && !x.m.value.trim()) vide = vide || x.m; rep[k].push([x.s.value, v]); }); });
+      if (vide){ message("Complétez chaque ligne avant de vérifier.", ""); vide.focus(); return; }
+      S.essais++;
+      if (pareil(rep.d, e.d) && pareil(rep.c, e.c)) return finir(e, true, f);
+      if (S.essais >= 2) return finir(e, false, f);
+      message(indice(se, e, rep), "faux");
+    });
+    S.zone.appendChild(f);
+  }
+  function cles(l){ return l.map(function(x){ return x[0] + "|" + (Math.round(x[1] * 100) / 100); }).sort().join(";"); }
+  function noms(l){ return l.map(function(x){ return x[0]; }).sort().join(";"); }
+  function pareil(a, b){ return cles(a) === cles(b); }
+  function indice(se, e, r){
+    if (noms(r.d) === noms(e.d) && noms(r.c) === noms(e.c)) return "Les comptes sont justes. Contrôlez les montants, le total des débits doit être égal au total des crédits.";
+    if (noms(r.d) === noms(e.c) && noms(r.c) === noms(e.d)) return "Les comptes sont justes, mais le débit et le crédit sont inversés. Chaque compte augmente-t-il ou diminue-t-il ?";
+    var ok = []; ["d", "c"].forEach(function(k){ var l = e[k].map(function(x){ return x[0]; }); r[k].forEach(function(x){ if (l.indexOf(x[0]) >= 0) ok.push(x[0] + " au " + (k === "d" ? "débit" : "crédit")); }); });
+    return (ok.length ? "C'est juste pour " + ok.join(" et ") + ". Revoyez l'autre côté." : "Ce n'est pas encore ça.") + " " + (e.i || "Quels comptes sont touchés, et chacun augmente-t-il ou diminue-t-il ?") + " Il vous reste un essai.";
+  }
+  function message(t, c){ S.ret.className = "ec-ret" + (c ? " " + c : " info"); S.ret.textContent = ""; S.ret.appendChild(h("p", {texte:t})); }
+  function verrouiller(f){ Array.prototype.forEach.call(f.querySelectorAll("select,input"), function(x){ x.disabled = true; }); var b = f.querySelector("button[type=submit]"); if (b) b.parentNode.remove(); }
+  function finir(e, juste, f){
+    S.fini = true; noter(juste ? S.essais : 3); verrouiller(f);
+    var r = S.ret; r.className = "ec-ret " + (juste ? "juste" : "faux"); r.textContent = "";
+    var t = h("p", {"class":"ec-verdict", texte: juste ? (S.essais === 1 ? "Juste." : "Juste, au deuxième essai.") : e.t === "op" ? "Voici l'écriture juste." : "Voici la réponse."}); r.appendChild(t);
+    if (e.t === "op"){ if (!juste) r.appendChild(journal(S.se, e)); r.appendChild(raisons(S.se, e)); }
+    if (e.t === "num"){ var a = attendu(S.se, e, S.n); if (!juste) r.appendChild(h("p", {"class":"ec-rep", texte:e.res ? (a.v >= 0 ? "Bénéfice de " : "Perte de ") + chf(Math.abs(a.v)) : unite(e, a.v)})); r.appendChild(h("p", {texte:a.detail})); }
+    if (e.t === "qcm" && !juste) r.appendChild(h("p", {"class":"ec-rep", texte:e.a[0]}));
+    if (e.e) r.appendChild(h("p", {"class":"ec-e", texte:e.e}));
+    r.appendChild(boutonSuite());
+    var g = document.getElementById("ec-gl"); if (g && e.t === "op"){ var o = g.open; g.replaceWith(grandLivre(S.se, S.n + 1, o)); }
+    focaliser(t); try { r.scrollIntoView({block:"nearest"}); } catch(x){}
+  }
+  function tri(e){
+    var f = h("form", {"class":"ec-form", novalidate:true, "aria-labelledby":"ec-q"}), u = h("ul", {"class":"ec-tri"}), items = melanger(e.items), sels = [];
+    items.forEach(function(it, i){
+      var s = h("select", {id:"ec-t" + i}); s.appendChild(h("option", {value:"", texte:"Choisir"})); e.opts.forEach(function(o, j){ s.appendChild(h("option", {value:String(j), texte:o})); });
+      sels.push(s); u.appendChild(h("li", null, h("label", {"for":"ec-t" + i, texte:it[0]}), s, h("span", {"class":"ec-ok"})));
+    });
+    f.appendChild(u); f.appendChild(h("div", {"class":"fc-actions"}, h("button", {type:"submit", "class":"btn"}, "Vérifier")));
+    f.addEventListener("submit", function(ev){
+      ev.preventDefault(); if (S.fini) return;
+      var vide = sels.filter(function(s){ return !s.value; })[0]; if (vide){ message("Répondez à chaque ligne avant de vérifier.", ""); vide.focus(); return; }
+      S.essais++; var faux = 0;
+      sels.forEach(function(s, i){ var ok = +s.value === items[i][1], li = s.parentNode; if (!ok) faux++; li.className = ok ? "ok" : "ko"; li.lastChild.textContent = ok ? "Juste" : "À revoir"; });
+      if (!faux) return finir(e, true, f);
+      if (S.essais >= 2){ sels.forEach(function(s, i){ var li = s.parentNode; if (+s.value !== items[i][1]) li.lastChild.textContent = "Réponse, " + e.opts[items[i][1]]; }); return finir(e, false, f); }
+      message((faux > 1 ? faux + " lignes sont à revoir." : "Une ligne est à revoir.") + " Il vous reste un essai.", "faux");
+    });
+    S.zone.appendChild(f);
+  }
+  function unite(e, v){ return e.u ? String(v).replace(".", ",") + " " + e.u : chf(v); }
+  function tableau(d){
+    var t = h("table", {"class":"ec-jo ec-doc" + (d.txt ? " txt" : "")}, h("caption", {texte:d.titre})), b = h("tbody");
+    if (d.tete) t.appendChild(h("thead", null, h("tr", null, d.tete.map(function(x, i){ return h("th", {scope:"col", "class":i ? "n" : null, texte:x}); }))));
+    d.lignes.forEach(function(l){ var fort = l[0].charAt(0) === "*"; b.appendChild(h("tr", {"class":fort ? "tot" : null}, l.map(function(x, i){ return h(i ? "td" : "th", {scope:i ? null : "row", "class":i ? "n" : null, texte:x === null ? "?" : typeof x === "number" ? chf(x) : fort && !i ? x.slice(1) : x}); }))); });
+    t.appendChild(b); return t;
+  }
+  function qcm(e){
+    var f = h("form", {"class":"ec-form", novalidate:true, "aria-labelledby":"ec-q"}), u = h("div", {"class":"ec-qcm", role:"radiogroup", "aria-labelledby":"ec-q"}), l = melanger(e.a.map(function(x, i){ return [x, i]; }));
+    l.forEach(function(x){ u.appendChild(h("label", null, h("input", {type:"radio", name:"ec-r", value:String(x[1])}), h("span", {texte:x[0]}))); });
+    f.appendChild(u); f.appendChild(h("div", {"class":"fc-actions"}, h("button", {type:"submit", "class":"btn"}, "Vérifier")));
+    f.addEventListener("submit", function(ev){
+      ev.preventDefault(); if (S.fini) return;
+      var c = f.querySelector("input:checked"); if (!c){ message("Choisissez une réponse avant de vérifier.", ""); f.querySelector("input:not(:disabled)").focus(); return; }
+      S.essais++;
+      if (c.value === "0" || S.essais >= 2){ Array.prototype.forEach.call(u.children, function(x){ if (x.firstChild.value === "0") x.className = "ok"; else if (x.firstChild.checked) x.className = "ko"; }); return finir(e, c.value === "0", f); }
+      c.disabled = true; c.checked = false; c.parentNode.className = "ko";
+      message((e.i || "Ce n'est pas la meilleure réponse.") + " Il vous reste un essai.", "faux");
+    });
+    S.zone.appendChild(f);
+  }
+  function calcul(e){
+    var a = attendu(S.se, e, S.n), f = h("form", {"class":"ec-form", novalidate:true, "aria-labelledby":"ec-q"}), s = null;
+    if (e.res){ s = h("select", {"aria-label":"Bénéfice ou perte"}, h("option", {value:"", texte:"Choisir"}), h("option", {value:"1", texte:"Bénéfice"}), h("option", {value:"-1", texte:"Perte"})); }
+    var m = h("input", {type:"text", inputmode:"decimal", autocomplete:"off", placeholder:e.u ? "En " + e.u : "Montant", "aria-label":e.u ? "Réponse en " + e.u : "Montant en francs"});
+    f.appendChild(h("div", {"class":"ec-lig"}, s, m)); f.appendChild(h("div", {"class":"fc-actions"}, h("button", {type:"submit", "class":"btn"}, "Vérifier")));
+    f.addEventListener("submit", function(ev){
+      ev.preventDefault(); if (S.fini) return;
+      if (s && !s.value){ message("Choisissez bénéfice ou perte.", ""); s.focus(); return; }
+      var v = nombre(m.value); if (isNaN(v)){ message("" + (e.u ? "Écrivez un nombre." : "Écrivez un montant, par exemple 1'250.00.") + "", ""); m.focus(); return; }
+      S.essais++;
+      if (Math.abs(v - Math.abs(a.v)) < 0.005 && (!s || (+s.value > 0) === (a.v >= 0))) return finir(e, true, f);
+      if (S.essais >= 2) return finir(e, false, f);
+      message((e.i || "Reprenez le calcul étape par étape.") + " Il vous reste un essai.", "faux");
+    });
+    S.zone.appendChild(f);
+  }
+  /* ---------- grand livre, comptes en T ---------- */
+  function grandLivre(se, n, ouvert){
+    var g = livre(se, n), d = h("details", {"class":"ec-gl", id:"ec-gl", open:ouvert}), z = h("div", {"class":"ec-ts"});
+    d.appendChild(h("summary", {texte:"Grand livre"}));
+    Object.keys(se.comptes).forEach(function(c){
+      var x = g[c]; if (!x.d.length && !x.c.length) return;
+      var t = h("table", {"class":"ec-t"}, h("caption", {texte:c}), h("thead", null, h("tr", null, h("th", {scope:"col", texte:"Débit"}), h("th", {scope:"col", texte:"Crédit"})))), b = h("tbody"); t.appendChild(b);
+      function cel(l){ return l ? h("td", null, h("span", {"class":"ec-no", texte:l[0] === "SI" ? "SI" : l[0] + "."}), h("span", {texte:chf(l[1])})) : h("td"); }
+      for (var i = 0; i < Math.max(x.d.length, x.c.length); i++) b.appendChild(h("tr", null, cel(x.d[i]), cel(x.c[i])));
+      z.appendChild(t);
+    });
+    d.appendChild(h("p", {"class":"ec-lg", texte:"SI, solde initial. Les numéros renvoient aux opérations."})); d.appendChild(z);
+    return d;
+  }
+  function bilan(){
+    var se = S.se, x = info(se), rep = S.reprise, liste = S.liste;
+    vider(); titre.textContent = se.titre;
+    var ra = ratees(se, x), b = h("section", {"class":"fc-bloc"}), t = h("h2", {texte: rep ? "Erreurs revues" : "Série terminée"}); b.appendChild(t);
+    b.appendChild(h("p", {"class":"fc-chiffre", texte:justes(se, x).split(" ")[0] + " / " + evaluees(se)})); b.appendChild(h("p", {texte:"réponses justes du premier coup"}));
+    if (ra.length) b.appendChild(h("p", {"class":"fc-doux", texte:"Revenez sur " + (ra.length > 1 ? "les " + ra.length + " étapes ratées" : "l'étape ratée") + " tout de suite, puis refaites la série dans quelques jours."}));
+    else b.appendChild(h("p", {"class":"fc-doux", texte:"Tout est juste du premier coup. Passez à la suite, puis revenez dans quelques jours pour vérifier que c'est resté."}));
+    var i = DATA.series.indexOf(se), suite = DATA.series[i + 1];
+    b.appendChild(h("div", {"class":"fc-actions"},
+      ra.length ? h("button", {type:"button", "class":"btn", clic:function(){ ouvrir(se, ra); }}, "Revoir mes erreurs") : null,
+      suite ? h("button", {type:"button", "class":"btn" + (ra.length ? " sec" : ""), clic:function(){ if (info(suite).fini) delete etat.s[suite.id]; ouvrir(suite); }}, "Série suivante") : null,
+      h("button", {type:"button", "class":"btn discret", clic:function(){ accueil(); haut(); focaliser(titre); }}, "Toutes les séries")));
+    vue.appendChild(b); haut(); focaliser(t); dire(justes(se, x));
+  }
+  DATA.series.forEach(function(se){ var k = 0; se.etapes.forEach(function(e){ if (e.t === "op") e.no = ++k; }); });
+  if (typeof window.__EC_TEST === "function") window.__EC_TEST({DATA:DATA, livre:livre, solde:solde, totalType:totalType, attendu:attendu});
+  accueil();
+})();
+</script>
+</body>
+</html>

@@ -11,6 +11,7 @@
   "entrainement-besoins-et-entreprise",
   "entrainement-charges-et-produits",
   "entrainement-comptes-debit-credit",
+  "entrainement-contact-avec-les-clients",
   "entrainement-contrats",
   "entrainement-environnement-proche",
   "entrainement-journal-et-cloture",
@@ -26,6 +27,7 @@
   "flashcards-afp2-a",
   "flashcards-cfc-b4",
   "flashcards-cfc-c6",
+  "flashcards-cfc-clients",
   "flashcards-cfc-comptabilite",
   "flashcards-cfc-contrats",
   "flashcards-cfc-dco-e12",
@@ -47,6 +49,7 @@
   "maitrise-charges-et-produits",
   "maitrise-comptes-debit-credit",
   "maitrise-conjoncture",
+  "maitrise-contact-avec-les-clients",
   "maitrise-contexte-economique",
   "maitrise-contrats",
   "maitrise-croissance-economique",
@@ -114,6 +117,7 @@
   "cfc-au-bureau-3e",
   "cfc-b4",
   "cfc-c6",
+  "cfc-clients",
   "cfc-comptabilite",
   "cfc-contrats",
   "cfc-dco-e12",
@@ -152,6 +156,7 @@
    "e3-ch12-v1",
    "entrainement-charges-et-produits:v1",
    "entrainement-comptes-debit-credit:v1",
+   "entrainement-contact-avec-les-clients:v1",
    "entrainement-contrats:v1",
    "entrainement-journal-et-cloture:v1",
    "entrainement-organisation-du-travail:v1",
@@ -176,6 +181,7 @@
    "flashcards-afp2-a:v1",
    "flashcards-cfc-b4:v1",
    "flashcards-cfc-c6:v1",
+   "flashcards-cfc-clients:v1",
    "flashcards-cfc-comptabilite:v1",
    "flashcards-cfc-contrats:v1",
    "flashcards-cfc-dco-e12:v1",
@@ -839,6 +845,25 @@
    "espace-cours-theme-v1",
    "espace-cours-travail-v1",
    "maitrise-organisation-du-travail:v1"
+  ],
+  "ressources/entrainement-contact-avec-les-clients.html": [
+   "entrainement-contact-avec-les-clients:v1",
+   "espace-cours-serie-v1",
+   "espace-cours-theme-v1",
+   "espace-cours-travail-v1"
+  ],
+  "ressources/flashcards-cfc-clients.html": [
+   "espace-cours-rdj-v1",
+   "espace-cours-serie-v1",
+   "espace-cours-theme-v1",
+   "espace-cours-travail-v1",
+   "flashcards-cfc-clients:v1"
+  ],
+  "ressources/maitrise-contact-avec-les-clients.html": [
+   "espace-cours-serie-v1",
+   "espace-cours-theme-v1",
+   "espace-cours-travail-v1",
+   "maitrise-contact-avec-les-clients:v1"
   ]
  },
  "cles_enseignant": [

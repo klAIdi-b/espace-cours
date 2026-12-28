@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<!-- GÉNÉRÉ par outils/maitrise.py à partir de src/maitrise/moteur.html et de src/maitrise/chapitres/contact-avec-les-clients.json. Ne pas modifier cette page à la main. -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mode maîtrise, Le contact avec les clients</title>
+<!-- Mode maîtrise (13.12.2026). Moteur commun, src/maitrise/moteur.html. Les pages maitrise-*.html de src/ressources/
+     sont GÉNÉRÉES par outils/maitrise.py à partir de ce moteur et d'un fichier de src/maitrise/chapitres/. -->
+<style>
+/* Variables propres au mode maîtrise (préfixe --mm-), valeurs de la charte Geist (DESIGN.md) */
+:root{--mm-fond:#F5F2EC;--mm-surface:#FFFFFF;--mm-surface-2:#EAE5DC;--mm-encre:#111014;--mm-doux:#5E5966;--mm-trait:#DDD7CC;--mm-trait-champ:#8A8495;--mm-action:#111014;--mm-sur-action:#FFFFFF;--mm-signal:#2FD39A;--mm-jaune:#FFD84D;--mm-ok:#0F7A57;--mm-ok-pale:#DDF5E6;--mm-ko:#B3261E;--mm-ko-pale:#FCE8E6;--mm-focus:#111014}
+:root[data-theme="dark"]{--mm-fond:#121016;--mm-surface:#1C1A22;--mm-surface-2:#26232D;--mm-encre:#F3F0EA;--mm-doux:#ADA8B8;--mm-trait:#34303C;--mm-trait-champ:#7E7A8A;--mm-action:#F3F0EA;--mm-sur-action:#121016;--mm-ok:#5FE3B2;--mm-ok-pale:#173A27;--mm-ko:#F2A099;--mm-ko-pale:#3A1F1D;--mm-focus:#F3F0EA}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--mm-fond);color:var(--mm-encre);font:16px/1.5 "Geist","Segoe UI",Roboto,system-ui,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.mm{max-width:760px;margin:0 auto;padding:24px 16px 48px}
+.mm-tete{margin-bottom:22px}
+.mm-etiquette{font-size:13px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--mm-doux)}
+.mm-tete h1{margin:6px 0 0;font-size:clamp(34px,6vw,48px);line-height:1.02;letter-spacing:-.035em;font-weight:700}
+.mm-carte{background:var(--mm-surface);border:1px solid var(--mm-trait);border-radius:22px;padding:22px;margin-bottom:16px}
+.mm-carte h2{margin:0 0 10px;font-size:1.5rem;line-height:1.1;letter-spacing:-.02em}
+.mm-carte p{margin:0 0 10px}
+.mm-doux{color:var(--mm-doux)}
+.mm-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:999px;border:2px solid var(--mm-action);background:var(--mm-action);color:var(--mm-sur-action);font-family:inherit;font-weight:700;font-size:16px;line-height:1.2;cursor:pointer;touch-action:manipulation}
+.mm-btn.mm-second{background:transparent;color:var(--mm-encre)}
+.mm-btn:disabled{opacity:.4;cursor:not-allowed}
+.mm-petit{min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--mm-encre);background:transparent;color:var(--mm-encre);font-family:inherit;font-weight:600;font-size:14px;line-height:1.2;cursor:pointer}
+.mm :focus-visible{outline:3px solid var(--mm-focus);outline-offset:2px}
+.mm-rang{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.mm-global{display:flex;align-items:center;gap:14px;margin:4px 0 14px}
+.mm-piste{flex:1;height:14px;background:var(--mm-surface-2);border:1.5px solid var(--mm-encre);border-radius:999px;overflow:hidden}
+.mm-plein{height:100%;background:var(--mm-signal)}
+.mm-pct{font-size:28px;font-weight:700;line-height:1}
+.mm-comp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:14px 0;border-top:1px solid var(--mm-trait)}
+.mm-nom{font-weight:700}
+.mm-nom small{font-weight:400;color:var(--mm-doux)}
+.mm-suite{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:7px;background:var(--mm-jaune);color:#111014;font-size:13px;font-weight:600}
+.mm-niv{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mm-cases{display:flex;gap:4px}
+.mm-case{width:26px;height:14px;border-radius:4px;background:var(--mm-surface-2);border:1.5px solid var(--mm-trait)}
+.mm-case.mm-on{background:var(--mm-signal);border-color:var(--mm-encre)}
+.mm-case.mm-cible{border-width:2.5px;border-color:var(--mm-encre)}
+.mm-libniv{font-size:14px;color:var(--mm-doux)}
+.mm-comp .mm-petit{grid-column:2;grid-row:1/3}
+.mm-legende{margin:10px 0 0;padding-left:18px;color:var(--mm-doux);font-size:15px}
+.mm-legende li{margin:3px 0}
+.mm-avance{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--mm-doux);margin-bottom:10px}
+.mm-theme{display:inline-block;padding:2px 10px;border-radius:7px;border:1.5px solid var(--mm-encre);font-size:13px;font-weight:600}
+.mm-q{font-size:1.2rem;font-weight:700;line-height:1.35;margin:14px 0 16px}
+.mm-cas{background:var(--mm-surface-2);border-radius:14px;padding:12px 14px;margin-top:12px}
+.mm-choix{display:grid;gap:10px}
+.mm-c{text-align:left;width:100%;min-height:52px;padding:12px 16px;border-radius:14px;border:1.5px solid var(--mm-trait-champ);background:var(--mm-surface);color:var(--mm-encre);font-family:inherit;font-size:16px;line-height:1.35;cursor:pointer}
+.mm-c.mm-sel{border:2.5px solid var(--mm-encre);background:var(--mm-surface-2)}
+.mm-c.mm-juste{border:2.5px solid var(--mm-ok);background:var(--mm-ok-pale)}
+.mm-c.mm-faux{border:2.5px solid var(--mm-ko);background:var(--mm-ko-pale)}
+.mm-item{display:grid;gap:6px;padding:10px 0;border-top:1px solid var(--mm-trait)}
+.mm-item:first-child{border-top:0}
+.mm select{width:100%;min-height:48px;padding:8px 12px;border-radius:14px;border:1.5px solid var(--mm-trait-champ);background:var(--mm-surface);color:var(--mm-encre);font-family:inherit;font-size:16px}
+.mm select.mm-juste{border:2.5px solid var(--mm-ok)} .mm select.mm-faux{border:2.5px solid var(--mm-ko)}
+.mm-attendu{font-size:14px;font-weight:600;color:var(--mm-ok)}
+.mm-retour{border-radius:14px;padding:14px 16px;margin-top:16px}
+.mm-retour.mm-ok{background:var(--mm-ok-pale)} .mm-retour.mm-ko{background:var(--mm-ko-pale)}
+.mm-retour strong{display:block}
+.mm-retour.mm-ok strong{color:var(--mm-ok)} .mm-retour.mm-ko strong{color:var(--mm-ko)}
+.mm-retour p{margin:6px 0 0}
+.mm-indice{margin-top:12px;padding:10px 14px;border-left:4px solid var(--mm-encre);background:var(--mm-surface-2);border-radius:8px}
+.mm-rappel li{margin:6px 0}
+.mm-changes{list-style:none;padding:0;margin:8px 0}
+.mm-changes li{padding:8px 0;border-top:1px solid var(--mm-trait)}
+.mm-ens{margin-top:24px;font-size:14px;color:var(--mm-doux)}
+.mm-ens .mm-rang{margin-top:8px}
+/* Carte des notions (26.12.2026), affichée seulement si le chapitre déclare des prérequis ou des leçons */
+.mm-graphe{position:relative;margin:6px 0 4px;padding:4px 0}
+.mm-graphe svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.mm-graphe path{fill:none;stroke:var(--mm-trait-champ);stroke-width:1.5}
+.mm-couche{position:relative;display:flex;justify-content:center;gap:10px;margin:0 0 26px}
+.mm-couche:last-of-type{margin-bottom:0}
+.mm-noeud{flex:0 1 200px;min-height:58px;padding:9px 10px;border-radius:14px;border:1.5px solid var(--mm-trait-champ);background:var(--mm-surface);color:var(--mm-encre);font-family:inherit;font-size:14px;font-weight:700;line-height:1.25;text-align:center;cursor:pointer;touch-action:manipulation}
+.mm-noeud small{display:block;margin-top:3px;font-size:12px;font-weight:500;color:var(--mm-doux)}
+.mm-noeud.mm-acquis{background:var(--mm-ok-pale);border-color:var(--mm-ok)}
+.mm-noeud.mm-acquis small{color:var(--mm-ok)}
+.mm-noeud.mm-encours{border:2.5px solid var(--mm-encre)}
+.mm-noeud.mm-verrou{background:var(--mm-surface-2);border-style:dashed;color:var(--mm-doux)}
+.mm-noeud[aria-pressed="true"]{outline:3px solid var(--mm-focus);outline-offset:2px}
+.mm-etats{display:flex;flex-wrap:wrap;gap:6px 16px;margin:14px 0 0;padding:0;list-style:none;font-size:13px;color:var(--mm-doux)}
+.mm-etats li{display:flex;align-items:center;gap:6px}
+.mm-pastille{display:inline-block;width:16px;height:12px;border-radius:4px;border:1.5px solid var(--mm-trait-champ);background:var(--mm-surface)}
+.mm-pastille.mm-acquis{background:var(--mm-ok-pale);border-color:var(--mm-ok)}
+.mm-pastille.mm-encours{border:2.5px solid var(--mm-encre)}
+.mm-pastille.mm-verrou{background:var(--mm-surface-2);border-style:dashed}
+.mm-detail{margin-top:16px;padding:16px;border-radius:14px;background:var(--mm-surface-2)}
+.mm-detail h3{margin:0 0 6px;font-size:1.15rem}
+.mm-detail p{margin:6px 0}
+.mm-lien{display:inline;padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
+.mm-lecon h3{margin:18px 0 6px;font-size:1rem;letter-spacing:.02em}
+.mm-lecon ul,.mm-lecon ol{margin:6px 0;padding-left:20px}
+.mm-lecon li{margin:6px 0}
+.mm-exemple{margin-top:10px;padding:14px 16px;border-radius:14px;background:var(--mm-surface-2)}
+@media (max-width:480px){.mm-noeud{font-size:13px;padding:8px 6px}.mm-couche{gap:6px}}
+@media (max-width:480px){.mm-case{width:18px}.mm-btn{width:100%}.mm-carte{padding:18px}}
+</style>
+</head>
+<body>
+<div class="mm">
+  <header class="mm-tete">
+    <div class="mm-etiquette">Mode maîtrise · 1re CFC</div>
+    <h1>Le contact avec les clients</h1>
+  </header>
+  <main id="mm-app"></main>
+  <footer class="mm-ens" id="mm-ens"></footer>
+</div>
+<script type="application/json" id="mm-donnees">{"titre":"Le contact avec les clients","classe":"1re CFC","cours":"cfc-clients","chapitre":"c1","config":{"cible":3,"focus":2,"parFocus":4,"revisions":2,"ok2":3,"ok3":4},"competences":[{"id":"se","nom":"Donner un service de qualité","pre":[],"rappel":["Un bon service est fiable, rapide, clair et aimable.","La confiance naît quand on tient ses promesses.","On dit ce que l'on sait, et on vérifie le reste."],"lecon":{"objectif":"Reconnaître ce qui crée la satisfaction et la confiance.","points":["Le client juge le résultat, mais aussi l'accueil, le délai et la clarté des réponses.","La confiance se construit avec des actes simples, tenir un délai, reconnaître une erreur, garder les données confidentielles.","Promettre trop vite est risqué. Mieux vaut annoncer un délai réaliste et le respecter."],"exemple":{"situation":"Un client demande si son colis arrivera demain. L'employée n'en est pas sûre.","etapes":["Elle ne promet rien au hasard.","Elle vérifie auprès du transporteur.","Elle rappelle avant midi, comme annoncé."]},"guide":{"id":"g-se","q":"Vous ne connaissez pas la réponse à une question. Que dites-vous ?","a":["Je vérifie et je vous rappelle avant 16 h","Je pense que oui, ne vous inquiétez pas","Ce n'est pas mon travail"],"h":"Pensez à la confiance.","e":"Un délai précis et tenu rassure plus qu'une réponse au hasard."}}},{"id":"qu","nom":"Poser les bonnes questions","pre":["se"],"rappel":["Question ouverte, réponse libre. Question fermée, oui, non ou un fait précis.","Question alternative, un choix entre plusieurs réponses.","Question suggestive, elle pousse vers une réponse."],"lecon":{"objectif":"Choisir le type de question qui convient au moment.","points":["Au début, une question ouverte laisse le client expliquer sa situation. Elle commence souvent par comment, pourquoi ou que.","Ensuite, une question fermée précise un fait, une date ou une quantité. Une question alternative aide à choisir entre deux solutions.","Une question suggestive contient déjà la réponse attendue. Elle cache les vrais besoins et peut abîmer la confiance."],"exemple":{"situation":"Un client cherche une imprimante.","etapes":["Ouverte. « Comment allez-vous l'utiliser ? »","Fermée. « Imprimez-vous en couleur ? »","Alternative. « Préférez-vous une livraison ou un retrait ? »"]},"guide":{"id":"g-qu","q":"Quelle question est ouverte ?","a":["Qu'attendez-vous de ce service ?","Voulez-vous une facture ?","Préférez-vous mardi ou jeudi ?"],"h":"Cherchez celle qui laisse une réponse libre.","e":"Le client peut expliquer ses attentes avec ses propres mots."}}},{"id":"ec","nom":"Écouter activement","pre":["qu"],"rappel":["On laisse parler, on montre que l'on suit et on prend des notes.","Reformuler, c'est redire la demande avec ses propres mots.","On fait confirmer avant de proposer."],"lecon":{"objectif":"Montrer que l'on écoute et vérifier que l'on a compris.","points":["Écouter activement demande de l'attention. On n'interrompt pas, on relance avec de courtes questions et on note les points clés.","La reformulation évite les malentendus. Elle commence par exemple par « Si je comprends bien ».","Reformuler n'est ni juger, ni répéter mot à mot, ni proposer déjà une solution."],"exemple":{"situation":"Une cliente dit « J'ai commandé il y a dix jours et je n'ai toujours rien, or je pars samedi ».","etapes":["Points clés, dix jours d'attente, départ samedi.","Reformulation. « Vous attendez votre commande depuis dix jours et vous en avez besoin avant samedi, c'est bien cela ? »","La cliente confirme ou corrige."]},"guide":{"id":"g-ec","q":"Quelle phrase est une reformulation ?","a":["Si je comprends bien, il vous faut le devis pour lundi ?","Vous auriez dû commander plus tôt.","Je vous conseille notre offre complète."],"h":"Elle redit la demande, sans juger.","e":"Elle redonne la demande et invite le client à confirmer."}}},{"id":"nv","nom":"Lire les signaux et choisir le canal","pre":["ec"],"rappel":["Signaux non verbaux, regard, gestes, posture, visage. S'y ajoute le ton de la voix.","Un signal est un indice, pas une preuve. On vérifie avec une question.","Le canal dépend de l'urgence, de la complexité et de la trace à garder."],"lecon":{"objectif":"Interpréter un signal avec prudence et choisir le bon canal.","points":["Un client qui fronce les sourcils peut être mécontent, concentré ou gêné par le bruit. On lui pose une question avant de conclure.","Au téléphone, on ne voit rien. Le ton, le débit et les silences prennent plus de place, et l'on parle plus lentement.","Un courriel laisse une trace et convient aux détails. Un appel ou un entretien convient mieux à une situation délicate ou urgente."],"exemple":{"situation":"Pendant une explication, un client regarde souvent sa montre.","etapes":["Indice possible, il est pressé.","Autre explication, il attend un appel.","On vérifie. « Préférez-vous que je vous envoie un résumé ? »"]},"guide":{"id":"g-nv","q":"Un client croise les bras. Que peut-on en conclure avec certitude ?","a":["Rien, il faut lui poser une question","Il refuse l'offre","Il est en colère"],"h":"Il a peut-être simplement froid.","e":"Un seul geste a plusieurs explications. La question évite une erreur."}}},{"id":"en","nom":"Mener un entretien d'information ou de conseil","pre":["qu","ec"],"rappel":["Information, on répond à une demande précise.","Conseil, on analyse le besoin, puis on propose des solutions.","À la fin, on vérifie que tout est réglé et que la suite est claire."],"lecon":{"objectif":"Suivre les étapes d'un entretien, de l'accueil à la suite.","points":["Avant un conseil, on se prépare, dossier du client, documents, solutions possibles.","L'entretien suit un ordre. On accueille, on clarifie la demande, on informe ou on propose, puis on conclut avec la suite prévue.","Le conseil demande plus de temps à l'analyse. On présente plusieurs solutions, avec leurs avantages et leurs limites."],"exemple":{"situation":"Un client veut changer d'abonnement.","etapes":["Accueil, puis questions sur son usage.","Résumé de son besoin, puis deux solutions comparées.","Conclusion, la solution choisie, la date du changement et la personne à contacter."]},"guide":{"id":"g-en","q":"Un client demande vos heures d'ouverture. De quel entretien s'agit-il ?","a":["Un entretien d'information","Un entretien de conseil","Un entretien de négociation"],"h":"Faut-il analyser un besoin ?","e":"La demande est précise. Une réponse claire suffit."}}},{"id":"no","nom":"Noter et suivre une demande","pre":["en"],"rappel":["Une note répond à qui, quand, quoi, quelle suite et pour quand.","On note les faits, pas ses impressions sur la personne.","Une demande transmise se suit jusqu'à la réponse."],"lecon":{"objectif":"Rédiger une note utile et assurer le suivi.","points":["Une bonne note permet à un collègue de continuer sans rappeler le client. Elle contient le nom, les coordonnées, la date, la demande et la suite.","On reste neutre. « Le client signale un retard de cinq jours » vaut mieux que « client pénible ».","Quand on transmet, on donne au client le nom du service et un délai. On contrôle ensuite que la réponse est partie."],"exemple":{"situation":"Un appel arrive pour le service technique, absent jusqu'à demain.","etapes":["Note. M. Perret, numéro, lundi 9 h 20, machine en panne, rappel demandé.","Le client apprend qu'il sera rappelé mardi avant 10 h.","Mardi à 10 h, on vérifie que l'appel a été fait."]},"guide":{"id":"g-no","q":"Quelle phrase convient dans une note d'entretien ?","a":["Le client demande un rappel mardi avant 10 h.","Le client était vraiment désagréable.","Il faudrait le rappeler un jour."],"h":"Des faits et un délai.","e":"La phrase est neutre, précise et utile à un collègue."}}},{"id":"ar","nom":"Argumenter et répondre à un mécontentement","pre":["en"],"rappel":["Un argument part du besoin. Caractéristique, avantage, bénéfice pour le client.","Face à une objection, on écoute, on questionne, puis on répond.","Face à une plainte, on écoute, on reconnaît la gêne, on propose et on suit."],"lecon":{"objectif":"Convaincre avec respect et traiter une réclamation.","points":["Une caractéristique décrit le produit. L'avantage dit ce qu'elle permet. Le bénéfice dit ce que ce client y gagne.","À l'oral, l'argument est court et s'adapte aux réactions. À l'écrit, il est structuré et doit se comprendre sans explication.","Un client fâché veut d'abord être entendu. On ne se justifie pas trop vite, on ne promet pas l'impossible, et l'on fixe la suite."],"exemple":{"situation":"Une cliente voyage beaucoup et cherche un ordinateur.","etapes":["Caractéristique, il pèse 1 kg.","Avantage, il se transporte facilement.","Bénéfice, elle travaille dans le train sans porter un sac lourd."]},"guide":{"id":"g-ar","q":"Quelle phrase exprime un bénéfice pour le client ?","a":["Vous gagnez une heure par semaine sur vos factures.","Le logiciel compte 40 fonctions.","Le logiciel existe depuis 2019."],"h":"Que gagne la personne ?","e":"Le bénéfice parle de la situation du client, pas du produit."}}}],"questions":[{"id":"se1","c":"se","k":"b","type":"m","q":"Quel élément de la qualité de service est touché ?","opts":["Fiabilité","Rapidité","Clarté","Amabilité"],"items":[["Le délai annoncé est tenu",0],["La réponse arrive en une heure",1],["Le courriel évite les mots compliqués",2],["L'employé salue et remercie",3]],"e":"Un bon service réunit ces quatre éléments. Un seul point faible suffit à décevoir.","d":1},{"id":"se2","c":"se","k":"b","q":"Qu'est-ce qui crée le plus sûrement la confiance ?","a":["Tenir ce que l'on a promis","Promettre un délai très court","Parler plus que le client","Répondre sans jamais vérifier"],"e":"Une promesse tenue compte plus qu'une belle promesse."},{"id":"se3","c":"se","k":"b","q":"Un client demande un prix que vous ne connaissez pas. Quelle réponse convient ?","a":["Je me renseigne et je vous rappelle à 14 h","Il doit coûter à peu près 100 francs","Regardez vous-même sur le site","Je n'en sais rien, désolé"],"e":"On reconnaît la limite, puis on annonce une suite précise.","w":{"2":"Le site peut aider, mais le client a demandé votre aide."}},{"id":"se4","c":"se","k":"b","q":"À qui s'appliquent les règles d'un bon contact ?","a":["Aux clients et aux fournisseurs","Aux clients seulement","Aux nouveaux clients seulement","Aux grandes entreprises seulement"],"e":"Une bonne relation avec un fournisseur aide aussi à tenir ses délais et à résoudre les problèmes."},{"id":"se5","c":"se","k":"t","q":"Vous avez annoncé une réponse pour 15 h. À 14 h 45, vous n'avez rien. Que faites-vous ?","a":["J'appelle avant 15 h pour annoncer un nouveau délai","J'attends d'avoir la réponse, même demain","J'espère que le client a oublié","J'envoie une réponse au hasard"],"e":"Le client sait où en est sa demande. Le silence coûte plus cher qu'un retard annoncé."},{"id":"se6","c":"se","k":"t","q":"Une personne appelle et demande l'adresse privée d'un client, « pour lui faire une surprise ». Que répondez-vous ?","a":["Je ne peux pas la donner, mais je peux transmettre un message","La voici, si la surprise est vraiment gentille","Donnez-moi votre nom et je vous la dicte","Rappelez demain, un collègue vous la donnera"],"e":"Les données d'un client restent confidentielles. Proposer de transmettre un message garde un ton aimable."},{"id":"se7","c":"se","k":"t","q":"Votre entreprise s'est trompée sur une facture. Quelle attitude renforce la confiance ?","a":["Reconnaître l'erreur et la corriger","Attendre que le client la voie","Accuser le logiciel","Demander au client de payer d'abord"],"e":"Une erreur reconnue et corrigée vite peut même renforcer la relation."},{"id":"se8","c":"se","k":"t","q":"Sur 50 clients interrogés, 41 sont satisfaits. Quel est le taux de satisfaction ?","a":["82 %","41 %","91 %","78 %"],"e":"41 ÷ 50 × 100 = 82 %.","w":{"1":"C'est un nombre de clients, pas un pourcentage."}},{"id":"qu1","c":"qu","k":"b","type":"m","q":"De quel type est la question ?","opts":["Ouverte","Fermée","Alternative","Suggestive"],"items":[["Comment utilisez-vous cet appareil ?",0],["Avez-vous reçu notre courriel ?",1],["Préférez-vous le matin ou l'après-midi ?",2],["Vous voulez sûrement le meilleur modèle, non ?",3]],"e":"Réponse libre, oui ou non, choix entre deux, réponse déjà soufflée.","d":1},{"id":"qu2","c":"qu","k":"b","q":"Quelle question convient le mieux au début d'un entretien de conseil ?","a":["Que recherchez-vous exactement ?","Voulez-vous le modèle bleu ?","Vous payez par carte ?","Vous êtes d'accord, n'est-ce pas ?"],"e":"Une question ouverte laisse le client décrire son besoin."},{"id":"qu3","c":"qu","k":"b","q":"À quoi sert surtout une question fermée ?","a":["À vérifier un fait précis","À laisser parler longtemps","À cacher une information","À convaincre sans le dire"],"e":"Elle confirme une date, une quantité ou un accord."},{"id":"qu4","c":"qu","k":"b","q":"Pourquoi éviter les questions suggestives ?","a":["Elles faussent la réponse du client","Elles sont trop longues","Elles sont interdites par la loi","Elles demandent un chiffre"],"e":"Le client répond ce qu'on attend, et le vrai besoin reste caché."},{"id":"qu5","c":"qu","k":"t","q":"Un client parle depuis cinq minutes sans arriver à sa demande. Quelle question aide ?","a":["Avez-vous besoin d'une réparation ou d'un échange ?","Racontez-moi tout depuis le début ?","Pourquoi êtes-vous si long ?","Que pensez-vous de notre magasin ?"],"e":"Une question alternative recentre l'échange avec respect."},{"id":"qu6","c":"qu","k":"t","q":"Transformez « Vous êtes content de notre service ? » en question ouverte.","a":["Que pensez-vous de notre service ?","Êtes-vous satisfait, oui ou non ?","Vous êtes bien satisfait, n'est-ce pas ?","Notre service ou celui d'un autre ?"],"e":"La réponse devient libre et donne des informations utiles."},{"id":"qu7","c":"qu","k":"t","q":"Un fournisseur annonce « un petit retard ». Quelle question est la plus utile ?","a":["À quelle date livrerez-vous ?","Est-ce vraiment petit ?","Vous faites toujours cela ?","Vous allez vous dépêcher, non ?"],"e":"Elle demande un fait précis dont le planning a besoin."},{"id":"qu8","c":"qu","k":"t","q":"Une cliente dit « Votre offre ne me convient pas ». Que demandez-vous d'abord ?","a":["Qu'est-ce qui ne vous convient pas ?","Voulez-vous 10 % de rabais ?","Vous avez trouvé moins cher, je suppose ?","Vous l'avez bien lue ?"],"e":"Le problème peut être le prix, le délai ou le contenu. On cherche la raison avant de répondre.","w":{"1":"Le prix n'est peut-être pas le problème."}},{"id":"ec1","c":"ec","k":"b","q":"Que signifie reformuler ?","a":["Redire la demande avec ses propres mots","Répéter chaque mot du client","Donner son avis sur la demande","Proposer tout de suite une solution"],"e":"On montre ainsi que l'on a compris, et le client peut corriger.","d":1},{"id":"ec2","c":"ec","k":"b","type":"m","q":"Est-ce un signe d'écoute active ?","opts":["Oui","Non"],"items":[["Noter les points clés",0],["Terminer les phrases du client",1],["Relancer avec une courte question",0],["Lire ses messages pendant l'appel",1]],"e":"L'écoute active demande de l'attention et laisse de la place à l'autre."},{"id":"ec3","c":"ec","k":"b","q":"Quand reformule-t-on la demande ?","a":["Avant de proposer une solution","Après l'envoi de la facture","Seulement si le client est fâché","Jamais au téléphone"],"e":"On s'assure d'avoir compris avant de chercher une réponse."},{"id":"ec4","c":"ec","k":"b","q":"Comment peut commencer une reformulation ?","a":["Si je comprends bien, …","Vous avez tort, …","Moi, à votre place, …","Comme je l'ai déjà dit, …"],"e":"Cette formule annonce un résumé et invite à confirmer."},{"id":"ec5","c":"ec","k":"t","q":"« Il me faut 30 chaises, pas 20, et avant vendredi. » Quelle reformulation est juste ?","a":["Vous souhaitez 30 chaises, livrées avant vendredi ?","Vous souhaitez 20 chaises pour vendredi ?","Vous voulez donc 50 chaises ?","Vous êtes pressé et mécontent ?"],"e":"Elle reprend les deux points clés, la quantité et le délai, sans interpréter."},{"id":"ec6","c":"ec","k":"t","q":"Un client raconte un problème. Vous connaissez déjà la solution. Que faites-vous ?","a":["Je le laisse finir, je résume, puis je réponds","Je l'interromps pour gagner du temps","Je réponds pendant qu'il parle","Je lui envoie un courriel en silence"],"e":"Il a peut-être une information de plus. L'interrompre peut aussi le vexer."},{"id":"ec7","c":"ec","k":"t","q":"Après votre reformulation, la cliente répond « Non, pas exactement ». Quelle est la bonne réaction ?","a":["Je lui demande de préciser et je corrige mes notes","Je répète la même phrase plus fort","Je continue avec ma proposition","Je transfère l'appel sans rien dire"],"e":"La reformulation a fait son travail. Elle a révélé un malentendu avant qu'il ne coûte cher."},{"id":"ec8","c":"ec","k":"t","q":"Quel résumé convient pour un collègue ? Le client a dit « L'écran s'éteint tout seul depuis lundi, surtout le matin ».","a":["Écran, arrêts répétés depuis lundi, surtout le matin","Écran cassé par le client","Client avec un problème informatique","Écran à remplacer sous garantie"],"e":"Le résumé garde les faits et n'ajoute ni cause ni solution.","w":{"1":"Le client n'a pas parlé de casse."}},{"id":"nv1","c":"nv","k":"b","type":"m","q":"D'où vient chaque indice ?","opts":["Les mots","La voix","Le corps"],"items":[["« J'aimerais un devis »",0],["Un débit très rapide",1],["Un froncement de sourcils",2],["Un regard vers la sortie",2]],"e":"Les mots disent la demande. La voix et le corps donnent des indices sur l'état de la personne.","d":1},{"id":"nv2","c":"nv","k":"b","q":"Comment traiter un signal non verbal ?","a":["Comme un indice à vérifier","Comme une preuve sûre","Comme une impolitesse","Comme un détail à ignorer"],"e":"Le même geste peut avoir plusieurs explications, selon la personne et la situation."},{"id":"nv3","c":"nv","k":"b","q":"Au téléphone, sur quoi peut-on s'appuyer en plus des mots ?","a":["Le ton et les silences","Les gestes et la posture","Le regard et le sourire","La tenue et la distance"],"e":"Le corps ne se voit pas. La voix prend plus d'importance."},{"id":"nv4","c":"nv","k":"b","q":"Quel est l'avantage principal d'un courriel ?","a":["Il laisse une trace écrite","Il montre les émotions","Il donne toujours une réponse immédiate","Il évite toute faute"],"e":"On peut retrouver la demande, la date et les détails."},{"id":"nv5","c":"nv","k":"t","q":"Une cliente dit « Oui, d'accord », d'une voix hésitante. Que faites-vous ?","a":["Je lui demande si un point reste à préciser","Je conclus tout de suite, elle a dit oui","Je lui dis qu'elle a l'air perdue","Je reprends toute l'explication depuis le début"],"e":"Le ton ne correspond pas aux mots. Une question ouverte permet de vérifier."},{"id":"nv6","c":"nv","k":"t","q":"Quel canal choisir pour confirmer une commande de 14 articles ?","a":["Un courriel avec la liste","Un appel sans message écrit","Un message vocal","Un échange dans le couloir"],"e":"Les détails doivent être exacts et pouvoir être relus."},{"id":"nv7","c":"nv","k":"t","q":"Un bon client vient d'écrire un message très fâché. Quel premier contact est le plus adapté ?","a":["Un appel calme, puis un résumé par écrit","Un long courriel de justification","Une réponse automatique","Une lettre dans deux semaines"],"e":"L'appel permet d'écouter et d'apaiser. L'écrit fixe ensuite ce qui a été décidé."},{"id":"nv8","c":"nv","k":"t","q":"Un visiteur évite votre regard. Que retenez-vous ?","a":["Rien de certain sur ses intentions","Il ment sur sa demande","Il refuse votre aide","Il est venu se plaindre"],"e":"Il est peut-être timide, ou c'est son habitude. Le regard varie selon les personnes et les cultures. On ne tire pas de conclusion d'un seul signe."},{"id":"en1","c":"en","k":"b","type":"m","q":"À quelle étape de l'entretien cela correspond-il ?","opts":["Accueillir","Clarifier","Proposer","Conclure"],"items":[["Saluer et se présenter",0],["Poser des questions sur l'usage",1],["Comparer deux solutions",2],["Confirmer la suite et la date",3]],"e":"L'ordre compte. On ne propose rien avant d'avoir compris la demande.","d":1},{"id":"en2","c":"en","k":"b","q":"Quelle est la différence entre information et conseil ?","a":["Le conseil analyse un besoin","L'information coûte plus cher","Le conseil se fait toujours par écrit","L'information s'adresse aux fournisseurs"],"e":"Un entretien d'information répond à une demande précise. Un conseil cherche la solution adaptée."},{"id":"en3","c":"en","k":"b","q":"Que fait-on avant un entretien de conseil ?","a":["On lit le dossier du client","On prépare la facture finale","On choisit la solution à sa place","On annonce un rabais"],"e":"On repère aussi les informations qui manquent et on prépare plusieurs solutions."},{"id":"en4","c":"en","k":"b","q":"Que vérifie-t-on à la fin d'un entretien ?","a":["Que tout est clair et que la suite est fixée","Que le client a acheté quelque chose","Que l'entretien a duré une heure","Que le client a donné son adresse privée"],"e":"Le client part en sachant qui fait quoi et pour quand."},{"id":"en5","c":"en","k":"t","q":"Un client entre et dit « Je cherche un cadeau pour une collègue ». Que faites-vous d'abord ?","a":["Je lui pose quelques questions sur elle et sur son budget","Je lui montre l'article le plus cher","Je lui propose trois bons cadeaux au hasard","Je lui indique le rayon et je m'en vais"],"e":"Il faut clarifier le besoin avant de proposer."},{"id":"en6","c":"en","k":"t","q":"Deux solutions conviennent à une cliente. Comment les présentez-vous ?","a":["Avec les avantages et les limites de chacune","En cachant les défauts de la plus chère","En ne montrant que celle que je préfère","En lisant les deux fiches techniques"],"e":"Elle peut choisir en connaissance de cause. C'est aussi ce qui crée la confiance."},{"id":"en7","c":"en","k":"t","q":"La demande concerne le service juridique. Que dites-vous ?","a":["Mme Blanc, du service juridique, vous répondra d'ici demain","Ce n'est pas chez moi, essayez un autre numéro","Je vais essayer de répondre quand même","Rappelez plus tard, quelqu'un saura"],"e":"On oriente avec un nom, un service et un délai. Le client n'a pas à chercher."},{"id":"en8","c":"en","k":"t","q":"Après un entretien difficile, que fait un bon conseiller ?","a":["Il note ce qu'il changera la prochaine fois","Il efface le dossier du client","Il en parle aux autres clients","Il évite ce type de demande"],"e":"Analyser ses entretiens permet de progresser. On peut aussi demander un retour au client."},{"id":"no1","c":"no","k":"b","q":"Quelles informations une note d'appel contient-elle ?","a":["Qui, quand, quoi, quelle suite","Qui, quel âge, quelle humeur","Quand, où, quelle météo","Quoi, combien, quel profit"],"e":"Un collègue doit pouvoir continuer sans rappeler le client pour les mêmes questions.","d":1},{"id":"no2","c":"no","k":"b","type":"m","q":"Cette phrase a-t-elle sa place dans une note ?","opts":["Oui","Non"],"items":[["Rappel demandé jeudi avant 11 h",0],["Client pénible, à éviter",1],["Commande 4521, deux pièces manquantes",0],["Il a une drôle de voix",1]],"e":"On note des faits utiles. Le client peut demander à lire les données qui le concernent."},{"id":"no3","c":"no","k":"b","q":"Que dit-on au client quand on transmet sa demande ?","a":["Qui répondra et pour quand","Que le dossier est fermé","Que l'attente est normale","Le numéro privé du collègue"],"e":"Sans délai ni nom, le client a l'impression d'être oublié."},{"id":"no4","c":"no","k":"b","q":"Quand prend-on des notes pendant un entretien ?","a":["Dès le début","Le lendemain","Après la facture","Seulement en cas de plainte"],"e":"On oublie vite un chiffre ou une date."},{"id":"no5","c":"no","k":"t","q":"Vous avez transmis une demande hier. Le délai annoncé est ce soir. Que faites-vous ?","a":["Je vérifie que la réponse est partie","Je considère que ce n'est plus mon affaire","J'attends que le client rappelle","J'efface ma note"],"e":"Le suivi fait partie du service. Le client ne connaît que vous."},{"id":"no6","c":"no","k":"t","q":"Quelle note est la plus utile ?","a":["Mme Faes, 3 mai, 9 h 10, facture 208 payée deux fois, rappel avant le 5 mai","Mme Faes a appelé, problème de facture, assez urgent, à voir","Dame au téléphone ce matin, elle était inquiète pour son argent","Facture à contrôler, voir avec la comptabilité si possible"],"e":"Elle donne la personne, le moment, le fait et le délai."},{"id":"no7","c":"no","k":"t","q":"Corrigez la note « Le client dit que notre livreur est un voleur ».","a":["Le client signale un colis noté livré, mais non reçu","Le client ment probablement au sujet d'un colis","Le livreur a volé un colis, à licencier","Le client est fâché contre tout le monde"],"e":"On garde le fait signalé, sans accusation et sans jugement."},{"id":"no8","c":"no","k":"t","q":"En un mois, 24 demandes ont été reçues et 18 ont eu une réponse dans les 24 heures. Quel pourcentage ?","a":["75 %","18 %","25 %","133 %"],"e":"18 ÷ 24 × 100 = 75 %.","w":{"2":"C'est la part des demandes en retard."}},{"id":"ar1","c":"ar","k":"b","type":"m","q":"Que décrit chaque phrase ?","opts":["Caractéristique","Avantage","Bénéfice pour ce client"],"items":[["La batterie est de 5000 mAh",0],["Le téléphone tient deux jours",1],["Vous partez en montagne sans chargeur",2]],"e":"On passe du produit à ce qu'il permet, puis à ce que cette personne y gagne.","d":1},{"id":"ar2","c":"ar","k":"b","q":"D'où part un bon argument ?","a":["Du besoin exprimé par le client","Du prix le plus élevé","De la fiche technique complète","De l'avis du vendeur"],"e":"Un argument sans lien avec le besoin n'intéresse pas, même s'il est vrai."},{"id":"ar3","c":"ar","k":"b","q":"Quelle différence y a-t-il entre un argument oral et un argument écrit ?","a":["À l'oral, on s'adapte aux réactions","À l'écrit, on n'a pas besoin de structure","À l'oral, on ne prépare rien","À l'écrit, on évite les chiffres"],"e":"Le lecteur est seul face au texte. L'écrit doit donc être complet et bien ordonné."},{"id":"ar4","c":"ar","k":"b","q":"Un client fâché vous appelle. Que faites-vous en premier ?","a":["Je l'écoute sans l'interrompre","Je lui explique qu'il a tort","Je lui offre un bon d'achat","Je transfère l'appel"],"e":"Il veut d'abord être entendu. La solution vient ensuite."},{"id":"ar5","c":"ar","k":"t","q":"« C'est trop cher. » Quelle réponse convient ?","a":["Par rapport à quoi le trouvez-vous cher ?","Vous n'avez pas compris la qualité","Alors prenez moins bien","Tout le monde l'achète pourtant"],"e":"La question montre du respect et révèle la vraie raison, un budget, une autre offre ou un doute."},{"id":"ar6","c":"ar","k":"t","q":"Un client attend un remplacement depuis deux semaines. Quelle phrase montre de l'empathie, sans promettre trop ?","a":["Je comprends votre gêne, je vérifie et je vous rappelle à 15 h","Calmez-vous, ce n'est pas si grave pour deux semaines","Vous l'aurez demain matin, c'est absolument certain","Je comprends, mais ce n'est pas ma faute, voyez avec le dépôt"],"e":"Elle reconnaît la gêne et donne une suite précise et réaliste.","w":{"2":"On ne promet que ce que l'on peut tenir."}},{"id":"ar7","c":"ar","k":"t","q":"Une cliente âgée veut un téléphone simple, surtout pour appeler ses petits-enfants. Quel argument choisir ?","a":["Vous les appelez en touchant leur photo","Il a un processeur à huit cœurs","Il filme en très haute définition","C'est le modèle préféré des joueurs"],"e":"C'est un bénéfice direct pour son usage."},{"id":"ar8","c":"ar","k":"t","q":"Une réclamation est réglée. Que reste-t-il à faire ?","a":["Vérifier la satisfaction et noter la cause","Supprimer toute trace du problème","Demander au client de ne plus se plaindre","Rien, le dossier est fermé"],"e":"Noter la cause permet d'éviter que le problème se répète."}],"cas_final":{"texte":"Situation fictive. Vous travaillez au service clientèle de Boréa Meubles SA. M. Aubert appelle, d'une voix tendue. « J'ai commandé six chaises pour ma salle de réunion. J'en ai reçu quatre, et ma séance est jeudi ! » Vous êtes mardi, à 9 h. Seul le dépôt peut dire si les deux chaises sont en stock.","questions":[{"id":"fi1","c":"ec","k":"t","q":"Quelle reformulation choisissez-vous ?","a":["Il vous manque deux chaises et vous en avez besoin pour jeudi, c'est bien cela ?","Vous êtes en colère contre notre service de livraison, c'est bien cela ?","Il vous manque quatre chaises et vous en avez besoin pour mardi, c'est bien cela ?","Vous voulez annuler toute la commande de chaises, c'est bien cela ?"],"e":"Six commandées, quatre reçues, il en manque deux. Le délai est jeudi."},{"id":"fi2","c":"se","k":"t","q":"Vous ne savez pas encore si les chaises sont en stock. Que dites-vous ?","a":["Je contacte le dépôt et je vous rappelle avant 11 h","Vous les aurez demain, je vous le garantis","Le dépôt vous appellera sûrement","Je ne peux rien faire, voyez avec le dépôt"],"e":"On annonce une action et un délai que l'on peut tenir."},{"id":"fi3","c":"no","k":"t","q":"Quelle note laissez-vous dans le dossier ?","a":["Mardi 9 h, M. Aubert, 4 chaises reçues sur 6, séance jeudi, rappel avant 11 h","Mardi, M. Aubert très énervé, histoire de chaises, à rappeler rapidement","M. Aubert, erreur du dépôt encore une fois, lui offrir quelque chose","Chaises manquantes, voir avec le dépôt quand il y aura du temps"],"e":"Elle réunit la date, la personne, le fait, l'échéance et la suite."},{"id":"fi4","c":"ar","k":"t","q":"Le dépôt n'a plus qu'une chaise. Que proposez-vous ?","a":["Livrer une chaise et en prêter une jusqu'à la livraison","Attendre un mois sans rien dire","Demander à M. Aubert d'inviter une personne de moins","Promettre deux chaises et espérer"],"e":"La solution répond au besoin de jeudi et reste réaliste."}]}}</script>
+<script>
+(function(){
+"use strict";
+var CLE = "maitrise-contact-avec-les-clients:v1";
+var D = JSON.parse(document.getElementById("mm-donnees").textContent);
+var COMPETENCES = D.competences, QUESTIONS = D.questions, CAS_FINAL = D.cas_final;
+var CFG = Object.assign({cible:3,focus:2,parFocus:3,revisions:2,ok2:2,ok3:3}, D.config || {});
+var CIBLE = CFG.cible, memoire = null;
+var LIBELLES = ["À découvrir","Premiers pas","En progrès","Acquis","Solide dans le temps","Validé à l'oral"];
+function lire(){ try { var s = localStorage.getItem(CLE); if (s) return JSON.parse(s); } catch(e){} return memoire; }
+function ecrire(){ memoire = S; try { localStorage.setItem(CLE, JSON.stringify(S)); } catch(e){} }
+function neuf(){ var a = {}; COMPETENCES.forEach(function(c){ a[c.id] = []; }); return {v:1, diag:false, att:a, seen:{}, off:0, final:null, lu:{}, dok:{}}; }
+var S = lire() || neuf();
+COMPETENCES.forEach(function(c){ if (!S.att[c.id]) S.att[c.id] = []; });
+if (!S.lu) S.lu = {}; if (!S.dok) S.dok = {};
+/* Carte des notions (26.12.2026). Active seulement si le chapitre déclare des prérequis (pre) ou des leçons (lecon). Sinon, rien ne change. */
+var CARTE = COMPETENCES.some(function(c){ return (c.pre && c.pre.length) || c.lecon; });
+var app = document.getElementById("mm-app");
+var PARID = {}; QUESTIONS.concat(CAS_FINAL ? CAS_FINAL.questions : []).forEach(function(q){ PARID[q.id] = q; });
+function aujourdhui(){ var d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000) + (S.off || 0); }
+function el(t, a, k){ var e = document.createElement(t); if (a) for (var n in a){ if (n === "text") e.textContent = a[n]; else if (n === "cls") e.className = a[n]; else if (n.slice(0,2) === "on") e.addEventListener(n.slice(2), a[n]); else e.setAttribute(n, a[n]); } (k || []).forEach(function(c){ if (c) e.appendChild(typeof c === "string" ? document.createTextNode(c) : c); }); return e; }
+function melange(a){ a = a.slice(); for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function comp(id){ for (var i = 0; i < COMPETENCES.length; i++) if (COMPETENCES[i].id === id) return COMPETENCES[i]; }
+function vider(){ app.innerHTML = ""; window.scrollTo(0, 0); }
+
+/* ---------- niveaux, recalculés à partir de l'historique ---------- */
+function niveau(cid){
+  var A = S.att[cid] || []; if (!A.length) return 0;
+  var ok = A.filter(function(x){ return x.ok; });
+  var jours = {}; ok.forEach(function(x){ jours[x.d] = 1; }); var nj = Object.keys(jours).length;
+  var der = A.slice(-4), taux = der.filter(function(x){ return x.ok; }).length / der.length;
+  var L = 0;
+  if (ok.length >= 1) L = 1;
+  if (ok.length >= CFG.ok2 && taux >= 0.5 && ok.some(function(x){ return !x.h; })) L = 2;
+  if (L >= 2 && nj >= 2 && taux >= 0.75 && ok.length >= CFG.ok3) L = 3;
+  if (L >= 3 && nj >= 3 && taux >= 0.75 && ok.some(function(x){ return x.k === "t" && !x.h; }) && ok.some(function(x){ return x.rv; })) L = 4;
+  return L;
+}
+function attendUnJour(cid){
+  var A = S.att[cid] || [], ok = A.filter(function(x){ return x.ok; }), jours = {}; ok.forEach(function(x){ jours[x.d] = 1; });
+  var der = A.slice(-4), taux = der.length ? der.filter(function(x){ return x.ok; }).length / der.length : 0, L = niveau(cid), nj = Object.keys(jours).length;
+  return (L === 2 && nj < 2 && taux >= 0.75 && ok.length >= CFG.ok3) || (L === 3 && nj < 3 && taux >= 0.75);
+}
+function base(cid){ return niveau(cid) >= 2 || !!S.dok[cid]; }
+function ouvert(cid){ if (!CARTE) return true; return (S.att[cid] || []).length > 0 || (comp(cid).pre || []).every(base); }  /* une notion déjà travaillée reste ouverte (progressions antérieures à la carte) */
+function ouverts(){ var o = {}; COMPETENCES.forEach(function(c){ o[c.id] = ouvert(c.id); }); return o; }
+var PROF = {}; function prof(cid){ if (PROF[cid] !== undefined) return PROF[cid]; PROF[cid] = 0; var p = comp(cid).pre || []; var m = p.length ? 1 + Math.max.apply(null, p.map(prof)) : 0; PROF[cid] = m; return m; }
+function etatNotion(cid){ var L = niveau(cid); if (L >= CIBLE) return "acquis"; if (L >= 1 || S.dok[cid]) return "encours"; return ouvert(cid) ? "dispo" : "verrou"; }
+var LIB_ETAT = {acquis:"Acquis", encours:"En cours", dispo:"Disponible", verrou:"À débloquer"};
+function debloque(cid){ return COMPETENCES.filter(function(c){ return (c.pre || []).indexOf(cid) >= 0; }); }
+function niveaux(){ var o = {}; COMPETENCES.forEach(function(c){ o[c.id] = niveau(c.id); }); return o; }
+function noter(q, ok, o){ S.att[q.c].push({d:aujourdhui(), ok:ok, k:q.k, h:!!o.h, rv:!!o.rv}); S.seen[q.id] = aujourdhui(); ecrire(); }
+
+/* ---------- choix des questions ---------- */
+function reserve(cid){ return QUESTIONS.filter(function(q){ return q.c === cid; }); }
+function choisir(cid, n, exclure){
+  var L = niveau(cid), t = aujourdhui();
+  var p = melange(reserve(cid).filter(function(q){ return !exclure[q.id]; })).sort(function(a, b){
+    var sa = S.seen[a.id] === undefined ? -1 : S.seen[a.id], sb = S.seen[b.id] === undefined ? -1 : S.seen[b.id];
+    var ta = sa === t ? 1 : 0, tb = sb === t ? 1 : 0; if (ta !== tb) return ta - tb;
+    var ka = L < 2 ? (a.k === "b" ? 0 : 1) : (a.k === "t" ? 0 : 1), kb = L < 2 ? (b.k === "b" ? 0 : 1) : (b.k === "t" ? 0 : 1); if (ka !== kb) return ka - kb;
+    return sa - sb;
+  });
+  var r = p.slice(0, n); r.sort(function(a, b){ return (a.k === "b" ? 0 : 1) - (b.k === "b" ? 0 : 1); });
+  r.forEach(function(q){ exclure[q.id] = 1; }); return r;
+}
+function dernierJour(cid){ var A = S.att[cid]; return A.length ? A[A.length - 1].d : -1; }
+function seance(seule){
+  var lv = niveaux(), ex = {}, focus = [];
+  if (seule) focus = [seule];
+  else {
+    var ordre = COMPETENCES.slice();
+    if (CARTE) ordre = ordre.filter(function(c){ return ouvert(c.id); }).sort(function(a, b){ return ((lv[a.id] > 0 ? 0 : 1) - (lv[b.id] > 0 ? 0 : 1)) || (prof(a.id) - prof(b.id)) || (COMPETENCES.indexOf(a) - COMPETENCES.indexOf(b)); });
+    ordre.forEach(function(c){ if (focus.length < CFG.focus && lv[c.id] < CIBLE) focus.push(c.id); });
+    if (!focus.length){ var bas = COMPETENCES.filter(function(c){ return ouvert(c.id); }).sort(function(a, b){ return lv[a.id] - lv[b.id]; })[0]; if (lv[bas.id] < 4) focus = [bas.id]; }
+  }
+  var par = seule ? 6 : (focus.length === 1 ? CFG.parFocus * CFG.focus : CFG.parFocus);
+  var groupes = focus.map(function(f){ return choisir(f, par, ex).map(function(q){ return {q:q, rv:false}; }); });
+  var items = [], mx = Math.max.apply(null, groupes.map(function(g){ return g.length; }).concat([0]));
+  for (var i = 0; i < mx; i++) groupes.forEach(function(g){ if (g[i]) items.push(g[i]); });
+  var autres = COMPETENCES.filter(function(c){ return focus.indexOf(c.id) < 0 && S.att[c.id].length; }).sort(function(a, b){ return dernierJour(a.id) - dernierJour(b.id); });
+  var nrev = focus.length ? CFG.revisions : 8, rev = [], k = 0;
+  while (rev.length < nrev && autres.length && k < 20){ var c = autres[k % autres.length]; var pris = choisir(c.id, 1, ex); if (pris.length) rev.push(pris[0]); k++; }
+  var R = rev.map(function(q){ return {q:q, rv:true}; });
+  if (!focus.length) return {focus:[], items:melange(R)};
+  R.forEach(function(r, j){ var pos = Math.round((j + 1) * items.length / (R.length + 1)) + j; items.splice(Math.min(pos, items.length), 0, r); });
+  return {focus:focus, items:items};
+}
+
+/* ---------- carte des compétences ---------- */
+function cases(L){ var d = el("div", {cls:"mm-cases", "aria-hidden":"true"}); for (var i = 1; i <= 5; i++) d.appendChild(el("span", {cls:"mm-case" + (i <= L ? " mm-on" : "") + (i === CIBLE ? " mm-cible" : "")})); return d; }
+function accueil(msg){
+  vider(); var lv = niveaux();
+  if (!S.diag){
+    app.appendChild(el("section", {cls:"mm-carte"}, [
+      el("h2", {text:"Où en êtes-vous\u00a0?"}),
+      el("p", {text:"Ce parcours vous fait travailler les " + COMPETENCES.length + " compétences du chapitre jusqu'à ce qu'elles soient acquises, en quelques séances de dix minutes."}),
+      el("p", {text:"On commence par " + COMPETENCES.length + " questions, une par compétence, pour voir ce que vous savez déjà. Répondez seul·e, sans votre dossier. Se tromper ici n'a aucune conséquence."}),
+      CARTE ? el("p", {text:"Les notions du chapitre forment une carte. Chacune s'appuie sur les précédentes. Ce que vous savez déjà ouvre directement les notions suivantes, et chaque nouvelle notion commence par une courte leçon."}) : null,
+      el("div", {cls:"mm-rang"}, [el("button", {cls:"mm-btn", type:"button", text:"Commencer le diagnostic →", onclick:diagnostic})])
+    ])); outils(); return;
+  }
+  var somme = 0; COMPETENCES.forEach(function(c){ somme += Math.min(lv[c.id], CIBLE); });
+  var pct = Math.round(somme / (COMPETENCES.length * CIBLE) * 100);
+  var tout = COMPETENCES.every(function(c){ return lv[c.id] >= CIBLE; });
+  var s = seance(null);
+  var carte = el("section", {cls:"mm-carte"});
+  if (msg) carte.appendChild(el("p", {text:msg}));
+  carte.appendChild(el("h2", {text:CARTE ? "Ma carte des notions" : "Ma carte de compétences"}));
+  carte.appendChild(el("div", {cls:"mm-global"}, [el("div", {cls:"mm-piste", role:"img", "aria-label":"Objectif du chapitre atteint à " + pct + " %"}, [el("div", {cls:"mm-plein", style:"width:" + pct + "%"})]), el("span", {cls:"mm-pct", text:pct + " %"})]));
+  if (CARTE){ carte.appendChild(graphe(s)); carte.appendChild(el("h3", {style:"margin:22px 0 0;font-size:1.1rem", text:"Mes niveaux"})); }
+  COMPETENCES.forEach(function(c){
+    var L = lv[c.id], ouv = ouvert(c.id);
+    var nom = el("div", {cls:"mm-nom"}, [c.nom + " ", c.cours ? el("small", {text:"(cours " + c.cours + ")"}) : null]);
+    if (s.focus.indexOf(c.id) >= 0) nom.appendChild(el("span", {cls:"mm-suite", text:"prochaine séance"}));
+    carte.appendChild(el("div", {cls:"mm-comp"}, [
+      nom,
+      ouv ? el("button", {cls:"mm-petit", type:"button", text:"S'entraîner", "aria-label":"S'entraîner, " + c.nom, onclick:function(){ lancer(c.id); }})
+          : el("span", {cls:"mm-libniv", style:"grid-column:2;grid-row:1/3", text:"À débloquer"}),
+      el("div", {cls:"mm-niv"}, [cases(L), el("span", {cls:"mm-libniv", text:"Niveau " + L + " sur 5, " + LIBELLES[L].toLowerCase()})])
+    ]));
+  });
+  var bf = el("button", {cls:"mm-btn mm-second", type:"button", text:tout ? "Évaluation finale →" : "Évaluation finale (à débloquer)", onclick:finale});
+  if (!tout || !CAS_FINAL){ bf.disabled = true; bf.title = "Toutes les compétences doivent atteindre le niveau " + CIBLE + "."; }
+  carte.appendChild(el("div", {cls:"mm-rang"}, [el("button", {cls:"mm-btn", type:"button", text:"Séance du jour →", onclick:function(){ lancer(null); }}), bf]));
+  if (S.final && S.final.ok) carte.appendChild(el("p", {cls:"mm-doux", style:"margin-top:12px", text:"Évaluation finale réussie (" + S.final.score + " sur " + S.final.sur + "). Continuez les séances pour garder vos acquis."}));
+  app.appendChild(carte);
+  if (CARTE) tracerLiens();
+  var leg = el("ul", {cls:"mm-legende"});
+  [["1","au moins une bonne réponse"],["2",CFG.ok2 + " bonnes réponses, dont une sans indice"],["3","réussi lors de deux jours différents, avec au moins " + CFG.ok3 + " bonnes réponses. C'est l'objectif du chapitre (case bordée de noir)"],["4","réussi lors de trois jours différents, avec une question difficile et une révision"],["5","validé à l'oral avec votre enseignant"]].forEach(function(x){ leg.appendChild(el("li", {text:"Niveau " + x[0] + ", " + x[1] + "."})); });
+  app.appendChild(el("section", {cls:"mm-carte"}, [el("h2", {text:"Comment monter de niveau\u00a0?"}), el("p", {cls:"mm-doux", text:"Les niveaux se gagnent en répondant juste plusieurs fois, sur plusieurs jours. Des questions sur les compétences déjà travaillées reviennent sans prévenir. Si vous ne les réussissez plus, le niveau redescend. Votre progression reste sur cet appareil. Pour la reprendre ailleurs, utilisez «\u00a0Transférer ma progression\u00a0» sur l'accueil d'Espace cours."}), leg]));
+  outils();
+}
+
+/* ---------- carte des notions (graphe des prérequis) ---------- */
+var CHOIX = null;
+function graphe(s){
+  var g = el("div", {cls:"mm-graphe", id:"mm-graphe"}), couches = [];
+  COMPETENCES.forEach(function(c){ var p = prof(c.id); (couches[p] = couches[p] || []).push(c); });
+  /* ordre dans chaque rangée selon la position moyenne des prérequis, pour éviter que les liens se croisent */
+  var pos = {};
+  couches.forEach(function(couche, k){
+    if (k > 0) couche.sort(function(a, b){
+      function m(c){ var p = (c.pre || []).filter(function(x){ return pos[x] !== undefined; }); return p.length ? p.reduce(function(s, x){ return s + pos[x]; }, 0) / p.length : 0.5; }
+      return m(a) - m(b);
+    });
+    couche.forEach(function(c, i){ pos[c.id] = (i + 0.5) / couche.length; });
+  });
+  if (!CHOIX || !comp(CHOIX)) CHOIX = s.focus[0] || COMPETENCES[0].id;
+  g.appendChild(document.createElementNS("http://www.w3.org/2000/svg", "svg")).setAttribute("aria-hidden", "true");
+  couches.forEach(function(couche){
+    var r = el("div", {cls:"mm-couche"});
+    couche.forEach(function(c){
+      var e = etatNotion(c.id);
+      r.appendChild(el("button", {cls:"mm-noeud mm-" + e, type:"button", "data-id":c.id, "aria-pressed":String(c.id === CHOIX), "aria-label":c.nom + ", " + LIB_ETAT[e], onclick:function(){ CHOIX = c.id; Array.prototype.forEach.call(document.querySelectorAll(".mm-noeud"), function(x){ x.setAttribute("aria-pressed", String(x.getAttribute("data-id") === c.id)); }); var ancien = document.querySelector(".mm-detail"); if (ancien) ancien.parentNode.replaceChild(detail(c.id), ancien); }}, [c.nom, el("small", {text:(e === "verrou" ? "🔒 " : e === "acquis" ? "✓ " : "") + LIB_ETAT[e]})]));
+    });
+    g.appendChild(r);
+  });
+  var bloc = el("div", {}, [g]);
+  var leg = el("ul", {cls:"mm-etats", "aria-label":"Légende"});
+  ["acquis","encours","dispo","verrou"].forEach(function(e){ leg.appendChild(el("li", {}, [el("span", {cls:"mm-pastille mm-" + e, "aria-hidden":"true"}), LIB_ETAT[e]])); });
+  bloc.appendChild(leg);
+  bloc.appendChild(detail(CHOIX));
+  return bloc;
+}
+function nomsListe(l){ return l.map(function(c){ return c.nom; }).join(", "); }
+function detail(cid){
+  var c = comp(cid), e = etatNotion(cid), d = el("div", {cls:"mm-detail", "aria-live":"polite"});
+  d.appendChild(el("span", {cls:"mm-theme", text:LIB_ETAT[e]}));
+  d.appendChild(el("h3", {style:"margin-top:10px", text:c.nom}));
+  if (c.lecon && c.lecon.objectif) d.appendChild(el("p", {text:"Objectif. " + c.lecon.objectif}));
+  var pre = (c.pre || []).map(comp);
+  if (pre.length) d.appendChild(el("p", {cls:"mm-doux", text:"S'appuie sur " + nomsListe(pre) + "."}));
+  var sui = debloque(cid);
+  if (sui.length) d.appendChild(el("p", {cls:"mm-doux", text:"Ouvre ensuite " + nomsListe(sui) + "."}));
+  if (e === "verrou"){
+    var manque = pre.filter(function(p){ return !base(p.id); });
+    d.appendChild(el("p", {text:"Pour l'ouvrir, atteignez le niveau 2 en " + nomsListe(manque) + "."}));
+  } else {
+    var rang = el("div", {cls:"mm-rang", style:"margin-top:10px"});
+    if (c.lecon) rang.appendChild(el("button", {cls:"mm-petit", type:"button", text:S.lu[cid] !== undefined ? "Revoir la leçon" : "Voir la leçon", onclick:function(){ lecon(cid, true); }}));
+    rang.appendChild(el("button", {cls:"mm-petit", type:"button", text:"S'entraîner sur cette notion", onclick:function(){ lancer(cid); }}));
+    d.appendChild(rang);
+  }
+  return d;
+}
+function tracerLiens(){
+  var g = document.getElementById("mm-graphe"); if (!g) return;
+  var svg = g.querySelector("svg"), b = g.getBoundingClientRect(); svg.innerHTML = "";
+  COMPETENCES.forEach(function(c){
+    var n = g.querySelector('[data-id="' + c.id + '"]'); if (!n) return; var r = n.getBoundingClientRect();
+    (c.pre || []).forEach(function(pid){
+      var m = g.querySelector('[data-id="' + pid + '"]'); if (!m) return; var q = m.getBoundingClientRect();
+      var x1 = q.left + q.width / 2 - b.left, y1 = q.bottom - b.top, x2 = r.left + r.width / 2 - b.left, y2 = r.top - b.top, ym = (y1 + y2) / 2;
+      var path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      path.setAttribute("d", "M" + x1 + " " + y1 + " C" + x1 + " " + ym + " " + x2 + " " + ym + " " + x2 + " " + y2); svg.appendChild(path);
+    });
+  });
+}
+addEventListener("resize", function(){ if (!R) tracerLiens(); });
+function lecon(cid, seule){
+  vider(); var c = comp(cid), L = c.lecon; S.lu[cid] = aujourdhui(); ecrire();
+  var pts = el("ul"); L.points.forEach(function(t){ pts.appendChild(el("li", {text:t})); });
+  var et = el("ol"); L.exemple.etapes.forEach(function(t){ et.appendChild(el("li", {text:t})); });
+  var carte = el("section", {cls:"mm-carte mm-lecon"}, [
+    R && !seule ? el("div", {cls:"mm-avance"}, [el("span", {text:"Nouvelle notion"}), el("span", {text:"Leçon"})]) : null,
+    el("span", {cls:"mm-theme", text:c.nom}),
+    el("h2", {style:"margin-top:12px", text:"Ce que vous allez apprendre"}),
+    el("p", {text:L.objectif}),
+    el("h3", {text:"L'essentiel"}), pts,
+    el("h3", {text:"Exemple commenté"}),
+    el("div", {cls:"mm-exemple"}, [el("p", {style:"font-weight:600", text:L.exemple.situation}), et]),
+    L.guide && !seule ? el("p", {cls:"mm-doux", style:"margin-top:14px", text:"À vous maintenant. La première question est accompagnée d'un indice."}) : null
+  ]);
+  var b = seule ? el("button", {cls:"mm-btn", type:"button", text:"Retour à ma carte →", onclick:function(){ accueil(); }})
+                : el("button", {cls:"mm-btn", type:"button", text:"J'ai compris, à moi →", onclick:function(){ R.i++; var n2 = R.items[R.i]; if (n2 && n2.guidee) R.indice = true; suivante(); }});
+  carte.appendChild(el("div", {cls:"mm-rang"}, [b]));
+  app.appendChild(carte); b.focus();
+}
+
+/* ---------- moteur des questions ---------- */
+var R = null;
+function diagnostic(){
+  var items = COMPETENCES.map(function(c){ return {q:QUESTIONS.filter(function(x){ return x.c === c.id && x.d; })[0], rv:false}; }).filter(function(it){ return it.q; });
+  R = {mode:"diag", items:items, i:0, ok:0, avant:niveaux(), ouv:ouverts(), serie:{}}; suivante();
+}
+function lancer(seule){
+  if (seule && !ouvert(seule)){ accueil("Cette notion est encore verrouillée."); return; }
+  var s = seance(seule);
+  if (!s.items.length){ accueil("Aucune question disponible pour le moment."); return; }
+  if (CARTE){
+    var avec = [], faite = {};
+    s.items.forEach(function(it){
+      var c = comp(it.q.c);
+      if (!it.rv && !faite[c.id] && c.lecon && S.lu[c.id] === undefined && !S.dok[c.id] && niveau(c.id) < 2){
+        faite[c.id] = 1; avec.push({lecon:c.id});
+        if (c.lecon.guide) avec.push({q:Object.assign({c:c.id, k:"b"}, c.lecon.guide), rv:false, guidee:true});
+      }
+      avec.push(it);
+    });
+    s.items = avec;
+  }
+  R = {mode:"seance", items:s.items, i:0, ok:0, avant:niveaux(), ouv:ouverts(), serie:{}, indice:false, pris:{}};
+  s.items.forEach(function(it){ if (it.q) R.pris[it.q.id] = 1; }); suivante();
+}
+function finale(){
+  var items = [];
+  COMPETENCES.forEach(function(c){ var p = reserve(c.id).filter(function(q){ return q.k === "t"; }); var q = melange(p).sort(function(a, b){ return (S.seen[a.id] === aujourdhui() ? 1 : 0) - (S.seen[b.id] === aujourdhui() ? 1 : 0); })[0]; if (q) items.push({q:q, rv:true}); });
+  items = melange(items);
+  CAS_FINAL.questions.forEach(function(q){ items.push({q:q, rv:true, cas:true}); });
+  R = {mode:"finale", items:items, i:0, ok:0, avant:niveaux(), serie:{}}; suivante();
+}
+function nbQuestions(){ return R.items.filter(function(x){ return x.q; }).length; }
+function suivante(){ if (R.i >= R.items.length){ bilan(); return; } var it = R.items[R.i]; if (it.lecon) lecon(it.lecon, false); else if (it.rappel) rappel(it.rappel, it.base); else question(it); }
+function rappel(cid, bas){
+  vider(); var c = comp(cid), ul = el("ul", {cls:"mm-rappel"}); c.rappel.forEach(function(t){ ul.appendChild(el("li", {text:t})); });
+  app.appendChild(el("section", {cls:"mm-carte"}, [
+    el("span", {cls:"mm-theme", text:c.nom}),
+    el("h2", {style:"margin-top:12px", text:"Petit rappel avant de continuer"}),
+    el("p", {cls:"mm-doux", text:"Deux erreurs de suite sur cette compétence. Relisez l'essentiel, puis réessayez."}), ul,
+    bas ? el("p", {text:"Cette notion s'appuie sur «\u00a0" + comp(bas).nom + "\u00a0». La prochaine question vérifie cette base."}) : null,
+    el("div", {cls:"mm-rang"}, [el("button", {cls:"mm-btn", type:"button", text:"J'ai lu, je continue →", onclick:function(){ R.i++; suivante(); }})])
+  ]));
+  app.querySelector(".mm-btn").focus();
+}
+function question(it){
+  vider(); var q = it.q, c = comp(q.c), total = nbQuestions();
+  var n = R.items.slice(0, R.i + 1).filter(function(x){ return x.q; }).length;
+  var titre = R.mode === "diag" ? "Diagnostic" : R.mode === "finale" ? "Évaluation finale" : "Séance";
+  var carte = el("section", {cls:"mm-carte"});
+  carte.appendChild(el("div", {cls:"mm-avance"}, [el("span", {text:titre}), el("span", {text:"Question " + n + " sur " + total})]));
+  carte.appendChild(el("span", {cls:"mm-theme", text:it.cas ? "Cas pratique" : c.nom}));
+  if (it.cas) carte.appendChild(el("div", {cls:"mm-cas", text:CAS_FINAL.texte}));
+  carte.appendChild(el("div", {cls:"mm-q", id:"mm-enonce", text:q.q}));
+  var etat = {sel:null, indice:false, fini:false}, zone, listes = [];
+  if (q.type === "m"){
+    zone = el("div");
+    q.items.forEach(function(item){
+      var s = el("select", {"aria-label":item[0]}); s.appendChild(el("option", {value:"", text:"Choisir…"}));
+      q.opts.forEach(function(o, oi){ s.appendChild(el("option", {value:String(oi), text:o})); });
+      s.addEventListener("change", pret); listes.push(s);
+      zone.appendChild(el("div", {cls:"mm-item"}, [el("span", {text:item[0]}), s]));
+    });
+  } else {
+    zone = el("div", {cls:"mm-choix", role:"radiogroup", "aria-labelledby":"mm-enonce"});
+    melange(q.a.map(function(t, i){ return i; })).forEach(function(i){
+      var b = el("button", {cls:"mm-c", type:"button", role:"radio", "aria-checked":"false", text:q.a[i], onclick:function(){
+        if (etat.fini) return; etat.sel = i;
+        Array.prototype.forEach.call(zone.children, function(x){ x.classList.remove("mm-sel"); x.setAttribute("aria-checked", "false"); });
+        b.classList.add("mm-sel"); b.setAttribute("aria-checked", "true"); pret();
+      }});
+      b.dataset.i = i; zone.appendChild(b);
+    });
+  }
+  carte.appendChild(zone);
+  var boite = el("div"); carte.appendChild(boite);
+  if (q.h && R.mode === "seance"){
+    if (R.indice || niveau(q.c) < 1){ etat.indice = true; boite.appendChild(el("div", {cls:"mm-indice", text:"Indice. " + q.h})); }
+    else boite.appendChild(el("button", {cls:"mm-petit", type:"button", style:"margin-top:12px", text:"Voir un indice", onclick:function(){ etat.indice = true; boite.innerHTML = ""; boite.appendChild(el("div", {cls:"mm-indice", text:"Indice. " + q.h})); }}));
+  }
+  var bSur = el("button", {cls:"mm-btn", type:"button", text:R.mode === "diag" ? "Valider" : "Valider, je suis sûr·e", onclick:function(){ valider(true); }});
+  var bPas = el("button", {cls:"mm-btn mm-second", type:"button", text:"Valider, pas sûr·e", onclick:function(){ valider(false); }});
+  bSur.disabled = true; bPas.disabled = true;
+  var actions = el("div", {cls:"mm-rang"}, [bSur, R.mode === "diag" ? null : bPas]);
+  carte.appendChild(actions);
+  var fb = el("div", {"aria-live":"polite"}); carte.appendChild(fb);
+  app.appendChild(carte);
+  function pret(){ var ok = q.type === "m" ? listes.every(function(s){ return s.value !== ""; }) : etat.sel !== null; bSur.disabled = !ok; bPas.disabled = !ok; }
+  function valider(sur){
+    if (etat.fini) return; etat.fini = true; actions.remove();
+    var ok, pourquoi = null;
+    if (q.type === "m"){
+      ok = true;
+      listes.forEach(function(s, ix){ var bon = Number(s.value) === q.items[ix][1]; s.disabled = true; s.classList.add(bon ? "mm-juste" : "mm-faux"); if (!bon){ ok = false; s.parentNode.appendChild(el("span", {cls:"mm-attendu", text:"Réponse attendue, " + q.opts[q.items[ix][1]]})); } });
+    } else {
+      ok = etat.sel === 0;
+      Array.prototype.forEach.call(zone.children, function(b){ b.disabled = true; var i = Number(b.dataset.i); if (i === 0) b.classList.add("mm-juste"); else if (i === etat.sel) b.classList.add("mm-faux"); });
+      if (!ok && q.w && q.w[etat.sel]) pourquoi = q.w[etat.sel];
+    }
+    noter(q, ok, {h:etat.indice, rv:it.rv});
+    if (R.mode === "diag" && ok){ S.dok[q.c] = 1; ecrire(); }
+    if (ok) R.ok++;
+    var r = el("div", {cls:"mm-retour " + (ok ? "mm-ok" : "mm-ko")}, [el("strong", {text:ok ? "Juste." : "Pas encore."})]);
+    if (pourquoi) r.appendChild(el("p", {text:"Votre réponse. " + pourquoi}));
+    r.appendChild(el("p", {text:q.e}));
+    if (!ok && sur && R.mode !== "diag") r.appendChild(el("p", {text:"Vous étiez sûr·e de vous. Lisez bien l'explication, ce genre d'erreur est souvent celui qu'on retient le mieux ensuite."}));
+    if (ok && !sur) r.appendChild(el("p", {text:"Juste, mais vous n'étiez pas sûr·e. Cette question reviendra pour consolider."}));
+    fb.appendChild(r);
+    R.indice = false;
+    if (R.mode === "seance" && !it.rv && !it.base){
+      R.serie[q.c] = ok ? 0 : (R.serie[q.c] || 0) + 1;
+      if (R.serie[q.c] >= 2){
+        R.serie[q.c] = 0;
+        var g = reserve(q.c).filter(function(x){ return !R.pris[x.id] && x.k === "b"; }), guidee = g.filter(function(x){ return x.h; })[0] || g[0];
+        var bas = null;
+        if (CARTE) (comp(q.c).pre || []).forEach(function(p){ if (niveau(p) < CIBLE && (!bas || niveau(p) < niveau(bas))) bas = p; });
+        var qb = bas ? reserve(bas).filter(function(x){ return !R.pris[x.id] && x.k === "b"; })[0] : null;
+        var ajout = [{rappel:q.c, base:qb ? bas : null}];
+        if (qb){ R.pris[qb.id] = 1; ajout.push({q:qb, rv:false, base:bas}); }
+        if (guidee){ R.pris[guidee.id] = 1; ajout.push({q:guidee, rv:false, guidee:true}); }
+        Array.prototype.splice.apply(R.items, [R.i + 1, 0].concat(ajout));
+      }
+    }
+    var b = el("button", {cls:"mm-btn", type:"button", text:R.i + 1 >= R.items.length ? "Voir le bilan →" : "Continuer →", onclick:function(){ R.i++; var n2 = R.items[R.i]; if (n2 && n2.guidee) R.indice = true; suivante(); }});
+    fb.appendChild(el("div", {cls:"mm-rang"}, [b])); b.focus();
+  }
+}
+function bilan(){
+  vider(); var apres = niveaux(), n = nbQuestions(), carte = el("section", {cls:"mm-carte"});
+  if (R.mode === "finale"){
+    var seuil = Math.ceil(n * 0.75), reussi = R.ok >= seuil;
+    S.final = {ok:reussi || !!(S.final && S.final.ok), score:R.ok, sur:n, d:aujourdhui()}; ecrire();
+    carte.appendChild(el("h2", {text:reussi ? "Chapitre validé" : "Pas encore validé"}));
+    carte.appendChild(el("p", {text:R.ok + " réponses justes sur " + n + ". Il en faut au moins " + seuil + "."}));
+    carte.appendChild(el("p", {text:reussi ? "Vous maîtrisez les compétences du chapitre. Le niveau 5 se valide à l'oral avec votre enseignant." : "Reprenez les séances du jour. L'évaluation finale reste disponible tant que vos compétences sont au niveau " + CIBLE + "."}));
+  } else {
+    if (R.mode === "diag"){ S.diag = true; ecrire(); }
+    carte.appendChild(el("h2", {text:R.mode === "diag" ? "Voici votre point de départ" : "Bilan de la séance"}));
+    carte.appendChild(el("p", {text:R.ok + " réponses justes sur " + n + "."}));
+    var ul = el("ul", {cls:"mm-changes"}), change = false;
+    COMPETENCES.forEach(function(c){ var a = R.avant[c.id], b = apres[c.id]; if (a !== b){ change = true; ul.appendChild(el("li", {text:c.nom + ", niveau " + a + " → " + b + (b > a ? ", en hausse" : ", en baisse")})); } });
+    if (change) carte.appendChild(ul); else if (R.mode !== "diag") carte.appendChild(el("p", {cls:"mm-doux", text:"Pas de changement de niveau cette fois."}));
+    if (CARTE){ var nouv = COMPETENCES.filter(function(c){ return !R.ouv[c.id] && ouvert(c.id); }); if (nouv.length) carte.appendChild(el("p", {style:"font-weight:600", text:(nouv.length > 1 ? "Nouvelles notions ouvertes, " : "Nouvelle notion ouverte, ") + nomsListe(nouv) + "."})); }
+    var attente = COMPETENCES.filter(function(c){ return attendUnJour(c.id); });
+    if (attente.length) carte.appendChild(el("p", {text:"Prêt pour le niveau suivant en " + attente.map(function(c){ return c.nom; }).join(", ") + ". Il faut le confirmer un autre jour. Revenez demain, la mémoire se consolide entre deux séances."}));
+  }
+  carte.appendChild(el("div", {cls:"mm-rang"}, [el("button", {cls:"mm-btn", type:"button", text:"Retour à ma carte →", onclick:function(){ R = null; accueil(); }})]));
+  app.appendChild(carte); carte.querySelector(".mm-btn").focus();
+}
+
+/* ---------- outils de l'enseignant, visibles seulement avec #enseignant à la fin de l'adresse ---------- */
+var confirmer = false;
+function outils(){
+  var f = document.getElementById("mm-ens"); f.innerHTML = "";
+  if (location.hash !== "#enseignant") return;
+  f.appendChild(el("p", {text:"Outils de démonstration. Progression enregistrée seulement dans ce navigateur. Jours simulés, " + (S.off || 0) + "."}));
+  f.appendChild(el("div", {cls:"mm-rang"}, [
+    el("button", {cls:"mm-petit", type:"button", text:"Simuler le jour suivant", onclick:function(){ S.off = (S.off || 0) + 1; ecrire(); accueil("Jour simulé, +" + S.off + "."); }}),
+    el("button", {cls:"mm-petit", type:"button", text:confirmer ? "Confirmer l'effacement" : "Effacer la progression", onclick:function(){ if (!confirmer){ confirmer = true; outils(); return; } S = neuf(); ecrire(); confirmer = false; accueil(); }})
+  ]));
+}
+addEventListener("hashchange", function(){ if (!R) outils(); });
+window.__mm = {etat:function(){ return S; }, niveau:niveau, parId:PARID, ouvert:ouvert, carte:CARTE};
+accueil();
+})();
+</script>
+</body>
+</html>

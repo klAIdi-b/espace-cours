@@ -1962,6 +1962,49 @@
      ]
     },
     {
+     "id": "cfc-clients",
+     "titre": "Relation clientèle",
+     "classe": "1re CFC",
+     "matiere": "entreprise",
+     "description": "Accueillir, questionner, écouter et suivre une demande, avec des situations fictives.",
+     "chapitres": [
+      {
+       "id": "c1",
+       "titre": "Le contact avec les clients",
+       "resume": "Du premier appel à la réclamation, avec les questions, l'écoute, les notes et les arguments.",
+       "objectif": "À la fin, vous saurez : poser les bonnes questions, reformuler une demande, mener un entretien et assurer son suivi.",
+       "code": "DCO D CA1 à CA3",
+       "visible": true,
+       "ressources": [
+        {
+         "id": "r325ff526",
+         "titre": "Entraînement, Le contact avec les clients",
+         "type": "entrainement",
+         "url": "ressources/entrainement-contact-avec-les-clients.html",
+         "date": "28.12.2026",
+         "duree": "10 à 12 min par série"
+        },
+        {
+         "id": "r9d296c70",
+         "titre": "Flashcards, Le contact avec les clients",
+         "type": "revision",
+         "url": "ressources/flashcards-cfc-clients.html#c1",
+         "date": "28.12.2026",
+         "duree": "10 min"
+        },
+        {
+         "id": "r1227c796",
+         "titre": "Mode maîtrise, Le contact avec les clients",
+         "type": "revision",
+         "url": "ressources/maitrise-contact-avec-les-clients.html",
+         "date": "28.12.2026",
+         "duree": "10 min par séance"
+        }
+       ]
+      }
+     ]
+    },
+    {
      "id": "cfc-au-bureau-1re",
      "titre": "Au bureau",
      "classe": "1re CFC",
