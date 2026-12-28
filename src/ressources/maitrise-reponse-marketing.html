@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<!-- GÉNÉRÉ par outils/maitrise.py à partir de src/maitrise/moteur.html et de src/maitrise/chapitres/reponse-marketing.json. Ne pas modifier cette page à la main. -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mode maîtrise, La réponse marketing</title>
+<!-- Mode maîtrise (13.12.2026). Moteur commun, src/maitrise/moteur.html. Les pages maitrise-*.html de src/ressources/
+     sont GÉNÉRÉES par outils/maitrise.py à partir de ce moteur et d'un fichier de src/maitrise/chapitres/. -->
+<style>
+/* Variables propres au mode maîtrise (préfixe --mm-), valeurs de la charte Geist (DESIGN.md) */
+:root{--mm-fond:#F5F2EC;--mm-surface:#FFFFFF;--mm-surface-2:#EAE5DC;--mm-encre:#111014;--mm-doux:#5E5966;--mm-trait:#DDD7CC;--mm-trait-champ:#8A8495;--mm-action:#111014;--mm-sur-action:#FFFFFF;--mm-signal:#2FD39A;--mm-jaune:#FFD84D;--mm-ok:#0F7A57;--mm-ok-pale:#DDF5E6;--mm-ko:#B3261E;--mm-ko-pale:#FCE8E6;--mm-focus:#111014}
+:root[data-theme="dark"]{--mm-fond:#121016;--mm-surface:#1C1A22;--mm-surface-2:#26232D;--mm-encre:#F3F0EA;--mm-doux:#ADA8B8;--mm-trait:#34303C;--mm-trait-champ:#7E7A8A;--mm-action:#F3F0EA;--mm-sur-action:#121016;--mm-ok:#5FE3B2;--mm-ok-pale:#173A27;--mm-ko:#F2A099;--mm-ko-pale:#3A1F1D;--mm-focus:#F3F0EA}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--mm-fond);color:var(--mm-encre);font:16px/1.5 "Geist","Segoe UI",Roboto,system-ui,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.mm{max-width:760px;margin:0 auto;padding:24px 16px 48px}
+.mm-tete{margin-bottom:22px}
+.mm-etiquette{font-size:13px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--mm-doux)}
+.mm-tete h1{margin:6px 0 0;font-size:clamp(34px,6vw,48px);line-height:1.02;letter-spacing:-.035em;font-weight:700}
+.mm-carte{background:var(--mm-surface);border:1px solid var(--mm-trait);border-radius:22px;padding:22px;margin-bottom:16px}
+.mm-carte h2{margin:0 0 10px;font-size:1.5rem;line-height:1.1;letter-spacing:-.02em}
+.mm-carte p{margin:0 0 10px}
+.mm-doux{color:var(--mm-doux)}
+.mm-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:999px;border:2px solid var(--mm-action);background:var(--mm-action);color:var(--mm-sur-action);font-family:inherit;font-weight:700;font-size:16px;line-height:1.2;cursor:pointer;touch-action:manipulation}
+.mm-btn.mm-second{background:transparent;color:var(--mm-encre)}
+.mm-btn:disabled{opacity:.4;cursor:not-allowed}
+.mm-petit{min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--mm-encre);background:transparent;color:var(--mm-encre);font-family:inherit;font-weight:600;font-size:14px;line-height:1.2;cursor:pointer}
+.mm :focus-visible{outline:3px solid var(--mm-focus);outline-offset:2px}
+.mm-rang{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.mm-global{display:flex;align-items:center;gap:14px;margin:4px 0 14px}
+.mm-piste{flex:1;height:14px;background:var(--mm-surface-2);border:1.5px solid var(--mm-encre);border-radius:999px;overflow:hidden}
+.mm-plein{height:100%;background:var(--mm-signal)}
+.mm-pct{font-size:28px;font-weight:700;line-height:1}
+.mm-comp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:14px 0;border-top:1px solid var(--mm-trait)}
+.mm-nom{font-weight:700}
+.mm-nom small{font-weight:400;color:var(--mm-doux)}
+.mm-suite{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:7px;background:var(--mm-jaune);color:#111014;font-size:13px;font-weight:600}
+.mm-niv{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mm-cases{display:flex;gap:4px}
+.mm-case{width:26px;height:14px;border-radius:4px;background:var(--mm-surface-2);border:1.5px solid var(--mm-trait)}
+.mm-case.mm-on{background:var(--mm-signal);border-color:var(--mm-encre)}
+.mm-case.mm-cible{border-width:2.5px;border-color:var(--mm-encre)}
+.mm-libniv{font-size:14px;color:var(--mm-doux)}
+.mm-comp .mm-petit{grid-column:2;grid-row:1/3}
+.mm-legende{margin:10px 0 0;padding-left:18px;color:var(--mm-doux);font-size:15px}
+.mm-legende li{margin:3px 0}
+.mm-avance{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--mm-doux);margin-bottom:10px}
+.mm-theme{display:inline-block;padding:2px 10px;border-radius:7px;border:1.5px solid var(--mm-encre);font-size:13px;font-weight:600}
+.mm-q{font-size:1.2rem;font-weight:700;line-height:1.35;margin:14px 0 16px}
+.mm-cas{background:var(--mm-surface-2);border-radius:14px;padding:12px 14px;margin-top:12px}
+.mm-choix{display:grid;gap:10px}
+.mm-c{text-align:left;width:100%;min-height:52px;padding:12px 16px;border-radius:14px;border:1.5px solid var(--mm-trait-champ);background:var(--mm-surface);color:var(--mm-encre);font-family:inherit;font-size:16px;line-height:1.35;cursor:pointer}
+.mm-c.mm-sel{border:2.5px solid var(--mm-encre);background:var(--mm-surface-2)}
+.mm-c.mm-juste{border:2.5px solid var(--mm-ok);background:var(--mm-ok-pale)}
+.mm-c.mm-faux{border:2.5px solid var(--mm-ko);background:var(--mm-ko-pale)}
+.mm-item{display:grid;gap:6px;padding:10px 0;border-top:1px solid var(--mm-trait)}
+.mm-item:first-child{border-top:0}
+.mm select{width:100%;min-height:48px;padding:8px 12px;border-radius:14px;border:1.5px solid var(--mm-trait-champ);background:var(--mm-surface);color:var(--mm-encre);font-family:inherit;font-size:16px}
+.mm select.mm-juste{border:2.5px solid var(--mm-ok)} .mm select.mm-faux{border:2.5px solid var(--mm-ko)}
+.mm-attendu{font-size:14px;font-weight:600;color:var(--mm-ok)}
+.mm-retour{border-radius:14px;padding:14px 16px;margin-top:16px}
+.mm-retour.mm-ok{background:var(--mm-ok-pale)} .mm-retour.mm-ko{background:var(--mm-ko-pale)}
+.mm-retour strong{display:block}
+.mm-retour.mm-ok strong{color:var(--mm-ok)} .mm-retour.mm-ko strong{color:var(--mm-ko)}
+.mm-retour p{margin:6px 0 0}
+.mm-indice{margin-top:12px;padding:10px 14px;border-left:4px solid var(--mm-encre);background:var(--mm-surface-2);border-radius:8px}
+.mm-rappel li{margin:6px 0}
+.mm-changes{list-style:none;padding:0;margin:8px 0}
+.mm-changes li{padding:8px 0;border-top:1px solid var(--mm-trait)}
+.mm-ens{margin-top:24px;font-size:14px;color:var(--mm-doux)}
+.mm-ens .mm-rang{margin-top:8px}
+/* Carte des notions (26.12.2026), affichée seulement si le chapitre déclare des prérequis ou des leçons */
+.mm-graphe{position:relative;margin:6px 0 4px;padding:4px 0}
+.mm-graphe svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.mm-graphe path{fill:none;stroke:var(--mm-trait-champ);stroke-width:1.5}
+.mm-couche{position:relative;display:flex;justify-content:center;gap:10px;margin:0 0 26px}
+.mm-couche:last-of-type{margin-bottom:0}
+.mm-noeud{flex:0 1 200px;min-height:58px;padding:9px 10px;border-radius:14px;border:1.5px solid var(--mm-trait-champ);background:var(--mm-surface);color:var(--mm-encre);font-family:inherit;font-size:14px;font-weight:700;line-height:1.25;text-align:center;cursor:pointer;touch-action:manipulation}
+.mm-noeud small{display:block;margin-top:3px;font-size:12px;font-weight:500;color:var(--mm-doux)}
+.mm-noeud.mm-acquis{background:var(--mm-ok-pale);border-color:var(--mm-ok)}
+.mm-noeud.mm-acquis small{color:var(--mm-ok)}
+.mm-noeud.mm-encours{border:2.5px solid var(--mm-encre)}
+.mm-noeud.mm-verrou{background:var(--mm-surface-2);border-style:dashed;color:var(--mm-doux)}
+.mm-noeud[aria-pressed="true"]{outline:3px solid var(--mm-focus);outline-offset:2px}
+.mm-etats{display:flex;flex-wrap:wrap;gap:6px 16px;margin:14px 0 0;padding:0;list-style:none;font-size:13px;color:var(--mm-doux)}
+.mm-etats li{display:flex;align-items:center;gap:6px}
+.mm-pastille{display:inline-block;width:16px;height:12px;border-radius:4px;border:1.5px solid var(--mm-trait-champ);background:var(--mm-surface)}
+.mm-pastille.mm-acquis{background:var(--mm-ok-pale);border-color:var(--mm-ok)}
+.mm-pastille.mm-encours{border:2.5px solid var(--mm-encre)}
+.mm-pastille.mm-verrou{background:var(--mm-surface-2);border-style:dashed}
+.mm-detail{margin-top:16px;padding:16px;border-radius:14px;background:var(--mm-surface-2)}
+.mm-detail h3{margin:0 0 6px;font-size:1.15rem}
+.mm-detail p{margin:6px 0}
+.mm-lien{display:inline;padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
+.mm-lecon h3{margin:18px 0 6px;font-size:1rem;letter-spacing:.02em}
+.mm-lecon ul,.mm-lecon ol{margin:6px 0;padding-left:20px}
+.mm-lecon li{margin:6px 0}
+.mm-exemple{margin-top:10px;padding:14px 16px;border-radius:14px;background:var(--mm-surface-2)}
+@media (max-width:480px){.mm-noeud{font-size:13px;padding:8px 6px}.mm-couche{gap:6px}}
+@media (max-width:480px){.mm-case{width:18px}.mm-btn{width:100%}.mm-carte{padding:18px}}
+</style>
+</head>
+<body>
+<div class="mm">
+  <header class="mm-tete">
+    <div class="mm-etiquette">Mode maîtrise · Préqualifiant (DC)</div>
+    <h1>La réponse marketing</h1>
+  </header>
+  <main id="mm-app"></main>
+  <footer class="mm-ens" id="mm-ens"></footer>
+</div>
+<script type="application/json" id="mm-donnees">{"titre":"La réponse marketing","classe":"Préqualifiant (DC)","cours":"prequalifiant-cg4","chapitre":"c1","config":{"cible":3,"focus":2,"parFocus":3,"revisions":2,"ok2":2,"ok3":3},"competences":[{"id":"offre","nom":"L'offre d'une entreprise","pre":[],"rappel":["L'offre ne se limite pas au produit.","Quatre éléments. Le produit ou le service, le prix, le lieu et les horaires, les services associés.","Deux entreprises peuvent vendre le même produit et proposer deux offres très différentes."],"lecon":{"objectif":"Décrire une offre avec ses quatre éléments.","points":["L'offre est tout ce qu'une entreprise propose à ses clients.","Elle se décrit en quatre éléments. Le produit ou le service, le prix, le lieu et les horaires, les services associés.","Un service associé vient en plus du produit, par exemple une livraison, une garantie ou un conseil."],"exemple":{"situation":"Un atelier change l'écran d'un téléphone à un prix fixe, près de la gare, jusqu'à 19 heures. Il prête un téléphone pendant la réparation.","etapes":["Le service vendu est le changement d'écran, à un prix fixe.","Le lieu et les horaires sont la gare, jusqu'à 19 heures.","Le téléphone prêté vient en plus. C'est un service associé."]},"guide":{"id":"g-offre","q":"Un fleuriste ouvre le dimanche matin. De quel élément de l'offre s'agit-il ?","a":["Le lieu et les horaires","Le prix","Les services associés"],"h":"Est-ce quoi, combien, où et quand, ou quoi en plus ?","e":"L'ouverture du dimanche dit quand le client peut acheter."}}},{"id":"cible","nom":"Segmenter et cibler","pre":["offre"],"rappel":["La cible est le groupe à qui l'entreprise destine son offre en priorité.","Segmenter, c'est découper les clients en groupes. Cibler, c'est choisir un ou plusieurs de ces groupes.","Le prix, le lieu et les horaires sont des indices qui révèlent la cible."],"lecon":{"objectif":"Décrire une cible et la retrouver à partir d'indices.","points":["Segmenter, c'est découper les clients possibles en groupes qui se ressemblent. Cibler, c'est choisir le groupe que l'on veut servir.","Une cible se décrit concrètement, avec l'âge, le budget, le mode de vie et le lieu. « Tout le monde » n'est pas une cible.","Les choix de l'entreprise trahissent sa cible. Son prix, son lieu, ses horaires et sa publicité sont des indices."],"exemple":{"situation":"Une laverie ouvre près de résidences pour étudiants, jusqu'à 23 heures, avec wifi gratuit.","etapes":["Le lieu indique des étudiants.","L'horaire tardif convient à ceux qui ont cours la journée. Le wifi leur permet de travailler en attendant.","La cible est formée d'étudiants sans machine à laver, qui viennent le soir."]},"guide":{"id":"g-cible","q":"Un supermarché offre un grand parking et de grands chariots. Quelle cible ?","a":["Des familles qui font de gros achats","Des étudiants à pied","Des touristes pressés"],"h":"Qui a besoin d'un parking et d'un grand chariot ?","e":"Le parking et les chariots conviennent à des achats volumineux en voiture."}}},{"id":"conc","nom":"Concurrents et marchés","pre":["cible"],"rappel":["Un concurrent répond au même besoin, auprès des mêmes clients.","Direct, il vend la même chose. Indirect, il répond au même besoin autrement.","Marché principal, substitut et complémentaire."],"lecon":{"objectif":"Distinguer un concurrent direct, un concurrent indirect et un produit complémentaire.","points":["Un concurrent direct vend la même chose aux mêmes clients. Un concurrent indirect répond au même besoin autrement.","Il faut aussi être accessible aux mêmes clients. Deux restaurants dans deux villes éloignées ne sont pas concurrents.","Le marché principal réunit les concurrents directs, le marché substitut les concurrents indirects. Le marché complémentaire réunit les produits qui vont avec le nôtre."],"exemple":{"situation":"On observe un cinéma de quartier.","etapes":["Un autre cinéma de la ville vend la même chose. Concurrent direct, marché principal.","Les films en streaming divertissent autrement. Concurrent indirect, marché substitut.","Le pop-corn va avec la séance. C'est le marché complémentaire."]},"guide":{"id":"g-conc","q":"Pour une compagnie de taxis, les bus sont un concurrent…","a":["Indirect","Direct"],"h":"Vendent-ils la même chose, ou répondent-ils au même besoin autrement ?","e":"Les bus transportent aussi les gens, mais d'une autre façon."}}},{"id":"prod","nom":"Le produit et la démarche marketing","pre":["cible"],"rappel":["La démarche marketing part de la cible, puis construit l'offre avec les 4P.","Produit, prix, place, promotion.","Un produit se lit sur trois niveaux. La fonction de base, le produit concret, ce qui l'entoure."],"lecon":{"objectif":"Citer les 4P et lire un produit sur trois niveaux.","points":["On part de la cible et de ses attentes. Ensuite seulement, on construit l'offre.","Les 4P sont quatre décisions. Le produit (quoi), le prix (combien), la place (où on le vend), la promotion (comment on le fait connaître).","Un produit se lit sur trois niveaux. La fonction de base, le produit concret (matière, couleur, marque), ce qui l'entoure (garantie, service après-vente)."],"exemple":{"situation":"On analyse une montre en plastique coloré, vendue avec une garantie de deux ans.","etapes":["Fonction de base, lire l'heure.","Produit concret, le plastique coloré, le dessin, la marque.","Ce qui l'entoure, la garantie de deux ans."]},"guide":{"id":"g-prod","q":"La couleur et l'emballage d'un savon appartiennent à quel niveau ?","a":["Le produit concret","La fonction de base","Ce qui l'entoure"],"h":"Est-ce que le client les voit et les touche ?","e":"La couleur et l'emballage se voient et se touchent. C'est le produit concret."}}},{"id":"prix","nom":"Fixer un prix","pre":["prod"],"rappel":["Trois méthodes. Par les coûts, par la concurrence, par le client.","Prix par les coûts = coût + marge voulue.","Le prix est aussi un signal envoyé à la cible."],"lecon":{"objectif":"Calculer un prix par les coûts et comparer les trois méthodes.","points":["Par les coûts, on ajoute au coût la marge voulue. Par la concurrence, on regarde les produits comparables. Par le client, on cherche ce qu'il est prêt à payer.","Chaque méthode a une limite. On les compare avant de décider.","Le prix est un signal. Un prix bas vise un petit budget, un prix élevé annonce une qualité ou une image."],"exemple":{"situation":"Une gourde coûte 10 francs à produire. L'entreprise veut 40 % de marge sur ce coût. Les gourdes comparables coûtent entre 12 et 25 francs.","etapes":["40 % de 10 francs font 4 francs.","10 plus 4 font 14 francs. C'est le prix par les coûts.","Ce prix se situe entre 12 et 25 francs. Il tient face à la concurrence."]},"guide":{"id":"g-prix","q":"Un produit coûte 20 francs. L'entreprise ajoute 50 % de marge. Quel est le prix ?","a":["30 francs","25 francs","70 francs"],"h":"Calculez d'abord 50 % de 20 francs.","e":"50 % de 20 font 10. 20 plus 10 font 30 francs."}}},{"id":"place","nom":"Place et promotion","pre":["prod"],"rappel":["La place est le chemin par lequel le produit va jusqu'au client.","La promotion fait connaître l'offre et donne envie de l'acheter.","On les choisit là où se trouve la cible."],"lecon":{"objectif":"Choisir un canal de vente et un support de promotion adaptés à la cible.","points":["La place est le chemin du produit jusqu'au client. Vente directe, magasin partenaire, site internet ou plateforme en ligne.","Chaque canal a un avantage et une limite. Un magasin partenaire touche plus de clients, mais il garde une part du prix.","La promotion fait connaître l'offre. On choisit le support là où la cible passe son temps."],"exemple":{"situation":"Une association propose un cours de gymnastique aux retraités d'un quartier.","etapes":["Où passent-ils ? À la pharmacie, au marché, à la maison de quartier.","Une affiche à ces endroits et une annonce dans le journal local les touchent.","Une vidéo sur un réseau pour adolescents les manquerait."]},"guide":{"id":"g-place","q":"Une marque vend sur une grande plateforme en ligne. Quelle est la limite principale ?","a":["Une commission à payer","Aucun client ne peut la voir","Elle doit ouvrir un magasin"],"h":"La plateforme rend-elle ce service gratuitement ?","e":"La plateforme donne de la visibilité, mais elle prend une part du prix. Les concurrents sont aussi affichés à côté."}}},{"id":"coh","nom":"Une offre cohérente","pre":["prix","place"],"rappel":["Une offre est cohérente quand les quatre P servent la même cible.","Un seul P mal accordé peut faire échouer l'offre.","On vérifie chaque P avec la même question. Convient-il à la cible ?"],"lecon":{"objectif":"Repérer le P qui ne convient pas à la cible.","points":["Une offre est cohérente quand le produit, le prix, la place et la promotion servent la même cible.","Un seul P mal accordé peut faire échouer l'offre.","Pour vérifier, on prend les P un par un. Convient-il à la cible ?"],"exemple":{"situation":"Des carnets en cuir à 90 francs, pour des adultes, sont vendus dans une belle papeterie. Ils sont annoncés seulement par une vidéo pour adolescents.","etapes":["Le produit, le prix et la papeterie conviennent à des adultes au bon budget.","La vidéo touche des adolescents, pas la cible.","Le P mal accordé est la promotion."]},"guide":{"id":"g-coh","q":"Des goûters bon marché pour enfants sont vendus uniquement dans un bar ouvert dès 22 heures. Quel P est mal accordé ?","a":["La place","Le produit","Le prix"],"h":"Où vont les enfants et leurs parents ?","e":"Les familles ne vont pas dans un bar à 22 heures. C'est la place qui ne convient pas."}}},{"id":"eth","nom":"Les critères éthiques","pre":["offre"],"rappel":["Un critère éthique est un engagement volontaire, au-delà de la loi.","Trois domaines. Environnement, social, transparence.","Une promesse vérifiable contient un chiffre, une date et, si possible, un contrôle extérieur."],"lecon":{"objectif":"Distinguer la loi d'un engagement et juger si une promesse est vérifiable.","points":["Payer ses impôts ou déclarer ses employés est une obligation légale. Un critère éthique est un engagement volontaire, au-delà de la loi.","Les engagements se rangent dans trois domaines, l'environnement, le social et la transparence.","Une promesse vérifiable contient un chiffre, une date et, si possible, un contrôle extérieur.","L'écoblanchiment consiste à se montrer plus écologique qu'on ne l'est vraiment."],"exemple":{"situation":"Un magasin écrit « Nous aimons la nature ». Un autre écrit « D'ici un an, nous réduirons nos déchets d'un quart ».","etapes":["On cherche un chiffre. Seule la seconde phrase en a un, un quart.","On cherche une date. Seule la seconde en donne une, un an.","La première phrase est vague. La seconde est vérifiable."]},"guide":{"id":"g-eth","q":"Une entreprise déclare tous ses employés, comme la loi le demande. Est-ce un critère éthique ?","a":["Non, c'est une obligation légale","Oui, c'est un engagement volontaire"],"h":"Serait-elle sanctionnée si elle ne le faisait pas ?","e":"Elle serait sanctionnée. C'est la loi, pas un engagement volontaire."}}}],"questions":[{"id":"of1","c":"offre","k":"b","q":"Quels sont les quatre éléments d'une offre ?","a":["Produit, prix, lieu et horaires, services associés","Produit, client, fournisseur, concurrent","Âge, budget, mode de vie, lieu","Publicité, logo, vitrine, emballage"],"e":"Ce sont les éléments que le client regarde avant d'acheter.","w":{"2":"Ces éléments décrivent la cible."},"d":1},{"id":"of2","c":"offre","k":"b","q":"Qu'est-ce qu'un service associé ?","a":["Ce qui vient en plus du produit","Le produit le plus vendu","Un magasin partenaire","Une baisse de prix"],"e":"Livraison, conseil et garantie en sont des exemples."},{"id":"of3","c":"offre","k":"b","q":"Un garage prête une voiture pendant la réparation. De quel élément s'agit-il ?","a":["Un service associé","Le prix","Le lieu et les horaires","Le produit principal"],"e":"La voiture prêtée vient en plus de la réparation."},{"id":"of4","c":"offre","k":"t","type":"m","q":"Classez les éléments de l'offre d'un magasin de vélos.","opts":["Prix","Lieu et horaires","Service associé"],"items":[["Paiement en trois fois",0],["Ouvert le samedi jusqu'à 18 heures",1],["Premier contrôle offert après un mois",2],["À deux minutes de la gare",1]],"e":"Le paiement concerne le prix, la gare et le samedi le lieu et les horaires. Le contrôle vient en plus."},{"id":"of5","c":"offre","k":"t","q":"Deux cafés vendent le même cappuccino. L'un offre des fauteuils et du wifi, l'autre vend à emporter moins cher. Que peut-on dire ?","a":["Même produit, offres différentes","Même produit, même offre","Produits différents, même offre","Ils n'ont pas d'offre"],"e":"Le client choisit une offre complète, pas seulement un produit."},{"id":"of6","c":"offre","k":"t","q":"Une pharmacie ne peut pas baisser ses prix. Comment peut-elle quand même améliorer son offre ?","a":["Livrer les personnes âgées à domicile","Réduire ses heures d'ouverture","Supprimer le conseil","Vendre moins de médicaments"],"e":"Elle agit sur un autre élément, les services associés."},{"id":"of7","c":"offre","k":"t","q":"Un client dit « Le produit est bien, mais c'est fermé quand je sors du travail ». Que faut-il changer ?","a":["Les horaires","Le prix","Le produit","La garantie"],"e":"Le problème vient du moment où l'offre est disponible."},{"id":"ci1","c":"cible","k":"b","q":"Que veut dire segmenter ?","a":["Découper les clients en groupes qui se ressemblent","Choisir le groupe de clients que l'on veut servir","Baisser les prix pour attirer certains clients","Ouvrir plusieurs magasins dans la même ville"],"e":"On découpe d'abord, on choisit ensuite.","w":{"1":"C'est cibler."},"d":1},{"id":"ci2","c":"cible","k":"b","q":"Laquelle est une vraie description de cible ?","a":["Des apprentis au petit budget qui passent par la gare","Tous les habitants de la ville, sans aucune exception","Les gens qui aiment le café et les bonnes boissons","Les personnes qui achètent souvent dans les magasins"],"e":"Elle donne une situation, un budget et un lieu."},{"id":"ci3","c":"cible","k":"b","q":"« Achète un café chaque matin » décrit…","a":["Une habitude d'achat","Un lieu de vie","Un âge","Un budget"],"e":"Ce critère parle de la fréquence d'achat."},{"id":"ci4","c":"cible","k":"t","type":"m","q":"Associez chaque indice à une cible.","opts":["Clientèle aisée","Étudiants","Personnes qui passent avant le travail"],"items":[["Une boutique dans une rue de luxe",0],["Un tarif sur présentation de la carte d'étudiant",1],["Une ouverture à 6 heures",2]],"e":"Les choix de l'entreprise révèlent sa cible."},{"id":"ci5","c":"cible","k":"t","q":"Un magasin sans caisse, avec paiement par application, ouvre près d'une université. Qui vise-t-il ?","a":["Des jeunes pressés, à l'aise avec le téléphone","Des retraités qui paient en espèces","Des familles qui remplissent un grand chariot","Des touristes en voyage organisé"],"e":"Le lieu, l'application et l'absence de caisse sont trois indices."},{"id":"ci6","c":"cible","k":"t","q":"Une salle d'escalade repère trois groupes, enfants, étudiants et sportifs confirmés. Elle décide de servir les étudiants. Qu'a-t-elle fait dans l'ordre ?","a":["Segmenter, puis cibler","Cibler, puis segmenter","Segmenter deux fois","Cibler sans segmenter"],"e":"Elle a découpé les clients en trois groupes, puis elle en a choisi un."},{"id":"ci7","c":"cible","k":"t","q":"Un restaurateur dit « Je vise tout le monde, comme cela je ne perds personne ». Quel est le risque ?","a":["Son offre ne convient vraiment à personne","Il aura trop de clients dès le premier jour","Ses prix seront forcément trop bas","La loi peut lui interdire d'ouvrir"],"e":"Sans cible, on ne sait ni quel prix, ni quel horaire, ni quel menu choisir."},{"id":"co1","c":"conc","k":"b","q":"Qu'est-ce qu'un concurrent indirect ?","a":["Il répond au même besoin d'une autre façon","Il vend exactement la même chose","Il livre des marchandises à l'entreprise","Il travaille dans l'entreprise"],"e":"Pour un taxi, le bus en est un exemple.","w":{"1":"C'est un concurrent direct."},"d":1},{"id":"co2","c":"conc","k":"b","q":"Pour un kiosque de gare, un autre kiosque de la même gare est…","a":["Un concurrent direct","Un concurrent indirect","Un fournisseur","Un partenaire complémentaire"],"e":"Il vend la même chose aux mêmes clients."},{"id":"co3","c":"conc","k":"b","q":"Que contient le marché complémentaire ?","a":["Les produits qui vont avec le nôtre","Les produits semblables au nôtre","Les produits qui remplacent le nôtre","Les produits invendus"],"e":"Pour un cinéma, le pop-corn et les boissons."},{"id":"co4","c":"conc","k":"t","type":"m","q":"Pour une boulangerie, classez chaque commerce.","opts":["Concurrent direct","Concurrent indirect","Complémentaire"],"items":[["Une autre boulangerie dans la rue",0],["Un stand de kebab à midi",1],["Un vendeur de confitures",2]],"e":"L'autre boulangerie vend la même chose. Le kebab nourrit aussi à midi. La confiture se mange avec le pain."},{"id":"co5","c":"conc","k":"t","q":"Une salle de sport à Genève et une salle de sport à Zurich sont-elles concurrentes ?","a":["Non, elles n'ont pas les mêmes clients","Oui, elles vendent la même chose","Oui, toutes les salles sont concurrentes","Non, car le sport est un service"],"e":"Les clients doivent pouvoir choisir entre les deux. Ici, la distance l'empêche."},{"id":"co6","c":"conc","k":"t","q":"Un vendeur de cahiers affirme qu'il n'a aucun concurrent, car il est seul dans le quartier. Qui oublie-t-il ?","a":["Les applications de prise de notes","Les élèves du quartier","Son fournisseur de papier","Le magasin de chaussures voisin"],"e":"Les applications répondent au même besoin autrement. C'est un concurrent indirect."},{"id":"co7","c":"conc","k":"t","q":"Un vendeur de vélos s'associe avec un vendeur de casques. Pourquoi est-ce une bonne idée ?","a":["Les deux produits se vendent bien ensemble","Le casque remplace le vélo","Ils sont concurrents directs","Le casque est moins cher à produire"],"e":"Le casque appartient au marché complémentaire du vélo."},{"id":"pr1","c":"prod","k":"b","q":"Quels sont les 4P ?","a":["Produit, prix, place, promotion","Produit, prix, personnel, publicité","Prix, place, patron, produit","Promotion, place, profit, public"],"e":"Ce sont les quatre décisions qui construisent l'offre.","d":1},{"id":"pr2","c":"prod","k":"b","q":"Par quoi commence la démarche marketing ?","a":["Par la cible et ses attentes","Par la fabrication du produit","Par le choix du prix","Par la publicité"],"e":"Beaucoup de projets échouent parce qu'ils partent du produit."},{"id":"pr3","c":"prod","k":"b","q":"Une garantie de deux ans appartient à quel niveau du produit ?","a":["Ce qui l'entoure","La fonction de base","Le produit concret","La promotion"],"e":"La garantie accompagne le produit. On ne la voit pas sur l'objet."},{"id":"pr4","c":"prod","k":"t","type":"m","q":"À quel P appartient chaque décision ?","opts":["Produit","Prix","Place","Promotion"],"items":[["Vendre au marché le samedi",2],["Choisir un emballage en carton",0],["Coller une affiche à l'école",3],["Demander 12 francs",1]],"e":"Quoi, combien, où et comment le faire connaître."},{"id":"pr5","c":"prod","k":"t","q":"On analyse un sac à dos. Quelle est sa fonction de base ?","a":["Transporter des affaires","Être de couleur bleue","Être garanti trois ans","Porter un logo connu"],"e":"C'est le besoin que le produit satisfait."},{"id":"pr6","c":"prod","k":"t","q":"Sami a déjà fabriqué 200 bougies. Il se demande maintenant qui pourrait les acheter. Quelle étape a-t-il sautée ?","a":["Le choix de la cible","Le choix de la couleur","La fabrication","La livraison"],"e":"La démarche marketing part de la cible, pas du produit."},{"id":"pr7","c":"prod","k":"t","q":"Deux trottinettes identiques sont vendues au même prix. L'une est réparée gratuitement pendant un an. Sur quel niveau diffèrent-elles ?","a":["Ce qui entoure le produit","La fonction de base","Le produit concret","Aucun, elles sont identiques"],"e":"La réparation gratuite est un service après-vente."},{"id":"px1","c":"prix","k":"b","q":"Quelles sont les trois méthodes pour fixer un prix ?","a":["Par les coûts, la concurrence, le client","Par le produit, la place, la promotion","Par la météo, la saison, la mode","Par le hasard, l'habitude, l'envie"],"e":"On compare les trois avant de décider.","d":1},{"id":"px2","c":"prix","k":"b","q":"Un objet coûte 10 francs. L'entreprise ajoute une marge de 30 %. Quel est le prix ?","a":["13 francs","40 francs","10.30 francs","7 francs"],"e":"30 % de 10 francs font 3 francs. 10 plus 3 font 13 francs."},{"id":"px3","c":"prix","k":"b","q":"Quelle est la limite du prix par les coûts ?","a":["Il peut dépasser ce que le client accepte","Il oblige à vendre à perte","Il est impossible à calculer","Il ignore le coût du produit"],"e":"Ce calcul ne regarde ni le client ni les concurrents."},{"id":"px4","c":"prix","k":"t","q":"Un sac coûte 40 francs à produire et l'entreprise veut 50 % de marge. Les sacs comparables coûtent 45 francs. Quel est le problème ?","a":["Le prix par les coûts, 60 francs, est bien plus cher","Le prix par les coûts, 45 francs, est trop bas","Le prix par les coûts, 90 francs, est trop élevé","Il n'y a aucun problème, les prix sont égaux"],"e":"50 % de 40 font 20. Le prix serait de 60 francs, contre 45 francs chez les concurrents."},{"id":"px5","c":"prix","k":"t","type":"m","q":"Quelle méthode chacun utilise-t-il ?","opts":["Coûts","Concurrence","Client"],"items":[["« Mon voisin vend à 8 francs, je vends à 7.90. »",1],["« Cela me coûte 5 francs, j'ajoute 2 francs. »",0],["« J'ai demandé à 50 passants combien ils paieraient. »",2]],"e":"On part de ses coûts, des prix des autres, ou de ce que le client accepte."},{"id":"px6","c":"prix","k":"t","q":"Un parfum passe de 90 à 9 francs. Certains clients n'en veulent plus. Pourquoi ?","a":["Un prix très bas peut faire douter de la qualité","Un prix très bas augmente toujours la qualité","Un parfum ne peut pas changer de prix","Les clients préfèrent toujours payer plus"],"e":"Le prix est un signal. Il doit correspondre à l'image du produit."},{"id":"px7","c":"prix","k":"t","q":"Une école de langues propose un paiement mensuel au lieu d'une grosse somme. Quelle cible vise-t-elle ?","a":["Des clients au budget limité","Une clientèle très aisée","Des clients qui veulent un cours gratuit","Des entreprises étrangères"],"e":"Étaler le paiement rend l'offre accessible."},{"id":"pl1","c":"place","k":"b","q":"Dans les 4P, que veut dire la place ?","a":["Le chemin du produit jusqu'au client","Le nombre de places assises","Le rang de l'entreprise sur son marché","La publicité dans la rue"],"e":"On parle aussi de distribution.","d":1},{"id":"pl2","c":"place","k":"b","q":"Quel est le but de la promotion ?","a":["Faire connaître l'offre et donner envie","Fixer le prix de vente","Fabriquer le produit","Livrer le produit au client"],"e":"La promotion ne se limite pas aux rabais."},{"id":"pl3","c":"place","k":"b","q":"Comment choisit-on un support de promotion ?","a":["Là où la cible passe son temps","Là où les concurrents ne sont pas","Toujours sur les réseaux sociaux","Toujours le moins cher"],"e":"Un support bon marché ne sert à rien si la cible ne le voit pas."},{"id":"pl4","c":"place","k":"t","type":"m","q":"Quel support pour quelle cible ?","opts":["Retraités du quartier","Adolescents"],"items":[["Une annonce dans le journal local",0],["Une courte vidéo sur un réseau social",1],["Une affiche à la pharmacie",0],["Une publicité dans un jeu en ligne",1]],"e":"On place le message là où la cible le verra."},{"id":"pl5","c":"place","k":"t","q":"Une savonnière vend au marché et garde tout le prix. Un magasin lui propose de vendre ses savons, contre 30 % du prix. Pourquoi pourrait-elle accepter ?","a":["Elle toucherait beaucoup plus de clients","Elle gagnerait plus sur chaque savon","Elle n'aurait plus de savons à fabriquer","Le magasin fixerait la qualité"],"e":"Elle gagne moins par savon, mais elle peut en vendre davantage."},{"id":"pl6","c":"place","k":"t","q":"Un magasin de jouets fait sa publicité uniquement à la radio à minuit. Que lui conseiller ?","a":["Choisir un moment où les parents écoutent","Garder l'horaire, il est moins cher","Vendre ses jouets à minuit","Baisser le prix des jouets"],"e":"La cible est formée de parents. À minuit, peu d'entre eux écoutent."},{"id":"pl7","c":"place","k":"t","q":"Une marque vend sur son propre site plutôt que sur une grande plateforme. Quel est son avantage ?","a":["Elle ne paie pas de commission à la plateforme","Elle est vue par beaucoup plus de clients","Elle n'a plus de colis à envoyer","Elle n'a plus besoin de promotion"],"e":"La limite est qu'elle doit attirer elle-même les clients sur son site."},{"id":"ch1","c":"coh","k":"b","q":"Quand une offre est-elle cohérente ?","a":["Quand les quatre P servent la même cible","Quand le prix est le plus bas du marché","Quand chaque P vise une cible différente","Quand la publicité est partout"],"e":"On vérifie chaque P en pensant à la même cible.","d":1},{"id":"ch2","c":"coh","k":"b","q":"Que se passe-t-il si un seul P est mal accordé ?","a":["L'offre peut échouer","Les trois autres suffisent toujours","Le produit devient gratuit","La cible change toute seule"],"e":"Un bon produit que la cible ne voit jamais ne se vend pas."},{"id":"ch3","c":"coh","k":"b","q":"Quelle question pose-t-on pour vérifier chaque P ?","a":["Convient-il à la cible ?","Est-il original ?","Plaît-il au patron ?","Est-il le moins cher ?"],"e":"La cible est le point commun des quatre P."},{"id":"ch4","c":"coh","k":"t","q":"Un sac cousu main à 280 francs, pour une clientèle aisée, est vendu dans une brocante. Quel P est mal accordé ?","a":["La place","Le produit","Le prix","La promotion"],"e":"La clientèle aisée ne cherche pas ce type de sac dans une brocante."},{"id":"ch5","c":"coh","k":"t","q":"Un abonnement de fitness pour apprentis coûte 180 francs par mois. La salle est près de l'école et la publicité passe sur leurs réseaux. Quel P revoir ?","a":["Le prix","La place","La promotion","Aucun"],"e":"Des apprentis ont un budget limité. Le lieu et la publicité conviennent."},{"id":"ch6","c":"coh","k":"t","type":"m","q":"La cible est formée de familles au budget moyen. Ce choix convient-il ?","opts":["Convient","Ne convient pas"],"items":[["Un menu enfant à petit prix",0],["Une ouverture seulement après 22 heures",1],["Une affiche à l'école primaire",0],["Un menu unique à 120 francs",1]],"e":"Le prix, l'horaire et le support doivent convenir à des parents avec enfants."},{"id":"ch7","c":"coh","k":"t","q":"Une marque de skateboards pour adolescents change de cible et vise les parents qui achètent les cadeaux. Que doit-elle revoir ?","a":["Les quatre P, car la cible a changé","Seulement le prix, le reste ne bouge pas","Rien, le produit est le même","Seulement la couleur des planches"],"e":"Quand la cible change, on revérifie chaque P. Certains resteront peut-être identiques."},{"id":"et1","c":"eth","k":"b","q":"Qu'est-ce qu'un critère éthique ?","a":["Un engagement volontaire, au-delà de la loi","Une règle imposée à tous par la loi","Une publicité qui donne une bonne image","Un prix plus élevé que chez les concurrents"],"e":"L'entreprise n'est pas obligée de le prendre.","w":{"1":"C'est une obligation légale."},"d":1},{"id":"et2","c":"eth","k":"b","q":"Quels sont les trois domaines d'engagement ?","a":["Environnement, social, transparence","Produit, prix, promotion","Primaire, secondaire, tertiaire","Humain, matériel, financier"],"e":"On peut y ranger presque tous les engagements."},{"id":"et3","c":"eth","k":"b","q":"Quelle promesse est vérifiable ?","a":["« 70 % de nos fournisseurs sont à moins de 100 km »","« Nous aimons beaucoup notre belle région et ses produits »","« Nous privilégions toujours les produits locaux »","« Nous sommes une entreprise responsable »"],"e":"Elle contient un chiffre que l'on peut contrôler."},{"id":"et4","c":"eth","k":"t","type":"m","q":"Obligation légale ou engagement volontaire ?","opts":["Obligation légale","Engagement volontaire"],"items":[["Déclarer ses employés",0],["Publier l'origine de chaque produit au-delà des règles",1],["Payer ses impôts",0],["Offrir ses invendus à une association",1]],"e":"L'entreprise serait-elle sanctionnée si elle ne le faisait pas ? Si oui, c'est la loi."},{"id":"et5","c":"eth","k":"t","q":"Une chaîne affiche en grand sa collection écologique, deux modèles sur trois cents. Que faut-il penser ?","a":["Un détail vrai fait oublier le reste de l'offre","Toute la chaîne est devenue écologique","La collection n'existe pas","C'est une obligation légale"],"e":"La part est minuscule. C'est un signe possible d'écoblanchiment."},{"id":"et6","c":"eth","k":"t","q":"Une marque invente elle-même le logo « emballage responsable ». Pourquoi rester prudent ?","a":["Personne d'extérieur ne l'a contrôlé","Un logo est toujours interdit","Un emballage ne peut pas être responsable","Le logo est sans doute trop petit"],"e":"Un label a de la valeur quand un organisme indépendant le vérifie."},{"id":"et7","c":"eth","k":"t","q":"Une pizzeria dit lutter contre le gaspillage. Quelle action est la plus vérifiable ?","a":["Peser les invendus et afficher le total du mois","Faire plus attention en cuisine","Écrire « zéro gaspillage » sur le menu","Choisir un logo vert"],"e":"Le chiffre permet de suivre le progrès."}],"cas_final":{"texte":"Situation fictive. Inès veut lancer « Pause Fraîche », des salades de fruits en pot, pour les apprentis d'une école professionnelle. Un pot lui coûte 4 francs. Elle veut une marge de 25 % sur ce coût. Elle pense les vendre dans une épicerie de luxe du centre-ville et coller des affiches à l'école. En face de l'école, un kiosque vend des barres chocolatées. Sur ses pots, elle veut écrire « Nous respectons la planète ».","questions":[{"id":"f1","c":"prix","k":"t","q":"Quel est le prix de vente par les coûts ?","a":["5 francs","4.25 francs","29 francs","3 francs"],"e":"25 % de 4 francs font 1 franc. 4 plus 1 font 5 francs."},{"id":"f2","c":"coh","k":"t","q":"Quel P est mal accordé à la cible ?","a":["La place","Le produit","Le prix","La promotion"],"e":"Les apprentis ne vont pas acheter leur pause dans une épicerie de luxe du centre-ville."},{"id":"f3","c":"conc","k":"t","q":"Le kiosque et ses barres chocolatées sont…","a":["Un concurrent indirect","Un concurrent direct","Un fournisseur","Un marché complémentaire"],"e":"Les barres répondent au même besoin, une collation à la pause, mais autrement."},{"id":"f4","c":"eth","k":"t","q":"Comment rendre sa phrase vérifiable ?","a":["« Dès mars, tous nos pots seront consignés »","« Nous respectons beaucoup la planète et la nature »","« La planète est notre priorité de chaque jour »","« Nos pots sont bons pour la nature »"],"e":"Une date et une action précise permettent de contrôler la promesse."}]}}</script>
+<script>
+(function(){
+"use strict";
+var CLE = "maitrise-reponse-marketing:v1";
+var D = JSON.parse(document.getElementById("mm-donnees").textContent);
+var COMPETENCES = D.competences, QUESTIONS = D.questions, CAS_FINAL = D.cas_final;
+var CFG = Object.assign({cible:3,focus:2,parFocus:3,revisions:2,ok2:2,ok3:3}, D.config || {});
+var CIBLE = CFG.cible, memoire = null;
+var LIBELLES = ["À découvrir","Premiers pas","En progrès","Acquis","Solide dans le temps","Validé à l'oral"];
+function lire(){ try { var s = localStorage.getItem(CLE); if (s) return JSON.parse(s); } catch(e){} return memoire; }
+function ecrire(){ memoire = S; try { localStorage.setItem(CLE, JSON.stringify(S)); } catch(e){} }
+function neuf(){ var a = {}; COMPETENCES.forEach(function(c){ a[c.id] = []; }); return {v:1, diag:false, att:a, seen:{}, off:0, final:null, lu:{}, dok:{}}; }
+var S = lire() || neuf();
+COMPETENCES.forEach(function(c){ if (!S.att[c.id]) S.att[c.id] = []; });
+if (!S.lu) S.lu = {}; if (!S.dok) S.dok = {};
+/* Carte des notions (26.12.2026). Active seulement si le chapitre déclare des prérequis (pre) ou des leçons (lecon). Sinon, rien ne change. */
+var CARTE = COMPETENCES.some(function(c){ return (c.pre && c.pre.length) || c.lecon; });
+var app = document.getElementById("mm-app");
+var PARID = {}; QUESTIONS.concat(CAS_FINAL ? CAS_FINAL.questions : []).forEach(function(q){ PARID[q.id] = q; });
+function aujourdhui(){ var d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000) + (S.off || 0); }
+function el(t, a, k){ var e = document.createElement(t); if (a) for (var n in a){ if (n === "text") e.textContent = a[n]; else if (n === "cls") e.className = a[n]; else if (n.slice(0,2) === "on") e.addEventListener(n.slice(2), a[n]); else e.setAttribute(n, a[n]); } (k || []).forEach(function(c){ if (c) e.appendChild(typeof c === "string" ? document.createTextNode(c) : c); }); return e; }
+function melange(a){ a = a.slice(); for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function comp(id){ for (var i = 0; i < COMPETENCES.length; i++) if (COMPETENCES[i].id === id) return COMPETENCES[i]; }
+function vider(){ app.innerHTML = ""; window.scrollTo(0, 0); }
+
+/* ---------- niveaux, recalculés à partir de l'historique ---------- */
+function niveau(cid){
+  var A = S.att[cid] || []; if (!A.length) return 0;
+  var ok = A.filter(function(x){ return x.ok; });
+  var jours = {}; ok.forEach(function(x){ jours[x.d] = 1; }); var nj = Object.keys(jours).length;
+  var der = A.slice(-4), taux = der.filter(function(x){ return x.ok; }).length / der.length;
+  var L = 0;
+  if (ok.length >= 1) L = 1;
+  if (ok.length >= CFG.ok2 && taux >= 0.5 && ok.some(function(x){ return !x.h; })) L = 2;
+  if (L >= 2 && nj >= 2 && taux >= 0.75 && ok.length >= CFG.ok3) L = 3;
+  if (L >= 3 && nj >= 3 && taux >= 0.75 && ok.some(function(x){ return x.k === "t" && !x.h; }) && ok.some(function(x){ return x.rv; })) L = 4;
+  return L;
+}
+function attendUnJour(cid){
+  var A = S.att[cid] || [], ok = A.filter(function(x){ return x.ok; }), jours = {}; ok.forEach(function(x){ jours[x.d] = 1; });
+  var der = A.slice(-4), taux = der.length ? der.filter(function(x){ return x.ok; }).length / der.length : 0, L = niveau(cid), nj = Object.keys(jours).length;
+  return (L === 2 && nj < 2 && taux >= 0.75 && ok.length >= CFG.ok3) || (L === 3 && nj < 3 && taux >= 0.75);
+}
+function base(cid){ return niveau(cid) >= 2 || !!S.dok[cid]; }
+function ouvert(cid){ if (!CARTE) return true; return (S.att[cid] || []).length > 0 || (comp(cid).pre || []).every(base); }  /* une notion déjà travaillée reste ouverte (progressions antérieures à la carte) */
+function ouverts(){ var o = {}; COMPETENCES.forEach(function(c){ o[c.id] = ouvert(c.id); }); return o; }
+var PROF = {}; function prof(cid){ if (PROF[cid] !== undefined) return PROF[cid]; PROF[cid] = 0; var p = comp(cid).pre || []; var m = p.length ? 1 + Math.max.apply(null, p.map(prof)) : 0; PROF[cid] = m; return m; }
+function etatNotion(cid){ var L = niveau(cid); if (L >= CIBLE) return "acquis"; if (L >= 1 || S.dok[cid]) return "encours"; return ouvert(cid) ? "dispo" : "verrou"; }
+var LIB_ETAT = {acquis:"Acquis", encours:"En cours", dispo:"Disponible", verrou:"À débloquer"};
+function debloque(cid){ return COMPETENCES.filter(function(c){ return (c.pre || []).indexOf(cid) >= 0; }); }
+function niveaux(){ var o = {}; COMPETENCES.forEach(function(c){ o[c.id] = niveau(c.id); }); return o; }
+function noter(q, ok, o){ S.att[q.c].push({d:aujourdhui(), ok:ok, k:q.k, h:!!o.h, rv:!!o.rv}); S.seen[q.id] = aujourdhui(); ecrire(); }
+
+/* ---------- choix des questions ---------- */
+function reserve(cid){ return QUESTIONS.filter(function(q){ return q.c === cid; }); }
+function choisir(cid, n, exclure){
+  var L = niveau(cid), t = aujourdhui();
+  var p = melange(reserve(cid).filter(function(q){ return !exclure[q.id]; })).sort(function(a, b){
+    var sa = S.seen[a.id] === undefined ? -1 : S.seen[a.id], sb = S.seen[b.id] === undefined ? -1 : S.seen[b.id];
+    var ta = sa === t ? 1 : 0, tb = sb === t ? 1 : 0; if (ta !== tb) return ta - tb;
+    var ka = L < 2 ? (a.k === "b" ? 0 : 1) : (a.k === "t" ? 0 : 1), kb = L < 2 ? (b.k === "b" ? 0 : 1) : (b.k === "t" ? 0 : 1); if (ka !== kb) return ka - kb;
+    return sa - sb;
+  });
+  var r = p.slice(0, n); r.sort(function(a, b){ return (a.k === "b" ? 0 : 1) - (b.k === "b" ? 0 : 1); });
+  r.forEach(function(q){ exclure[q.id] = 1; }); return r;
+}
+function dernierJour(cid){ var A = S.att[cid]; return A.length ? A[A.length - 1].d : -1; }
+function seance(seule){
+  var lv = niveaux(), ex = {}, focus = [];
+  if (seule) focus = [seule];
+  else {
+    var ordre = COMPETENCES.slice();
+    if (CARTE) ordre = ordre.filter(function(c){ return ouvert(c.id); }).sort(function(a, b){ return ((lv[a.id] > 0 ? 0 : 1) - (lv[b.id] > 0 ? 0 : 1)) || (prof(a.id) - prof(b.id)) || (COMPETENCES.indexOf(a) - COMPETENCES.indexOf(b)); });
+    ordre.forEach(function(c){ if (focus.length < CFG.focus && lv[c.id] < CIBLE) focus.push(c.id); });
+    if (!focus.length){ var bas = COMPETENCES.filter(function(c){ return ouvert(c.id); }).sort(function(a, b){ return lv[a.id] - lv[b.id]; })[0]; if (lv[bas.id] < 4) focus = [bas.id]; }
+  }
+  var par = seule ? 6 : (focus.length === 1 ? CFG.parFocus * CFG.focus : CFG.parFocus);
+  var groupes = focus.map(function(f){ return choisir(f, par, ex).map(function(q){ return {q:q, rv:false}; }); });
+  var items = [], mx = Math.max.apply(null, groupes.map(function(g){ return g.length; }).concat([0]));
+  for (var i = 0; i < mx; i++) groupes.forEach(function(g){ if (g[i]) items.push(g[i]); });
+  var autres = COMPETENCES.filter(function(c){ return focus.indexOf(c.id) < 0 && S.att[c.id].length; }).sort(function(a, b){ return dernierJour(a.id) - dernierJour(b.id); });
+  var nrev = focus.length ? CFG.revisions : 8, rev = [], k = 0;
+  while (rev.length < nrev && autres.length && k < 20){ var c = autres[k % autres.length]; var pris = choisir(c.id, 1, ex); if (pris.length) rev.push(pris[0]); k++; }
+  var R = rev.map(function(q){ return {q:q, rv:true}; });
+  if (!focus.length) return {focus:[], items:melange(R)};
+  R.forEach(function(r, j){ var pos = Math.round((j + 1) * items.length / (R.length + 1)) + j; items.splice(Math.min(pos, items.length), 0, r); });
+  return {focus:focus, items:items};
+}
+
+/* ---------- carte des compétences ---------- */
+function cases(L){ var d = el("div", {cls:"mm-cases", "aria-hidden":"true"}); for (var i = 1; i <= 5; i++) d.appendChild(el("span", {cls:"mm-case" + (i <= L ? " mm-on" : "") + (i === CIBLE ? " mm-cible" : "")})); return d; }
+function accueil(msg){
+  vider(); var lv = niveaux();
+  if (!S.diag){
+    app.appendChild(el("section", {cls:"mm-carte"}, [
+      el("h2", {text:"Où en êtes-vous\u00a0?"}),
+      el("p", {text:"Ce parcours vous fait travailler les " + COMPETENCES.length + " compétences du chapitre jusqu'à ce qu'elles soient acquises, en quelques séances de dix minutes."}),
+      el("p", {text:"On commence par " + COMPETENCES.length + " questions, une par compétence, pour voir ce que vous savez déjà. Répondez seul·e, sans votre dossier. Se tromper ici n'a aucune conséquence."}),
+      CARTE ? el("p", {text:"Les notions du chapitre forment une carte. Chacune s'appuie sur les précédentes. Ce que vous savez déjà ouvre directement les notions suivantes, et chaque nouvelle notion commence par une courte leçon."}) : null,
+      el("div", {cls:"mm-rang"}, [el("button", {cls:"mm-btn", type:"button", text:"Commencer le diagnostic →", onclick:diagnostic})])
+    ])); outils(); return;
+  }
+  var somme = 0; COMPETENCES.forEach(function(c){ somme += Math.min(lv[c.id], CIBLE); });
+  var pct = Math.round(somme / (COMPETENCES.length * CIBLE) * 100);
+  var tout = COMPETENCES.every(function(c){ return lv[c.id] >= CIBLE; });
+  var s = seance(null);
+  var carte = el("section", {cls:"mm-carte"});
+  if (msg) carte.appendChild(el("p", {text:msg}));
+  carte.appendChild(el("h2", {text:CARTE ? "Ma carte des notions" : "Ma carte de compétences"}));
+  carte.appendChild(el("div", {cls:"mm-global"}, [el("div", {cls:"mm-piste", role:"img", "aria-label":"Objectif du chapitre atteint à " + pct + " %"}, [el("div", {cls:"mm-plein", style:"width:" + pct + "%"})]), el("span", {cls:"mm-pct", text:pct + " %"})]));
+  if (CARTE){ carte.appendChild(graphe(s)); carte.appendChild(el("h3", {style:"margin:22px 0 0;font-size:1.1rem", text:"Mes niveaux"})); }
+  COMPETENCES.forEach(function(c){
+    var L = lv[c.id], ouv = ouvert(c.id);
+    var nom = el("div", {cls:"mm-nom"}, [c.nom + " ", c.cours ? el("small", {text:"(cours " + c.cours + ")"}) : null]);
+    if (s.focus.indexOf(c.id) >= 0) nom.appendChild(el("span", {cls:"mm-suite", text:"prochaine séance"}));
+    carte.appendChild(el("div", {cls:"mm-comp"}, [
+      nom,
+      ouv ? el("button", {cls:"mm-petit", type:"button", text:"S'entraîner", "aria-label":"S'entraîner, " + c.nom, onclick:function(){ lancer(c.id); }})
+          : el("span", {cls:"mm-libniv", style:"grid-column:2;grid-row:1/3", text:"À débloquer"}),
+      el("div", {cls:"mm-niv"}, [cases(L), el("span", {cls:"mm-libniv", text:"Niveau " + L + " sur 5, " + LIBELLES[L].toLowerCase()})])
+    ]));
+  });
+  var bf = el("button", {cls:"mm-btn mm-second", type:"button", text:tout ? "Évaluation finale →" : "Évaluation finale (à débloquer)", onclick:finale});
+  if (!tout || !CAS_FINAL){ bf.disabled = true; bf.title = "Toutes les compétences doivent atteindre le niveau " + CIBLE + "."; }
+  carte.appendChild(el("div", {cls:"mm-rang"}, [el("button", {cls:"mm-btn", type:"button", text:"Séance du jour →", onclick:function(){ lancer(null); }}), bf]));
+  if (S.final && S.final.ok) carte.appendChild(el("p", {cls:"mm-doux", style:"margin-top:12px", text:"Évaluation finale réussie (" + S.final.score + " sur " + S.final.sur + "). Continuez les séances pour garder vos acquis."}));
+  app.appendChild(carte);
+  if (CARTE) tracerLiens();
+  var leg = el("ul", {cls:"mm-legende"});
+  [["1","au moins une bonne réponse"],["2",CFG.ok2 + " bonnes réponses, dont une sans indice"],["3","réussi lors de deux jours différents, avec au moins " + CFG.ok3 + " bonnes réponses. C'est l'objectif du chapitre (case bordée de noir)"],["4","réussi lors de trois jours différents, avec une question difficile et une révision"],["5","validé à l'oral avec votre enseignant"]].forEach(function(x){ leg.appendChild(el("li", {text:"Niveau " + x[0] + ", " + x[1] + "."})); });
+  app.appendChild(el("section", {cls:"mm-carte"}, [el("h2", {text:"Comment monter de niveau\u00a0?"}), el("p", {cls:"mm-doux", text:"Les niveaux se gagnent en répondant juste plusieurs fois, sur plusieurs jours. Des questions sur les compétences déjà travaillées reviennent sans prévenir. Si vous ne les réussissez plus, le niveau redescend. Votre progression reste sur cet appareil. Pour la reprendre ailleurs, utilisez «\u00a0Transférer ma progression\u00a0» sur l'accueil d'Espace cours."}), leg]));
+  outils();
+}
+
+/* ---------- carte des notions (graphe des prérequis) ---------- */
+var CHOIX = null;
+function graphe(s){
+  var g = el("div", {cls:"mm-graphe", id:"mm-graphe"}), couches = [];
+  COMPETENCES.forEach(function(c){ var p = prof(c.id); (couches[p] = couches[p] || []).push(c); });
+  /* ordre dans chaque rangée selon la position moyenne des prérequis, pour éviter que les liens se croisent */
+  var pos = {};
+  couches.forEach(function(couche, k){
+    if (k > 0) couche.sort(function(a, b){
+      function m(c){ var p = (c.pre || []).filter(function(x){ return pos[x] !== undefined; }); return p.length ? p.reduce(function(s, x){ return s + pos[x]; }, 0) / p.length : 0.5; }
+      return m(a) - m(b);
+    });
+    couche.forEach(function(c, i){ pos[c.id] = (i + 0.5) / couche.length; });
+  });
+  if (!CHOIX || !comp(CHOIX)) CHOIX = s.focus[0] || COMPETENCES[0].id;
+  g.appendChild(document.createElementNS("http://www.w3.org/2000/svg", "svg")).setAttribute("aria-hidden", "true");
+  couches.forEach(function(couche){
+    var r = el("div", {cls:"mm-couche"});
+    couche.forEach(function(c){
+      var e = etatNotion(c.id);
+      r.appendChild(el("button", {cls:"mm-noeud mm-" + e, type:"button", "data-id":c.id, "aria-pressed":String(c.id === CHOIX), "aria-label":c.nom + ", " + LIB_ETAT[e], onclick:function(){ CHOIX = c.id; Array.prototype.forEach.call(document.querySelectorAll(".mm-noeud"), function(x){ x.setAttribute("aria-pressed", String(x.getAttribute("data-id") === c.id)); }); var ancien = document.querySelector(".mm-detail"); if (ancien) ancien.parentNode.replaceChild(detail(c.id), ancien); }}, [c.nom, el("small", {text:(e === "verrou" ? "🔒 " : e === "acquis" ? "✓ " : "") + LIB_ETAT[e]})]));
+    });
+    g.appendChild(r);
+  });
+  var bloc = el("div", {}, [g]);
+  var leg = el("ul", {cls:"mm-etats", "aria-label":"Légende"});
+  ["acquis","encours","dispo","verrou"].forEach(function(e){ leg.appendChild(el("li", {}, [el("span", {cls:"mm-pastille mm-" + e, "aria-hidden":"true"}), LIB_ETAT[e]])); });
+  bloc.appendChild(leg);
+  bloc.appendChild(detail(CHOIX));
+  return bloc;
+}
+function nomsListe(l){ return l.map(function(c){ return c.nom; }).join(", "); }
+function detail(cid){
+  var c = comp(cid), e = etatNotion(cid), d = el("div", {cls:"mm-detail", "aria-live":"polite"});
+  d.appendChild(el("span", {cls:"mm-theme", text:LIB_ETAT[e]}));
+  d.appendChild(el("h3", {style:"margin-top:10px", text:c.nom}));
+  if (c.lecon && c.lecon.objectif) d.appendChild(el("p", {text:"Objectif. " + c.lecon.objectif}));
+  var pre = (c.pre || []).map(comp);
+  if (pre.length) d.appendChild(el("p", {cls:"mm-doux", text:"S'appuie sur " + nomsListe(pre) + "."}));
+  var sui = debloque(cid);
+  if (sui.length) d.appendChild(el("p", {cls:"mm-doux", text:"Ouvre ensuite " + nomsListe(sui) + "."}));
+  if (e === "verrou"){
+    var manque = pre.filter(function(p){ return !base(p.id); });
+    d.appendChild(el("p", {text:"Pour l'ouvrir, atteignez le niveau 2 en " + nomsListe(manque) + "."}));
+  } else {
+    var rang = el("div", {cls:"mm-rang", style:"margin-top:10px"});
+    if (c.lecon) rang.appendChild(el("button", {cls:"mm-petit", type:"button", text:S.lu[cid] !== undefined ? "Revoir la leçon" : "Voir la leçon", onclick:function(){ lecon(cid, true); }}));
+    rang.appendChild(el("button", {cls:"mm-petit", type:"button", text:"S'entraîner sur cette notion", onclick:function(){ lancer(cid); }}));
+    d.appendChild(rang);
+  }
+  return d;
+}
+function tracerLiens(){
+  var g = document.getElementById("mm-graphe"); if (!g) return;
+  var svg = g.querySelector("svg"), b = g.getBoundingClientRect(); svg.innerHTML = "";
+  COMPETENCES.forEach(function(c){
+    var n = g.querySelector('[data-id="' + c.id + '"]'); if (!n) return; var r = n.getBoundingClientRect();
+    (c.pre || []).forEach(function(pid){
+      var m = g.querySelector('[data-id="' + pid + '"]'); if (!m) return; var q = m.getBoundingClientRect();
+      var x1 = q.left + q.width / 2 - b.left, y1 = q.bottom - b.top, x2 = r.left + r.width / 2 - b.left, y2 = r.top - b.top, ym = (y1 + y2) / 2;
+      var path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      path.setAttribute("d", "M" + x1 + " " + y1 + " C" + x1 + " " + ym + " " + x2 + " " + ym + " " + x2 + " " + y2); svg.appendChild(path);
+    });
+  });
+}
+addEventListener("resize", function(){ if (!R) tracerLiens(); });
+function lecon(cid, seule){
+  vider(); var c = comp(cid), L = c.lecon; S.lu[cid] = aujourdhui(); ecrire();
+  var pts = el("ul"); L.points.forEach(function(t){ pts.appendChild(el("li", {text:t})); });
+  var et = el("ol"); L.exemple.etapes.forEach(function(t){ et.appendChild(el("li", {text:t})); });
+  var carte = el("section", {cls:"mm-carte mm-lecon"}, [
+    R && !seule ? el("div", {cls:"mm-avance"}, [el("span", {text:"Nouvelle notion"}), el("span", {text:"Leçon"})]) : null,
+    el("span", {cls:"mm-theme", text:c.nom}),
+    el("h2", {style:"margin-top:12px", text:"Ce que vous allez apprendre"}),
+    el("p", {text:L.objectif}),
+    el("h3", {text:"L'essentiel"}), pts,
+    el("h3", {text:"Exemple commenté"}),
+    el("div", {cls:"mm-exemple"}, [el("p", {style:"font-weight:600", text:L.exemple.situation}), et]),
+    L.guide && !seule ? el("p", {cls:"mm-doux", style:"margin-top:14px", text:"À vous maintenant. La première question est accompagnée d'un indice."}) : null
+  ]);
+  var b = seule ? el("button", {cls:"mm-btn", type:"button", text:"Retour à ma carte →", onclick:function(){ accueil(); }})
+                : el("button", {cls:"mm-btn", type:"button", text:"J'ai compris, à moi →", onclick:function(){ R.i++; var n2 = R.items[R.i]; if (n2 && n2.guidee) R.indice = true; suivante(); }});
+  carte.appendChild(el("div", {cls:"mm-rang"}, [b]));
+  app.appendChild(carte); b.focus();
+}
+
+/* ---------- moteur des questions ---------- */
+var R = null;
+function diagnostic(){
+  var items = COMPETENCES.map(function(c){ return {q:QUESTIONS.filter(function(x){ return x.c === c.id && x.d; })[0], rv:false}; }).filter(function(it){ return it.q; });
+  R = {mode:"diag", items:items, i:0, ok:0, avant:niveaux(), ouv:ouverts(), serie:{}}; suivante();
+}
+function lancer(seule){
+  if (seule && !ouvert(seule)){ accueil("Cette notion est encore verrouillée."); return; }
+  var s = seance(seule);
+  if (!s.items.length){ accueil("Aucune question disponible pour le moment."); return; }
+  if (CARTE){
+    var avec = [], faite = {};
+    s.items.forEach(function(it){
+      var c = comp(it.q.c);
+      if (!it.rv && !faite[c.id] && c.lecon && S.lu[c.id] === undefined && !S.dok[c.id] && niveau(c.id) < 2){
+        faite[c.id] = 1; avec.push({lecon:c.id});
+        if (c.lecon.guide) avec.push({q:Object.assign({c:c.id, k:"b"}, c.lecon.guide), rv:false, guidee:true});
+      }
+      avec.push(it);
+    });
+    s.items = avec;
+  }
+  R = {mode:"seance", items:s.items, i:0, ok:0, avant:niveaux(), ouv:ouverts(), serie:{}, indice:false, pris:{}};
+  s.items.forEach(function(it){ if (it.q) R.pris[it.q.id] = 1; }); suivante();
+}
+function finale(){
+  var items = [];
+  COMPETENCES.forEach(function(c){ var p = reserve(c.id).filter(function(q){ return q.k === "t"; }); var q = melange(p).sort(function(a, b){ return (S.seen[a.id] === aujourdhui() ? 1 : 0) - (S.seen[b.id] === aujourdhui() ? 1 : 0); })[0]; if (q) items.push({q:q, rv:true}); });
+  items = melange(items);
+  CAS_FINAL.questions.forEach(function(q){ items.push({q:q, rv:true, cas:true}); });
+  R = {mode:"finale", items:items, i:0, ok:0, avant:niveaux(), serie:{}}; suivante();
+}
+function nbQuestions(){ return R.items.filter(function(x){ return x.q; }).length; }
+function suivante(){ if (R.i >= R.items.length){ bilan(); return; } var it = R.items[R.i]; if (it.lecon) lecon(it.lecon, false); else if (it.rappel) rappel(it.rappel, it.base); else question(it); }
+function rappel(cid, bas){
+  vider(); var c = comp(cid), ul = el("ul", {cls:"mm-rappel"}); c.rappel.forEach(function(t){ ul.appendChild(el("li", {text:t})); });
+  app.appendChild(el("section", {cls:"mm-carte"}, [
+    el("span", {cls:"mm-theme", text:c.nom}),
+    el("h2", {style:"margin-top:12px", text:"Petit rappel avant de continuer"}),
+    el("p", {cls:"mm-doux", text:"Deux erreurs de suite sur cette compétence. Relisez l'essentiel, puis réessayez."}), ul,
+    bas ? el("p", {text:"Cette notion s'appuie sur «\u00a0" + comp(bas).nom + "\u00a0». La prochaine question vérifie cette base."}) : null,
+    el("div", {cls:"mm-rang"}, [el("button", {cls:"mm-btn", type:"button", text:"J'ai lu, je continue →", onclick:function(){ R.i++; suivante(); }})])
+  ]));
+  app.querySelector(".mm-btn").focus();
+}
+function question(it){
+  vider(); var q = it.q, c = comp(q.c), total = nbQuestions();
+  var n = R.items.slice(0, R.i + 1).filter(function(x){ return x.q; }).length;
+  var titre = R.mode === "diag" ? "Diagnostic" : R.mode === "finale" ? "Évaluation finale" : "Séance";
+  var carte = el("section", {cls:"mm-carte"});
+  carte.appendChild(el("div", {cls:"mm-avance"}, [el("span", {text:titre}), el("span", {text:"Question " + n + " sur " + total})]));
+  carte.appendChild(el("span", {cls:"mm-theme", text:it.cas ? "Cas pratique" : c.nom}));
+  if (it.cas) carte.appendChild(el("div", {cls:"mm-cas", text:CAS_FINAL.texte}));
+  carte.appendChild(el("div", {cls:"mm-q", id:"mm-enonce", text:q.q}));
+  var etat = {sel:null, indice:false, fini:false}, zone, listes = [];
+  if (q.type === "m"){
+    zone = el("div");
+    q.items.forEach(function(item){
+      var s = el("select", {"aria-label":item[0]}); s.appendChild(el("option", {value:"", text:"Choisir…"}));
+      q.opts.forEach(function(o, oi){ s.appendChild(el("option", {value:String(oi), text:o})); });
+      s.addEventListener("change", pret); listes.push(s);
+      zone.appendChild(el("div", {cls:"mm-item"}, [el("span", {text:item[0]}), s]));
+    });
+  } else {
+    zone = el("div", {cls:"mm-choix", role:"radiogroup", "aria-labelledby":"mm-enonce"});
+    melange(q.a.map(function(t, i){ return i; })).forEach(function(i){
+      var b = el("button", {cls:"mm-c", type:"button", role:"radio", "aria-checked":"false", text:q.a[i], onclick:function(){
+        if (etat.fini) return; etat.sel = i;
+        Array.prototype.forEach.call(zone.children, function(x){ x.classList.remove("mm-sel"); x.setAttribute("aria-checked", "false"); });
+        b.classList.add("mm-sel"); b.setAttribute("aria-checked", "true"); pret();
+      }});
+      b.dataset.i = i; zone.appendChild(b);
+    });
+  }
+  carte.appendChild(zone);
+  var boite = el("div"); carte.appendChild(boite);
+  if (q.h && R.mode === "seance"){
+    if (R.indice || niveau(q.c) < 1){ etat.indice = true; boite.appendChild(el("div", {cls:"mm-indice", text:"Indice. " + q.h})); }
+    else boite.appendChild(el("button", {cls:"mm-petit", type:"button", style:"margin-top:12px", text:"Voir un indice", onclick:function(){ etat.indice = true; boite.innerHTML = ""; boite.appendChild(el("div", {cls:"mm-indice", text:"Indice. " + q.h})); }}));
+  }
+  var bSur = el("button", {cls:"mm-btn", type:"button", text:R.mode === "diag" ? "Valider" : "Valider, je suis sûr·e", onclick:function(){ valider(true); }});
+  var bPas = el("button", {cls:"mm-btn mm-second", type:"button", text:"Valider, pas sûr·e", onclick:function(){ valider(false); }});
+  bSur.disabled = true; bPas.disabled = true;
+  var actions = el("div", {cls:"mm-rang"}, [bSur, R.mode === "diag" ? null : bPas]);
+  carte.appendChild(actions);
+  var fb = el("div", {"aria-live":"polite"}); carte.appendChild(fb);
+  app.appendChild(carte);
+  function pret(){ var ok = q.type === "m" ? listes.every(function(s){ return s.value !== ""; }) : etat.sel !== null; bSur.disabled = !ok; bPas.disabled = !ok; }
+  function valider(sur){
+    if (etat.fini) return; etat.fini = true; actions.remove();
+    var ok, pourquoi = null;
+    if (q.type === "m"){
+      ok = true;
+      listes.forEach(function(s, ix){ var bon = Number(s.value) === q.items[ix][1]; s.disabled = true; s.classList.add(bon ? "mm-juste" : "mm-faux"); if (!bon){ ok = false; s.parentNode.appendChild(el("span", {cls:"mm-attendu", text:"Réponse attendue, " + q.opts[q.items[ix][1]]})); } });
+    } else {
+      ok = etat.sel === 0;
+      Array.prototype.forEach.call(zone.children, function(b){ b.disabled = true; var i = Number(b.dataset.i); if (i === 0) b.classList.add("mm-juste"); else if (i === etat.sel) b.classList.add("mm-faux"); });
+      if (!ok && q.w && q.w[etat.sel]) pourquoi = q.w[etat.sel];
+    }
+    noter(q, ok, {h:etat.indice, rv:it.rv});
+    if (R.mode === "diag" && ok){ S.dok[q.c] = 1; ecrire(); }
+    if (ok) R.ok++;
+    var r = el("div", {cls:"mm-retour " + (ok ? "mm-ok" : "mm-ko")}, [el("strong", {text:ok ? "Juste." : "Pas encore."})]);
+    if (pourquoi) r.appendChild(el("p", {text:"Votre réponse. " + pourquoi}));
+    r.appendChild(el("p", {text:q.e}));
+    if (!ok && sur && R.mode !== "diag") r.appendChild(el("p", {text:"Vous étiez sûr·e de vous. Lisez bien l'explication, ce genre d'erreur est souvent celui qu'on retient le mieux ensuite."}));
+    if (ok && !sur) r.appendChild(el("p", {text:"Juste, mais vous n'étiez pas sûr·e. Cette question reviendra pour consolider."}));
+    fb.appendChild(r);
+    R.indice = false;
+    if (R.mode === "seance" && !it.rv && !it.base){
+      R.serie[q.c] = ok ? 0 : (R.serie[q.c] || 0) + 1;
+      if (R.serie[q.c] >= 2){
+        R.serie[q.c] = 0;
+        var g = reserve(q.c).filter(function(x){ return !R.pris[x.id] && x.k === "b"; }), guidee = g.filter(function(x){ return x.h; })[0] || g[0];
+        var bas = null;
+        if (CARTE) (comp(q.c).pre || []).forEach(function(p){ if (niveau(p) < CIBLE && (!bas || niveau(p) < niveau(bas))) bas = p; });
+        var qb = bas ? reserve(bas).filter(function(x){ return !R.pris[x.id] && x.k === "b"; })[0] : null;
+        var ajout = [{rappel:q.c, base:qb ? bas : null}];
+        if (qb){ R.pris[qb.id] = 1; ajout.push({q:qb, rv:false, base:bas}); }
+        if (guidee){ R.pris[guidee.id] = 1; ajout.push({q:guidee, rv:false, guidee:true}); }
+        Array.prototype.splice.apply(R.items, [R.i + 1, 0].concat(ajout));
+      }
+    }
+    var b = el("button", {cls:"mm-btn", type:"button", text:R.i + 1 >= R.items.length ? "Voir le bilan →" : "Continuer →", onclick:function(){ R.i++; var n2 = R.items[R.i]; if (n2 && n2.guidee) R.indice = true; suivante(); }});
+    fb.appendChild(el("div", {cls:"mm-rang"}, [b])); b.focus();
+  }
+}
+function bilan(){
+  vider(); var apres = niveaux(), n = nbQuestions(), carte = el("section", {cls:"mm-carte"});
+  if (R.mode === "finale"){
+    var seuil = Math.ceil(n * 0.75), reussi = R.ok >= seuil;
+    S.final = {ok:reussi || !!(S.final && S.final.ok), score:R.ok, sur:n, d:aujourdhui()}; ecrire();
+    carte.appendChild(el("h2", {text:reussi ? "Chapitre validé" : "Pas encore validé"}));
+    carte.appendChild(el("p", {text:R.ok + " réponses justes sur " + n + ". Il en faut au moins " + seuil + "."}));
+    carte.appendChild(el("p", {text:reussi ? "Vous maîtrisez les compétences du chapitre. Le niveau 5 se valide à l'oral avec votre enseignant." : "Reprenez les séances du jour. L'évaluation finale reste disponible tant que vos compétences sont au niveau " + CIBLE + "."}));
+  } else {
+    if (R.mode === "diag"){ S.diag = true; ecrire(); }
+    carte.appendChild(el("h2", {text:R.mode === "diag" ? "Voici votre point de départ" : "Bilan de la séance"}));
+    carte.appendChild(el("p", {text:R.ok + " réponses justes sur " + n + "."}));
+    var ul = el("ul", {cls:"mm-changes"}), change = false;
+    COMPETENCES.forEach(function(c){ var a = R.avant[c.id], b = apres[c.id]; if (a !== b){ change = true; ul.appendChild(el("li", {text:c.nom + ", niveau " + a + " → " + b + (b > a ? ", en hausse" : ", en baisse")})); } });
+    if (change) carte.appendChild(ul); else if (R.mode !== "diag") carte.appendChild(el("p", {cls:"mm-doux", text:"Pas de changement de niveau cette fois."}));
+    if (CARTE){ var nouv = COMPETENCES.filter(function(c){ return !R.ouv[c.id] && ouvert(c.id); }); if (nouv.length) carte.appendChild(el("p", {style:"font-weight:600", text:(nouv.length > 1 ? "Nouvelles notions ouvertes, " : "Nouvelle notion ouverte, ") + nomsListe(nouv) + "."})); }
+    var attente = COMPETENCES.filter(function(c){ return attendUnJour(c.id); });
+    if (attente.length) carte.appendChild(el("p", {text:"Prêt pour le niveau suivant en " + attente.map(function(c){ return c.nom; }).join(", ") + ". Il faut le confirmer un autre jour. Revenez demain, la mémoire se consolide entre deux séances."}));
+  }
+  carte.appendChild(el("div", {cls:"mm-rang"}, [el("button", {cls:"mm-btn", type:"button", text:"Retour à ma carte →", onclick:function(){ R = null; accueil(); }})]));
+  app.appendChild(carte); carte.querySelector(".mm-btn").focus();
+}
+
+/* ---------- outils de l'enseignant, visibles seulement avec #enseignant à la fin de l'adresse ---------- */
+var confirmer = false;
+function outils(){
+  var f = document.getElementById("mm-ens"); f.innerHTML = "";
+  if (location.hash !== "#enseignant") return;
+  f.appendChild(el("p", {text:"Outils de démonstration. Progression enregistrée seulement dans ce navigateur. Jours simulés, " + (S.off || 0) + "."}));
+  f.appendChild(el("div", {cls:"mm-rang"}, [
+    el("button", {cls:"mm-petit", type:"button", text:"Simuler le jour suivant", onclick:function(){ S.off = (S.off || 0) + 1; ecrire(); accueil("Jour simulé, +" + S.off + "."); }}),
+    el("button", {cls:"mm-petit", type:"button", text:confirmer ? "Confirmer l'effacement" : "Effacer la progression", onclick:function(){ if (!confirmer){ confirmer = true; outils(); return; } S = neuf(); ecrire(); confirmer = false; accueil(); }})
+  ]));
+}
+addEventListener("hashchange", function(){ if (!R) outils(); });
+window.__mm = {etat:function(){ return S; }, niveau:niveau, parId:PARID, ouvert:ouvert, carte:CARTE};
+accueil();
+})();
+</script>
+</body>
+</html>

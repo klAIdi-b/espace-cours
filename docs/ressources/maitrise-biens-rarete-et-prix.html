@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<!-- GÉNÉRÉ par outils/maitrise.py à partir de src/maitrise/moteur.html et de src/maitrise/chapitres/biens-rarete-et-prix.json. Ne pas modifier cette page à la main. -->
+<html lang="fr">
+<head>
+<meta name="description" content="Préqualifiant (DC), Les besoins et l&#x27;entreprise (CG1 et CG2). Ressource interactive, à ouvrir sans compte, sur téléphone ou ordinateur.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Espace cours">
+<meta property="og:locale" content="fr_CH">
+<meta property="og:title" content="Mode maîtrise, Biens, rareté et prix">
+<meta property="og:description" content="Préqualifiant (DC), Les besoins et l&#x27;entreprise (CG1 et CG2). Ressource interactive, à ouvrir sans compte, sur téléphone ou ordinateur.">
+<meta property="og:url" content="https://klaidi-b.github.io/espace-cours/ressources/maitrise-biens-rarete-et-prix.html">
+<meta property="og:image" content="https://klaidi-b.github.io/espace-cours/partage/apercu.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Espace cours">
+<meta name="twitter:card" content="summary_large_image">
+
+<script id="ec-theme">
+(function(){try{
+  var L = localStorage, d = document.documentElement, K = "espace-cours-theme-v1", ANCIENNES = ["rev_theme", "revisions-espacees:theme"], t = null;
+  try { t = JSON.parse(L.getItem(K)); } catch(e){}
+  if (t !== "dark" && t !== "light"){
+    for (var i = 0; i < ANCIENNES.length && t === null; i++){ var a = L.getItem(ANCIENNES[i]); if (a === "dark" || a === "light") t = a; }
+    if (t) L.setItem(K, JSON.stringify(t));
+  }
+  function garder(v){ try { L.setItem(K, JSON.stringify(v)); ANCIENNES.forEach(function(c){ L.setItem(c, v); }); } catch(e){} }
+  if (t === "dark" || t === "light"){ d.setAttribute("data-theme", t); garder(t); }
+  /* 10.12.2026 : sans choix de l'élève, thème clair par défaut (et non le réglage de l'appareil). Enregistré pour que
+     les pages qui lisent elles-mêmes rev_theme ou le réglage de l'appareil restent aussi en clair. */
+  else { t = "light"; d.setAttribute("data-theme", t); garder(t); }
+  /* Après le chargement seulement : un changement de thème vient alors de l'élève (bouton de la page ou de la barre) */
+  addEventListener("load", function(){
+    new MutationObserver(function(){ var v = d.getAttribute("data-theme"); if (v === "dark" || v === "light") garder(v); })
+      .observe(d, { attributes: true, attributeFilter: ["data-theme"] });
+  });
+}catch(e){}})();
+</script>
+<!-- Identité Geist, étape 6 (10.12.2026) : Geist partout. Les anciens noms (Atkinson, Bricolage) encore écrits dans
+     certaines pages désignent désormais le même fichier Geist, sans toucher la page. -->
+<style id="ec-polices">
+@font-face{font-family:"Geist";src:url("../polices/geist-variable.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible Next";src:url("../polices/geist-variable.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Bricolage Grotesque";src:url("../polices/geist-variable.woff2") format("woff2");font-weight:100 900;font-display:swap}
+body :is(button,input,select,textarea){font-family:inherit}
+</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cg transform='rotate(-3 24 24)'%3E%3Crect x='5' y='5' width='38' height='38' rx='9' fill='%236B4EFF'/%3E%3Cpath fill='%23fff' transform='translate(24 24.5) scale(.05 -.05) translate(-310 -269)' d='M314 -12Q230 -12 167 23Q104 58 69 121Q34 184 34 269Q34 354 69 417Q104 479 166 515Q229 550 313 550Q397 550 458 514Q520 479 553 413Q586 347 586 256V224H212Q215 168 243 140Q272 113 317 113Q351 113 374 126Q397 140 407 171L579 161Q557 77 486 33Q415 -12 314 -12ZM212 322H412Q410 375 383 402Q356 428 313 428Q272 428 244 400Q217 372 212 322Z'/%3E%3C/g%3E%3C/svg%3E">
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mode maîtrise, Biens, rareté et prix</title>
+<!-- Mode maîtrise (13.12.2026). Moteur commun, src/maitrise/moteur.html. Les pages maitrise-*.html de src/ressources/
+     sont GÉNÉRÉES par outils/maitrise.py à partir de ce moteur et d'un fichier de src/maitrise/chapitres/. -->
+<style>
+/* Variables propres au mode maîtrise (préfixe --mm-), valeurs de la charte Geist (DESIGN.md) */
+:root{--mm-fond:#F5F2EC;--mm-surface:#FFFFFF;--mm-surface-2:#EAE5DC;--mm-encre:#111014;--mm-doux:#5E5966;--mm-trait:#DDD7CC;--mm-trait-champ:#8A8495;--mm-action:#111014;--mm-sur-action:#FFFFFF;--mm-signal:#2FD39A;--mm-jaune:#FFD84D;--mm-ok:#0F7A57;--mm-ok-pale:#DDF5E6;--mm-ko:#B3261E;--mm-ko-pale:#FCE8E6;--mm-focus:#111014}
+:root[data-theme="dark"]{--mm-fond:#121016;--mm-surface:#1C1A22;--mm-surface-2:#26232D;--mm-encre:#F3F0EA;--mm-doux:#ADA8B8;--mm-trait:#34303C;--mm-trait-champ:#7E7A8A;--mm-action:#F3F0EA;--mm-sur-action:#121016;--mm-ok:#5FE3B2;--mm-ok-pale:#173A27;--mm-ko:#F2A099;--mm-ko-pale:#3A1F1D;--mm-focus:#F3F0EA}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--mm-fond);color:var(--mm-encre);font:16px/1.5 "Geist","Geist","Segoe UI",Roboto,system-ui,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.mm{max-width:760px;margin:0 auto;padding:24px 16px 48px}
+.mm-tete{margin-bottom:22px}
+.mm-etiquette{font-size:13px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--mm-doux)}
+.mm-tete h1{margin:6px 0 0;font-size:clamp(34px,6vw,48px);line-height:1.02;letter-spacing:-.035em;font-weight:700}
+.mm-carte{background:var(--mm-surface);border:1px solid var(--mm-trait);border-radius:22px;padding:22px;margin-bottom:16px}
+.mm-carte h2{margin:0 0 10px;font-size:1.5rem;line-height:1.1;letter-spacing:-.02em}
+.mm-carte p{margin:0 0 10px}
+.mm-doux{color:var(--mm-doux)}
+.mm-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:999px;border:2px solid var(--mm-action);background:var(--mm-action);color:var(--mm-sur-action);font-family:inherit;font-weight:700;font-size:16px;line-height:1.2;cursor:pointer;touch-action:manipulation}
+.mm-btn.mm-second{background:transparent;color:var(--mm-encre)}
+.mm-btn:disabled{opacity:.4;cursor:not-allowed}
+.mm-petit{min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--mm-encre);background:transparent;color:var(--mm-encre);font-family:inherit;font-weight:600;font-size:14px;line-height:1.2;cursor:pointer}
+.mm :focus-visible{outline:3px solid var(--mm-focus);outline-offset:2px}
+.mm-rang{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.mm-global{display:flex;align-items:center;gap:14px;margin:4px 0 14px}
+.mm-piste{flex:1;height:14px;background:var(--mm-surface-2);border:1.5px solid var(--mm-encre);border-radius:999px;overflow:hidden}
+.mm-plein{height:100%;background:var(--mm-signal)}
+.mm-pct{font-size:28px;font-weight:700;line-height:1}
+.mm-comp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:14px 0;border-top:1px solid var(--mm-trait)}
+.mm-nom{font-weight:700}
+.mm-nom small{font-weight:400;color:var(--mm-doux)}
+.mm-suite{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:7px;background:var(--mm-jaune);color:#111014;font-size:13px;font-weight:600}
+.mm-niv{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mm-cases{display:flex;gap:4px}
+.mm-case{width:26px;height:14px;border-radius:4px;background:var(--mm-surface-2);border:1.5px solid var(--mm-trait)}
+.mm-case.mm-on{background:var(--mm-signal);border-color:var(--mm-encre)}
+.mm-case.mm-cible{border-width:2.5px;border-color:var(--mm-encre)}
+.mm-libniv{font-size:14px;color:var(--mm-doux)}
+.mm-comp .mm-petit{grid-column:2;grid-row:1/3}
+.mm-legende{margin:10px 0 0;padding-left:18px;color:var(--mm-doux);font-size:15px}
+.mm-legende li{margin:3px 0}
+.mm-avance{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--mm-doux);margin-bottom:10px}
+.mm-theme{display:inline-block;padding:2px 10px;border-radius:7px;border:1.5px solid var(--mm-encre);font-size:13px;font-weight:600}
+.mm-q{font-size:1.2rem;font-weight:700;line-height:1.35;margin:14px 0 16px}
+.mm-cas{background:var(--mm-surface-2);border-radius:14px;padding:12px 14px;margin-top:12px}
+.mm-choix{display:grid;gap:10px}
+.mm-c{text-align:left;width:100%;min-height:52px;padding:12px 16px;border-radius:14px;border:1.5px solid var(--mm-trait-champ);background:var(--mm-surface);color:var(--mm-encre);font-family:inherit;font-size:16px;line-height:1.35;cursor:pointer}
+.mm-c.mm-sel{border:2.5px solid var(--mm-encre);background:var(--mm-surface-2)}
+.mm-c.mm-juste{border:2.5px solid var(--mm-ok);background:var(--mm-ok-pale)}
+.mm-c.mm-faux{border:2.5px solid var(--mm-ko);background:var(--mm-ko-pale)}
+.mm-item{display:grid;gap:6px;padding:10px 0;border-top:1px solid var(--mm-trait)}
+.mm-item:first-child{border-top:0}
+.mm select{width:100%;min-height:48px;padding:8px 12px;border-radius:14px;border:1.5px solid var(--mm-trait-champ);background:var(--mm-surface);color:var(--mm-encre);font-family:inherit;font-size:16px}
+.mm select.mm-juste{border:2.5px solid var(--mm-ok)} .mm select.mm-faux{border:2.5px solid var(--mm-ko)}
+.mm-attendu{font-size:14px;font-weight:600;color:var(--mm-ok)}
+.mm-retour{border-radius:14px;padding:14px 16px;margin-top:16px}
+.mm-retour.mm-ok{background:var(--mm-ok-pale)} .mm-retour.mm-ko{background:var(--mm-ko-pale)}
+.mm-retour strong{display:block}
+.mm-retour.mm-ok strong{color:var(--mm-ok)} .mm-retour.mm-ko strong{color:var(--mm-ko)}
+.mm-retour p{margin:6px 0 0}
+.mm-indice{margin-top:12px;padding:10px 14px;border-left:4px solid var(--mm-encre);background:var(--mm-surface-2);border-radius:8px}
+.mm-rappel li{margin:6px 0}
+.mm-changes{list-style:none;padding:0;margin:8px 0}
+.mm-changes li{padding:8px 0;border-top:1px solid var(--mm-trait)}
+.mm-ens{margin-top:24px;font-size:14px;color:var(--mm-doux)}
+.mm-ens .mm-rang{margin-top:8px}
+/* Carte des notions (26.12.2026), affichée seulement si le chapitre déclare des prérequis ou des leçons */
+.mm-graphe{position:relative;margin:6px 0 4px;padding:4px 0}
+.mm-graphe svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.mm-graphe path{fill:none;stroke:var(--mm-trait-champ);stroke-width:1.5}
+.mm-couche{position:relative;display:flex;justify-content:center;gap:10px;margin:0 0 26px}
+.mm-couche:last-of-type{margin-bottom:0}
+.mm-noeud{flex:0 1 200px;min-height:58px;padding:9px 10px;border-radius:14px;border:1.5px solid var(--mm-trait-champ);background:var(--mm-surface);color:var(--mm-encre);font-family:inherit;font-size:14px;font-weight:700;line-height:1.25;text-align:center;cursor:pointer;touch-action:manipulation}
+.mm-noeud small{display:block;margin-top:3px;font-size:12px;font-weight:500;color:var(--mm-doux)}
+.mm-noeud.mm-acquis{background:var(--mm-ok-pale);border-color:var(--mm-ok)}
+.mm-noeud.mm-acquis small{color:var(--mm-ok)}
+.mm-noeud.mm-encours{border:2.5px solid var(--mm-encre)}
+.mm-noeud.mm-verrou{background:var(--mm-surface-2);border-style:dashed;color:var(--mm-doux)}
+.mm-noeud[aria-pressed="true"]{outline:3px solid var(--mm-focus);outline-offset:2px}
+.mm-etats{display:flex;flex-wrap:wrap;gap:6px 16px;margin:14px 0 0;padding:0;list-style:none;font-size:13px;color:var(--mm-doux)}
+.mm-etats li{display:flex;align-items:center;gap:6px}
+.mm-pastille{display:inline-block;width:16px;height:12px;border-radius:4px;border:1.5px solid var(--mm-trait-champ);background:var(--mm-surface)}
+.mm-pastille.mm-acquis{background:var(--mm-ok-pale);border-color:var(--mm-ok)}
+.mm-pastille.mm-encours{border:2.5px solid var(--mm-encre)}
+.mm-pastille.mm-verrou{background:var(--mm-surface-2);border-style:dashed}
+.mm-detail{margin-top:16px;padding:16px;border-radius:14px;background:var(--mm-surface-2)}
+.mm-detail h3{margin:0 0 6px;font-size:1.15rem}
+.mm-detail p{margin:6px 0}
+.mm-lien{display:inline;padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
+.mm-lecon h3{margin:18px 0 6px;font-size:1rem;letter-spacing:.02em}
+.mm-lecon ul,.mm-lecon ol{margin:6px 0;padding-left:20px}
+.mm-lecon li{margin:6px 0}
+.mm-exemple{margin-top:10px;padding:14px 16px;border-radius:14px;background:var(--mm-surface-2)}
+@media (max-width:480px){.mm-noeud{font-size:13px;padding:8px 6px}.mm-couche{gap:6px}}
+@media (max-width:480px){.mm-case{width:18px}.mm-btn{width:100%}.mm-carte{padding:18px}}
+</style>
+<style id="ec-commun-css">
+/* ===== Carnet vif, étape 9 (09.12.2026) : corrections communes ===== */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}  /* étape 11 : M7, toutes les pages */
+:root{--ec-trait-champ:#8A8794}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ec-trait-champ:#7E7C88}}
+:root[data-theme="dark"]{--ec-trait-champ:#7E7C88}
+/* Questions « Associer » coupées à droite sur téléphone : la grille ne s'élargit plus à la plus longue option */
+.stage-body{grid-template-columns:minmax(0,1fr);min-width:0}
+.stage-body>*{min-width:0;max-width:100%}
+.stage-body *{overflow-wrap:break-word}
+.rows{grid-template-columns:minmax(0,1fr)}.row,.row .lbl{min-width:0}
+.stage select,.row select{max-width:100%;min-width:0;text-overflow:ellipsis}
+/* Contours des champs lisibles (3:1 au moins), sauf quand ils montrent juste ou faux */
+input:not([type]):not(.is-ok):not(.is-ko):not(.ok):not(.ko),input[type=text]:not(.is-ok):not(.is-ko):not(.ok):not(.ko),input[type=number]:not(.is-ok):not(.is-ko):not(.ok):not(.ko),input[type=search],input[type=email],select:not(.is-ok):not(.is-ko):not(.ok):not(.ko),textarea:not(.is-ok):not(.is-ko):not(.ok):not(.ko){border-color:var(--ec-trait-champ)!important}
+/* Lignes d'environ 70 caractères au plus */
+p{max-width:70ch}
+/* Boutons de phase du cycle conjoncturel */
+.zb[aria-pressed="true"]{box-shadow:inset 0 0 0 2.5px currentColor;font-weight:800}
+.ec-vc{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;margin:-1px!important;padding:0!important;border:0!important}
+</style>
+<script id="ec-commun">
+/* Carnet vif, étape 9 (09.12.2026) : texte d'au moins 16 px, correction annoncée, focus gardé après une réponse,
+   boutons nommés avec leur carte, niveaux de titres sans saut, choix sélectionné annoncé. Lecture de l'affichage seulement. */
+(function(){
+  var FB = ".fb,.feedback,.expl";
+  var COMPACT = false;
+  var region = null, dernierFb = null, clavier = 0, attente = 0;
+  function zone(){
+    if (region && region.isConnected) return region;
+    region = document.createElement("div"); region.className = "ec-vc"; region.id = "ec-annonce";
+    region.setAttribute("role", "status"); region.setAttribute("aria-live", "polite");
+    document.body.appendChild(region); return region;
+  }
+  function annoncer(el){
+    if (!el || el.closest("[aria-live],[role=status],[role=alert]")) { dernierFb = el; return; }
+    var t = (el.textContent || "").replace(/\s+/g, " ").trim(); if (!t) return;
+    dernierFb = el; var r = zone(); r.textContent = "";
+    setTimeout(function(){ r.textContent = t.length > 400 ? t.slice(0, 400) + "…" : t; }, 60);
+  }
+  function visible(el){ return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length); }
+  function agrandir(){
+    var l = document.querySelectorAll("p,li,dd,td,th,label,blockquote,figcaption,.fb,.feedback,.expl,.hint,.muted,.mu,.ctx");
+    for (var i = 0; i < l.length; i++){
+      var e = l[i]; if (e.hasAttribute("data-ec-16") || e.closest("#ec-retour,svg,.slide,.deck,#ec-annonce")) continue;
+      var fs = parseFloat(getComputedStyle(e).fontSize);
+      if (fs && fs < 16 && (e.textContent || "").trim().length > 24){ e.style.setProperty("font-size", "16px"); e.setAttribute("data-ec-16", ""); }
+    }
+  }
+  function niveaux(){
+    var hs = document.querySelectorAll("h1,h2,h3,h4,h5,h6"), prec = 0;
+    for (var i = 0; i < hs.length; i++){
+      var e = hs[i]; if (e.closest("#ec-retour") || !visible(e)) continue;
+      if (e.hasAttribute("data-ec-niv")){ e.removeAttribute("aria-level"); e.removeAttribute("data-ec-niv"); }
+      var n = +e.tagName.charAt(1), v = Math.min(n, prec + 1);
+      if (v !== n){ e.setAttribute("aria-level", String(v)); e.setAttribute("data-ec-niv", ""); }
+      prec = v;
+    }
+  }
+  function nommer(){
+    var bs = document.querySelectorAll("button,a[href]"), par = {};
+    for (var i = 0; i < bs.length; i++){
+      var b = bs[i]; if (b.closest("#ec-retour") || !visible(b)) continue;
+      if (b.hasAttribute("aria-label") && !b.hasAttribute("data-ec-nom")) continue;
+      var t = (b.textContent || "").replace(/\s+/g, " ").trim(); if (!t || t.length > 40) continue;
+      (par[t] = par[t] || []).push(b);
+    }
+    Object.keys(par).forEach(function(t){
+      var l = par[t]; if (l.length < 2) return;
+      l.forEach(function(b){
+        var a = b.parentElement, nom = "";
+        for (var k = 0; a && k < 5 && !nom; k++, a = a.parentElement){
+          var hs = a.querySelectorAll("h2,h3,h4,h5,strong,b,.title,.t");
+          for (var j = 0; j < hs.length; j++){ if (!hs[j].contains(b) && !b.contains(hs[j])){ nom = (hs[j].textContent || "").replace(/\s+/g, " ").trim(); break; } }
+          if (nom){ var memes = 0; a.querySelectorAll("button,a[href]").forEach(function(x){ if ((x.textContent || "").replace(/\s+/g, " ").trim() === t) memes++; }); if (memes > 1) nom = ""; }
+        }
+        if (nom && nom !== t){ b.setAttribute("aria-label", t + " : " + nom.slice(0, 80)); b.setAttribute("data-ec-nom", ""); }
+      });
+    });
+  }
+  function choix(){
+    if (!COMPACT) return;
+    document.querySelectorAll("button.chip,button.opt").forEach(function(b){
+      if (b.hasAttribute("aria-pressed") && !b.hasAttribute("data-ec-ap")) return;
+      b.setAttribute("aria-pressed", b.classList.contains("sel") ? "true" : "false"); b.setAttribute("data-ec-ap", "");
+    });
+  }
+  /* Étape 11 (09.12.2026) : étoiles des mini-jeux lues comme une image, point actif d'une suite de points annoncé */
+  function etats(){
+    Array.prototype.forEach.call(document.querySelectorAll("span.etoiles[aria-label]:not([role])"), function(s){ s.setAttribute("role", "img"); });
+    Array.prototype.forEach.call(document.querySelectorAll(".dots .dot"), function(d){ if (d.classList.contains("on")) d.setAttribute("aria-current", "step"); else d.removeAttribute("aria-current"); });
+  }
+  function tout(){ attente = 0; try { agrandir(); niveaux(); nommer(); choix(); etats(); } catch(e){} }
+  function plus_tard(){ if (!attente) attente = requestAnimationFrame(tout); }
+  function observer(){
+    tout();
+    new MutationObserver(function(ms){
+      ms.forEach(function(m){
+        if (m.type === "childList") m.addedNodes.forEach(function(n){
+          if (n.nodeType !== 1 || n.id === "ec-annonce") return;
+          var f = n.matches(FB) ? n : n.querySelector(FB);
+          if (f && !f.hidden && visible(f)) annoncer(f);
+        });
+        else if (m.attributeName === "hidden" && m.target.matches && m.target.matches(FB) && !m.target.hidden) annoncer(m.target);
+      });
+      plus_tard();
+    }).observe(document.body, {childList:true, subtree:true, attributes:true, attributeFilter:["hidden","class"]});
+  }
+  /* Après « Valider » au clavier : si le bouton a disparu au nouveau rendu, le focus va à la correction, sinon au titre */
+  document.addEventListener("click", function(e){
+    if (e.detail !== 0 || !e.target.closest || !e.target.closest("button")) return;
+    clavier = Date.now();
+    setTimeout(function(){
+      var a = document.activeElement; if (a && a !== document.body && a.isConnected) return;
+      var cible = dernierFb && dernierFb.isConnected && visible(dernierFb) ? dernierFb : null;
+      if (!cible){ var hs = document.querySelectorAll("#app h1,#app h2,#app h3,main h1,main h2,main h3,h1,h2"); for (var i = 0; i < hs.length; i++) if (visible(hs[i]) && !hs[i].closest("#ec-retour")){ cible = hs[i]; break; } }
+      if (cible){ if (!cible.hasAttribute("tabindex")) cible.setAttribute("tabindex", "-1"); cible.focus({preventScroll:false}); }
+    }, 120);
+  }, true);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", observer); else observer();
+})();
+</script>
+</head>
+<body>
+<nav id="ec-retour" aria-label="Espace cours" style="--ec-m:#C9BBFF"><a href="../#prequalifiant-cg1-cg2"><span class="ec-fleche" aria-hidden="true">&larr;</span><span class="ec-logo" aria-hidden="true"><span class="ec-espace">espace</span><span class="ec-cours">COURS</span></span><span class="ec-lib">Espace cours</span></a><button type="button" id="ec-theme-btn" aria-label="Changer de thème (clair ou sombre)" title="Thème clair ou sombre"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 1 0 9 9A7 7 0 0 1 12 3z"/></svg></button></nav>
+<style>
+#ec-retour{all:initial;box-shadow:inset 0 4px 0 var(--ec-m,#D9D2C5);padding-top:10px!important;--ec-fond:#F5F2EC;--ec-encre:#111014;--ec-trait:#DDD7CC;--ec-focus:#111014;--ec-violet:#6B4EFF;display:flex;align-items:center;justify-content:space-between;gap:12px;box-sizing:border-box;background:var(--ec-fond);color:var(--ec-encre);border-bottom:1px solid var(--ec-trait);padding:6px 12px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px));font:700 15px/1.3 "Geist","Segoe UI",Roboto,system-ui,sans-serif}
+:root[data-theme="dark"] #ec-retour{--ec-fond:#121016;--ec-encre:#F3F0EA;--ec-trait:#34303C;--ec-focus:#F3F0EA}
+#ec-retour a,#ec-retour button{all:initial;box-sizing:border-box;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 8px;border-radius:999px;color:var(--ec-encre);font:inherit;cursor:pointer}
+#ec-retour svg{width:24px;height:24px;flex:none;display:block}
+#ec-retour .ec-fleche{font-size:20px;line-height:1}
+#ec-retour .ec-logo{display:inline-flex;align-items:center;gap:5px;font:700 16px/1 "Geist","Segoe UI",system-ui,sans-serif}
+#ec-retour .ec-cours{display:inline-block;font-size:20px;letter-spacing:.03em;background:var(--ec-violet);color:#FFFFFF;padding:1px 7px 3px;border-radius:5px;transform:rotate(-3deg)}
+#ec-retour .ec-lib{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#ec-retour button{width:44px;justify-content:center;padding:0;box-shadow:inset 0 0 0 1.5px var(--ec-trait)}
+#ec-retour button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media (hover:hover){#ec-retour a:hover .ec-espace{text-decoration:underline;text-underline-offset:3px}}
+#ec-retour a:focus-visible,#ec-retour button:focus-visible{outline:3px solid var(--ec-focus);outline-offset:2px}
+@media (pointer:coarse){#ec-retour a,#ec-retour button{min-height:44px}#ec-retour button{width:44px}}
+@media print{#ec-retour{display:none}}
+</style>
+<script>
+/* Hors de claude.ai : l'enregistrement d'un fichier (capacité « downloads ») passe par un téléchargement ordinaire */
+if (!window.claude) window.claude = { use: function(nom){
+  if (nom !== "downloads") return Promise.resolve(null);
+  return Promise.resolve({ save: function(o){
+    var type = /\.html?$/i.test(o.filename) ? "text/html" : /\.json$/i.test(o.filename) ? "application/json" : "text/plain";
+    var url = URL.createObjectURL(o.data instanceof Blob ? o.data : new Blob([o.data], { type: type + ";charset=utf-8" }));
+    var a = document.createElement("a"); a.href = url; a.download = o.filename || "fichier.txt";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+    return Promise.resolve();
+  } });
+} };
+(function(){
+  var nav = document.getElementById("ec-retour"), a = nav.querySelector("a");
+  /* Barre sur toute la largeur, quelle que soit la marge de la page */
+  /* Calcul après chargement des styles de la page, qui peuvent venir après la barre */
+  function ajuster(){
+    try {
+      var b = getComputedStyle(document.body), px = function(v){ return parseFloat(v) || 0; };
+      var haut = px(b.paddingTop) + px(b.marginTop), g = px(b.paddingLeft) + px(b.marginLeft), d = px(b.paddingRight) + px(b.marginRight);
+      if (g > 64 || d > 64) g = d = 0; /* page centrée par ses marges : on laisse la barre dans la colonne */
+      nav.style.margin = (-haut) + "px " + (-d) + "px " + haut + "px " + (-g) + "px";
+    } catch(x){}
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ajuster); else ajuster();
+  addEventListener("load", ajuster); addEventListener("resize", ajuster);
+  var bt = document.getElementById("ec-theme-btn");
+  if (bt) bt.addEventListener("click", function(){
+    var d = document.documentElement, v = d.getAttribute("data-theme");
+    if (v !== "dark" && v !== "light") v = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    d.setAttribute("data-theme", v === "dark" ? "light" : "dark");
+  });
+  /* Série de jours (23.12.2026) : le jour compte après trois minutes de travail cumulées, pas à la simple ouverture. Une seconde compte si la page est visible
+     et si l'élève a agi depuis moins de 45 secondes. Les flashcards appellent EC_JOUR en fin de séance. Tout reste sur l'appareil. */
+  function jourLocal(){ var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  function jourCompte(){ try { return (JSON.parse(localStorage.getItem("espace-cours-serie-v1") || "[]") || []).indexOf(jourLocal()) >= 0; } catch(x){ return true; } }
+  window.EC_JOUR = function(){
+    try {
+      var jours = JSON.parse(localStorage.getItem("espace-cours-serie-v1") || "[]"); if (!Array.isArray(jours)) jours = [];
+      if (jours.indexOf(jourLocal()) < 0){ jours.push(jourLocal()); jours.sort(); localStorage.setItem("espace-cours-serie-v1", JSON.stringify(jours.slice(-60))); }
+    } catch(x){}
+  };
+  var agi = Date.now();
+  ["pointerdown", "keydown", "scroll", "input"].forEach(function(t){ addEventListener(t, function(){ agi = Date.now(); }, {passive:true, capture:true}); });
+  setInterval(function(){
+    if (document.hidden || Date.now() - agi > 45000 || jourCompte()) return;
+    try {
+      var t = JSON.parse(localStorage.getItem("espace-cours-travail-v1") || "null"); if (!t || t.j !== jourLocal() || !(t.s >= 0)) t = {j:jourLocal(), s:0};
+      t.s += 5; localStorage.setItem("espace-cours-travail-v1", JSON.stringify(t)); if (t.s >= 180) window.EC_JOUR();
+    } catch(x){}
+  }, 5000);
+  /* Étape 9 (09.12.2026) : ouverte depuis un cours (?depuis=cfc-b4), la flèche ramène à ce cours */
+  try { var dp = new URLSearchParams(location.search).get("depuis"); if (dp && /^[a-z0-9-]+$/.test(dp)) a.setAttribute("href", "../#" + dp); } catch(x){}
+  a.addEventListener("click", function(e){
+    try {
+      var r = document.referrer;
+      if (r && new URL(r).origin === location.origin && history.length > 1){ e.preventDefault(); history.back(); }
+    } catch(x){}
+  });
+})();
+</script>
+<script id="ec-appli">if ("serviceWorker" in navigator) addEventListener("load", function(){ navigator.serviceWorker.register("../sw.js", {scope:"../", updateViaCache:"none"}).catch(function(){}); });</script>
+
+<div class="mm">
+  <header class="mm-tete">
+    <div class="mm-etiquette">Mode maîtrise · Préqualifiant (DC)</div>
+    <h1>Biens, rareté et prix</h1>
+  </header>
+  <main id="mm-app"></main>
+  <footer class="mm-ens" id="mm-ens"></footer>
+</div>
+<script type="application/json" id="mm-donnees">{"titre":"Biens, rareté et prix","classe":"Préqualifiant (DC)","cours":"prequalifiant-cg1-cg2","chapitre":"c1","config":{"cible":3,"focus":2,"parFocus":3,"revisions":2,"ok2":2,"ok3":3},"competences":[{"id":"lib","nom":"Bien libre ou bien économique","pre":[],"rappel":["Un bien libre est offert par la nature, gratuit et suffisant pour tous.","Un bien économique est limité. Il faut le produire, le transformer ou le transporter.","La question à se poser. Faut-il donner de l'argent ou du travail pour l'obtenir ?"],"lecon":{"objectif":"Classer un bien, libre ou économique, et justifier.","points":["Un bien libre est offert par la nature. Il y en a assez pour tous et on ne paie rien.","Un bien économique existe en quantité limitée. Il faut le produire, le transformer ou le transporter.","Une question suffit. Faut-il donner de l'argent ou du travail pour l'obtenir ? Si oui, c'est un bien économique."],"exemple":{"situation":"Ce matin, Léa a respiré l'air dehors, puis elle a pris le tram.","etapes":["L'air est offert par la nature et personne ne le paie. C'est un bien libre.","Le trajet en tram demande un véhicule, un conducteur et de l'électricité. Léa paie son abonnement.","Le trajet coûte de l'argent. C'est un bien économique."]},"guide":{"id":"g-lib","q":"La lumière du soleil qui entre dans la classe. Quel type de bien ?","a":["Un bien libre","Un bien économique"],"h":"Quelqu'un paie-t-il pour la recevoir ?","e":"La lumière du soleil est gratuite et disponible pour tous. C'est un bien libre."}}},{"id":"front","nom":"Quand un bien libre devient économique","pre":["lib"],"rappel":["Un bien libre peut devenir économique.","Trois causes. Il se raréfie, il faut le traiter ou le transporter, ou quelqu'un se l'approprie.","L'utilité ne suffit jamais à rendre un bien économique."],"lecon":{"objectif":"Expliquer pourquoi un bien libre devient économique.","points":["Un bien peut changer de catégorie. L'eau d'un torrent est libre, l'eau en bouteille est économique.","Trois causes sont possibles. Le bien se raréfie, il faut le traiter ou le transporter, ou quelqu'un se l'approprie et fait payer l'accès.","L'utilité ne compte pas. L'air est très utile et il reste un bien libre."],"exemple":{"situation":"Un plongeur achète une bouteille d'air comprimé.","etapes":["L'air que l'on respire dehors est un bien libre.","Pour la plongée, il faut le comprimer et le mettre en bouteille. Cela demande une machine et du travail.","L'air a été traité. Il est devenu un bien économique."]},"guide":{"id":"g-front","q":"Un hôtel achète une plage ouverte à tous et fait payer l'entrée. Quelle est la cause du changement ?","a":["Quelqu'un s'approprie la plage","La plage se raréfie","Il faut transporter la plage"],"h":"La plage a-t-elle changé, ou seulement son accès ?","e":"La plage est la même. L'hôtel en contrôle l'accès et le fait payer."}}},{"id":"rare","nom":"La rareté oblige à choisir","pre":["lib"],"rappel":["La rareté, c'est quand les ressources ne suffisent pas à satisfaire tous les besoins.","L'argent, le temps et les matières sont limités.","Les personnes, les entreprises et l'État doivent donc choisir."],"lecon":{"objectif":"Expliquer la rareté et montrer qu'elle oblige à choisir.","points":["Les besoins et les envies ne s'arrêtent jamais. L'argent, le temps et les matières, eux, sont limités.","On parle de rareté quand les ressources ne suffisent pas à satisfaire tous les besoins.","Rare ne veut pas dire introuvable. Le pain est partout, mais il faut du travail et de la farine pour le produire."],"exemple":{"situation":"Léa a 100 francs pour le mois. Elle voudrait un pull à 60 francs, un cinéma à 18 francs et un cadeau à 40 francs.","etapes":["On additionne ses envies. 60 plus 18 plus 40 font 118 francs.","Son budget est de 100 francs. Il manque 18 francs.","Ses ressources sont limitées. Elle doit choisir, par exemple renoncer au cinéma."]},"guide":{"id":"g-rare","q":"Une commune a de l'argent pour rénover l'école ou pour construire une piscine, pas pour les deux. Que montre cet exemple ?","a":["La rareté oblige à choisir","Les biens libres disparaissent","La piscine est inutile"],"h":"Le budget suffit-il pour tout ?","e":"Le budget de la commune est limité. Elle doit choisir, comme tout le monde."}}},{"id":"penu","nom":"Rareté ou pénurie","pre":["rare"],"rappel":["La rareté est permanente et touche presque tous les biens.","La pénurie est un manque soudain et temporaire.","Demandez-vous si la situation va durer ou si elle va se régler."],"lecon":{"objectif":"Distinguer la rareté de la pénurie.","points":["La rareté est permanente. Les ressources sont toujours limitées.","La pénurie est un manque soudain et temporaire. Un produit habituel devient introuvable pendant quelque temps.","Pour les distinguer, demandez-vous si la situation est normale ou si elle vient d'arriver."],"exemple":{"situation":"Après une grève des livreurs, les stations-service n'ont plus d'essence pendant trois jours.","etapes":["D'habitude, on trouve de l'essence. Le manque est donc soudain.","Après la grève, tout redevient normal. Le manque est temporaire.","C'est une pénurie."]},"guide":{"id":"g-penu","q":"Un médicament est introuvable en pharmacie pendant trois semaines. Rareté ou pénurie ?","a":["Une pénurie","Une rareté"],"h":"Est-ce toujours comme cela, ou seulement en ce moment ?","e":"Le manque est soudain et temporaire. C'est une pénurie."}}},{"id":"prix","nom":"Ce qui fait bouger les prix","pre":["rare"],"rappel":["Le prix dépend de la quantité disponible et de l'envie des acheteurs.","Plus un bien est rare par rapport à la demande, plus son prix tend à monter.","Le prix mesure la rareté, pas l'utilité."],"lecon":{"objectif":"Prévoir si un prix va monter ou baisser, et dire pourquoi.","points":["Deux forces agissent sur le prix, la quantité disponible et l'envie des acheteurs.","Si le bien devient plus rare que ce que veulent les acheteurs, le prix tend à monter. S'il est abondant, le prix tend à baisser.","Le prix ne mesure pas l'utilité. L'eau est indispensable et bon marché, le diamant est rare et cher. Les coûts de production, la marque et la concurrence jouent aussi."],"exemple":{"situation":"En juin, les fraises du canton arrivent en grande quantité sur les marchés.","etapes":["La quantité disponible augmente beaucoup.","L'envie des acheteurs reste à peu près la même.","Les fraises sont abondantes. Leur prix tend à baisser."]},"guide":{"id":"g-prix","q":"La grêle détruit une grande partie des cerises de la région. Que fait le prix des cerises ?","a":["Il tend à monter","Il tend à baisser","Il ne bouge jamais"],"h":"Y a-t-il plus ou moins de cerises à vendre ?","e":"Les cerises deviennent plus rares alors que l'envie reste la même. Le prix tend à monter."}}}],"questions":[{"id":"li1","c":"lib","k":"b","q":"Qu'est-ce qu'un bien économique ?","a":["Un bien limité, qui demande de l'argent ou du travail","Un bien offert par la nature, gratuit pour tous","Un bien que l'on achète toujours à bas prix","Un bien réservé aux entreprises"],"e":"Un bien économique est produit, transformé ou transporté. On l'obtient contre de l'argent ou du travail.","w":{"1":"C'est la définition du bien libre.","2":"Le mot économique ne veut pas dire bon marché."},"d":1},{"id":"li2","c":"lib","k":"b","q":"Quelle question permet de classer un bien ?","a":["Faut-il donner de l'argent ou du travail pour l'obtenir ?","Est-il vraiment utile dans la vie de tous les jours ?","Est-il fabriqué en Suisse ou dans un autre pays ?","Est-il vendu dans un magasin de votre quartier ?"],"e":"Si la réponse est oui, le bien est économique. S'il est gratuit et offert par la nature, il est libre.","w":{"1":"L'air est très utile et reste un bien libre."}},{"id":"li3","c":"lib","k":"b","q":"Lequel de ces biens est libre ?","a":["Le vent qui sèche le linge","L'électricité de la classe","Une bouteille d'eau minérale","Un sac de sable pour un chantier"],"e":"Le vent est offert par la nature. Les trois autres sont produits, transportés et payés."},{"id":"li4","c":"lib","k":"t","type":"m","q":"Classez chaque bien.","opts":["Bien libre","Bien économique"],"items":[["L'air que l'on respire dehors",0],["Un abonnement de bus",1],["La vue sur le lac depuis les quais",0],["Le chauffage de l'école",1]],"e":"L'air et la vue sont gratuits et disponibles pour tous. L'abonnement et le chauffage ont un coût."},{"id":"li5","c":"lib","k":"t","q":"La neige tombée sur une prairie est un bien libre. Et la neige artificielle d'une piste de ski ?","a":["Un bien économique, car des machines la produisent","Un bien libre, car c'est de la neige aussi","Un bien libre, car elle est dehors","Un bien économique, car elle est blanche et belle"],"e":"La neige artificielle demande des machines, de l'eau et de l'électricité payées."},{"id":"li6","c":"lib","k":"t","q":"Sami dit que l'air est un bien économique, parce qu'il est indispensable. Où est son erreur ?","a":["Être utile ne suffit pas, il faudrait un coût","L'air n'est pas utile aux êtres humains","L'air se vend toujours en bouteille","Un bien indispensable est toujours gratuit"],"e":"On classe un bien selon ce qu'il faut donner pour l'obtenir, pas selon son utilité.","w":{"3":"Les médicaments sont indispensables, et ils ont un prix."}},{"id":"li7","c":"lib","k":"t","q":"Une commune distribue gratuitement des sacs aux habitants. Ces sacs sont-ils un bien libre ?","a":["Non, il a fallu les produire et la commune les a payés","Oui, car les habitants les reçoivent sans rien payer","Oui, car la commune les donne à tous ses habitants","Non, car ces sacs ne sont pas utiles aux habitants"],"e":"Gratuit pour celui qui le reçoit ne veut pas dire sans coût. La commune a payé les sacs.","h":"Quelqu'un a-t-il payé, même si ce n'est pas l'habitant ?"},{"id":"fr1","c":"front","k":"b","q":"Quelles sont les trois causes qui rendent un bien libre économique ?","a":["Raréfaction, traitement ou transport, appropriation","Grande utilité, beauté du produit, bonne qualité","Publicité, marque connue, vente en magasin","Prix trop bas, trop de clients, mauvaise météo"],"e":"Le bien devient rare, il faut le traiter ou le transporter, ou quelqu'un contrôle son accès.","d":1},{"id":"fr2","c":"front","k":"b","q":"L'eau d'un torrent est mise en bouteille et livrée en magasin. Quelle est la cause du changement ?","a":["Le traitement et le transport","L'appropriation d'un lieu","L'utilité de l'eau","La mode"],"e":"Il a fallu capter l'eau, l'embouteiller et la transporter."},{"id":"fr3","c":"front","k":"b","q":"Que signifie s'approprier un bien ?","a":["En prendre le contrôle et décider qui y accède","Le transformer dans une usine pour le vendre","Le partager avec tous les habitants du quartier","Le rendre plus utile pour ceux qui l'utilisent"],"e":"Celui qui s'approprie un bien peut en faire payer l'accès."},{"id":"fr4","c":"front","k":"t","q":"Dans une ville très polluée, on vend des bouteilles d'air pur. Pourquoi l'air pur y a-t-il un prix ?","a":["Il est devenu rare et il faut le transporter","Il est plus utile que dans les autres villes","Il est interdit de respirer dehors en ville","Il est plus agréable à respirer en bouteille"],"e":"L'air propre manque dans cette ville. Il faut le capter ailleurs et le transporter."},{"id":"fr5","c":"front","k":"t","q":"Un agriculteur clôture un pré au bord de l'eau et demande 5 francs pour y pique-niquer. Quelle est la cause ?","a":["L'appropriation","La raréfaction","Le traitement","La pénurie"],"e":"Le pré n'a pas changé. L'accès est contrôlé et payant."},{"id":"fr6","c":"front","k":"t","type":"m","q":"Associez chaque situation à sa cause.","opts":["Traitement ou transport","Appropriation"],"items":[["L'eau du lac est filtrée pour devenir potable",0],["Une source est fermée par un portail payant",1],["L'air est comprimé pour les plongeurs",0],["Une plage devient privée",1]],"e":"Filtrer et comprimer, c'est traiter. Fermer l'accès, c'est s'approprier."},{"id":"fr7","c":"front","k":"t","q":"Une plage reste ouverte à tous, mais elle devient très populaire. Est-elle un bien économique ?","a":["Non, tant que l'accès reste gratuit","Oui, car beaucoup de gens l'aiment","Oui, car elle est utile aux touristes","Non, car une plage ne peut jamais changer"],"e":"Le succès ne suffit pas. Il faudrait que l'accès coûte de l'argent ou du travail.","w":{"3":"Une plage peut devenir un bien économique, par exemple si l'entrée est payante."}},{"id":"ra1","c":"rare","k":"b","q":"Qu'est-ce que la rareté ?","a":["Les ressources ne suffisent pas à satisfaire tous les besoins","Un produit habituel est introuvable pendant quelques jours","Un objet est très ancien et très recherché par les musées","Les magasins ferment et les clients ne trouvent plus rien"],"e":"La rareté compare les ressources, limitées, et les besoins, sans fin.","w":{"1":"C'est une pénurie."},"d":1},{"id":"ra2","c":"rare","k":"b","q":"Pourquoi la rareté oblige-t-elle à choisir ?","a":["On ne peut pas tout avoir avec des ressources limitées","Les magasins proposent beaucoup trop de produits","Les prix sont toujours trop élevés pour les familles","La loi limite le nombre d'achats de chaque personne"],"e":"Argent, temps et matières sont limités. Choisir une chose, c'est renoncer à une autre."},{"id":"ra3","c":"rare","k":"b","q":"Quelles ressources sont limitées pour une personne ?","a":["Son argent et son temps","Ses envies et ses idées","Ses besoins et ses rêves","L'air et la lumière du jour"],"e":"Les envies n'ont pas de limite. L'argent et le temps, si."},{"id":"ra4","c":"rare","k":"t","q":"Le pain se trouve dans toutes les boulangeries. Est-il rare au sens économique ?","a":["Oui, il faut du travail et de la farine pour le produire","Non, on en trouve facilement à chaque coin de rue","Non, car il est bon marché et vendu tous les jours","Oui, car il manque souvent en magasin le dimanche soir"],"e":"Rare ne veut pas dire introuvable. Le pain demande des ressources et il a un prix."},{"id":"ra5","c":"rare","k":"t","q":"Yanis a 50 francs. Il veut un t-shirt à 35 francs et une place de concert à 28 francs. Que doit-il faire ?","a":["Choisir, car il lui manque 13 francs","Acheter les deux, il lui reste 13 francs","Acheter les deux, le total est de 50 francs","Attendre, car ces biens sont libres"],"e":"35 plus 28 font 63 francs. Il dépasse son budget de 13 francs.","h":"Additionnez les deux prix, puis comparez avec 50 francs."},{"id":"ra6","c":"rare","k":"t","q":"Une petite entreprise peut acheter une machine ou engager un apprenti, pas les deux. Qui est touché par la rareté ici ?","a":["L'entreprise, comme les personnes et l'État","Seulement les personnes pauvres","Seulement l'apprenti","Personne, l'entreprise a de l'argent"],"e":"Même une entreprise ou un État a des ressources limitées et doit choisir."},{"id":"ra7","c":"rare","k":"t","q":"Une élève doit réviser ce soir et voudrait aussi aller à l'entraînement. Quelle ressource est rare ?","a":["Son temps","Son argent","Son envie","Son cahier"],"e":"La soirée a un nombre d'heures limité. Elle doit choisir ou s'organiser."},{"id":"pe1","c":"penu","k":"b","q":"Quelle est la différence entre rareté et pénurie ?","a":["La rareté est permanente, la pénurie est temporaire","La rareté est temporaire, la pénurie est permanente","La rareté touche les riches, la pénurie les pauvres","Il n'y a aucune différence entre les deux"],"e":"La rareté dure toujours. La pénurie est un manque soudain qui finit par se régler.","d":1},{"id":"pe2","c":"penu","k":"b","q":"Qu'est-ce qui décrit une pénurie ?","a":["Un manque soudain et temporaire","Un prix très élevé toute l'année","Un bien offert par la nature","Un budget toujours limité"],"e":"Un produit habituel vient à manquer pendant une période."},{"id":"pe3","c":"penu","k":"b","type":"m","q":"Rareté ou pénurie ?","opts":["Rareté","Pénurie"],"items":[["Le budget d'une commune est limité chaque année",0],["Les masques manquent pendant quelques semaines",1],["Les places de parc sont peu nombreuses au centre-ville",0],["Une usine en panne prive les magasins de lait pendant deux jours",1]],"e":"Le budget et les places de parc sont limités en permanence. Les deux autres manques sont soudains et passagers."},{"id":"pe4","c":"penu","k":"t","q":"Une panne informatique bloque les livraisons. Les rayons de pâtes sont vides pendant quatre jours. Comment appelle-t-on cette situation ?","a":["Une pénurie","Une rareté","Un bien libre","Une envie"],"e":"Le manque est soudain et il va se régler."},{"id":"pe5","c":"penu","k":"t","q":"Un journaliste écrit que l'or souffre d'une pénurie, car il y en a peu sur Terre. Quel mot aurait-il dû employer ?","a":["Rareté, car c'est une situation permanente","Pénurie, car l'or est un métal très utile","Envie, car l'or fait rêver beaucoup de gens","Gratuité, car l'or se trouve dans la nature"],"e":"La quantité d'or est limitée depuis toujours. Ce n'est pas un manque soudain."},{"id":"pe6","c":"penu","k":"t","q":"Un magasin manque de farine cette semaine. Quelle question aide à savoir si c'est une pénurie ?","a":["Le manque est-il récent et va-t-il se régler ?","La farine est-elle utile à tous les clients ?","La farine est-elle plus chère que le sucre ?","Quels clients achètent le plus de farine ?"],"e":"Un manque récent et passager est une pénurie."},{"id":"pe7","c":"penu","k":"t","q":"Après une pénurie de billets de train, tout redevient normal. Les billets sont-ils encore rares au sens économique ?","a":["Oui, les places restent limitées et payantes","Non, la rareté a disparu avec la pénurie","Non, les billets sont devenus libres","Oui, car il y aura toujours une grève"],"e":"La pénurie est finie. La rareté, elle, est permanente, car le nombre de places reste limité."},{"id":"pr1","c":"prix","k":"b","q":"De quelles deux forces dépend surtout le prix d'un bien ?","a":["La quantité disponible et l'envie des acheteurs","L'utilité du bien et sa couleur","La météo et les vacances","L'âge du vendeur et celui de l'acheteur"],"e":"Le prix bouge quand la quantité ou l'envie change.","d":1},{"id":"pr2","c":"prix","k":"b","q":"Un bien devient plus rare et les acheteurs en veulent autant. Que fait son prix ?","a":["Il tend à monter","Il tend à baisser","Il reste le même","Il disparaît"],"e":"Moins de quantité pour la même envie pousse le prix vers le haut."},{"id":"pr3","c":"prix","k":"b","q":"Pourquoi le diamant coûte-t-il plus cher que l'eau ?","a":["Il est rare par rapport à la demande","Il est plus utile pour vivre","Il est plus lourd à transporter","Il se conserve moins longtemps"],"e":"Le prix mesure la rareté, pas l'utilité. L'eau est indispensable, mais abondante en Suisse."},{"id":"pr4","c":"prix","k":"t","type":"m","q":"Le prix va-t-il monter ou baisser ?","opts":["Monter","Baisser"],"items":[["Une vidéo rend une recette aux fraises très populaire",0],["La récolte de pommes est énorme",1],["Une mauvaise récolte de cacao touche plusieurs pays",0],["Un ancien téléphone n'intéresse presque plus personne",1]],"e":"Plus d'envie ou moins de quantité, le prix monte. Moins d'envie ou plus de quantité, le prix baisse."},{"id":"pr5","c":"prix","k":"t","q":"Une place de parc coûte plus cher au centre de Genève qu'à la campagne. Pourquoi ?","a":["Beaucoup de conducteurs pour peu de places","Les places sont plus grandes en ville","Les voitures sont plus belles en ville","La ville est plus ancienne que la campagne"],"e":"La place est rare par rapport à la demande."},{"id":"pr6","c":"prix","k":"t","q":"Un artiste ajoute une deuxième date de concert. Que devient le prix des billets revendus entre particuliers ?","a":["Il tend à baisser, car il y a plus de places","Il tend à monter, car il y a plus de places","Il double, car il y a deux dates","Il ne peut pas changer"],"e":"La quantité de places augmente. Les billets sont moins rares."},{"id":"pr7","c":"prix","k":"t","q":"Deux t-shirts identiques sortent de la même usine. L'un porte un logo célèbre et coûte trois fois plus. Que montre cet exemple ?","a":["Le prix dépend aussi de la marque","Le prix dépend seulement de la rareté du coton","Le t-shirt cher est forcément plus solide","Le t-shirt bon marché est un bien libre"],"e":"La rareté n'explique pas tout. La marque, les coûts et la concurrence comptent aussi."}],"cas_final":{"texte":"Situation fictive. Au bord d'un lac, une plage est ouverte à tous. Un été très chaud, une société obtient le droit de la gérer. Elle installe des barrières et demande 8 francs par entrée. Le même été, un problème d'usine fait disparaître les glaces des magasins pendant dix jours. Le kiosque de la plage en a encore quelques-unes.","questions":[{"id":"f1","c":"front","k":"t","q":"Pourquoi la plage est-elle devenue un bien économique ?","a":["La société contrôle l'accès et le fait payer","La plage est devenue plus utile en été","Le sable a été transformé en usine","Il fait plus chaud que d'habitude"],"e":"La plage n'a pas changé. Quelqu'un se l'est appropriée."},{"id":"f2","c":"penu","k":"t","q":"Comment appelle-t-on le manque de glaces ?","a":["Une pénurie, car il est soudain et passager","Une rareté, car il est permanent","Un bien libre, car il fait chaud","Une envie, car on peut s'en passer"],"e":"Le manque dure dix jours, puis tout redevient normal."},{"id":"f3","c":"prix","k":"t","q":"Que peut faire le prix des dernières glaces du kiosque ?","a":["Monter, car peu de glaces et beaucoup d'acheteurs","Baisser, car les glaces sont devenues rares","Baisser, car il fait très chaud","Rester fixe, car un prix ne bouge jamais"],"e":"Peu de quantité et beaucoup d'envie poussent le prix vers le haut."},{"id":"f4","c":"rare","k":"t","q":"Inès a 15 francs. L'entrée coûte 8 francs, un repas 12 francs. Que doit-elle faire ?","a":["Choisir, car le total de 20 francs dépasse son budget","Tout prendre, car il lui restera encore 5 francs","Tout prendre, car le total est exactement de 15 francs","Ne rien payer, car une plage est toujours gratuite"],"e":"8 plus 12 font 20 francs. Il lui manque 5 francs, elle doit choisir."}]}}</script>
+<script>
+(function(){
+"use strict";
+var CLE = "maitrise-biens-rarete-et-prix:v1";
+var D = JSON.parse(document.getElementById("mm-donnees").textContent);
+var COMPETENCES = D.competences, QUESTIONS = D.questions, CAS_FINAL = D.cas_final;
+var CFG = Object.assign({cible:3,focus:2,parFocus:3,revisions:2,ok2:2,ok3:3}, D.config || {});
+var CIBLE = CFG.cible, memoire = null;
+var LIBELLES = ["À découvrir","Premiers pas","En progrès","Acquis","Solide dans le temps","Validé à l'oral"];
+function lire(){ try { var s = localStorage.getItem(CLE); if (s) return JSON.parse(s); } catch(e){} return memoire; }
+function ecrire(){ memoire = S; try { localStorage.setItem(CLE, JSON.stringify(S)); } catch(e){} }
+function neuf(){ var a = {}; COMPETENCES.forEach(function(c){ a[c.id] = []; }); return {v:1, diag:false, att:a, seen:{}, off:0, final:null, lu:{}, dok:{}}; }
+var S = lire() || neuf();
+COMPETENCES.forEach(function(c){ if (!S.att[c.id]) S.att[c.id] = []; });
+if (!S.lu) S.lu = {}; if (!S.dok) S.dok = {};
+/* Carte des notions (26.12.2026). Active seulement si le chapitre déclare des prérequis (pre) ou des leçons (lecon). Sinon, rien ne change. */
+var CARTE = COMPETENCES.some(function(c){ return (c.pre && c.pre.length) || c.lecon; });
+var app = document.getElementById("mm-app");
+var PARID = {}; QUESTIONS.concat(CAS_FINAL ? CAS_FINAL.questions : []).forEach(function(q){ PARID[q.id] = q; });
+function aujourdhui(){ var d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000) + (S.off || 0); }
+function el(t, a, k){ var e = document.createElement(t); if (a) for (var n in a){ if (n === "text") e.textContent = a[n]; else if (n === "cls") e.className = a[n]; else if (n.slice(0,2) === "on") e.addEventListener(n.slice(2), a[n]); else e.setAttribute(n, a[n]); } (k || []).forEach(function(c){ if (c) e.appendChild(typeof c === "string" ? document.createTextNode(c) : c); }); return e; }
+function melange(a){ a = a.slice(); for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function comp(id){ for (var i = 0; i < COMPETENCES.length; i++) if (COMPETENCES[i].id === id) return COMPETENCES[i]; }
+function vider(){ app.innerHTML = ""; window.scrollTo(0, 0); }
+
+/* ---------- niveaux, recalculés à partir de l'historique ---------- */
+function niveau(cid){
+  var A = S.att[cid] || []; if (!A.length) return 0;
+  var ok = A.filter(function(x){ return x.ok; });
+  var jours = {}; ok.forEach(function(x){ jours[x.d] = 1; }); var nj = Object.keys(jours).length;
+  var der = A.slice(-4), taux = der.filter(function(x){ return x.ok; }).length / der.length;
+  var L = 0;
+  if (ok.length >= 1) L = 1;
+  if (ok.length >= CFG.ok2 && taux >= 0.5 && ok.some(function(x){ return !x.h; })) L = 2;
+  if (L >= 2 && nj >= 2 && taux >= 0.75 && ok.length >= CFG.ok3) L = 3;
+  if (L >= 3 && nj >= 3 && taux >= 0.75 && ok.some(function(x){ return x.k === "t" && !x.h; }) && ok.some(function(x){ return x.rv; })) L = 4;
+  return L;
+}
+function attendUnJour(cid){
+  var A = S.att[cid] || [], ok = A.filter(function(x){ return x.ok; }), jours = {}; ok.forEach(function(x){ jours[x.d] = 1; });
+  var der = A.slice(-4), taux = der.length ? der.filter(function(x){ return x.ok; }).length / der.length : 0, L = niveau(cid), nj = Object.keys(jours).length;
+  return (L === 2 && nj < 2 && taux >= 0.75 && ok.length >= CFG.ok3) || (L === 3 && nj < 3 && taux >= 0.75);
+}
+function base(cid){ return niveau(cid) >= 2 || !!S.dok[cid]; }
+function ouvert(cid){ if (!CARTE) return true; return (S.att[cid] || []).length > 0 || (comp(cid).pre || []).every(base); }  /* une notion déjà travaillée reste ouverte (progressions antérieures à la carte) */
+function ouverts(){ var o = {}; COMPETENCES.forEach(function(c){ o[c.id] = ouvert(c.id); }); return o; }
+var PROF = {}; function prof(cid){ if (PROF[cid] !== undefined) return PROF[cid]; PROF[cid] = 0; var p = comp(cid).pre || []; var m = p.length ? 1 + Math.max.apply(null, p.map(prof)) : 0; PROF[cid] = m; return m; }
+function etatNotion(cid){ var L = niveau(cid); if (L >= CIBLE) return "acquis"; if (L >= 1 || S.dok[cid]) return "encours"; return ouvert(cid) ? "dispo" : "verrou"; }
+var LIB_ETAT = {acquis:"Acquis", encours:"En cours", dispo:"Disponible", verrou:"À débloquer"};
+function debloque(cid){ return COMPETENCES.filter(function(c){ return (c.pre || []).indexOf(cid) >= 0; }); }
+function niveaux(){ var o = {}; COMPETENCES.forEach(function(c){ o[c.id] = niveau(c.id); }); return o; }
+function noter(q, ok, o){ S.att[q.c].push({d:aujourdhui(), ok:ok, k:q.k, h:!!o.h, rv:!!o.rv}); S.seen[q.id] = aujourdhui(); ecrire(); }
+
+/* ---------- choix des questions ---------- */
+function reserve(cid){ return QUESTIONS.filter(function(q){ return q.c === cid; }); }
+function choisir(cid, n, exclure){
+  var L = niveau(cid), t = aujourdhui();
+  var p = melange(reserve(cid).filter(function(q){ return !exclure[q.id]; })).sort(function(a, b){
+    var sa = S.seen[a.id] === undefined ? -1 : S.seen[a.id], sb = S.seen[b.id] === undefined ? -1 : S.seen[b.id];
+    var ta = sa === t ? 1 : 0, tb = sb === t ? 1 : 0; if (ta !== tb) return ta - tb;
+    var ka = L < 2 ? (a.k === "b" ? 0 : 1) : (a.k === "t" ? 0 : 1), kb = L < 2 ? (b.k === "b" ? 0 : 1) : (b.k === "t" ? 0 : 1); if (ka !== kb) return ka - kb;
+    return sa - sb;
+  });
+  var r = p.slice(0, n); r.sort(function(a, b){ return (a.k === "b" ? 0 : 1) - (b.k === "b" ? 0 : 1); });
+  r.forEach(function(q){ exclure[q.id] = 1; }); return r;
+}
+function dernierJour(cid){ var A = S.att[cid]; return A.length ? A[A.length - 1].d : -1; }
+function seance(seule){
+  var lv = niveaux(), ex = {}, focus = [];
+  if (seule) focus = [seule];
+  else {
+    var ordre = COMPETENCES.slice();
+    if (CARTE) ordre = ordre.filter(function(c){ return ouvert(c.id); }).sort(function(a, b){ return ((lv[a.id] > 0 ? 0 : 1) - (lv[b.id] > 0 ? 0 : 1)) || (prof(a.id) - prof(b.id)) || (COMPETENCES.indexOf(a) - COMPETENCES.indexOf(b)); });
+    ordre.forEach(function(c){ if (focus.length < CFG.focus && lv[c.id] < CIBLE) focus.push(c.id); });
+    if (!focus.length){ var bas = COMPETENCES.filter(function(c){ return ouvert(c.id); }).sort(function(a, b){ return lv[a.id] - lv[b.id]; })[0]; if (lv[bas.id] < 4) focus = [bas.id]; }
+  }
+  var par = seule ? 6 : (focus.length === 1 ? CFG.parFocus * CFG.focus : CFG.parFocus);
+  var groupes = focus.map(function(f){ return choisir(f, par, ex).map(function(q){ return {q:q, rv:false}; }); });
+  var items = [], mx = Math.max.apply(null, groupes.map(function(g){ return g.length; }).concat([0]));
+  for (var i = 0; i < mx; i++) groupes.forEach(function(g){ if (g[i]) items.push(g[i]); });
+  var autres = COMPETENCES.filter(function(c){ return focus.indexOf(c.id) < 0 && S.att[c.id].length; }).sort(function(a, b){ return dernierJour(a.id) - dernierJour(b.id); });
+  var nrev = focus.length ? CFG.revisions : 8, rev = [], k = 0;
+  while (rev.length < nrev && autres.length && k < 20){ var c = autres[k % autres.length]; var pris = choisir(c.id, 1, ex); if (pris.length) rev.push(pris[0]); k++; }
+  var R = rev.map(function(q){ return {q:q, rv:true}; });
+  if (!focus.length) return {focus:[], items:melange(R)};
+  R.forEach(function(r, j){ var pos = Math.round((j + 1) * items.length / (R.length + 1)) + j; items.splice(Math.min(pos, items.length), 0, r); });
+  return {focus:focus, items:items};
+}
+
+/* ---------- carte des compétences ---------- */
+function cases(L){ var d = el("div", {cls:"mm-cases", "aria-hidden":"true"}); for (var i = 1; i <= 5; i++) d.appendChild(el("span", {cls:"mm-case" + (i <= L ? " mm-on" : "") + (i === CIBLE ? " mm-cible" : "")})); return d; }
+function accueil(msg){
+  vider(); var lv = niveaux();
+  if (!S.diag){
+    app.appendChild(el("section", {cls:"mm-carte"}, [
+      el("h2", {text:"Où en êtes-vous\u00a0?"}),
+      el("p", {text:"Ce parcours vous fait travailler les " + COMPETENCES.length + " compétences du chapitre jusqu'à ce qu'elles soient acquises, en quelques séances de dix minutes."}),
+      el("p", {text:"On commence par " + COMPETENCES.length + " questions, une par compétence, pour voir ce que vous savez déjà. Répondez seul·e, sans votre dossier. Se tromper ici n'a aucune conséquence."}),
+      CARTE ? el("p", {text:"Les notions du chapitre forment une carte. Chacune s'appuie sur les précédentes. Ce que vous savez déjà ouvre directement les notions suivantes, et chaque nouvelle notion commence par une courte leçon."}) : null,
+      el("div", {cls:"mm-rang"}, [el("button", {cls:"mm-btn", type:"button", text:"Commencer le diagnostic →", onclick:diagnostic})])
+    ])); outils(); return;
+  }
+  var somme = 0; COMPETENCES.forEach(function(c){ somme += Math.min(lv[c.id], CIBLE); });
+  var pct = Math.round(somme / (COMPETENCES.length * CIBLE) * 100);
+  var tout = COMPETENCES.every(function(c){ return lv[c.id] >= CIBLE; });
+  var s = seance(null);
+  var carte = el("section", {cls:"mm-carte"});
+  if (msg) carte.appendChild(el("p", {text:msg}));
+  carte.appendChild(el("h2", {text:CARTE ? "Ma carte des notions" : "Ma carte de compétences"}));
+  carte.appendChild(el("div", {cls:"mm-global"}, [el("div", {cls:"mm-piste", role:"img", "aria-label":"Objectif du chapitre atteint à " + pct + " %"}, [el("div", {cls:"mm-plein", style:"width:" + pct + "%"})]), el("span", {cls:"mm-pct", text:pct + " %"})]));
+  if (CARTE){ carte.appendChild(graphe(s)); carte.appendChild(el("h3", {style:"margin:22px 0 0;font-size:1.1rem", text:"Mes niveaux"})); }
+  COMPETENCES.forEach(function(c){
+    var L = lv[c.id], ouv = ouvert(c.id);
+    var nom = el("div", {cls:"mm-nom"}, [c.nom + " ", c.cours ? el("small", {text:"(cours " + c.cours + ")"}) : null]);
+    if (s.focus.indexOf(c.id) >= 0) nom.appendChild(el("span", {cls:"mm-suite", text:"prochaine séance"}));
+    carte.appendChild(el("div", {cls:"mm-comp"}, [
+      nom,
+      ouv ? el("button", {cls:"mm-petit", type:"button", text:"S'entraîner", "aria-label":"S'entraîner, " + c.nom, onclick:function(){ lancer(c.id); }})
+          : el("span", {cls:"mm-libniv", style:"grid-column:2;grid-row:1/3", text:"À débloquer"}),
+      el("div", {cls:"mm-niv"}, [cases(L), el("span", {cls:"mm-libniv", text:"Niveau " + L + " sur 5, " + LIBELLES[L].toLowerCase()})])
+    ]));
+  });
+  var bf = el("button", {cls:"mm-btn mm-second", type:"button", text:tout ? "Évaluation finale →" : "Évaluation finale (à débloquer)", onclick:finale});
+  if (!tout || !CAS_FINAL){ bf.disabled = true; bf.title = "Toutes les compétences doivent atteindre le niveau " + CIBLE + "."; }
+  carte.appendChild(el("div", {cls:"mm-rang"}, [el("button", {cls:"mm-btn", type:"button", text:"Séance du jour →", onclick:function(){ lancer(null); }}), bf]));
+  if (S.final && S.final.ok) carte.appendChild(el("p", {cls:"mm-doux", style:"margin-top:12px", text:"Évaluation finale réussie (" + S.final.score + " sur " + S.final.sur + "). Continuez les séances pour garder vos acquis."}));
+  app.appendChild(carte);
+  if (CARTE) tracerLiens();
+  var leg = el("ul", {cls:"mm-legende"});
+  [["1","au moins une bonne réponse"],["2",CFG.ok2 + " bonnes réponses, dont une sans indice"],["3","réussi lors de deux jours différents, avec au moins " + CFG.ok3 + " bonnes réponses. C'est l'objectif du chapitre (case bordée de noir)"],["4","réussi lors de trois jours différents, avec une question difficile et une révision"],["5","validé à l'oral avec votre enseignant"]].forEach(function(x){ leg.appendChild(el("li", {text:"Niveau " + x[0] + ", " + x[1] + "."})); });
+  app.appendChild(el("section", {cls:"mm-carte"}, [el("h2", {text:"Comment monter de niveau\u00a0?"}), el("p", {cls:"mm-doux", text:"Les niveaux se gagnent en répondant juste plusieurs fois, sur plusieurs jours. Des questions sur les compétences déjà travaillées reviennent sans prévenir. Si vous ne les réussissez plus, le niveau redescend. Votre progression reste sur cet appareil. Pour la reprendre ailleurs, utilisez «\u00a0Transférer ma progression\u00a0» sur l'accueil d'Espace cours."}), leg]));
+  outils();
+}
+
+/* ---------- carte des notions (graphe des prérequis) ---------- */
+var CHOIX = null;
+function graphe(s){
+  var g = el("div", {cls:"mm-graphe", id:"mm-graphe"}), couches = [];
+  COMPETENCES.forEach(function(c){ var p = prof(c.id); (couches[p] = couches[p] || []).push(c); });
+  /* ordre dans chaque rangée selon la position moyenne des prérequis, pour éviter que les liens se croisent */
+  var pos = {};
+  couches.forEach(function(couche, k){
+    if (k > 0) couche.sort(function(a, b){
+      function m(c){ var p = (c.pre || []).filter(function(x){ return pos[x] !== undefined; }); return p.length ? p.reduce(function(s, x){ return s + pos[x]; }, 0) / p.length : 0.5; }
+      return m(a) - m(b);
+    });
+    couche.forEach(function(c, i){ pos[c.id] = (i + 0.5) / couche.length; });
+  });
+  if (!CHOIX || !comp(CHOIX)) CHOIX = s.focus[0] || COMPETENCES[0].id;
+  g.appendChild(document.createElementNS("http://www.w3.org/2000/svg", "svg")).setAttribute("aria-hidden", "true");
+  couches.forEach(function(couche){
+    var r = el("div", {cls:"mm-couche"});
+    couche.forEach(function(c){
+      var e = etatNotion(c.id);
+      r.appendChild(el("button", {cls:"mm-noeud mm-" + e, type:"button", "data-id":c.id, "aria-pressed":String(c.id === CHOIX), "aria-label":c.nom + ", " + LIB_ETAT[e], onclick:function(){ CHOIX = c.id; Array.prototype.forEach.call(document.querySelectorAll(".mm-noeud"), function(x){ x.setAttribute("aria-pressed", String(x.getAttribute("data-id") === c.id)); }); var ancien = document.querySelector(".mm-detail"); if (ancien) ancien.parentNode.replaceChild(detail(c.id), ancien); }}, [c.nom, el("small", {text:(e === "verrou" ? "🔒 " : e === "acquis" ? "✓ " : "") + LIB_ETAT[e]})]));
+    });
+    g.appendChild(r);
+  });
+  var bloc = el("div", {}, [g]);
+  var leg = el("ul", {cls:"mm-etats", "aria-label":"Légende"});
+  ["acquis","encours","dispo","verrou"].forEach(function(e){ leg.appendChild(el("li", {}, [el("span", {cls:"mm-pastille mm-" + e, "aria-hidden":"true"}), LIB_ETAT[e]])); });
+  bloc.appendChild(leg);
+  bloc.appendChild(detail(CHOIX));
+  return bloc;
+}
+function nomsListe(l){ return l.map(function(c){ return c.nom; }).join(", "); }
+function detail(cid){
+  var c = comp(cid), e = etatNotion(cid), d = el("div", {cls:"mm-detail", "aria-live":"polite"});
+  d.appendChild(el("span", {cls:"mm-theme", text:LIB_ETAT[e]}));
+  d.appendChild(el("h3", {style:"margin-top:10px", text:c.nom}));
+  if (c.lecon && c.lecon.objectif) d.appendChild(el("p", {text:"Objectif. " + c.lecon.objectif}));
+  var pre = (c.pre || []).map(comp);
+  if (pre.length) d.appendChild(el("p", {cls:"mm-doux", text:"S'appuie sur " + nomsListe(pre) + "."}));
+  var sui = debloque(cid);
+  if (sui.length) d.appendChild(el("p", {cls:"mm-doux", text:"Ouvre ensuite " + nomsListe(sui) + "."}));
+  if (e === "verrou"){
+    var manque = pre.filter(function(p){ return !base(p.id); });
+    d.appendChild(el("p", {text:"Pour l'ouvrir, atteignez le niveau 2 en " + nomsListe(manque) + "."}));
+  } else {
+    var rang = el("div", {cls:"mm-rang", style:"margin-top:10px"});
+    if (c.lecon) rang.appendChild(el("button", {cls:"mm-petit", type:"button", text:S.lu[cid] !== undefined ? "Revoir la leçon" : "Voir la leçon", onclick:function(){ lecon(cid, true); }}));
+    rang.appendChild(el("button", {cls:"mm-petit", type:"button", text:"S'entraîner sur cette notion", onclick:function(){ lancer(cid); }}));
+    d.appendChild(rang);
+  }
+  return d;
+}
+function tracerLiens(){
+  var g = document.getElementById("mm-graphe"); if (!g) return;
+  var svg = g.querySelector("svg"), b = g.getBoundingClientRect(); svg.innerHTML = "";
+  COMPETENCES.forEach(function(c){
+    var n = g.querySelector('[data-id="' + c.id + '"]'); if (!n) return; var r = n.getBoundingClientRect();
+    (c.pre || []).forEach(function(pid){
+      var m = g.querySelector('[data-id="' + pid + '"]'); if (!m) return; var q = m.getBoundingClientRect();
+      var x1 = q.left + q.width / 2 - b.left, y1 = q.bottom - b.top, x2 = r.left + r.width / 2 - b.left, y2 = r.top - b.top, ym = (y1 + y2) / 2;
+      var path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      path.setAttribute("d", "M" + x1 + " " + y1 + " C" + x1 + " " + ym + " " + x2 + " " + ym + " " + x2 + " " + y2); svg.appendChild(path);
+    });
+  });
+}
+addEventListener("resize", function(){ if (!R) tracerLiens(); });
+function lecon(cid, seule){
+  vider(); var c = comp(cid), L = c.lecon; S.lu[cid] = aujourdhui(); ecrire();
+  var pts = el("ul"); L.points.forEach(function(t){ pts.appendChild(el("li", {text:t})); });
+  var et = el("ol"); L.exemple.etapes.forEach(function(t){ et.appendChild(el("li", {text:t})); });
+  var carte = el("section", {cls:"mm-carte mm-lecon"}, [
+    R && !seule ? el("div", {cls:"mm-avance"}, [el("span", {text:"Nouvelle notion"}), el("span", {text:"Leçon"})]) : null,
+    el("span", {cls:"mm-theme", text:c.nom}),
+    el("h2", {style:"margin-top:12px", text:"Ce que vous allez apprendre"}),
+    el("p", {text:L.objectif}),
+    el("h3", {text:"L'essentiel"}), pts,
+    el("h3", {text:"Exemple commenté"}),
+    el("div", {cls:"mm-exemple"}, [el("p", {style:"font-weight:600", text:L.exemple.situation}), et]),
+    L.guide && !seule ? el("p", {cls:"mm-doux", style:"margin-top:14px", text:"À vous maintenant. La première question est accompagnée d'un indice."}) : null
+  ]);
+  var b = seule ? el("button", {cls:"mm-btn", type:"button", text:"Retour à ma carte →", onclick:function(){ accueil(); }})
+                : el("button", {cls:"mm-btn", type:"button", text:"J'ai compris, à moi →", onclick:function(){ R.i++; var n2 = R.items[R.i]; if (n2 && n2.guidee) R.indice = true; suivante(); }});
+  carte.appendChild(el("div", {cls:"mm-rang"}, [b]));
+  app.appendChild(carte); b.focus();
+}
+
+/* ---------- moteur des questions ---------- */
+var R = null;
+function diagnostic(){
+  var items = COMPETENCES.map(function(c){ return {q:QUESTIONS.filter(function(x){ return x.c === c.id && x.d; })[0], rv:false}; }).filter(function(it){ return it.q; });
+  R = {mode:"diag", items:items, i:0, ok:0, avant:niveaux(), ouv:ouverts(), serie:{}}; suivante();
+}
+function lancer(seule){
+  if (seule && !ouvert(seule)){ accueil("Cette notion est encore verrouillée."); return; }
+  var s = seance(seule);
+  if (!s.items.length){ accueil("Aucune question disponible pour le moment."); return; }
+  if (CARTE){
+    var avec = [], faite = {};
+    s.items.forEach(function(it){
+      var c = comp(it.q.c);
+      if (!it.rv && !faite[c.id] && c.lecon && S.lu[c.id] === undefined && !S.dok[c.id] && niveau(c.id) < 2){
+        faite[c.id] = 1; avec.push({lecon:c.id});
+        if (c.lecon.guide) avec.push({q:Object.assign({c:c.id, k:"b"}, c.lecon.guide), rv:false, guidee:true});
+      }
+      avec.push(it);
+    });
+    s.items = avec;
+  }
+  R = {mode:"seance", items:s.items, i:0, ok:0, avant:niveaux(), ouv:ouverts(), serie:{}, indice:false, pris:{}};
+  s.items.forEach(function(it){ if (it.q) R.pris[it.q.id] = 1; }); suivante();
+}
+function finale(){
+  var items = [];
+  COMPETENCES.forEach(function(c){ var p = reserve(c.id).filter(function(q){ return q.k === "t"; }); var q = melange(p).sort(function(a, b){ return (S.seen[a.id] === aujourdhui() ? 1 : 0) - (S.seen[b.id] === aujourdhui() ? 1 : 0); })[0]; if (q) items.push({q:q, rv:true}); });
+  items = melange(items);
+  CAS_FINAL.questions.forEach(function(q){ items.push({q:q, rv:true, cas:true}); });
+  R = {mode:"finale", items:items, i:0, ok:0, avant:niveaux(), serie:{}}; suivante();
+}
+function nbQuestions(){ return R.items.filter(function(x){ return x.q; }).length; }
+function suivante(){ if (R.i >= R.items.length){ bilan(); return; } var it = R.items[R.i]; if (it.lecon) lecon(it.lecon, false); else if (it.rappel) rappel(it.rappel, it.base); else question(it); }
+function rappel(cid, bas){
+  vider(); var c = comp(cid), ul = el("ul", {cls:"mm-rappel"}); c.rappel.forEach(function(t){ ul.appendChild(el("li", {text:t})); });
+  app.appendChild(el("section", {cls:"mm-carte"}, [
+    el("span", {cls:"mm-theme", text:c.nom}),
+    el("h2", {style:"margin-top:12px", text:"Petit rappel avant de continuer"}),
+    el("p", {cls:"mm-doux", text:"Deux erreurs de suite sur cette compétence. Relisez l'essentiel, puis réessayez."}), ul,
+    bas ? el("p", {text:"Cette notion s'appuie sur «\u00a0" + comp(bas).nom + "\u00a0». La prochaine question vérifie cette base."}) : null,
+    el("div", {cls:"mm-rang"}, [el("button", {cls:"mm-btn", type:"button", text:"J'ai lu, je continue →", onclick:function(){ R.i++; suivante(); }})])
+  ]));
+  app.querySelector(".mm-btn").focus();
+}
+function question(it){
+  vider(); var q = it.q, c = comp(q.c), total = nbQuestions();
+  var n = R.items.slice(0, R.i + 1).filter(function(x){ return x.q; }).length;
+  var titre = R.mode === "diag" ? "Diagnostic" : R.mode === "finale" ? "Évaluation finale" : "Séance";
+  var carte = el("section", {cls:"mm-carte"});
+  carte.appendChild(el("div", {cls:"mm-avance"}, [el("span", {text:titre}), el("span", {text:"Question " + n + " sur " + total})]));
+  carte.appendChild(el("span", {cls:"mm-theme", text:it.cas ? "Cas pratique" : c.nom}));
+  if (it.cas) carte.appendChild(el("div", {cls:"mm-cas", text:CAS_FINAL.texte}));
+  carte.appendChild(el("div", {cls:"mm-q", id:"mm-enonce", text:q.q}));
+  var etat = {sel:null, indice:false, fini:false}, zone, listes = [];
+  if (q.type === "m"){
+    zone = el("div");
+    q.items.forEach(function(item){
+      var s = el("select", {"aria-label":item[0]}); s.appendChild(el("option", {value:"", text:"Choisir…"}));
+      q.opts.forEach(function(o, oi){ s.appendChild(el("option", {value:String(oi), text:o})); });
+      s.addEventListener("change", pret); listes.push(s);
+      zone.appendChild(el("div", {cls:"mm-item"}, [el("span", {text:item[0]}), s]));
+    });
+  } else {
+    zone = el("div", {cls:"mm-choix", role:"radiogroup", "aria-labelledby":"mm-enonce"});
+    melange(q.a.map(function(t, i){ return i; })).forEach(function(i){
+      var b = el("button", {cls:"mm-c", type:"button", role:"radio", "aria-checked":"false", text:q.a[i], onclick:function(){
+        if (etat.fini) return; etat.sel = i;
+        Array.prototype.forEach.call(zone.children, function(x){ x.classList.remove("mm-sel"); x.setAttribute("aria-checked", "false"); });
+        b.classList.add("mm-sel"); b.setAttribute("aria-checked", "true"); pret();
+      }});
+      b.dataset.i = i; zone.appendChild(b);
+    });
+  }
+  carte.appendChild(zone);
+  var boite = el("div"); carte.appendChild(boite);
+  if (q.h && R.mode === "seance"){
+    if (R.indice || niveau(q.c) < 1){ etat.indice = true; boite.appendChild(el("div", {cls:"mm-indice", text:"Indice. " + q.h})); }
+    else boite.appendChild(el("button", {cls:"mm-petit", type:"button", style:"margin-top:12px", text:"Voir un indice", onclick:function(){ etat.indice = true; boite.innerHTML = ""; boite.appendChild(el("div", {cls:"mm-indice", text:"Indice. " + q.h})); }}));
+  }
+  var bSur = el("button", {cls:"mm-btn", type:"button", text:R.mode === "diag" ? "Valider" : "Valider, je suis sûr·e", onclick:function(){ valider(true); }});
+  var bPas = el("button", {cls:"mm-btn mm-second", type:"button", text:"Valider, pas sûr·e", onclick:function(){ valider(false); }});
+  bSur.disabled = true; bPas.disabled = true;
+  var actions = el("div", {cls:"mm-rang"}, [bSur, R.mode === "diag" ? null : bPas]);
+  carte.appendChild(actions);
+  var fb = el("div", {"aria-live":"polite"}); carte.appendChild(fb);
+  app.appendChild(carte);
+  function pret(){ var ok = q.type === "m" ? listes.every(function(s){ return s.value !== ""; }) : etat.sel !== null; bSur.disabled = !ok; bPas.disabled = !ok; }
+  function valider(sur){
+    if (etat.fini) return; etat.fini = true; actions.remove();
+    var ok, pourquoi = null;
+    if (q.type === "m"){
+      ok = true;
+      listes.forEach(function(s, ix){ var bon = Number(s.value) === q.items[ix][1]; s.disabled = true; s.classList.add(bon ? "mm-juste" : "mm-faux"); if (!bon){ ok = false; s.parentNode.appendChild(el("span", {cls:"mm-attendu", text:"Réponse attendue, " + q.opts[q.items[ix][1]]})); } });
+    } else {
+      ok = etat.sel === 0;
+      Array.prototype.forEach.call(zone.children, function(b){ b.disabled = true; var i = Number(b.dataset.i); if (i === 0) b.classList.add("mm-juste"); else if (i === etat.sel) b.classList.add("mm-faux"); });
+      if (!ok && q.w && q.w[etat.sel]) pourquoi = q.w[etat.sel];
+    }
+    noter(q, ok, {h:etat.indice, rv:it.rv});
+    if (R.mode === "diag" && ok){ S.dok[q.c] = 1; ecrire(); }
+    if (ok) R.ok++;
+    var r = el("div", {cls:"mm-retour " + (ok ? "mm-ok" : "mm-ko")}, [el("strong", {text:ok ? "Juste." : "Pas encore."})]);
+    if (pourquoi) r.appendChild(el("p", {text:"Votre réponse. " + pourquoi}));
+    r.appendChild(el("p", {text:q.e}));
+    if (!ok && sur && R.mode !== "diag") r.appendChild(el("p", {text:"Vous étiez sûr·e de vous. Lisez bien l'explication, ce genre d'erreur est souvent celui qu'on retient le mieux ensuite."}));
+    if (ok && !sur) r.appendChild(el("p", {text:"Juste, mais vous n'étiez pas sûr·e. Cette question reviendra pour consolider."}));
+    fb.appendChild(r);
+    R.indice = false;
+    if (R.mode === "seance" && !it.rv && !it.base){
+      R.serie[q.c] = ok ? 0 : (R.serie[q.c] || 0) + 1;
+      if (R.serie[q.c] >= 2){
+        R.serie[q.c] = 0;
+        var g = reserve(q.c).filter(function(x){ return !R.pris[x.id] && x.k === "b"; }), guidee = g.filter(function(x){ return x.h; })[0] || g[0];
+        var bas = null;
+        if (CARTE) (comp(q.c).pre || []).forEach(function(p){ if (niveau(p) < CIBLE && (!bas || niveau(p) < niveau(bas))) bas = p; });
+        var qb = bas ? reserve(bas).filter(function(x){ return !R.pris[x.id] && x.k === "b"; })[0] : null;
+        var ajout = [{rappel:q.c, base:qb ? bas : null}];
+        if (qb){ R.pris[qb.id] = 1; ajout.push({q:qb, rv:false, base:bas}); }
+        if (guidee){ R.pris[guidee.id] = 1; ajout.push({q:guidee, rv:false, guidee:true}); }
+        Array.prototype.splice.apply(R.items, [R.i + 1, 0].concat(ajout));
+      }
+    }
+    var b = el("button", {cls:"mm-btn", type:"button", text:R.i + 1 >= R.items.length ? "Voir le bilan →" : "Continuer →", onclick:function(){ R.i++; var n2 = R.items[R.i]; if (n2 && n2.guidee) R.indice = true; suivante(); }});
+    fb.appendChild(el("div", {cls:"mm-rang"}, [b])); b.focus();
+  }
+}
+function bilan(){
+  vider(); var apres = niveaux(), n = nbQuestions(), carte = el("section", {cls:"mm-carte"});
+  if (R.mode === "finale"){
+    var seuil = Math.ceil(n * 0.75), reussi = R.ok >= seuil;
+    S.final = {ok:reussi || !!(S.final && S.final.ok), score:R.ok, sur:n, d:aujourdhui()}; ecrire();
+    carte.appendChild(el("h2", {text:reussi ? "Chapitre validé" : "Pas encore validé"}));
+    carte.appendChild(el("p", {text:R.ok + " réponses justes sur " + n + ". Il en faut au moins " + seuil + "."}));
+    carte.appendChild(el("p", {text:reussi ? "Vous maîtrisez les compétences du chapitre. Le niveau 5 se valide à l'oral avec votre enseignant." : "Reprenez les séances du jour. L'évaluation finale reste disponible tant que vos compétences sont au niveau " + CIBLE + "."}));
+  } else {
+    if (R.mode === "diag"){ S.diag = true; ecrire(); }
+    carte.appendChild(el("h2", {text:R.mode === "diag" ? "Voici votre point de départ" : "Bilan de la séance"}));
+    carte.appendChild(el("p", {text:R.ok + " réponses justes sur " + n + "."}));
+    var ul = el("ul", {cls:"mm-changes"}), change = false;
+    COMPETENCES.forEach(function(c){ var a = R.avant[c.id], b = apres[c.id]; if (a !== b){ change = true; ul.appendChild(el("li", {text:c.nom + ", niveau " + a + " → " + b + (b > a ? ", en hausse" : ", en baisse")})); } });
+    if (change) carte.appendChild(ul); else if (R.mode !== "diag") carte.appendChild(el("p", {cls:"mm-doux", text:"Pas de changement de niveau cette fois."}));
+    if (CARTE){ var nouv = COMPETENCES.filter(function(c){ return !R.ouv[c.id] && ouvert(c.id); }); if (nouv.length) carte.appendChild(el("p", {style:"font-weight:600", text:(nouv.length > 1 ? "Nouvelles notions ouvertes, " : "Nouvelle notion ouverte, ") + nomsListe(nouv) + "."})); }
+    var attente = COMPETENCES.filter(function(c){ return attendUnJour(c.id); });
+    if (attente.length) carte.appendChild(el("p", {text:"Prêt pour le niveau suivant en " + attente.map(function(c){ return c.nom; }).join(", ") + ". Il faut le confirmer un autre jour. Revenez demain, la mémoire se consolide entre deux séances."}));
+  }
+  carte.appendChild(el("div", {cls:"mm-rang"}, [el("button", {cls:"mm-btn", type:"button", text:"Retour à ma carte →", onclick:function(){ R = null; accueil(); }})]));
+  app.appendChild(carte); carte.querySelector(".mm-btn").focus();
+}
+
+/* ---------- outils de l'enseignant, visibles seulement avec #enseignant à la fin de l'adresse ---------- */
+var confirmer = false;
+function outils(){
+  var f = document.getElementById("mm-ens"); f.innerHTML = "";
+  if (location.hash !== "#enseignant") return;
+  f.appendChild(el("p", {text:"Outils de démonstration. Progression enregistrée seulement dans ce navigateur. Jours simulés, " + (S.off || 0) + "."}));
+  f.appendChild(el("div", {cls:"mm-rang"}, [
+    el("button", {cls:"mm-petit", type:"button", text:"Simuler le jour suivant", onclick:function(){ S.off = (S.off || 0) + 1; ecrire(); accueil("Jour simulé, +" + S.off + "."); }}),
+    el("button", {cls:"mm-petit", type:"button", text:confirmer ? "Confirmer l'effacement" : "Effacer la progression", onclick:function(){ if (!confirmer){ confirmer = true; outils(); return; } S = neuf(); ecrire(); confirmer = false; accueil(); }})
+  ]));
+}
+addEventListener("hashchange", function(){ if (!R) outils(); });
+window.__mm = {etat:function(){ return S; }, niveau:niveau, parId:PARID, ouvert:ouvert, carte:CARTE};
+accueil();
+})();
+</script>
+</body>
+</html>

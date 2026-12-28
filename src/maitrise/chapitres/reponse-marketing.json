@@ -1,0 +1,1263 @@
+{
+ "titre": "La réponse marketing",
+ "classe": "Préqualifiant (DC)",
+ "cours": "prequalifiant-cg4",
+ "chapitre": "c1",
+ "config": {
+  "cible": 3,
+  "focus": 2,
+  "parFocus": 3,
+  "revisions": 2,
+  "ok2": 2,
+  "ok3": 3
+ },
+ "competences": [
+  {
+   "id": "offre",
+   "nom": "L'offre d'une entreprise",
+   "pre": [],
+   "rappel": [
+    "L'offre ne se limite pas au produit.",
+    "Quatre éléments. Le produit ou le service, le prix, le lieu et les horaires, les services associés.",
+    "Deux entreprises peuvent vendre le même produit et proposer deux offres très différentes."
+   ],
+   "lecon": {
+    "objectif": "Décrire une offre avec ses quatre éléments.",
+    "points": [
+     "L'offre est tout ce qu'une entreprise propose à ses clients.",
+     "Elle se décrit en quatre éléments. Le produit ou le service, le prix, le lieu et les horaires, les services associés.",
+     "Un service associé vient en plus du produit, par exemple une livraison, une garantie ou un conseil."
+    ],
+    "exemple": {
+     "situation": "Un atelier change l'écran d'un téléphone à un prix fixe, près de la gare, jusqu'à 19 heures. Il prête un téléphone pendant la réparation.",
+     "etapes": [
+      "Le service vendu est le changement d'écran, à un prix fixe.",
+      "Le lieu et les horaires sont la gare, jusqu'à 19 heures.",
+      "Le téléphone prêté vient en plus. C'est un service associé."
+     ]
+    },
+    "guide": {
+     "id": "g-offre",
+     "q": "Un fleuriste ouvre le dimanche matin. De quel élément de l'offre s'agit-il ?",
+     "a": [
+      "Le lieu et les horaires",
+      "Le prix",
+      "Les services associés"
+     ],
+     "h": "Est-ce quoi, combien, où et quand, ou quoi en plus ?",
+     "e": "L'ouverture du dimanche dit quand le client peut acheter."
+    }
+   }
+  },
+  {
+   "id": "cible",
+   "nom": "Segmenter et cibler",
+   "pre": [
+    "offre"
+   ],
+   "rappel": [
+    "La cible est le groupe à qui l'entreprise destine son offre en priorité.",
+    "Segmenter, c'est découper les clients en groupes. Cibler, c'est choisir un ou plusieurs de ces groupes.",
+    "Le prix, le lieu et les horaires sont des indices qui révèlent la cible."
+   ],
+   "lecon": {
+    "objectif": "Décrire une cible et la retrouver à partir d'indices.",
+    "points": [
+     "Segmenter, c'est découper les clients possibles en groupes qui se ressemblent. Cibler, c'est choisir le groupe que l'on veut servir.",
+     "Une cible se décrit concrètement, avec l'âge, le budget, le mode de vie et le lieu. « Tout le monde » n'est pas une cible.",
+     "Les choix de l'entreprise trahissent sa cible. Son prix, son lieu, ses horaires et sa publicité sont des indices."
+    ],
+    "exemple": {
+     "situation": "Une laverie ouvre près de résidences pour étudiants, jusqu'à 23 heures, avec wifi gratuit.",
+     "etapes": [
+      "Le lieu indique des étudiants.",
+      "L'horaire tardif convient à ceux qui ont cours la journée. Le wifi leur permet de travailler en attendant.",
+      "La cible est formée d'étudiants sans machine à laver, qui viennent le soir."
+     ]
+    },
+    "guide": {
+     "id": "g-cible",
+     "q": "Un supermarché offre un grand parking et de grands chariots. Quelle cible ?",
+     "a": [
+      "Des familles qui font de gros achats",
+      "Des étudiants à pied",
+      "Des touristes pressés"
+     ],
+     "h": "Qui a besoin d'un parking et d'un grand chariot ?",
+     "e": "Le parking et les chariots conviennent à des achats volumineux en voiture."
+    }
+   }
+  },
+  {
+   "id": "conc",
+   "nom": "Concurrents et marchés",
+   "pre": [
+    "cible"
+   ],
+   "rappel": [
+    "Un concurrent répond au même besoin, auprès des mêmes clients.",
+    "Direct, il vend la même chose. Indirect, il répond au même besoin autrement.",
+    "Marché principal, substitut et complémentaire."
+   ],
+   "lecon": {
+    "objectif": "Distinguer un concurrent direct, un concurrent indirect et un produit complémentaire.",
+    "points": [
+     "Un concurrent direct vend la même chose aux mêmes clients. Un concurrent indirect répond au même besoin autrement.",
+     "Il faut aussi être accessible aux mêmes clients. Deux restaurants dans deux villes éloignées ne sont pas concurrents.",
+     "Le marché principal réunit les concurrents directs, le marché substitut les concurrents indirects. Le marché complémentaire réunit les produits qui vont avec le nôtre."
+    ],
+    "exemple": {
+     "situation": "On observe un cinéma de quartier.",
+     "etapes": [
+      "Un autre cinéma de la ville vend la même chose. Concurrent direct, marché principal.",
+      "Les films en streaming divertissent autrement. Concurrent indirect, marché substitut.",
+      "Le pop-corn va avec la séance. C'est le marché complémentaire."
+     ]
+    },
+    "guide": {
+     "id": "g-conc",
+     "q": "Pour une compagnie de taxis, les bus sont un concurrent…",
+     "a": [
+      "Indirect",
+      "Direct"
+     ],
+     "h": "Vendent-ils la même chose, ou répondent-ils au même besoin autrement ?",
+     "e": "Les bus transportent aussi les gens, mais d'une autre façon."
+    }
+   }
+  },
+  {
+   "id": "prod",
+   "nom": "Le produit et la démarche marketing",
+   "pre": [
+    "cible"
+   ],
+   "rappel": [
+    "La démarche marketing part de la cible, puis construit l'offre avec les 4P.",
+    "Produit, prix, place, promotion.",
+    "Un produit se lit sur trois niveaux. La fonction de base, le produit concret, ce qui l'entoure."
+   ],
+   "lecon": {
+    "objectif": "Citer les 4P et lire un produit sur trois niveaux.",
+    "points": [
+     "On part de la cible et de ses attentes. Ensuite seulement, on construit l'offre.",
+     "Les 4P sont quatre décisions. Le produit (quoi), le prix (combien), la place (où on le vend), la promotion (comment on le fait connaître).",
+     "Un produit se lit sur trois niveaux. La fonction de base, le produit concret (matière, couleur, marque), ce qui l'entoure (garantie, service après-vente)."
+    ],
+    "exemple": {
+     "situation": "On analyse une montre en plastique coloré, vendue avec une garantie de deux ans.",
+     "etapes": [
+      "Fonction de base, lire l'heure.",
+      "Produit concret, le plastique coloré, le dessin, la marque.",
+      "Ce qui l'entoure, la garantie de deux ans."
+     ]
+    },
+    "guide": {
+     "id": "g-prod",
+     "q": "La couleur et l'emballage d'un savon appartiennent à quel niveau ?",
+     "a": [
+      "Le produit concret",
+      "La fonction de base",
+      "Ce qui l'entoure"
+     ],
+     "h": "Est-ce que le client les voit et les touche ?",
+     "e": "La couleur et l'emballage se voient et se touchent. C'est le produit concret."
+    }
+   }
+  },
+  {
+   "id": "prix",
+   "nom": "Fixer un prix",
+   "pre": [
+    "prod"
+   ],
+   "rappel": [
+    "Trois méthodes. Par les coûts, par la concurrence, par le client.",
+    "Prix par les coûts = coût + marge voulue.",
+    "Le prix est aussi un signal envoyé à la cible."
+   ],
+   "lecon": {
+    "objectif": "Calculer un prix par les coûts et comparer les trois méthodes.",
+    "points": [
+     "Par les coûts, on ajoute au coût la marge voulue. Par la concurrence, on regarde les produits comparables. Par le client, on cherche ce qu'il est prêt à payer.",
+     "Chaque méthode a une limite. On les compare avant de décider.",
+     "Le prix est un signal. Un prix bas vise un petit budget, un prix élevé annonce une qualité ou une image."
+    ],
+    "exemple": {
+     "situation": "Une gourde coûte 10 francs à produire. L'entreprise veut 40 % de marge sur ce coût. Les gourdes comparables coûtent entre 12 et 25 francs.",
+     "etapes": [
+      "40 % de 10 francs font 4 francs.",
+      "10 plus 4 font 14 francs. C'est le prix par les coûts.",
+      "Ce prix se situe entre 12 et 25 francs. Il tient face à la concurrence."
+     ]
+    },
+    "guide": {
+     "id": "g-prix",
+     "q": "Un produit coûte 20 francs. L'entreprise ajoute 50 % de marge. Quel est le prix ?",
+     "a": [
+      "30 francs",
+      "25 francs",
+      "70 francs"
+     ],
+     "h": "Calculez d'abord 50 % de 20 francs.",
+     "e": "50 % de 20 font 10. 20 plus 10 font 30 francs."
+    }
+   }
+  },
+  {
+   "id": "place",
+   "nom": "Place et promotion",
+   "pre": [
+    "prod"
+   ],
+   "rappel": [
+    "La place est le chemin par lequel le produit va jusqu'au client.",
+    "La promotion fait connaître l'offre et donne envie de l'acheter.",
+    "On les choisit là où se trouve la cible."
+   ],
+   "lecon": {
+    "objectif": "Choisir un canal de vente et un support de promotion adaptés à la cible.",
+    "points": [
+     "La place est le chemin du produit jusqu'au client. Vente directe, magasin partenaire, site internet ou plateforme en ligne.",
+     "Chaque canal a un avantage et une limite. Un magasin partenaire touche plus de clients, mais il garde une part du prix.",
+     "La promotion fait connaître l'offre. On choisit le support là où la cible passe son temps."
+    ],
+    "exemple": {
+     "situation": "Une association propose un cours de gymnastique aux retraités d'un quartier.",
+     "etapes": [
+      "Où passent-ils ? À la pharmacie, au marché, à la maison de quartier.",
+      "Une affiche à ces endroits et une annonce dans le journal local les touchent.",
+      "Une vidéo sur un réseau pour adolescents les manquerait."
+     ]
+    },
+    "guide": {
+     "id": "g-place",
+     "q": "Une marque vend sur une grande plateforme en ligne. Quelle est la limite principale ?",
+     "a": [
+      "Une commission à payer",
+      "Aucun client ne peut la voir",
+      "Elle doit ouvrir un magasin"
+     ],
+     "h": "La plateforme rend-elle ce service gratuitement ?",
+     "e": "La plateforme donne de la visibilité, mais elle prend une part du prix. Les concurrents sont aussi affichés à côté."
+    }
+   }
+  },
+  {
+   "id": "coh",
+   "nom": "Une offre cohérente",
+   "pre": [
+    "prix",
+    "place"
+   ],
+   "rappel": [
+    "Une offre est cohérente quand les quatre P servent la même cible.",
+    "Un seul P mal accordé peut faire échouer l'offre.",
+    "On vérifie chaque P avec la même question. Convient-il à la cible ?"
+   ],
+   "lecon": {
+    "objectif": "Repérer le P qui ne convient pas à la cible.",
+    "points": [
+     "Une offre est cohérente quand le produit, le prix, la place et la promotion servent la même cible.",
+     "Un seul P mal accordé peut faire échouer l'offre.",
+     "Pour vérifier, on prend les P un par un. Convient-il à la cible ?"
+    ],
+    "exemple": {
+     "situation": "Des carnets en cuir à 90 francs, pour des adultes, sont vendus dans une belle papeterie. Ils sont annoncés seulement par une vidéo pour adolescents.",
+     "etapes": [
+      "Le produit, le prix et la papeterie conviennent à des adultes au bon budget.",
+      "La vidéo touche des adolescents, pas la cible.",
+      "Le P mal accordé est la promotion."
+     ]
+    },
+    "guide": {
+     "id": "g-coh",
+     "q": "Des goûters bon marché pour enfants sont vendus uniquement dans un bar ouvert dès 22 heures. Quel P est mal accordé ?",
+     "a": [
+      "La place",
+      "Le produit",
+      "Le prix"
+     ],
+     "h": "Où vont les enfants et leurs parents ?",
+     "e": "Les familles ne vont pas dans un bar à 22 heures. C'est la place qui ne convient pas."
+    }
+   }
+  },
+  {
+   "id": "eth",
+   "nom": "Les critères éthiques",
+   "pre": [
+    "offre"
+   ],
+   "rappel": [
+    "Un critère éthique est un engagement volontaire, au-delà de la loi.",
+    "Trois domaines. Environnement, social, transparence.",
+    "Une promesse vérifiable contient un chiffre, une date et, si possible, un contrôle extérieur."
+   ],
+   "lecon": {
+    "objectif": "Distinguer la loi d'un engagement et juger si une promesse est vérifiable.",
+    "points": [
+     "Payer ses impôts ou déclarer ses employés est une obligation légale. Un critère éthique est un engagement volontaire, au-delà de la loi.",
+     "Les engagements se rangent dans trois domaines, l'environnement, le social et la transparence.",
+     "Une promesse vérifiable contient un chiffre, une date et, si possible, un contrôle extérieur.",
+     "L'écoblanchiment consiste à se montrer plus écologique qu'on ne l'est vraiment."
+    ],
+    "exemple": {
+     "situation": "Un magasin écrit « Nous aimons la nature ». Un autre écrit « D'ici un an, nous réduirons nos déchets d'un quart ».",
+     "etapes": [
+      "On cherche un chiffre. Seule la seconde phrase en a un, un quart.",
+      "On cherche une date. Seule la seconde en donne une, un an.",
+      "La première phrase est vague. La seconde est vérifiable."
+     ]
+    },
+    "guide": {
+     "id": "g-eth",
+     "q": "Une entreprise déclare tous ses employés, comme la loi le demande. Est-ce un critère éthique ?",
+     "a": [
+      "Non, c'est une obligation légale",
+      "Oui, c'est un engagement volontaire"
+     ],
+     "h": "Serait-elle sanctionnée si elle ne le faisait pas ?",
+     "e": "Elle serait sanctionnée. C'est la loi, pas un engagement volontaire."
+    }
+   }
+  }
+ ],
+ "questions": [
+  {
+   "id": "of1",
+   "c": "offre",
+   "k": "b",
+   "q": "Quels sont les quatre éléments d'une offre ?",
+   "a": [
+    "Produit, prix, lieu et horaires, services associés",
+    "Produit, client, fournisseur, concurrent",
+    "Âge, budget, mode de vie, lieu",
+    "Publicité, logo, vitrine, emballage"
+   ],
+   "e": "Ce sont les éléments que le client regarde avant d'acheter.",
+   "w": {
+    "2": "Ces éléments décrivent la cible."
+   },
+   "d": 1
+  },
+  {
+   "id": "of2",
+   "c": "offre",
+   "k": "b",
+   "q": "Qu'est-ce qu'un service associé ?",
+   "a": [
+    "Ce qui vient en plus du produit",
+    "Le produit le plus vendu",
+    "Un magasin partenaire",
+    "Une baisse de prix"
+   ],
+   "e": "Livraison, conseil et garantie en sont des exemples."
+  },
+  {
+   "id": "of3",
+   "c": "offre",
+   "k": "b",
+   "q": "Un garage prête une voiture pendant la réparation. De quel élément s'agit-il ?",
+   "a": [
+    "Un service associé",
+    "Le prix",
+    "Le lieu et les horaires",
+    "Le produit principal"
+   ],
+   "e": "La voiture prêtée vient en plus de la réparation."
+  },
+  {
+   "id": "of4",
+   "c": "offre",
+   "k": "t",
+   "type": "m",
+   "q": "Classez les éléments de l'offre d'un magasin de vélos.",
+   "opts": [
+    "Prix",
+    "Lieu et horaires",
+    "Service associé"
+   ],
+   "items": [
+    [
+     "Paiement en trois fois",
+     0
+    ],
+    [
+     "Ouvert le samedi jusqu'à 18 heures",
+     1
+    ],
+    [
+     "Premier contrôle offert après un mois",
+     2
+    ],
+    [
+     "À deux minutes de la gare",
+     1
+    ]
+   ],
+   "e": "Le paiement concerne le prix, la gare et le samedi le lieu et les horaires. Le contrôle vient en plus."
+  },
+  {
+   "id": "of5",
+   "c": "offre",
+   "k": "t",
+   "q": "Deux cafés vendent le même cappuccino. L'un offre des fauteuils et du wifi, l'autre vend à emporter moins cher. Que peut-on dire ?",
+   "a": [
+    "Même produit, offres différentes",
+    "Même produit, même offre",
+    "Produits différents, même offre",
+    "Ils n'ont pas d'offre"
+   ],
+   "e": "Le client choisit une offre complète, pas seulement un produit."
+  },
+  {
+   "id": "of6",
+   "c": "offre",
+   "k": "t",
+   "q": "Une pharmacie ne peut pas baisser ses prix. Comment peut-elle quand même améliorer son offre ?",
+   "a": [
+    "Livrer les personnes âgées à domicile",
+    "Réduire ses heures d'ouverture",
+    "Supprimer le conseil",
+    "Vendre moins de médicaments"
+   ],
+   "e": "Elle agit sur un autre élément, les services associés."
+  },
+  {
+   "id": "of7",
+   "c": "offre",
+   "k": "t",
+   "q": "Un client dit « Le produit est bien, mais c'est fermé quand je sors du travail ». Que faut-il changer ?",
+   "a": [
+    "Les horaires",
+    "Le prix",
+    "Le produit",
+    "La garantie"
+   ],
+   "e": "Le problème vient du moment où l'offre est disponible."
+  },
+  {
+   "id": "ci1",
+   "c": "cible",
+   "k": "b",
+   "q": "Que veut dire segmenter ?",
+   "a": [
+    "Découper les clients en groupes qui se ressemblent",
+    "Choisir le groupe de clients que l'on veut servir",
+    "Baisser les prix pour attirer certains clients",
+    "Ouvrir plusieurs magasins dans la même ville"
+   ],
+   "e": "On découpe d'abord, on choisit ensuite.",
+   "w": {
+    "1": "C'est cibler."
+   },
+   "d": 1
+  },
+  {
+   "id": "ci2",
+   "c": "cible",
+   "k": "b",
+   "q": "Laquelle est une vraie description de cible ?",
+   "a": [
+    "Des apprentis au petit budget qui passent par la gare",
+    "Tous les habitants de la ville, sans aucune exception",
+    "Les gens qui aiment le café et les bonnes boissons",
+    "Les personnes qui achètent souvent dans les magasins"
+   ],
+   "e": "Elle donne une situation, un budget et un lieu."
+  },
+  {
+   "id": "ci3",
+   "c": "cible",
+   "k": "b",
+   "q": "« Achète un café chaque matin » décrit…",
+   "a": [
+    "Une habitude d'achat",
+    "Un lieu de vie",
+    "Un âge",
+    "Un budget"
+   ],
+   "e": "Ce critère parle de la fréquence d'achat."
+  },
+  {
+   "id": "ci4",
+   "c": "cible",
+   "k": "t",
+   "type": "m",
+   "q": "Associez chaque indice à une cible.",
+   "opts": [
+    "Clientèle aisée",
+    "Étudiants",
+    "Personnes qui passent avant le travail"
+   ],
+   "items": [
+    [
+     "Une boutique dans une rue de luxe",
+     0
+    ],
+    [
+     "Un tarif sur présentation de la carte d'étudiant",
+     1
+    ],
+    [
+     "Une ouverture à 6 heures",
+     2
+    ]
+   ],
+   "e": "Les choix de l'entreprise révèlent sa cible."
+  },
+  {
+   "id": "ci5",
+   "c": "cible",
+   "k": "t",
+   "q": "Un magasin sans caisse, avec paiement par application, ouvre près d'une université. Qui vise-t-il ?",
+   "a": [
+    "Des jeunes pressés, à l'aise avec le téléphone",
+    "Des retraités qui paient en espèces",
+    "Des familles qui remplissent un grand chariot",
+    "Des touristes en voyage organisé"
+   ],
+   "e": "Le lieu, l'application et l'absence de caisse sont trois indices."
+  },
+  {
+   "id": "ci6",
+   "c": "cible",
+   "k": "t",
+   "q": "Une salle d'escalade repère trois groupes, enfants, étudiants et sportifs confirmés. Elle décide de servir les étudiants. Qu'a-t-elle fait dans l'ordre ?",
+   "a": [
+    "Segmenter, puis cibler",
+    "Cibler, puis segmenter",
+    "Segmenter deux fois",
+    "Cibler sans segmenter"
+   ],
+   "e": "Elle a découpé les clients en trois groupes, puis elle en a choisi un."
+  },
+  {
+   "id": "ci7",
+   "c": "cible",
+   "k": "t",
+   "q": "Un restaurateur dit « Je vise tout le monde, comme cela je ne perds personne ». Quel est le risque ?",
+   "a": [
+    "Son offre ne convient vraiment à personne",
+    "Il aura trop de clients dès le premier jour",
+    "Ses prix seront forcément trop bas",
+    "La loi peut lui interdire d'ouvrir"
+   ],
+   "e": "Sans cible, on ne sait ni quel prix, ni quel horaire, ni quel menu choisir."
+  },
+  {
+   "id": "co1",
+   "c": "conc",
+   "k": "b",
+   "q": "Qu'est-ce qu'un concurrent indirect ?",
+   "a": [
+    "Il répond au même besoin d'une autre façon",
+    "Il vend exactement la même chose",
+    "Il livre des marchandises à l'entreprise",
+    "Il travaille dans l'entreprise"
+   ],
+   "e": "Pour un taxi, le bus en est un exemple.",
+   "w": {
+    "1": "C'est un concurrent direct."
+   },
+   "d": 1
+  },
+  {
+   "id": "co2",
+   "c": "conc",
+   "k": "b",
+   "q": "Pour un kiosque de gare, un autre kiosque de la même gare est…",
+   "a": [
+    "Un concurrent direct",
+    "Un concurrent indirect",
+    "Un fournisseur",
+    "Un partenaire complémentaire"
+   ],
+   "e": "Il vend la même chose aux mêmes clients."
+  },
+  {
+   "id": "co3",
+   "c": "conc",
+   "k": "b",
+   "q": "Que contient le marché complémentaire ?",
+   "a": [
+    "Les produits qui vont avec le nôtre",
+    "Les produits semblables au nôtre",
+    "Les produits qui remplacent le nôtre",
+    "Les produits invendus"
+   ],
+   "e": "Pour un cinéma, le pop-corn et les boissons."
+  },
+  {
+   "id": "co4",
+   "c": "conc",
+   "k": "t",
+   "type": "m",
+   "q": "Pour une boulangerie, classez chaque commerce.",
+   "opts": [
+    "Concurrent direct",
+    "Concurrent indirect",
+    "Complémentaire"
+   ],
+   "items": [
+    [
+     "Une autre boulangerie dans la rue",
+     0
+    ],
+    [
+     "Un stand de kebab à midi",
+     1
+    ],
+    [
+     "Un vendeur de confitures",
+     2
+    ]
+   ],
+   "e": "L'autre boulangerie vend la même chose. Le kebab nourrit aussi à midi. La confiture se mange avec le pain."
+  },
+  {
+   "id": "co5",
+   "c": "conc",
+   "k": "t",
+   "q": "Une salle de sport à Genève et une salle de sport à Zurich sont-elles concurrentes ?",
+   "a": [
+    "Non, elles n'ont pas les mêmes clients",
+    "Oui, elles vendent la même chose",
+    "Oui, toutes les salles sont concurrentes",
+    "Non, car le sport est un service"
+   ],
+   "e": "Les clients doivent pouvoir choisir entre les deux. Ici, la distance l'empêche."
+  },
+  {
+   "id": "co6",
+   "c": "conc",
+   "k": "t",
+   "q": "Un vendeur de cahiers affirme qu'il n'a aucun concurrent, car il est seul dans le quartier. Qui oublie-t-il ?",
+   "a": [
+    "Les applications de prise de notes",
+    "Les élèves du quartier",
+    "Son fournisseur de papier",
+    "Le magasin de chaussures voisin"
+   ],
+   "e": "Les applications répondent au même besoin autrement. C'est un concurrent indirect."
+  },
+  {
+   "id": "co7",
+   "c": "conc",
+   "k": "t",
+   "q": "Un vendeur de vélos s'associe avec un vendeur de casques. Pourquoi est-ce une bonne idée ?",
+   "a": [
+    "Les deux produits se vendent bien ensemble",
+    "Le casque remplace le vélo",
+    "Ils sont concurrents directs",
+    "Le casque est moins cher à produire"
+   ],
+   "e": "Le casque appartient au marché complémentaire du vélo."
+  },
+  {
+   "id": "pr1",
+   "c": "prod",
+   "k": "b",
+   "q": "Quels sont les 4P ?",
+   "a": [
+    "Produit, prix, place, promotion",
+    "Produit, prix, personnel, publicité",
+    "Prix, place, patron, produit",
+    "Promotion, place, profit, public"
+   ],
+   "e": "Ce sont les quatre décisions qui construisent l'offre.",
+   "d": 1
+  },
+  {
+   "id": "pr2",
+   "c": "prod",
+   "k": "b",
+   "q": "Par quoi commence la démarche marketing ?",
+   "a": [
+    "Par la cible et ses attentes",
+    "Par la fabrication du produit",
+    "Par le choix du prix",
+    "Par la publicité"
+   ],
+   "e": "Beaucoup de projets échouent parce qu'ils partent du produit."
+  },
+  {
+   "id": "pr3",
+   "c": "prod",
+   "k": "b",
+   "q": "Une garantie de deux ans appartient à quel niveau du produit ?",
+   "a": [
+    "Ce qui l'entoure",
+    "La fonction de base",
+    "Le produit concret",
+    "La promotion"
+   ],
+   "e": "La garantie accompagne le produit. On ne la voit pas sur l'objet."
+  },
+  {
+   "id": "pr4",
+   "c": "prod",
+   "k": "t",
+   "type": "m",
+   "q": "À quel P appartient chaque décision ?",
+   "opts": [
+    "Produit",
+    "Prix",
+    "Place",
+    "Promotion"
+   ],
+   "items": [
+    [
+     "Vendre au marché le samedi",
+     2
+    ],
+    [
+     "Choisir un emballage en carton",
+     0
+    ],
+    [
+     "Coller une affiche à l'école",
+     3
+    ],
+    [
+     "Demander 12 francs",
+     1
+    ]
+   ],
+   "e": "Quoi, combien, où et comment le faire connaître."
+  },
+  {
+   "id": "pr5",
+   "c": "prod",
+   "k": "t",
+   "q": "On analyse un sac à dos. Quelle est sa fonction de base ?",
+   "a": [
+    "Transporter des affaires",
+    "Être de couleur bleue",
+    "Être garanti trois ans",
+    "Porter un logo connu"
+   ],
+   "e": "C'est le besoin que le produit satisfait."
+  },
+  {
+   "id": "pr6",
+   "c": "prod",
+   "k": "t",
+   "q": "Sami a déjà fabriqué 200 bougies. Il se demande maintenant qui pourrait les acheter. Quelle étape a-t-il sautée ?",
+   "a": [
+    "Le choix de la cible",
+    "Le choix de la couleur",
+    "La fabrication",
+    "La livraison"
+   ],
+   "e": "La démarche marketing part de la cible, pas du produit."
+  },
+  {
+   "id": "pr7",
+   "c": "prod",
+   "k": "t",
+   "q": "Deux trottinettes identiques sont vendues au même prix. L'une est réparée gratuitement pendant un an. Sur quel niveau diffèrent-elles ?",
+   "a": [
+    "Ce qui entoure le produit",
+    "La fonction de base",
+    "Le produit concret",
+    "Aucun, elles sont identiques"
+   ],
+   "e": "La réparation gratuite est un service après-vente."
+  },
+  {
+   "id": "px1",
+   "c": "prix",
+   "k": "b",
+   "q": "Quelles sont les trois méthodes pour fixer un prix ?",
+   "a": [
+    "Par les coûts, la concurrence, le client",
+    "Par le produit, la place, la promotion",
+    "Par la météo, la saison, la mode",
+    "Par le hasard, l'habitude, l'envie"
+   ],
+   "e": "On compare les trois avant de décider.",
+   "d": 1
+  },
+  {
+   "id": "px2",
+   "c": "prix",
+   "k": "b",
+   "q": "Un objet coûte 10 francs. L'entreprise ajoute une marge de 30 %. Quel est le prix ?",
+   "a": [
+    "13 francs",
+    "40 francs",
+    "10.30 francs",
+    "7 francs"
+   ],
+   "e": "30 % de 10 francs font 3 francs. 10 plus 3 font 13 francs."
+  },
+  {
+   "id": "px3",
+   "c": "prix",
+   "k": "b",
+   "q": "Quelle est la limite du prix par les coûts ?",
+   "a": [
+    "Il peut dépasser ce que le client accepte",
+    "Il oblige à vendre à perte",
+    "Il est impossible à calculer",
+    "Il ignore le coût du produit"
+   ],
+   "e": "Ce calcul ne regarde ni le client ni les concurrents."
+  },
+  {
+   "id": "px4",
+   "c": "prix",
+   "k": "t",
+   "q": "Un sac coûte 40 francs à produire et l'entreprise veut 50 % de marge. Les sacs comparables coûtent 45 francs. Quel est le problème ?",
+   "a": [
+    "Le prix par les coûts, 60 francs, est bien plus cher",
+    "Le prix par les coûts, 45 francs, est trop bas",
+    "Le prix par les coûts, 90 francs, est trop élevé",
+    "Il n'y a aucun problème, les prix sont égaux"
+   ],
+   "e": "50 % de 40 font 20. Le prix serait de 60 francs, contre 45 francs chez les concurrents."
+  },
+  {
+   "id": "px5",
+   "c": "prix",
+   "k": "t",
+   "type": "m",
+   "q": "Quelle méthode chacun utilise-t-il ?",
+   "opts": [
+    "Coûts",
+    "Concurrence",
+    "Client"
+   ],
+   "items": [
+    [
+     "« Mon voisin vend à 8 francs, je vends à 7.90. »",
+     1
+    ],
+    [
+     "« Cela me coûte 5 francs, j'ajoute 2 francs. »",
+     0
+    ],
+    [
+     "« J'ai demandé à 50 passants combien ils paieraient. »",
+     2
+    ]
+   ],
+   "e": "On part de ses coûts, des prix des autres, ou de ce que le client accepte."
+  },
+  {
+   "id": "px6",
+   "c": "prix",
+   "k": "t",
+   "q": "Un parfum passe de 90 à 9 francs. Certains clients n'en veulent plus. Pourquoi ?",
+   "a": [
+    "Un prix très bas peut faire douter de la qualité",
+    "Un prix très bas augmente toujours la qualité",
+    "Un parfum ne peut pas changer de prix",
+    "Les clients préfèrent toujours payer plus"
+   ],
+   "e": "Le prix est un signal. Il doit correspondre à l'image du produit."
+  },
+  {
+   "id": "px7",
+   "c": "prix",
+   "k": "t",
+   "q": "Une école de langues propose un paiement mensuel au lieu d'une grosse somme. Quelle cible vise-t-elle ?",
+   "a": [
+    "Des clients au budget limité",
+    "Une clientèle très aisée",
+    "Des clients qui veulent un cours gratuit",
+    "Des entreprises étrangères"
+   ],
+   "e": "Étaler le paiement rend l'offre accessible."
+  },
+  {
+   "id": "pl1",
+   "c": "place",
+   "k": "b",
+   "q": "Dans les 4P, que veut dire la place ?",
+   "a": [
+    "Le chemin du produit jusqu'au client",
+    "Le nombre de places assises",
+    "Le rang de l'entreprise sur son marché",
+    "La publicité dans la rue"
+   ],
+   "e": "On parle aussi de distribution.",
+   "d": 1
+  },
+  {
+   "id": "pl2",
+   "c": "place",
+   "k": "b",
+   "q": "Quel est le but de la promotion ?",
+   "a": [
+    "Faire connaître l'offre et donner envie",
+    "Fixer le prix de vente",
+    "Fabriquer le produit",
+    "Livrer le produit au client"
+   ],
+   "e": "La promotion ne se limite pas aux rabais."
+  },
+  {
+   "id": "pl3",
+   "c": "place",
+   "k": "b",
+   "q": "Comment choisit-on un support de promotion ?",
+   "a": [
+    "Là où la cible passe son temps",
+    "Là où les concurrents ne sont pas",
+    "Toujours sur les réseaux sociaux",
+    "Toujours le moins cher"
+   ],
+   "e": "Un support bon marché ne sert à rien si la cible ne le voit pas."
+  },
+  {
+   "id": "pl4",
+   "c": "place",
+   "k": "t",
+   "type": "m",
+   "q": "Quel support pour quelle cible ?",
+   "opts": [
+    "Retraités du quartier",
+    "Adolescents"
+   ],
+   "items": [
+    [
+     "Une annonce dans le journal local",
+     0
+    ],
+    [
+     "Une courte vidéo sur un réseau social",
+     1
+    ],
+    [
+     "Une affiche à la pharmacie",
+     0
+    ],
+    [
+     "Une publicité dans un jeu en ligne",
+     1
+    ]
+   ],
+   "e": "On place le message là où la cible le verra."
+  },
+  {
+   "id": "pl5",
+   "c": "place",
+   "k": "t",
+   "q": "Une savonnière vend au marché et garde tout le prix. Un magasin lui propose de vendre ses savons, contre 30 % du prix. Pourquoi pourrait-elle accepter ?",
+   "a": [
+    "Elle toucherait beaucoup plus de clients",
+    "Elle gagnerait plus sur chaque savon",
+    "Elle n'aurait plus de savons à fabriquer",
+    "Le magasin fixerait la qualité"
+   ],
+   "e": "Elle gagne moins par savon, mais elle peut en vendre davantage."
+  },
+  {
+   "id": "pl6",
+   "c": "place",
+   "k": "t",
+   "q": "Un magasin de jouets fait sa publicité uniquement à la radio à minuit. Que lui conseiller ?",
+   "a": [
+    "Choisir un moment où les parents écoutent",
+    "Garder l'horaire, il est moins cher",
+    "Vendre ses jouets à minuit",
+    "Baisser le prix des jouets"
+   ],
+   "e": "La cible est formée de parents. À minuit, peu d'entre eux écoutent."
+  },
+  {
+   "id": "pl7",
+   "c": "place",
+   "k": "t",
+   "q": "Une marque vend sur son propre site plutôt que sur une grande plateforme. Quel est son avantage ?",
+   "a": [
+    "Elle ne paie pas de commission à la plateforme",
+    "Elle est vue par beaucoup plus de clients",
+    "Elle n'a plus de colis à envoyer",
+    "Elle n'a plus besoin de promotion"
+   ],
+   "e": "La limite est qu'elle doit attirer elle-même les clients sur son site."
+  },
+  {
+   "id": "ch1",
+   "c": "coh",
+   "k": "b",
+   "q": "Quand une offre est-elle cohérente ?",
+   "a": [
+    "Quand les quatre P servent la même cible",
+    "Quand le prix est le plus bas du marché",
+    "Quand chaque P vise une cible différente",
+    "Quand la publicité est partout"
+   ],
+   "e": "On vérifie chaque P en pensant à la même cible.",
+   "d": 1
+  },
+  {
+   "id": "ch2",
+   "c": "coh",
+   "k": "b",
+   "q": "Que se passe-t-il si un seul P est mal accordé ?",
+   "a": [
+    "L'offre peut échouer",
+    "Les trois autres suffisent toujours",
+    "Le produit devient gratuit",
+    "La cible change toute seule"
+   ],
+   "e": "Un bon produit que la cible ne voit jamais ne se vend pas."
+  },
+  {
+   "id": "ch3",
+   "c": "coh",
+   "k": "b",
+   "q": "Quelle question pose-t-on pour vérifier chaque P ?",
+   "a": [
+    "Convient-il à la cible ?",
+    "Est-il original ?",
+    "Plaît-il au patron ?",
+    "Est-il le moins cher ?"
+   ],
+   "e": "La cible est le point commun des quatre P."
+  },
+  {
+   "id": "ch4",
+   "c": "coh",
+   "k": "t",
+   "q": "Un sac cousu main à 280 francs, pour une clientèle aisée, est vendu dans une brocante. Quel P est mal accordé ?",
+   "a": [
+    "La place",
+    "Le produit",
+    "Le prix",
+    "La promotion"
+   ],
+   "e": "La clientèle aisée ne cherche pas ce type de sac dans une brocante."
+  },
+  {
+   "id": "ch5",
+   "c": "coh",
+   "k": "t",
+   "q": "Un abonnement de fitness pour apprentis coûte 180 francs par mois. La salle est près de l'école et la publicité passe sur leurs réseaux. Quel P revoir ?",
+   "a": [
+    "Le prix",
+    "La place",
+    "La promotion",
+    "Aucun"
+   ],
+   "e": "Des apprentis ont un budget limité. Le lieu et la publicité conviennent."
+  },
+  {
+   "id": "ch6",
+   "c": "coh",
+   "k": "t",
+   "type": "m",
+   "q": "La cible est formée de familles au budget moyen. Ce choix convient-il ?",
+   "opts": [
+    "Convient",
+    "Ne convient pas"
+   ],
+   "items": [
+    [
+     "Un menu enfant à petit prix",
+     0
+    ],
+    [
+     "Une ouverture seulement après 22 heures",
+     1
+    ],
+    [
+     "Une affiche à l'école primaire",
+     0
+    ],
+    [
+     "Un menu unique à 120 francs",
+     1
+    ]
+   ],
+   "e": "Le prix, l'horaire et le support doivent convenir à des parents avec enfants."
+  },
+  {
+   "id": "ch7",
+   "c": "coh",
+   "k": "t",
+   "q": "Une marque de skateboards pour adolescents change de cible et vise les parents qui achètent les cadeaux. Que doit-elle revoir ?",
+   "a": [
+    "Les quatre P, car la cible a changé",
+    "Seulement le prix, le reste ne bouge pas",
+    "Rien, le produit est le même",
+    "Seulement la couleur des planches"
+   ],
+   "e": "Quand la cible change, on revérifie chaque P. Certains resteront peut-être identiques."
+  },
+  {
+   "id": "et1",
+   "c": "eth",
+   "k": "b",
+   "q": "Qu'est-ce qu'un critère éthique ?",
+   "a": [
+    "Un engagement volontaire, au-delà de la loi",
+    "Une règle imposée à tous par la loi",
+    "Une publicité qui donne une bonne image",
+    "Un prix plus élevé que chez les concurrents"
+   ],
+   "e": "L'entreprise n'est pas obligée de le prendre.",
+   "w": {
+    "1": "C'est une obligation légale."
+   },
+   "d": 1
+  },
+  {
+   "id": "et2",
+   "c": "eth",
+   "k": "b",
+   "q": "Quels sont les trois domaines d'engagement ?",
+   "a": [
+    "Environnement, social, transparence",
+    "Produit, prix, promotion",
+    "Primaire, secondaire, tertiaire",
+    "Humain, matériel, financier"
+   ],
+   "e": "On peut y ranger presque tous les engagements."
+  },
+  {
+   "id": "et3",
+   "c": "eth",
+   "k": "b",
+   "q": "Quelle promesse est vérifiable ?",
+   "a": [
+    "« 70 % de nos fournisseurs sont à moins de 100 km »",
+    "« Nous aimons beaucoup notre belle région et ses produits »",
+    "« Nous privilégions toujours les produits locaux »",
+    "« Nous sommes une entreprise responsable »"
+   ],
+   "e": "Elle contient un chiffre que l'on peut contrôler."
+  },
+  {
+   "id": "et4",
+   "c": "eth",
+   "k": "t",
+   "type": "m",
+   "q": "Obligation légale ou engagement volontaire ?",
+   "opts": [
+    "Obligation légale",
+    "Engagement volontaire"
+   ],
+   "items": [
+    [
+     "Déclarer ses employés",
+     0
+    ],
+    [
+     "Publier l'origine de chaque produit au-delà des règles",
+     1
+    ],
+    [
+     "Payer ses impôts",
+     0
+    ],
+    [
+     "Offrir ses invendus à une association",
+     1
+    ]
+   ],
+   "e": "L'entreprise serait-elle sanctionnée si elle ne le faisait pas ? Si oui, c'est la loi."
+  },
+  {
+   "id": "et5",
+   "c": "eth",
+   "k": "t",
+   "q": "Une chaîne affiche en grand sa collection écologique, deux modèles sur trois cents. Que faut-il penser ?",
+   "a": [
+    "Un détail vrai fait oublier le reste de l'offre",
+    "Toute la chaîne est devenue écologique",
+    "La collection n'existe pas",
+    "C'est une obligation légale"
+   ],
+   "e": "La part est minuscule. C'est un signe possible d'écoblanchiment."
+  },
+  {
+   "id": "et6",
+   "c": "eth",
+   "k": "t",
+   "q": "Une marque invente elle-même le logo « emballage responsable ». Pourquoi rester prudent ?",
+   "a": [
+    "Personne d'extérieur ne l'a contrôlé",
+    "Un logo est toujours interdit",
+    "Un emballage ne peut pas être responsable",
+    "Le logo est sans doute trop petit"
+   ],
+   "e": "Un label a de la valeur quand un organisme indépendant le vérifie."
+  },
+  {
+   "id": "et7",
+   "c": "eth",
+   "k": "t",
+   "q": "Une pizzeria dit lutter contre le gaspillage. Quelle action est la plus vérifiable ?",
+   "a": [
+    "Peser les invendus et afficher le total du mois",
+    "Faire plus attention en cuisine",
+    "Écrire « zéro gaspillage » sur le menu",
+    "Choisir un logo vert"
+   ],
+   "e": "Le chiffre permet de suivre le progrès."
+  }
+ ],
+ "cas_final": {
+  "texte": "Situation fictive. Inès veut lancer « Pause Fraîche », des salades de fruits en pot, pour les apprentis d'une école professionnelle. Un pot lui coûte 4 francs. Elle veut une marge de 25 % sur ce coût. Elle pense les vendre dans une épicerie de luxe du centre-ville et coller des affiches à l'école. En face de l'école, un kiosque vend des barres chocolatées. Sur ses pots, elle veut écrire « Nous respectons la planète ».",
+  "questions": [
+   {
+    "id": "f1",
+    "c": "prix",
+    "k": "t",
+    "q": "Quel est le prix de vente par les coûts ?",
+    "a": [
+     "5 francs",
+     "4.25 francs",
+     "29 francs",
+     "3 francs"
+    ],
+    "e": "25 % de 4 francs font 1 franc. 4 plus 1 font 5 francs."
+   },
+   {
+    "id": "f2",
+    "c": "coh",
+    "k": "t",
+    "q": "Quel P est mal accordé à la cible ?",
+    "a": [
+     "La place",
+     "Le produit",
+     "Le prix",
+     "La promotion"
+    ],
+    "e": "Les apprentis ne vont pas acheter leur pause dans une épicerie de luxe du centre-ville."
+   },
+   {
+    "id": "f3",
+    "c": "conc",
+    "k": "t",
+    "q": "Le kiosque et ses barres chocolatées sont…",
+    "a": [
+     "Un concurrent indirect",
+     "Un concurrent direct",
+     "Un fournisseur",
+     "Un marché complémentaire"
+    ],
+    "e": "Les barres répondent au même besoin, une collation à la pause, mais autrement."
+   },
+   {
+    "id": "f4",
+    "c": "eth",
+    "k": "t",
+    "q": "Comment rendre sa phrase vérifiable ?",
+    "a": [
+     "« Dès mars, tous nos pots seront consignés »",
+     "« Nous respectons beaucoup la planète et la nature »",
+     "« La planète est notre priorité de chaque jour »",
+     "« Nos pots sont bons pour la nature »"
+    ],
+    "e": "Une date et une action précise permettent de contrôler la promesse."
+   }
+  ]
+ }
+}

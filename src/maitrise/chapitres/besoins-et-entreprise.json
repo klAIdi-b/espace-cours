@@ -1,0 +1,1121 @@
+{
+ "titre": "Besoins et entreprise",
+ "classe": "Préqualifiant (DC)",
+ "cours": "prequalifiant-cg1-cg2",
+ "chapitre": "c2",
+ "config": {
+  "cible": 3,
+  "focus": 2,
+  "parFocus": 3,
+  "revisions": 2,
+  "ok2": 2,
+  "ok3": 3
+ },
+ "competences": [
+  {
+   "id": "bes",
+   "nom": "Besoin ou envie",
+   "pre": [],
+   "rappel": [
+    "Un besoin est un manque que l'on cherche à faire disparaître.",
+    "Une envie est la forme précise, souvent une marque, choisie pour combler ce besoin.",
+    "On peut se passer d'une envie."
+   ],
+   "lecon": {
+    "objectif": "Distinguer un besoin d'une envie.",
+    "points": [
+     "Un besoin est un sentiment de manque que l'on cherche à faire disparaître. Avoir soif, avoir froid, devoir se déplacer.",
+     "Une envie est la forme précise que l'on choisit, souvent une marque ou un modèle. On peut s'en passer.",
+     "Un besoin primaire est vital, comme manger. Un besoin secondaire est lié à la vie en société, comme communiquer."
+    ],
+    "exemple": {
+     "situation": "Léa a soif. Elle veut absolument une boisson d'une marque précise.",
+     "etapes": [
+      "On cherche ce qui manque. Léa a soif, son besoin est de boire.",
+      "On cherche la forme choisie. La marque précise est son envie.",
+      "Un verre d'eau comblerait le besoin, mais pas l'envie."
+     ]
+    },
+    "guide": {
+     "id": "g-bes",
+     "q": "Marc doit venir au travail. Il rêve d'une voiture de sport. Quel est son besoin ?",
+     "a": [
+      "Se déplacer",
+      "La voiture de sport",
+      "Gagner une course"
+     ],
+     "h": "Qu'est-ce qui lui manque vraiment ?",
+     "e": "Son besoin est de se déplacer. La voiture de sport est son envie."
+    }
+   }
+  },
+  {
+   "id": "coll",
+   "nom": "Besoin individuel ou collectif",
+   "pre": [
+    "bes"
+   ],
+   "rappel": [
+    "Un besoin individuel est satisfait par chaque personne, pour elle-même.",
+    "Un besoin collectif est satisfait pour tous, par la commune, le canton ou la Confédération.",
+    "Les besoins collectifs sont financés par les impôts."
+   ],
+   "lecon": {
+    "objectif": "Dire si un besoin est individuel ou collectif, et qui le finance.",
+    "points": [
+     "Un besoin individuel est satisfait par chacun, pour soi. Se nourrir, s'habiller.",
+     "Un besoin collectif est satisfait pour tous par la collectivité. L'éclairage des rues, les routes, les écoles.",
+     "Un besoin collectif n'est pas gratuit. Les impôts le financent."
+    ],
+    "exemple": {
+     "situation": "Nora rentre chez elle le soir, sous les lampadaires, en mangeant un sandwich.",
+     "etapes": [
+      "Le sandwich la nourrit, elle seule. C'est un besoin individuel.",
+      "Les lampadaires éclairent tous les passants. C'est un besoin collectif.",
+      "Elle a payé le sandwich elle-même. La commune paie l'éclairage avec les impôts."
+     ]
+    },
+    "guide": {
+     "id": "g-coll",
+     "q": "L'entretien des routes répond à quel type de besoin ?",
+     "a": [
+      "Un besoin collectif",
+      "Un besoin individuel"
+     ],
+     "h": "Qui utilise les routes ?",
+     "e": "Les routes servent à tous. La collectivité les entretient avec les impôts."
+    }
+   }
+  },
+  {
+   "id": "mas",
+   "nom": "La pyramide de Maslow",
+   "pre": [
+    "bes"
+   ],
+   "rappel": [
+    "Du bas vers le haut, besoins physiologiques, sécurité, appartenance, estime, accomplissement.",
+    "Selon Maslow, on cherche d'abord à satisfaire le bas de la pyramide.",
+    "Un même produit peut répondre à des niveaux différents selon la personne."
+   ],
+   "lecon": {
+    "objectif": "Placer une situation au bon niveau de la pyramide.",
+    "points": [
+     "Cinq niveaux, du bas vers le haut. Physiologiques (manger, dormir), sécurité (logement, revenu), appartenance (amis, groupe), estime (être reconnu), accomplissement (réaliser ses projets).",
+     "Selon Maslow, on satisfait d'abord les besoins du bas. Dans la réalité, cet ordre n'est pas toujours respecté.",
+     "Un même produit peut répondre à plusieurs niveaux. Tout dépend de la personne."
+    ],
+    "exemple": {
+     "situation": "Sami achète un téléphone pour appeler les secours. Nora achète le même pour rester en contact avec ses amis.",
+     "etapes": [
+      "Sami veut être protégé en cas d'urgence. C'est la sécurité.",
+      "Nora veut garder le lien avec son groupe. C'est l'appartenance.",
+      "Le produit est le même, les besoins sont différents."
+     ]
+    },
+    "guide": {
+     "id": "g-mas",
+     "q": "Une apprentie reçoit les félicitations de sa cheffe devant toute l'équipe. Quel niveau ?",
+     "a": [
+      "L'estime",
+      "La sécurité",
+      "L'accomplissement"
+     ],
+     "h": "Elle est reconnue par les autres.",
+     "e": "Être reconnu et félicité relève de l'estime."
+    }
+   }
+  },
+  {
+   "id": "prod",
+   "nom": "Produit ou service",
+   "pre": [],
+   "rappel": [
+    "Un produit se touche et se stocke.",
+    "Un service est une action réalisée pour un client. On ne peut ni le toucher ni le stocker.",
+    "Beaucoup d'offres sont mixtes, avec un produit et un service."
+   ],
+   "lecon": {
+    "objectif": "Reconnaître un produit, un service et une offre mixte.",
+    "points": [
+     "Deux questions suffisent. Puis-je le toucher ? Puis-je le stocker ? Deux fois oui, c'est un produit. Deux fois non, c'est un service.",
+     "Un service est une action réalisée pour un client, au moment où il la reçoit. Une coupe de cheveux, un trajet en bus.",
+     "Une offre mixte réunit les deux, par exemple un repas au restaurant."
+    ],
+    "exemple": {
+     "situation": "Une famille mange une pizza au restaurant.",
+     "etapes": [
+      "La pizza se touche. C'est un produit.",
+      "Le serveur accueille et sert à table. C'est une action, donc un service.",
+      "L'offre réunit les deux. Elle est mixte."
+     ]
+    },
+    "guide": {
+     "id": "g-prod",
+     "q": "Un cours de conduite est…",
+     "a": [
+      "Un service",
+      "Un produit"
+     ],
+     "h": "Peut-on mettre une heure de cours dans une armoire ?",
+     "e": "Le cours est une action réalisée pour l'élève. On ne peut ni le toucher ni le stocker."
+    }
+   }
+  },
+  {
+   "id": "res",
+   "nom": "Les ressources de l'entreprise",
+   "pre": [
+    "prod"
+   ],
+   "rappel": [
+    "Une entreprise réunit des personnes, du matériel et de l'argent pour produire et vendre.",
+    "Ce sont les ressources humaines, matérielles et financières.",
+    "Un crédit est de l'argent. C'est une ressource financière."
+   ],
+   "lecon": {
+    "objectif": "Définir une entreprise et classer ses ressources.",
+    "points": [
+     "Une entreprise réunit des personnes, du matériel et de l'argent pour produire et vendre des biens ou des services, le plus souvent pour faire un bénéfice.",
+     "Ses trois ressources sont humaines (les personnes), matérielles (locaux, machines, marchandises) et financières (l'argent).",
+     "Attention au crédit. L'argent prêté est une ressource financière, la machine achetée avec est une ressource matérielle."
+    ],
+    "exemple": {
+     "situation": "Sophie tient un kiosque avec un employé. Sa banque lui prête de l'argent pour acheter un frigo à boissons.",
+     "etapes": [
+      "L'employé est une personne. C'est une ressource humaine.",
+      "Le prêt est de l'argent. C'est une ressource financière.",
+      "Le frigo est un équipement. C'est une ressource matérielle."
+     ]
+    },
+    "guide": {
+     "id": "g-res",
+     "q": "Dans un salon de coiffure, les fauteuils et les miroirs sont des ressources…",
+     "a": [
+      "Matérielles",
+      "Humaines",
+      "Financières"
+     ],
+     "h": "S'agit-il de personnes, d'objets ou d'argent ?",
+     "e": "Ce sont des objets utilisés pour travailler, donc des ressources matérielles."
+    }
+   }
+  },
+  {
+   "id": "sect",
+   "nom": "Activité principale et secteurs",
+   "pre": [
+    "res"
+   ],
+   "rappel": [
+    "Primaire, on prélève dans la nature. Secondaire, on transforme ou on fabrique. Tertiaire, on rend un service.",
+    "L'activité principale décide du secteur.",
+    "Le fait de vendre ne décide pas. Un boulanger qui fabrique son pain est dans le secondaire."
+   ],
+   "lecon": {
+    "objectif": "Trouver l'activité principale d'une entreprise et son secteur.",
+    "points": [
+     "L'activité principale est celle pour laquelle l'entreprise existe avant tout.",
+     "Secteur primaire, on prélève dans la nature (agriculture, forêt). Secondaire, on transforme ou on fabrique (usine, construction). Tertiaire, on rend un service (magasin, banque, transport).",
+     "Toutes les entreprises vendent. Vendre ne suffit donc pas pour classer dans le tertiaire."
+    ],
+    "exemple": {
+     "situation": "Un boulanger fabrique son pain la nuit et le vend au comptoir le matin.",
+     "etapes": [
+      "Que fait-il avant tout ? Il fabrique du pain.",
+      "Fabriquer, c'est transformer de la farine en pain.",
+      "Il est donc dans le secteur secondaire, même s'il vend au comptoir."
+     ]
+    },
+    "guide": {
+     "id": "g-sect",
+     "q": "Un vigneron cultive sa vigne et récolte le raisin. Dans quel secteur est cette activité ?",
+     "a": [
+      "Le secteur primaire",
+      "Le secteur secondaire",
+      "Le secteur tertiaire"
+     ],
+     "h": "Prélève-t-il, fabrique-t-il ou rend-il un service ?",
+     "e": "Cultiver et récolter, c'est prélever dans la nature. C'est le primaire."
+    }
+   }
+  },
+  {
+   "id": "fonc",
+   "nom": "Les fonctions de l'entreprise",
+   "pre": [
+    "res"
+   ],
+   "rappel": [
+    "Une fonction est un ensemble de tâches de même nature.",
+    "Production, vente, achat, logistique, finance, administration, ressources humaines. La direction les coordonne.",
+    "Un service est un groupe de personnes chargé d'une fonction."
+   ],
+   "lecon": {
+    "objectif": "Relier une tâche à sa fonction, et distinguer fonction et service.",
+    "points": [
+     "Une fonction est un ensemble de tâches de même nature. Elle existe dans toute entreprise, même très petite.",
+     "Les principales sont la production, la vente, l'achat, la logistique, la finance, l'administration et les ressources humaines. La direction les coordonne.",
+     "Un service est un groupe de personnes chargé d'une fonction. Il n'existe que dans les entreprises assez grandes."
+    ],
+    "exemple": {
+     "situation": "Dans une petite boulangerie, le patron pétrit la pâte, sert les clients et fait ses comptes le dimanche.",
+     "etapes": [
+      "Pétrir la pâte, c'est fabriquer. C'est la production.",
+      "Servir les clients, c'est la vente. Faire les comptes, c'est la finance.",
+      "Une seule personne assure trois fonctions. Il n'y a pourtant aucun service."
+     ]
+    },
+    "guide": {
+     "id": "g-fonc",
+     "q": "Recruter un nouvel apprenti relève de quelle fonction ?",
+     "a": [
+      "Les ressources humaines",
+      "La logistique",
+      "L'achat"
+     ],
+     "h": "Qui s'occupe du personnel ?",
+     "e": "Recruter et suivre le personnel relève des ressources humaines."
+    }
+   }
+  }
+ ],
+ "questions": [
+  {
+   "id": "be1",
+   "c": "bes",
+   "k": "b",
+   "q": "Qu'est-ce qu'un besoin ?",
+   "a": [
+    "Un manque que l'on cherche à faire disparaître",
+    "Un produit d'une marque précise et bien connue",
+    "Un achat que l'on fait chaque jour au magasin",
+    "Un objet que l'on trouve joli dans une vitrine"
+   ],
+   "e": "Tout commence par un manque. Le produit vient ensuite.",
+   "w": {
+    "1": "La marque précise relève de l'envie."
+   },
+   "d": 1
+  },
+  {
+   "id": "be2",
+   "c": "bes",
+   "k": "b",
+   "q": "Lequel de ces exemples est une envie ?",
+   "a": [
+    "Des baskets en édition limitée",
+    "Se protéger du froid",
+    "Boire quand on a soif",
+    "Se soigner quand on est malade"
+   ],
+   "e": "On peut se passer de l'édition limitée. Les trois autres sont des manques réels."
+  },
+  {
+   "id": "be3",
+   "c": "bes",
+   "k": "b",
+   "q": "Quel besoin est primaire ?",
+   "a": [
+    "Dormir",
+    "Communiquer",
+    "Se divertir",
+    "Suivre la mode"
+   ],
+   "e": "Un besoin primaire est vital. Les autres sont liés à la vie en société ou au confort."
+  },
+  {
+   "id": "be4",
+   "c": "bes",
+   "k": "t",
+   "type": "m",
+   "q": "Besoin ou envie ?",
+   "opts": [
+    "Besoin",
+    "Envie"
+   ],
+   "items": [
+    [
+     "Manger à midi",
+     0
+    ],
+    [
+     "Le dernier téléphone alors que l'ancien fonctionne",
+     1
+    ],
+    [
+     "Se loger",
+     0
+    ],
+    [
+     "Une gourde d'une marque à la mode",
+     1
+    ]
+   ],
+   "e": "Manger et se loger comblent un manque. Le dernier modèle et la marque sont des formes précises dont on peut se passer."
+  },
+  {
+   "id": "be5",
+   "c": "bes",
+   "k": "t",
+   "q": "Inès vient en tram, Marc veut une voiture de luxe. Tous deux vont au travail. Que peut-on dire ?",
+   "a": [
+    "Même besoin, envies différentes",
+    "Besoins différents, même envie",
+    "Même besoin et même envie",
+    "Aucun des deux n'a de besoin"
+   ],
+   "e": "Les deux doivent se déplacer. Seule la forme choisie change."
+  },
+  {
+   "id": "be6",
+   "c": "bes",
+   "k": "t",
+   "q": "Une publicité dit « Vous avez besoin de ce sac de marque ». Que faut-il corriger ?",
+   "a": [
+    "Le sac de marque est une envie, pas un besoin",
+    "Le sac est un besoin primaire",
+    "Un sac ne sert jamais à rien",
+    "La publicité parle d'un besoin collectif"
+   ],
+   "e": "Le besoin est de transporter ses affaires. La publicité fait passer une envie pour un besoin."
+  },
+  {
+   "id": "be7",
+   "c": "bes",
+   "k": "t",
+   "q": "Yanis a froid. Trois vestes lui iraient, il choisit la plus chère pour son logo. Où est l'envie ?",
+   "a": [
+    "Dans le choix du logo",
+    "Dans le fait d'avoir froid",
+    "Dans le fait de se couvrir",
+    "Il n'y a pas d'envie ici"
+   ],
+   "e": "Avoir chaud est le besoin. Le logo est la forme précise choisie."
+  },
+  {
+   "id": "co1",
+   "c": "coll",
+   "k": "b",
+   "q": "Qui satisfait un besoin collectif ?",
+   "a": [
+    "La commune, le canton ou la Confédération",
+    "Chaque personne pour elle-même",
+    "Seulement les entreprises privées",
+    "Seulement les associations"
+   ],
+   "e": "La collectivité le satisfait pour tous.",
+   "d": 1
+  },
+  {
+   "id": "co2",
+   "c": "coll",
+   "k": "b",
+   "q": "Avec quel argent paie-t-on l'éclairage des rues ?",
+   "a": [
+    "Les impôts",
+    "Les tickets des passants",
+    "Les dons des fabricants",
+    "Personne ne paie"
+   ],
+   "e": "L'électricité et l'entretien ont un coût. Les habitants et les entreprises le paient par l'impôt."
+  },
+  {
+   "id": "co3",
+   "c": "coll",
+   "k": "b",
+   "q": "Lequel est un besoin individuel ?",
+   "a": [
+    "S'habiller",
+    "La sécurité assurée par la police",
+    "Les routes",
+    "L'école publique"
+   ],
+   "e": "Chacun s'habille pour soi. Les autres servent à tous."
+  },
+  {
+   "id": "co4",
+   "c": "coll",
+   "k": "t",
+   "type": "m",
+   "q": "Individuel ou collectif ?",
+   "opts": [
+    "Individuel",
+    "Collectif"
+   ],
+   "items": [
+    [
+     "Le repas de midi d'un apprenti",
+     0
+    ],
+    [
+     "Le parc de la commune",
+     1
+    ],
+    [
+     "Une coupe de cheveux",
+     0
+    ],
+    [
+     "Les pompiers",
+     1
+    ]
+   ],
+   "e": "Le repas et la coupe servent à une personne. Le parc et les pompiers servent à tous."
+  },
+  {
+   "id": "co5",
+   "c": "coll",
+   "k": "t",
+   "q": "Sami dit que l'école publique est gratuite, donc que personne ne la paie. Que lui répondre ?",
+   "a": [
+    "Les impôts la financent",
+    "Les enseignants travaillent sans salaire",
+    "Les élèves la paient chaque mois",
+    "Il a raison, elle ne coûte rien"
+   ],
+   "e": "Gratuit pour l'élève ne veut pas dire sans coût."
+  },
+  {
+   "id": "co6",
+   "c": "coll",
+   "k": "t",
+   "q": "Les transports publics répondent à un besoin collectif. Pourquoi l'usager achète-t-il quand même un billet ?",
+   "a": [
+    "Le billet couvre une partie du coût, les impôts une autre",
+    "Le billet couvre toujours la totalité du coût du trajet",
+    "Le bus répond à un besoin de luxe réservé à quelques-uns",
+    "Les impôts ne servent jamais à financer les transports"
+   ],
+   "e": "L'usager participe, et la collectivité complète le financement."
+  },
+  {
+   "id": "co7",
+   "c": "coll",
+   "k": "t",
+   "q": "Une commune ferme sa bibliothèque pour économiser. Qui est touché ?",
+   "a": [
+    "Tous les habitants qui pouvaient l'utiliser",
+    "Seulement le maire et ses collaborateurs",
+    "Seulement les libraires de la commune",
+    "Personne, car lire est une simple envie"
+   ],
+   "e": "La bibliothèque publique répondait à un besoin collectif."
+  },
+  {
+   "id": "ma1",
+   "c": "mas",
+   "k": "b",
+   "q": "Quel est l'ordre de la pyramide, du bas vers le haut ?",
+   "a": [
+    "Physiologiques, sécurité, appartenance, estime, accomplissement",
+    "Sécurité, physiologiques, estime, appartenance, accomplissement",
+    "Accomplissement, estime, appartenance, sécurité, physiologiques",
+    "Physiologiques, estime, sécurité, accomplissement, appartenance"
+   ],
+   "e": "On part du plus vital pour aller vers le plus personnel.",
+   "d": 1
+  },
+  {
+   "id": "ma2",
+   "c": "mas",
+   "k": "b",
+   "q": "Quel niveau se trouve au sommet ?",
+   "a": [
+    "L'accomplissement",
+    "L'estime",
+    "L'appartenance",
+    "La sécurité"
+   ],
+   "e": "Le sommet, c'est réaliser ses projets et se dépasser.",
+   "w": {
+    "1": "L'estime est juste en dessous du sommet."
+   }
+  },
+  {
+   "id": "ma3",
+   "c": "mas",
+   "k": "b",
+   "q": "Manger, boire et dormir sont des besoins…",
+   "a": [
+    "Physiologiques",
+    "De sécurité",
+    "D'appartenance",
+    "D'estime"
+   ],
+   "e": "Ce sont les besoins du corps, à la base de la pyramide."
+  },
+  {
+   "id": "ma4",
+   "c": "mas",
+   "k": "t",
+   "type": "m",
+   "q": "Associez chaque situation à son niveau.",
+   "opts": [
+    "Sécurité",
+    "Appartenance",
+    "Accomplissement"
+   ],
+   "items": [
+    [
+     "Signer le bail de son premier appartement",
+     0
+    ],
+    [
+     "Porter le maillot de son équipe",
+     1
+    ],
+    [
+     "Terminer son premier marathon",
+     2
+    ],
+    [
+     "Être invité à l'anniversaire d'un ami",
+     1
+    ]
+   ],
+   "e": "Le logement protège. Le maillot et l'invitation montrent que l'on fait partie d'un groupe. Le marathon est un projet personnel réalisé."
+  },
+  {
+   "id": "ma5",
+   "c": "mas",
+   "k": "t",
+   "q": "Une musicienne vit avec très peu de confort pour sa passion. Que montre cet exemple ?",
+   "a": [
+    "L'ordre de la pyramide n'est pas toujours respecté",
+    "Elle n'a aucun besoin physiologique",
+    "La pyramide concerne seulement les entreprises",
+    "L'accomplissement est à la base de la pyramide"
+   ],
+   "e": "C'est une limite du modèle. Certaines personnes font passer un projet avant leur confort."
+  },
+  {
+   "id": "ma6",
+   "c": "mas",
+   "k": "t",
+   "q": "Deux clientes achètent la même veste. La première a froid, la seconde veut être admirée. Quels niveaux ?",
+   "a": [
+    "Physiologiques pour l'une, estime pour l'autre",
+    "Sécurité pour les deux",
+    "Estime pour l'une, appartenance pour l'autre",
+    "Accomplissement pour les deux"
+   ],
+   "e": "Le même produit répond à deux niveaux différents."
+  },
+  {
+   "id": "ma7",
+   "c": "mas",
+   "k": "t",
+   "q": "Une salle de sport affiche « Rejoignez la bande, venez à plusieurs ». Quel niveau vise-t-elle ?",
+   "a": [
+    "L'appartenance",
+    "La sécurité",
+    "L'estime",
+    "Les besoins physiologiques"
+   ],
+   "e": "Le message promet de faire partie d'un groupe."
+  },
+  {
+   "id": "ps1",
+   "c": "prod",
+   "k": "b",
+   "q": "Comment reconnaît-on un service ?",
+   "a": [
+    "On ne peut ni le toucher ni le stocker",
+    "Il coûte moins cher qu'un produit",
+    "Il est vendu sur internet",
+    "Il est toujours réalisé par l'État"
+   ],
+   "e": "Un service est une action qui se consomme au moment où elle est rendue.",
+   "d": 1
+  },
+  {
+   "id": "ps2",
+   "c": "prod",
+   "k": "b",
+   "q": "Lequel est un produit ?",
+   "a": [
+    "Un sac à dos",
+    "Une coupe de cheveux",
+    "Un trajet en bus",
+    "Une consultation médicale"
+   ],
+   "e": "Le sac se touche et se stocke. Les autres sont des actions."
+  },
+  {
+   "id": "ps3",
+   "c": "prod",
+   "k": "b",
+   "q": "Qu'est-ce qu'une offre mixte ?",
+   "a": [
+    "Une offre avec un produit et un service",
+    "Une offre avec deux prix",
+    "Une offre pour deux clients",
+    "Une offre vendue en ligne et en magasin"
+   ],
+   "e": "Beaucoup d'entreprises combinent un objet et une action."
+  },
+  {
+   "id": "ps4",
+   "c": "prod",
+   "k": "t",
+   "type": "m",
+   "q": "Produit ou service ?",
+   "opts": [
+    "Produit",
+    "Service"
+   ],
+   "items": [
+    [
+     "Un vélo",
+     0
+    ],
+    [
+     "La réparation du vélo",
+     1
+    ],
+    [
+     "Un sandwich",
+     0
+    ],
+    [
+     "La livraison du sandwich",
+     1
+    ]
+   ],
+   "e": "Le vélo et le sandwich se touchent. La réparation et la livraison sont des actions."
+  },
+  {
+   "id": "ps5",
+   "c": "prod",
+   "k": "t",
+   "q": "Un opérateur vend un téléphone avec un abonnement. Quelle est la partie service ?",
+   "a": [
+    "L'abonnement qui permet d'appeler",
+    "Le téléphone lui-même",
+    "La boîte du téléphone",
+    "Le chargeur"
+   ],
+   "e": "L'abonnement donne accès au réseau. On ne peut ni le toucher ni le stocker."
+  },
+  {
+   "id": "ps6",
+   "c": "prod",
+   "k": "t",
+   "q": "Une élève dit qu'une coupe de cheveux est un produit, puisqu'on la paie. Quelle est son erreur ?",
+   "a": [
+    "Payer ne change rien, il faut toucher et stocker",
+    "Une coupe de cheveux est toujours gratuite",
+    "Un service ne se paie jamais, un produit toujours",
+    "Un produit coûte toujours plus cher qu'un service"
+   ],
+   "e": "Les produits et les services se paient tous les deux. Le test porte sur le toucher et le stockage."
+  },
+  {
+   "id": "ps7",
+   "c": "prod",
+   "k": "t",
+   "q": "Un hôtel a dix chambres libres ce soir. Pourquoi ne peut-il pas les « garder » pour demain ?",
+   "a": [
+    "La nuit de ce soir est un service, elle ne se stocke pas",
+    "Les chambres sont des produits fragiles, elles s'abîment",
+    "La loi interdit de garder une chambre pour le lendemain",
+    "Les clients de demain ont déjà choisi un autre hôtel"
+   ],
+   "e": "Une nuit non vendue est perdue. C'est le propre d'un service."
+  },
+  {
+   "id": "re1",
+   "c": "res",
+   "k": "b",
+   "q": "Quelles sont les trois ressources d'une entreprise ?",
+   "a": [
+    "Humaines, matérielles, financières",
+    "Humaines, commerciales, sociales",
+    "Primaires, secondaires, tertiaires",
+    "Produits, services, clients"
+   ],
+   "e": "Des personnes, du matériel et de l'argent.",
+   "w": {
+    "2": "Ce sont les trois secteurs."
+   },
+   "d": 1
+  },
+  {
+   "id": "re2",
+   "c": "res",
+   "k": "b",
+   "q": "Qu'est-ce qui distingue une entreprise d'une école publique ?",
+   "a": [
+    "Elle vend pour faire un bénéfice",
+    "Elle emploie du personnel",
+    "Elle utilise un bâtiment",
+    "Elle a besoin d'argent"
+   ],
+   "e": "Les deux ont du personnel, des locaux et de l'argent. L'entreprise vend ce qu'elle produit."
+  },
+  {
+   "id": "re3",
+   "c": "res",
+   "k": "b",
+   "q": "Un crédit accordé par une banque est une ressource…",
+   "a": [
+    "Financière",
+    "Matérielle",
+    "Humaine",
+    "Commerciale"
+   ],
+   "e": "Un crédit est de l'argent."
+  },
+  {
+   "id": "re4",
+   "c": "res",
+   "k": "t",
+   "type": "m",
+   "q": "Classez les ressources d'une pizzeria.",
+   "opts": [
+    "Humaine",
+    "Matérielle",
+    "Financière"
+   ],
+   "items": [
+    [
+     "Le pizzaïolo",
+     0
+    ],
+    [
+     "Le four",
+     1
+    ],
+    [
+     "L'argent apporté par la fondatrice",
+     2
+    ],
+    [
+     "La farine",
+     1
+    ]
+   ],
+   "e": "Le pizzaïolo est une personne. Le four et la farine sont du matériel. L'apport est de l'argent."
+  },
+  {
+   "id": "re5",
+   "c": "res",
+   "k": "t",
+   "q": "Un garage emprunte 20 000 francs et achète un pont élévateur. Comment classer les deux ?",
+   "a": [
+    "L'argent est financier, le pont est matériel",
+    "Les deux sont des ressources financières",
+    "Les deux sont des ressources matérielles",
+    "L'argent est matériel, le pont est financier"
+   ],
+   "e": "L'argent prêté et la machine achetée sont deux ressources différentes."
+  },
+  {
+   "id": "re6",
+   "c": "res",
+   "k": "t",
+   "q": "Une entreprise a du personnel et des machines, mais plus d'argent. Que risque-t-elle ?",
+   "a": [
+    "De ne plus pouvoir payer et de s'arrêter",
+    "De devenir une association sans but lucratif",
+    "De changer de secteur d'activité",
+    "Rien, les machines et le personnel suffisent"
+   ],
+   "e": "Les trois ressources sont nécessaires ensemble."
+  },
+  {
+   "id": "re7",
+   "c": "res",
+   "k": "t",
+   "q": "Le club de foot du quartier a un local et des bénévoles, et ne cherche pas de bénéfice. Est-ce une entreprise ?",
+   "a": [
+    "Non, c'est plutôt une association",
+    "Oui, car il a un local",
+    "Oui, car il a des personnes",
+    "Non, car il n'a aucune ressource"
+   ],
+   "e": "Il a des ressources, mais son but n'est pas de vendre pour faire un bénéfice."
+  },
+  {
+   "id": "se1",
+   "c": "sect",
+   "k": "b",
+   "q": "Que fait-on dans le secteur secondaire ?",
+   "a": [
+    "On transforme ou on fabrique",
+    "On récolte dans la nature",
+    "On rend des services",
+    "On vend en ligne"
+   ],
+   "e": "Usines, ateliers et construction relèvent du secondaire.",
+   "d": 1
+  },
+  {
+   "id": "se2",
+   "c": "sect",
+   "k": "b",
+   "q": "Une banque appartient à quel secteur ?",
+   "a": [
+    "Tertiaire",
+    "Secondaire",
+    "Primaire",
+    "Aucun"
+   ],
+   "e": "Elle rend un service à ses clients."
+  },
+  {
+   "id": "se3",
+   "c": "sect",
+   "k": "b",
+   "q": "Qu'est-ce que l'activité principale ?",
+   "a": [
+    "Celle pour laquelle l'entreprise existe avant tout",
+    "Celle qui coûte le moins cher à l'entreprise",
+    "Celle qui occupe les employés le samedi matin",
+    "Celle que la publicité montre le plus souvent"
+   ],
+   "e": "C'est elle qui occupe la plus grande part du travail et des revenus."
+  },
+  {
+   "id": "se4",
+   "c": "sect",
+   "k": "t",
+   "type": "m",
+   "q": "Dans quel secteur ?",
+   "opts": [
+    "Primaire",
+    "Secondaire",
+    "Tertiaire"
+   ],
+   "items": [
+    [
+     "Une exploitation forestière",
+     0
+    ],
+    [
+     "Une fabrique de chocolat",
+     1
+    ],
+    [
+     "Un salon de coiffure",
+     2
+    ],
+    [
+     "Une entreprise de construction",
+     1
+    ]
+   ],
+   "e": "La forêt se récolte, le chocolat et les bâtiments se fabriquent, la coupe est un service."
+  },
+  {
+   "id": "se5",
+   "c": "sect",
+   "k": "t",
+   "q": "Une station-service vend de l'essence, des sandwichs et des lavages. Quelle est son activité principale ?",
+   "a": [
+    "La vente de carburant",
+    "La vente de sandwichs",
+    "Le lavage des voitures",
+    "Les trois à égalité"
+   ],
+   "e": "Les clients s'y arrêtent d'abord pour faire le plein."
+  },
+  {
+   "id": "se6",
+   "c": "sect",
+   "k": "t",
+   "q": "Une fabrique de crayons ouvre une petite boutique dans l'usine. Change-t-elle de secteur ?",
+   "a": [
+    "Non, elle fabrique avant tout",
+    "Oui, car elle vend aux clients",
+    "Oui, car une boutique est un service",
+    "Non, car elle récolte le bois"
+   ],
+   "e": "L'activité principale reste la fabrication. Le secteur ne change pas."
+  },
+  {
+   "id": "se7",
+   "c": "sect",
+   "k": "t",
+   "q": "Un magasin achète du pain à une boulangerie et le revend. Dans quel secteur est ce magasin ?",
+   "a": [
+    "Tertiaire, car il revend sans fabriquer",
+    "Secondaire, car il vend du pain",
+    "Primaire, car le blé vient des champs",
+    "Secondaire, comme la boulangerie"
+   ],
+   "e": "Le magasin ne transforme rien. Il rend un service de vente."
+  },
+  {
+   "id": "fo1",
+   "c": "fonc",
+   "k": "b",
+   "q": "Qu'est-ce qu'une fonction ?",
+   "a": [
+    "Un ensemble de tâches de même nature",
+    "Un groupe de personnes dans un bureau",
+    "La personne qui fait le travail",
+    "Un étage de l'entreprise"
+   ],
+   "e": "Tout ce qui touche à l'argent, par exemple, forme la finance.",
+   "w": {
+    "1": "Un groupe de personnes, c'est un service."
+   },
+   "d": 1
+  },
+  {
+   "id": "fo2",
+   "c": "fonc",
+   "k": "b",
+   "q": "Tenir la comptabilité relève de quelle fonction ?",
+   "a": [
+    "La finance",
+    "La vente",
+    "La production",
+    "La logistique"
+   ],
+   "e": "La finance s'occupe de l'argent et des comptes."
+  },
+  {
+   "id": "fo3",
+   "c": "fonc",
+   "k": "b",
+   "q": "Que fait la fonction achat ?",
+   "a": [
+    "Elle choisit les fournisseurs et commande",
+    "Elle conseille et encaisse les clients",
+    "Elle prépare et livre les colis aux clients",
+    "Elle recrute et forme le personnel"
+   ],
+   "e": "L'achat compare les offres et passe les commandes."
+  },
+  {
+   "id": "fo4",
+   "c": "fonc",
+   "k": "t",
+   "type": "m",
+   "q": "Associez chaque tâche à sa fonction.",
+   "opts": [
+    "Vente",
+    "Logistique",
+    "Administration"
+   ],
+   "items": [
+    [
+     "Conseiller un client",
+     0
+    ],
+    [
+     "Organiser les livraisons",
+     1
+    ],
+    [
+     "Trier le courrier et tenir l'agenda",
+     2
+    ],
+    [
+     "Ranger le stock",
+     1
+    ]
+   ],
+   "e": "Le client relève de la vente, les livraisons et le stock de la logistique, le courrier de l'administration."
+  },
+  {
+   "id": "fo5",
+   "c": "fonc",
+   "k": "t",
+   "q": "Une coiffeuse travaille seule. Combien de fonctions existent dans son salon ?",
+   "a": [
+    "Plusieurs, elle les assure toutes",
+    "Aucune, elle est seule",
+    "Une seule, la production",
+    "Une seule, la vente"
+   ],
+   "e": "Elle coupe, encaisse, commande et fait ses comptes. Les fonctions existent même sans équipe."
+  },
+  {
+   "id": "fo6",
+   "c": "fonc",
+   "k": "t",
+   "q": "Une entreprise passe de 2 à 40 personnes. Que se passe-t-il ?",
+   "a": [
+    "Des services apparaissent pour les mêmes fonctions",
+    "De nouvelles fonctions remplacent les anciennes",
+    "Les fonctions disparaissent",
+    "Chaque employé devient directeur"
+   ],
+   "e": "Les tâches restent de même nature. On crée des groupes pour s'en charger."
+  },
+  {
+   "id": "fo7",
+   "c": "fonc",
+   "k": "t",
+   "q": "Un client reçoit le bon colis, mais avec trois jours de retard. Quelle fonction doit s'améliorer ?",
+   "a": [
+    "La logistique",
+    "La finance",
+    "Les ressources humaines",
+    "La production"
+   ],
+   "e": "Le produit est correct. C'est la livraison qui pose problème."
+  }
+ ],
+ "cas_final": {
+  "texte": "Situation fictive. Maya ouvre « Le Bol du Midi », près d'une école professionnelle. Elle prépare elle-même des salades et des soupes, et les sert dans un petit local. Elle a engagé un cuisinier, acheté un four d'occasion et emprunté 8 000 francs à la banque. Le soir, elle répond aux messages et fait ses comptes.",
+  "questions": [
+   {
+    "id": "f1",
+    "c": "bes",
+    "k": "t",
+    "q": "Un apprenti a faim à midi et veut absolument le bol au saumon. Quel est son besoin ?",
+    "a": [
+     "Manger",
+     "Le bol au saumon",
+     "Aller chez Maya",
+     "Dépenser son argent"
+    ],
+    "e": "Le bol au saumon est l'envie. Le besoin est de manger."
+   },
+   {
+    "id": "f2",
+    "c": "res",
+    "k": "t",
+    "q": "Comment classer l'emprunt de 8 000 francs et le four ?",
+    "a": [
+     "L'emprunt est financier, le four est matériel",
+     "Les deux sont matériels",
+     "Les deux sont financiers",
+     "L'emprunt est humain, le four est matériel"
+    ],
+    "e": "L'emprunt est de l'argent, le four est un équipement."
+   },
+   {
+    "id": "f3",
+    "c": "sect",
+    "k": "t",
+    "q": "Maya cuisine avant tout ses propres plats. Quel argument est faux ?",
+    "a": [
+     "Elle est dans le tertiaire parce qu'elle vend",
+     "Son activité transforme des légumes en plats",
+     "Il faut regarder ce qu'elle fait avant tout",
+     "Le secteur dépend de l'activité principale"
+    ],
+    "e": "Toutes les entreprises vendent. Vendre ne suffit jamais pour classer une entreprise."
+   },
+   {
+    "id": "f4",
+    "c": "fonc",
+    "k": "t",
+    "q": "Maya fait ses comptes le soir. Quelle fonction assure-t-elle à ce moment ?",
+    "a": [
+     "La finance",
+     "La production",
+     "L'achat",
+     "La logistique"
+    ],
+    "e": "Faire les comptes relève de la finance."
+   }
+  ]
+ }
+}

@@ -46,6 +46,8 @@
   "le-telephone-sonne",
   "le-telephone-sonne-exercice",
   "les-priorites-du-lundi-matin",
+  "maitrise-besoins-et-entreprise",
+  "maitrise-biens-rarete-et-prix",
   "maitrise-charges-et-produits",
   "maitrise-comptes-debit-credit",
   "maitrise-conjoncture",
@@ -54,12 +56,15 @@
   "maitrise-contrats",
   "maitrise-croissance-economique",
   "maitrise-democratie-et-medias",
+  "maitrise-environnement-de-l-entreprise",
+  "maitrise-flux-financiers",
   "maitrise-gerer-les-changements",
   "maitrise-journal-et-cloture",
   "maitrise-marche-du-travail",
   "maitrise-mecanismes-du-marche",
   "maitrise-organisation-du-travail",
   "maitrise-politiques-economiques",
+  "maitrise-reponse-marketing",
   "maitrise-salaire-budget-endettement",
   "mini-jeux-afp",
   "mini-jeux-cfc",
@@ -864,6 +869,36 @@
    "espace-cours-theme-v1",
    "espace-cours-travail-v1",
    "maitrise-contact-avec-les-clients:v1"
+  ],
+  "ressources/maitrise-besoins-et-entreprise.html": [
+   "espace-cours-serie-v1",
+   "espace-cours-theme-v1",
+   "espace-cours-travail-v1",
+   "maitrise-besoins-et-entreprise:v1"
+  ],
+  "ressources/maitrise-biens-rarete-et-prix.html": [
+   "espace-cours-serie-v1",
+   "espace-cours-theme-v1",
+   "espace-cours-travail-v1",
+   "maitrise-biens-rarete-et-prix:v1"
+  ],
+  "ressources/maitrise-environnement-de-l-entreprise.html": [
+   "espace-cours-serie-v1",
+   "espace-cours-theme-v1",
+   "espace-cours-travail-v1",
+   "maitrise-environnement-de-l-entreprise:v1"
+  ],
+  "ressources/maitrise-flux-financiers.html": [
+   "espace-cours-serie-v1",
+   "espace-cours-theme-v1",
+   "espace-cours-travail-v1",
+   "maitrise-flux-financiers:v1"
+  ],
+  "ressources/maitrise-reponse-marketing.html": [
+   "espace-cours-serie-v1",
+   "espace-cours-theme-v1",
+   "espace-cours-travail-v1",
+   "maitrise-reponse-marketing:v1"
   ]
  },
  "cles_enseignant": [

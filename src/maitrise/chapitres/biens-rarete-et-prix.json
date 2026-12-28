@@ -1,0 +1,812 @@
+{
+ "titre": "Biens, rareté et prix",
+ "classe": "Préqualifiant (DC)",
+ "cours": "prequalifiant-cg1-cg2",
+ "chapitre": "c1",
+ "config": {
+  "cible": 3,
+  "focus": 2,
+  "parFocus": 3,
+  "revisions": 2,
+  "ok2": 2,
+  "ok3": 3
+ },
+ "competences": [
+  {
+   "id": "lib",
+   "nom": "Bien libre ou bien économique",
+   "pre": [],
+   "rappel": [
+    "Un bien libre est offert par la nature, gratuit et suffisant pour tous.",
+    "Un bien économique est limité. Il faut le produire, le transformer ou le transporter.",
+    "La question à se poser. Faut-il donner de l'argent ou du travail pour l'obtenir ?"
+   ],
+   "lecon": {
+    "objectif": "Classer un bien, libre ou économique, et justifier.",
+    "points": [
+     "Un bien libre est offert par la nature. Il y en a assez pour tous et on ne paie rien.",
+     "Un bien économique existe en quantité limitée. Il faut le produire, le transformer ou le transporter.",
+     "Une question suffit. Faut-il donner de l'argent ou du travail pour l'obtenir ? Si oui, c'est un bien économique."
+    ],
+    "exemple": {
+     "situation": "Ce matin, Léa a respiré l'air dehors, puis elle a pris le tram.",
+     "etapes": [
+      "L'air est offert par la nature et personne ne le paie. C'est un bien libre.",
+      "Le trajet en tram demande un véhicule, un conducteur et de l'électricité. Léa paie son abonnement.",
+      "Le trajet coûte de l'argent. C'est un bien économique."
+     ]
+    },
+    "guide": {
+     "id": "g-lib",
+     "q": "La lumière du soleil qui entre dans la classe. Quel type de bien ?",
+     "a": [
+      "Un bien libre",
+      "Un bien économique"
+     ],
+     "h": "Quelqu'un paie-t-il pour la recevoir ?",
+     "e": "La lumière du soleil est gratuite et disponible pour tous. C'est un bien libre."
+    }
+   }
+  },
+  {
+   "id": "front",
+   "nom": "Quand un bien libre devient économique",
+   "pre": [
+    "lib"
+   ],
+   "rappel": [
+    "Un bien libre peut devenir économique.",
+    "Trois causes. Il se raréfie, il faut le traiter ou le transporter, ou quelqu'un se l'approprie.",
+    "L'utilité ne suffit jamais à rendre un bien économique."
+   ],
+   "lecon": {
+    "objectif": "Expliquer pourquoi un bien libre devient économique.",
+    "points": [
+     "Un bien peut changer de catégorie. L'eau d'un torrent est libre, l'eau en bouteille est économique.",
+     "Trois causes sont possibles. Le bien se raréfie, il faut le traiter ou le transporter, ou quelqu'un se l'approprie et fait payer l'accès.",
+     "L'utilité ne compte pas. L'air est très utile et il reste un bien libre."
+    ],
+    "exemple": {
+     "situation": "Un plongeur achète une bouteille d'air comprimé.",
+     "etapes": [
+      "L'air que l'on respire dehors est un bien libre.",
+      "Pour la plongée, il faut le comprimer et le mettre en bouteille. Cela demande une machine et du travail.",
+      "L'air a été traité. Il est devenu un bien économique."
+     ]
+    },
+    "guide": {
+     "id": "g-front",
+     "q": "Un hôtel achète une plage ouverte à tous et fait payer l'entrée. Quelle est la cause du changement ?",
+     "a": [
+      "Quelqu'un s'approprie la plage",
+      "La plage se raréfie",
+      "Il faut transporter la plage"
+     ],
+     "h": "La plage a-t-elle changé, ou seulement son accès ?",
+     "e": "La plage est la même. L'hôtel en contrôle l'accès et le fait payer."
+    }
+   }
+  },
+  {
+   "id": "rare",
+   "nom": "La rareté oblige à choisir",
+   "pre": [
+    "lib"
+   ],
+   "rappel": [
+    "La rareté, c'est quand les ressources ne suffisent pas à satisfaire tous les besoins.",
+    "L'argent, le temps et les matières sont limités.",
+    "Les personnes, les entreprises et l'État doivent donc choisir."
+   ],
+   "lecon": {
+    "objectif": "Expliquer la rareté et montrer qu'elle oblige à choisir.",
+    "points": [
+     "Les besoins et les envies ne s'arrêtent jamais. L'argent, le temps et les matières, eux, sont limités.",
+     "On parle de rareté quand les ressources ne suffisent pas à satisfaire tous les besoins.",
+     "Rare ne veut pas dire introuvable. Le pain est partout, mais il faut du travail et de la farine pour le produire."
+    ],
+    "exemple": {
+     "situation": "Léa a 100 francs pour le mois. Elle voudrait un pull à 60 francs, un cinéma à 18 francs et un cadeau à 40 francs.",
+     "etapes": [
+      "On additionne ses envies. 60 plus 18 plus 40 font 118 francs.",
+      "Son budget est de 100 francs. Il manque 18 francs.",
+      "Ses ressources sont limitées. Elle doit choisir, par exemple renoncer au cinéma."
+     ]
+    },
+    "guide": {
+     "id": "g-rare",
+     "q": "Une commune a de l'argent pour rénover l'école ou pour construire une piscine, pas pour les deux. Que montre cet exemple ?",
+     "a": [
+      "La rareté oblige à choisir",
+      "Les biens libres disparaissent",
+      "La piscine est inutile"
+     ],
+     "h": "Le budget suffit-il pour tout ?",
+     "e": "Le budget de la commune est limité. Elle doit choisir, comme tout le monde."
+    }
+   }
+  },
+  {
+   "id": "penu",
+   "nom": "Rareté ou pénurie",
+   "pre": [
+    "rare"
+   ],
+   "rappel": [
+    "La rareté est permanente et touche presque tous les biens.",
+    "La pénurie est un manque soudain et temporaire.",
+    "Demandez-vous si la situation va durer ou si elle va se régler."
+   ],
+   "lecon": {
+    "objectif": "Distinguer la rareté de la pénurie.",
+    "points": [
+     "La rareté est permanente. Les ressources sont toujours limitées.",
+     "La pénurie est un manque soudain et temporaire. Un produit habituel devient introuvable pendant quelque temps.",
+     "Pour les distinguer, demandez-vous si la situation est normale ou si elle vient d'arriver."
+    ],
+    "exemple": {
+     "situation": "Après une grève des livreurs, les stations-service n'ont plus d'essence pendant trois jours.",
+     "etapes": [
+      "D'habitude, on trouve de l'essence. Le manque est donc soudain.",
+      "Après la grève, tout redevient normal. Le manque est temporaire.",
+      "C'est une pénurie."
+     ]
+    },
+    "guide": {
+     "id": "g-penu",
+     "q": "Un médicament est introuvable en pharmacie pendant trois semaines. Rareté ou pénurie ?",
+     "a": [
+      "Une pénurie",
+      "Une rareté"
+     ],
+     "h": "Est-ce toujours comme cela, ou seulement en ce moment ?",
+     "e": "Le manque est soudain et temporaire. C'est une pénurie."
+    }
+   }
+  },
+  {
+   "id": "prix",
+   "nom": "Ce qui fait bouger les prix",
+   "pre": [
+    "rare"
+   ],
+   "rappel": [
+    "Le prix dépend de la quantité disponible et de l'envie des acheteurs.",
+    "Plus un bien est rare par rapport à la demande, plus son prix tend à monter.",
+    "Le prix mesure la rareté, pas l'utilité."
+   ],
+   "lecon": {
+    "objectif": "Prévoir si un prix va monter ou baisser, et dire pourquoi.",
+    "points": [
+     "Deux forces agissent sur le prix, la quantité disponible et l'envie des acheteurs.",
+     "Si le bien devient plus rare que ce que veulent les acheteurs, le prix tend à monter. S'il est abondant, le prix tend à baisser.",
+     "Le prix ne mesure pas l'utilité. L'eau est indispensable et bon marché, le diamant est rare et cher. Les coûts de production, la marque et la concurrence jouent aussi."
+    ],
+    "exemple": {
+     "situation": "En juin, les fraises du canton arrivent en grande quantité sur les marchés.",
+     "etapes": [
+      "La quantité disponible augmente beaucoup.",
+      "L'envie des acheteurs reste à peu près la même.",
+      "Les fraises sont abondantes. Leur prix tend à baisser."
+     ]
+    },
+    "guide": {
+     "id": "g-prix",
+     "q": "La grêle détruit une grande partie des cerises de la région. Que fait le prix des cerises ?",
+     "a": [
+      "Il tend à monter",
+      "Il tend à baisser",
+      "Il ne bouge jamais"
+     ],
+     "h": "Y a-t-il plus ou moins de cerises à vendre ?",
+     "e": "Les cerises deviennent plus rares alors que l'envie reste la même. Le prix tend à monter."
+    }
+   }
+  }
+ ],
+ "questions": [
+  {
+   "id": "li1",
+   "c": "lib",
+   "k": "b",
+   "q": "Qu'est-ce qu'un bien économique ?",
+   "a": [
+    "Un bien limité, qui demande de l'argent ou du travail",
+    "Un bien offert par la nature, gratuit pour tous",
+    "Un bien que l'on achète toujours à bas prix",
+    "Un bien réservé aux entreprises"
+   ],
+   "e": "Un bien économique est produit, transformé ou transporté. On l'obtient contre de l'argent ou du travail.",
+   "w": {
+    "1": "C'est la définition du bien libre.",
+    "2": "Le mot économique ne veut pas dire bon marché."
+   },
+   "d": 1
+  },
+  {
+   "id": "li2",
+   "c": "lib",
+   "k": "b",
+   "q": "Quelle question permet de classer un bien ?",
+   "a": [
+    "Faut-il donner de l'argent ou du travail pour l'obtenir ?",
+    "Est-il vraiment utile dans la vie de tous les jours ?",
+    "Est-il fabriqué en Suisse ou dans un autre pays ?",
+    "Est-il vendu dans un magasin de votre quartier ?"
+   ],
+   "e": "Si la réponse est oui, le bien est économique. S'il est gratuit et offert par la nature, il est libre.",
+   "w": {
+    "1": "L'air est très utile et reste un bien libre."
+   }
+  },
+  {
+   "id": "li3",
+   "c": "lib",
+   "k": "b",
+   "q": "Lequel de ces biens est libre ?",
+   "a": [
+    "Le vent qui sèche le linge",
+    "L'électricité de la classe",
+    "Une bouteille d'eau minérale",
+    "Un sac de sable pour un chantier"
+   ],
+   "e": "Le vent est offert par la nature. Les trois autres sont produits, transportés et payés."
+  },
+  {
+   "id": "li4",
+   "c": "lib",
+   "k": "t",
+   "type": "m",
+   "q": "Classez chaque bien.",
+   "opts": [
+    "Bien libre",
+    "Bien économique"
+   ],
+   "items": [
+    [
+     "L'air que l'on respire dehors",
+     0
+    ],
+    [
+     "Un abonnement de bus",
+     1
+    ],
+    [
+     "La vue sur le lac depuis les quais",
+     0
+    ],
+    [
+     "Le chauffage de l'école",
+     1
+    ]
+   ],
+   "e": "L'air et la vue sont gratuits et disponibles pour tous. L'abonnement et le chauffage ont un coût."
+  },
+  {
+   "id": "li5",
+   "c": "lib",
+   "k": "t",
+   "q": "La neige tombée sur une prairie est un bien libre. Et la neige artificielle d'une piste de ski ?",
+   "a": [
+    "Un bien économique, car des machines la produisent",
+    "Un bien libre, car c'est de la neige aussi",
+    "Un bien libre, car elle est dehors",
+    "Un bien économique, car elle est blanche et belle"
+   ],
+   "e": "La neige artificielle demande des machines, de l'eau et de l'électricité payées."
+  },
+  {
+   "id": "li6",
+   "c": "lib",
+   "k": "t",
+   "q": "Sami dit que l'air est un bien économique, parce qu'il est indispensable. Où est son erreur ?",
+   "a": [
+    "Être utile ne suffit pas, il faudrait un coût",
+    "L'air n'est pas utile aux êtres humains",
+    "L'air se vend toujours en bouteille",
+    "Un bien indispensable est toujours gratuit"
+   ],
+   "e": "On classe un bien selon ce qu'il faut donner pour l'obtenir, pas selon son utilité.",
+   "w": {
+    "3": "Les médicaments sont indispensables, et ils ont un prix."
+   }
+  },
+  {
+   "id": "li7",
+   "c": "lib",
+   "k": "t",
+   "q": "Une commune distribue gratuitement des sacs aux habitants. Ces sacs sont-ils un bien libre ?",
+   "a": [
+    "Non, il a fallu les produire et la commune les a payés",
+    "Oui, car les habitants les reçoivent sans rien payer",
+    "Oui, car la commune les donne à tous ses habitants",
+    "Non, car ces sacs ne sont pas utiles aux habitants"
+   ],
+   "e": "Gratuit pour celui qui le reçoit ne veut pas dire sans coût. La commune a payé les sacs.",
+   "h": "Quelqu'un a-t-il payé, même si ce n'est pas l'habitant ?"
+  },
+  {
+   "id": "fr1",
+   "c": "front",
+   "k": "b",
+   "q": "Quelles sont les trois causes qui rendent un bien libre économique ?",
+   "a": [
+    "Raréfaction, traitement ou transport, appropriation",
+    "Grande utilité, beauté du produit, bonne qualité",
+    "Publicité, marque connue, vente en magasin",
+    "Prix trop bas, trop de clients, mauvaise météo"
+   ],
+   "e": "Le bien devient rare, il faut le traiter ou le transporter, ou quelqu'un contrôle son accès.",
+   "d": 1
+  },
+  {
+   "id": "fr2",
+   "c": "front",
+   "k": "b",
+   "q": "L'eau d'un torrent est mise en bouteille et livrée en magasin. Quelle est la cause du changement ?",
+   "a": [
+    "Le traitement et le transport",
+    "L'appropriation d'un lieu",
+    "L'utilité de l'eau",
+    "La mode"
+   ],
+   "e": "Il a fallu capter l'eau, l'embouteiller et la transporter."
+  },
+  {
+   "id": "fr3",
+   "c": "front",
+   "k": "b",
+   "q": "Que signifie s'approprier un bien ?",
+   "a": [
+    "En prendre le contrôle et décider qui y accède",
+    "Le transformer dans une usine pour le vendre",
+    "Le partager avec tous les habitants du quartier",
+    "Le rendre plus utile pour ceux qui l'utilisent"
+   ],
+   "e": "Celui qui s'approprie un bien peut en faire payer l'accès."
+  },
+  {
+   "id": "fr4",
+   "c": "front",
+   "k": "t",
+   "q": "Dans une ville très polluée, on vend des bouteilles d'air pur. Pourquoi l'air pur y a-t-il un prix ?",
+   "a": [
+    "Il est devenu rare et il faut le transporter",
+    "Il est plus utile que dans les autres villes",
+    "Il est interdit de respirer dehors en ville",
+    "Il est plus agréable à respirer en bouteille"
+   ],
+   "e": "L'air propre manque dans cette ville. Il faut le capter ailleurs et le transporter."
+  },
+  {
+   "id": "fr5",
+   "c": "front",
+   "k": "t",
+   "q": "Un agriculteur clôture un pré au bord de l'eau et demande 5 francs pour y pique-niquer. Quelle est la cause ?",
+   "a": [
+    "L'appropriation",
+    "La raréfaction",
+    "Le traitement",
+    "La pénurie"
+   ],
+   "e": "Le pré n'a pas changé. L'accès est contrôlé et payant."
+  },
+  {
+   "id": "fr6",
+   "c": "front",
+   "k": "t",
+   "type": "m",
+   "q": "Associez chaque situation à sa cause.",
+   "opts": [
+    "Traitement ou transport",
+    "Appropriation"
+   ],
+   "items": [
+    [
+     "L'eau du lac est filtrée pour devenir potable",
+     0
+    ],
+    [
+     "Une source est fermée par un portail payant",
+     1
+    ],
+    [
+     "L'air est comprimé pour les plongeurs",
+     0
+    ],
+    [
+     "Une plage devient privée",
+     1
+    ]
+   ],
+   "e": "Filtrer et comprimer, c'est traiter. Fermer l'accès, c'est s'approprier."
+  },
+  {
+   "id": "fr7",
+   "c": "front",
+   "k": "t",
+   "q": "Une plage reste ouverte à tous, mais elle devient très populaire. Est-elle un bien économique ?",
+   "a": [
+    "Non, tant que l'accès reste gratuit",
+    "Oui, car beaucoup de gens l'aiment",
+    "Oui, car elle est utile aux touristes",
+    "Non, car une plage ne peut jamais changer"
+   ],
+   "e": "Le succès ne suffit pas. Il faudrait que l'accès coûte de l'argent ou du travail.",
+   "w": {
+    "3": "Une plage peut devenir un bien économique, par exemple si l'entrée est payante."
+   }
+  },
+  {
+   "id": "ra1",
+   "c": "rare",
+   "k": "b",
+   "q": "Qu'est-ce que la rareté ?",
+   "a": [
+    "Les ressources ne suffisent pas à satisfaire tous les besoins",
+    "Un produit habituel est introuvable pendant quelques jours",
+    "Un objet est très ancien et très recherché par les musées",
+    "Les magasins ferment et les clients ne trouvent plus rien"
+   ],
+   "e": "La rareté compare les ressources, limitées, et les besoins, sans fin.",
+   "w": {
+    "1": "C'est une pénurie."
+   },
+   "d": 1
+  },
+  {
+   "id": "ra2",
+   "c": "rare",
+   "k": "b",
+   "q": "Pourquoi la rareté oblige-t-elle à choisir ?",
+   "a": [
+    "On ne peut pas tout avoir avec des ressources limitées",
+    "Les magasins proposent beaucoup trop de produits",
+    "Les prix sont toujours trop élevés pour les familles",
+    "La loi limite le nombre d'achats de chaque personne"
+   ],
+   "e": "Argent, temps et matières sont limités. Choisir une chose, c'est renoncer à une autre."
+  },
+  {
+   "id": "ra3",
+   "c": "rare",
+   "k": "b",
+   "q": "Quelles ressources sont limitées pour une personne ?",
+   "a": [
+    "Son argent et son temps",
+    "Ses envies et ses idées",
+    "Ses besoins et ses rêves",
+    "L'air et la lumière du jour"
+   ],
+   "e": "Les envies n'ont pas de limite. L'argent et le temps, si."
+  },
+  {
+   "id": "ra4",
+   "c": "rare",
+   "k": "t",
+   "q": "Le pain se trouve dans toutes les boulangeries. Est-il rare au sens économique ?",
+   "a": [
+    "Oui, il faut du travail et de la farine pour le produire",
+    "Non, on en trouve facilement à chaque coin de rue",
+    "Non, car il est bon marché et vendu tous les jours",
+    "Oui, car il manque souvent en magasin le dimanche soir"
+   ],
+   "e": "Rare ne veut pas dire introuvable. Le pain demande des ressources et il a un prix."
+  },
+  {
+   "id": "ra5",
+   "c": "rare",
+   "k": "t",
+   "q": "Yanis a 50 francs. Il veut un t-shirt à 35 francs et une place de concert à 28 francs. Que doit-il faire ?",
+   "a": [
+    "Choisir, car il lui manque 13 francs",
+    "Acheter les deux, il lui reste 13 francs",
+    "Acheter les deux, le total est de 50 francs",
+    "Attendre, car ces biens sont libres"
+   ],
+   "e": "35 plus 28 font 63 francs. Il dépasse son budget de 13 francs.",
+   "h": "Additionnez les deux prix, puis comparez avec 50 francs."
+  },
+  {
+   "id": "ra6",
+   "c": "rare",
+   "k": "t",
+   "q": "Une petite entreprise peut acheter une machine ou engager un apprenti, pas les deux. Qui est touché par la rareté ici ?",
+   "a": [
+    "L'entreprise, comme les personnes et l'État",
+    "Seulement les personnes pauvres",
+    "Seulement l'apprenti",
+    "Personne, l'entreprise a de l'argent"
+   ],
+   "e": "Même une entreprise ou un État a des ressources limitées et doit choisir."
+  },
+  {
+   "id": "ra7",
+   "c": "rare",
+   "k": "t",
+   "q": "Une élève doit réviser ce soir et voudrait aussi aller à l'entraînement. Quelle ressource est rare ?",
+   "a": [
+    "Son temps",
+    "Son argent",
+    "Son envie",
+    "Son cahier"
+   ],
+   "e": "La soirée a un nombre d'heures limité. Elle doit choisir ou s'organiser."
+  },
+  {
+   "id": "pe1",
+   "c": "penu",
+   "k": "b",
+   "q": "Quelle est la différence entre rareté et pénurie ?",
+   "a": [
+    "La rareté est permanente, la pénurie est temporaire",
+    "La rareté est temporaire, la pénurie est permanente",
+    "La rareté touche les riches, la pénurie les pauvres",
+    "Il n'y a aucune différence entre les deux"
+   ],
+   "e": "La rareté dure toujours. La pénurie est un manque soudain qui finit par se régler.",
+   "d": 1
+  },
+  {
+   "id": "pe2",
+   "c": "penu",
+   "k": "b",
+   "q": "Qu'est-ce qui décrit une pénurie ?",
+   "a": [
+    "Un manque soudain et temporaire",
+    "Un prix très élevé toute l'année",
+    "Un bien offert par la nature",
+    "Un budget toujours limité"
+   ],
+   "e": "Un produit habituel vient à manquer pendant une période."
+  },
+  {
+   "id": "pe3",
+   "c": "penu",
+   "k": "b",
+   "type": "m",
+   "q": "Rareté ou pénurie ?",
+   "opts": [
+    "Rareté",
+    "Pénurie"
+   ],
+   "items": [
+    [
+     "Le budget d'une commune est limité chaque année",
+     0
+    ],
+    [
+     "Les masques manquent pendant quelques semaines",
+     1
+    ],
+    [
+     "Les places de parc sont peu nombreuses au centre-ville",
+     0
+    ],
+    [
+     "Une usine en panne prive les magasins de lait pendant deux jours",
+     1
+    ]
+   ],
+   "e": "Le budget et les places de parc sont limités en permanence. Les deux autres manques sont soudains et passagers."
+  },
+  {
+   "id": "pe4",
+   "c": "penu",
+   "k": "t",
+   "q": "Une panne informatique bloque les livraisons. Les rayons de pâtes sont vides pendant quatre jours. Comment appelle-t-on cette situation ?",
+   "a": [
+    "Une pénurie",
+    "Une rareté",
+    "Un bien libre",
+    "Une envie"
+   ],
+   "e": "Le manque est soudain et il va se régler."
+  },
+  {
+   "id": "pe5",
+   "c": "penu",
+   "k": "t",
+   "q": "Un journaliste écrit que l'or souffre d'une pénurie, car il y en a peu sur Terre. Quel mot aurait-il dû employer ?",
+   "a": [
+    "Rareté, car c'est une situation permanente",
+    "Pénurie, car l'or est un métal très utile",
+    "Envie, car l'or fait rêver beaucoup de gens",
+    "Gratuité, car l'or se trouve dans la nature"
+   ],
+   "e": "La quantité d'or est limitée depuis toujours. Ce n'est pas un manque soudain."
+  },
+  {
+   "id": "pe6",
+   "c": "penu",
+   "k": "t",
+   "q": "Un magasin manque de farine cette semaine. Quelle question aide à savoir si c'est une pénurie ?",
+   "a": [
+    "Le manque est-il récent et va-t-il se régler ?",
+    "La farine est-elle utile à tous les clients ?",
+    "La farine est-elle plus chère que le sucre ?",
+    "Quels clients achètent le plus de farine ?"
+   ],
+   "e": "Un manque récent et passager est une pénurie."
+  },
+  {
+   "id": "pe7",
+   "c": "penu",
+   "k": "t",
+   "q": "Après une pénurie de billets de train, tout redevient normal. Les billets sont-ils encore rares au sens économique ?",
+   "a": [
+    "Oui, les places restent limitées et payantes",
+    "Non, la rareté a disparu avec la pénurie",
+    "Non, les billets sont devenus libres",
+    "Oui, car il y aura toujours une grève"
+   ],
+   "e": "La pénurie est finie. La rareté, elle, est permanente, car le nombre de places reste limité."
+  },
+  {
+   "id": "pr1",
+   "c": "prix",
+   "k": "b",
+   "q": "De quelles deux forces dépend surtout le prix d'un bien ?",
+   "a": [
+    "La quantité disponible et l'envie des acheteurs",
+    "L'utilité du bien et sa couleur",
+    "La météo et les vacances",
+    "L'âge du vendeur et celui de l'acheteur"
+   ],
+   "e": "Le prix bouge quand la quantité ou l'envie change.",
+   "d": 1
+  },
+  {
+   "id": "pr2",
+   "c": "prix",
+   "k": "b",
+   "q": "Un bien devient plus rare et les acheteurs en veulent autant. Que fait son prix ?",
+   "a": [
+    "Il tend à monter",
+    "Il tend à baisser",
+    "Il reste le même",
+    "Il disparaît"
+   ],
+   "e": "Moins de quantité pour la même envie pousse le prix vers le haut."
+  },
+  {
+   "id": "pr3",
+   "c": "prix",
+   "k": "b",
+   "q": "Pourquoi le diamant coûte-t-il plus cher que l'eau ?",
+   "a": [
+    "Il est rare par rapport à la demande",
+    "Il est plus utile pour vivre",
+    "Il est plus lourd à transporter",
+    "Il se conserve moins longtemps"
+   ],
+   "e": "Le prix mesure la rareté, pas l'utilité. L'eau est indispensable, mais abondante en Suisse."
+  },
+  {
+   "id": "pr4",
+   "c": "prix",
+   "k": "t",
+   "type": "m",
+   "q": "Le prix va-t-il monter ou baisser ?",
+   "opts": [
+    "Monter",
+    "Baisser"
+   ],
+   "items": [
+    [
+     "Une vidéo rend une recette aux fraises très populaire",
+     0
+    ],
+    [
+     "La récolte de pommes est énorme",
+     1
+    ],
+    [
+     "Une mauvaise récolte de cacao touche plusieurs pays",
+     0
+    ],
+    [
+     "Un ancien téléphone n'intéresse presque plus personne",
+     1
+    ]
+   ],
+   "e": "Plus d'envie ou moins de quantité, le prix monte. Moins d'envie ou plus de quantité, le prix baisse."
+  },
+  {
+   "id": "pr5",
+   "c": "prix",
+   "k": "t",
+   "q": "Une place de parc coûte plus cher au centre de Genève qu'à la campagne. Pourquoi ?",
+   "a": [
+    "Beaucoup de conducteurs pour peu de places",
+    "Les places sont plus grandes en ville",
+    "Les voitures sont plus belles en ville",
+    "La ville est plus ancienne que la campagne"
+   ],
+   "e": "La place est rare par rapport à la demande."
+  },
+  {
+   "id": "pr6",
+   "c": "prix",
+   "k": "t",
+   "q": "Un artiste ajoute une deuxième date de concert. Que devient le prix des billets revendus entre particuliers ?",
+   "a": [
+    "Il tend à baisser, car il y a plus de places",
+    "Il tend à monter, car il y a plus de places",
+    "Il double, car il y a deux dates",
+    "Il ne peut pas changer"
+   ],
+   "e": "La quantité de places augmente. Les billets sont moins rares."
+  },
+  {
+   "id": "pr7",
+   "c": "prix",
+   "k": "t",
+   "q": "Deux t-shirts identiques sortent de la même usine. L'un porte un logo célèbre et coûte trois fois plus. Que montre cet exemple ?",
+   "a": [
+    "Le prix dépend aussi de la marque",
+    "Le prix dépend seulement de la rareté du coton",
+    "Le t-shirt cher est forcément plus solide",
+    "Le t-shirt bon marché est un bien libre"
+   ],
+   "e": "La rareté n'explique pas tout. La marque, les coûts et la concurrence comptent aussi."
+  }
+ ],
+ "cas_final": {
+  "texte": "Situation fictive. Au bord d'un lac, une plage est ouverte à tous. Un été très chaud, une société obtient le droit de la gérer. Elle installe des barrières et demande 8 francs par entrée. Le même été, un problème d'usine fait disparaître les glaces des magasins pendant dix jours. Le kiosque de la plage en a encore quelques-unes.",
+  "questions": [
+   {
+    "id": "f1",
+    "c": "front",
+    "k": "t",
+    "q": "Pourquoi la plage est-elle devenue un bien économique ?",
+    "a": [
+     "La société contrôle l'accès et le fait payer",
+     "La plage est devenue plus utile en été",
+     "Le sable a été transformé en usine",
+     "Il fait plus chaud que d'habitude"
+    ],
+    "e": "La plage n'a pas changé. Quelqu'un se l'est appropriée."
+   },
+   {
+    "id": "f2",
+    "c": "penu",
+    "k": "t",
+    "q": "Comment appelle-t-on le manque de glaces ?",
+    "a": [
+     "Une pénurie, car il est soudain et passager",
+     "Une rareté, car il est permanent",
+     "Un bien libre, car il fait chaud",
+     "Une envie, car on peut s'en passer"
+    ],
+    "e": "Le manque dure dix jours, puis tout redevient normal."
+   },
+   {
+    "id": "f3",
+    "c": "prix",
+    "k": "t",
+    "q": "Que peut faire le prix des dernières glaces du kiosque ?",
+    "a": [
+     "Monter, car peu de glaces et beaucoup d'acheteurs",
+     "Baisser, car les glaces sont devenues rares",
+     "Baisser, car il fait très chaud",
+     "Rester fixe, car un prix ne bouge jamais"
+    ],
+    "e": "Peu de quantité et beaucoup d'envie poussent le prix vers le haut."
+   },
+   {
+    "id": "f4",
+    "c": "rare",
+    "k": "t",
+    "q": "Inès a 15 francs. L'entrée coûte 8 francs, un repas 12 francs. Que doit-elle faire ?",
+    "a": [
+     "Choisir, car le total de 20 francs dépasse son budget",
+     "Tout prendre, car il lui restera encore 5 francs",
+     "Tout prendre, car le total est exactement de 15 francs",
+     "Ne rien payer, car une plage est toujours gratuite"
+    ],
+    "e": "8 plus 12 font 20 francs. Il lui manque 5 francs, elle doit choisir."
+   }
+  ]
+ }
+}

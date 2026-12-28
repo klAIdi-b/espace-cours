@@ -1,0 +1,1129 @@
+{
+ "titre": "L'environnement proche de l'entreprise",
+ "classe": "Préqualifiant (DC)",
+ "cours": "prequalifiant-cg3",
+ "chapitre": "c1",
+ "config": {
+  "cible": 3,
+  "focus": 2,
+  "parFocus": 3,
+  "revisions": 2,
+  "ok2": 2,
+  "ok3": 3
+ },
+ "competences": [
+  {
+   "id": "part",
+   "nom": "Parties prenantes internes et externes",
+   "pre": [],
+   "rappel": [
+    "Une partie prenante est une personne ou un groupe concerné par l'activité de l'entreprise.",
+    "Interne, elle travaille dans l'entreprise. Externe, elle n'y travaille pas.",
+    "La question à se poser. Y travaille-t-elle ?"
+   ],
+   "lecon": {
+    "objectif": "Reconnaître une partie prenante et dire si elle est interne ou externe.",
+    "points": [
+     "Une partie prenante est une personne, un groupe ou une organisation concerné par l'activité de l'entreprise.",
+     "Les parties prenantes internes travaillent dans l'entreprise. La direction, les employés, les apprentis.",
+     "Les parties prenantes externes n'y travaillent pas. Les clients, les fournisseurs, la banque, l'État, les voisins."
+    ],
+    "exemple": {
+     "situation": "Une boulangerie emploie Tomas. Madame Rey y achète son pain chaque matin.",
+     "etapes": [
+      "Tomas est concerné par la boulangerie et il y travaille. Il est interne.",
+      "Madame Rey est concernée aussi, mais elle n'y travaille pas. Elle est externe.",
+      "Venir souvent ne change rien. Seul compte le fait d'y travailler."
+     ]
+    },
+    "guide": {
+     "id": "g-part",
+     "q": "La banque qui a prêté de l'argent à un garage est une partie prenante…",
+     "a": [
+      "Externe",
+      "Interne"
+     ],
+     "h": "Ses employés travaillent-ils au garage ?",
+     "e": "La banque est concernée par le garage, mais elle n'y travaille pas. Elle est externe."
+    }
+   }
+  },
+  {
+   "id": "app",
+   "nom": "Ce que chacun apporte et attend",
+   "pre": [
+    "part"
+   ],
+   "rappel": [
+    "Chaque partie prenante apporte quelque chose et attend quelque chose en retour.",
+    "L'employé apporte son travail et attend un salaire. Le client apporte son argent et attend un bon produit.",
+    "Les attentes de deux parties prenantes peuvent s'opposer."
+   ],
+   "lecon": {
+    "objectif": "Dire ce qu'une partie prenante apporte et ce qu'elle attend.",
+    "points": [
+     "La relation va dans les deux sens. Chacun apporte quelque chose et attend quelque chose.",
+     "L'employé apporte son travail et attend un salaire. Le fournisseur livre la marchandise et attend d'être payé. L'État fixe des règles et attend qu'elles soient respectées.",
+     "Les attentes peuvent s'opposer. Les clients veulent des prix bas, les employés de bons salaires."
+    ],
+    "exemple": {
+     "situation": "Un café veut rester ouvert jusqu'à minuit. Les clients sont contents, les voisins se plaignent du bruit.",
+     "etapes": [
+      "Les clients apportent leur argent et attendent des horaires larges.",
+      "Les voisins attendent du calme la nuit.",
+      "Les deux attentes s'opposent. Le café doit chercher un compromis, par exemple fermer la terrasse plus tôt."
+     ]
+    },
+    "guide": {
+     "id": "g-app",
+     "q": "Qu'attend surtout une banque qui a prêté de l'argent à une entreprise ?",
+     "a": [
+      "Être remboursée avec des intérêts",
+      "Recevoir un salaire",
+      "Obtenir des produits gratuits"
+     ],
+     "h": "Que veut-on quand on a prêté de l'argent ?",
+     "e": "La banque apporte de l'argent. Elle attend le remboursement et les intérêts."
+    }
+   }
+  },
+  {
+   "id": "cible",
+   "nom": "La clientèle visée",
+   "pre": [
+    "part"
+   ],
+   "rappel": [
+    "La clientèle visée est le groupe de clients auquel l'entreprise s'adresse d'abord.",
+    "On la décrit avec l'âge, le budget, le mode de vie et le lieu.",
+    "« Tout le monde » n'est jamais une bonne réponse."
+   ],
+   "lecon": {
+    "objectif": "Décrire précisément la clientèle visée par une entreprise.",
+    "points": [
+     "La clientèle visée est le groupe de clients auquel l'entreprise s'adresse d'abord.",
+     "On la décrit avec quatre éléments, l'âge, le budget, le mode de vie et le lieu.",
+     "« Tout le monde » ne décrit personne. Une entreprise ne peut pas adapter son offre à des clients qu'elle ne sait pas décrire."
+    ],
+    "exemple": {
+     "situation": "Une salle de sport ouvre près d'une école professionnelle, avec un abonnement mensuel bon marché.",
+     "etapes": [
+      "Le lieu et le prix sont deux indices.",
+      "Près de l'école, on trouve des jeunes. Le prix bas convient à un petit budget.",
+      "La clientèle visée est formée de jeunes en formation, au budget limité, qui étudient dans le quartier."
+     ]
+    },
+    "guide": {
+     "id": "g-cible",
+     "q": "Quelle description est la plus utile à un commerçant ?",
+     "a": [
+      "Des familles du quartier au budget moyen",
+      "Tout le monde, sans exception",
+      "Les gens qui aiment acheter"
+     ],
+     "h": "Laquelle permet d'imaginer un client précis ?",
+     "e": "On connaît le lieu, le budget et le mode de vie. Le commerçant peut adapter son offre."
+    }
+   }
+  },
+  {
+   "id": "att",
+   "nom": "Du besoin à l'attente",
+   "pre": [
+    "cible"
+   ],
+   "rappel": [
+    "Le besoin dit quoi. L'attente dit comment.",
+    "Cinq familles d'attentes. Le prix, la qualité, le choix, l'accueil et le conseil, la proximité et les horaires.",
+    "Deux clients peuvent avoir le même besoin et des attentes opposées."
+   ],
+   "lecon": {
+    "objectif": "Trouver la famille d'attente derrière la phrase d'un client.",
+    "points": [
+     "Le besoin est ce qui manque au client. L'attente est la façon dont il veut que ce besoin soit satisfait.",
+     "Il y a cinq familles d'attentes. Le prix, la qualité, le choix, l'accueil et le conseil, la proximité et les horaires.",
+     "Un mot de la phrase trahit souvent l'attente. Budget pour le prix, solide pour la qualité, expliquer pour le conseil."
+    ],
+    "exemple": {
+     "situation": "« Je cherche un vélo. Je n'y connais rien, j'aimerais qu'on m'explique. »",
+     "etapes": [
+      "Le besoin est de se déplacer.",
+      "Le mot important est « explique ».",
+      "L'attente est l'accueil et le conseil."
+     ]
+    },
+    "guide": {
+     "id": "g-att",
+     "q": "« Il me faut des chaussures qui tiennent plusieurs hivers. » Quelle attente ?",
+     "a": [
+      "La qualité",
+      "Le choix",
+      "La proximité et les horaires"
+     ],
+     "h": "Le client parle de durée.",
+     "e": "Un produit qui dure longtemps, c'est l'attente de qualité."
+    }
+   }
+  },
+  {
+   "id": "comp",
+   "nom": "Comparer deux clients",
+   "pre": [
+    "att"
+   ],
+   "rappel": [
+    "On compare deux clients avec les mêmes critères.",
+    "L'opposition la plus forte justifie deux offres différentes.",
+    "Une bonne comparaison se termine par une conséquence et une limite."
+   ],
+   "lecon": {
+    "objectif": "Comparer deux clients et en tirer une décision.",
+    "points": [
+     "On compare toujours avec les mêmes critères, par exemple le budget, l'attente principale et le moment d'achat.",
+     "Là où les clients se ressemblent, une seule offre suffit. Là où ils s'opposent le plus, il faut prévoir deux offres.",
+     "On finit par une conséquence et une limite. Toute offre supplémentaire a un coût."
+    ],
+    "exemple": {
+     "situation": "Yanis cherche des stylos au prix le plus bas. Madame Rochat veut offrir un stylo plume et demande qu'on l'aide.",
+     "etapes": [
+      "Besoin proche, puisque tous deux achètent de quoi écrire.",
+      "Attentes opposées. Le prix pour Yanis, le conseil pour Madame Rochat.",
+      "La papeterie prévoit un rayon à petits prix et une vendeuse pour conseiller. La limite est que le conseil demande du personnel."
+     ]
+    },
+    "guide": {
+     "id": "g-comp",
+     "q": "Deux clients viennent tous les deux à midi, mais l'un veut un petit prix et l'autre un grand choix. Sur quoi l'entreprise doit-elle prévoir deux solutions ?",
+     "a": [
+      "Sur le prix et le choix",
+      "Sur l'horaire de midi"
+     ],
+     "h": "Où s'opposent-ils ?",
+     "e": "Ils viennent à la même heure. C'est sur le prix et le choix que leurs attentes diffèrent."
+    }
+   }
+  },
+  {
+   "id": "four",
+   "nom": "Le fournisseur et la dépendance",
+   "pre": [
+    "app"
+   ],
+   "rappel": [
+    "Le fournisseur livre à l'entreprise ce dont elle a besoin pour travailler.",
+    "Il est en amont, le client est en aval.",
+    "Dépendre d'un seul fournisseur est un risque. On le réduit avec plusieurs fournisseurs, un stock de sécurité et un contrat."
+   ],
+   "lecon": {
+    "objectif": "Situer le fournisseur et réduire le risque de dépendance.",
+    "points": [
+     "Le fournisseur livre des biens ou des services à l'entreprise. Il est en amont, avant elle. Le client est en aval, après elle.",
+     "Chaque entreprise est cliente de ses fournisseurs et fournisseuse de ses propres clients.",
+     "Dépendre d'un seul fournisseur est risqué. On travaille avec deux ou trois fournisseurs, on garde un stock de sécurité et on écrit les conditions dans un contrat."
+    ],
+    "exemple": {
+     "situation": "Une pizzeria a un seul fournisseur de mozzarella. Un matin, il ne livre pas.",
+     "etapes": [
+      "Sans fromage, la pizzeria ne peut plus préparer la plupart de ses pizzas.",
+      "Elle dépend d'un seul fournisseur. C'est la cause du problème.",
+      "Avec un deuxième fournisseur et un petit stock, elle aurait pu travailler."
+     ]
+    },
+    "guide": {
+     "id": "g-four",
+     "q": "Un meunier livre la farine à une boulangerie. Où se situe-t-il ?",
+     "a": [
+      "En amont de la boulangerie",
+      "En aval de la boulangerie"
+     ],
+     "h": "Intervient-il avant ou après la boulangerie ?",
+     "e": "Le meunier livre avant que la boulangerie travaille. Il est en amont."
+    }
+   }
+  },
+  {
+   "id": "choix",
+   "nom": "Choisir un fournisseur",
+   "pre": [
+    "four"
+   ],
+   "rappel": [
+    "Trois critères de base. Le prix, la qualité et le délai.",
+    "Coût total = quantité × prix unitaire, plus la livraison et les autres frais.",
+    "Le critère prioritaire est celui dont le manquement coûterait le plus cher."
+   ],
+   "lecon": {
+    "objectif": "Calculer un coût total et justifier le choix d'un fournisseur.",
+    "points": [
+     "Trois critères de base, le prix, la qualité et le délai. La fiabilité, la proximité ou l'engagement écologique les complètent.",
+     "On compare le coût total, jamais le prix affiché seul. Quantité fois prix unitaire, plus la livraison et les autres frais.",
+     "Le critère prioritaire dépend de la situation. C'est celui dont le manquement coûterait le plus cher."
+    ],
+    "exemple": {
+     "situation": "Il faut 30 flacons. A demande 6 francs le flacon, livraison gratuite. B demande 5 francs le flacon, plus 40 francs de livraison.",
+     "etapes": [
+      "A coûte 30 × 6, soit 180 francs.",
+      "B coûte 30 × 5, soit 150 francs, plus 40 francs. Le total est de 190 francs.",
+      "A est moins cher de 10 francs, alors que son prix affiché est plus élevé."
+     ]
+    },
+    "guide": {
+     "id": "g-choix",
+     "q": "Un café commande 200 gobelets à 0.20 franc, plus 15 francs de livraison. Quel est le coût total ?",
+     "a": [
+      "55 francs",
+      "40 francs",
+      "25 francs"
+     ],
+     "h": "Quantité fois prix, puis on ajoute la livraison.",
+     "e": "200 × 0.20 font 40 francs. Avec 15 francs de livraison, le total est de 55 francs."
+    }
+   }
+  }
+ ],
+ "questions": [
+  {
+   "id": "pa1",
+   "c": "part",
+   "k": "b",
+   "q": "Qu'est-ce qu'une partie prenante ?",
+   "a": [
+    "Une personne ou un groupe concerné par l'entreprise",
+    "Une personne qui possède toute l'entreprise",
+    "Un produit ou un service vendu par l'entreprise",
+    "Un bureau où travaille la direction de l'entreprise"
+   ],
+   "e": "Les employés, les clients, les fournisseurs ou l'État sont tous concernés par son activité.",
+   "w": {
+    "1": "Le propriétaire en est une, mais il y en a beaucoup d'autres."
+   },
+   "d": 1
+  },
+  {
+   "id": "pa2",
+   "c": "part",
+   "k": "b",
+   "q": "Quelle question permet de savoir si une partie prenante est interne ?",
+   "a": [
+    "Travaille-t-elle dans l'entreprise ?",
+    "Vient-elle souvent dans l'entreprise ?",
+    "Habite-t-elle près de l'entreprise ?",
+    "Paie-t-elle l'entreprise ?"
+   ],
+   "e": "Si elle y travaille, elle est interne. Sinon, elle est externe."
+  },
+  {
+   "id": "pa3",
+   "c": "part",
+   "k": "b",
+   "q": "Laquelle de ces parties prenantes est interne ?",
+   "a": [
+    "L'apprentie",
+    "La cliente fidèle",
+    "Le fournisseur",
+    "La commune"
+   ],
+   "e": "L'apprentie travaille dans l'entreprise. Les trois autres sont à l'extérieur."
+  },
+  {
+   "id": "pa4",
+   "c": "part",
+   "k": "t",
+   "type": "m",
+   "q": "Pour un salon de coiffure, interne ou externe ?",
+   "opts": [
+    "Interne",
+    "Externe"
+   ],
+   "items": [
+    [
+     "La coiffeuse",
+     0
+    ],
+    [
+     "Le grossiste en shampoings",
+     1
+    ],
+    [
+     "La patronne",
+     0
+    ],
+    [
+     "Les voisins de l'immeuble",
+     1
+    ]
+   ],
+   "e": "La coiffeuse et la patronne travaillent au salon. Le grossiste et les voisins, non."
+  },
+  {
+   "id": "pa5",
+   "c": "part",
+   "k": "t",
+   "q": "Un livreur apporte des légumes chaque matin au restaurant. Il est employé par le maraîcher. Pour le restaurant, il est…",
+   "a": [
+    "Externe, car il travaille pour le maraîcher",
+    "Interne, car il vient chaque matin",
+    "Interne, car il apporte de la marchandise",
+    "Externe, car il ne vient pas le dimanche"
+   ],
+   "e": "Venir chaque jour ne suffit pas. Son employeur est le maraîcher."
+  },
+  {
+   "id": "pa6",
+   "c": "part",
+   "k": "t",
+   "q": "Une cliente d'une librairie y est engagée comme vendeuse. Que devient-elle ?",
+   "a": [
+    "Une partie prenante interne",
+    "Une partie prenante externe, comme avant",
+    "Une fournisseuse de la librairie",
+    "Elle n'est plus une partie prenante"
+   ],
+   "e": "Elle travaille maintenant dans la librairie. Elle est devenue interne."
+  },
+  {
+   "id": "pa7",
+   "c": "part",
+   "k": "t",
+   "q": "Une usine veut construire un grand parking. Qui est concerné sans travailler à l'usine ni acheter ses produits ?",
+   "a": [
+    "Les habitants des maisons voisines",
+    "Les ouvriers de l'usine",
+    "La direction de l'usine",
+    "Les clients de l'usine"
+   ],
+   "e": "Les voisins subissent le bruit et la circulation. Ce sont des parties prenantes externes."
+  },
+  {
+   "id": "ap1",
+   "c": "app",
+   "k": "b",
+   "q": "Qu'apporte un employé et qu'attend-il ?",
+   "a": [
+    "Il apporte son travail et attend un salaire",
+    "Il apporte son argent et attend un produit",
+    "Il apporte un crédit et attend des intérêts",
+    "Il apporte des règles et attend leur respect"
+   ],
+   "e": "L'employé donne son temps et son savoir-faire contre un salaire et de bonnes conditions.",
+   "w": {
+    "1": "C'est le client.",
+    "2": "C'est la banque.",
+    "3": "C'est l'État."
+   },
+   "d": 1
+  },
+  {
+   "id": "ap2",
+   "c": "app",
+   "k": "b",
+   "q": "Qu'attend un fournisseur de l'entreprise ?",
+   "a": [
+    "Un paiement dans les délais",
+    "Un salaire à la fin du mois",
+    "Des conseils sur ses achats",
+    "Des horaires d'ouverture larges"
+   ],
+   "e": "Il livre, puis il attend d'être payé à temps et des commandes régulières."
+  },
+  {
+   "id": "ap3",
+   "c": "app",
+   "k": "b",
+   "q": "Qu'attend l'État d'une entreprise ?",
+   "a": [
+    "Qu'elle respecte la loi et paie ses impôts",
+    "Qu'elle baisse ses prix chaque année",
+    "Qu'elle lui livre ses produits gratuitement",
+    "Qu'elle reste ouverte le dimanche"
+   ],
+   "e": "L'État fixe les règles et perçoit les impôts."
+  },
+  {
+   "id": "ap4",
+   "c": "app",
+   "k": "t",
+   "type": "m",
+   "q": "Associez chaque attente à la bonne partie prenante.",
+   "opts": [
+    "Client",
+    "Employé",
+    "Banque"
+   ],
+   "items": [
+    [
+     "Un produit de qualité au juste prix",
+     0
+    ],
+    [
+     "Un salaire et un bon climat de travail",
+     1
+    ],
+    [
+     "Le remboursement du prêt",
+     2
+    ],
+    [
+     "Un accueil agréable en magasin",
+     0
+    ]
+   ],
+   "e": "Chaque partie prenante attend quelque chose en échange de ce qu'elle apporte."
+  },
+  {
+   "id": "ap5",
+   "c": "app",
+   "k": "t",
+   "q": "Un magasin baisse ses prix et demande aux vendeurs de travailler plus vite. Quelles attentes s'opposent ?",
+   "a": [
+    "Celles des clients et des employés",
+    "Celles des clients et de l'État",
+    "Celles de la banque et des voisins",
+    "Aucune, tout le monde est content"
+   ],
+   "e": "Les clients gagnent des prix bas. Les employés subissent de moins bonnes conditions."
+  },
+  {
+   "id": "ap6",
+   "c": "app",
+   "k": "t",
+   "q": "Un restaurant livre à moto jusqu'à 23 heures. Les voisins se plaignent. Quel est le meilleur compromis ?",
+   "a": [
+    "Livrer à vélo électrique le soir",
+    "Ignorer les voisins, ils sont externes",
+    "Fermer le restaurant pour toujours",
+    "Demander aux voisins de déménager"
+   ],
+   "e": "Les clients gardent la livraison, les voisins retrouvent le calme."
+  },
+  {
+   "id": "ap7",
+   "c": "app",
+   "k": "t",
+   "q": "Une entreprise paie toujours ses fournisseurs en retard. Que risque-t-elle ?",
+   "a": [
+    "De moins bonnes conditions ou l'arrêt des livraisons",
+    "De perdre le droit d'engager des employés",
+    "De devenir elle-même un fournisseur",
+    "Rien, le fournisseur doit toujours livrer"
+   ],
+   "e": "Le fournisseur attend un paiement à temps. S'il ne l'obtient pas, la relation se dégrade."
+  },
+  {
+   "id": "ci1",
+   "c": "cible",
+   "k": "b",
+   "q": "Qu'est-ce que la clientèle visée ?",
+   "a": [
+    "Le groupe de clients auquel on s'adresse d'abord",
+    "Toutes les personnes qui passent devant le magasin",
+    "Les clients qui ont déjà acheté",
+    "Les employés du magasin"
+   ],
+   "e": "L'entreprise adapte son offre à ce groupe.",
+   "d": 1
+  },
+  {
+   "id": "ci2",
+   "c": "cible",
+   "k": "b",
+   "q": "Quels éléments décrivent une clientèle ?",
+   "a": [
+    "L'âge, le budget, le mode de vie, le lieu",
+    "Le nom, l'adresse, le numéro de téléphone",
+    "Le produit, le prix, la publicité, la marque",
+    "Le directeur, l'employé, le fournisseur, l'État"
+   ],
+   "e": "Ces quatre éléments permettent d'imaginer un client précis."
+  },
+  {
+   "id": "ci3",
+   "c": "cible",
+   "k": "b",
+   "q": "Pourquoi « tout le monde » n'est-il pas une clientèle visée ?",
+   "a": [
+    "On ne peut pas adapter son offre à tout le monde",
+    "La loi interdit de vendre à tout le monde",
+    "Tout le monde n'a pas d'argent",
+    "C'est trop long à écrire"
+   ],
+   "e": "Des clients très différents attendent des choses opposées."
+  },
+  {
+   "id": "ci4",
+   "c": "cible",
+   "k": "t",
+   "type": "m",
+   "q": "Associez chaque choix à la clientèle visée.",
+   "opts": [
+    "Familles",
+    "Étudiants",
+    "Personnes pressées"
+   ],
+   "items": [
+    [
+     "Un coin jeux dans le restaurant",
+     0
+    ],
+    [
+     "Un tarif réduit sur présentation de la carte d'étudiant",
+     1
+    ],
+    [
+     "Un guichet de café à emporter dans une gare",
+     2
+    ],
+    [
+     "Des grands formats économiques pour cinq personnes",
+     0
+    ]
+   ],
+   "e": "Chaque choix de l'entreprise est un indice sur ses clients."
+  },
+  {
+   "id": "ci5",
+   "c": "cible",
+   "k": "t",
+   "q": "Un magasin vend des vélos électriques haut de gamme et offre l'entretien à domicile. Qui vise-t-il ?",
+   "a": [
+    "Des adultes au budget confortable et peu disponibles",
+    "Des adolescents qui cherchent leur premier vélo",
+    "Tous les habitants de la ville",
+    "Des enfants avec leurs parents"
+   ],
+   "e": "Le prix élevé et l'entretien à domicile indiquent un bon budget et peu de temps libre."
+  },
+  {
+   "id": "ci6",
+   "c": "cible",
+   "k": "t",
+   "q": "Nora décrit la clientèle de son projet. « Des jeunes. » Que lui conseiller ?",
+   "a": [
+    "Ajouter le budget, le mode de vie et le lieu",
+    "Écrire plutôt « tout le monde »",
+    "Remplacer les jeunes par les fournisseurs",
+    "Ne rien changer, c'est assez précis"
+   ],
+   "e": "Un jeune de 12 ans et un jeune de 25 ans n'ont ni le même budget ni la même vie."
+  },
+  {
+   "id": "ci7",
+   "c": "cible",
+   "k": "t",
+   "q": "Un café près d'une gare remplace ses fauteuils par un comptoir et ouvre à 5 h 30. Quelle clientèle vise-t-il maintenant ?",
+   "a": [
+    "Des voyageurs du matin qui ont peu de temps",
+    "Des retraités qui aiment lire au calme",
+    "Des familles qui fêtent un anniversaire",
+    "Des étudiants qui révisent tout l'après-midi"
+   ],
+   "e": "L'horaire et le comptoir conviennent à ceux qui ne font que passer."
+  },
+  {
+   "id": "at1",
+   "c": "att",
+   "k": "b",
+   "q": "Quelle est la différence entre un besoin et une attente ?",
+   "a": [
+    "Le besoin dit quoi, l'attente dit comment",
+    "Le besoin dit comment, l'attente dit quoi",
+    "Le besoin est cher, l'attente est gratuite",
+    "Il n'y a aucune différence entre les deux"
+   ],
+   "e": "Le besoin est le manque. L'attente est la manière dont le client veut le combler.",
+   "d": 1
+  },
+  {
+   "id": "at2",
+   "c": "att",
+   "k": "b",
+   "q": "Laquelle de ces propositions est une famille d'attentes ?",
+   "a": [
+    "L'accueil et le conseil",
+    "La concurrence",
+    "Le secteur tertiaire",
+    "Les ressources humaines"
+   ],
+   "e": "Les cinq familles sont le prix, la qualité, le choix, l'accueil et le conseil, la proximité et les horaires."
+  },
+  {
+   "id": "at3",
+   "c": "att",
+   "k": "b",
+   "q": "« Je n'ai pas un gros budget ce mois-ci. » Quelle attente ?",
+   "a": [
+    "Le prix",
+    "La qualité",
+    "Le choix",
+    "L'accueil et le conseil"
+   ],
+   "e": "Le mot budget renvoie au prix."
+  },
+  {
+   "id": "at4",
+   "c": "att",
+   "k": "t",
+   "type": "m",
+   "q": "Associez chaque phrase à une attente.",
+   "opts": [
+    "Qualité",
+    "Choix",
+    "Proximité et horaires"
+   ],
+   "items": [
+    [
+     "« Je passe toujours en vitesse après le travail. »",
+     2
+    ],
+    [
+     "« J'aimerais comparer plusieurs modèles. »",
+     1
+    ],
+    [
+     "« Je ne veux pas qu'il casse après un mois. »",
+     0
+    ],
+    [
+     "« Est-ce ouvert le dimanche ? »",
+     2
+    ]
+   ],
+   "e": "Vitesse et dimanche parlent de temps et d'horaires. Plusieurs modèles, c'est le choix. Ne pas casser, c'est la qualité."
+  },
+  {
+   "id": "at5",
+   "c": "att",
+   "k": "t",
+   "q": "Un magasin s'installe dans une gare et reste ouvert tard. À quelle attente répond-il d'abord ?",
+   "a": [
+    "La proximité et les horaires",
+    "Le choix",
+    "La qualité",
+    "L'accueil et le conseil"
+   ],
+   "e": "Il se place sur le trajet des clients, à des heures qui leur conviennent."
+  },
+  {
+   "id": "at6",
+   "c": "att",
+   "k": "t",
+   "q": "Deux clients veulent un téléphone. L'un demande le moins cher, l'autre veut qu'on lui montre comment l'utiliser. Que peut-on dire ?",
+   "a": [
+    "Même besoin, attentes différentes",
+    "Besoins différents, même attente",
+    "Même besoin et même attente",
+    "Aucun des deux n'a d'attente"
+   ],
+   "e": "Tous deux veulent communiquer. L'un attend un prix bas, l'autre du conseil."
+  },
+  {
+   "id": "at7",
+   "c": "att",
+   "k": "t",
+   "q": "Un client dit « C'est joli, mais il n'y a que deux couleurs ». Que devrait faire le magasin ?",
+   "a": [
+    "Proposer davantage de couleurs",
+    "Baisser le prix du produit",
+    "Ouvrir plus tôt le matin",
+    "Engager un conseiller"
+   ],
+   "e": "Le client exprime une attente de choix."
+  },
+  {
+   "id": "cm1",
+   "c": "comp",
+   "k": "b",
+   "q": "Pour bien comparer deux clients, il faut…",
+   "a": [
+    "Utiliser les mêmes critères pour les deux",
+    "Choisir des critères différents pour chacun",
+    "Regarder seulement leur âge",
+    "Garder seulement ce qui les rapproche"
+   ],
+   "e": "Sans critères communs, on ne peut rien comparer.",
+   "d": 1
+  },
+  {
+   "id": "cm2",
+   "c": "comp",
+   "k": "b",
+   "q": "Quand faut-il prévoir deux offres différentes ?",
+   "a": [
+    "Quand les attentes des clients s'opposent",
+    "Quand les clients se ressemblent",
+    "Quand le magasin est petit",
+    "Quand il y a un seul client"
+   ],
+   "e": "Une seule offre laisserait l'un des deux insatisfait."
+  },
+  {
+   "id": "cm3",
+   "c": "comp",
+   "k": "b",
+   "q": "Comment se termine une bonne comparaison ?",
+   "a": [
+    "Par une conséquence et une limite",
+    "Par une liste de prix",
+    "Par le nom des deux clients",
+    "Par une nouvelle question"
+   ],
+   "e": "Comparer sert à décider. La limite rappelle que chaque choix a un coût."
+  },
+  {
+   "id": "cm4",
+   "c": "comp",
+   "k": "t",
+   "type": "m",
+   "q": "Un cinéma compare des familles, le dimanche, et des étudiants, le mardi soir. Associez chaque idée au bon client.",
+   "opts": [
+    "Familles",
+    "Étudiants"
+   ],
+   "items": [
+    [
+     "Un tarif pour deux adultes et deux enfants",
+     0
+    ],
+    [
+     "Une séance tardive à petit prix",
+     1
+    ],
+    [
+     "Un dessin animé à 14 heures",
+     0
+    ],
+    [
+     "Une réduction avec la carte d'étudiant",
+     1
+    ]
+   ],
+   "e": "Chaque idée répond à l'attente d'un des deux groupes."
+  },
+  {
+   "id": "cm5",
+   "c": "comp",
+   "k": "t",
+   "q": "Un fitness propose un cours calme le matin et un cours intense le soir. Quelle est la limite de ce choix ?",
+   "a": [
+    "Il faut payer plus d'heures de moniteur",
+    "Les clients auront moins de choix",
+    "Les deux groupes voudront le même cours",
+    "Il n'y a aucune limite"
+   ],
+   "e": "Deux offres coûtent plus cher qu'une seule."
+  },
+  {
+   "id": "cm6",
+   "c": "comp",
+   "k": "t",
+   "q": "Deux clientes d'une boulangerie veulent du pain frais avant 7 heures. L'une veut payer peu, l'autre veut du pain bio. Quelle décision est logique ?",
+   "a": [
+    "Ouvrir tôt et proposer un pain simple et un pain bio",
+    "Ouvrir à 9 heures avec un seul pain bio, plus cher",
+    "Garder deux horaires différents et un seul pain",
+    "Supprimer le pain le moins cher et ouvrir plus tôt"
+   ],
+   "e": "L'horaire convient aux deux. Seul le pain demande deux solutions."
+  },
+  {
+   "id": "cm7",
+   "c": "comp",
+   "k": "t",
+   "q": "Une élève écrit « Client A veut un prix bas. Client B a 40 ans. » Pourquoi est-ce une mauvaise comparaison ?",
+   "a": [
+    "Elle ne compare pas le même critère",
+    "Elle donne trop d'informations",
+    "Elle parle de deux clients",
+    "Elle oublie le nom du magasin"
+   ],
+   "e": "Il faut comparer l'attente avec l'attente, et l'âge avec l'âge."
+  },
+  {
+   "id": "fo1",
+   "c": "four",
+   "k": "b",
+   "q": "Qu'est-ce qu'un fournisseur ?",
+   "a": [
+    "Une entreprise qui livre ce dont une autre a besoin",
+    "Une personne qui achète les produits en magasin",
+    "Un employé chargé de faire les commandes",
+    "Une entreprise qui vend aux mêmes clients"
+   ],
+   "e": "Le fournisseur est une partie prenante externe.",
+   "w": {
+    "2": "L'employé est interne.",
+    "3": "C'est un concurrent."
+   },
+   "d": 1
+  },
+  {
+   "id": "fo2",
+   "c": "four",
+   "k": "b",
+   "q": "Où se situe le client par rapport à l'entreprise ?",
+   "a": [
+    "En aval, après elle",
+    "En amont, avant elle",
+    "À l'intérieur",
+    "Au même endroit que le fournisseur"
+   ],
+   "e": "Le fournisseur est en amont, le client est en aval."
+  },
+  {
+   "id": "fo3",
+   "c": "four",
+   "k": "b",
+   "q": "Quel est le risque avec un seul fournisseur ?",
+   "a": [
+    "L'activité peut s'arrêter s'il ne livre plus",
+    "Les clients deviennent des employés",
+    "L'entreprise paie moins d'impôts",
+    "La qualité augmente trop vite"
+   ],
+   "e": "C'est la dépendance envers un fournisseur."
+  },
+  {
+   "id": "fo4",
+   "c": "four",
+   "k": "t",
+   "type": "m",
+   "q": "Cette mesure réduit-elle la dépendance ?",
+   "opts": [
+    "Oui",
+    "Non"
+   ],
+   "items": [
+    [
+     "Travailler avec deux fournisseurs",
+     0
+    ],
+    [
+     "Garder un stock de sécurité",
+     0
+    ],
+    [
+     "Tout commander au même endroit",
+     1
+    ],
+    [
+     "Écrire les conditions dans un contrat",
+     0
+    ]
+   ],
+   "e": "Deux fournisseurs, un stock et un contrat protègent l'entreprise. Un fournisseur unique augmente le risque."
+  },
+  {
+   "id": "fo5",
+   "c": "four",
+   "k": "t",
+   "q": "Une fromagerie achète du lait à un paysan et vend ses fromages à un restaurant. Pour le restaurant, elle est…",
+   "a": [
+    "Son fournisseur",
+    "Son client",
+    "Son concurrent",
+    "Son employée"
+   ],
+   "e": "Elle est cliente du paysan et fournisseuse du restaurant."
+  },
+  {
+   "id": "fo6",
+   "c": "four",
+   "k": "t",
+   "q": "Une fleuriste veut garder un stock de roses pour deux mois. Pourquoi est-ce une mauvaise idée ?",
+   "a": [
+    "Les roses fanent, le stock serait perdu",
+    "Le stock est interdit par la loi",
+    "Les clients n'aiment pas les roses",
+    "Le fournisseur refuserait de livrer"
+   ],
+   "e": "Le stock de sécurité ne marche pas pour les produits qui s'abîment vite. Mieux vaut un deuxième fournisseur."
+  },
+  {
+   "id": "fo7",
+   "c": "four",
+   "k": "t",
+   "q": "Une route bloquée empêche un moulin de livrer. Qui est touché ?",
+   "a": [
+    "Le boulanger, puis ses clients",
+    "Seulement le moulin",
+    "Seulement les clients du moulin d'à côté",
+    "Personne, le moulin livrera plus tard"
+   ],
+   "e": "Quand un maillon s'arrête, les suivants sont touchés aussi."
+  },
+  {
+   "id": "ch1",
+   "c": "choix",
+   "k": "b",
+   "q": "Quels sont les trois critères de base pour choisir un fournisseur ?",
+   "a": [
+    "Le prix, la qualité, le délai",
+    "Le choix, le conseil, l'accueil",
+    "La marque, la publicité, le logo",
+    "L'âge, le budget, le lieu"
+   ],
+   "e": "Les autres critères, comme la proximité, viennent les compléter.",
+   "w": {
+    "1": "Ce sont des attentes de clients."
+   },
+   "d": 1
+  },
+  {
+   "id": "ch2",
+   "c": "choix",
+   "k": "b",
+   "q": "Comment calcule-t-on le coût total ?",
+   "a": [
+    "Quantité × prix unitaire, plus les frais",
+    "Prix unitaire plus les frais",
+    "Quantité plus prix unitaire",
+    "Quantité × prix unitaire, moins les frais"
+   ],
+   "e": "On ajoute la livraison et les autres frais au prix de la marchandise."
+  },
+  {
+   "id": "ch3",
+   "c": "choix",
+   "k": "b",
+   "q": "Qu'est-ce que le critère prioritaire ?",
+   "a": [
+    "Celui dont le manquement coûterait le plus cher",
+    "Celui que le fournisseur préfère mettre en avant",
+    "Celui qui donne toujours le prix le plus bas",
+    "Celui qui est écrit en premier dans le contrat"
+   ],
+   "e": "Il change selon la situation."
+  },
+  {
+   "id": "ch4",
+   "c": "choix",
+   "k": "t",
+   "q": "Un traiteur demande 12 francs par personne, plus 50 francs de livraison. Quel est le coût total pour 40 personnes ?",
+   "a": [
+    "530 francs",
+    "480 francs",
+    "430 francs",
+    "62 francs"
+   ],
+   "e": "40 × 12 font 480 francs. Avec 50 francs de livraison, le total est de 530 francs.",
+   "h": "Commencez par multiplier le prix par le nombre de personnes."
+  },
+  {
+   "id": "ch5",
+   "c": "choix",
+   "k": "t",
+   "q": "Pour 100 t-shirts, A demande 8 francs pièce, sans frais. B demande 7 francs pièce, plus 120 francs de livraison. Lequel est le moins cher ?",
+   "a": [
+    "A, avec 800 francs",
+    "B, avec 700 francs",
+    "B, avec 820 francs",
+    "Les deux coûtent pareil"
+   ],
+   "e": "A coûte 800 francs. B coûte 700 plus 120, soit 820 francs.",
+   "w": {
+    "1": "Il manque les 120 francs de livraison."
+   }
+  },
+  {
+   "id": "ch6",
+   "c": "choix",
+   "k": "t",
+   "type": "m",
+   "q": "Quel est le critère prioritaire ?",
+   "opts": [
+    "Prix",
+    "Qualité",
+    "Délai"
+   ],
+   "items": [
+    [
+     "Une pharmacie commande des médicaments",
+     1
+    ],
+    [
+     "Un fleuriste commande des fleurs fraîches",
+     2
+    ],
+    [
+     "Un magasin de discount commande des cahiers",
+     0
+    ],
+    [
+     "Un traiteur attend le pain pour ce soir",
+     2
+    ]
+   ],
+   "e": "Un mauvais médicament est dangereux, une livraison tardive ruine les fleurs et la soirée, un discounter vit de ses prix bas."
+  },
+  {
+   "id": "ch7",
+   "c": "choix",
+   "k": "t",
+   "q": "Le fournisseur le moins cher d'un chantier livre souvent en retard. Chaque jour perdu coûte cher. Que faire ?",
+   "a": [
+    "Choisir un fournisseur ponctuel, même plus cher",
+    "Garder le moins cher, le prix passe toujours d'abord",
+    "Prendre le plus proche, sans regarder son délai",
+    "Prendre celui qui a la plus belle publicité"
+   ],
+   "e": "Le retard coûte plus cher que la différence de prix. Le délai est prioritaire."
+  }
+ ],
+ "cas_final": {
+  "texte": "Situation fictive. « Roue Libre » est un petit atelier qui répare des vélos près de la gare. Lina, la patronne, travaille avec un apprenti. Un seul grossiste lui livre les pneus. Le matin, des pendulaires veulent récupérer leur vélo avant 18 heures. Le samedi, des familles demandent des conseils pour choisir un vélo d'enfant.",
+  "questions": [
+   {
+    "id": "f1",
+    "c": "part",
+    "k": "t",
+    "q": "Dans ce texte, qui est une partie prenante interne ?",
+    "a": [
+     "L'apprenti",
+     "Le grossiste",
+     "Les pendulaires",
+     "Les familles"
+    ],
+    "e": "L'apprenti travaille à l'atelier. Les autres sont externes."
+   },
+   {
+    "id": "f2",
+    "c": "att",
+    "k": "t",
+    "q": "Quelle est l'attente principale des pendulaires ?",
+    "a": [
+     "La proximité et les horaires",
+     "L'accueil et le conseil",
+     "Le choix",
+     "Le prix"
+    ],
+    "e": "Ils veulent récupérer leur vélo avant 18 heures, près de la gare."
+   },
+   {
+    "id": "f3",
+    "c": "four",
+    "k": "t",
+    "q": "Quel risque Lina prend-elle avec les pneus ?",
+    "a": [
+     "Elle dépend d'un seul fournisseur",
+     "Elle vend à trop de clients",
+     "Elle a trop de stock",
+     "Elle travaille avec un apprenti"
+    ],
+    "e": "Si le grossiste ne livre plus, une partie des réparations s'arrête."
+   },
+   {
+    "id": "f4",
+    "c": "choix",
+    "k": "t",
+    "q": "Un deuxième grossiste propose 20 pneus à 15 francs, plus 30 francs de livraison. Quel est le coût total ?",
+    "a": [
+     "330 francs",
+     "300 francs",
+     "270 francs",
+     "45 francs"
+    ],
+    "e": "20 × 15 font 300 francs. Avec la livraison, le total est de 330 francs."
+   }
+  ]
+ }
+}

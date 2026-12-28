@@ -110,6 +110,14 @@
          "url": "ressources/flashcards-prequalifiant-cg1-cg2.html#c1",
          "date": "11.12.2026",
          "duree": "10 min"
+        },
+        {
+         "id": "rbeb5bbae",
+         "titre": "Mode maîtrise, Biens, rareté et prix",
+         "type": "revision",
+         "url": "ressources/maitrise-biens-rarete-et-prix.html",
+         "date": "28.12.2026",
+         "duree": "10 min par séance"
         }
        ]
       },
@@ -146,6 +154,14 @@
          "url": "ressources/flashcards-prequalifiant-cg1-cg2.html#c2",
          "date": "11.12.2026",
          "duree": "10 min"
+        },
+        {
+         "id": "rbeb5bbcc",
+         "titre": "Mode maîtrise, Besoins et entreprise",
+         "type": "revision",
+         "url": "ressources/maitrise-besoins-et-entreprise.html",
+         "date": "28.12.2026",
+         "duree": "10 min par séance"
         }
        ]
       },
@@ -198,6 +214,14 @@
          "url": "ressources/flashcards-prequalifiant-cg3.html#c1",
          "date": "11.12.2026",
          "duree": "10 min"
+        },
+        {
+         "id": "rbeb5bbe9",
+         "titre": "Mode maîtrise, Environnement proche",
+         "type": "revision",
+         "url": "ressources/maitrise-environnement-de-l-entreprise.html",
+         "date": "28.12.2026",
+         "duree": "10 min par séance"
         }
        ]
       },
@@ -241,6 +265,14 @@
          "url": "ressources/flashcards-prequalifiant-cg4.html#c1",
          "date": "11.12.2026",
          "duree": "10 min"
+        },
+        {
+         "id": "rbeb5bc05",
+         "titre": "Mode maîtrise, La réponse marketing",
+         "type": "revision",
+         "url": "ressources/maitrise-reponse-marketing.html",
+         "date": "28.12.2026",
+         "duree": "10 min par séance"
         }
        ]
       },
@@ -299,6 +331,14 @@
          "url": "ressources/flashcards-prequalifiant-cg5.html#c1",
          "date": "11.12.2026",
          "duree": "10 min"
+        },
+        {
+         "id": "rbeb5bc22",
+         "titre": "Mode maîtrise, Les flux financiers",
+         "type": "revision",
+         "url": "ressources/maitrise-flux-financiers.html",
+         "date": "28.12.2026",
+         "duree": "10 min par séance"
         }
        ]
       },
@@ -2575,6 +2615,26 @@
   {
    "quand": "2026-12-28T15:39:54.000Z",
    "resume": "1 cours ajouté (Philosophie)"
+  },
+  {
+   "quand": "2026-12-28T22:11:50.000Z",
+   "resume": "1 ressource ajoutée (Mode maîtrise, Biens, rareté et prix)"
+  },
+  {
+   "quand": "2026-12-28T22:11:50.000Z",
+   "resume": "1 ressource ajoutée (Mode maîtrise, Besoins et entreprise)"
+  },
+  {
+   "quand": "2026-12-28T22:11:50.000Z",
+   "resume": "1 ressource ajoutée (Mode maîtrise, Environnement proche)"
+  },
+  {
+   "quand": "2026-12-28T22:11:50.000Z",
+   "resume": "1 ressource ajoutée (Mode maîtrise, La réponse marketing)"
+  },
+  {
+   "quand": "2026-12-28T22:11:50.000Z",
+   "resume": "1 ressource ajoutée (Mode maîtrise, Les flux financiers)"
   }
  ]
 }

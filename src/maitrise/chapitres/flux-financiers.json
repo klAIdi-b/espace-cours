@@ -1,0 +1,951 @@
+{
+ "titre": "Les flux financiers",
+ "classe": "Préqualifiant (DC)",
+ "cours": "prequalifiant-cg5",
+ "chapitre": "c1",
+ "config": {
+  "cible": 3,
+  "focus": 2,
+  "parFocus": 3,
+  "revisions": 2,
+  "ok2": 2,
+  "ok3": 3
+ },
+ "competences": [
+  {
+   "id": "sens",
+   "nom": "Entrée ou sortie d'argent",
+   "pre": [],
+   "rappel": [
+    "Un flux d'argent est un mouvement d'argent entre l'activité et quelqu'un d'autre.",
+    "La question à se poser. Qui reçoit l'argent ?",
+    "Espèces, carte ou TWINT, le sens du flux reste le même."
+   ],
+   "lecon": {
+    "objectif": "Trouver le sens d'un flux d'argent.",
+    "points": [
+     "Un flux d'argent est un mouvement d'argent entre une activité et quelqu'un d'autre, un client, un fournisseur, une employée.",
+     "Une seule question suffit. Qui reçoit l'argent ? Si c'est l'activité, c'est une entrée. Si c'est quelqu'un d'autre, c'est une sortie.",
+     "Le moyen de paiement ne change rien. Avec une carte ou TWINT, l'argent arrive sur le compte."
+    ],
+    "exemple": {
+     "situation": "Dans un food truck, une cliente paie son repas par TWINT. Le patron paie ensuite le plein d'essence.",
+     "etapes": [
+      "Pour le repas, le food truck reçoit l'argent sur son compte. C'est une entrée.",
+      "Pour l'essence, la station-service reçoit l'argent. C'est une sortie.",
+      "Rien n'est entré dans la caisse, mais l'argent du repas est bien arrivé."
+     ]
+    },
+    "guide": {
+     "id": "g-sens",
+     "q": "Une boulangerie verse le salaire de son apprentie. Pour la boulangerie, c'est…",
+     "a": [
+      "Une sortie",
+      "Une entrée"
+     ],
+     "h": "Qui reçoit l'argent ?",
+     "e": "L'apprentie reçoit l'argent. Pour la boulangerie, c'est une sortie."
+    }
+   }
+  },
+  {
+   "id": "rec",
+   "nom": "Recette ou dépense",
+   "pre": [
+    "sens"
+   ],
+   "rappel": [
+    "Une recette est l'argent reçu en échange de ce que l'on vend.",
+    "Une dépense est l'argent payé pour ce que l'on achète ou utilise.",
+    "On peut vendre un produit ou un service."
+   ],
+   "lecon": {
+    "objectif": "Reconnaître une recette et une dépense.",
+    "points": [
+     "Une recette est l'argent que l'activité reçoit en échange de ce qu'elle vend, un produit ou un service.",
+     "Une dépense est l'argent que l'activité paie pour ce qu'elle achète ou utilise. Marchandises, loyer, salaires, énergie.",
+     "On regarde toujours du point de vue de l'activité. La même facture est une recette pour l'un et une dépense pour l'autre."
+    ],
+    "exemple": {
+     "situation": "Une fleuriste décore une salle de mariage. Les mariés la paient 600 francs. Elle a acheté pour 200 francs de fleurs.",
+     "etapes": [
+      "Elle vend un service de décoration. Les 600 francs sont une recette.",
+      "Elle paie les fleurs à son fournisseur. Les 200 francs sont une dépense.",
+      "Pour le fournisseur, ces 200 francs sont une recette."
+     ]
+    },
+    "guide": {
+     "id": "g-rec",
+     "q": "Un salon de coiffure paie son loyer. C'est…",
+     "a": [
+      "Une dépense",
+      "Une recette"
+     ],
+     "h": "Le salon vend-il quelque chose ici ?",
+     "e": "Le salon paie un local qu'il utilise. C'est une dépense."
+    }
+   }
+  },
+  {
+   "id": "ni",
+   "nom": "Ni recette ni dépense",
+   "pre": [
+    "rec"
+   ],
+   "rappel": [
+    "Une recette vient toujours d'une vente. Un prêt reçu ou un apport n'en est donc pas une.",
+    "Rembourser un prêt n'est pas une dépense, on rend ce qui a été prêté.",
+    "L'argent qui passe de la caisse au compte change seulement de place."
+   ],
+   "lecon": {
+    "objectif": "Repérer les mouvements d'argent qui ne sont ni une recette ni une dépense.",
+    "points": [
+     "Certaines entrées ne viennent pas d'une vente. Un prêt de la banque, qu'il faudra rendre. Un apport, quand le propriétaire met son propre argent.",
+     "Certaines sorties ne paient rien de ce que l'activité achète ou utilise. Rembourser un prêt, c'est rendre l'argent.",
+     "Déposer l'argent de la caisse sur le compte n'est ni l'un ni l'autre. L'argent change seulement de place."
+    ],
+    "exemple": {
+     "situation": "La gérante d'une boutique met 1 000 francs de son épargne dans la caisse.",
+     "etapes": [
+      "L'argent entre dans la boutique.",
+      "La boutique a-t-elle vendu quelque chose ? Non.",
+      "C'est un apport. Ce n'est pas une recette."
+     ]
+    },
+    "guide": {
+     "id": "g-ni",
+     "q": "La banque prête 5 000 francs à une boulangerie. Est-ce une recette ?",
+     "a": [
+      "Non, rien n'a été vendu",
+      "Oui, l'argent est entré"
+     ],
+     "h": "Une recette vient toujours d'une vente.",
+     "e": "L'argent entre, mais il ne vient pas d'une vente et il faudra le rendre."
+    }
+   }
+  },
+  {
+   "id": "ca",
+   "nom": "Le chiffre d'affaires",
+   "pre": [
+    "rec"
+   ],
+   "rappel": [
+    "Le chiffre d'affaires est le total des ventes d'une période, avant de retirer les dépenses.",
+    "Prix de vente × quantité vendue pour chaque produit, puis on additionne.",
+    "On précise toujours la période, un jour, un mois ou une année."
+   ],
+   "lecon": {
+    "objectif": "Calculer un chiffre d'affaires.",
+    "points": [
+     "Le chiffre d'affaires est le total des ventes d'une période, avant de retirer les dépenses.",
+     "On calcule prix de vente fois quantité vendue pour chaque produit, puis on additionne.",
+     "Un prêt ou un apport n'entre jamais dans le calcul, puisque ce n'est pas une vente."
+    ],
+    "exemple": {
+     "situation": "Un stand vend 80 crêpes au sucre à 5 francs et 50 crêpes au chocolat à 6 francs.",
+     "etapes": [
+      "80 × 5 font 400 francs.",
+      "50 × 6 font 300 francs.",
+      "400 plus 300 font 700 francs. C'est le chiffre d'affaires du jour."
+     ]
+    },
+    "guide": {
+     "id": "g-ca",
+     "q": "Une crêperie vend 120 crêpes à 6 francs. Quel est son chiffre d'affaires ?",
+     "a": [
+      "720 francs",
+      "126 francs",
+      "20 francs"
+     ],
+     "h": "Multipliez le prix par la quantité.",
+     "e": "120 × 6 font 720 francs."
+    }
+   }
+  },
+  {
+   "id": "ben",
+   "nom": "Chiffre d'affaires, bénéfice et caisse",
+   "pre": [
+    "ca"
+   ],
+   "rappel": [
+    "Bénéfice = chiffre d'affaires moins dépenses.",
+    "Un grand chiffre d'affaires ne garantit pas un grand bénéfice.",
+    "L'argent en caisse n'est ni le chiffre d'affaires ni le bénéfice."
+   ],
+   "lecon": {
+    "objectif": "Calculer un bénéfice et ne plus le confondre avec le chiffre d'affaires ou la caisse.",
+    "points": [
+     "Le bénéfice est ce que l'activité a gagné. Chiffre d'affaires moins dépenses.",
+     "Vendre beaucoup ne suffit pas. Si les dépenses sont très élevées, le bénéfice est petit.",
+     "La caisse contient aussi le fonds de caisse du matin, et les paiements par carte ou TWINT n'y sont pas."
+    ],
+    "exemple": {
+     "situation": "Un stand a vendu pour 770 francs et dépensé 310 francs. Un vendeur dit « On a gagné 770 francs ».",
+     "etapes": [
+      "770 francs est le total des ventes. C'est le chiffre d'affaires.",
+      "On retire les dépenses. 770 moins 310 font 460 francs.",
+      "Le stand a gagné 460 francs. C'est le bénéfice."
+     ]
+    },
+    "guide": {
+     "id": "g-ben",
+     "q": "Chiffre d'affaires de 900 francs, dépenses de 600 francs. Quel est le bénéfice ?",
+     "a": [
+      "300 francs",
+      "900 francs",
+      "1 500 francs"
+     ],
+     "h": "On retire les dépenses.",
+     "e": "900 moins 600 font 300 francs."
+    }
+   }
+  },
+  {
+   "id": "rel",
+   "nom": "Relever les opérations",
+   "pre": [
+    "sens"
+   ],
+   "rappel": [
+    "Une pièce justificative prouve une opération, avec sa date et son montant.",
+    "Une ligne par opération, avec la date, un libellé qui dit qui et quoi, et le montant.",
+    "Caisse à la fin = caisse au début + entrées − sorties."
+   ],
+   "lecon": {
+    "objectif": "Relever des opérations à partir des pièces et contrôler la caisse.",
+    "points": [
+     "Une pièce justificative prouve une opération. Le ticket prouve une vente, la facture demande un paiement, la quittance prouve qu'un paiement a été fait.",
+     "On classe les pièces par date, puis on écrit une ligne par opération. Le libellé dit qui et quoi. Le montant va dans la colonne entrée ou sortie.",
+     "À la fin, on contrôle. Caisse au début, plus les entrées, moins les sorties."
+    ],
+    "exemple": {
+     "situation": "Un atelier vélo commence la journée avec 40 francs en caisse. Il encaisse 245 francs et paie 48 francs, le tout en espèces.",
+     "etapes": [
+      "On part de 40 francs.",
+      "On ajoute les entrées. 40 plus 245 font 285 francs.",
+      "On retire les sorties. 285 moins 48 font 237 francs. La caisse doit contenir 237 francs."
+     ]
+    },
+    "guide": {
+     "id": "g-rel",
+     "q": "Quel libellé est le plus clair ?",
+     "a": [
+      "Mme Silva, retouche d'un pantalon",
+      "Vente du matin",
+      "Argent reçu"
+     ],
+     "h": "Un bon libellé dit qui et quoi.",
+     "e": "On sait qui a payé et pour quoi."
+    }
+   }
+  }
+ ],
+ "questions": [
+  {
+   "id": "se1",
+   "c": "sens",
+   "k": "b",
+   "q": "Quelle question donne le sens d'un flux d'argent ?",
+   "a": [
+    "Qui reçoit l'argent ?",
+    "Combien d'argent circule ?",
+    "Avec quel moyen paie-t-on ?",
+    "À quelle heure paie-t-on ?"
+   ],
+   "e": "Si l'activité reçoit l'argent, c'est une entrée. Sinon, c'est une sortie.",
+   "d": 1
+  },
+  {
+   "id": "se2",
+   "c": "sens",
+   "k": "b",
+   "q": "Une cliente paie par TWINT. Pour le magasin, c'est…",
+   "a": [
+    "Une entrée, sur son compte",
+    "Une sortie, car la caisse ne bouge pas",
+    "Rien, il n'y a pas d'espèces",
+    "Une entrée, dans la caisse"
+   ],
+   "e": "L'argent arrive sur le compte. Le moyen de paiement ne change pas le sens."
+  },
+  {
+   "id": "se3",
+   "c": "sens",
+   "k": "b",
+   "q": "Pour un fleuriste, lequel est une sortie ?",
+   "a": [
+    "Payer les roses au fournisseur",
+    "Vendre un bouquet au comptoir",
+    "Être payé pour un mariage",
+    "Recevoir un paiement par carte"
+   ],
+   "e": "Le fournisseur reçoit l'argent. Pour le fleuriste, c'est une sortie."
+  },
+  {
+   "id": "se4",
+   "c": "sens",
+   "k": "t",
+   "type": "m",
+   "q": "Pour un salon de coiffure, entrée ou sortie ?",
+   "opts": [
+    "Entrée",
+    "Sortie"
+   ],
+   "items": [
+    [
+     "Un client achète un shampoing",
+     0
+    ],
+    [
+     "Le salon paie son électricité",
+     1
+    ],
+    [
+     "Une cliente paie sa coupe par carte",
+     0
+    ],
+    [
+     "Le salon verse un salaire",
+     1
+    ]
+   ],
+   "e": "Le salon reçoit l'argent du client et de la cliente. Il paie l'électricité et le salaire."
+  },
+  {
+   "id": "se5",
+   "c": "sens",
+   "k": "t",
+   "q": "Un café paie 90 francs à une boulangerie pour des croissants. Que dire de ce flux ?",
+   "a": [
+    "Une sortie pour le café, une entrée pour la boulangerie",
+    "Une entrée pour le café, une sortie pour la boulangerie",
+    "Une sortie pour les deux commerces",
+    "Une entrée pour les deux commerces"
+   ],
+   "e": "Le sens dépend du point de vue. Le café paie, la boulangerie reçoit."
+  },
+  {
+   "id": "se6",
+   "c": "sens",
+   "k": "t",
+   "q": "Un magasin rembourse 30 francs à une cliente qui rapporte un pull. Pour le magasin, c'est…",
+   "a": [
+    "Une sortie, la cliente reçoit l'argent",
+    "Une entrée, le magasin reçoit le pull",
+    "Une entrée, la cliente est satisfaite",
+    "Rien, le pull était déjà vendu"
+   ],
+   "e": "On suit l'argent, pas la marchandise."
+  },
+  {
+   "id": "se7",
+   "c": "sens",
+   "k": "t",
+   "q": "Le soir, la caisse d'un kiosque contient peu d'argent, alors que les ventes ont été bonnes. Quelle explication est la plus probable ?",
+   "a": [
+    "Beaucoup de clients ont payé par carte ou TWINT",
+    "Les clients n'ont rien payé",
+    "Les ventes sont des sorties d'argent",
+    "Le kiosque a reçu trop d'espèces"
+   ],
+   "e": "Ces paiements arrivent sur le compte, pas dans la caisse."
+  },
+  {
+   "id": "rc1",
+   "c": "rec",
+   "k": "b",
+   "q": "Qu'est-ce qu'une recette ?",
+   "a": [
+    "L'argent reçu en échange d'une vente",
+    "L'argent payé pour une marchandise",
+    "L'argent prêté par une banque",
+    "L'argent qui reste en fin de mois"
+   ],
+   "e": "Une recette vient toujours de la vente d'un produit ou d'un service.",
+   "d": 1
+  },
+  {
+   "id": "rc2",
+   "c": "rec",
+   "k": "b",
+   "q": "Lequel de ces paiements est une dépense pour un restaurant ?",
+   "a": [
+    "La facture des légumes",
+    "L'addition payée par un client",
+    "Un service traiteur payé par une entreprise",
+    "La vente d'un bon cadeau"
+   ],
+   "e": "Le restaurant paie ce dont il a besoin pour cuisiner."
+  },
+  {
+   "id": "rc3",
+   "c": "rec",
+   "k": "b",
+   "q": "Un coiffeur vend une coupe. Aucun objet n'est vendu. Est-ce une recette ?",
+   "a": [
+    "Oui, il vend un service",
+    "Non, il faut vendre un objet",
+    "Non, c'est une dépense",
+    "Oui, mais seulement en espèces"
+   ],
+   "e": "On peut vendre un produit ou un service. Les deux donnent une recette."
+  },
+  {
+   "id": "rc4",
+   "c": "rec",
+   "k": "t",
+   "type": "m",
+   "q": "Pour une pizzeria, recette ou dépense ?",
+   "opts": [
+    "Recette",
+    "Dépense"
+   ],
+   "items": [
+    [
+     "Le loyer du local",
+     1
+    ],
+    [
+     "Une pizza livrée à un client",
+     0
+    ],
+    [
+     "L'essence du scooter de livraison",
+     1
+    ],
+    [
+     "Un repas de groupe payé par une école",
+     0
+    ]
+   ],
+   "e": "Les ventes sont des recettes. Le local et l'essence servent à travailler, ce sont des dépenses."
+  },
+  {
+   "id": "rc5",
+   "c": "rec",
+   "k": "t",
+   "q": "Un graphiste envoie une facture de 400 francs à un garage, qui la paie. Pour qui est-ce une recette ?",
+   "a": [
+    "Pour le graphiste, qui a vendu son travail",
+    "Pour le garage, qui a reçu un logo",
+    "Pour les deux, car tous deux y gagnent",
+    "Pour personne, car c'est un service"
+   ],
+   "e": "Le graphiste vend un service. Pour le garage, c'est une dépense."
+  },
+  {
+   "id": "rc6",
+   "c": "rec",
+   "k": "t",
+   "q": "Une boutique dépense 150 francs en affiches. Un élève dit que c'est une recette, car les affiches feront venir des clients. Que lui répondre ?",
+   "a": [
+    "C'est une dépense, la boutique paie un achat",
+    "Il a raison, la publicité rapporte de l'argent",
+    "C'est une recette, mais seulement plus tard",
+    "Ce n'est ni une recette ni une dépense"
+   ],
+   "e": "Les ventes qui suivront seront des recettes. L'achat des affiches est une dépense."
+  },
+  {
+   "id": "rc7",
+   "c": "rec",
+   "k": "t",
+   "q": "Le club des apprentis vend des gâteaux et loue ensuite sa salle à une association. Combien de sortes de recettes a-t-il ?",
+   "a": [
+    "Deux, un produit et un service",
+    "Une seule, les gâteaux",
+    "Une seule, la location",
+    "Aucune, un club n'a pas de recettes"
+   ],
+   "e": "Les gâteaux sont un produit, la location est un service. Les deux sont vendus."
+  },
+  {
+   "id": "ni1",
+   "c": "ni",
+   "k": "b",
+   "q": "Pourquoi un prêt de la banque n'est-il pas une recette ?",
+   "a": [
+    "Il ne vient pas d'une vente",
+    "Il est trop élevé",
+    "Il arrive sur le compte",
+    "Il est écrit dans un contrat"
+   ],
+   "e": "L'argent entre, mais rien n'est vendu. Il faudra le rendre.",
+   "d": 1
+  },
+  {
+   "id": "ni2",
+   "c": "ni",
+   "k": "b",
+   "q": "Qu'est-ce qu'un apport ?",
+   "a": [
+    "L'argent personnel que le propriétaire met dans l'activité",
+    "L'argent que les clients paient au comptoir",
+    "L'argent que la banque prête à l'activité",
+    "L'argent que l'activité verse aux employés"
+   ],
+   "e": "C'est une entrée d'argent, mais pas une recette."
+  },
+  {
+   "id": "ni3",
+   "c": "ni",
+   "k": "b",
+   "q": "Déposer l'argent de la caisse sur le compte, c'est…",
+   "a": [
+    "Ni une recette ni une dépense",
+    "Une recette pour l'activité",
+    "Une dépense pour l'activité",
+    "Une perte d'argent définitive"
+   ],
+   "e": "L'argent reste à l'activité. Il change seulement de place."
+  },
+  {
+   "id": "ni4",
+   "c": "ni",
+   "k": "t",
+   "type": "m",
+   "q": "Classez chaque opération d'un magasin de vélos.",
+   "opts": [
+    "Recette",
+    "Dépense",
+    "Ni l'une ni l'autre"
+   ],
+   "items": [
+    [
+     "Un vélo vendu",
+     0
+    ],
+    [
+     "Le remboursement d'un prêt",
+     2
+    ],
+    [
+     "L'achat de pneus",
+     1
+    ],
+    [
+     "Un apport du patron",
+     2
+    ]
+   ],
+   "e": "Vendre donne une recette, acheter des pneus une dépense. Rembourser et apporter de l'argent ne sont ni l'un ni l'autre."
+  },
+  {
+   "id": "ni5",
+   "c": "ni",
+   "k": "t",
+   "q": "Un club compte 1 000 francs de prêt et 300 francs de billets vendus. Quel est le montant des recettes ?",
+   "a": [
+    "300 francs",
+    "1 300 francs",
+    "1 000 francs",
+    "700 francs"
+   ],
+   "e": "Seuls les billets viennent d'une vente.",
+   "h": "Quelle somme vient d'une vente ?"
+  },
+  {
+   "id": "ni6",
+   "c": "ni",
+   "k": "t",
+   "q": "Un atelier rend 500 francs à la banque qui les lui avait prêtés. Pourquoi n'est-ce pas une dépense ?",
+   "a": [
+    "Il rend l'argent sans rien acheter",
+    "L'argent reste dans l'atelier",
+    "La banque a acheté un produit",
+    "Le montant est trop petit"
+   ],
+   "e": "C'est bien une sortie d'argent, mais elle ne paie rien de ce que l'atelier achète ou utilise."
+  },
+  {
+   "id": "ni7",
+   "c": "ni",
+   "k": "t",
+   "q": "Une patronne dit « Ce mois, 3 000 francs de plus sur le compte, nos ventes explosent ». L'argent vient de son épargne. Quelle est son erreur ?",
+   "a": [
+    "Elle prend un apport pour une recette",
+    "Elle prend une dépense pour une recette",
+    "Elle prend une recette pour un prêt",
+    "Elle ne fait aucune erreur"
+   ],
+   "e": "Le compte a augmenté, mais rien n'a été vendu en plus."
+  },
+  {
+   "id": "ca1",
+   "c": "ca",
+   "k": "b",
+   "q": "Qu'est-ce que le chiffre d'affaires ?",
+   "a": [
+    "Le total des ventes d'une période",
+    "Le total des dépenses d'une période",
+    "L'argent qui reste en caisse",
+    "Ce que l'activité a gagné à la fin"
+   ],
+   "e": "On le calcule avant de retirer les dépenses.",
+   "w": {
+    "3": "C'est le bénéfice."
+   },
+   "d": 1
+  },
+  {
+   "id": "ca2",
+   "c": "ca",
+   "k": "b",
+   "q": "Un kiosque vend 30 sandwichs à 8 francs. Quel est son chiffre d'affaires ?",
+   "a": [
+    "240 francs",
+    "38 francs",
+    "22 francs",
+    "308 francs"
+   ],
+   "e": "30 × 8 font 240 francs."
+  },
+  {
+   "id": "ca3",
+   "c": "ca",
+   "k": "b",
+   "q": "Que faut-il toujours préciser avec un chiffre d'affaires ?",
+   "a": [
+    "La période",
+    "Le nom du client",
+    "Le moyen de paiement",
+    "La couleur du produit"
+   ],
+   "e": "5 000 francs en un jour ou en un an, ce n'est pas la même chose."
+  },
+  {
+   "id": "ca4",
+   "c": "ca",
+   "k": "t",
+   "q": "Un stand vend 40 cafés à 4 francs et 20 gâteaux à 5 francs. Quel est son chiffre d'affaires ?",
+   "a": [
+    "260 francs",
+    "160 francs",
+    "100 francs",
+    "540 francs"
+   ],
+   "e": "40 × 4 font 160 francs, 20 × 5 font 100 francs. Le total est de 260 francs.",
+   "h": "Calculez chaque produit séparément, puis additionnez."
+  },
+  {
+   "id": "ca5",
+   "c": "ca",
+   "k": "t",
+   "q": "Une buvette vend pour 500 francs et reçoit un prêt de 200 francs. Quel est son chiffre d'affaires ?",
+   "a": [
+    "500 francs",
+    "700 francs",
+    "300 francs",
+    "200 francs"
+   ],
+   "e": "Le prêt n'est pas une vente. Il ne compte pas."
+  },
+  {
+   "id": "ca6",
+   "c": "ca",
+   "k": "t",
+   "q": "Un coiffeur fait 10 coupes à 45 francs et paie 100 francs de produits. Quel est son chiffre d'affaires ?",
+   "a": [
+    "450 francs",
+    "350 francs",
+    "550 francs",
+    "100 francs"
+   ],
+   "e": "10 × 45 font 450 francs. On ne retire pas les dépenses.",
+   "w": {
+    "1": "C'est ce qui reste après la dépense, pas le chiffre d'affaires."
+   }
+  },
+  {
+   "id": "ca7",
+   "c": "ca",
+   "k": "t",
+   "q": "Un magasin baisse le prix d'un t-shirt de 20 à 15 francs. Il en vend 60 au lieu de 40. Que devient son chiffre d'affaires ?",
+   "a": [
+    "Il passe de 800 à 900 francs",
+    "Il passe de 900 à 800 francs",
+    "Il reste à 800 francs",
+    "Il passe de 800 à 600 francs"
+   ],
+   "e": "Avant, 40 × 20 font 800 francs. Après, 60 × 15 font 900 francs."
+  },
+  {
+   "id": "bn1",
+   "c": "ben",
+   "k": "b",
+   "q": "Comment calcule-t-on le bénéfice ?",
+   "a": [
+    "Chiffre d'affaires moins dépenses",
+    "Chiffre d'affaires plus dépenses",
+    "Prix de vente fois quantité",
+    "Caisse à la fin moins caisse au début"
+   ],
+   "e": "Le bénéfice est ce qui reste une fois les dépenses retirées.",
+   "w": {
+    "2": "C'est le calcul du chiffre d'affaires."
+   },
+   "d": 1
+  },
+  {
+   "id": "bn2",
+   "c": "ben",
+   "k": "b",
+   "q": "Chiffre d'affaires de 1 200 francs, dépenses de 700 francs. Quel est le bénéfice ?",
+   "a": [
+    "500 francs",
+    "1 900 francs",
+    "1 200 francs",
+    "700 francs"
+   ],
+   "e": "1 200 moins 700 font 500 francs."
+  },
+  {
+   "id": "bn3",
+   "c": "ben",
+   "k": "b",
+   "q": "Pourquoi la caisse n'indique-t-elle pas le chiffre d'affaires ?",
+   "a": [
+    "Elle contient le fonds de caisse, mais pas les paiements par carte",
+    "Elle contient toujours exactement le bénéfice de la journée",
+    "Elle contient aussi les paiements par carte et par TWINT",
+    "Elle est toujours vide à la fin de la journée"
+   ],
+   "e": "Le fonds de caisse n'est pas une vente. Et les paiements par carte ou TWINT vont sur le compte."
+  },
+  {
+   "id": "bn4",
+   "c": "ben",
+   "k": "t",
+   "q": "La boutique A vend pour 120 000 francs et dépense 115 000. La boutique B vend pour 80 000 et dépense 60 000. Laquelle gagne le plus ?",
+   "a": [
+    "B, avec 20 000 francs",
+    "A, avec 120 000 francs",
+    "A, avec 5 000 francs",
+    "Les deux gagnent autant"
+   ],
+   "e": "A gagne 5 000 francs, B gagne 20 000 francs. Un grand chiffre d'affaires ne suffit pas."
+  },
+  {
+   "id": "bn5",
+   "c": "ben",
+   "k": "t",
+   "type": "m",
+   "q": "Un stand a vendu pour 600 francs et dépensé 250 francs. La caisse contient 480 francs. Associez chaque montant.",
+   "opts": [
+    "Chiffre d'affaires",
+    "Bénéfice",
+    "Argent en caisse"
+   ],
+   "items": [
+    [
+     "600 francs",
+     0
+    ],
+    [
+     "350 francs",
+     1
+    ],
+    [
+     "480 francs",
+     2
+    ]
+   ],
+   "e": "Le total des ventes est de 600 francs. 600 moins 250 font 350 francs de bénéfice."
+  },
+  {
+   "id": "bn6",
+   "c": "ben",
+   "k": "t",
+   "q": "Une crêperie garde le même chiffre d'affaires, mais son loyer augmente. Que devient son bénéfice ?",
+   "a": [
+    "Il baisse",
+    "Il augmente",
+    "Il ne change pas",
+    "Il devient égal au loyer"
+   ],
+   "e": "Les dépenses augmentent. Il reste moins d'argent."
+  },
+  {
+   "id": "bn7",
+   "c": "ben",
+   "k": "t",
+   "q": "Une entreprise annonce un très grand chiffre d'affaires. Que peut-on en conclure ?",
+   "a": [
+    "Elle vend beaucoup, son bénéfice reste inconnu",
+    "Elle gagne forcément beaucoup d'argent",
+    "Elle n'a presque aucune dépense",
+    "Sa caisse est toujours bien remplie"
+   ],
+   "e": "Pour connaître le bénéfice, il faut aussi connaître les dépenses."
+  },
+  {
+   "id": "rl1",
+   "c": "rel",
+   "k": "b",
+   "q": "À quoi sert une pièce justificative ?",
+   "a": [
+    "À prouver une opération",
+    "À faire de la publicité",
+    "À fixer un prix de vente",
+    "À remplacer un paiement"
+   ],
+   "e": "Elle indique la date et le montant de l'opération.",
+   "d": 1
+  },
+  {
+   "id": "rl2",
+   "c": "rel",
+   "k": "b",
+   "q": "Quel document prouve qu'un paiement a été fait ?",
+   "a": [
+    "La quittance",
+    "La facture",
+    "Le menu",
+    "L'affiche"
+   ],
+   "e": "La facture demande un paiement. La quittance prouve qu'il a été fait."
+  },
+  {
+   "id": "rl3",
+   "c": "rel",
+   "k": "b",
+   "q": "Que doit dire un bon libellé ?",
+   "a": [
+    "Qui et quoi",
+    "Pourquoi et comment",
+    "Le total du mois",
+    "Le moyen de paiement"
+   ],
+   "e": "Par exemple « Mme Silva, retouche d'un pantalon »."
+  },
+  {
+   "id": "rl4",
+   "c": "rel",
+   "k": "t",
+   "q": "Caisse au début 50 francs, entrées 230 francs, sorties 60 francs. Que doit contenir la caisse ?",
+   "a": [
+    "220 francs",
+    "340 francs",
+    "170 francs",
+    "280 francs"
+   ],
+   "e": "50 plus 230 font 280 francs. Moins 60, il reste 220 francs.",
+   "w": {
+    "2": "Vous avez oublié les 50 francs du début.",
+    "3": "Vous avez oublié les sorties."
+   }
+  },
+  {
+   "id": "rl5",
+   "c": "rel",
+   "k": "t",
+   "type": "m",
+   "q": "Associez chaque pièce à son rôle.",
+   "opts": [
+    "Prouve une vente au comptant",
+    "Demande un paiement",
+    "Montre les mouvements du compte"
+   ],
+   "items": [
+    [
+     "Le ticket de caisse",
+     0
+    ],
+    [
+     "La facture",
+     1
+    ],
+    [
+     "Le relevé de compte",
+     2
+    ]
+   ],
+   "e": "Chaque pièce a son rôle. On les garde toutes."
+  },
+  {
+   "id": "rl6",
+   "c": "rel",
+   "k": "t",
+   "q": "La caisse devrait contenir 180 francs. On en compte 160. Quelle est la première chose à faire ?",
+   "a": [
+    "Vérifier si une sortie n'a pas été notée",
+    "Ajouter 20 francs de sa poche",
+    "Changer le montant du matin",
+    "Jeter les pièces justificatives"
+   ],
+   "e": "Une différence vient souvent d'une opération oubliée. Les pièces aident à la retrouver."
+  },
+  {
+   "id": "rl7",
+   "c": "rel",
+   "k": "t",
+   "q": "Un élève écrit « 12.03, divers, 45 francs ». Que manque-t-il surtout ?",
+   "a": [
+    "Qui, quoi, et si c'est une entrée ou une sortie",
+    "La signature du directeur de l'école",
+    "Le moyen de paiement et l'heure exacte",
+    "Rien, la ligne est complète"
+   ],
+   "e": "Avec « divers », personne ne peut comprendre l'opération plus tard."
+  }
+ ],
+ "cas_final": {
+  "texte": "Situation fictive. La classe tient une buvette lors d'une fête. L'école lui prête 100 francs comme fonds de caisse. La classe vend 90 boissons à 3 francs et 60 parts de gâteau à 4 francs. Elle a payé 180 francs de marchandises avec l'argent de la caisse. Une partie des clients a payé par TWINT.",
+  "questions": [
+   {
+    "id": "f1",
+    "c": "ni",
+    "k": "t",
+    "q": "Les 100 francs prêtés par l'école sont-ils une recette ?",
+    "a": [
+     "Non, ils ne viennent pas d'une vente",
+     "Oui, l'argent est entré dans la caisse",
+     "Oui, l'école achète des boissons",
+     "Non, car le montant est trop petit"
+    ],
+    "e": "C'est un prêt. Il faudra le rendre."
+   },
+   {
+    "id": "f2",
+    "c": "ca",
+    "k": "t",
+    "q": "Quel est le chiffre d'affaires de la buvette ?",
+    "a": [
+     "510 francs",
+     "610 francs",
+     "270 francs",
+     "330 francs"
+    ],
+    "e": "90 × 3 font 270 francs, 60 × 4 font 240 francs. Le total est de 510 francs."
+   },
+   {
+    "id": "f3",
+    "c": "ben",
+    "k": "t",
+    "q": "Quel est le bénéfice ?",
+    "a": [
+     "330 francs",
+     "510 francs",
+     "430 francs",
+     "690 francs"
+    ],
+    "e": "510 moins 180 font 330 francs."
+   },
+   {
+    "id": "f4",
+    "c": "sens",
+    "k": "t",
+    "q": "Pourquoi la caisse contient-elle moins d'argent que prévu par les ventes ?",
+    "a": [
+     "Les paiements TWINT sont arrivés sur un compte",
+     "Les paiements TWINT sont des sorties d'argent",
+     "Le bénéfice a disparu avec les boissons",
+     "Les parts de gâteau ne sont pas des ventes"
+    ],
+    "e": "C'est une entrée, mais elle n'arrive pas dans la caisse."
+   }
+  ]
+ }
+}
