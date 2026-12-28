@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<!-- GÉNÉRÉ par outils/maitrise.py à partir de src/maitrise/moteur.html et de src/maitrise/chapitres/organisation-du-travail.json. Ne pas modifier cette page à la main. -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mode maîtrise, L'organisation du travail</title>
+<!-- Mode maîtrise (13.12.2026). Moteur commun, src/maitrise/moteur.html. Les pages maitrise-*.html de src/ressources/
+     sont GÉNÉRÉES par outils/maitrise.py à partir de ce moteur et d'un fichier de src/maitrise/chapitres/. -->
+<style>
+/* Variables propres au mode maîtrise (préfixe --mm-), valeurs de la charte Geist (DESIGN.md) */
+:root{--mm-fond:#F5F2EC;--mm-surface:#FFFFFF;--mm-surface-2:#EAE5DC;--mm-encre:#111014;--mm-doux:#5E5966;--mm-trait:#DDD7CC;--mm-trait-champ:#8A8495;--mm-action:#111014;--mm-sur-action:#FFFFFF;--mm-signal:#2FD39A;--mm-jaune:#FFD84D;--mm-ok:#0F7A57;--mm-ok-pale:#DDF5E6;--mm-ko:#B3261E;--mm-ko-pale:#FCE8E6;--mm-focus:#111014}
+:root[data-theme="dark"]{--mm-fond:#121016;--mm-surface:#1C1A22;--mm-surface-2:#26232D;--mm-encre:#F3F0EA;--mm-doux:#ADA8B8;--mm-trait:#34303C;--mm-trait-champ:#7E7A8A;--mm-action:#F3F0EA;--mm-sur-action:#121016;--mm-ok:#5FE3B2;--mm-ok-pale:#173A27;--mm-ko:#F2A099;--mm-ko-pale:#3A1F1D;--mm-focus:#F3F0EA}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--mm-fond);color:var(--mm-encre);font:16px/1.5 "Geist","Segoe UI",Roboto,system-ui,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.mm{max-width:760px;margin:0 auto;padding:24px 16px 48px}
+.mm-tete{margin-bottom:22px}
+.mm-etiquette{font-size:13px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--mm-doux)}
+.mm-tete h1{margin:6px 0 0;font-size:clamp(34px,6vw,48px);line-height:1.02;letter-spacing:-.035em;font-weight:700}
+.mm-carte{background:var(--mm-surface);border:1px solid var(--mm-trait);border-radius:22px;padding:22px;margin-bottom:16px}
+.mm-carte h2{margin:0 0 10px;font-size:1.5rem;line-height:1.1;letter-spacing:-.02em}
+.mm-carte p{margin:0 0 10px}
+.mm-doux{color:var(--mm-doux)}
+.mm-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:999px;border:2px solid var(--mm-action);background:var(--mm-action);color:var(--mm-sur-action);font-family:inherit;font-weight:700;font-size:16px;line-height:1.2;cursor:pointer;touch-action:manipulation}
+.mm-btn.mm-second{background:transparent;color:var(--mm-encre)}
+.mm-btn:disabled{opacity:.4;cursor:not-allowed}
+.mm-petit{min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--mm-encre);background:transparent;color:var(--mm-encre);font-family:inherit;font-weight:600;font-size:14px;line-height:1.2;cursor:pointer}
+.mm :focus-visible{outline:3px solid var(--mm-focus);outline-offset:2px}
+.mm-rang{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.mm-global{display:flex;align-items:center;gap:14px;margin:4px 0 14px}
+.mm-piste{flex:1;height:14px;background:var(--mm-surface-2);border:1.5px solid var(--mm-encre);border-radius:999px;overflow:hidden}
+.mm-plein{height:100%;background:var(--mm-signal)}
+.mm-pct{font-size:28px;font-weight:700;line-height:1}
+.mm-comp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:14px 0;border-top:1px solid var(--mm-trait)}
+.mm-nom{font-weight:700}
+.mm-nom small{font-weight:400;color:var(--mm-doux)}
+.mm-suite{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:7px;background:var(--mm-jaune);color:#111014;font-size:13px;font-weight:600}
+.mm-niv{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mm-cases{display:flex;gap:4px}
+.mm-case{width:26px;height:14px;border-radius:4px;background:var(--mm-surface-2);border:1.5px solid var(--mm-trait)}
+.mm-case.mm-on{background:var(--mm-signal);border-color:var(--mm-encre)}
+.mm-case.mm-cible{border-width:2.5px;border-color:var(--mm-encre)}
+.mm-libniv{font-size:14px;color:var(--mm-doux)}
+.mm-comp .mm-petit{grid-column:2;grid-row:1/3}
+.mm-legende{margin:10px 0 0;padding-left:18px;color:var(--mm-doux);font-size:15px}
+.mm-legende li{margin:3px 0}
+.mm-avance{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--mm-doux);margin-bottom:10px}
+.mm-theme{display:inline-block;padding:2px 10px;border-radius:7px;border:1.5px solid var(--mm-encre);font-size:13px;font-weight:600}
+.mm-q{font-size:1.2rem;font-weight:700;line-height:1.35;margin:14px 0 16px}
+.mm-cas{background:var(--mm-surface-2);border-radius:14px;padding:12px 14px;margin-top:12px}
+.mm-choix{display:grid;gap:10px}
+.mm-c{text-align:left;width:100%;min-height:52px;padding:12px 16px;border-radius:14px;border:1.5px solid var(--mm-trait-champ);background:var(--mm-surface);color:var(--mm-encre);font-family:inherit;font-size:16px;line-height:1.35;cursor:pointer}
+.mm-c.mm-sel{border:2.5px solid var(--mm-encre);background:var(--mm-surface-2)}
+.mm-c.mm-juste{border:2.5px solid var(--mm-ok);background:var(--mm-ok-pale)}
+.mm-c.mm-faux{border:2.5px solid var(--mm-ko);background:var(--mm-ko-pale)}
+.mm-item{display:grid;gap:6px;padding:10px 0;border-top:1px solid var(--mm-trait)}
+.mm-item:first-child{border-top:0}
+.mm select{width:100%;min-height:48px;padding:8px 12px;border-radius:14px;border:1.5px solid var(--mm-trait-champ);background:var(--mm-surface);color:var(--mm-encre);font-family:inherit;font-size:16px}
+.mm select.mm-juste{border:2.5px solid var(--mm-ok)} .mm select.mm-faux{border:2.5px solid var(--mm-ko)}
+.mm-attendu{font-size:14px;font-weight:600;color:var(--mm-ok)}
+.mm-retour{border-radius:14px;padding:14px 16px;margin-top:16px}
+.mm-retour.mm-ok{background:var(--mm-ok-pale)} .mm-retour.mm-ko{background:var(--mm-ko-pale)}
+.mm-retour strong{display:block}
+.mm-retour.mm-ok strong{color:var(--mm-ok)} .mm-retour.mm-ko strong{color:var(--mm-ko)}
+.mm-retour p{margin:6px 0 0}
+.mm-indice{margin-top:12px;padding:10px 14px;border-left:4px solid var(--mm-encre);background:var(--mm-surface-2);border-radius:8px}
+.mm-rappel li{margin:6px 0}
+.mm-changes{list-style:none;padding:0;margin:8px 0}
+.mm-changes li{padding:8px 0;border-top:1px solid var(--mm-trait)}
+.mm-ens{margin-top:24px;font-size:14px;color:var(--mm-doux)}
+.mm-ens .mm-rang{margin-top:8px}
+/* Carte des notions (26.12.2026), affichée seulement si le chapitre déclare des prérequis ou des leçons */
+.mm-graphe{position:relative;margin:6px 0 4px;padding:4px 0}
+.mm-graphe svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.mm-graphe path{fill:none;stroke:var(--mm-trait-champ);stroke-width:1.5}
+.mm-couche{position:relative;display:flex;justify-content:center;gap:10px;margin:0 0 26px}
+.mm-couche:last-of-type{margin-bottom:0}
+.mm-noeud{flex:0 1 200px;min-height:58px;padding:9px 10px;border-radius:14px;border:1.5px solid var(--mm-trait-champ);background:var(--mm-surface);color:var(--mm-encre);font-family:inherit;font-size:14px;font-weight:700;line-height:1.25;text-align:center;cursor:pointer;touch-action:manipulation}
+.mm-noeud small{display:block;margin-top:3px;font-size:12px;font-weight:500;color:var(--mm-doux)}
+.mm-noeud.mm-acquis{background:var(--mm-ok-pale);border-color:var(--mm-ok)}
+.mm-noeud.mm-acquis small{color:var(--mm-ok)}
+.mm-noeud.mm-encours{border:2.5px solid var(--mm-encre)}
+.mm-noeud.mm-verrou{background:var(--mm-surface-2);border-style:dashed;color:var(--mm-doux)}
+.mm-noeud[aria-pressed="true"]{outline:3px solid var(--mm-focus);outline-offset:2px}
+.mm-etats{display:flex;flex-wrap:wrap;gap:6px 16px;margin:14px 0 0;padding:0;list-style:none;font-size:13px;color:var(--mm-doux)}
+.mm-etats li{display:flex;align-items:center;gap:6px}
+.mm-pastille{display:inline-block;width:16px;height:12px;border-radius:4px;border:1.5px solid var(--mm-trait-champ);background:var(--mm-surface)}
+.mm-pastille.mm-acquis{background:var(--mm-ok-pale);border-color:var(--mm-ok)}
+.mm-pastille.mm-encours{border:2.5px solid var(--mm-encre)}
+.mm-pastille.mm-verrou{background:var(--mm-surface-2);border-style:dashed}
+.mm-detail{margin-top:16px;padding:16px;border-radius:14px;background:var(--mm-surface-2)}
+.mm-detail h3{margin:0 0 6px;font-size:1.15rem}
+.mm-detail p{margin:6px 0}
+.mm-lien{display:inline;padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
+.mm-lecon h3{margin:18px 0 6px;font-size:1rem;letter-spacing:.02em}
+.mm-lecon ul,.mm-lecon ol{margin:6px 0;padding-left:20px}
+.mm-lecon li{margin:6px 0}
+.mm-exemple{margin-top:10px;padding:14px 16px;border-radius:14px;background:var(--mm-surface-2)}
+@media (max-width:480px){.mm-noeud{font-size:13px;padding:8px 6px}.mm-couche{gap:6px}}
+@media (max-width:480px){.mm-case{width:18px}.mm-btn{width:100%}.mm-carte{padding:18px}}
+</style>
+</head>
+<body>
+<div class="mm">
+  <header class="mm-tete">
+    <div class="mm-etiquette">Mode maîtrise · 1re CFC</div>
+    <h1>L'organisation du travail</h1>
+  </header>
+  <main id="mm-app"></main>
+  <footer class="mm-ens" id="mm-ens"></footer>
+</div>
+<script type="application/json" id="mm-donnees">{"titre":"L'organisation du travail","classe":"1re CFC","cours":"cfc-organisation","chapitre":"c1","config":{"cible":3,"focus":2,"parFocus":4,"revisions":2,"ok2":3,"ok3":4},"competences":[{"id":"ta","nom":"Lister et estimer ses tâches","pre":[],"rappel":["Une tâche se note avec un verbe, un responsable et un délai.","On estime la durée avant de remplir sa journée.","On garde du temps libre pour les imprévus."],"lecon":{"objectif":"Transformer un mandat en tâches claires et réalistes.","points":["On découpe d'abord le mandat en petites tâches. Chaque tâche commence par un verbe, par exemple réserver la salle.","On ajoute ensuite une durée, une personne responsable et une date limite. Sans durée, la liste ne dit pas si la journée suffit.","On ne remplit pas toute la journée. Un repère courant est de planifier environ 60 % du temps et de garder le reste pour les imprévus."],"exemple":{"situation":"Un mandat dit « S'occuper des nouveaux badges ».","etapes":["Il cache plusieurs tâches, lister les noms, commander les badges, les distribuer.","Pour chacune, on note une durée, un responsable et une date.","Exemple. Commander 12 badges, Léo, 20 minutes, mardi à midi."]},"guide":{"id":"g-ta","q":"Quelle tâche est formulée assez clairement ?","a":["Envoyer l'offre à M. Kunz avant jeudi","Le dossier Kunz","Penser aux offres"],"h":"Cherchez un verbe précis et un délai.","e":"On sait quoi faire, pour qui et pour quand."}}},{"id":"pr","nom":"Fixer ses priorités","pre":["ta"],"rappel":["Urgent, le délai est proche. Important, la tâche compte pour le but ou le client.","Urgent et important, on fait. Important seulement, on planifie. Urgent seulement, on confie si possible.","Ni l'un ni l'autre, on fait plus tard ou pas du tout."],"lecon":{"objectif":"Classer ses tâches et justifier l'ordre choisi.","points":["Deux questions suffisent. Le délai est-il proche ? La tâche a-t-elle de vraies conséquences ? C'est la matrice d'Eisenhower.","Une tâche importante mais pas urgente se note dans l'agenda. Si on l'oublie, elle devient urgente.","Une priorité se justifie par le délai, les conséquences ou les personnes qui attendent, pas par l'envie du moment."],"exemple":{"situation":"Il est 10 h. Une offre est promise à un client pour midi, et l'armoire est à trier.","etapes":["L'offre a un délai proche et des conséquences. Elle est urgente et importante.","L'armoire peut attendre.","On fait l'offre, puis on fixe un moment pour l'armoire."]},"guide":{"id":"g-pr","q":"Préparer sa présentation du mois prochain, de quel type de tâche s'agit-il ?","a":["Importante, pas urgente","Urgente, pas importante","Ni l'une ni l'autre"],"h":"Regardez le délai, puis les conséquences.","e":"Elle compte, mais le délai est lointain. On réserve un moment dans l'agenda."}}},{"id":"pl","nom":"Planifier les délais","pre":["ta"],"rappel":["Un rétroplanning part de la date finale et remonte dans le temps.","Un diagramme de Gantt montre chaque tâche par une barre sur une ligne du temps.","Un jalon est une étape avec une date fixe, à ne pas dépasser."],"lecon":{"objectif":"Construire un calendrier et repérer ce qui peut bloquer.","points":["On part de la date finale et on calcule la date limite de chaque tâche.","Certaines tâches dépendent d'une autre. On ne peut pas imprimer un document avant de l'avoir relu. D'autres se font en parallèle.","Dans un diagramme de Gantt, la longueur de la barre montre la durée. Les barres superposées dans le temps montrent ce qui se fait en même temps."],"exemple":{"situation":"Un dépliant doit être prêt le vendredi 18 juin 2027. L'impression dure deux semaines.","etapes":["On part du 18 juin.","On remonte de deux semaines, jusqu'au 4 juin.","Le texte final doit être envoyé à l'imprimerie le 4 juin au plus tard."]},"guide":{"id":"g-pl","q":"Une séance a lieu le 24 septembre. Les invitations partent trois semaines avant. À quelle date ?","a":["Le 3 septembre","Le 10 septembre","Le 15 octobre"],"h":"On remonte dans le temps, trois fois sept jours.","e":"24 − 21 = 3. Les invitations partent le 3 septembre."}}},{"id":"re","nom":"Répartir le temps et les personnes","pre":["pr","pl"],"rappel":["Un plan des ressources compare le travail à faire et le temps disponible.","On tient compte des compétences, des absences et de la hiérarchie.","Une surcharge se signale tôt, avec une proposition."],"lecon":{"objectif":"Attribuer les tâches de façon réaliste.","points":["Les ressources sont les personnes, le temps, l'argent, les salles et le matériel.","On additionne les heures nécessaires, puis on les compare aux heures disponibles. L'organigramme aide à savoir qui décide et qui peut confier une tâche.","Si le temps manque, on avertit la personne responsable et on propose une solution, déplacer un délai, réduire le travail ou ajouter de l'aide."],"exemple":{"situation":"Un projet demande 18 heures. Deux personnes ont chacune 8 heures libres.","etapes":["Heures disponibles, 8 × 2 = 16.","Il manque 2 heures.","On le signale avant de commencer et on propose un nouveau délai ou une aide."]},"guide":{"id":"g-re","q":"Que compare-t-on dans un plan des ressources ?","a":["Le travail à faire et le temps disponible","Les salaires de l'équipe","Le nombre de réunions et de pauses"],"h":"Pensez aux heures.","e":"On vérifie que les personnes disponibles peuvent faire le travail dans le délai."}}},{"id":"ev","nom":"Préparer un évènement","pre":["pl"],"rappel":["Six étapes, définir, rassembler les informations, planifier, communiquer, réaliser, faire le bilan.","Sept questions, quoi, pourquoi, qui, où, quand, comment, combien.","Le but et le public guident tous les choix."],"lecon":{"objectif":"Planifier un petit évènement, de la demande au bilan.","points":["On clarifie d'abord la demande avec sept questions, puis on réunit les informations et les offres.","On planifie les tâches, on fixe un budget et on communique. Le jour même, une check-list évite les oublis.","Après l'évènement, on compare le prévu et le réel, on remercie et on note ce qu'il faut changer."],"exemple":{"situation":"Une entreprise veut fêter le départ à la retraite d'une collègue.","etapes":["Pourquoi, la remercier. Qui, l'équipe et sa famille.","Le but guide le programme, un discours court et un repas simple.","On fixe ensuite la date, le lieu et le budget."]},"guide":{"id":"g-ev","q":"Un évènement est terminé. Quelle étape reste à faire ?","a":["Le bilan","La définition du but","La demande d'offres"],"h":"C'est la sixième étape.","e":"Le bilan compare ce qui était prévu et ce qui s'est passé. Il sert au prochain évènement."}}},{"id":"en","nom":"Réduire l'impact sur l'environnement","pre":["ev"],"rappel":["Quatre points à examiner, transport, alimentation, matériel et déchets.","La meilleure mesure évite l'impact avant de le trier.","À Genève, la vaisselle réutilisable est obligatoire pour une manifestation sur l'espace public de la Ville."],"lecon":{"objectif":"Repérer l'impact d'un évènement et proposer des mesures.","points":["On examine les trajets des participants, la nourriture, le matériel et l'énergie, puis les déchets.","Le lieu compte beaucoup. Un endroit accessible en transports publics évite de nombreux trajets en voiture.","On évite d'abord, on réutilise ensuite, on trie à la fin. Commander la bonne quantité réduit les restes."],"exemple":{"situation":"Un repas d'équipe est prévu dans une salle loin de toute gare.","etapes":["L'impact principal vient des trajets en voiture.","Première mesure, choisir une salle près d'un arrêt.","Si ce n'est pas possible, on organise du covoiturage."]},"guide":{"id":"g-en","q":"Pour un apéritif, quelle mesure évite le plus de déchets ?","a":["Des verres réutilisables","Des gobelets jetables à trier","Des gobelets plus petits"],"h":"Éviter passe avant trier.","e":"Un verre réutilisable sert de nombreuses fois. Le tri intervient quand le déchet existe déjà."}}},{"id":"ge","nom":"Améliorer sa gestion du temps","pre":["pr"],"rappel":["Un journal de temps montre où part réellement la journée.","Comparer le prévu et le réel aide à mieux estimer.","Modèles, regroupement et plages sans interruption font gagner du temps."],"lecon":{"objectif":"Analyser sa journée et choisir une mesure utile.","points":["On note pendant quelques jours ce que l'on fait et combien de temps cela prend.","On cherche les voleurs de temps, par exemple les notifications, les recherches mal préparées ou les réunions sans ordre du jour.","On choisit une mesure à la fois, puis on contrôle son effet. Une mesure sans contrôle reste une bonne intention."],"exemple":{"situation":"Dario pense passer 30 minutes par jour sur ses courriels. Son journal montre 80 minutes.","etapes":["L'écart est de 50 minutes.","La cause est l'ouverture de chaque message dès son arrivée.","Mesure, lire ses messages à deux moments fixes, puis mesurer à nouveau."]},"guide":{"id":"g-ge","q":"À quoi sert un journal de temps ?","a":["À voir comment on utilise son temps","À fixer son salaire","À remplacer l'agenda"],"h":"On le remplit pendant ou après la tâche.","e":"Il montre le temps réel. L'agenda montre le temps prévu."}}}],"questions":[{"id":"ta1","c":"ta","k":"b","q":"Que doit contenir une tâche bien notée ?","a":["Un verbe, un responsable et un délai","Un titre, une couleur et un numéro","Un client, un prix et une facture","Une idée, un avis et un commentaire"],"e":"On sait ainsi quoi faire, qui le fait et pour quand.","d":1},{"id":"ta2","c":"ta","k":"b","type":"m","q":"La tâche est-elle formulée clairement ?","opts":["Oui","Non"],"items":[["Appeler le garage avant 16 h",0],["Les factures",1],["Réserver la salle 2 pour mardi",0],["S'occuper du client",1]],"e":"Une tâche claire dit l'action et, si possible, le délai."},{"id":"ta3","c":"ta","k":"b","q":"Pourquoi estime-t-on la durée d'une tâche ?","a":["Pour savoir si la journée suffit","Pour fixer son salaire","Pour éviter de la noter","Pour la rendre urgente"],"e":"Sans durée, on remplit souvent sa journée avec trop de tâches."},{"id":"ta4","c":"ta","k":"b","q":"À quoi sert une marge dans la journée ?","a":["À absorber les imprévus","À commencer plus tard","À doubler les réunions","À supprimer les pauses"],"e":"Un appel, une panne ou une question arrivent presque chaque jour."},{"id":"ta5","c":"ta","k":"t","q":"Trois tâches durent 40, 25 et 55 minutes. Combien de temps prévoir au total ?","a":["120 minutes","115 minutes","95 minutes","150 minutes"],"e":"40 + 25 + 55 = 120 minutes, donc deux heures, sans la marge."},{"id":"ta6","c":"ta","k":"t","q":"Une journée compte 480 minutes. On en planifie 60 %. Combien de minutes reste-t-il pour les imprévus ?","a":["192 minutes","288 minutes","60 minutes","420 minutes"],"e":"480 × 60 % = 288 minutes planifiées. 480 − 288 = 192 minutes libres.","w":{"1":"C'est le temps planifié, pas la marge."}},{"id":"ta7","c":"ta","k":"t","q":"Votre responsable dit « Occupez-vous de l'accueil des nouveaux ». Que faites-vous d'abord ?","a":["Je découpe ce mandat en tâches","J'attends le premier jour des nouveaux","Je note « accueil » dans l'agenda","Je confie tout à un collègue"],"e":"Un mandat large cache plusieurs tâches, par exemple préparer le poste, les accès et le programme."},{"id":"ta8","c":"ta","k":"t","q":"Vos trois dernières offres ont pris 50 minutes, alors que vous en prévoyez 30. Que changez-vous ?","a":["Mon estimation, je prévois 50 minutes","Mon délai, je l'avance de 20 minutes","Rien, je travaillerai plus vite","Ma liste, je n'y mets plus les offres"],"e":"Le temps réel est la meilleure base pour estimer la prochaine fois."},{"id":"pr1","c":"pr","k":"b","type":"m","q":"Que fait-on de cette tâche ?","opts":["La faire tout de suite","La planifier","La confier si possible","La laisser"],"items":[["Urgente et importante",0],["Importante, pas urgente",1],["Urgente, pas importante",2],["Ni urgente ni importante",3]],"e":"C'est la matrice d'Eisenhower.","d":1},{"id":"pr2","c":"pr","k":"b","q":"Que signifie « urgent » ?","a":["Le délai est proche","La tâche est difficile","La tâche plaît au chef","La tâche est longue"],"e":"L'urgence concerne le temps. L'importance concerne les conséquences.","w":{"2":"Une demande du chef peut être importante sans être urgente."}},{"id":"pr3","c":"pr","k":"b","q":"Que signifie « important » ?","a":["La tâche a de vraies conséquences","La tâche est arrivée en premier","La tâche est rapide","La tâche est notée en rouge"],"e":"Elle compte pour le but de l'équipe, pour un client ou pour la sécurité."},{"id":"pr4","c":"pr","k":"b","q":"Que risque-t-on si l'on repousse toujours une tâche importante mais pas urgente ?","a":["Elle devient urgente","Elle disparaît","Elle devient plus facile","Elle change de service"],"e":"Le délai se rapproche. On finit par la faire sous pression."},{"id":"pr5","c":"pr","k":"t","q":"Il est 9 h. Quelle tâche passe en premier ?","a":["Envoyer un contrat attendu à 10 h","Trier les archives de l'an dernier","Préparer la fête de décembre","Lire une publicité"],"e":"Le délai est proche et une autre personne attend ce contrat."},{"id":"pr6","c":"pr","k":"t","q":"Une collègue vous demande de plier des dépliants, tout de suite. Vous terminez une offre pour ce midi. Que faites-vous ?","a":["Je finis l'offre et je propose un moment plus tard","J'arrête l'offre pour plier les dépliants","Je refuse sans explication","Je fais les deux en même temps"],"e":"L'offre est urgente et importante. On répond avec courtoisie et on propose une solution."},{"id":"pr7","c":"pr","k":"t","q":"Deux responsables vous donnent un travail urgent pour la même heure. Que faites-vous ?","a":["Je les informe et je leur demande de trancher","Je choisis le travail le plus agréable","Je commence les deux sans rien dire","J'attends que l'un des deux m'appelle"],"e":"La décision revient aux responsables. Les prévenir tôt évite un délai manqué."},{"id":"pr8","c":"pr","k":"t","q":"Quelle justification d'une priorité est la plus solide ?","a":["Le client perd sa réduction si on répond après midi","C'est la première tâche de ma liste","J'aime bien ce genre de travail","Cette tâche est notée depuis longtemps"],"e":"Une bonne justification cite un délai et une conséquence."},{"id":"pl1","c":"pl","k":"b","q":"D'où part un rétroplanning ?","a":["De la date finale","De la date d'aujourd'hui","De la première tâche","De la semaine suivante"],"e":"On remonte ensuite dans le temps pour fixer chaque date limite.","d":1},{"id":"pl2","c":"pl","k":"b","q":"Que montre la longueur d'une barre dans un diagramme de Gantt ?","a":["La durée de la tâche","Le prix de la tâche","L'importance de la tâche","Le nombre de personnes"],"e":"Le début de la barre montre le départ, la fin montre l'échéance.","w":{"2":"La priorité ne se lit pas dans la longueur de la barre."}},{"id":"pl3","c":"pl","k":"b","q":"Qu'est-ce qu'un jalon ?","a":["Une étape clé à date fixe","Une tâche sans responsable","Une pause entre deux projets","Une liste de matériel"],"e":"Exemple. La fin des inscriptions. Si elle glisse, la suite glisse aussi."},{"id":"pl4","c":"pl","k":"b","type":"m","q":"La seconde tâche peut-elle se faire en même temps que la première ?","opts":["Oui, en parallèle","Non, elle dépend de la première"],"items":[["Rédiger une lettre, puis la relire",1],["Réserver une salle, chercher un traiteur",0],["Imprimer un document, puis le distribuer",1],["Commander des stylos, préparer les badges",0]],"e":"Une tâche dépend d'une autre quand elle a besoin de son résultat."},{"id":"pl5","c":"pl","k":"t","q":"Une visite a lieu le vendredi 24 septembre 2027. Le programme part deux semaines avant. À quelle date ?","a":["Le 10 septembre","Le 17 septembre","Le 22 septembre","Le 8 octobre"],"e":"24 − 14 = 10. Le programme part le vendredi 10 septembre.","w":{"2":"Deux semaines font 14 jours, pas 2.","3":"Un rétroplanning remonte dans le temps."}},{"id":"pl6","c":"pl","k":"t","q":"Textes, semaines 1 à 3. Photos, semaines 1 à 2. Mise en page, dès la semaine 4, quand tout est prêt. Les photos prennent une semaine de retard. Que se passe-t-il ?","a":["La mise en page commence comme prévu","La mise en page commence en semaine 5","Les textes durent une semaine de plus","Le projet est annulé"],"e":"Les photos finissent en semaine 3, en même temps que les textes. Elles avaient une semaine de marge.","w":{"1":"Ce serait le cas si les textes, eux, prenaient du retard."}},{"id":"pl7","c":"pl","k":"t","q":"L'impression dure dix jours ouvrables, du lundi au vendredi. Elle commence le lundi 7 juin. Quand est-elle terminée ?","a":["Le vendredi 18 juin","Le jeudi 17 juin","Le vendredi 11 juin","Le lundi 28 juin"],"e":"Dix jours ouvrables, ce sont deux semaines de travail, du 7 au 11 et du 14 au 18 juin.","w":{"1":"Le samedi et le dimanche ne comptent pas."}},{"id":"pl8","c":"pl","k":"t","q":"Un fournisseur annonce trois jours de retard. Quel est le bon réflexe ?","a":["Voir quelles tâches dépendent de cette livraison","Effacer la tâche du planning","Garder le planning sans rien dire","Décaler toutes les tâches de trois jours"],"e":"Seules les tâches dépendantes bougent. On prévient ensuite les personnes concernées."},{"id":"re1","c":"re","k":"b","type":"m","q":"De quelle ressource s'agit-il ?","opts":["Personnes","Matériel ou lieu","Argent"],"items":[["Une apprentie disponible le mardi",0],["La salle de conférence",1],["Un budget de 500.00",2],["Un projecteur",1]],"e":"Une tâche a besoin de plusieurs ressources à la fois. Le temps en est une aussi.","d":1},{"id":"re2","c":"re","k":"b","q":"Que montre un organigramme ?","a":["Qui dépend de qui","Quand finit un projet","Combien coûte un service","Où se trouve un dossier"],"e":"Il aide à savoir qui décide et à qui demander un accord.","w":{"1":"C'est le rôle d'un planning ou d'un diagramme de Gantt."}},{"id":"re3","c":"re","k":"b","q":"Que faut-il vérifier avant de confier une tâche à une personne ?","a":["Son temps et ses compétences","Son âge et son adresse","Son salaire et son grade","Son bureau et son téléphone"],"e":"Une personne compétente mais absente ne peut pas tenir le délai."},{"id":"re4","c":"re","k":"b","q":"Qu'est-ce qu'une surcharge ?","a":["Plus de travail que de temps disponible","Une tâche mal rangée","Un délai trop long","Un budget non utilisé"],"e":"On la repère en comparant les heures nécessaires et les heures disponibles."},{"id":"re5","c":"re","k":"t","q":"Un projet demande 30 heures. Trois personnes ont 8 heures chacune. Combien d'heures manque-t-il ?","a":["6 heures","24 heures","22 heures","Aucune"],"e":"8 × 3 = 24 heures disponibles. 30 − 24 = 6 heures.","w":{"1":"C'est le temps disponible, pas l'écart."}},{"id":"re6","c":"re","k":"t","q":"Sana est la seule à connaître le logiciel de paie. Elle part en vacances la semaine des salaires. Que prévoit-on ?","a":["Faire la paie avant, ou former un collègue","Attendre son retour pour payer","Demander à l'apprenti d'essayer seul","Supprimer ses vacances sans discuter"],"e":"Une seule personne pour une tâche clé, c'est un risque. On l'anticipe dans le planning."},{"id":"re7","c":"re","k":"t","q":"Vous voyez lundi que vous ne finirez pas un travail prévu pour vendredi. Que faites-vous ?","a":["J'avertis lundi, avec une proposition","J'avertis vendredi, avec des excuses","Je rends un travail incomplet sans le dire","Je laisse mon collègue le découvrir"],"e":"Plus l'alerte arrive tôt, plus il reste de solutions."},{"id":"re8","c":"re","k":"t","q":"Léa a 5 heures libres, Marc 3 heures. Il faut faire une tâche de 4 heures et une de 3 heures, sans les couper. Quelle répartition fonctionne ?","a":["Léa 4 heures, Marc 3 heures","Léa 3 heures, Marc 4 heures","Léa fait les deux tâches","Marc fait les deux tâches"],"e":"Marc n'a que 3 heures. La tâche de 4 heures revient à Léa, à qui il reste une heure."},{"id":"ev1","c":"ev","k":"b","q":"Par quoi commence l'organisation d'un évènement ?","a":["Définir le but et le public","Envoyer les invitations","Commander le repas","Décorer la salle"],"e":"Le but guide ensuite le lieu, le programme et le budget.","d":1},{"id":"ev2","c":"ev","k":"b","type":"m","q":"À quelle question répond cette information ?","opts":["Pourquoi ?","Qui ?","Combien ?","Comment ?"],"items":[["Remercier les bénévoles",0],["35 personnes de l'association",1],["900.00 au maximum",2],["Un discours, puis un buffet",3]],"e":"Quoi, où et quand complètent la liste des sept questions."},{"id":"ev3","c":"ev","k":"b","q":"Pourquoi demande-t-on au moins deux offres ?","a":["Pour comparer le prix et ce qui est compris","Pour réserver deux fois la salle","Pour retarder la décision","Pour éviter de fixer un budget"],"e":"Le prix le plus bas n'est pas toujours le plus avantageux, si le service n'est pas compris."},{"id":"ev4","c":"ev","k":"b","q":"À quoi sert surtout une check-list ?","a":["À ne rien oublier le jour même","À choisir le but de l'évènement","À calculer les salaires","À remplacer les invitations"],"e":"On coche au fur et à mesure, clés, matériel, boissons, liste des invités."},{"id":"ev5","c":"ev","k":"t","q":"Un buffet coûte 22.00 par personne. Il y a 30 invités, et la salle coûte 150.00. Quel est le coût total ?","a":["810.00","660.00","172.00","5'160.00"],"e":"22.00 × 30 = 660.00. 660.00 + 150.00 = 810.00.","w":{"1":"La salle manque dans ce calcul.","3":"Le prix de la salle est payé une seule fois, pas par personne."}},{"id":"ev6","c":"ev","k":"t","q":"Le traiteur veut le nombre exact de personnes une semaine avant. Quand fixe-t-on la fin des inscriptions ?","a":["Quelques jours avant cette date","Le jour de l'évènement","Le lendemain de l'évènement","Deux jours avant l'évènement"],"e":"Il faut le temps de relancer les personnes qui n'ont pas répondu, puis de confirmer."},{"id":"ev7","c":"ev","k":"t","q":"Une directrice écrit « Il faudrait faire quelque chose pour nos clients au printemps ». Que faites-vous d'abord ?","a":["Je lui pose des questions sur le but et le budget","Je réserve la plus grande salle disponible","J'invite tous les clients par courriel","J'attends le printemps pour lui répondre"],"e":"Sans but, ni public, ni budget, on risque d'organiser autre chose que ce qu'elle souhaite."},{"id":"ev8","c":"ev","k":"t","q":"Une entreprise veut tenir un stand sur une place de la Ville de Genève. Que faut-il prévoir ?","a":["Une autorisation, demandée au moins 30 jours avant","Une simple information le jour même","Un accord oral des commerces voisins","Une annonce sur les réseaux sociaux"],"e":"Une manifestation sur l'espace public demande une autorisation. Le délai entre dans le rétroplanning."},{"id":"en1","c":"en","k":"b","type":"m","q":"Quel domaine cette mesure concerne-t-elle ?","opts":["Transport","Alimentation","Matériel","Déchets"],"items":[["Choisir une salle près de la gare",0],["Proposer des plats de saison",1],["Louer un écran au lieu de l'acheter",2],["Installer des poubelles de tri",3]],"e":"On examine ces quatre domaines pour chaque évènement.","d":1},{"id":"en2","c":"en","k":"b","q":"Quel ordre est le plus efficace ?","a":["Éviter, réutiliser, puis trier","Trier, réutiliser, puis éviter","Acheter, trier, puis éviter","Réutiliser, acheter, puis trier"],"e":"Un déchet évité n'a besoin ni de transport ni de traitement."},{"id":"en3","c":"en","k":"b","q":"Quelle vaisselle est obligatoire pour une manifestation sur l'espace public de la Ville de Genève ?","a":["La vaisselle réutilisable","La vaisselle en carton","La vaisselle en plastique recyclé","Aucune règle n'existe"],"e":"La Ville impose la vaisselle réutilisable, gobelets, assiettes et couverts."},{"id":"en4","c":"en","k":"b","q":"Pourquoi demander une inscription avec le choix du repas ?","a":["Pour commander la bonne quantité","Pour augmenter le prix","Pour allonger la soirée","Pour éviter un discours"],"e":"Moins de restes, moins de gaspillage et un budget mieux tenu."},{"id":"en5","c":"en","k":"t","q":"Sur 40 invités, 30 viendraient en voiture dans une salle isolée, mais 8 dans une salle près de la gare. Que montre cette comparaison ?","a":["Le lieu influence fortement les trajets","Le repas pèse plus que les trajets","Les invités refusent le train","La salle isolée pollue moins"],"e":"Changer de lieu évite 22 trajets en voiture, sans rien demander d'autre aux invités."},{"id":"en6","c":"en","k":"t","q":"Une équipe veut distribuer 200 blocs-notes avec son logo, dont la moitié finit en général à la poubelle. Quelle mesure agit le mieux ?","a":["Renoncer au cadeau ou le donner sur demande","Imprimer le logo en vert","Ajouter un emballage en carton","Commander 400 blocs-notes"],"e":"La mesure la plus efficace évite un objet inutile."},{"id":"en7","c":"en","k":"t","q":"Une séance réunit douze collègues de trois villes pendant une heure. Quelle solution réduit le plus l'impact ?","a":["Une visioconférence","Un déjeuner végétarien","Une salle plus petite","Un programme imprimé recto verso"],"e":"Pour une heure de séance, les trajets sont l'impact principal. La visioconférence les évite tous."},{"id":"en8","c":"en","k":"t","q":"Comment savoir si les mesures ont été utiles ?","a":["Mesurer, par exemple les restes et les trajets","Demander l'avis du traiteur seulement","Regarder le nombre de photos","Attendre l'année suivante"],"e":"Des chiffres simples notés au bilan permettent de comparer avec le prochain évènement."},{"id":"ge1","c":"ge","k":"b","q":"Que note-t-on dans un journal de temps ?","a":["Ce que l'on a fait et la durée","Les absences des collègues","Les rendez-vous de l'an prochain","Le prix de chaque tâche"],"e":"Il montre le temps réel, tâche par tâche.","d":1},{"id":"ge2","c":"ge","k":"b","type":"m","q":"Voleur de temps ou bonne habitude ?","opts":["Voleur de temps","Bonne habitude"],"items":[["Lire chaque notification dès son arrivée",0],["Regrouper ses appels",1],["Tenir une réunion sans ordre du jour",0],["Utiliser un modèle de lettre",1]],"e":"Un voleur de temps interrompt ou fait recommencer. Une bonne habitude évite de répéter."},{"id":"ge3","c":"ge","k":"b","q":"Quel avantage a un agenda partagé ?","a":["On voit les disponibilités des collègues","On reçoit moins de travail","On supprime toutes les réunions","On peut se passer de délais"],"e":"Fixer un rendez-vous demande alors moins d'échanges."},{"id":"ge4","c":"ge","k":"b","q":"Pourquoi regrouper des tâches semblables ?","a":["Pour se concentrer sans changer sans cesse","Pour les rendre plus urgentes","Pour ne plus les contrôler","Pour les confier à un autre service"],"e":"Chaque changement de tâche demande un temps pour se replonger dans le travail."},{"id":"ge5","c":"ge","k":"t","q":"Prévu, 45 minutes. Réel, 70 minutes. Quel est l'écart ?","a":["25 minutes de plus","25 minutes de moins","115 minutes de plus","35 minutes de plus"],"e":"70 − 45 = 25 minutes de plus que prévu."},{"id":"ge6","c":"ge","k":"t","q":"Un modèle fait gagner 8 minutes par lettre. Vous écrivez 15 lettres par mois. Combien de temps gagnez-vous ?","a":["2 heures","23 minutes","1 heure","4 heures"],"e":"8 × 15 = 120 minutes, donc 2 heures par mois.","w":{"1":"Il faut multiplier, pas additionner."}},{"id":"ge7","c":"ge","k":"t","q":"Un employé perd du temps à chercher ses fichiers. Quelle mesure traite la cause ?","a":["Adopter un classement et des noms clairs","Travailler une heure de plus","Acheter un écran plus grand","Demander moins de travail"],"e":"Un classement commun évite la recherche. Les autres idées laissent le problème en place."},{"id":"ge8","c":"ge","k":"t","q":"Vous décidez de lire vos courriels à 9 h et à 15 h. Que faites-vous après deux semaines ?","a":["Je compare mon temps avec celui d'avant","J'ajoute cinq nouvelles mesures","J'arrête, car deux semaines suffisent","Je supprime ma messagerie"],"e":"On contrôle l'effet, puis on garde, on adapte ou on abandonne la mesure."}],"cas_final":{"texte":"Situation fictive. Noé, apprenti chez Alvéo SA, prépare une matinée d'information pour 24 clients, le vendredi 12 novembre 2027. Le café et les croissants coûtent 9.00 par personne, la salle 120.00. Les invitations partent quatre semaines avant. Le jour où il commence, il doit aussi envoyer à midi une facture attendue par un client et ranger une armoire.","questions":[{"id":"fi1","c":"pr","k":"t","q":"Il est 10 h. Par quoi Noé commence-t-il ?","a":["La facture","L'armoire","Les croissants","La décoration de la salle"],"e":"Le délai est proche et un client attend. La facture est urgente et importante."},{"id":"fi2","c":"pl","k":"t","q":"À quelle date envoie-t-il les invitations ?","a":["Le 15 octobre","Le 22 octobre","Le 8 octobre","Le 10 décembre"],"e":"Quatre semaines font 28 jours. Du 12 novembre, on remonte au vendredi 15 octobre.","w":{"1":"Il n'y a que trois semaines entre le 22 octobre et le 12 novembre."}},{"id":"fi3","c":"ev","k":"t","q":"Quel est le coût total de la matinée ?","a":["336.00","216.00","129.00","3'096.00"],"e":"9.00 × 24 = 216.00. 216.00 + 120.00 = 336.00.","w":{"1":"La salle n'est pas comptée."}},{"id":"fi4","c":"en","k":"t","q":"Quelle mesure réduit les déchets dès le départ ?","a":["De vraies tasses et une commande selon les inscriptions","Des gobelets jetables et une poubelle de tri","Des croissants emballés un par un","Une commande pour 40 personnes, par sécurité"],"e":"On évite les gobelets jetables et les restes. Le tri vient après."}]}}</script>
+<script>
+(function(){
+"use strict";
+var CLE = "maitrise-organisation-du-travail:v1";
+var D = JSON.parse(document.getElementById("mm-donnees").textContent);
+var COMPETENCES = D.competences, QUESTIONS = D.questions, CAS_FINAL = D.cas_final;
+var CFG = Object.assign({cible:3,focus:2,parFocus:3,revisions:2,ok2:2,ok3:3}, D.config || {});
+var CIBLE = CFG.cible, memoire = null;
+var LIBELLES = ["À découvrir","Premiers pas","En progrès","Acquis","Solide dans le temps","Validé à l'oral"];
+function lire(){ try { var s = localStorage.getItem(CLE); if (s) return JSON.parse(s); } catch(e){} return memoire; }
+function ecrire(){ memoire = S; try { localStorage.setItem(CLE, JSON.stringify(S)); } catch(e){} }
+function neuf(){ var a = {}; COMPETENCES.forEach(function(c){ a[c.id] = []; }); return {v:1, diag:false, att:a, seen:{}, off:0, final:null, lu:{}, dok:{}}; }
+var S = lire() || neuf();
+COMPETENCES.forEach(function(c){ if (!S.att[c.id]) S.att[c.id] = []; });
+if (!S.lu) S.lu = {}; if (!S.dok) S.dok = {};
+/* Carte des notions (26.12.2026). Active seulement si le chapitre déclare des prérequis (pre) ou des leçons (lecon). Sinon, rien ne change. */
+var CARTE = COMPETENCES.some(function(c){ return (c.pre && c.pre.length) || c.lecon; });
+var app = document.getElementById("mm-app");
+var PARID = {}; QUESTIONS.concat(CAS_FINAL ? CAS_FINAL.questions : []).forEach(function(q){ PARID[q.id] = q; });
+function aujourdhui(){ var d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000) + (S.off || 0); }
+function el(t, a, k){ var e = document.createElement(t); if (a) for (var n in a){ if (n === "text") e.textContent = a[n]; else if (n === "cls") e.className = a[n]; else if (n.slice(0,2) === "on") e.addEventListener(n.slice(2), a[n]); else e.setAttribute(n, a[n]); } (k || []).forEach(function(c){ if (c) e.appendChild(typeof c === "string" ? document.createTextNode(c) : c); }); return e; }
+function melange(a){ a = a.slice(); for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function comp(id){ for (var i = 0; i < COMPETENCES.length; i++) if (COMPETENCES[i].id === id) return COMPETENCES[i]; }
+function vider(){ app.innerHTML = ""; window.scrollTo(0, 0); }
+
+/* ---------- niveaux, recalculés à partir de l'historique ---------- */
+function niveau(cid){
+  var A = S.att[cid] || []; if (!A.length) return 0;
+  var ok = A.filter(function(x){ return x.ok; });
+  var jours = {}; ok.forEach(function(x){ jours[x.d] = 1; }); var nj = Object.keys(jours).length;
+  var der = A.slice(-4), taux = der.filter(function(x){ return x.ok; }).length / der.length;
+  var L = 0;
+  if (ok.length >= 1) L = 1;
+  if (ok.length >= CFG.ok2 && taux >= 0.5 && ok.some(function(x){ return !x.h; })) L = 2;
+  if (L >= 2 && nj >= 2 && taux >= 0.75 && ok.length >= CFG.ok3) L = 3;
+  if (L >= 3 && nj >= 3 && taux >= 0.75 && ok.some(function(x){ return x.k === "t" && !x.h; }) && ok.some(function(x){ return x.rv; })) L = 4;
+  return L;
+}
+function attendUnJour(cid){
+  var A = S.att[cid] || [], ok = A.filter(function(x){ return x.ok; }), jours = {}; ok.forEach(function(x){ jours[x.d] = 1; });
+  var der = A.slice(-4), taux = der.length ? der.filter(function(x){ return x.ok; }).length / der.length : 0, L = niveau(cid), nj = Object.keys(jours).length;
+  return (L === 2 && nj < 2 && taux >= 0.75 && ok.length >= CFG.ok3) || (L === 3 && nj < 3 && taux >= 0.75);
+}
+function base(cid){ return niveau(cid) >= 2 || !!S.dok[cid]; }
+function ouvert(cid){ if (!CARTE) return true; return (S.att[cid] || []).length > 0 || (comp(cid).pre || []).every(base); }  /* une notion déjà travaillée reste ouverte (progressions antérieures à la carte) */
+function ouverts(){ var o = {}; COMPETENCES.forEach(function(c){ o[c.id] = ouvert(c.id); }); return o; }
+var PROF = {}; function prof(cid){ if (PROF[cid] !== undefined) return PROF[cid]; PROF[cid] = 0; var p = comp(cid).pre || []; var m = p.length ? 1 + Math.max.apply(null, p.map(prof)) : 0; PROF[cid] = m; return m; }
+function etatNotion(cid){ var L = niveau(cid); if (L >= CIBLE) return "acquis"; if (L >= 1 || S.dok[cid]) return "encours"; return ouvert(cid) ? "dispo" : "verrou"; }
+var LIB_ETAT = {acquis:"Acquis", encours:"En cours", dispo:"Disponible", verrou:"À débloquer"};
+function debloque(cid){ return COMPETENCES.filter(function(c){ return (c.pre || []).indexOf(cid) >= 0; }); }
+function niveaux(){ var o = {}; COMPETENCES.forEach(function(c){ o[c.id] = niveau(c.id); }); return o; }
+function noter(q, ok, o){ S.att[q.c].push({d:aujourdhui(), ok:ok, k:q.k, h:!!o.h, rv:!!o.rv}); S.seen[q.id] = aujourdhui(); ecrire(); }
+
+/* ---------- choix des questions ---------- */
+function reserve(cid){ return QUESTIONS.filter(function(q){ return q.c === cid; }); }
+function choisir(cid, n, exclure){
+  var L = niveau(cid), t = aujourdhui();
+  var p = melange(reserve(cid).filter(function(q){ return !exclure[q.id]; })).sort(function(a, b){
+    var sa = S.seen[a.id] === undefined ? -1 : S.seen[a.id], sb = S.seen[b.id] === undefined ? -1 : S.seen[b.id];
+    var ta = sa === t ? 1 : 0, tb = sb === t ? 1 : 0; if (ta !== tb) return ta - tb;
+    var ka = L < 2 ? (a.k === "b" ? 0 : 1) : (a.k === "t" ? 0 : 1), kb = L < 2 ? (b.k === "b" ? 0 : 1) : (b.k === "t" ? 0 : 1); if (ka !== kb) return ka - kb;
+    return sa - sb;
+  });
+  var r = p.slice(0, n); r.sort(function(a, b){ return (a.k === "b" ? 0 : 1) - (b.k === "b" ? 0 : 1); });
+  r.forEach(function(q){ exclure[q.id] = 1; }); return r;
+}
+function dernierJour(cid){ var A = S.att[cid]; return A.length ? A[A.length - 1].d : -1; }
+function seance(seule){
+  var lv = niveaux(), ex = {}, focus = [];
+  if (seule) focus = [seule];
+  else {
+    var ordre = COMPETENCES.slice();
+    if (CARTE) ordre = ordre.filter(function(c){ return ouvert(c.id); }).sort(function(a, b){ return ((lv[a.id] > 0 ? 0 : 1) - (lv[b.id] > 0 ? 0 : 1)) || (prof(a.id) - prof(b.id)) || (COMPETENCES.indexOf(a) - COMPETENCES.indexOf(b)); });
+    ordre.forEach(function(c){ if (focus.length < CFG.focus && lv[c.id] < CIBLE) focus.push(c.id); });
+    if (!focus.length){ var bas = COMPETENCES.filter(function(c){ return ouvert(c.id); }).sort(function(a, b){ return lv[a.id] - lv[b.id]; })[0]; if (lv[bas.id] < 4) focus = [bas.id]; }
+  }
+  var par = seule ? 6 : (focus.length === 1 ? CFG.parFocus * CFG.focus : CFG.parFocus);
+  var groupes = focus.map(function(f){ return choisir(f, par, ex).map(function(q){ return {q:q, rv:false}; }); });
+  var items = [], mx = Math.max.apply(null, groupes.map(function(g){ return g.length; }).concat([0]));
+  for (var i = 0; i < mx; i++) groupes.forEach(function(g){ if (g[i]) items.push(g[i]); });
+  var autres = COMPETENCES.filter(function(c){ return focus.indexOf(c.id) < 0 && S.att[c.id].length; }).sort(function(a, b){ return dernierJour(a.id) - dernierJour(b.id); });
+  var nrev = focus.length ? CFG.revisions : 8, rev = [], k = 0;
+  while (rev.length < nrev && autres.length && k < 20){ var c = autres[k % autres.length]; var pris = choisir(c.id, 1, ex); if (pris.length) rev.push(pris[0]); k++; }
+  var R = rev.map(function(q){ return {q:q, rv:true}; });
+  if (!focus.length) return {focus:[], items:melange(R)};
+  R.forEach(function(r, j){ var pos = Math.round((j + 1) * items.length / (R.length + 1)) + j; items.splice(Math.min(pos, items.length), 0, r); });
+  return {focus:focus, items:items};
+}
+
+/* ---------- carte des compétences ---------- */
+function cases(L){ var d = el("div", {cls:"mm-cases", "aria-hidden":"true"}); for (var i = 1; i <= 5; i++) d.appendChild(el("span", {cls:"mm-case" + (i <= L ? " mm-on" : "") + (i === CIBLE ? " mm-cible" : "")})); return d; }
+function accueil(msg){
+  vider(); var lv = niveaux();
+  if (!S.diag){
+    app.appendChild(el("section", {cls:"mm-carte"}, [
+      el("h2", {text:"Où en êtes-vous\u00a0?"}),
+      el("p", {text:"Ce parcours vous fait travailler les " + COMPETENCES.length + " compétences du chapitre jusqu'à ce qu'elles soient acquises, en quelques séances de dix minutes."}),
+      el("p", {text:"On commence par " + COMPETENCES.length + " questions, une par compétence, pour voir ce que vous savez déjà. Répondez seul·e, sans votre dossier. Se tromper ici n'a aucune conséquence."}),
+      CARTE ? el("p", {text:"Les notions du chapitre forment une carte. Chacune s'appuie sur les précédentes. Ce que vous savez déjà ouvre directement les notions suivantes, et chaque nouvelle notion commence par une courte leçon."}) : null,
+      el("div", {cls:"mm-rang"}, [el("button", {cls:"mm-btn", type:"button", text:"Commencer le diagnostic →", onclick:diagnostic})])
+    ])); outils(); return;
+  }
+  var somme = 0; COMPETENCES.forEach(function(c){ somme += Math.min(lv[c.id], CIBLE); });
+  var pct = Math.round(somme / (COMPETENCES.length * CIBLE) * 100);
+  var tout = COMPETENCES.every(function(c){ return lv[c.id] >= CIBLE; });
+  var s = seance(null);
+  var carte = el("section", {cls:"mm-carte"});
+  if (msg) carte.appendChild(el("p", {text:msg}));
+  carte.appendChild(el("h2", {text:CARTE ? "Ma carte des notions" : "Ma carte de compétences"}));
+  carte.appendChild(el("div", {cls:"mm-global"}, [el("div", {cls:"mm-piste", role:"img", "aria-label":"Objectif du chapitre atteint à " + pct + " %"}, [el("div", {cls:"mm-plein", style:"width:" + pct + "%"})]), el("span", {cls:"mm-pct", text:pct + " %"})]));
+  if (CARTE){ carte.appendChild(graphe(s)); carte.appendChild(el("h3", {style:"margin:22px 0 0;font-size:1.1rem", text:"Mes niveaux"})); }
+  COMPETENCES.forEach(function(c){
+    var L = lv[c.id], ouv = ouvert(c.id);
+    var nom = el("div", {cls:"mm-nom"}, [c.nom + " ", c.cours ? el("small", {text:"(cours " + c.cours + ")"}) : null]);
+    if (s.focus.indexOf(c.id) >= 0) nom.appendChild(el("span", {cls:"mm-suite", text:"prochaine séance"}));
+    carte.appendChild(el("div", {cls:"mm-comp"}, [
+      nom,
+      ouv ? el("button", {cls:"mm-petit", type:"button", text:"S'entraîner", "aria-label":"S'entraîner, " + c.nom, onclick:function(){ lancer(c.id); }})
+          : el("span", {cls:"mm-libniv", style:"grid-column:2;grid-row:1/3", text:"À débloquer"}),
+      el("div", {cls:"mm-niv"}, [cases(L), el("span", {cls:"mm-libniv", text:"Niveau " + L + " sur 5, " + LIBELLES[L].toLowerCase()})])
+    ]));
+  });
+  var bf = el("button", {cls:"mm-btn mm-second", type:"button", text:tout ? "Évaluation finale →" : "Évaluation finale (à débloquer)", onclick:finale});
+  if (!tout || !CAS_FINAL){ bf.disabled = true; bf.title = "Toutes les compétences doivent atteindre le niveau " + CIBLE + "."; }
+  carte.appendChild(el("div", {cls:"mm-rang"}, [el("button", {cls:"mm-btn", type:"button", text:"Séance du jour →", onclick:function(){ lancer(null); }}), bf]));
+  if (S.final && S.final.ok) carte.appendChild(el("p", {cls:"mm-doux", style:"margin-top:12px", text:"Évaluation finale réussie (" + S.final.score + " sur " + S.final.sur + "). Continuez les séances pour garder vos acquis."}));
+  app.appendChild(carte);
+  if (CARTE) tracerLiens();
+  var leg = el("ul", {cls:"mm-legende"});
+  [["1","au moins une bonne réponse"],["2",CFG.ok2 + " bonnes réponses, dont une sans indice"],["3","réussi lors de deux jours différents, avec au moins " + CFG.ok3 + " bonnes réponses. C'est l'objectif du chapitre (case bordée de noir)"],["4","réussi lors de trois jours différents, avec une question difficile et une révision"],["5","validé à l'oral avec votre enseignant"]].forEach(function(x){ leg.appendChild(el("li", {text:"Niveau " + x[0] + ", " + x[1] + "."})); });
+  app.appendChild(el("section", {cls:"mm-carte"}, [el("h2", {text:"Comment monter de niveau\u00a0?"}), el("p", {cls:"mm-doux", text:"Les niveaux se gagnent en répondant juste plusieurs fois, sur plusieurs jours. Des questions sur les compétences déjà travaillées reviennent sans prévenir. Si vous ne les réussissez plus, le niveau redescend. Votre progression reste sur cet appareil. Pour la reprendre ailleurs, utilisez «\u00a0Transférer ma progression\u00a0» sur l'accueil d'Espace cours."}), leg]));
+  outils();
+}
+
+/* ---------- carte des notions (graphe des prérequis) ---------- */
+var CHOIX = null;
+function graphe(s){
+  var g = el("div", {cls:"mm-graphe", id:"mm-graphe"}), couches = [];
+  COMPETENCES.forEach(function(c){ var p = prof(c.id); (couches[p] = couches[p] || []).push(c); });
+  /* ordre dans chaque rangée selon la position moyenne des prérequis, pour éviter que les liens se croisent */
+  var pos = {};
+  couches.forEach(function(couche, k){
+    if (k > 0) couche.sort(function(a, b){
+      function m(c){ var p = (c.pre || []).filter(function(x){ return pos[x] !== undefined; }); return p.length ? p.reduce(function(s, x){ return s + pos[x]; }, 0) / p.length : 0.5; }
+      return m(a) - m(b);
+    });
+    couche.forEach(function(c, i){ pos[c.id] = (i + 0.5) / couche.length; });
+  });
+  if (!CHOIX || !comp(CHOIX)) CHOIX = s.focus[0] || COMPETENCES[0].id;
+  g.appendChild(document.createElementNS("http://www.w3.org/2000/svg", "svg")).setAttribute("aria-hidden", "true");
+  couches.forEach(function(couche){
+    var r = el("div", {cls:"mm-couche"});
+    couche.forEach(function(c){
+      var e = etatNotion(c.id);
+      r.appendChild(el("button", {cls:"mm-noeud mm-" + e, type:"button", "data-id":c.id, "aria-pressed":String(c.id === CHOIX), "aria-label":c.nom + ", " + LIB_ETAT[e], onclick:function(){ CHOIX = c.id; Array.prototype.forEach.call(document.querySelectorAll(".mm-noeud"), function(x){ x.setAttribute("aria-pressed", String(x.getAttribute("data-id") === c.id)); }); var ancien = document.querySelector(".mm-detail"); if (ancien) ancien.parentNode.replaceChild(detail(c.id), ancien); }}, [c.nom, el("small", {text:(e === "verrou" ? "🔒 " : e === "acquis" ? "✓ " : "") + LIB_ETAT[e]})]));
+    });
+    g.appendChild(r);
+  });
+  var bloc = el("div", {}, [g]);
+  var leg = el("ul", {cls:"mm-etats", "aria-label":"Légende"});
+  ["acquis","encours","dispo","verrou"].forEach(function(e){ leg.appendChild(el("li", {}, [el("span", {cls:"mm-pastille mm-" + e, "aria-hidden":"true"}), LIB_ETAT[e]])); });
+  bloc.appendChild(leg);
+  bloc.appendChild(detail(CHOIX));
+  return bloc;
+}
+function nomsListe(l){ return l.map(function(c){ return c.nom; }).join(", "); }
+function detail(cid){
+  var c = comp(cid), e = etatNotion(cid), d = el("div", {cls:"mm-detail", "aria-live":"polite"});
+  d.appendChild(el("span", {cls:"mm-theme", text:LIB_ETAT[e]}));
+  d.appendChild(el("h3", {style:"margin-top:10px", text:c.nom}));
+  if (c.lecon && c.lecon.objectif) d.appendChild(el("p", {text:"Objectif. " + c.lecon.objectif}));
+  var pre = (c.pre || []).map(comp);
+  if (pre.length) d.appendChild(el("p", {cls:"mm-doux", text:"S'appuie sur " + nomsListe(pre) + "."}));
+  var sui = debloque(cid);
+  if (sui.length) d.appendChild(el("p", {cls:"mm-doux", text:"Ouvre ensuite " + nomsListe(sui) + "."}));
+  if (e === "verrou"){
+    var manque = pre.filter(function(p){ return !base(p.id); });
+    d.appendChild(el("p", {text:"Pour l'ouvrir, atteignez le niveau 2 en " + nomsListe(manque) + "."}));
+  } else {
+    var rang = el("div", {cls:"mm-rang", style:"margin-top:10px"});
+    if (c.lecon) rang.appendChild(el("button", {cls:"mm-petit", type:"button", text:S.lu[cid] !== undefined ? "Revoir la leçon" : "Voir la leçon", onclick:function(){ lecon(cid, true); }}));
+    rang.appendChild(el("button", {cls:"mm-petit", type:"button", text:"S'entraîner sur cette notion", onclick:function(){ lancer(cid); }}));
+    d.appendChild(rang);
+  }
+  return d;
+}
+function tracerLiens(){
+  var g = document.getElementById("mm-graphe"); if (!g) return;
+  var svg = g.querySelector("svg"), b = g.getBoundingClientRect(); svg.innerHTML = "";
+  COMPETENCES.forEach(function(c){
+    var n = g.querySelector('[data-id="' + c.id + '"]'); if (!n) return; var r = n.getBoundingClientRect();
+    (c.pre || []).forEach(function(pid){
+      var m = g.querySelector('[data-id="' + pid + '"]'); if (!m) return; var q = m.getBoundingClientRect();
+      var x1 = q.left + q.width / 2 - b.left, y1 = q.bottom - b.top, x2 = r.left + r.width / 2 - b.left, y2 = r.top - b.top, ym = (y1 + y2) / 2;
+      var path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      path.setAttribute("d", "M" + x1 + " " + y1 + " C" + x1 + " " + ym + " " + x2 + " " + ym + " " + x2 + " " + y2); svg.appendChild(path);
+    });
+  });
+}
+addEventListener("resize", function(){ if (!R) tracerLiens(); });
+function lecon(cid, seule){
+  vider(); var c = comp(cid), L = c.lecon; S.lu[cid] = aujourdhui(); ecrire();
+  var pts = el("ul"); L.points.forEach(function(t){ pts.appendChild(el("li", {text:t})); });
+  var et = el("ol"); L.exemple.etapes.forEach(function(t){ et.appendChild(el("li", {text:t})); });
+  var carte = el("section", {cls:"mm-carte mm-lecon"}, [
+    R && !seule ? el("div", {cls:"mm-avance"}, [el("span", {text:"Nouvelle notion"}), el("span", {text:"Leçon"})]) : null,
+    el("span", {cls:"mm-theme", text:c.nom}),
+    el("h2", {style:"margin-top:12px", text:"Ce que vous allez apprendre"}),
+    el("p", {text:L.objectif}),
+    el("h3", {text:"L'essentiel"}), pts,
+    el("h3", {text:"Exemple commenté"}),
+    el("div", {cls:"mm-exemple"}, [el("p", {style:"font-weight:600", text:L.exemple.situation}), et]),
+    L.guide && !seule ? el("p", {cls:"mm-doux", style:"margin-top:14px", text:"À vous maintenant. La première question est accompagnée d'un indice."}) : null
+  ]);
+  var b = seule ? el("button", {cls:"mm-btn", type:"button", text:"Retour à ma carte →", onclick:function(){ accueil(); }})
+                : el("button", {cls:"mm-btn", type:"button", text:"J'ai compris, à moi →", onclick:function(){ R.i++; var n2 = R.items[R.i]; if (n2 && n2.guidee) R.indice = true; suivante(); }});
+  carte.appendChild(el("div", {cls:"mm-rang"}, [b]));
+  app.appendChild(carte); b.focus();
+}
+
+/* ---------- moteur des questions ---------- */
+var R = null;
+function diagnostic(){
+  var items = COMPETENCES.map(function(c){ return {q:QUESTIONS.filter(function(x){ return x.c === c.id && x.d; })[0], rv:false}; }).filter(function(it){ return it.q; });
+  R = {mode:"diag", items:items, i:0, ok:0, avant:niveaux(), ouv:ouverts(), serie:{}}; suivante();
+}
+function lancer(seule){
+  if (seule && !ouvert(seule)){ accueil("Cette notion est encore verrouillée."); return; }
+  var s = seance(seule);
+  if (!s.items.length){ accueil("Aucune question disponible pour le moment."); return; }
+  if (CARTE){
+    var avec = [], faite = {};
+    s.items.forEach(function(it){
+      var c = comp(it.q.c);
+      if (!it.rv && !faite[c.id] && c.lecon && S.lu[c.id] === undefined && !S.dok[c.id] && niveau(c.id) < 2){
+        faite[c.id] = 1; avec.push({lecon:c.id});
+        if (c.lecon.guide) avec.push({q:Object.assign({c:c.id, k:"b"}, c.lecon.guide), rv:false, guidee:true});
+      }
+      avec.push(it);
+    });
+    s.items = avec;
+  }
+  R = {mode:"seance", items:s.items, i:0, ok:0, avant:niveaux(), ouv:ouverts(), serie:{}, indice:false, pris:{}};
+  s.items.forEach(function(it){ if (it.q) R.pris[it.q.id] = 1; }); suivante();
+}
+function finale(){
+  var items = [];
+  COMPETENCES.forEach(function(c){ var p = reserve(c.id).filter(function(q){ return q.k === "t"; }); var q = melange(p).sort(function(a, b){ return (S.seen[a.id] === aujourdhui() ? 1 : 0) - (S.seen[b.id] === aujourdhui() ? 1 : 0); })[0]; if (q) items.push({q:q, rv:true}); });
+  items = melange(items);
+  CAS_FINAL.questions.forEach(function(q){ items.push({q:q, rv:true, cas:true}); });
+  R = {mode:"finale", items:items, i:0, ok:0, avant:niveaux(), serie:{}}; suivante();
+}
+function nbQuestions(){ return R.items.filter(function(x){ return x.q; }).length; }
+function suivante(){ if (R.i >= R.items.length){ bilan(); return; } var it = R.items[R.i]; if (it.lecon) lecon(it.lecon, false); else if (it.rappel) rappel(it.rappel, it.base); else question(it); }
+function rappel(cid, bas){
+  vider(); var c = comp(cid), ul = el("ul", {cls:"mm-rappel"}); c.rappel.forEach(function(t){ ul.appendChild(el("li", {text:t})); });
+  app.appendChild(el("section", {cls:"mm-carte"}, [
+    el("span", {cls:"mm-theme", text:c.nom}),
+    el("h2", {style:"margin-top:12px", text:"Petit rappel avant de continuer"}),
+    el("p", {cls:"mm-doux", text:"Deux erreurs de suite sur cette compétence. Relisez l'essentiel, puis réessayez."}), ul,
+    bas ? el("p", {text:"Cette notion s'appuie sur «\u00a0" + comp(bas).nom + "\u00a0». La prochaine question vérifie cette base."}) : null,
+    el("div", {cls:"mm-rang"}, [el("button", {cls:"mm-btn", type:"button", text:"J'ai lu, je continue →", onclick:function(){ R.i++; suivante(); }})])
+  ]));
+  app.querySelector(".mm-btn").focus();
+}
+function question(it){
+  vider(); var q = it.q, c = comp(q.c), total = nbQuestions();
+  var n = R.items.slice(0, R.i + 1).filter(function(x){ return x.q; }).length;
+  var titre = R.mode === "diag" ? "Diagnostic" : R.mode === "finale" ? "Évaluation finale" : "Séance";
+  var carte = el("section", {cls:"mm-carte"});
+  carte.appendChild(el("div", {cls:"mm-avance"}, [el("span", {text:titre}), el("span", {text:"Question " + n + " sur " + total})]));
+  carte.appendChild(el("span", {cls:"mm-theme", text:it.cas ? "Cas pratique" : c.nom}));
+  if (it.cas) carte.appendChild(el("div", {cls:"mm-cas", text:CAS_FINAL.texte}));
+  carte.appendChild(el("div", {cls:"mm-q", id:"mm-enonce", text:q.q}));
+  var etat = {sel:null, indice:false, fini:false}, zone, listes = [];
+  if (q.type === "m"){
+    zone = el("div");
+    q.items.forEach(function(item){
+      var s = el("select", {"aria-label":item[0]}); s.appendChild(el("option", {value:"", text:"Choisir…"}));
+      q.opts.forEach(function(o, oi){ s.appendChild(el("option", {value:String(oi), text:o})); });
+      s.addEventListener("change", pret); listes.push(s);
+      zone.appendChild(el("div", {cls:"mm-item"}, [el("span", {text:item[0]}), s]));
+    });
+  } else {
+    zone = el("div", {cls:"mm-choix", role:"radiogroup", "aria-labelledby":"mm-enonce"});
+    melange(q.a.map(function(t, i){ return i; })).forEach(function(i){
+      var b = el("button", {cls:"mm-c", type:"button", role:"radio", "aria-checked":"false", text:q.a[i], onclick:function(){
+        if (etat.fini) return; etat.sel = i;
+        Array.prototype.forEach.call(zone.children, function(x){ x.classList.remove("mm-sel"); x.setAttribute("aria-checked", "false"); });
+        b.classList.add("mm-sel"); b.setAttribute("aria-checked", "true"); pret();
+      }});
+      b.dataset.i = i; zone.appendChild(b);
+    });
+  }
+  carte.appendChild(zone);
+  var boite = el("div"); carte.appendChild(boite);
+  if (q.h && R.mode === "seance"){
+    if (R.indice || niveau(q.c) < 1){ etat.indice = true; boite.appendChild(el("div", {cls:"mm-indice", text:"Indice. " + q.h})); }
+    else boite.appendChild(el("button", {cls:"mm-petit", type:"button", style:"margin-top:12px", text:"Voir un indice", onclick:function(){ etat.indice = true; boite.innerHTML = ""; boite.appendChild(el("div", {cls:"mm-indice", text:"Indice. " + q.h})); }}));
+  }
+  var bSur = el("button", {cls:"mm-btn", type:"button", text:R.mode === "diag" ? "Valider" : "Valider, je suis sûr·e", onclick:function(){ valider(true); }});
+  var bPas = el("button", {cls:"mm-btn mm-second", type:"button", text:"Valider, pas sûr·e", onclick:function(){ valider(false); }});
+  bSur.disabled = true; bPas.disabled = true;
+  var actions = el("div", {cls:"mm-rang"}, [bSur, R.mode === "diag" ? null : bPas]);
+  carte.appendChild(actions);
+  var fb = el("div", {"aria-live":"polite"}); carte.appendChild(fb);
+  app.appendChild(carte);
+  function pret(){ var ok = q.type === "m" ? listes.every(function(s){ return s.value !== ""; }) : etat.sel !== null; bSur.disabled = !ok; bPas.disabled = !ok; }
+  function valider(sur){
+    if (etat.fini) return; etat.fini = true; actions.remove();
+    var ok, pourquoi = null;
+    if (q.type === "m"){
+      ok = true;
+      listes.forEach(function(s, ix){ var bon = Number(s.value) === q.items[ix][1]; s.disabled = true; s.classList.add(bon ? "mm-juste" : "mm-faux"); if (!bon){ ok = false; s.parentNode.appendChild(el("span", {cls:"mm-attendu", text:"Réponse attendue, " + q.opts[q.items[ix][1]]})); } });
+    } else {
+      ok = etat.sel === 0;
+      Array.prototype.forEach.call(zone.children, function(b){ b.disabled = true; var i = Number(b.dataset.i); if (i === 0) b.classList.add("mm-juste"); else if (i === etat.sel) b.classList.add("mm-faux"); });
+      if (!ok && q.w && q.w[etat.sel]) pourquoi = q.w[etat.sel];
+    }
+    noter(q, ok, {h:etat.indice, rv:it.rv});
+    if (R.mode === "diag" && ok){ S.dok[q.c] = 1; ecrire(); }
+    if (ok) R.ok++;
+    var r = el("div", {cls:"mm-retour " + (ok ? "mm-ok" : "mm-ko")}, [el("strong", {text:ok ? "Juste." : "Pas encore."})]);
+    if (pourquoi) r.appendChild(el("p", {text:"Votre réponse. " + pourquoi}));
+    r.appendChild(el("p", {text:q.e}));
+    if (!ok && sur && R.mode !== "diag") r.appendChild(el("p", {text:"Vous étiez sûr·e de vous. Lisez bien l'explication, ce genre d'erreur est souvent celui qu'on retient le mieux ensuite."}));
+    if (ok && !sur) r.appendChild(el("p", {text:"Juste, mais vous n'étiez pas sûr·e. Cette question reviendra pour consolider."}));
+    fb.appendChild(r);
+    R.indice = false;
+    if (R.mode === "seance" && !it.rv && !it.base){
+      R.serie[q.c] = ok ? 0 : (R.serie[q.c] || 0) + 1;
+      if (R.serie[q.c] >= 2){
+        R.serie[q.c] = 0;
+        var g = reserve(q.c).filter(function(x){ return !R.pris[x.id] && x.k === "b"; }), guidee = g.filter(function(x){ return x.h; })[0] || g[0];
+        var bas = null;
+        if (CARTE) (comp(q.c).pre || []).forEach(function(p){ if (niveau(p) < CIBLE && (!bas || niveau(p) < niveau(bas))) bas = p; });
+        var qb = bas ? reserve(bas).filter(function(x){ return !R.pris[x.id] && x.k === "b"; })[0] : null;
+        var ajout = [{rappel:q.c, base:qb ? bas : null}];
+        if (qb){ R.pris[qb.id] = 1; ajout.push({q:qb, rv:false, base:bas}); }
+        if (guidee){ R.pris[guidee.id] = 1; ajout.push({q:guidee, rv:false, guidee:true}); }
+        Array.prototype.splice.apply(R.items, [R.i + 1, 0].concat(ajout));
+      }
+    }
+    var b = el("button", {cls:"mm-btn", type:"button", text:R.i + 1 >= R.items.length ? "Voir le bilan →" : "Continuer →", onclick:function(){ R.i++; var n2 = R.items[R.i]; if (n2 && n2.guidee) R.indice = true; suivante(); }});
+    fb.appendChild(el("div", {cls:"mm-rang"}, [b])); b.focus();
+  }
+}
+function bilan(){
+  vider(); var apres = niveaux(), n = nbQuestions(), carte = el("section", {cls:"mm-carte"});
+  if (R.mode === "finale"){
+    var seuil = Math.ceil(n * 0.75), reussi = R.ok >= seuil;
+    S.final = {ok:reussi || !!(S.final && S.final.ok), score:R.ok, sur:n, d:aujourdhui()}; ecrire();
+    carte.appendChild(el("h2", {text:reussi ? "Chapitre validé" : "Pas encore validé"}));
+    carte.appendChild(el("p", {text:R.ok + " réponses justes sur " + n + ". Il en faut au moins " + seuil + "."}));
+    carte.appendChild(el("p", {text:reussi ? "Vous maîtrisez les compétences du chapitre. Le niveau 5 se valide à l'oral avec votre enseignant." : "Reprenez les séances du jour. L'évaluation finale reste disponible tant que vos compétences sont au niveau " + CIBLE + "."}));
+  } else {
+    if (R.mode === "diag"){ S.diag = true; ecrire(); }
+    carte.appendChild(el("h2", {text:R.mode === "diag" ? "Voici votre point de départ" : "Bilan de la séance"}));
+    carte.appendChild(el("p", {text:R.ok + " réponses justes sur " + n + "."}));
+    var ul = el("ul", {cls:"mm-changes"}), change = false;
+    COMPETENCES.forEach(function(c){ var a = R.avant[c.id], b = apres[c.id]; if (a !== b){ change = true; ul.appendChild(el("li", {text:c.nom + ", niveau " + a + " → " + b + (b > a ? ", en hausse" : ", en baisse")})); } });
+    if (change) carte.appendChild(ul); else if (R.mode !== "diag") carte.appendChild(el("p", {cls:"mm-doux", text:"Pas de changement de niveau cette fois."}));
+    if (CARTE){ var nouv = COMPETENCES.filter(function(c){ return !R.ouv[c.id] && ouvert(c.id); }); if (nouv.length) carte.appendChild(el("p", {style:"font-weight:600", text:(nouv.length > 1 ? "Nouvelles notions ouvertes, " : "Nouvelle notion ouverte, ") + nomsListe(nouv) + "."})); }
+    var attente = COMPETENCES.filter(function(c){ return attendUnJour(c.id); });
+    if (attente.length) carte.appendChild(el("p", {text:"Prêt pour le niveau suivant en " + attente.map(function(c){ return c.nom; }).join(", ") + ". Il faut le confirmer un autre jour. Revenez demain, la mémoire se consolide entre deux séances."}));
+  }
+  carte.appendChild(el("div", {cls:"mm-rang"}, [el("button", {cls:"mm-btn", type:"button", text:"Retour à ma carte →", onclick:function(){ R = null; accueil(); }})]));
+  app.appendChild(carte); carte.querySelector(".mm-btn").focus();
+}
+
+/* ---------- outils de l'enseignant, visibles seulement avec #enseignant à la fin de l'adresse ---------- */
+var confirmer = false;
+function outils(){
+  var f = document.getElementById("mm-ens"); f.innerHTML = "";
+  if (location.hash !== "#enseignant") return;
+  f.appendChild(el("p", {text:"Outils de démonstration. Progression enregistrée seulement dans ce navigateur. Jours simulés, " + (S.off || 0) + "."}));
+  f.appendChild(el("div", {cls:"mm-rang"}, [
+    el("button", {cls:"mm-petit", type:"button", text:"Simuler le jour suivant", onclick:function(){ S.off = (S.off || 0) + 1; ecrire(); accueil("Jour simulé, +" + S.off + "."); }}),
+    el("button", {cls:"mm-petit", type:"button", text:confirmer ? "Confirmer l'effacement" : "Effacer la progression", onclick:function(){ if (!confirmer){ confirmer = true; outils(); return; } S = neuf(); ecrire(); confirmer = false; accueil(); }})
+  ]));
+}
+addEventListener("hashchange", function(){ if (!R) outils(); });
+window.__mm = {etat:function(){ return S; }, niveau:niveau, parId:PARID, ouvert:ouvert, carte:CARTE};
+accueil();
+})();
+</script>
+</body>
+</html>

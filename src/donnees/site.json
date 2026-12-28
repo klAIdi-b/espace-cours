@@ -1919,6 +1919,49 @@
      ]
     },
     {
+     "id": "cfc-organisation",
+     "titre": "Organisation du travail",
+     "classe": "1re CFC",
+     "matiere": "entreprise",
+     "description": "Priorités, délais, travail d'équipe et petits évènements, avec des situations fictives.",
+     "chapitres": [
+      {
+       "id": "c1",
+       "titre": "L'organisation du travail",
+       "resume": "De la liste des tâches au planning d'équipe, puis la préparation d'un évènement et son impact.",
+       "objectif": "À la fin, vous saurez : fixer vos priorités, construire un planning et préparer un petit évènement.",
+       "code": "DCO C CA1 et CA2",
+       "visible": true,
+       "ressources": [
+        {
+         "id": "r5f83d3a8",
+         "titre": "Entraînement, L'organisation du travail",
+         "type": "entrainement",
+         "url": "ressources/entrainement-organisation-du-travail.html",
+         "date": "28.12.2026",
+         "duree": "12 à 14 min par série"
+        },
+        {
+         "id": "ra353c110",
+         "titre": "Flashcards, L'organisation du travail",
+         "type": "revision",
+         "url": "ressources/flashcards-cfc-organisation.html#c1",
+         "date": "28.12.2026",
+         "duree": "10 min"
+        },
+        {
+         "id": "r682dfb06",
+         "titre": "Mode maîtrise, L'organisation du travail",
+         "type": "revision",
+         "url": "ressources/maitrise-organisation-du-travail.html",
+         "date": "28.12.2026",
+         "duree": "10 min par séance"
+        }
+       ]
+      }
+     ]
+    },
+    {
      "id": "cfc-au-bureau-1re",
      "titre": "Au bureau",
      "classe": "1re CFC",

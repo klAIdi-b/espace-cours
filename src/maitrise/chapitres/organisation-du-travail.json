@@ -1,0 +1,1246 @@
+{
+ "titre": "L'organisation du travail",
+ "classe": "1re CFC",
+ "cours": "cfc-organisation",
+ "chapitre": "c1",
+ "config": {
+  "cible": 3,
+  "focus": 2,
+  "parFocus": 4,
+  "revisions": 2,
+  "ok2": 3,
+  "ok3": 4
+ },
+ "competences": [
+  {
+   "id": "ta",
+   "nom": "Lister et estimer ses tâches",
+   "pre": [],
+   "rappel": [
+    "Une tâche se note avec un verbe, un responsable et un délai.",
+    "On estime la durée avant de remplir sa journée.",
+    "On garde du temps libre pour les imprévus."
+   ],
+   "lecon": {
+    "objectif": "Transformer un mandat en tâches claires et réalistes.",
+    "points": [
+     "On découpe d'abord le mandat en petites tâches. Chaque tâche commence par un verbe, par exemple réserver la salle.",
+     "On ajoute ensuite une durée, une personne responsable et une date limite. Sans durée, la liste ne dit pas si la journée suffit.",
+     "On ne remplit pas toute la journée. Un repère courant est de planifier environ 60 % du temps et de garder le reste pour les imprévus."
+    ],
+    "exemple": {
+     "situation": "Un mandat dit « S'occuper des nouveaux badges ».",
+     "etapes": [
+      "Il cache plusieurs tâches, lister les noms, commander les badges, les distribuer.",
+      "Pour chacune, on note une durée, un responsable et une date.",
+      "Exemple. Commander 12 badges, Léo, 20 minutes, mardi à midi."
+     ]
+    },
+    "guide": {
+     "id": "g-ta",
+     "q": "Quelle tâche est formulée assez clairement ?",
+     "a": [
+      "Envoyer l'offre à M. Kunz avant jeudi",
+      "Le dossier Kunz",
+      "Penser aux offres"
+     ],
+     "h": "Cherchez un verbe précis et un délai.",
+     "e": "On sait quoi faire, pour qui et pour quand."
+    }
+   }
+  },
+  {
+   "id": "pr",
+   "nom": "Fixer ses priorités",
+   "pre": [
+    "ta"
+   ],
+   "rappel": [
+    "Urgent, le délai est proche. Important, la tâche compte pour le but ou le client.",
+    "Urgent et important, on fait. Important seulement, on planifie. Urgent seulement, on confie si possible.",
+    "Ni l'un ni l'autre, on fait plus tard ou pas du tout."
+   ],
+   "lecon": {
+    "objectif": "Classer ses tâches et justifier l'ordre choisi.",
+    "points": [
+     "Deux questions suffisent. Le délai est-il proche ? La tâche a-t-elle de vraies conséquences ? C'est la matrice d'Eisenhower.",
+     "Une tâche importante mais pas urgente se note dans l'agenda. Si on l'oublie, elle devient urgente.",
+     "Une priorité se justifie par le délai, les conséquences ou les personnes qui attendent, pas par l'envie du moment."
+    ],
+    "exemple": {
+     "situation": "Il est 10 h. Une offre est promise à un client pour midi, et l'armoire est à trier.",
+     "etapes": [
+      "L'offre a un délai proche et des conséquences. Elle est urgente et importante.",
+      "L'armoire peut attendre.",
+      "On fait l'offre, puis on fixe un moment pour l'armoire."
+     ]
+    },
+    "guide": {
+     "id": "g-pr",
+     "q": "Préparer sa présentation du mois prochain, de quel type de tâche s'agit-il ?",
+     "a": [
+      "Importante, pas urgente",
+      "Urgente, pas importante",
+      "Ni l'une ni l'autre"
+     ],
+     "h": "Regardez le délai, puis les conséquences.",
+     "e": "Elle compte, mais le délai est lointain. On réserve un moment dans l'agenda."
+    }
+   }
+  },
+  {
+   "id": "pl",
+   "nom": "Planifier les délais",
+   "pre": [
+    "ta"
+   ],
+   "rappel": [
+    "Un rétroplanning part de la date finale et remonte dans le temps.",
+    "Un diagramme de Gantt montre chaque tâche par une barre sur une ligne du temps.",
+    "Un jalon est une étape avec une date fixe, à ne pas dépasser."
+   ],
+   "lecon": {
+    "objectif": "Construire un calendrier et repérer ce qui peut bloquer.",
+    "points": [
+     "On part de la date finale et on calcule la date limite de chaque tâche.",
+     "Certaines tâches dépendent d'une autre. On ne peut pas imprimer un document avant de l'avoir relu. D'autres se font en parallèle.",
+     "Dans un diagramme de Gantt, la longueur de la barre montre la durée. Les barres superposées dans le temps montrent ce qui se fait en même temps."
+    ],
+    "exemple": {
+     "situation": "Un dépliant doit être prêt le vendredi 18 juin 2027. L'impression dure deux semaines.",
+     "etapes": [
+      "On part du 18 juin.",
+      "On remonte de deux semaines, jusqu'au 4 juin.",
+      "Le texte final doit être envoyé à l'imprimerie le 4 juin au plus tard."
+     ]
+    },
+    "guide": {
+     "id": "g-pl",
+     "q": "Une séance a lieu le 24 septembre. Les invitations partent trois semaines avant. À quelle date ?",
+     "a": [
+      "Le 3 septembre",
+      "Le 10 septembre",
+      "Le 15 octobre"
+     ],
+     "h": "On remonte dans le temps, trois fois sept jours.",
+     "e": "24 − 21 = 3. Les invitations partent le 3 septembre."
+    }
+   }
+  },
+  {
+   "id": "re",
+   "nom": "Répartir le temps et les personnes",
+   "pre": [
+    "pr",
+    "pl"
+   ],
+   "rappel": [
+    "Un plan des ressources compare le travail à faire et le temps disponible.",
+    "On tient compte des compétences, des absences et de la hiérarchie.",
+    "Une surcharge se signale tôt, avec une proposition."
+   ],
+   "lecon": {
+    "objectif": "Attribuer les tâches de façon réaliste.",
+    "points": [
+     "Les ressources sont les personnes, le temps, l'argent, les salles et le matériel.",
+     "On additionne les heures nécessaires, puis on les compare aux heures disponibles. L'organigramme aide à savoir qui décide et qui peut confier une tâche.",
+     "Si le temps manque, on avertit la personne responsable et on propose une solution, déplacer un délai, réduire le travail ou ajouter de l'aide."
+    ],
+    "exemple": {
+     "situation": "Un projet demande 18 heures. Deux personnes ont chacune 8 heures libres.",
+     "etapes": [
+      "Heures disponibles, 8 × 2 = 16.",
+      "Il manque 2 heures.",
+      "On le signale avant de commencer et on propose un nouveau délai ou une aide."
+     ]
+    },
+    "guide": {
+     "id": "g-re",
+     "q": "Que compare-t-on dans un plan des ressources ?",
+     "a": [
+      "Le travail à faire et le temps disponible",
+      "Les salaires de l'équipe",
+      "Le nombre de réunions et de pauses"
+     ],
+     "h": "Pensez aux heures.",
+     "e": "On vérifie que les personnes disponibles peuvent faire le travail dans le délai."
+    }
+   }
+  },
+  {
+   "id": "ev",
+   "nom": "Préparer un évènement",
+   "pre": [
+    "pl"
+   ],
+   "rappel": [
+    "Six étapes, définir, rassembler les informations, planifier, communiquer, réaliser, faire le bilan.",
+    "Sept questions, quoi, pourquoi, qui, où, quand, comment, combien.",
+    "Le but et le public guident tous les choix."
+   ],
+   "lecon": {
+    "objectif": "Planifier un petit évènement, de la demande au bilan.",
+    "points": [
+     "On clarifie d'abord la demande avec sept questions, puis on réunit les informations et les offres.",
+     "On planifie les tâches, on fixe un budget et on communique. Le jour même, une check-list évite les oublis.",
+     "Après l'évènement, on compare le prévu et le réel, on remercie et on note ce qu'il faut changer."
+    ],
+    "exemple": {
+     "situation": "Une entreprise veut fêter le départ à la retraite d'une collègue.",
+     "etapes": [
+      "Pourquoi, la remercier. Qui, l'équipe et sa famille.",
+      "Le but guide le programme, un discours court et un repas simple.",
+      "On fixe ensuite la date, le lieu et le budget."
+     ]
+    },
+    "guide": {
+     "id": "g-ev",
+     "q": "Un évènement est terminé. Quelle étape reste à faire ?",
+     "a": [
+      "Le bilan",
+      "La définition du but",
+      "La demande d'offres"
+     ],
+     "h": "C'est la sixième étape.",
+     "e": "Le bilan compare ce qui était prévu et ce qui s'est passé. Il sert au prochain évènement."
+    }
+   }
+  },
+  {
+   "id": "en",
+   "nom": "Réduire l'impact sur l'environnement",
+   "pre": [
+    "ev"
+   ],
+   "rappel": [
+    "Quatre points à examiner, transport, alimentation, matériel et déchets.",
+    "La meilleure mesure évite l'impact avant de le trier.",
+    "À Genève, la vaisselle réutilisable est obligatoire pour une manifestation sur l'espace public de la Ville."
+   ],
+   "lecon": {
+    "objectif": "Repérer l'impact d'un évènement et proposer des mesures.",
+    "points": [
+     "On examine les trajets des participants, la nourriture, le matériel et l'énergie, puis les déchets.",
+     "Le lieu compte beaucoup. Un endroit accessible en transports publics évite de nombreux trajets en voiture.",
+     "On évite d'abord, on réutilise ensuite, on trie à la fin. Commander la bonne quantité réduit les restes."
+    ],
+    "exemple": {
+     "situation": "Un repas d'équipe est prévu dans une salle loin de toute gare.",
+     "etapes": [
+      "L'impact principal vient des trajets en voiture.",
+      "Première mesure, choisir une salle près d'un arrêt.",
+      "Si ce n'est pas possible, on organise du covoiturage."
+     ]
+    },
+    "guide": {
+     "id": "g-en",
+     "q": "Pour un apéritif, quelle mesure évite le plus de déchets ?",
+     "a": [
+      "Des verres réutilisables",
+      "Des gobelets jetables à trier",
+      "Des gobelets plus petits"
+     ],
+     "h": "Éviter passe avant trier.",
+     "e": "Un verre réutilisable sert de nombreuses fois. Le tri intervient quand le déchet existe déjà."
+    }
+   }
+  },
+  {
+   "id": "ge",
+   "nom": "Améliorer sa gestion du temps",
+   "pre": [
+    "pr"
+   ],
+   "rappel": [
+    "Un journal de temps montre où part réellement la journée.",
+    "Comparer le prévu et le réel aide à mieux estimer.",
+    "Modèles, regroupement et plages sans interruption font gagner du temps."
+   ],
+   "lecon": {
+    "objectif": "Analyser sa journée et choisir une mesure utile.",
+    "points": [
+     "On note pendant quelques jours ce que l'on fait et combien de temps cela prend.",
+     "On cherche les voleurs de temps, par exemple les notifications, les recherches mal préparées ou les réunions sans ordre du jour.",
+     "On choisit une mesure à la fois, puis on contrôle son effet. Une mesure sans contrôle reste une bonne intention."
+    ],
+    "exemple": {
+     "situation": "Dario pense passer 30 minutes par jour sur ses courriels. Son journal montre 80 minutes.",
+     "etapes": [
+      "L'écart est de 50 minutes.",
+      "La cause est l'ouverture de chaque message dès son arrivée.",
+      "Mesure, lire ses messages à deux moments fixes, puis mesurer à nouveau."
+     ]
+    },
+    "guide": {
+     "id": "g-ge",
+     "q": "À quoi sert un journal de temps ?",
+     "a": [
+      "À voir comment on utilise son temps",
+      "À fixer son salaire",
+      "À remplacer l'agenda"
+     ],
+     "h": "On le remplit pendant ou après la tâche.",
+     "e": "Il montre le temps réel. L'agenda montre le temps prévu."
+    }
+   }
+  }
+ ],
+ "questions": [
+  {
+   "id": "ta1",
+   "c": "ta",
+   "k": "b",
+   "q": "Que doit contenir une tâche bien notée ?",
+   "a": [
+    "Un verbe, un responsable et un délai",
+    "Un titre, une couleur et un numéro",
+    "Un client, un prix et une facture",
+    "Une idée, un avis et un commentaire"
+   ],
+   "e": "On sait ainsi quoi faire, qui le fait et pour quand.",
+   "d": 1
+  },
+  {
+   "id": "ta2",
+   "c": "ta",
+   "k": "b",
+   "type": "m",
+   "q": "La tâche est-elle formulée clairement ?",
+   "opts": [
+    "Oui",
+    "Non"
+   ],
+   "items": [
+    [
+     "Appeler le garage avant 16 h",
+     0
+    ],
+    [
+     "Les factures",
+     1
+    ],
+    [
+     "Réserver la salle 2 pour mardi",
+     0
+    ],
+    [
+     "S'occuper du client",
+     1
+    ]
+   ],
+   "e": "Une tâche claire dit l'action et, si possible, le délai."
+  },
+  {
+   "id": "ta3",
+   "c": "ta",
+   "k": "b",
+   "q": "Pourquoi estime-t-on la durée d'une tâche ?",
+   "a": [
+    "Pour savoir si la journée suffit",
+    "Pour fixer son salaire",
+    "Pour éviter de la noter",
+    "Pour la rendre urgente"
+   ],
+   "e": "Sans durée, on remplit souvent sa journée avec trop de tâches."
+  },
+  {
+   "id": "ta4",
+   "c": "ta",
+   "k": "b",
+   "q": "À quoi sert une marge dans la journée ?",
+   "a": [
+    "À absorber les imprévus",
+    "À commencer plus tard",
+    "À doubler les réunions",
+    "À supprimer les pauses"
+   ],
+   "e": "Un appel, une panne ou une question arrivent presque chaque jour."
+  },
+  {
+   "id": "ta5",
+   "c": "ta",
+   "k": "t",
+   "q": "Trois tâches durent 40, 25 et 55 minutes. Combien de temps prévoir au total ?",
+   "a": [
+    "120 minutes",
+    "115 minutes",
+    "95 minutes",
+    "150 minutes"
+   ],
+   "e": "40 + 25 + 55 = 120 minutes, donc deux heures, sans la marge."
+  },
+  {
+   "id": "ta6",
+   "c": "ta",
+   "k": "t",
+   "q": "Une journée compte 480 minutes. On en planifie 60 %. Combien de minutes reste-t-il pour les imprévus ?",
+   "a": [
+    "192 minutes",
+    "288 minutes",
+    "60 minutes",
+    "420 minutes"
+   ],
+   "e": "480 × 60 % = 288 minutes planifiées. 480 − 288 = 192 minutes libres.",
+   "w": {
+    "1": "C'est le temps planifié, pas la marge."
+   }
+  },
+  {
+   "id": "ta7",
+   "c": "ta",
+   "k": "t",
+   "q": "Votre responsable dit « Occupez-vous de l'accueil des nouveaux ». Que faites-vous d'abord ?",
+   "a": [
+    "Je découpe ce mandat en tâches",
+    "J'attends le premier jour des nouveaux",
+    "Je note « accueil » dans l'agenda",
+    "Je confie tout à un collègue"
+   ],
+   "e": "Un mandat large cache plusieurs tâches, par exemple préparer le poste, les accès et le programme."
+  },
+  {
+   "id": "ta8",
+   "c": "ta",
+   "k": "t",
+   "q": "Vos trois dernières offres ont pris 50 minutes, alors que vous en prévoyez 30. Que changez-vous ?",
+   "a": [
+    "Mon estimation, je prévois 50 minutes",
+    "Mon délai, je l'avance de 20 minutes",
+    "Rien, je travaillerai plus vite",
+    "Ma liste, je n'y mets plus les offres"
+   ],
+   "e": "Le temps réel est la meilleure base pour estimer la prochaine fois."
+  },
+  {
+   "id": "pr1",
+   "c": "pr",
+   "k": "b",
+   "type": "m",
+   "q": "Que fait-on de cette tâche ?",
+   "opts": [
+    "La faire tout de suite",
+    "La planifier",
+    "La confier si possible",
+    "La laisser"
+   ],
+   "items": [
+    [
+     "Urgente et importante",
+     0
+    ],
+    [
+     "Importante, pas urgente",
+     1
+    ],
+    [
+     "Urgente, pas importante",
+     2
+    ],
+    [
+     "Ni urgente ni importante",
+     3
+    ]
+   ],
+   "e": "C'est la matrice d'Eisenhower.",
+   "d": 1
+  },
+  {
+   "id": "pr2",
+   "c": "pr",
+   "k": "b",
+   "q": "Que signifie « urgent » ?",
+   "a": [
+    "Le délai est proche",
+    "La tâche est difficile",
+    "La tâche plaît au chef",
+    "La tâche est longue"
+   ],
+   "e": "L'urgence concerne le temps. L'importance concerne les conséquences.",
+   "w": {
+    "2": "Une demande du chef peut être importante sans être urgente."
+   }
+  },
+  {
+   "id": "pr3",
+   "c": "pr",
+   "k": "b",
+   "q": "Que signifie « important » ?",
+   "a": [
+    "La tâche a de vraies conséquences",
+    "La tâche est arrivée en premier",
+    "La tâche est rapide",
+    "La tâche est notée en rouge"
+   ],
+   "e": "Elle compte pour le but de l'équipe, pour un client ou pour la sécurité."
+  },
+  {
+   "id": "pr4",
+   "c": "pr",
+   "k": "b",
+   "q": "Que risque-t-on si l'on repousse toujours une tâche importante mais pas urgente ?",
+   "a": [
+    "Elle devient urgente",
+    "Elle disparaît",
+    "Elle devient plus facile",
+    "Elle change de service"
+   ],
+   "e": "Le délai se rapproche. On finit par la faire sous pression."
+  },
+  {
+   "id": "pr5",
+   "c": "pr",
+   "k": "t",
+   "q": "Il est 9 h. Quelle tâche passe en premier ?",
+   "a": [
+    "Envoyer un contrat attendu à 10 h",
+    "Trier les archives de l'an dernier",
+    "Préparer la fête de décembre",
+    "Lire une publicité"
+   ],
+   "e": "Le délai est proche et une autre personne attend ce contrat."
+  },
+  {
+   "id": "pr6",
+   "c": "pr",
+   "k": "t",
+   "q": "Une collègue vous demande de plier des dépliants, tout de suite. Vous terminez une offre pour ce midi. Que faites-vous ?",
+   "a": [
+    "Je finis l'offre et je propose un moment plus tard",
+    "J'arrête l'offre pour plier les dépliants",
+    "Je refuse sans explication",
+    "Je fais les deux en même temps"
+   ],
+   "e": "L'offre est urgente et importante. On répond avec courtoisie et on propose une solution."
+  },
+  {
+   "id": "pr7",
+   "c": "pr",
+   "k": "t",
+   "q": "Deux responsables vous donnent un travail urgent pour la même heure. Que faites-vous ?",
+   "a": [
+    "Je les informe et je leur demande de trancher",
+    "Je choisis le travail le plus agréable",
+    "Je commence les deux sans rien dire",
+    "J'attends que l'un des deux m'appelle"
+   ],
+   "e": "La décision revient aux responsables. Les prévenir tôt évite un délai manqué."
+  },
+  {
+   "id": "pr8",
+   "c": "pr",
+   "k": "t",
+   "q": "Quelle justification d'une priorité est la plus solide ?",
+   "a": [
+    "Le client perd sa réduction si on répond après midi",
+    "C'est la première tâche de ma liste",
+    "J'aime bien ce genre de travail",
+    "Cette tâche est notée depuis longtemps"
+   ],
+   "e": "Une bonne justification cite un délai et une conséquence."
+  },
+  {
+   "id": "pl1",
+   "c": "pl",
+   "k": "b",
+   "q": "D'où part un rétroplanning ?",
+   "a": [
+    "De la date finale",
+    "De la date d'aujourd'hui",
+    "De la première tâche",
+    "De la semaine suivante"
+   ],
+   "e": "On remonte ensuite dans le temps pour fixer chaque date limite.",
+   "d": 1
+  },
+  {
+   "id": "pl2",
+   "c": "pl",
+   "k": "b",
+   "q": "Que montre la longueur d'une barre dans un diagramme de Gantt ?",
+   "a": [
+    "La durée de la tâche",
+    "Le prix de la tâche",
+    "L'importance de la tâche",
+    "Le nombre de personnes"
+   ],
+   "e": "Le début de la barre montre le départ, la fin montre l'échéance.",
+   "w": {
+    "2": "La priorité ne se lit pas dans la longueur de la barre."
+   }
+  },
+  {
+   "id": "pl3",
+   "c": "pl",
+   "k": "b",
+   "q": "Qu'est-ce qu'un jalon ?",
+   "a": [
+    "Une étape clé à date fixe",
+    "Une tâche sans responsable",
+    "Une pause entre deux projets",
+    "Une liste de matériel"
+   ],
+   "e": "Exemple. La fin des inscriptions. Si elle glisse, la suite glisse aussi."
+  },
+  {
+   "id": "pl4",
+   "c": "pl",
+   "k": "b",
+   "type": "m",
+   "q": "La seconde tâche peut-elle se faire en même temps que la première ?",
+   "opts": [
+    "Oui, en parallèle",
+    "Non, elle dépend de la première"
+   ],
+   "items": [
+    [
+     "Rédiger une lettre, puis la relire",
+     1
+    ],
+    [
+     "Réserver une salle, chercher un traiteur",
+     0
+    ],
+    [
+     "Imprimer un document, puis le distribuer",
+     1
+    ],
+    [
+     "Commander des stylos, préparer les badges",
+     0
+    ]
+   ],
+   "e": "Une tâche dépend d'une autre quand elle a besoin de son résultat."
+  },
+  {
+   "id": "pl5",
+   "c": "pl",
+   "k": "t",
+   "q": "Une visite a lieu le vendredi 24 septembre 2027. Le programme part deux semaines avant. À quelle date ?",
+   "a": [
+    "Le 10 septembre",
+    "Le 17 septembre",
+    "Le 22 septembre",
+    "Le 8 octobre"
+   ],
+   "e": "24 − 14 = 10. Le programme part le vendredi 10 septembre.",
+   "w": {
+    "2": "Deux semaines font 14 jours, pas 2.",
+    "3": "Un rétroplanning remonte dans le temps."
+   }
+  },
+  {
+   "id": "pl6",
+   "c": "pl",
+   "k": "t",
+   "q": "Textes, semaines 1 à 3. Photos, semaines 1 à 2. Mise en page, dès la semaine 4, quand tout est prêt. Les photos prennent une semaine de retard. Que se passe-t-il ?",
+   "a": [
+    "La mise en page commence comme prévu",
+    "La mise en page commence en semaine 5",
+    "Les textes durent une semaine de plus",
+    "Le projet est annulé"
+   ],
+   "e": "Les photos finissent en semaine 3, en même temps que les textes. Elles avaient une semaine de marge.",
+   "w": {
+    "1": "Ce serait le cas si les textes, eux, prenaient du retard."
+   }
+  },
+  {
+   "id": "pl7",
+   "c": "pl",
+   "k": "t",
+   "q": "L'impression dure dix jours ouvrables, du lundi au vendredi. Elle commence le lundi 7 juin. Quand est-elle terminée ?",
+   "a": [
+    "Le vendredi 18 juin",
+    "Le jeudi 17 juin",
+    "Le vendredi 11 juin",
+    "Le lundi 28 juin"
+   ],
+   "e": "Dix jours ouvrables, ce sont deux semaines de travail, du 7 au 11 et du 14 au 18 juin.",
+   "w": {
+    "1": "Le samedi et le dimanche ne comptent pas."
+   }
+  },
+  {
+   "id": "pl8",
+   "c": "pl",
+   "k": "t",
+   "q": "Un fournisseur annonce trois jours de retard. Quel est le bon réflexe ?",
+   "a": [
+    "Voir quelles tâches dépendent de cette livraison",
+    "Effacer la tâche du planning",
+    "Garder le planning sans rien dire",
+    "Décaler toutes les tâches de trois jours"
+   ],
+   "e": "Seules les tâches dépendantes bougent. On prévient ensuite les personnes concernées."
+  },
+  {
+   "id": "re1",
+   "c": "re",
+   "k": "b",
+   "type": "m",
+   "q": "De quelle ressource s'agit-il ?",
+   "opts": [
+    "Personnes",
+    "Matériel ou lieu",
+    "Argent"
+   ],
+   "items": [
+    [
+     "Une apprentie disponible le mardi",
+     0
+    ],
+    [
+     "La salle de conférence",
+     1
+    ],
+    [
+     "Un budget de 500.00",
+     2
+    ],
+    [
+     "Un projecteur",
+     1
+    ]
+   ],
+   "e": "Une tâche a besoin de plusieurs ressources à la fois. Le temps en est une aussi.",
+   "d": 1
+  },
+  {
+   "id": "re2",
+   "c": "re",
+   "k": "b",
+   "q": "Que montre un organigramme ?",
+   "a": [
+    "Qui dépend de qui",
+    "Quand finit un projet",
+    "Combien coûte un service",
+    "Où se trouve un dossier"
+   ],
+   "e": "Il aide à savoir qui décide et à qui demander un accord.",
+   "w": {
+    "1": "C'est le rôle d'un planning ou d'un diagramme de Gantt."
+   }
+  },
+  {
+   "id": "re3",
+   "c": "re",
+   "k": "b",
+   "q": "Que faut-il vérifier avant de confier une tâche à une personne ?",
+   "a": [
+    "Son temps et ses compétences",
+    "Son âge et son adresse",
+    "Son salaire et son grade",
+    "Son bureau et son téléphone"
+   ],
+   "e": "Une personne compétente mais absente ne peut pas tenir le délai."
+  },
+  {
+   "id": "re4",
+   "c": "re",
+   "k": "b",
+   "q": "Qu'est-ce qu'une surcharge ?",
+   "a": [
+    "Plus de travail que de temps disponible",
+    "Une tâche mal rangée",
+    "Un délai trop long",
+    "Un budget non utilisé"
+   ],
+   "e": "On la repère en comparant les heures nécessaires et les heures disponibles."
+  },
+  {
+   "id": "re5",
+   "c": "re",
+   "k": "t",
+   "q": "Un projet demande 30 heures. Trois personnes ont 8 heures chacune. Combien d'heures manque-t-il ?",
+   "a": [
+    "6 heures",
+    "24 heures",
+    "22 heures",
+    "Aucune"
+   ],
+   "e": "8 × 3 = 24 heures disponibles. 30 − 24 = 6 heures.",
+   "w": {
+    "1": "C'est le temps disponible, pas l'écart."
+   }
+  },
+  {
+   "id": "re6",
+   "c": "re",
+   "k": "t",
+   "q": "Sana est la seule à connaître le logiciel de paie. Elle part en vacances la semaine des salaires. Que prévoit-on ?",
+   "a": [
+    "Faire la paie avant, ou former un collègue",
+    "Attendre son retour pour payer",
+    "Demander à l'apprenti d'essayer seul",
+    "Supprimer ses vacances sans discuter"
+   ],
+   "e": "Une seule personne pour une tâche clé, c'est un risque. On l'anticipe dans le planning."
+  },
+  {
+   "id": "re7",
+   "c": "re",
+   "k": "t",
+   "q": "Vous voyez lundi que vous ne finirez pas un travail prévu pour vendredi. Que faites-vous ?",
+   "a": [
+    "J'avertis lundi, avec une proposition",
+    "J'avertis vendredi, avec des excuses",
+    "Je rends un travail incomplet sans le dire",
+    "Je laisse mon collègue le découvrir"
+   ],
+   "e": "Plus l'alerte arrive tôt, plus il reste de solutions."
+  },
+  {
+   "id": "re8",
+   "c": "re",
+   "k": "t",
+   "q": "Léa a 5 heures libres, Marc 3 heures. Il faut faire une tâche de 4 heures et une de 3 heures, sans les couper. Quelle répartition fonctionne ?",
+   "a": [
+    "Léa 4 heures, Marc 3 heures",
+    "Léa 3 heures, Marc 4 heures",
+    "Léa fait les deux tâches",
+    "Marc fait les deux tâches"
+   ],
+   "e": "Marc n'a que 3 heures. La tâche de 4 heures revient à Léa, à qui il reste une heure."
+  },
+  {
+   "id": "ev1",
+   "c": "ev",
+   "k": "b",
+   "q": "Par quoi commence l'organisation d'un évènement ?",
+   "a": [
+    "Définir le but et le public",
+    "Envoyer les invitations",
+    "Commander le repas",
+    "Décorer la salle"
+   ],
+   "e": "Le but guide ensuite le lieu, le programme et le budget.",
+   "d": 1
+  },
+  {
+   "id": "ev2",
+   "c": "ev",
+   "k": "b",
+   "type": "m",
+   "q": "À quelle question répond cette information ?",
+   "opts": [
+    "Pourquoi ?",
+    "Qui ?",
+    "Combien ?",
+    "Comment ?"
+   ],
+   "items": [
+    [
+     "Remercier les bénévoles",
+     0
+    ],
+    [
+     "35 personnes de l'association",
+     1
+    ],
+    [
+     "900.00 au maximum",
+     2
+    ],
+    [
+     "Un discours, puis un buffet",
+     3
+    ]
+   ],
+   "e": "Quoi, où et quand complètent la liste des sept questions."
+  },
+  {
+   "id": "ev3",
+   "c": "ev",
+   "k": "b",
+   "q": "Pourquoi demande-t-on au moins deux offres ?",
+   "a": [
+    "Pour comparer le prix et ce qui est compris",
+    "Pour réserver deux fois la salle",
+    "Pour retarder la décision",
+    "Pour éviter de fixer un budget"
+   ],
+   "e": "Le prix le plus bas n'est pas toujours le plus avantageux, si le service n'est pas compris."
+  },
+  {
+   "id": "ev4",
+   "c": "ev",
+   "k": "b",
+   "q": "À quoi sert surtout une check-list ?",
+   "a": [
+    "À ne rien oublier le jour même",
+    "À choisir le but de l'évènement",
+    "À calculer les salaires",
+    "À remplacer les invitations"
+   ],
+   "e": "On coche au fur et à mesure, clés, matériel, boissons, liste des invités."
+  },
+  {
+   "id": "ev5",
+   "c": "ev",
+   "k": "t",
+   "q": "Un buffet coûte 22.00 par personne. Il y a 30 invités, et la salle coûte 150.00. Quel est le coût total ?",
+   "a": [
+    "810.00",
+    "660.00",
+    "172.00",
+    "5'160.00"
+   ],
+   "e": "22.00 × 30 = 660.00. 660.00 + 150.00 = 810.00.",
+   "w": {
+    "1": "La salle manque dans ce calcul.",
+    "3": "Le prix de la salle est payé une seule fois, pas par personne."
+   }
+  },
+  {
+   "id": "ev6",
+   "c": "ev",
+   "k": "t",
+   "q": "Le traiteur veut le nombre exact de personnes une semaine avant. Quand fixe-t-on la fin des inscriptions ?",
+   "a": [
+    "Quelques jours avant cette date",
+    "Le jour de l'évènement",
+    "Le lendemain de l'évènement",
+    "Deux jours avant l'évènement"
+   ],
+   "e": "Il faut le temps de relancer les personnes qui n'ont pas répondu, puis de confirmer."
+  },
+  {
+   "id": "ev7",
+   "c": "ev",
+   "k": "t",
+   "q": "Une directrice écrit « Il faudrait faire quelque chose pour nos clients au printemps ». Que faites-vous d'abord ?",
+   "a": [
+    "Je lui pose des questions sur le but et le budget",
+    "Je réserve la plus grande salle disponible",
+    "J'invite tous les clients par courriel",
+    "J'attends le printemps pour lui répondre"
+   ],
+   "e": "Sans but, ni public, ni budget, on risque d'organiser autre chose que ce qu'elle souhaite."
+  },
+  {
+   "id": "ev8",
+   "c": "ev",
+   "k": "t",
+   "q": "Une entreprise veut tenir un stand sur une place de la Ville de Genève. Que faut-il prévoir ?",
+   "a": [
+    "Une autorisation, demandée au moins 30 jours avant",
+    "Une simple information le jour même",
+    "Un accord oral des commerces voisins",
+    "Une annonce sur les réseaux sociaux"
+   ],
+   "e": "Une manifestation sur l'espace public demande une autorisation. Le délai entre dans le rétroplanning."
+  },
+  {
+   "id": "en1",
+   "c": "en",
+   "k": "b",
+   "type": "m",
+   "q": "Quel domaine cette mesure concerne-t-elle ?",
+   "opts": [
+    "Transport",
+    "Alimentation",
+    "Matériel",
+    "Déchets"
+   ],
+   "items": [
+    [
+     "Choisir une salle près de la gare",
+     0
+    ],
+    [
+     "Proposer des plats de saison",
+     1
+    ],
+    [
+     "Louer un écran au lieu de l'acheter",
+     2
+    ],
+    [
+     "Installer des poubelles de tri",
+     3
+    ]
+   ],
+   "e": "On examine ces quatre domaines pour chaque évènement.",
+   "d": 1
+  },
+  {
+   "id": "en2",
+   "c": "en",
+   "k": "b",
+   "q": "Quel ordre est le plus efficace ?",
+   "a": [
+    "Éviter, réutiliser, puis trier",
+    "Trier, réutiliser, puis éviter",
+    "Acheter, trier, puis éviter",
+    "Réutiliser, acheter, puis trier"
+   ],
+   "e": "Un déchet évité n'a besoin ni de transport ni de traitement."
+  },
+  {
+   "id": "en3",
+   "c": "en",
+   "k": "b",
+   "q": "Quelle vaisselle est obligatoire pour une manifestation sur l'espace public de la Ville de Genève ?",
+   "a": [
+    "La vaisselle réutilisable",
+    "La vaisselle en carton",
+    "La vaisselle en plastique recyclé",
+    "Aucune règle n'existe"
+   ],
+   "e": "La Ville impose la vaisselle réutilisable, gobelets, assiettes et couverts."
+  },
+  {
+   "id": "en4",
+   "c": "en",
+   "k": "b",
+   "q": "Pourquoi demander une inscription avec le choix du repas ?",
+   "a": [
+    "Pour commander la bonne quantité",
+    "Pour augmenter le prix",
+    "Pour allonger la soirée",
+    "Pour éviter un discours"
+   ],
+   "e": "Moins de restes, moins de gaspillage et un budget mieux tenu."
+  },
+  {
+   "id": "en5",
+   "c": "en",
+   "k": "t",
+   "q": "Sur 40 invités, 30 viendraient en voiture dans une salle isolée, mais 8 dans une salle près de la gare. Que montre cette comparaison ?",
+   "a": [
+    "Le lieu influence fortement les trajets",
+    "Le repas pèse plus que les trajets",
+    "Les invités refusent le train",
+    "La salle isolée pollue moins"
+   ],
+   "e": "Changer de lieu évite 22 trajets en voiture, sans rien demander d'autre aux invités."
+  },
+  {
+   "id": "en6",
+   "c": "en",
+   "k": "t",
+   "q": "Une équipe veut distribuer 200 blocs-notes avec son logo, dont la moitié finit en général à la poubelle. Quelle mesure agit le mieux ?",
+   "a": [
+    "Renoncer au cadeau ou le donner sur demande",
+    "Imprimer le logo en vert",
+    "Ajouter un emballage en carton",
+    "Commander 400 blocs-notes"
+   ],
+   "e": "La mesure la plus efficace évite un objet inutile."
+  },
+  {
+   "id": "en7",
+   "c": "en",
+   "k": "t",
+   "q": "Une séance réunit douze collègues de trois villes pendant une heure. Quelle solution réduit le plus l'impact ?",
+   "a": [
+    "Une visioconférence",
+    "Un déjeuner végétarien",
+    "Une salle plus petite",
+    "Un programme imprimé recto verso"
+   ],
+   "e": "Pour une heure de séance, les trajets sont l'impact principal. La visioconférence les évite tous."
+  },
+  {
+   "id": "en8",
+   "c": "en",
+   "k": "t",
+   "q": "Comment savoir si les mesures ont été utiles ?",
+   "a": [
+    "Mesurer, par exemple les restes et les trajets",
+    "Demander l'avis du traiteur seulement",
+    "Regarder le nombre de photos",
+    "Attendre l'année suivante"
+   ],
+   "e": "Des chiffres simples notés au bilan permettent de comparer avec le prochain évènement."
+  },
+  {
+   "id": "ge1",
+   "c": "ge",
+   "k": "b",
+   "q": "Que note-t-on dans un journal de temps ?",
+   "a": [
+    "Ce que l'on a fait et la durée",
+    "Les absences des collègues",
+    "Les rendez-vous de l'an prochain",
+    "Le prix de chaque tâche"
+   ],
+   "e": "Il montre le temps réel, tâche par tâche.",
+   "d": 1
+  },
+  {
+   "id": "ge2",
+   "c": "ge",
+   "k": "b",
+   "type": "m",
+   "q": "Voleur de temps ou bonne habitude ?",
+   "opts": [
+    "Voleur de temps",
+    "Bonne habitude"
+   ],
+   "items": [
+    [
+     "Lire chaque notification dès son arrivée",
+     0
+    ],
+    [
+     "Regrouper ses appels",
+     1
+    ],
+    [
+     "Tenir une réunion sans ordre du jour",
+     0
+    ],
+    [
+     "Utiliser un modèle de lettre",
+     1
+    ]
+   ],
+   "e": "Un voleur de temps interrompt ou fait recommencer. Une bonne habitude évite de répéter."
+  },
+  {
+   "id": "ge3",
+   "c": "ge",
+   "k": "b",
+   "q": "Quel avantage a un agenda partagé ?",
+   "a": [
+    "On voit les disponibilités des collègues",
+    "On reçoit moins de travail",
+    "On supprime toutes les réunions",
+    "On peut se passer de délais"
+   ],
+   "e": "Fixer un rendez-vous demande alors moins d'échanges."
+  },
+  {
+   "id": "ge4",
+   "c": "ge",
+   "k": "b",
+   "q": "Pourquoi regrouper des tâches semblables ?",
+   "a": [
+    "Pour se concentrer sans changer sans cesse",
+    "Pour les rendre plus urgentes",
+    "Pour ne plus les contrôler",
+    "Pour les confier à un autre service"
+   ],
+   "e": "Chaque changement de tâche demande un temps pour se replonger dans le travail."
+  },
+  {
+   "id": "ge5",
+   "c": "ge",
+   "k": "t",
+   "q": "Prévu, 45 minutes. Réel, 70 minutes. Quel est l'écart ?",
+   "a": [
+    "25 minutes de plus",
+    "25 minutes de moins",
+    "115 minutes de plus",
+    "35 minutes de plus"
+   ],
+   "e": "70 − 45 = 25 minutes de plus que prévu."
+  },
+  {
+   "id": "ge6",
+   "c": "ge",
+   "k": "t",
+   "q": "Un modèle fait gagner 8 minutes par lettre. Vous écrivez 15 lettres par mois. Combien de temps gagnez-vous ?",
+   "a": [
+    "2 heures",
+    "23 minutes",
+    "1 heure",
+    "4 heures"
+   ],
+   "e": "8 × 15 = 120 minutes, donc 2 heures par mois.",
+   "w": {
+    "1": "Il faut multiplier, pas additionner."
+   }
+  },
+  {
+   "id": "ge7",
+   "c": "ge",
+   "k": "t",
+   "q": "Un employé perd du temps à chercher ses fichiers. Quelle mesure traite la cause ?",
+   "a": [
+    "Adopter un classement et des noms clairs",
+    "Travailler une heure de plus",
+    "Acheter un écran plus grand",
+    "Demander moins de travail"
+   ],
+   "e": "Un classement commun évite la recherche. Les autres idées laissent le problème en place."
+  },
+  {
+   "id": "ge8",
+   "c": "ge",
+   "k": "t",
+   "q": "Vous décidez de lire vos courriels à 9 h et à 15 h. Que faites-vous après deux semaines ?",
+   "a": [
+    "Je compare mon temps avec celui d'avant",
+    "J'ajoute cinq nouvelles mesures",
+    "J'arrête, car deux semaines suffisent",
+    "Je supprime ma messagerie"
+   ],
+   "e": "On contrôle l'effet, puis on garde, on adapte ou on abandonne la mesure."
+  }
+ ],
+ "cas_final": {
+  "texte": "Situation fictive. Noé, apprenti chez Alvéo SA, prépare une matinée d'information pour 24 clients, le vendredi 12 novembre 2027. Le café et les croissants coûtent 9.00 par personne, la salle 120.00. Les invitations partent quatre semaines avant. Le jour où il commence, il doit aussi envoyer à midi une facture attendue par un client et ranger une armoire.",
+  "questions": [
+   {
+    "id": "fi1",
+    "c": "pr",
+    "k": "t",
+    "q": "Il est 10 h. Par quoi Noé commence-t-il ?",
+    "a": [
+     "La facture",
+     "L'armoire",
+     "Les croissants",
+     "La décoration de la salle"
+    ],
+    "e": "Le délai est proche et un client attend. La facture est urgente et importante."
+   },
+   {
+    "id": "fi2",
+    "c": "pl",
+    "k": "t",
+    "q": "À quelle date envoie-t-il les invitations ?",
+    "a": [
+     "Le 15 octobre",
+     "Le 22 octobre",
+     "Le 8 octobre",
+     "Le 10 décembre"
+    ],
+    "e": "Quatre semaines font 28 jours. Du 12 novembre, on remonte au vendredi 15 octobre.",
+    "w": {
+     "1": "Il n'y a que trois semaines entre le 22 octobre et le 12 novembre."
+    }
+   },
+   {
+    "id": "fi3",
+    "c": "ev",
+    "k": "t",
+    "q": "Quel est le coût total de la matinée ?",
+    "a": [
+     "336.00",
+     "216.00",
+     "129.00",
+     "3'096.00"
+    ],
+    "e": "9.00 × 24 = 216.00. 216.00 + 120.00 = 336.00.",
+    "w": {
+     "1": "La salle n'est pas comptée."
+    }
+   },
+   {
+    "id": "fi4",
+    "c": "en",
+    "k": "t",
+    "q": "Quelle mesure réduit les déchets dès le départ ?",
+    "a": [
+     "De vraies tasses et une commande selon les inscriptions",
+     "Des gobelets jetables et une poubelle de tri",
+     "Des croissants emballés un par un",
+     "Une commande pour 40 personnes, par sécurité"
+    ],
+    "e": "On évite les gobelets jetables et les restes. Le tri vient après."
+   }
+  ]
+ }
+}

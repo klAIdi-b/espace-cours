@@ -14,6 +14,7 @@
   "entrainement-contrats",
   "entrainement-environnement-proche",
   "entrainement-journal-et-cloture",
+  "entrainement-organisation-du-travail",
   "entrainement-salaire-budget-endettement",
   "erreur-de-livraison",
   "erreur-de-livraison-exercice",
@@ -30,6 +31,7 @@
   "flashcards-cfc-dco-e12",
   "flashcards-cfc-dco-e3",
   "flashcards-cfc-finances",
+  "flashcards-cfc-organisation",
   "flashcards-prequalifiant-cg1-cg2",
   "flashcards-prequalifiant-cg3",
   "flashcards-prequalifiant-cg4",
@@ -53,6 +55,7 @@
   "maitrise-journal-et-cloture",
   "maitrise-marche-du-travail",
   "maitrise-mecanismes-du-marche",
+  "maitrise-organisation-du-travail",
   "maitrise-politiques-economiques",
   "maitrise-salaire-budget-endettement",
   "mini-jeux-afp",
@@ -118,6 +121,7 @@
   "cfc-finances-personnelles",
   "cfc-mini-jeux-2e",
   "cfc-mini-jeux-3e",
+  "cfc-organisation",
   "cfc-r3",
   "fiscalab",
   "mp-finances-comptabilite",
@@ -150,6 +154,7 @@
    "entrainement-comptes-debit-credit:v1",
    "entrainement-contrats:v1",
    "entrainement-journal-et-cloture:v1",
+   "entrainement-organisation-du-travail:v1",
    "entrainement-salaire-budget-endettement:v1",
    "espace-cours-avant-import-v1",
    "espace-cours-classe-v1",
@@ -176,6 +181,7 @@
    "flashcards-cfc-dco-e12:v1",
    "flashcards-cfc-dco-e3:v1",
    "flashcards-cfc-finances:v1",
+   "flashcards-cfc-organisation:v1",
    "flashcards-prequalifiant-cg1-cg2:v1",
    "flashcards-prequalifiant-cg3:v1",
    "flashcards-prequalifiant-cg4:v1",
@@ -814,6 +820,25 @@
    "espace-cours-theme-v1",
    "espace-cours-travail-v1",
    "maitrise-contrats:v1"
+  ],
+  "ressources/entrainement-organisation-du-travail.html": [
+   "entrainement-organisation-du-travail:v1",
+   "espace-cours-serie-v1",
+   "espace-cours-theme-v1",
+   "espace-cours-travail-v1"
+  ],
+  "ressources/flashcards-cfc-organisation.html": [
+   "espace-cours-rdj-v1",
+   "espace-cours-serie-v1",
+   "espace-cours-theme-v1",
+   "espace-cours-travail-v1",
+   "flashcards-cfc-organisation:v1"
+  ],
+  "ressources/maitrise-organisation-du-travail.html": [
+   "espace-cours-serie-v1",
+   "espace-cours-theme-v1",
+   "espace-cours-travail-v1",
+   "maitrise-organisation-du-travail:v1"
   ]
  },
  "cles_enseignant": [
