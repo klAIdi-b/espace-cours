@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<!-- GÉNÉRÉ par outils/maitrise.py à partir de src/maitrise/moteur.html et de src/maitrise/chapitres/communiquer-en-entreprise.json. Ne pas modifier cette page à la main. -->
+<html lang="fr">
+<head>
+<meta name="description" content="3e CFC, Marketing (C6). Ressource interactive, à ouvrir sans compte, sur téléphone ou ordinateur.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Espace cours">
+<meta property="og:locale" content="fr_CH">
+<meta property="og:title" content="Mode maîtrise, Communiquer à l&#x27;intérieur de l&#x27;entreprise">
+<meta property="og:description" content="3e CFC, Marketing (C6). Ressource interactive, à ouvrir sans compte, sur téléphone ou ordinateur.">
+<meta property="og:url" content="https://klaidi-b.github.io/espace-cours/ressources/maitrise-communiquer-en-entreprise.html">
+<meta property="og:image" content="https://klaidi-b.github.io/espace-cours/partage/apercu.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Espace cours">
+<meta name="twitter:card" content="summary_large_image">
+
+<script id="ec-theme">
+(function(){try{
+  var L = localStorage, d = document.documentElement, K = "espace-cours-theme-v1", ANCIENNES = ["rev_theme", "revisions-espacees:theme"], t = null;
+  try { t = JSON.parse(L.getItem(K)); } catch(e){}
+  if (t !== "dark" && t !== "light"){
+    for (var i = 0; i < ANCIENNES.length && t === null; i++){ var a = L.getItem(ANCIENNES[i]); if (a === "dark" || a === "light") t = a; }
+    if (t) L.setItem(K, JSON.stringify(t));
+  }
+  function garder(v){ try { L.setItem(K, JSON.stringify(v)); ANCIENNES.forEach(function(c){ L.setItem(c, v); }); } catch(e){} }
+  if (t === "dark" || t === "light"){ d.setAttribute("data-theme", t); garder(t); }
+  /* 10.12.2026 : sans choix de l'élève, thème clair par défaut (et non le réglage de l'appareil). Enregistré pour que
+     les pages qui lisent elles-mêmes rev_theme ou le réglage de l'appareil restent aussi en clair. */
+  else { t = "light"; d.setAttribute("data-theme", t); garder(t); }
+  /* Après le chargement seulement : un changement de thème vient alors de l'élève (bouton de la page ou de la barre) */
+  addEventListener("load", function(){
+    new MutationObserver(function(){ var v = d.getAttribute("data-theme"); if (v === "dark" || v === "light") garder(v); })
+      .observe(d, { attributes: true, attributeFilter: ["data-theme"] });
+  });
+}catch(e){}})();
+</script>
+<!-- Identité Geist, étape 6 (10.12.2026) : Geist partout. Les anciens noms (Atkinson, Bricolage) encore écrits dans
+     certaines pages désignent désormais le même fichier Geist, sans toucher la page. -->
+<style id="ec-polices">
+@font-face{font-family:"Geist";src:url("../polices/geist-variable.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible Next";src:url("../polices/geist-variable.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Bricolage Grotesque";src:url("../polices/geist-variable.woff2") format("woff2");font-weight:100 900;font-display:swap}
+body :is(button,input,select,textarea){font-family:inherit}
+</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cg transform='rotate(-3 24 24)'%3E%3Crect x='5' y='5' width='38' height='38' rx='9' fill='%236B4EFF'/%3E%3Cpath fill='%23fff' transform='translate(24 24.5) scale(.05 -.05) translate(-310 -269)' d='M314 -12Q230 -12 167 23Q104 58 69 121Q34 184 34 269Q34 354 69 417Q104 479 166 515Q229 550 313 550Q397 550 458 514Q520 479 553 413Q586 347 586 256V224H212Q215 168 243 140Q272 113 317 113Q351 113 374 126Q397 140 407 171L579 161Q557 77 486 33Q415 -12 314 -12ZM212 322H412Q410 375 383 402Q356 428 313 428Q272 428 244 400Q217 372 212 322Z'/%3E%3C/g%3E%3C/svg%3E">
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mode maîtrise, Communiquer à l'intérieur de l'entreprise</title>
+<!-- Mode maîtrise (13.12.2026). Moteur commun, src/maitrise/moteur.html. Les pages maitrise-*.html de src/ressources/
+     sont GÉNÉRÉES par outils/maitrise.py à partir de ce moteur et d'un fichier de src/maitrise/chapitres/. -->
+<style>
+/* Variables propres au mode maîtrise (préfixe --mm-), valeurs de la charte Geist (DESIGN.md) */
+:root{--mm-fond:#F5F2EC;--mm-surface:#FFFFFF;--mm-surface-2:#EAE5DC;--mm-encre:#111014;--mm-doux:#5E5966;--mm-trait:#DDD7CC;--mm-trait-champ:#8A8495;--mm-action:#111014;--mm-sur-action:#FFFFFF;--mm-signal:#2FD39A;--mm-jaune:#FFD84D;--mm-ok:#0F7A57;--mm-ok-pale:#DDF5E6;--mm-ko:#B3261E;--mm-ko-pale:#FCE8E6;--mm-focus:#111014}
+:root[data-theme="dark"]{--mm-fond:#121016;--mm-surface:#1C1A22;--mm-surface-2:#26232D;--mm-encre:#F3F0EA;--mm-doux:#ADA8B8;--mm-trait:#34303C;--mm-trait-champ:#7E7A8A;--mm-action:#F3F0EA;--mm-sur-action:#121016;--mm-ok:#5FE3B2;--mm-ok-pale:#173A27;--mm-ko:#F2A099;--mm-ko-pale:#3A1F1D;--mm-focus:#F3F0EA}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--mm-fond);color:var(--mm-encre);font:16px/1.5 "Geist","Geist","Segoe UI",Roboto,system-ui,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.mm{max-width:760px;margin:0 auto;padding:24px 16px 48px}
+.mm-tete{margin-bottom:22px}
+.mm-etiquette{font-size:13px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--mm-doux)}
+.mm-tete h1{margin:6px 0 0;font-size:clamp(34px,6vw,48px);line-height:1.02;letter-spacing:-.035em;font-weight:700}
+.mm-carte{background:var(--mm-surface);border:1px solid var(--mm-trait);border-radius:22px;padding:22px;margin-bottom:16px}
+.mm-carte h2{margin:0 0 10px;font-size:1.5rem;line-height:1.1;letter-spacing:-.02em}
+.mm-carte p{margin:0 0 10px}
+.mm-doux{color:var(--mm-doux)}
+.mm-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:999px;border:2px solid var(--mm-action);background:var(--mm-action);color:var(--mm-sur-action);font-family:inherit;font-weight:700;font-size:16px;line-height:1.2;cursor:pointer;touch-action:manipulation}
+.mm-btn.mm-second{background:transparent;color:var(--mm-encre)}
+.mm-btn:disabled{opacity:.4;cursor:not-allowed}
+.mm-petit{min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--mm-encre);background:transparent;color:var(--mm-encre);font-family:inherit;font-weight:600;font-size:14px;line-height:1.2;cursor:pointer}
+.mm :focus-visible{outline:3px solid var(--mm-focus);outline-offset:2px}
+.mm-rang{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.mm-global{display:flex;align-items:center;gap:14px;margin:4px 0 14px}
+.mm-piste{flex:1;height:14px;background:var(--mm-surface-2);border:1.5px solid var(--mm-encre);border-radius:999px;overflow:hidden}
+.mm-plein{height:100%;background:var(--mm-signal)}
+.mm-pct{font-size:28px;font-weight:700;line-height:1}
+.mm-comp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:14px 0;border-top:1px solid var(--mm-trait)}
+.mm-nom{font-weight:700}
+.mm-nom small{font-weight:400;color:var(--mm-doux)}
+.mm-suite{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:7px;background:var(--mm-jaune);color:#111014;font-size:13px;font-weight:600}
+.mm-niv{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mm-cases{display:flex;gap:4px}
+.mm-case{width:26px;height:14px;border-radius:4px;background:var(--mm-surface-2);border:1.5px solid var(--mm-trait)}
+.mm-case.mm-on{background:var(--mm-signal);border-color:var(--mm-encre)}
+.mm-case.mm-cible{border-width:2.5px;border-color:var(--mm-encre)}
+.mm-libniv{font-size:14px;color:var(--mm-doux)}
+.mm-comp .mm-petit{grid-column:2;grid-row:1/3}
+.mm-legende{margin:10px 0 0;padding-left:18px;color:var(--mm-doux);font-size:15px}
+.mm-legende li{margin:3px 0}
+.mm-avance{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--mm-doux);margin-bottom:10px}
+.mm-theme{display:inline-block;padding:2px 10px;border-radius:7px;border:1.5px solid var(--mm-encre);font-size:13px;font-weight:600}
+.mm-q{font-size:1.2rem;font-weight:700;line-height:1.35;margin:14px 0 16px}
+.mm-cas{background:var(--mm-surface-2);border-radius:14px;padding:12px 14px;margin-top:12px}
+.mm-choix{display:grid;gap:10px}
+.mm-c{text-align:left;width:100%;min-height:52px;padding:12px 16px;border-radius:14px;border:1.5px solid var(--mm-trait-champ);background:var(--mm-surface);color:var(--mm-encre);font-family:inherit;font-size:16px;line-height:1.35;cursor:pointer}
+.mm-c.mm-sel{border:2.5px solid var(--mm-encre);background:var(--mm-surface-2)}
+.mm-c.mm-juste{border:2.5px solid var(--mm-ok);background:var(--mm-ok-pale)}
+.mm-c.mm-faux{border:2.5px solid var(--mm-ko);background:var(--mm-ko-pale)}
+.mm-item{display:grid;gap:6px;padding:10px 0;border-top:1px solid var(--mm-trait)}
+.mm-item:first-child{border-top:0}
+.mm select{width:100%;min-height:48px;padding:8px 12px;border-radius:14px;border:1.5px solid var(--mm-trait-champ);background:var(--mm-surface);color:var(--mm-encre);font-family:inherit;font-size:16px}
+.mm select.mm-juste{border:2.5px solid var(--mm-ok)} .mm select.mm-faux{border:2.5px solid var(--mm-ko)}
+.mm-attendu{font-size:14px;font-weight:600;color:var(--mm-ok)}
+.mm-retour{border-radius:14px;padding:14px 16px;margin-top:16px}
+.mm-retour.mm-ok{background:var(--mm-ok-pale)} .mm-retour.mm-ko{background:var(--mm-ko-pale)}
+.mm-retour strong{display:block}
+.mm-retour.mm-ok strong{color:var(--mm-ok)} .mm-retour.mm-ko strong{color:var(--mm-ko)}
+.mm-retour p{margin:6px 0 0}
+.mm-indice{margin-top:12px;padding:10px 14px;border-left:4px solid var(--mm-encre);background:var(--mm-surface-2);border-radius:8px}
+.mm-rappel li{margin:6px 0}
+.mm-changes{list-style:none;padding:0;margin:8px 0}
+.mm-changes li{padding:8px 0;border-top:1px solid var(--mm-trait)}
+.mm-ens{margin-top:24px;font-size:14px;color:var(--mm-doux)}
+.mm-ens .mm-rang{margin-top:8px}
+/* Carte des notions (26.12.2026), affichée seulement si le chapitre déclare des prérequis ou des leçons */
+.mm-graphe{position:relative;margin:6px 0 4px;padding:4px 0}
+.mm-graphe svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.mm-graphe path{fill:none;stroke:var(--mm-trait-champ);stroke-width:1.5}
+.mm-couche{position:relative;display:flex;justify-content:center;gap:10px;margin:0 0 26px}
+.mm-couche:last-of-type{margin-bottom:0}
+.mm-noeud{flex:0 1 200px;min-height:58px;padding:9px 10px;border-radius:14px;border:1.5px solid var(--mm-trait-champ);background:var(--mm-surface);color:var(--mm-encre);font-family:inherit;font-size:14px;font-weight:700;line-height:1.25;text-align:center;cursor:pointer;touch-action:manipulation}
+.mm-noeud small{display:block;margin-top:3px;font-size:12px;font-weight:500;color:var(--mm-doux)}
+.mm-noeud.mm-acquis{background:var(--mm-ok-pale);border-color:var(--mm-ok)}
+.mm-noeud.mm-acquis small{color:var(--mm-ok)}
+.mm-noeud.mm-encours{border:2.5px solid var(--mm-encre)}
+.mm-noeud.mm-verrou{background:var(--mm-surface-2);border-style:dashed;color:var(--mm-doux)}
+.mm-noeud[aria-pressed="true"]{outline:3px solid var(--mm-focus);outline-offset:2px}
+.mm-etats{display:flex;flex-wrap:wrap;gap:6px 16px;margin:14px 0 0;padding:0;list-style:none;font-size:13px;color:var(--mm-doux)}
+.mm-etats li{display:flex;align-items:center;gap:6px}
+.mm-pastille{display:inline-block;width:16px;height:12px;border-radius:4px;border:1.5px solid var(--mm-trait-champ);background:var(--mm-surface)}
+.mm-pastille.mm-acquis{background:var(--mm-ok-pale);border-color:var(--mm-ok)}
+.mm-pastille.mm-encours{border:2.5px solid var(--mm-encre)}
+.mm-pastille.mm-verrou{background:var(--mm-surface-2);border-style:dashed}
+.mm-detail{margin-top:16px;padding:16px;border-radius:14px;background:var(--mm-surface-2)}
+.mm-detail h3{margin:0 0 6px;font-size:1.15rem}
+.mm-detail p{margin:6px 0}
+.mm-lien{display:inline;padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
+.mm-lecon h3{margin:18px 0 6px;font-size:1rem;letter-spacing:.02em}
+.mm-lecon ul,.mm-lecon ol{margin:6px 0;padding-left:20px}
+.mm-lecon li{margin:6px 0}
+.mm-exemple{margin-top:10px;padding:14px 16px;border-radius:14px;background:var(--mm-surface-2)}
+@media (max-width:480px){.mm-noeud{font-size:13px;padding:8px 6px}.mm-couche{gap:6px}}
+@media (max-width:480px){.mm-case{width:18px}.mm-btn{width:100%}.mm-carte{padding:18px}}
+</style>
+<style id="ec-commun-css">
+/* ===== Carnet vif, étape 9 (09.12.2026) : corrections communes ===== */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}  /* étape 11 : M7, toutes les pages */
+:root{--ec-trait-champ:#8A8794}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ec-trait-champ:#7E7C88}}
+:root[data-theme="dark"]{--ec-trait-champ:#7E7C88}
+/* Questions « Associer » coupées à droite sur téléphone : la grille ne s'élargit plus à la plus longue option */
+.stage-body{grid-template-columns:minmax(0,1fr);min-width:0}
+.stage-body>*{min-width:0;max-width:100%}
+.stage-body *{overflow-wrap:break-word}
+.rows{grid-template-columns:minmax(0,1fr)}.row,.row .lbl{min-width:0}
+.stage select,.row select{max-width:100%;min-width:0;text-overflow:ellipsis}
+/* Contours des champs lisibles (3:1 au moins), sauf quand ils montrent juste ou faux */
+input:not([type]):not(.is-ok):not(.is-ko):not(.ok):not(.ko),input[type=text]:not(.is-ok):not(.is-ko):not(.ok):not(.ko),input[type=number]:not(.is-ok):not(.is-ko):not(.ok):not(.ko),input[type=search],input[type=email],select:not(.is-ok):not(.is-ko):not(.ok):not(.ko),textarea:not(.is-ok):not(.is-ko):not(.ok):not(.ko){border-color:var(--ec-trait-champ)!important}
+/* Lignes d'environ 70 caractères au plus */
+p{max-width:70ch}
+/* Boutons de phase du cycle conjoncturel */
+.zb[aria-pressed="true"]{box-shadow:inset 0 0 0 2.5px currentColor;font-weight:800}
+.ec-vc{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;margin:-1px!important;padding:0!important;border:0!important}
+</style>
+<script id="ec-commun">
+/* Carnet vif, étape 9 (09.12.2026) : texte d'au moins 16 px, correction annoncée, focus gardé après une réponse,
+   boutons nommés avec leur carte, niveaux de titres sans saut, choix sélectionné annoncé. Lecture de l'affichage seulement. */
+(function(){
+  var FB = ".fb,.feedback,.expl";
+  var COMPACT = false;
+  var region = null, dernierFb = null, clavier = 0, attente = 0;
+  function zone(){
+    if (region && region.isConnected) return region;
+    region = document.createElement("div"); region.className = "ec-vc"; region.id = "ec-annonce";
+    region.setAttribute("role", "status"); region.setAttribute("aria-live", "polite");
+    document.body.appendChild(region); return region;
+  }
+  function annoncer(el){
+    if (!el || el.closest("[aria-live],[role=status],[role=alert]")) { dernierFb = el; return; }
+    var t = (el.textContent || "").replace(/\s+/g, " ").trim(); if (!t) return;
+    dernierFb = el; var r = zone(); r.textContent = "";
+    setTimeout(function(){ r.textContent = t.length > 400 ? t.slice(0, 400) + "…" : t; }, 60);
+  }
+  function visible(el){ return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length); }
+  function agrandir(){
+    var l = document.querySelectorAll("p,li,dd,td,th,label,blockquote,figcaption,.fb,.feedback,.expl,.hint,.muted,.mu,.ctx");
+    for (var i = 0; i < l.length; i++){
+      var e = l[i]; if (e.hasAttribute("data-ec-16") || e.closest("#ec-retour,svg,.slide,.deck,#ec-annonce")) continue;
+      var fs = parseFloat(getComputedStyle(e).fontSize);
+      if (fs && fs < 16 && (e.textContent || "").trim().length > 24){ e.style.setProperty("font-size", "16px"); e.setAttribute("data-ec-16", ""); }
+    }
+  }
+  function niveaux(){
+    var hs = document.querySelectorAll("h1,h2,h3,h4,h5,h6"), prec = 0;
+    for (var i = 0; i < hs.length; i++){
+      var e = hs[i]; if (e.closest("#ec-retour") || !visible(e)) continue;
+      if (e.hasAttribute("data-ec-niv")){ e.removeAttribute("aria-level"); e.removeAttribute("data-ec-niv"); }
+      var n = +e.tagName.charAt(1), v = Math.min(n, prec + 1);
+      if (v !== n){ e.setAttribute("aria-level", String(v)); e.setAttribute("data-ec-niv", ""); }
+      prec = v;
+    }
+  }
+  function nommer(){
+    var bs = document.querySelectorAll("button,a[href]"), par = {};
+    for (var i = 0; i < bs.length; i++){
+      var b = bs[i]; if (b.closest("#ec-retour") || !visible(b)) continue;
+      if (b.hasAttribute("aria-label") && !b.hasAttribute("data-ec-nom")) continue;
+      var t = (b.textContent || "").replace(/\s+/g, " ").trim(); if (!t || t.length > 40) continue;
+      (par[t] = par[t] || []).push(b);
+    }
+    Object.keys(par).forEach(function(t){
+      var l = par[t]; if (l.length < 2) return;
+      l.forEach(function(b){
+        var a = b.parentElement, nom = "";
+        for (var k = 0; a && k < 5 && !nom; k++, a = a.parentElement){
+          var hs = a.querySelectorAll("h2,h3,h4,h5,strong,b,.title,.t");
+          for (var j = 0; j < hs.length; j++){ if (!hs[j].contains(b) && !b.contains(hs[j])){ nom = (hs[j].textContent || "").replace(/\s+/g, " ").trim(); break; } }
+          if (nom){ var memes = 0; a.querySelectorAll("button,a[href]").forEach(function(x){ if ((x.textContent || "").replace(/\s+/g, " ").trim() === t) memes++; }); if (memes > 1) nom = ""; }
+        }
+        if (nom && nom !== t){ b.setAttribute("aria-label", t + " : " + nom.slice(0, 80)); b.setAttribute("data-ec-nom", ""); }
+      });
+    });
+  }
+  function choix(){
+    if (!COMPACT) return;
+    document.querySelectorAll("button.chip,button.opt").forEach(function(b){
+      if (b.hasAttribute("aria-pressed") && !b.hasAttribute("data-ec-ap")) return;
+      b.setAttribute("aria-pressed", b.classList.contains("sel") ? "true" : "false"); b.setAttribute("data-ec-ap", "");
+    });
+  }
+  /* Étape 11 (09.12.2026) : étoiles des mini-jeux lues comme une image, point actif d'une suite de points annoncé */
+  function etats(){
+    Array.prototype.forEach.call(document.querySelectorAll("span.etoiles[aria-label]:not([role])"), function(s){ s.setAttribute("role", "img"); });
+    Array.prototype.forEach.call(document.querySelectorAll(".dots .dot"), function(d){ if (d.classList.contains("on")) d.setAttribute("aria-current", "step"); else d.removeAttribute("aria-current"); });
+  }
+  function tout(){ attente = 0; try { agrandir(); niveaux(); nommer(); choix(); etats(); } catch(e){} }
+  function plus_tard(){ if (!attente) attente = requestAnimationFrame(tout); }
+  function observer(){
+    tout();
+    new MutationObserver(function(ms){
+      ms.forEach(function(m){
+        if (m.type === "childList") m.addedNodes.forEach(function(n){
+          if (n.nodeType !== 1 || n.id === "ec-annonce") return;
+          var f = n.matches(FB) ? n : n.querySelector(FB);
+          if (f && !f.hidden && visible(f)) annoncer(f);
+        });
+        else if (m.attributeName === "hidden" && m.target.matches && m.target.matches(FB) && !m.target.hidden) annoncer(m.target);
+      });
+      plus_tard();
+    }).observe(document.body, {childList:true, subtree:true, attributes:true, attributeFilter:["hidden","class"]});
+  }
+  /* Après « Valider » au clavier : si le bouton a disparu au nouveau rendu, le focus va à la correction, sinon au titre */
+  document.addEventListener("click", function(e){
+    if (e.detail !== 0 || !e.target.closest || !e.target.closest("button")) return;
+    clavier = Date.now();
+    setTimeout(function(){
+      var a = document.activeElement; if (a && a !== document.body && a.isConnected) return;
+      var cible = dernierFb && dernierFb.isConnected && visible(dernierFb) ? dernierFb : null;
+      if (!cible){ var hs = document.querySelectorAll("#app h1,#app h2,#app h3,main h1,main h2,main h3,h1,h2"); for (var i = 0; i < hs.length; i++) if (visible(hs[i]) && !hs[i].closest("#ec-retour")){ cible = hs[i]; break; } }
+      if (cible){ if (!cible.hasAttribute("tabindex")) cible.setAttribute("tabindex", "-1"); cible.focus({preventScroll:false}); }
+    }, 120);
+  }, true);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", observer); else observer();
+})();
+</script>
+</head>
+<body>
+<nav id="ec-retour" aria-label="Espace cours" style="--ec-m:#FF8FB1"><a href="../#cfc-c6"><span class="ec-fleche" aria-hidden="true">&larr;</span><span class="ec-logo" aria-hidden="true"><span class="ec-espace">espace</span><span class="ec-cours">COURS</span></span><span class="ec-lib">Espace cours</span></a><button type="button" id="ec-theme-btn" aria-label="Changer de thème (clair ou sombre)" title="Thème clair ou sombre"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 1 0 9 9A7 7 0 0 1 12 3z"/></svg></button></nav>
+<style>
+#ec-retour{all:initial;box-shadow:inset 0 4px 0 var(--ec-m,#D9D2C5);padding-top:10px!important;--ec-fond:#F5F2EC;--ec-encre:#111014;--ec-trait:#DDD7CC;--ec-focus:#111014;--ec-violet:#6B4EFF;display:flex;align-items:center;justify-content:space-between;gap:12px;box-sizing:border-box;background:var(--ec-fond);color:var(--ec-encre);border-bottom:1px solid var(--ec-trait);padding:6px 12px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px));font:700 15px/1.3 "Geist","Segoe UI",Roboto,system-ui,sans-serif}
+:root[data-theme="dark"] #ec-retour{--ec-fond:#121016;--ec-encre:#F3F0EA;--ec-trait:#34303C;--ec-focus:#F3F0EA}
+#ec-retour a,#ec-retour button{all:initial;box-sizing:border-box;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 8px;border-radius:999px;color:var(--ec-encre);font:inherit;cursor:pointer}
+#ec-retour svg{width:24px;height:24px;flex:none;display:block}
+#ec-retour .ec-fleche{font-size:20px;line-height:1}
+#ec-retour .ec-logo{display:inline-flex;align-items:center;gap:5px;font:700 16px/1 "Geist","Segoe UI",system-ui,sans-serif}
+#ec-retour .ec-cours{display:inline-block;font-size:20px;letter-spacing:.03em;background:var(--ec-violet);color:#FFFFFF;padding:1px 7px 3px;border-radius:5px;transform:rotate(-3deg)}
+#ec-retour .ec-lib{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#ec-retour button{width:44px;justify-content:center;padding:0;box-shadow:inset 0 0 0 1.5px var(--ec-trait)}
+#ec-retour button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media (hover:hover){#ec-retour a:hover .ec-espace{text-decoration:underline;text-underline-offset:3px}}
+#ec-retour a:focus-visible,#ec-retour button:focus-visible{outline:3px solid var(--ec-focus);outline-offset:2px}
+@media (pointer:coarse){#ec-retour a,#ec-retour button{min-height:44px}#ec-retour button{width:44px}}
+@media print{#ec-retour{display:none}}
+</style>
+<script>
+/* Hors de claude.ai : l'enregistrement d'un fichier (capacité « downloads ») passe par un téléchargement ordinaire */
+if (!window.claude) window.claude = { use: function(nom){
+  if (nom !== "downloads") return Promise.resolve(null);
+  return Promise.resolve({ save: function(o){
+    var type = /\.html?$/i.test(o.filename) ? "text/html" : /\.json$/i.test(o.filename) ? "application/json" : "text/plain";
+    var url = URL.createObjectURL(o.data instanceof Blob ? o.data : new Blob([o.data], { type: type + ";charset=utf-8" }));
+    var a = document.createElement("a"); a.href = url; a.download = o.filename || "fichier.txt";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+    return Promise.resolve();
+  } });
+} };
+(function(){
+  var nav = document.getElementById("ec-retour"), a = nav.querySelector("a");
+  /* Barre sur toute la largeur, quelle que soit la marge de la page */
+  /* Calcul après chargement des styles de la page, qui peuvent venir après la barre */
+  function ajuster(){
+    try {
+      var b = getComputedStyle(document.body), px = function(v){ return parseFloat(v) || 0; };
+      var haut = px(b.paddingTop) + px(b.marginTop), g = px(b.paddingLeft) + px(b.marginLeft), d = px(b.paddingRight) + px(b.marginRight);
+      if (g > 64 || d > 64) g = d = 0; /* page centrée par ses marges : on laisse la barre dans la colonne */
+      nav.style.margin = (-haut) + "px " + (-d) + "px " + haut + "px " + (-g) + "px";
+    } catch(x){}
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ajuster); else ajuster();
+  addEventListener("load", ajuster); addEventListener("resize", ajuster);
+  var bt = document.getElementById("ec-theme-btn");
+  if (bt) bt.addEventListener("click", function(){
+    var d = document.documentElement, v = d.getAttribute("data-theme");
+    if (v !== "dark" && v !== "light") v = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    d.setAttribute("data-theme", v === "dark" ? "light" : "dark");
+  });
+  /* Série de jours (23.12.2026) : le jour compte après trois minutes de travail cumulées, pas à la simple ouverture. Une seconde compte si la page est visible
+     et si l'élève a agi depuis moins de 45 secondes. Les flashcards appellent EC_JOUR en fin de séance. Tout reste sur l'appareil. */
+  function jourLocal(){ var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  function jourCompte(){ try { return (JSON.parse(localStorage.getItem("espace-cours-serie-v1") || "[]") || []).indexOf(jourLocal()) >= 0; } catch(x){ return true; } }
+  window.EC_JOUR = function(){
+    try {
+      var jours = JSON.parse(localStorage.getItem("espace-cours-serie-v1") || "[]"); if (!Array.isArray(jours)) jours = [];
+      if (jours.indexOf(jourLocal()) < 0){ jours.push(jourLocal()); jours.sort(); localStorage.setItem("espace-cours-serie-v1", JSON.stringify(jours.slice(-60))); }
+    } catch(x){}
+  };
+  var agi = Date.now();
+  ["pointerdown", "keydown", "scroll", "input"].forEach(function(t){ addEventListener(t, function(){ agi = Date.now(); }, {passive:true, capture:true}); });
+  setInterval(function(){
+    if (document.hidden || Date.now() - agi > 45000 || jourCompte()) return;
+    try {
+      var t = JSON.parse(localStorage.getItem("espace-cours-travail-v1") || "null"); if (!t || t.j !== jourLocal() || !(t.s >= 0)) t = {j:jourLocal(), s:0};
+      t.s += 5; localStorage.setItem("espace-cours-travail-v1", JSON.stringify(t)); if (t.s >= 180) window.EC_JOUR();
+    } catch(x){}
+  }, 5000);
+  /* Étape 9 (09.12.2026) : ouverte depuis un cours (?depuis=cfc-b4), la flèche ramène à ce cours */
+  try { var dp = new URLSearchParams(location.search).get("depuis"); if (dp && /^[a-z0-9-]+$/.test(dp)) a.setAttribute("href", "../#" + dp); } catch(x){}
+  a.addEventListener("click", function(e){
+    try {
+      var r = document.referrer;
+      if (r && new URL(r).origin === location.origin && history.length > 1){ e.preventDefault(); history.back(); }
+    } catch(x){}
+  });
+})();
+</script>
+<script id="ec-appli">if ("serviceWorker" in navigator) addEventListener("load", function(){ navigator.serviceWorker.register("../sw.js", {scope:"../", updateViaCache:"none"}).catch(function(){}); });</script>
+
+<div class="mm">
+  <header class="mm-tete">
+    <div class="mm-etiquette">Mode maîtrise · 3e CFC</div>
+    <h1>Communiquer à l'intérieur de l'entreprise</h1>
+  </header>
+  <main id="mm-app"></main>
+  <footer class="mm-ens" id="mm-ens"></footer>
+</div>
+<script type="application/json" id="mm-donnees">{"titre":"Communiquer à l'intérieur de l'entreprise","classe":"3e CFC","cours":"cfc-c6","chapitre":"c1","config":{"cible":3,"focus":2,"parFocus":4,"revisions":2,"ok2":3,"ok3":4},"competences":[{"id":"sch","nom":"Le schéma de communication","pre":[],"rappel":["Six éléments. Émetteur, message, code, canal, récepteur, feedback.","Le code est le langage utilisé. Le canal est le moyen par lequel passe le message.","Le bruit est tout ce qui perturbe la transmission, au sens propre ou figuré."],"lecon":{"objectif":"Analyser une situation avec les six éléments et trouver ce qui bloque.","points":["L'émetteur envoie un message au récepteur, dans un code (langue, mots, images) et par un canal (réunion, e-mail, affiche).","Le feedback est la réaction du récepteur. Il montre comment le message a été compris.","Le bruit est tout ce qui perturbe la transmission. Une machine bruyante, un jargon inconnu ou une boîte mail surchargée."],"exemple":{"situation":"La gérante annonce la fermeture du magasin par une affiche. Une cliente demande à la caisse quand il rouvrira.","etapes":["Émetteur, la gérante. Récepteur, les clients. Message, la fermeture.","Canal, l'affiche. Code, le français écrit.","La question de la cliente est le feedback. Il révèle que la date de réouverture manque dans le message."]},"guide":{"id":"g-sch","q":"Une vidéo de formation en allemand est envoyée à une équipe francophone. Quel élément pose problème ?","a":["Le code","Le canal","L'émetteur"],"h":"La vidéo elle-même pourrait très bien convenir.","e":"La langue fait partie du code. Émetteur et récepteur doivent le partager."}}},{"id":"obj","nom":"Les objectifs d'un message","pre":["sch"],"rappel":["Cognitif, faire connaître. Affectif, faire aimer. Conatif, faire agir.","Informatif, transmettre un fait pratique sans chercher à convaincre.","On cherche l'objectif principal, celui que l'émetteur veut atteindre."],"lecon":{"objectif":"Identifier l'objectif principal d'un message.","points":["Un message cognitif fait connaître une offre ou une marque. Un message affectif crée une émotion et soigne l'image. Un message conatif cherche à faire agir.","Un message informatif donne un fait pratique, comme un horaire, sans chercher à convaincre.","Un message contient souvent plusieurs éléments. On se demande ce que l'émetteur attend du récepteur."],"exemple":{"situation":"Une affiche en caisse annonce « 20 % de rabais sur les infusions jusqu'à samedi ».","etapes":["Le message contient une information, le rabais.","Le délai pousse le client à se décider vite.","Le but est de faire acheter. L'objectif principal est conatif."]},"guide":{"id":"g-obj","q":"« Notre magasin déménage au 12, rue de Carouge le 1er mars. » Quel objectif principal ?","a":["Informatif","Affectif","Conatif"],"h":"L'émetteur cherche-t-il à convaincre ?","e":"C'est un fait pratique, donné sans chercher à convaincre."}}},{"id":"part","nom":"Les parties prenantes et la cible","pre":["sch"],"rappel":["Interne, elle fait partie de l'entreprise. Externe, elle n'en fait pas partie.","L'importance ou la fréquence ne change pas l'appartenance.","Les attentes peuvent s'opposer. La communication aide à gérer le conflit, elle ne le supprime pas."],"lecon":{"objectif":"Classer une partie prenante, repérer ses attentes et adapter le message.","points":["Une partie prenante interne fait partie de l'entreprise. Une partie prenante externe n'en fait pas partie, même si elle est indispensable.","Chacune a ses attentes, et elles peuvent s'opposer. On adapte le message à chaque cible.","La communication ne supprime pas un conflit d'intérêts. Elle aide à le gérer, en informant tôt, en expliquant et en proposant une mesure."],"exemple":{"situation":"Des camions partent à 5 h pour livrer les supermarchés. Les voisins se plaignent.","etapes":["Les supermarchés et les voisins sont externes.","Les uns veulent être livrés tôt, les autres veulent du calme.","L'entreprise informe les voisins, explique ses raisons et propose une mesure, par exemple une autre sortie pour les camions."]},"guide":{"id":"g-part","q":"Un transporteur livre l'entreprise chaque jour depuis vingt ans. Il est…","a":["Externe","Interne"],"h":"Fait-il partie de l'entreprise ?","e":"La fréquence ne change rien. Il reste un fournisseur, donc une partie prenante externe."}}},{"id":"forme","nom":"Les formes de communication interne","pre":["part"],"rappel":["Interpersonnelle formelle ou informelle, de groupe, de masse.","Formelle, l'échange est prévu et organisé.","La communication interne sert à informer, à coordonner, à expliquer les choix et à accompagner les changements."],"lecon":{"objectif":"Reconnaître la forme d'une communication interne et son but.","points":["Interpersonnelle, deux personnes échangent. Formelle si l'échange est prévu, informelle sinon.","De groupe, une équipe échange. De masse, tout le personnel reçoit le même message.","Elle sert à indiquer les tâches, à transmettre des informations, à créer une culture, à favoriser la coopération, à expliquer les choix et à accompagner les changements."],"exemple":{"situation":"La responsable reçoit chaque vendeuse, une fois par an, pour faire le bilan.","etapes":["Deux personnes échangent. La forme est interpersonnelle.","Le rendez-vous est prévu et organisé.","C'est une communication interpersonnelle formelle."]},"guide":{"id":"g-forme","q":"Deux collègues parlent d'un dossier devant la machine à café. Quelle forme ?","a":["Interpersonnelle informelle","Interpersonnelle formelle","De groupe"],"h":"L'échange était-il prévu ?","e":"Deux personnes, sans rendez-vous. C'est interpersonnel et informel."}}},{"id":"canal","nom":"Choisir un canal interne","pre":["forme"],"rappel":["Cinq critères. Urgence, confidentialité, besoin d'échange, accès des destinataires, trace écrite.","Une information délicate se donne d'abord de vive voix.","Un canal que les destinataires ne consultent pas ne sert à rien."],"lecon":{"objectif":"Choisir et justifier un canal à l'aide de cinq critères.","points":["Cinq critères guident le choix. L'urgence, la confidentialité, le besoin d'échange, l'accès des destinataires et la trace écrite.","On peut combiner deux canaux, par exemple un entretien suivi d'une confirmation écrite.","Le critère décisif change selon la situation."],"exemple":{"situation":"Il faut prévenir aujourd'hui 18 employés de production, sans adresse e-mail, d'un changement d'horaire.","etapes":["C'est urgent. Une affiche serait peut-être lue trop tard.","Ils n'ont pas accès à l'intranet ni aux e-mails.","Une brève réunion d'équipe au début du travail atteint tout le monde et permet les questions."]},"guide":{"id":"g-canal","q":"Une collaboratrice doit apprendre que sa demande de temps partiel est refusée. Quel canal ?","a":["Un entretien individuel","Un message dans le groupe de l'équipe","Une note sur l'intranet"],"h":"L'information est confidentielle et elle voudra réagir.","e":"L'entretien respecte la confidentialité et permet l'échange. Une confirmation écrite peut suivre."}}},{"id":"mail","nom":"L'e-mail professionnel","pre":["canal"],"rappel":["L'objet dit de quoi il s'agit et, si possible, l'action et le délai.","Cc informe, avec des adresses visibles. Cci cache les adresses.","Entre clients qui ne se connaissent pas, on utilise Cci."],"lecon":{"objectif":"Rédiger un objet précis et placer les destinataires dans le bon champ.","points":["L'objet est précis et court. Il dit le sujet et, si possible, l'action et le délai attendus.","À, la personne qui doit agir. Cc, celle qui doit seulement être informée. Toutes ces adresses sont visibles.","Cci cache les adresses aux autres destinataires. Une adresse e-mail est une donnée personnelle, on ne la montre pas à des inconnus."],"exemple":{"situation":"Vous invitez 60 clients à une soirée. Ils ne se connaissent pas.","etapes":["En À ou en Cc, chacun verrait les 59 autres adresses.","Ces adresses sont des données personnelles.","On les place toutes en Cci, et on écrit un objet clair, par exemple « Invitation du 12 mai, réponse avant le 2 »."]},"guide":{"id":"g-mail","q":"Quel objet est le plus utile ?","a":["Planning de juin, vos vœux avant le 15","Info importante","Bonjour à toute l'équipe"],"h":"Le destinataire doit savoir quoi faire et pour quand.","e":"Il donne le sujet, l'action et le délai."}}},{"id":"ext","nom":"La communication externe et globale","pre":["obj","part"],"rappel":["Institutionnelle, l'image et les valeurs. Commerciale, vendre une offre. Financière, informer les investisseurs.","La communication globale rend tous les messages cohérents.","On informe l'interne avant l'externe."],"lecon":{"objectif":"Reconnaître un type de communication externe et garantir la cohérence.","points":["La communication institutionnelle construit l'image de l'entreprise. La communication commerciale fait connaître et vendre une offre. La communication financière informe d'abord les investisseurs.","La communication globale rend cohérents les messages internes et externes.","Quand une nouvelle concerne tout le monde, les collaborateurs l'apprennent en premier, par l'entreprise."],"exemple":{"situation":"Une banque diffuse un film sur son soutien au sport régional.","etapes":["Le film ne présente aucun produit ni aucun prix.","Il montre des valeurs et un engagement.","C'est une communication institutionnelle."]},"guide":{"id":"g-ext","q":"Une entreprise publie son rapport de gestion annuel. Quel type ?","a":["Financière","Commerciale","Institutionnelle"],"h":"À qui s'adressent d'abord ces chiffres ?","e":"Le rapport informe surtout les investisseurs des résultats et de la situation financière."}}}],"questions":[{"id":"sc1","c":"sch","k":"b","q":"Dans le schéma de communication, qu'est-ce que le code ?","a":["Le langage commun à l'émetteur et au récepteur","Le moyen technique qui transporte le message","La réaction du récepteur après la réception","Le mot de passe qui protège le message"],"e":"Mots, langue, images et symboles forment le code.","w":{"1":"C'est le canal.","2":"C'est le feedback."},"d":1},{"id":"sc2","c":"sch","k":"b","q":"Quel élément montre à l'émetteur comment son message a été compris ?","a":["Le feedback","Le canal","Le code","Le bruit"],"e":"C'est la réaction du récepteur."},{"id":"sc3","c":"sch","k":"b","type":"m","q":"Le chef d'atelier explique les nouvelles règles en français lors de la réunion. Associez.","opts":["Émetteur","Code","Canal"],"items":[["Le chef d'atelier",0],["La langue française",1],["La réunion",2]],"e":"Le canal transporte le message, le code le met en mots."},{"id":"sc4","c":"sch","k":"t","q":"Un e-mail essentiel se perd parmi cinquante autres. Comment analyser ce problème ?","a":["Il y a du bruit, au sens figuré","Le code n'est pas partagé","L'émetteur n'existe pas","Le feedback du récepteur arrive trop rapidement"],"e":"Le bruit désigne tout ce qui perturbe la transmission, pas seulement les sons."},{"id":"sc5","c":"sch","k":"t","q":"Un technicien écrit aux clients « Le firmware sera patché ce soir ». Personne ne comprend. Que faut-il corriger ?","a":["Les mots, pour utiliser un code commun","Le canal, pour passer à l'affichage","Le récepteur, pour viser d'autres clients","L'heure d'envoi, pour écrire plus tôt"],"e":"Le jargon n'est pas partagé par les clients. Le canal n'est pas en cause."},{"id":"sc6","c":"sch","k":"t","q":"Après une annonce, dix personnes demandent où se garer. Que peut en déduire l'émetteur ?","a":["Son message était incomplet","Son canal n'a touché personne","Ses destinataires n'ont rien lu","Son code était inconnu"],"e":"Les questions prouvent que le message est arrivé. Elles montrent aussi ce qui manquait."},{"id":"sc7","c":"sch","k":"t","q":"Un directeur dit « J'ai envoyé l'e-mail, donc tout le monde est informé ». Qu'oublie-t-il ?","a":["De vérifier la réception et la compréhension","D'envoyer le même e-mail une seconde fois","De choisir un émetteur plus important","De supprimer le feedback de ses équipes"],"e":"Envoyer n'est pas communiquer. Sans feedback, on ne sait pas si le message est compris."},{"id":"ob1","c":"obj","k":"b","q":"Que cherche un message conatif ?","a":["À faire agir le récepteur","À faire aimer la marque","À faire connaître une offre","À donner un fait pratique"],"e":"Acheter, s'inscrire, changer un comportement.","d":1},{"id":"ob2","c":"obj","k":"b","q":"Quelle est la différence entre un message cognitif et un message informatif ?","a":["Le premier fait connaître une offre, le second un fait pratique","Le premier crée une émotion chez le client, le second le pousse à acheter","Le premier est écrit, le second est toujours oral","Le premier est interne, le second est externe"],"e":"Le message informatif ne cherche pas à convaincre."},{"id":"ob3","c":"obj","k":"b","type":"m","q":"Quel est l'objectif principal ?","opts":["Cognitif","Affectif","Conatif","Informatif"],"items":[["« Nouveau, notre abonnement inclut les bateaux du lac. »",0],["Un spot avec un repas de famille et une musique douce",1],["« Dernier jour pour profiter de l'offre. »",2],["« Fermeture à 17 h le 24 décembre. »",3]],"e":"Faire savoir, faire aimer, faire agir, ou signaler un fait."},{"id":"ob4","c":"obj","k":"t","q":"« Rapportez vos piles usagées en magasin. » Pourquoi ce message n'est-il pas seulement informatif ?","a":["Il demande un changement de comportement","Il parle d'un produit que l'on peut acheter","Il est affiché dans un magasin","Il crée une émotion chez le client"],"e":"L'objectif est conatif, même si rien n'est à vendre."},{"id":"ob5","c":"obj","k":"t","q":"Une marque très connue mais mal aimée prépare une campagne. Quel objectif choisir en priorité ?","a":["Affectif, car il faut améliorer l'image","Cognitif, car il faut la faire connaître","Informatif, car il faut donner ses horaires","Conatif, car il faut vendre à tout prix"],"e":"La notoriété existe déjà. C'est l'opinion qu'il faut changer."},{"id":"ob6","c":"obj","k":"t","q":"Une jeune entreprise inconnue publie tout de suite « Achetez maintenant ». Les ventes restent nulles. Quelle explication est la plus probable ?","a":["La cible ne connaît pas encore l'offre","Le message manque de point d'exclamation","L'objectif conatif est interdit en ligne","Les clients préfèrent les messages longs"],"e":"On fait souvent connaître avant de faire agir."},{"id":"ob7","c":"obj","k":"t","q":"Un message annonce « Le parking est fermé lundi. Venez plutôt en tram. » Quels sont ses deux objectifs ?","a":["Informatif, puis conatif","Affectif, puis cognitif","Cognitif, puis affectif","Conatif, puis financier"],"e":"La première phrase donne un fait, la seconde demande une action."},{"id":"pa1","c":"part","k":"b","q":"Qu'est-ce qui rend une partie prenante interne ?","a":["Elle fait partie de l'entreprise","Elle est indispensable à l'entreprise","Elle vient chaque jour dans l'entreprise","Elle prête de l'argent à l'entreprise"],"e":"Ni l'importance ni la fréquence ne comptent.","d":1},{"id":"pa2","c":"part","k":"b","q":"Qu'est-ce que la cible d'un message ?","a":["Le récepteur que l'on veut atteindre","Le but que l'on veut atteindre","Le canal que l'on veut utiliser","Le délai que l'on veut absolument respecter"],"e":"Le but est l'objectif, à ne pas confondre avec la cible."},{"id":"pa3","c":"part","k":"b","type":"m","q":"Quelle est l'attente principale ?","opts":["Paiements dans les délais","Remboursement et intérêts","Peu de nuisances"],"items":[["Fournisseur",0],["Banque",1],["Habitants voisins",2]],"e":"Chaque partie prenante a ses propres attentes."},{"id":"pa4","c":"part","k":"t","q":"Un fitness veut ouvrir 24 heures sur 24. Quelles attentes s'opposent ?","a":["Celles des membres et des voisins","Celles des membres et de la banque","Celles des fournisseurs et de l'État","Celles des moniteurs et des médias"],"e":"Les membres veulent de la souplesse, les voisins du calme la nuit."},{"id":"pa5","c":"part","k":"t","q":"Une usine sait que son chantier sera bruyant pendant un mois. Quand et comment prévenir les voisins ?","a":["Avant les travaux, avec les dates et un contact","Après les premières plaintes, avec des excuses","Pendant les travaux, seulement par la presse","Jamais, pour ne pas attirer leur attention"],"e":"Informer tôt, expliquer et proposer un contact réduit les tensions."},{"id":"pa6","c":"part","k":"t","q":"La même hausse de prix doit être annoncée aux vendeurs et aux clients. Faut-il deux messages ?","a":["Oui, car leurs attentes et leurs questions diffèrent","Non, car l'information de départ est exactement identique","Non, car les vendeurs sont aussi des clients","Oui, car il faut cacher la raison aux vendeurs"],"e":"Les vendeurs doivent pouvoir répondre aux clients. Les clients veulent savoir pourquoi et combien."},{"id":"pa7","c":"part","k":"t","q":"« Après notre lettre aux voisins, il n'y a plus de conflit. » Pourquoi rester prudent ?","a":["Informer aide à gérer le conflit sans le supprimer","Une lettre crée toujours un nouveau conflit","Les voisins sont des parties prenantes internes","Seule la banque peut mettre fin au conflit"],"e":"Les intérêts restent opposés. Il faut une mesure concrète et un suivi."},{"id":"fo1","c":"forme","k":"b","q":"Quand une communication interpersonnelle est-elle formelle ?","a":["Quand elle est prévue et organisée","Quand elle se passe entre deux chefs","Quand elle concerne tout le personnel","Quand elle dure plus d'une heure"],"e":"Un entretien annuel est formel, une discussion de couloir ne l'est pas.","d":1},{"id":"fo2","c":"forme","k":"b","q":"La directrice parle à tout le personnel réuni à la cafétéria. Quelle forme ?","a":["De masse","De groupe","Interpersonnelle formelle","Interpersonnelle informelle"],"e":"Tout le personnel reçoit le même message en même temps."},{"id":"fo3","c":"forme","k":"b","q":"Lequel est un objectif de la communication interne ?","a":["Expliquer les choix de la direction","Vendre une nouvelle offre aux clients fidèles","Informer les investisseurs","Fixer les prix de vente"],"e":"Elle sert aussi à coordonner et à accompagner les changements."},{"id":"fo4","c":"forme","k":"t","type":"m","q":"Quelle forme de communication interne ?","opts":["Interpersonnelle formelle","Interpersonnelle informelle","De groupe"],"items":[["L'équipe de vente fait le point chaque lundi",2],["Deux collègues se croisent dans l'ascenseur",1],["Un apprenti fait son bilan semestriel avec sa formatrice",0]],"e":"On compte les personnes, puis on regarde si l'échange est prévu."},{"id":"fo5","c":"forme","k":"t","q":"Un changement de logiciel est annoncé par une seule note à tout le personnel. Trois équipes restent bloquées. Que fallait-il ajouter ?","a":["Des séances par équipe pour poser des questions","Une deuxième note identique la semaine suivante","Un message destiné aux clients de l'entreprise","Une affiche avec le logo du nouveau logiciel"],"e":"La communication de masse informe. Accompagner un changement demande un échange."},{"id":"fo6","c":"forme","k":"t","q":"Une rumeur de licenciements circule à la pause. Quelle réaction de la direction est la plus utile ?","a":["Informer vite et clairement tout le personnel","Interdire aux employés de parler à la pause","Attendre que la rumeur disparaisse seule","Répondre à une seule personne en privé"],"e":"L'informel remplit le vide quand l'information officielle manque."},{"id":"fo7","c":"forme","k":"t","q":"Une petite équipe règle tout de vive voix. Que risque-t-elle quand elle passe de 4 à 30 personnes ?","a":["Des informations perdues ou déformées","Trop de documents écrits à classer","La disparition de toute discussion","Une communication externe trop forte"],"e":"L'informel ne suffit plus. Il faut des moments et des canaux organisés."},{"id":"ca1","c":"canal","k":"b","q":"Lequel de ces critères sert à choisir un canal interne ?","a":["La confidentialité","La couleur du logo","Le secteur d'activité","Le chiffre d'affaires"],"e":"Les cinq critères sont l'urgence, la confidentialité, l'échange, l'accès et la trace écrite.","d":1},{"id":"ca2","c":"canal","k":"b","q":"Pour garder une preuve de ce qui a été décidé, quel critère compte le plus ?","a":["La trace écrite","L'urgence","Le besoin d'échange","L'accès des destinataires"],"e":"Un e-mail ou un procès-verbal garde une trace."},{"id":"ca3","c":"canal","k":"b","q":"Un refus délicat doit être annoncé à une personne. Quel canal convient le mieux ?","a":["Un entretien individuel","Un e-mail à toute l'équipe","Une affiche à la cafétéria","Une newsletter interne"],"e":"L'information est confidentielle et demande un échange."},{"id":"ca4","c":"canal","k":"t","type":"m","q":"Quel critère est décisif dans chaque situation ?","opts":["Urgence","Confidentialité","Accès des destinataires"],"items":[["Une fuite de gaz est signalée dans le bâtiment",0],["On annonce une augmentation à un seul employé",1],["Les chauffeurs n'ont pas d'ordinateur",2]],"e":"Le critère décisif change avec la situation."},{"id":"ca5","c":"canal","k":"t","q":"L'intranet annonce les nouveaux horaires. Les magasiniers n'ont pas d'accès. Quelle solution est la meilleure ?","a":["Une réunion d'équipe et une affiche au dépôt","Un second article plus long sur l'intranet","Un e-mail avec un lien vers l'intranet","Une newsletter envoyée à tous les clients"],"e":"Il faut un canal qui atteint vraiment les destinataires."},{"id":"ca6","c":"canal","k":"t","q":"Un chef annonce un nouveau procédé par téléphone. Un mois plus tard, deux versions circulent. Quel critère a-t-il négligé ?","a":["La trace écrite","L'urgence","Le besoin d'échange","La confidentialité"],"e":"Le téléphone permet l'échange, mais ne laisse pas de version de référence."},{"id":"ca7","c":"canal","k":"t","q":"Une réunion d'une heure réunit douze personnes pour lire un planning sans question. Quel meilleur choix ?","a":["Un e-mail avec le planning en pièce jointe","Un entretien individuel avec chacun","Une seconde réunion pour les absents","Une présentation orale encore plus détaillée du planning"],"e":"Aucun échange n'est nécessaire, et il faut une trace écrite. L'e-mail suffit."},{"id":"ma1","c":"mail","k":"b","q":"À quoi sert le champ Cci ?","a":["À cacher les adresses aux autres destinataires","À envoyer le message plus rapidement","À demander une confirmation de lecture à chaque destinataire","À joindre un document confidentiel"],"e":"En Cc, au contraire, toutes les adresses sont visibles.","d":1},{"id":"ma2","c":"mail","k":"b","q":"Quel objet convient à un e-mail professionnel ?","a":["Commande 4512, livraison reportée à jeudi","Info à lire","Bonjour, une petite question rapide sur votre commande","URGENT !!!"],"e":"L'objet dit précisément de quoi il s'agit."},{"id":"ma3","c":"mail","k":"b","q":"Qui place-t-on en Cc ?","a":["Une personne à informer, sans action attendue","La personne qui doit réaliser la tâche","Des clients qui ne se connaissent pas","Une personne dont on veut cacher la présence"],"e":"La personne qui doit agir va dans le champ À."},{"id":"ma4","c":"mail","k":"t","type":"m","q":"Vous écrivez au fournisseur pour qu'il corrige une facture. Où placer chaque adresse ?","opts":["À","Cc"],"items":[["Le fournisseur, qui doit corriger",0],["Votre responsable, qui suit le dossier",1]],"e":"Celui qui agit va en À, celui qui suit va en Cc."},{"id":"ma5","c":"mail","k":"t","q":"Une apprentie envoie une newsletter à 200 clients avec toutes les adresses en Cc. Pourquoi est-ce grave ?","a":["Elle transmet des données personnelles à des tiers","Elle dépasse le nombre maximal de caractères d'un e-mail","Elle rend l'objet du message illisible","Elle empêche les clients de répondre"],"e":"Chaque client voit les adresses des autres. Il fallait utiliser Cci ou un outil d'envoi."},{"id":"ma6","c":"mail","k":"t","q":"Un e-mail se termine par « Merci de faire le nécessaire rapidement ». Que faut-il améliorer ?","a":["Préciser l'action attendue et la date limite","Ajouter trois formules de politesse","Écrire la phrase entièrement en majuscules","Mettre toute l'équipe en Cc"],"e":"« Le nécessaire » et « rapidement » sont compris différemment par chacun."},{"id":"ma7","c":"mail","k":"t","q":"Vous recevez un e-mail agressif d'un client. Quelle première réaction est professionnelle ?","a":["Attendre un peu, puis répondre aux faits","Répondre aussitôt sur le même ton","Transférer le message à tous les collègues","Supprimer le message sans y répondre"],"e":"Une réponse écrite reste. On prend du recul et on traite le problème."},{"id":"ex1","c":"ext","k":"b","q":"Quels sont les trois types de communication externe ?","a":["Institutionnelle, commerciale, financière","Formelle, informelle, de masse","Cognitive, affective, conative","Écrite, orale, visuelle"],"e":"Ils se distinguent par leur but et leur public.","d":1},{"id":"ex2","c":"ext","k":"b","q":"Que construit la communication institutionnelle ?","a":["L'image et les valeurs de l'entreprise","Les ventes d'un produit précis","Les comptes annuels de l'entreprise","Le planning des collaborateurs"],"e":"Elle ne met pas en avant une offre précise."},{"id":"ex3","c":"ext","k":"b","q":"Une nouvelle concerne le personnel et le public. Qui informer d'abord ?","a":["Les collaborateurs","Les journalistes","Les clients","Les concurrents"],"e":"Ils doivent l'apprendre par l'entreprise, pas par la presse."},{"id":"ex4","c":"ext","k":"t","type":"m","q":"Quel type de communication externe ?","opts":["Institutionnelle","Commerciale","Financière"],"items":[["Une vidéo sur l'engagement de l'entreprise pour l'apprentissage",0],["Une offre de lancement à moins 15 %",1],["Les résultats semestriels",2]],"e":"L'image, la vente, ou les chiffres pour les investisseurs."},{"id":"ex5","c":"ext","k":"t","q":"Une marque affiche « Le respect avant tout ». Au même moment, ses employés apprennent un déménagement par la presse. Quel est le problème ?","a":["Les messages interne et externe se contredisent","La communication financière est trop détaillée","Le slogan aurait dû être plus long","La presse n'est pas une partie prenante"],"e":"La communication globale demande de la cohérence entre ce que l'on dit et ce que l'on fait."},{"id":"ex6","c":"ext","k":"t","q":"Une entreprise change son logo sur son site, mais garde l'ancien sur ses factures et ses véhicules. Quel effet craindre ?","a":["Une image confuse auprès du public","Une hausse immédiate des ventes","Une meilleure mémorisation du nom","Une obligation de changer de nom"],"e":"Une charte commune à tous les supports renforce la reconnaissance."},{"id":"ex7","c":"ext","k":"t","q":"Une banque veut paraître proche des jeunes. Elle hésite entre un spot sur un taux et un soutien à un tournoi scolaire. Que choisir pour son image ?","a":["Le tournoi, car il montre un engagement","Le taux, car il explique un produit","Le taux, car un chiffre rassure toujours","Aucun, une banque ne soigne pas son image"],"e":"Le tournoi relève de la communication institutionnelle, le taux de la communication commerciale."}],"cas_final":{"texte":"Situation fictive. « Thés du Rhône », 45 employés, quitte Carouge pour Meyrin dans quatre mois. Le directeur envoie un e-mail à tous, objet « Info ». Les 18 employés de production n'ont pas d'adresse e-mail. Le soir, un journal en ligne annonce la nouvelle, car un communiqué est parti le même jour. Le lendemain, des employés demandent s'ils seront licenciés.","questions":[{"id":"f1","c":"canal","k":"t","q":"Quel critère le directeur a-t-il d'abord négligé avec son e-mail ?","a":["L'accès des destinataires","La trace écrite","La confidentialité","Le prix du canal"],"e":"Dix-huit employés ne pouvaient pas recevoir le message."},{"id":"f2","c":"mail","k":"t","q":"Quel objet aurait été le meilleur ?","a":["Déménagement à Meyrin en mai, séance jeudi à 9 h","Info importante pour tout le personnel de l'entreprise","Une grande nouvelle pour notre avenir à tous","À lire absolument avant la fin de la semaine"],"e":"Il donne le sujet et l'action attendue."},{"id":"f3","c":"ext","k":"t","q":"Quelle erreur a été commise avec le communiqué ?","a":["Il est parti sans que l'interne soit d'abord informé","Il aurait dû être un message commercial","Il ne fallait jamais prévenir la presse","Il devait être envoyé en Cci à tous les employés de l'usine"],"e":"Des employés ont appris la nouvelle par la presse."},{"id":"f4","c":"sch","k":"t","q":"Que révèle la question sur les licenciements ?","a":["Le feedback montre une inquiétude que le message ignore","Le code du message était dans une langue étrangère au personnel","Le canal choisi était trop confidentiel","Le récepteur n'a pas reçu le message"],"e":"Il faut compléter le message, de préférence lors d'une séance où chacun peut poser ses questions."}]}}</script>
+<script>
+(function(){
+"use strict";
+var CLE = "maitrise-communiquer-en-entreprise:v1";
+var D = JSON.parse(document.getElementById("mm-donnees").textContent);
+var COMPETENCES = D.competences, QUESTIONS = D.questions, CAS_FINAL = D.cas_final;
+var CFG = Object.assign({cible:3,focus:2,parFocus:3,revisions:2,ok2:2,ok3:3}, D.config || {});
+var CIBLE = CFG.cible, memoire = null;
+var LIBELLES = ["À découvrir","Premiers pas","En progrès","Acquis","Solide dans le temps","Validé à l'oral"];
+function lire(){ try { var s = localStorage.getItem(CLE); if (s) return JSON.parse(s); } catch(e){} return memoire; }
+function ecrire(){ memoire = S; try { localStorage.setItem(CLE, JSON.stringify(S)); } catch(e){} }
+function neuf(){ var a = {}; COMPETENCES.forEach(function(c){ a[c.id] = []; }); return {v:1, diag:false, att:a, seen:{}, off:0, final:null, lu:{}, dok:{}}; }
+var S = lire() || neuf();
+COMPETENCES.forEach(function(c){ if (!S.att[c.id]) S.att[c.id] = []; });
+if (!S.lu) S.lu = {}; if (!S.dok) S.dok = {};
+/* Carte des notions (26.12.2026). Active seulement si le chapitre déclare des prérequis (pre) ou des leçons (lecon). Sinon, rien ne change. */
+var CARTE = COMPETENCES.some(function(c){ return (c.pre && c.pre.length) || c.lecon; });
+var app = document.getElementById("mm-app");
+var PARID = {}; QUESTIONS.concat(CAS_FINAL ? CAS_FINAL.questions : []).forEach(function(q){ PARID[q.id] = q; });
+function aujourdhui(){ var d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000) + (S.off || 0); }
+function el(t, a, k){ var e = document.createElement(t); if (a) for (var n in a){ if (n === "text") e.textContent = a[n]; else if (n === "cls") e.className = a[n]; else if (n.slice(0,2) === "on") e.addEventListener(n.slice(2), a[n]); else e.setAttribute(n, a[n]); } (k || []).forEach(function(c){ if (c) e.appendChild(typeof c === "string" ? document.createTextNode(c) : c); }); return e; }
+function melange(a){ a = a.slice(); for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function comp(id){ for (var i = 0; i < COMPETENCES.length; i++) if (COMPETENCES[i].id === id) return COMPETENCES[i]; }
+function vider(){ app.innerHTML = ""; window.scrollTo(0, 0); }
+
+/* ---------- niveaux, recalculés à partir de l'historique ---------- */
+function niveau(cid){
+  var A = S.att[cid] || []; if (!A.length) return 0;
+  var ok = A.filter(function(x){ return x.ok; });
+  var jours = {}; ok.forEach(function(x){ jours[x.d] = 1; }); var nj = Object.keys(jours).length;
+  var der = A.slice(-4), taux = der.filter(function(x){ return x.ok; }).length / der.length;
+  var L = 0;
+  if (ok.length >= 1) L = 1;
+  if (ok.length >= CFG.ok2 && taux >= 0.5 && ok.some(function(x){ return !x.h; })) L = 2;
+  if (L >= 2 && nj >= 2 && taux >= 0.75 && ok.length >= CFG.ok3) L = 3;
+  if (L >= 3 && nj >= 3 && taux >= 0.75 && ok.some(function(x){ return x.k === "t" && !x.h; }) && ok.some(function(x){ return x.rv; })) L = 4;
+  return L;
+}
+function attendUnJour(cid){
+  var A = S.att[cid] || [], ok = A.filter(function(x){ return x.ok; }), jours = {}; ok.forEach(function(x){ jours[x.d] = 1; });
+  var der = A.slice(-4), taux = der.length ? der.filter(function(x){ return x.ok; }).length / der.length : 0, L = niveau(cid), nj = Object.keys(jours).length;
+  return (L === 2 && nj < 2 && taux >= 0.75 && ok.length >= CFG.ok3) || (L === 3 && nj < 3 && taux >= 0.75);
+}
+function base(cid){ return niveau(cid) >= 2 || !!S.dok[cid]; }
+function ouvert(cid){ if (!CARTE) return true; return (S.att[cid] || []).length > 0 || (comp(cid).pre || []).every(base); }  /* une notion déjà travaillée reste ouverte (progressions antérieures à la carte) */
+function ouverts(){ var o = {}; COMPETENCES.forEach(function(c){ o[c.id] = ouvert(c.id); }); return o; }
+var PROF = {}; function prof(cid){ if (PROF[cid] !== undefined) return PROF[cid]; PROF[cid] = 0; var p = comp(cid).pre || []; var m = p.length ? 1 + Math.max.apply(null, p.map(prof)) : 0; PROF[cid] = m; return m; }
+function etatNotion(cid){ var L = niveau(cid); if (L >= CIBLE) return "acquis"; if (L >= 1 || S.dok[cid]) return "encours"; return ouvert(cid) ? "dispo" : "verrou"; }
+var LIB_ETAT = {acquis:"Acquis", encours:"En cours", dispo:"Disponible", verrou:"À débloquer"};
+function debloque(cid){ return COMPETENCES.filter(function(c){ return (c.pre || []).indexOf(cid) >= 0; }); }
+function niveaux(){ var o = {}; COMPETENCES.forEach(function(c){ o[c.id] = niveau(c.id); }); return o; }
+function noter(q, ok, o){ S.att[q.c].push({d:aujourdhui(), ok:ok, k:q.k, h:!!o.h, rv:!!o.rv}); S.seen[q.id] = aujourdhui(); ecrire(); }
+
+/* ---------- choix des questions ---------- */
+function reserve(cid){ return QUESTIONS.filter(function(q){ return q.c === cid; }); }
+function choisir(cid, n, exclure){
+  var L = niveau(cid), t = aujourdhui();
+  var p = melange(reserve(cid).filter(function(q){ return !exclure[q.id]; })).sort(function(a, b){
+    var sa = S.seen[a.id] === undefined ? -1 : S.seen[a.id], sb = S.seen[b.id] === undefined ? -1 : S.seen[b.id];
+    var ta = sa === t ? 1 : 0, tb = sb === t ? 1 : 0; if (ta !== tb) return ta - tb;
+    var ka = L < 2 ? (a.k === "b" ? 0 : 1) : (a.k === "t" ? 0 : 1), kb = L < 2 ? (b.k === "b" ? 0 : 1) : (b.k === "t" ? 0 : 1); if (ka !== kb) return ka - kb;
+    return sa - sb;
+  });
+  var r = p.slice(0, n); r.sort(function(a, b){ return (a.k === "b" ? 0 : 1) - (b.k === "b" ? 0 : 1); });
+  r.forEach(function(q){ exclure[q.id] = 1; }); return r;
+}
+function dernierJour(cid){ var A = S.att[cid]; return A.length ? A[A.length - 1].d : -1; }
+function seance(seule){
+  var lv = niveaux(), ex = {}, focus = [];
+  if (seule) focus = [seule];
+  else {
+    var ordre = COMPETENCES.slice();
+    if (CARTE) ordre = ordre.filter(function(c){ return ouvert(c.id); }).sort(function(a, b){ return ((lv[a.id] > 0 ? 0 : 1) - (lv[b.id] > 0 ? 0 : 1)) || (prof(a.id) - prof(b.id)) || (COMPETENCES.indexOf(a) - COMPETENCES.indexOf(b)); });
+    ordre.forEach(function(c){ if (focus.length < CFG.focus && lv[c.id] < CIBLE) focus.push(c.id); });
+    if (!focus.length){ var bas = COMPETENCES.filter(function(c){ return ouvert(c.id); }).sort(function(a, b){ return lv[a.id] - lv[b.id]; })[0]; if (lv[bas.id] < 4) focus = [bas.id]; }
+  }
+  var par = seule ? 6 : (focus.length === 1 ? CFG.parFocus * CFG.focus : CFG.parFocus);
+  var groupes = focus.map(function(f){ return choisir(f, par, ex).map(function(q){ return {q:q, rv:false}; }); });
+  var items = [], mx = Math.max.apply(null, groupes.map(function(g){ return g.length; }).concat([0]));
+  for (var i = 0; i < mx; i++) groupes.forEach(function(g){ if (g[i]) items.push(g[i]); });
+  var autres = COMPETENCES.filter(function(c){ return focus.indexOf(c.id) < 0 && S.att[c.id].length; }).sort(function(a, b){ return dernierJour(a.id) - dernierJour(b.id); });
+  var nrev = focus.length ? CFG.revisions : 8, rev = [], k = 0;
+  while (rev.length < nrev && autres.length && k < 20){ var c = autres[k % autres.length]; var pris = choisir(c.id, 1, ex); if (pris.length) rev.push(pris[0]); k++; }
+  var R = rev.map(function(q){ return {q:q, rv:true}; });
+  if (!focus.length) return {focus:[], items:melange(R)};
+  R.forEach(function(r, j){ var pos = Math.round((j + 1) * items.length / (R.length + 1)) + j; items.splice(Math.min(pos, items.length), 0, r); });
+  return {focus:focus, items:items};
+}
+
+/* ---------- carte des compétences ---------- */
+function cases(L){ var d = el("div", {cls:"mm-cases", "aria-hidden":"true"}); for (var i = 1; i <= 5; i++) d.appendChild(el("span", {cls:"mm-case" + (i <= L ? " mm-on" : "") + (i === CIBLE ? " mm-cible" : "")})); return d; }
+function accueil(msg){
+  vider(); var lv = niveaux();
+  if (!S.diag){
+    app.appendChild(el("section", {cls:"mm-carte"}, [
+      el("h2", {text:"Où en êtes-vous\u00a0?"}),
+      el("p", {text:"Ce parcours vous fait travailler les " + COMPETENCES.length + " compétences du chapitre jusqu'à ce qu'elles soient acquises, en quelques séances de dix minutes."}),
+      el("p", {text:"On commence par " + COMPETENCES.length + " questions, une par compétence, pour voir ce que vous savez déjà. Répondez seul·e, sans votre dossier. Se tromper ici n'a aucune conséquence."}),
+      CARTE ? el("p", {text:"Les notions du chapitre forment une carte. Chacune s'appuie sur les précédentes. Ce que vous savez déjà ouvre directement les notions suivantes, et chaque nouvelle notion commence par une courte leçon."}) : null,
+      el("div", {cls:"mm-rang"}, [el("button", {cls:"mm-btn", type:"button", text:"Commencer le diagnostic →", onclick:diagnostic})])
+    ])); outils(); return;
+  }
+  var somme = 0; COMPETENCES.forEach(function(c){ somme += Math.min(lv[c.id], CIBLE); });
+  var pct = Math.round(somme / (COMPETENCES.length * CIBLE) * 100);
+  var tout = COMPETENCES.every(function(c){ return lv[c.id] >= CIBLE; });
+  var s = seance(null);
+  var carte = el("section", {cls:"mm-carte"});
+  if (msg) carte.appendChild(el("p", {text:msg}));
+  carte.appendChild(el("h2", {text:CARTE ? "Ma carte des notions" : "Ma carte de compétences"}));
+  carte.appendChild(el("div", {cls:"mm-global"}, [el("div", {cls:"mm-piste", role:"img", "aria-label":"Objectif du chapitre atteint à " + pct + " %"}, [el("div", {cls:"mm-plein", style:"width:" + pct + "%"})]), el("span", {cls:"mm-pct", text:pct + " %"})]));
+  if (CARTE){ carte.appendChild(graphe(s)); carte.appendChild(el("h3", {style:"margin:22px 0 0;font-size:1.1rem", text:"Mes niveaux"})); }
+  COMPETENCES.forEach(function(c){
+    var L = lv[c.id], ouv = ouvert(c.id);
+    var nom = el("div", {cls:"mm-nom"}, [c.nom + " ", c.cours ? el("small", {text:"(cours " + c.cours + ")"}) : null]);
+    if (s.focus.indexOf(c.id) >= 0) nom.appendChild(el("span", {cls:"mm-suite", text:"prochaine séance"}));
+    carte.appendChild(el("div", {cls:"mm-comp"}, [
+      nom,
+      ouv ? el("button", {cls:"mm-petit", type:"button", text:"S'entraîner", "aria-label":"S'entraîner, " + c.nom, onclick:function(){ lancer(c.id); }})
+          : el("span", {cls:"mm-libniv", style:"grid-column:2;grid-row:1/3", text:"À débloquer"}),
+      el("div", {cls:"mm-niv"}, [cases(L), el("span", {cls:"mm-libniv", text:"Niveau " + L + " sur 5, " + LIBELLES[L].toLowerCase()})])
+    ]));
+  });
+  var bf = el("button", {cls:"mm-btn mm-second", type:"button", text:tout ? "Évaluation finale →" : "Évaluation finale (à débloquer)", onclick:finale});
+  if (!tout || !CAS_FINAL){ bf.disabled = true; bf.title = "Toutes les compétences doivent atteindre le niveau " + CIBLE + "."; }
+  carte.appendChild(el("div", {cls:"mm-rang"}, [el("button", {cls:"mm-btn", type:"button", text:"Séance du jour →", onclick:function(){ lancer(null); }}), bf]));
+  if (S.final && S.final.ok) carte.appendChild(el("p", {cls:"mm-doux", style:"margin-top:12px", text:"Évaluation finale réussie (" + S.final.score + " sur " + S.final.sur + "). Continuez les séances pour garder vos acquis."}));
+  app.appendChild(carte);
+  if (CARTE) tracerLiens();
+  var leg = el("ul", {cls:"mm-legende"});
+  [["1","au moins une bonne réponse"],["2",CFG.ok2 + " bonnes réponses, dont une sans indice"],["3","réussi lors de deux jours différents, avec au moins " + CFG.ok3 + " bonnes réponses. C'est l'objectif du chapitre (case bordée de noir)"],["4","réussi lors de trois jours différents, avec une question difficile et une révision"],["5","validé à l'oral avec votre enseignant"]].forEach(function(x){ leg.appendChild(el("li", {text:"Niveau " + x[0] + ", " + x[1] + "."})); });
+  app.appendChild(el("section", {cls:"mm-carte"}, [el("h2", {text:"Comment monter de niveau\u00a0?"}), el("p", {cls:"mm-doux", text:"Les niveaux se gagnent en répondant juste plusieurs fois, sur plusieurs jours. Des questions sur les compétences déjà travaillées reviennent sans prévenir. Si vous ne les réussissez plus, le niveau redescend. Votre progression reste sur cet appareil. Pour la reprendre ailleurs, utilisez «\u00a0Transférer ma progression\u00a0» sur l'accueil d'Espace cours."}), leg]));
+  outils();
+}
+
+/* ---------- carte des notions (graphe des prérequis) ---------- */
+var CHOIX = null;
+function graphe(s){
+  var g = el("div", {cls:"mm-graphe", id:"mm-graphe"}), couches = [];
+  COMPETENCES.forEach(function(c){ var p = prof(c.id); (couches[p] = couches[p] || []).push(c); });
+  /* ordre dans chaque rangée selon la position moyenne des prérequis, pour éviter que les liens se croisent */
+  var pos = {};
+  couches.forEach(function(couche, k){
+    if (k > 0) couche.sort(function(a, b){
+      function m(c){ var p = (c.pre || []).filter(function(x){ return pos[x] !== undefined; }); return p.length ? p.reduce(function(s, x){ return s + pos[x]; }, 0) / p.length : 0.5; }
+      return m(a) - m(b);
+    });
+    couche.forEach(function(c, i){ pos[c.id] = (i + 0.5) / couche.length; });
+  });
+  if (!CHOIX || !comp(CHOIX)) CHOIX = s.focus[0] || COMPETENCES[0].id;
+  g.appendChild(document.createElementNS("http://www.w3.org/2000/svg", "svg")).setAttribute("aria-hidden", "true");
+  couches.forEach(function(couche){
+    var r = el("div", {cls:"mm-couche"});
+    couche.forEach(function(c){
+      var e = etatNotion(c.id);
+      r.appendChild(el("button", {cls:"mm-noeud mm-" + e, type:"button", "data-id":c.id, "aria-pressed":String(c.id === CHOIX), "aria-label":c.nom + ", " + LIB_ETAT[e], onclick:function(){ CHOIX = c.id; Array.prototype.forEach.call(document.querySelectorAll(".mm-noeud"), function(x){ x.setAttribute("aria-pressed", String(x.getAttribute("data-id") === c.id)); }); var ancien = document.querySelector(".mm-detail"); if (ancien) ancien.parentNode.replaceChild(detail(c.id), ancien); }}, [c.nom, el("small", {text:(e === "verrou" ? "🔒 " : e === "acquis" ? "✓ " : "") + LIB_ETAT[e]})]));
+    });
+    g.appendChild(r);
+  });
+  var bloc = el("div", {}, [g]);
+  var leg = el("ul", {cls:"mm-etats", "aria-label":"Légende"});
+  ["acquis","encours","dispo","verrou"].forEach(function(e){ leg.appendChild(el("li", {}, [el("span", {cls:"mm-pastille mm-" + e, "aria-hidden":"true"}), LIB_ETAT[e]])); });
+  bloc.appendChild(leg);
+  bloc.appendChild(detail(CHOIX));
+  return bloc;
+}
+function nomsListe(l){ return l.map(function(c){ return c.nom; }).join(", "); }
+function detail(cid){
+  var c = comp(cid), e = etatNotion(cid), d = el("div", {cls:"mm-detail", "aria-live":"polite"});
+  d.appendChild(el("span", {cls:"mm-theme", text:LIB_ETAT[e]}));
+  d.appendChild(el("h3", {style:"margin-top:10px", text:c.nom}));
+  if (c.lecon && c.lecon.objectif) d.appendChild(el("p", {text:"Objectif. " + c.lecon.objectif}));
+  var pre = (c.pre || []).map(comp);
+  if (pre.length) d.appendChild(el("p", {cls:"mm-doux", text:"S'appuie sur " + nomsListe(pre) + "."}));
+  var sui = debloque(cid);
+  if (sui.length) d.appendChild(el("p", {cls:"mm-doux", text:"Ouvre ensuite " + nomsListe(sui) + "."}));
+  if (e === "verrou"){
+    var manque = pre.filter(function(p){ return !base(p.id); });
+    d.appendChild(el("p", {text:"Pour l'ouvrir, atteignez le niveau 2 en " + nomsListe(manque) + "."}));
+  } else {
+    var rang = el("div", {cls:"mm-rang", style:"margin-top:10px"});
+    if (c.lecon) rang.appendChild(el("button", {cls:"mm-petit", type:"button", text:S.lu[cid] !== undefined ? "Revoir la leçon" : "Voir la leçon", onclick:function(){ lecon(cid, true); }}));
+    rang.appendChild(el("button", {cls:"mm-petit", type:"button", text:"S'entraîner sur cette notion", onclick:function(){ lancer(cid); }}));
+    d.appendChild(rang);
+  }
+  return d;
+}
+function tracerLiens(){
+  var g = document.getElementById("mm-graphe"); if (!g) return;
+  var svg = g.querySelector("svg"), b = g.getBoundingClientRect(); svg.innerHTML = "";
+  COMPETENCES.forEach(function(c){
+    var n = g.querySelector('[data-id="' + c.id + '"]'); if (!n) return; var r = n.getBoundingClientRect();
+    (c.pre || []).forEach(function(pid){
+      var m = g.querySelector('[data-id="' + pid + '"]'); if (!m) return; var q = m.getBoundingClientRect();
+      var x1 = q.left + q.width / 2 - b.left, y1 = q.bottom - b.top, x2 = r.left + r.width / 2 - b.left, y2 = r.top - b.top, ym = (y1 + y2) / 2;
+      var path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      path.setAttribute("d", "M" + x1 + " " + y1 + " C" + x1 + " " + ym + " " + x2 + " " + ym + " " + x2 + " " + y2); svg.appendChild(path);
+    });
+  });
+}
+addEventListener("resize", function(){ if (!R) tracerLiens(); });
+function lecon(cid, seule){
+  vider(); var c = comp(cid), L = c.lecon; S.lu[cid] = aujourdhui(); ecrire();
+  var pts = el("ul"); L.points.forEach(function(t){ pts.appendChild(el("li", {text:t})); });
+  var et = el("ol"); L.exemple.etapes.forEach(function(t){ et.appendChild(el("li", {text:t})); });
+  var carte = el("section", {cls:"mm-carte mm-lecon"}, [
+    R && !seule ? el("div", {cls:"mm-avance"}, [el("span", {text:"Nouvelle notion"}), el("span", {text:"Leçon"})]) : null,
+    el("span", {cls:"mm-theme", text:c.nom}),
+    el("h2", {style:"margin-top:12px", text:"Ce que vous allez apprendre"}),
+    el("p", {text:L.objectif}),
+    el("h3", {text:"L'essentiel"}), pts,
+    el("h3", {text:"Exemple commenté"}),
+    el("div", {cls:"mm-exemple"}, [el("p", {style:"font-weight:600", text:L.exemple.situation}), et]),
+    L.guide && !seule ? el("p", {cls:"mm-doux", style:"margin-top:14px", text:"À vous maintenant. La première question est accompagnée d'un indice."}) : null
+  ]);
+  var b = seule ? el("button", {cls:"mm-btn", type:"button", text:"Retour à ma carte →", onclick:function(){ accueil(); }})
+                : el("button", {cls:"mm-btn", type:"button", text:"J'ai compris, à moi →", onclick:function(){ R.i++; var n2 = R.items[R.i]; if (n2 && n2.guidee) R.indice = true; suivante(); }});
+  carte.appendChild(el("div", {cls:"mm-rang"}, [b]));
+  app.appendChild(carte); b.focus();
+}
+
+/* ---------- moteur des questions ---------- */
+var R = null;
+function diagnostic(){
+  var items = COMPETENCES.map(function(c){ return {q:QUESTIONS.filter(function(x){ return x.c === c.id && x.d; })[0], rv:false}; }).filter(function(it){ return it.q; });
+  R = {mode:"diag", items:items, i:0, ok:0, avant:niveaux(), ouv:ouverts(), serie:{}}; suivante();
+}
+function lancer(seule){
+  if (seule && !ouvert(seule)){ accueil("Cette notion est encore verrouillée."); return; }
+  var s = seance(seule);
+  if (!s.items.length){ accueil("Aucune question disponible pour le moment."); return; }
+  if (CARTE){
+    var avec = [], faite = {};
+    s.items.forEach(function(it){
+      var c = comp(it.q.c);
+      if (!it.rv && !faite[c.id] && c.lecon && S.lu[c.id] === undefined && !S.dok[c.id] && niveau(c.id) < 2){
+        faite[c.id] = 1; avec.push({lecon:c.id});
+        if (c.lecon.guide) avec.push({q:Object.assign({c:c.id, k:"b"}, c.lecon.guide), rv:false, guidee:true});
+      }
+      avec.push(it);
+    });
+    s.items = avec;
+  }
+  R = {mode:"seance", items:s.items, i:0, ok:0, avant:niveaux(), ouv:ouverts(), serie:{}, indice:false, pris:{}};
+  s.items.forEach(function(it){ if (it.q) R.pris[it.q.id] = 1; }); suivante();
+}
+function finale(){
+  var items = [];
+  COMPETENCES.forEach(function(c){ var p = reserve(c.id).filter(function(q){ return q.k === "t"; }); var q = melange(p).sort(function(a, b){ return (S.seen[a.id] === aujourdhui() ? 1 : 0) - (S.seen[b.id] === aujourdhui() ? 1 : 0); })[0]; if (q) items.push({q:q, rv:true}); });
+  items = melange(items);
+  CAS_FINAL.questions.forEach(function(q){ items.push({q:q, rv:true, cas:true}); });
+  R = {mode:"finale", items:items, i:0, ok:0, avant:niveaux(), serie:{}}; suivante();
+}
+function nbQuestions(){ return R.items.filter(function(x){ return x.q; }).length; }
+function suivante(){ if (R.i >= R.items.length){ bilan(); return; } var it = R.items[R.i]; if (it.lecon) lecon(it.lecon, false); else if (it.rappel) rappel(it.rappel, it.base); else question(it); }
+function rappel(cid, bas){
+  vider(); var c = comp(cid), ul = el("ul", {cls:"mm-rappel"}); c.rappel.forEach(function(t){ ul.appendChild(el("li", {text:t})); });
+  app.appendChild(el("section", {cls:"mm-carte"}, [
+    el("span", {cls:"mm-theme", text:c.nom}),
+    el("h2", {style:"margin-top:12px", text:"Petit rappel avant de continuer"}),
+    el("p", {cls:"mm-doux", text:"Deux erreurs de suite sur cette compétence. Relisez l'essentiel, puis réessayez."}), ul,
+    bas ? el("p", {text:"Cette notion s'appuie sur «\u00a0" + comp(bas).nom + "\u00a0». La prochaine question vérifie cette base."}) : null,
+    el("div", {cls:"mm-rang"}, [el("button", {cls:"mm-btn", type:"button", text:"J'ai lu, je continue →", onclick:function(){ R.i++; suivante(); }})])
+  ]));
+  app.querySelector(".mm-btn").focus();
+}
+function question(it){
+  vider(); var q = it.q, c = comp(q.c), total = nbQuestions();
+  var n = R.items.slice(0, R.i + 1).filter(function(x){ return x.q; }).length;
+  var titre = R.mode === "diag" ? "Diagnostic" : R.mode === "finale" ? "Évaluation finale" : "Séance";
+  var carte = el("section", {cls:"mm-carte"});
+  carte.appendChild(el("div", {cls:"mm-avance"}, [el("span", {text:titre}), el("span", {text:"Question " + n + " sur " + total})]));
+  carte.appendChild(el("span", {cls:"mm-theme", text:it.cas ? "Cas pratique" : c.nom}));
+  if (it.cas) carte.appendChild(el("div", {cls:"mm-cas", text:CAS_FINAL.texte}));
+  carte.appendChild(el("div", {cls:"mm-q", id:"mm-enonce", text:q.q}));
+  var etat = {sel:null, indice:false, fini:false}, zone, listes = [];
+  if (q.type === "m"){
+    zone = el("div");
+    q.items.forEach(function(item){
+      var s = el("select", {"aria-label":item[0]}); s.appendChild(el("option", {value:"", text:"Choisir…"}));
+      q.opts.forEach(function(o, oi){ s.appendChild(el("option", {value:String(oi), text:o})); });
+      s.addEventListener("change", pret); listes.push(s);
+      zone.appendChild(el("div", {cls:"mm-item"}, [el("span", {text:item[0]}), s]));
+    });
+  } else {
+    zone = el("div", {cls:"mm-choix", role:"radiogroup", "aria-labelledby":"mm-enonce"});
+    melange(q.a.map(function(t, i){ return i; })).forEach(function(i){
+      var b = el("button", {cls:"mm-c", type:"button", role:"radio", "aria-checked":"false", text:q.a[i], onclick:function(){
+        if (etat.fini) return; etat.sel = i;
+        Array.prototype.forEach.call(zone.children, function(x){ x.classList.remove("mm-sel"); x.setAttribute("aria-checked", "false"); });
+        b.classList.add("mm-sel"); b.setAttribute("aria-checked", "true"); pret();
+      }});
+      b.dataset.i = i; zone.appendChild(b);
+    });
+  }
+  carte.appendChild(zone);
+  var boite = el("div"); carte.appendChild(boite);
+  if (q.h && R.mode === "seance"){
+    if (R.indice || niveau(q.c) < 1){ etat.indice = true; boite.appendChild(el("div", {cls:"mm-indice", text:"Indice. " + q.h})); }
+    else boite.appendChild(el("button", {cls:"mm-petit", type:"button", style:"margin-top:12px", text:"Voir un indice", onclick:function(){ etat.indice = true; boite.innerHTML = ""; boite.appendChild(el("div", {cls:"mm-indice", text:"Indice. " + q.h})); }}));
+  }
+  var bSur = el("button", {cls:"mm-btn", type:"button", text:R.mode === "diag" ? "Valider" : "Valider, je suis sûr·e", onclick:function(){ valider(true); }});
+  var bPas = el("button", {cls:"mm-btn mm-second", type:"button", text:"Valider, pas sûr·e", onclick:function(){ valider(false); }});
+  bSur.disabled = true; bPas.disabled = true;
+  var actions = el("div", {cls:"mm-rang"}, [bSur, R.mode === "diag" ? null : bPas]);
+  carte.appendChild(actions);
+  var fb = el("div", {"aria-live":"polite"}); carte.appendChild(fb);
+  app.appendChild(carte);
+  function pret(){ var ok = q.type === "m" ? listes.every(function(s){ return s.value !== ""; }) : etat.sel !== null; bSur.disabled = !ok; bPas.disabled = !ok; }
+  function valider(sur){
+    if (etat.fini) return; etat.fini = true; actions.remove();
+    var ok, pourquoi = null;
+    if (q.type === "m"){
+      ok = true;
+      listes.forEach(function(s, ix){ var bon = Number(s.value) === q.items[ix][1]; s.disabled = true; s.classList.add(bon ? "mm-juste" : "mm-faux"); if (!bon){ ok = false; s.parentNode.appendChild(el("span", {cls:"mm-attendu", text:"Réponse attendue, " + q.opts[q.items[ix][1]]})); } });
+    } else {
+      ok = etat.sel === 0;
+      Array.prototype.forEach.call(zone.children, function(b){ b.disabled = true; var i = Number(b.dataset.i); if (i === 0) b.classList.add("mm-juste"); else if (i === etat.sel) b.classList.add("mm-faux"); });
+      if (!ok && q.w && q.w[etat.sel]) pourquoi = q.w[etat.sel];
+    }
+    noter(q, ok, {h:etat.indice, rv:it.rv});
+    if (R.mode === "diag" && ok){ S.dok[q.c] = 1; ecrire(); }
+    if (ok) R.ok++;
+    var r = el("div", {cls:"mm-retour " + (ok ? "mm-ok" : "mm-ko")}, [el("strong", {text:ok ? "Juste." : "Pas encore."})]);
+    if (pourquoi) r.appendChild(el("p", {text:"Votre réponse. " + pourquoi}));
+    r.appendChild(el("p", {text:q.e}));
+    if (!ok && sur && R.mode !== "diag") r.appendChild(el("p", {text:"Vous étiez sûr·e de vous. Lisez bien l'explication, ce genre d'erreur est souvent celui qu'on retient le mieux ensuite."}));
+    if (ok && !sur) r.appendChild(el("p", {text:"Juste, mais vous n'étiez pas sûr·e. Cette question reviendra pour consolider."}));
+    fb.appendChild(r);
+    R.indice = false;
+    if (R.mode === "seance" && !it.rv && !it.base){
+      R.serie[q.c] = ok ? 0 : (R.serie[q.c] || 0) + 1;
+      if (R.serie[q.c] >= 2){
+        R.serie[q.c] = 0;
+        var g = reserve(q.c).filter(function(x){ return !R.pris[x.id] && x.k === "b"; }), guidee = g.filter(function(x){ return x.h; })[0] || g[0];
+        var bas = null;
+        if (CARTE) (comp(q.c).pre || []).forEach(function(p){ if (niveau(p) < CIBLE && (!bas || niveau(p) < niveau(bas))) bas = p; });
+        var qb = bas ? reserve(bas).filter(function(x){ return !R.pris[x.id] && x.k === "b"; })[0] : null;
+        var ajout = [{rappel:q.c, base:qb ? bas : null}];
+        if (qb){ R.pris[qb.id] = 1; ajout.push({q:qb, rv:false, base:bas}); }
+        if (guidee){ R.pris[guidee.id] = 1; ajout.push({q:guidee, rv:false, guidee:true}); }
+        Array.prototype.splice.apply(R.items, [R.i + 1, 0].concat(ajout));
+      }
+    }
+    var b = el("button", {cls:"mm-btn", type:"button", text:R.i + 1 >= R.items.length ? "Voir le bilan →" : "Continuer →", onclick:function(){ R.i++; var n2 = R.items[R.i]; if (n2 && n2.guidee) R.indice = true; suivante(); }});
+    fb.appendChild(el("div", {cls:"mm-rang"}, [b])); b.focus();
+  }
+}
+function bilan(){
+  vider(); var apres = niveaux(), n = nbQuestions(), carte = el("section", {cls:"mm-carte"});
+  if (R.mode === "finale"){
+    var seuil = Math.ceil(n * 0.75), reussi = R.ok >= seuil;
+    S.final = {ok:reussi || !!(S.final && S.final.ok), score:R.ok, sur:n, d:aujourdhui()}; ecrire();
+    carte.appendChild(el("h2", {text:reussi ? "Chapitre validé" : "Pas encore validé"}));
+    carte.appendChild(el("p", {text:R.ok + " réponses justes sur " + n + ". Il en faut au moins " + seuil + "."}));
+    carte.appendChild(el("p", {text:reussi ? "Vous maîtrisez les compétences du chapitre. Le niveau 5 se valide à l'oral avec votre enseignant." : "Reprenez les séances du jour. L'évaluation finale reste disponible tant que vos compétences sont au niveau " + CIBLE + "."}));
+  } else {
+    if (R.mode === "diag"){ S.diag = true; ecrire(); }
+    carte.appendChild(el("h2", {text:R.mode === "diag" ? "Voici votre point de départ" : "Bilan de la séance"}));
+    carte.appendChild(el("p", {text:R.ok + " réponses justes sur " + n + "."}));
+    var ul = el("ul", {cls:"mm-changes"}), change = false;
+    COMPETENCES.forEach(function(c){ var a = R.avant[c.id], b = apres[c.id]; if (a !== b){ change = true; ul.appendChild(el("li", {text:c.nom + ", niveau " + a + " → " + b + (b > a ? ", en hausse" : ", en baisse")})); } });
+    if (change) carte.appendChild(ul); else if (R.mode !== "diag") carte.appendChild(el("p", {cls:"mm-doux", text:"Pas de changement de niveau cette fois."}));
+    if (CARTE){ var nouv = COMPETENCES.filter(function(c){ return !R.ouv[c.id] && ouvert(c.id); }); if (nouv.length) carte.appendChild(el("p", {style:"font-weight:600", text:(nouv.length > 1 ? "Nouvelles notions ouvertes, " : "Nouvelle notion ouverte, ") + nomsListe(nouv) + "."})); }
+    var attente = COMPETENCES.filter(function(c){ return attendUnJour(c.id); });
+    if (attente.length) carte.appendChild(el("p", {text:"Prêt pour le niveau suivant en " + attente.map(function(c){ return c.nom; }).join(", ") + ". Il faut le confirmer un autre jour. Revenez demain, la mémoire se consolide entre deux séances."}));
+  }
+  carte.appendChild(el("div", {cls:"mm-rang"}, [el("button", {cls:"mm-btn", type:"button", text:"Retour à ma carte →", onclick:function(){ R = null; accueil(); }})]));
+  app.appendChild(carte); carte.querySelector(".mm-btn").focus();
+}
+
+/* ---------- outils de l'enseignant, visibles seulement avec #enseignant à la fin de l'adresse ---------- */
+var confirmer = false;
+function outils(){
+  var f = document.getElementById("mm-ens"); f.innerHTML = "";
+  if (location.hash !== "#enseignant") return;
+  f.appendChild(el("p", {text:"Outils de démonstration. Progression enregistrée seulement dans ce navigateur. Jours simulés, " + (S.off || 0) + "."}));
+  f.appendChild(el("div", {cls:"mm-rang"}, [
+    el("button", {cls:"mm-petit", type:"button", text:"Simuler le jour suivant", onclick:function(){ S.off = (S.off || 0) + 1; ecrire(); accueil("Jour simulé, +" + S.off + "."); }}),
+    el("button", {cls:"mm-petit", type:"button", text:confirmer ? "Confirmer l'effacement" : "Effacer la progression", onclick:function(){ if (!confirmer){ confirmer = true; outils(); return; } S = neuf(); ecrire(); confirmer = false; accueil(); }})
+  ]));
+}
+addEventListener("hashchange", function(){ if (!R) outils(); });
+window.__mm = {etat:function(){ return S; }, niveau:niveau, parId:PARID, ouvert:ouvert, carte:CARTE};
+accueil();
+})();
+</script>
+</body>
+</html>

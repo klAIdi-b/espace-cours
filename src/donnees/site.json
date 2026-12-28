@@ -1400,6 +1400,14 @@
          "url": "ressources/flashcards-cfc-c6.html#c1",
          "date": "11.12.2026",
          "duree": "10 min"
+        },
+        {
+         "id": "rbec9f729",
+         "titre": "Mode maîtrise, Communiquer en entreprise",
+         "type": "revision",
+         "url": "ressources/maitrise-communiquer-en-entreprise.html",
+         "date": "28.12.2026",
+         "duree": "10 min par séance"
         }
        ]
       },
@@ -1427,6 +1435,14 @@
          "url": "ressources/flashcards-cfc-c6.html#c2",
          "date": "11.12.2026",
          "duree": "10 min"
+        },
+        {
+         "id": "rbec9f747",
+         "titre": "Mode maîtrise, Bases du marketing",
+         "type": "revision",
+         "url": "ressources/maitrise-bases-du-marketing.html",
+         "date": "28.12.2026",
+         "duree": "10 min par séance"
         }
        ]
       },
@@ -1453,6 +1469,14 @@
          "url": "ressources/flashcards-cfc-c6.html#c3",
          "date": "11.12.2026",
          "duree": "10 min"
+        },
+        {
+         "id": "rbec9f764",
+         "titre": "Mode maîtrise, Créativité en marketing digital",
+         "type": "revision",
+         "url": "ressources/maitrise-creativite-marketing-digital.html",
+         "date": "28.12.2026",
+         "duree": "10 min par séance"
         }
        ]
       },
@@ -1479,6 +1503,14 @@
          "url": "ressources/flashcards-cfc-c6.html#c4",
          "date": "11.12.2026",
          "duree": "10 min"
+        },
+        {
+         "id": "rbec9f781",
+         "titre": "Mode maîtrise, Concevoir un produit",
+         "type": "revision",
+         "url": "ressources/maitrise-concevoir-un-produit.html",
+         "date": "28.12.2026",
+         "duree": "10 min par séance"
         }
        ]
       },
@@ -1506,6 +1538,14 @@
          "url": "ressources/flashcards-cfc-c6.html#c5",
          "date": "11.12.2026",
          "duree": "10 min"
+        },
+        {
+         "id": "rbec9f79e",
+         "titre": "Mode maîtrise, Campagne numérique",
+         "type": "revision",
+         "url": "ressources/maitrise-campagne-numerique.html",
+         "date": "28.12.2026",
+         "duree": "10 min par séance"
         }
        ]
       },
@@ -1533,6 +1573,14 @@
          "url": "ressources/flashcards-cfc-c6.html#c6",
          "date": "11.12.2026",
          "duree": "10 min"
+        },
+        {
+         "id": "rbec9f7bb",
+         "titre": "Mode maîtrise, Mesurer et optimiser",
+         "type": "revision",
+         "url": "ressources/maitrise-mesurer-et-optimiser.html",
+         "date": "28.12.2026",
+         "duree": "10 min par séance"
         }
        ]
       }
@@ -2503,33 +2551,6 @@
  "annonces": [],
  "journal": [
   {
-   "quand": "2026-11-09T16:08:39.404Z",
-   "resume": "Textes, ordre ou réglages modifiés",
-   "par": "u_ZkQTWdJ5dVa8Sg5oXuDSeA"
-  },
-  {
-   "quand": "2026-11-18T13:30:38.502Z",
-   "resume": "1 ressource retirée",
-   "par": "u_ZkQTWdJ5dVa8Sg5oXuDSeA"
-  },
-  {
-   "quand": "2026-11-18T13:43:19.344Z",
-   "resume": "Textes, ordre ou réglages modifiés",
-   "par": "u_ZkQTWdJ5dVa8Sg5oXuDSeA"
-  },
-  {
-   "quand": "2026-11-21T16:48:46.000Z",
-   "resume": "4 cours ajoutés, 5 ressources ajoutées (Au bureau)"
-  },
-  {
-   "quand": "2026-11-21T20:53:14.000Z",
-   "resume": "1 cours ajouté, 1 ressource ajoutée (Révisions espacées)"
-  },
-  {
-   "quand": "2026-11-21T22:39:47.000Z",
-   "resume": "1 ressource ajoutée (Révisions espacées, DCO E1-E2 ch. 16)"
-  },
-  {
    "quand": "2026-11-21T22:46:51.000Z",
    "resume": "1 ressource ajoutée (Révisions espacées, DCO E1-E2 ch. 17)"
   },
@@ -2666,6 +2687,30 @@
   {
    "quand": "2026-12-28T22:25:33.000Z",
    "resume": "1 ressource ajoutée (Mode maîtrise, Les assurances)"
+  },
+  {
+   "quand": "2026-12-28T22:33:56.000Z",
+   "resume": "1 ressource ajoutée (Mode maîtrise, Communiquer en entreprise)"
+  },
+  {
+   "quand": "2026-12-28T22:33:56.000Z",
+   "resume": "1 ressource ajoutée (Mode maîtrise, Bases du marketing)"
+  },
+  {
+   "quand": "2026-12-28T22:33:56.000Z",
+   "resume": "1 ressource ajoutée (Mode maîtrise, Créativité en marketing digital)"
+  },
+  {
+   "quand": "2026-12-28T22:33:56.000Z",
+   "resume": "1 ressource ajoutée (Mode maîtrise, Concevoir un produit)"
+  },
+  {
+   "quand": "2026-12-28T22:33:56.000Z",
+   "resume": "1 ressource ajoutée (Mode maîtrise, Campagne numérique)"
+  },
+  {
+   "quand": "2026-12-28T22:33:56.000Z",
+   "resume": "1 ressource ajoutée (Mode maîtrise, Mesurer et optimiser)"
   }
  ]
 }

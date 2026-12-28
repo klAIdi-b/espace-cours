@@ -1,0 +1,1089 @@
+{
+ "titre": "Mesurer et analyser pour optimiser sa communication",
+ "classe": "3e CFC",
+ "cours": "cfc-c6",
+ "chapitre": "c6",
+ "config": {
+  "cible": 3,
+  "focus": 2,
+  "parFocus": 4,
+  "revisions": 2,
+  "ok2": 3,
+  "ok3": 4
+ },
+ "competences": [
+  {
+   "id": "ctrl",
+   "nom": "Le controlling et les bons indicateurs",
+   "pre": [],
+   "rappel": [
+    "Mesurer, comparer à l'objectif, corriger.",
+    "Un KPI montre si l'on se rapproche de l'objectif.",
+    "Vues et abonnés sont des chiffres de vanité s'ils ne sont pas reliés à l'objectif."
+   ],
+   "lecon": {
+    "objectif": "Choisir un indicateur relié à l'objectif.",
+    "points": [
+     "Le controlling marketing suit trois actions. Mesurer les résultats, les comparer aux objectifs, décider des corrections.",
+     "Un KPI est un indicateur clé de performance. Il montre si l'on se rapproche de l'objectif.",
+     "Un chiffre impressionnant mais sans lien avec l'objectif est un chiffre de vanité."
+    ],
+    "exemple": {
+     "situation": "Une agence annonce 12 000 vues et 300 nouveaux abonnés. L'objectif était 40 réservations.",
+     "etapes": [
+      "Les vues et les abonnés sont flatteurs.",
+      "Ils ne disent rien sur les réservations.",
+      "On demande combien de réservations la campagne a produites, et comment elles ont été mesurées."
+     ]
+    },
+    "guide": {
+     "id": "g-ctrl",
+     "q": "Objectif, « 60 commandes avec le code PRINTEMPS ». Quel est le bon indicateur ?",
+     "a": [
+      "Les commandes passées avec ce code",
+      "Le nombre de mentions j'aime"
+     ],
+     "h": "Lequel mesure directement l'objectif ?",
+     "e": "L'indicateur suit exactement ce que l'on veut obtenir."
+    }
+   }
+  },
+  {
+   "id": "port",
+   "nom": "Portée, vues, fréquence, engagement",
+   "pre": [
+    "ctrl"
+   ],
+   "rappel": [
+    "Portée, les personnes différentes. Vues, les affichages.",
+    "Fréquence = vues ÷ portée.",
+    "Taux d'engagement par portée = interactions ÷ portée × 100. On indique toujours la formule."
+   ],
+   "lecon": {
+    "objectif": "Calculer une fréquence et un taux d'engagement.",
+    "points": [
+     "La portée compte les personnes différentes. Les vues comptent les affichages.",
+     "Fréquence moyenne, vues divisées par portée. Si elle monte trop, la cible se lasse.",
+     "Taux d'engagement par portée, interactions divisées par portée, fois 100. Un partage ou un enregistrement montre un intérêt plus fort qu'une mention j'aime."
+    ],
+    "exemple": {
+     "situation": "Une publicité obtient 18 000 vues pour 6 000 personnes touchées, et 300 interactions.",
+     "etapes": [
+      "Fréquence, 18 000 ÷ 6 000 = 3. Chaque personne l'a vue trois fois en moyenne.",
+      "Engagement, 300 ÷ 6 000 × 100 = 5 %.",
+      "On écrit « 5 % par portée », car le calcul par abonnés donnerait un autre résultat."
+     ]
+    },
+    "guide": {
+     "id": "g-port",
+     "q": "2 000 personnes ont vu une publication 5 000 fois. Quelle est la portée ?",
+     "a": [
+      "2 000",
+      "5 000",
+      "2,5"
+     ],
+     "h": "La portée compte des personnes.",
+     "e": "La portée est de 2 000 personnes. 5 000 est le nombre de vues, 2,5 la fréquence."
+    }
+   }
+  },
+  {
+   "id": "conv",
+   "nom": "Clics et conversion",
+   "pre": [
+    "ctrl"
+   ],
+   "rappel": [
+    "CTR = clics ÷ vues × 100.",
+    "Taux de conversion = conversions ÷ visites × 100.",
+    "Le CTR mesure l'envie de cliquer. La conversion mesure l'action sur la page."
+   ],
+   "lecon": {
+    "objectif": "Calculer un CTR et un taux de conversion sans les confondre.",
+    "points": [
+     "Le taux de clics (CTR) se calcule ainsi, clics divisés par vues, fois 100. Il montre si l'annonce donne envie.",
+     "Le taux de conversion se calcule ainsi, conversions divisées par visites, fois 100. Il montre si la page convainc.",
+     "Une conversion est l'action voulue, un achat, une réservation ou une inscription."
+    ],
+    "exemple": {
+     "situation": "Une annonce a 10 000 vues, 200 clics et 8 réservations. Chaque clic compte pour une visite.",
+     "etapes": [
+      "CTR, 200 ÷ 10 000 × 100 = 2 %.",
+      "Conversion, 8 ÷ 200 × 100 = 4 %.",
+      "L'annonce et la page se jugent séparément, chacune avec son chiffre."
+     ]
+    },
+    "guide": {
+     "id": "g-conv",
+     "q": "Sur 500 visites d'une page, 25 personnes achètent. Quel est le taux de conversion ?",
+     "a": [
+      "5 %",
+      "20 %",
+      "25 %"
+     ],
+     "h": "Conversions divisées par visites, fois 100.",
+     "e": "25 ÷ 500 × 100 donne 5 %."
+    }
+   }
+  },
+  {
+   "id": "cout",
+   "nom": "Coûts, ROAS et ROI",
+   "pre": [
+    "conv"
+   ],
+   "rappel": [
+    "CPC = dépenses ÷ clics. Coût par résultat = dépenses ÷ résultats.",
+    "ROAS = chiffre d'affaires ÷ dépenses publicitaires.",
+    "ROI = (marge brute − dépenses) ÷ dépenses × 100."
+   ],
+   "lecon": {
+    "objectif": "Dire si une campagne est rentable.",
+    "points": [
+     "Le coût par clic (CPC) divise les dépenses par les clics. Le coût par résultat les divise par les ventes ou les inscriptions.",
+     "Le ROAS divise le chiffre d'affaires par les dépenses publicitaires. Il ne dit pas si l'on gagne de l'argent.",
+     "Le ROI utilise la marge brute. (Marge − dépenses) ÷ dépenses × 100. Négatif, la campagne perd de l'argent."
+    ],
+    "exemple": {
+     "situation": "Dépenses de 500 francs, chiffre d'affaires de 1 000 francs, marge brute de 30 %.",
+     "etapes": [
+      "ROAS, 1 000 ÷ 500 = 2.",
+      "Marge brute, 30 % de 1 000 font 300 francs.",
+      "ROI, (300 − 500) ÷ 500 × 100 = −40 %. La campagne perd de l'argent, malgré un ROAS de 2."
+     ]
+    },
+    "guide": {
+     "id": "g-cout",
+     "q": "Dépenses de 200 francs, 50 clics, 10 ventes. Quel est le coût par vente ?",
+     "a": [
+      "20 francs",
+      "4 francs",
+      "5 francs"
+     ],
+     "h": "On divise les dépenses par les ventes.",
+     "e": "200 ÷ 10 font 20 francs. 4 francs est le coût par clic."
+    }
+   }
+  },
+  {
+   "id": "outil",
+   "nom": "Trouver le bon chiffre au bon endroit",
+   "pre": [
+    "conv"
+   ],
+   "rappel": [
+    "Statistiques du réseau, ce qui se passe sur le réseau.",
+    "Google Analytics 4, ce qui se passe sur le site et d'où viennent les visites.",
+    "Un code promo relie chaque vente à la campagne."
+   ],
+   "lecon": {
+    "objectif": "Associer un chiffre à sa source.",
+    "points": [
+     "Les statistiques du réseau donnent la portée, les vues et les interactions.",
+     "Google Analytics 4 montre ce qui se passe sur le site et la provenance des visites. La caisse ou la boutique en ligne donnent les ventes.",
+     "Un code promo propre à la campagne relie chaque vente à son origine, même en magasin."
+    ],
+    "exemple": {
+     "situation": "Un café veut savoir combien de clients viennent grâce à sa story.",
+     "etapes": [
+      "Les statistiques du réseau donnent les vues, pas les visites au café.",
+      "Google Analytics ne voit pas la caisse.",
+      "Un code réservé à la story, montré en caisse, permet de compter."
+     ]
+    },
+    "guide": {
+     "id": "g-outil",
+     "q": "Où voir combien de visiteurs du site viennent d'Instagram ?",
+     "a": [
+      "Dans Google Analytics 4",
+      "Dans la caisse du magasin"
+     ],
+     "h": "Quel outil suit ce qui se passe sur le site ?",
+     "e": "Google Analytics 4 indique la provenance des visites."
+    }
+   }
+  },
+  {
+   "id": "ecart",
+   "nom": "Écart et diagnostic",
+   "pre": [
+    "cout",
+    "outil"
+   ],
+   "rappel": [
+    "Écart = résultat − objectif. Taux de réalisation = résultat ÷ objectif × 100.",
+    "On lit le tableau dans l'ordre du parcours et on cherche le maillon faible.",
+    "On cherche la cause d'une anomalie avant de corriger."
+   ],
+   "lecon": {
+    "objectif": "Calculer un écart et trouver l'étape qui bloque.",
+    "points": [
+     "L'écart est le résultat moins l'objectif. Le taux de réalisation est le résultat divisé par l'objectif, fois 100.",
+     "On lit le tableau dans l'ordre du parcours, portée, clics, conversion. Le maillon faible est l'étape la plus loin de son objectif.",
+     "Entre deux pourcentages, l'écart se dit en points. De 4 % à 5 %, c'est un point de plus."
+    ],
+    "exemple": {
+     "situation": "Réalisation des objectifs. Portée 122 %, CTR 93 %, conversion 33 %.",
+     "etapes": [
+      "La portée dépasse l'objectif. Le CTR en est proche.",
+      "La conversion est très loin.",
+      "Le maillon faible est la page, après le clic. Plus de publicité n'y changerait rien."
+     ]
+    },
+    "guide": {
+     "id": "g-ecart",
+     "q": "Objectif 40 ventes, résultat 30. Quel est le taux de réalisation ?",
+     "a": [
+      "75 %",
+      "133 %",
+      "10 %"
+     ],
+     "h": "Résultat divisé par objectif.",
+     "e": "30 ÷ 40 × 100 donne 75 %. L'écart est de moins 10 ventes."
+    }
+   }
+  },
+  {
+   "id": "opti",
+   "nom": "Optimiser, tester et rapporter",
+   "pre": [
+    "ecart"
+   ],
+   "rappel": [
+    "Un test A/B change une seule variable, en même temps, avec un indicateur choisi avant.",
+    "On agit sur l'étape qui bloque.",
+    "Un rapport explique ce qui a marché, ce qui a bloqué, et propose des recommandations chiffrées."
+   ],
+   "lecon": {
+    "objectif": "Construire un test A/B valable et proposer une correction.",
+    "points": [
+     "On agit sur l'étape qui bloque. Conversion faible, on simplifie la page. Fréquence trop élevée, on change de visuel ou on élargit la cible.",
+     "Un test A/B compare deux versions qui ne diffèrent que par une variable, en même temps, avec un indicateur choisi avant.",
+     "Un rapport donne les chiffres clés, ce qui a marché, ce qui a bloqué et pourquoi, trois recommandations chiffrées et la date de la prochaine mesure."
+    ],
+    "exemple": {
+     "situation": "L'annonce B change l'image, le texte et la cible. Elle marche mieux que A.",
+     "etapes": [
+      "Trois variables ont changé.",
+      "On ne sait pas laquelle explique le résultat.",
+      "On recommence en changeant seulement l'image, au même moment, pour la même cible."
+     ]
+    },
+    "guide": {
+     "id": "g-opti",
+     "q": "On compare une page en février et une autre page en mars. Pourquoi le test est-il faible ?",
+     "a": [
+      "Les deux versions n'ont pas été testées en même temps",
+      "Une page ne peut pas se tester"
+     ],
+     "h": "Que peut-il se passer d'autre entre février et mars ?",
+     "e": "La saison ou une promotion peuvent expliquer l'écart. On teste les deux versions en même temps."
+    }
+   }
+  }
+ ],
+ "questions": [
+  {
+   "id": "ct1",
+   "c": "ctrl",
+   "k": "b",
+   "q": "Quelles sont les trois actions du controlling marketing ?",
+   "a": [
+    "Mesurer, comparer, corriger",
+    "Produire, transformer, organiser",
+    "Découvrir, agir, revenir",
+    "Payer, posséder, gagner"
+   ],
+   "e": "La comparaison se fait toujours avec un objectif.",
+   "d": 1
+  },
+  {
+   "id": "ct2",
+   "c": "ctrl",
+   "k": "b",
+   "q": "Qu'est-ce qu'un KPI ?",
+   "a": [
+    "Un indicateur clé de performance",
+    "Une clé d'accès au compte publicitaire",
+    "Un code promo réservé aux clients",
+    "Un outil de création de visuels"
+   ],
+   "e": "Key performance indicator, en anglais."
+  },
+  {
+   "id": "ct3",
+   "c": "ctrl",
+   "k": "b",
+   "q": "Qu'est-ce qu'un chiffre de vanité ?",
+   "a": [
+    "Un chiffre flatteur sans lien avec l'objectif",
+    "Un chiffre faux publié volontairement par un concurrent",
+    "Un chiffre trop faible pour être publié",
+    "Un chiffre calculé sans machine"
+   ],
+   "e": "Il fait plaisir, mais il n'aide pas à décider."
+  },
+  {
+   "id": "ct4",
+   "c": "ctrl",
+   "k": "t",
+   "type": "m",
+   "q": "Mesurer, comparer ou corriger ?",
+   "opts": [
+    "Mesurer",
+    "Comparer",
+    "Corriger"
+   ],
+   "items": [
+    [
+     "Relever 1 450 clics en mars",
+     0
+    ],
+    [
+     "31 réservations sur 40 prévues",
+     1
+    ],
+    [
+     "Simplifier la page de commande",
+     2
+    ]
+   ],
+   "e": "Les trois actions s'enchaînent toujours dans cet ordre."
+  },
+  {
+   "id": "ct5",
+   "c": "ctrl",
+   "k": "t",
+   "q": "Un musée veut 500 visiteurs de moins de 25 ans. Quel indicateur suivre ?",
+   "a": [
+    "Les billets vendus au tarif des moins de 25 ans",
+    "Le nombre total d'abonnés du compte principal du musée",
+    "Les vues de la vidéo de présentation",
+    "Le nombre de publications par semaine"
+   ],
+   "e": "Lui seul mesure directement l'objectif."
+  },
+  {
+   "id": "ct6",
+   "c": "ctrl",
+   "k": "t",
+   "q": "« Nous avons eu 25 000 vues, c'est un succès. » Quelle question poser d'abord ?",
+   "a": [
+    "Quel était l'objectif de la campagne ?",
+    "Combien de couleurs avait la vidéo ?",
+    "Qui a filmé la vidéo ?",
+    "Combien d'abonnés a le concurrent ?"
+   ],
+   "e": "Sans objectif, un chiffre n'est ni bon ni mauvais."
+  },
+  {
+   "id": "ct7",
+   "c": "ctrl",
+   "k": "t",
+   "q": "Une équipe suit 35 indicateurs chaque semaine et ne décide rien. Que lui conseiller ?",
+   "a": [
+    "Garder un ou deux indicateurs par étape du parcours",
+    "Ajouter les indicateurs qui manquent encore",
+    "Suivre les 35 indicateurs chaque jour",
+    "Arrêter complètement de mesurer"
+   ],
+   "e": "Un indicateur utile conduit à une décision."
+  },
+  {
+   "id": "po1",
+   "c": "port",
+   "k": "b",
+   "q": "Quelle est la différence entre la portée et les vues ?",
+   "a": [
+    "La portée compte des personnes, les vues des affichages",
+    "La portée compte des affichages, les vues des personnes",
+    "La portée compte des clics, les vues des ventes",
+    "La portée concerne le site, les vues le magasin"
+   ],
+   "e": "Une même personne peut voir une publication plusieurs fois.",
+   "d": 1
+  },
+  {
+   "id": "po2",
+   "c": "port",
+   "k": "b",
+   "q": "Comment calcule-t-on la fréquence moyenne ?",
+   "a": [
+    "Vues ÷ portée",
+    "Portée ÷ vues",
+    "Clics ÷ vues",
+    "Interactions ÷ portée"
+   ],
+   "e": "Elle dit combien de fois chaque personne a vu le contenu, en moyenne."
+  },
+  {
+   "id": "po3",
+   "c": "port",
+   "k": "b",
+   "q": "Quelle interaction montre l'intérêt le plus fort ?",
+   "a": [
+    "Un enregistrement",
+    "Une mention j'aime",
+    "Un affichage",
+    "Un passage rapide"
+   ],
+   "e": "La personne veut garder le contenu. Un partage est aussi un signal fort."
+  },
+  {
+   "id": "po4",
+   "c": "port",
+   "k": "t",
+   "q": "Une publication touche 4 000 personnes et reçoit 240 interactions. Quel est le taux d'engagement par portée ?",
+   "a": [
+    "6 %",
+    "16,7 %",
+    "0,6 %",
+    "24 %"
+   ],
+   "e": "240 ÷ 4 000 × 100 donne 6 %."
+  },
+  {
+   "id": "po5",
+   "c": "port",
+   "k": "t",
+   "q": "Une publicité a 24 000 vues pour 4 000 personnes, et de moins en moins de clics. Quel diagnostic ?",
+   "a": [
+    "Une fréquence de 6, la cible se lasse",
+    "Une fréquence de 6, il faut montrer plus",
+    "Une portée trop élevée pour le budget",
+    "Un engagement trop fort sur la publicité"
+   ],
+   "e": "24 000 ÷ 4 000 = 6. On change de visuel ou on élargit la cible."
+  },
+  {
+   "id": "po6",
+   "c": "port",
+   "k": "t",
+   "q": "Un même carrousel affiche 6 % d'engagement par portée et 12 % par abonnés. Lequel est faux ?",
+   "a": [
+    "Aucun, la base du calcul est différente",
+    "Le second, car il est deux fois trop élevé",
+    "Le premier, car il est trop faible",
+    "Les deux, car ils devraient être égaux"
+   ],
+   "e": "On indique toujours la formule utilisée."
+  },
+  {
+   "id": "po7",
+   "c": "port",
+   "k": "t",
+   "type": "m",
+   "q": "Trois publications, portée et interactions. Classez leur engagement par portée.",
+   "opts": [
+    "2 %",
+    "5 %",
+    "10 %"
+   ],
+   "items": [
+    [
+     "Portée 1 000, interactions 100",
+     2
+    ],
+    [
+     "Portée 5 000, interactions 100",
+     0
+    ],
+    [
+     "Portée 2 000, interactions 100",
+     1
+    ]
+   ],
+   "e": "Avec le même nombre d'interactions, la plus petite portée donne le taux le plus élevé."
+  },
+  {
+   "id": "cv1",
+   "c": "conv",
+   "k": "b",
+   "q": "Que mesure le taux de clics (CTR) ?",
+   "a": [
+    "La part des vues qui donnent un clic",
+    "La part des visites qui donnent un achat",
+    "Le prix payé pour chaque clic",
+    "Le nombre de clics par personne et par jour"
+   ],
+   "e": "Il montre si l'annonce donne envie de cliquer.",
+   "w": {
+    "1": "C'est le taux de conversion.",
+    "2": "C'est le coût par clic."
+   },
+   "d": 1
+  },
+  {
+   "id": "cv2",
+   "c": "conv",
+   "k": "b",
+   "q": "Qu'est-ce qu'une conversion ?",
+   "a": [
+    "L'action voulue, comme un achat ou une inscription",
+    "Le passage d'un compte privé à un compte public",
+    "La traduction d'une annonce dans une autre langue",
+    "Le changement de prix d'un produit en ligne"
+   ],
+   "e": "Elle dépend de l'objectif fixé."
+  },
+  {
+   "id": "cv3",
+   "c": "conv",
+   "k": "b",
+   "q": "« Les visiteurs de la page achètent-ils ? » Quel indicateur répond ?",
+   "a": [
+    "Le taux de conversion",
+    "Le CTR",
+    "La portée",
+    "La fréquence"
+   ],
+   "e": "Le CTR mesure le clic, avant l'arrivée sur la page."
+  },
+  {
+   "id": "cv4",
+   "c": "conv",
+   "k": "t",
+   "q": "Une annonce obtient 20 000 vues et 300 clics. Quel est son CTR ?",
+   "a": [
+    "1,5 %",
+    "15 %",
+    "0,15 %",
+    "6,7 %"
+   ],
+   "e": "300 ÷ 20 000 × 100 donne 1,5 %."
+  },
+  {
+   "id": "cv5",
+   "c": "conv",
+   "k": "t",
+   "q": "Une page reçoit 800 visites et 24 commandes. Quel est son taux de conversion ?",
+   "a": [
+    "3 %",
+    "30 %",
+    "33 %",
+    "0,3 %"
+   ],
+   "e": "24 ÷ 800 × 100 donne 3 %."
+  },
+  {
+   "id": "cv6",
+   "c": "conv",
+   "k": "t",
+   "q": "Un CTR très élevé est suivi d'une conversion presque nulle. Quelle explication est plausible ?",
+   "a": [
+    "L'annonce promet ce que la page n'offre pas",
+    "L'annonce n'a été vue par aucune personne de la cible",
+    "La page est trop facile à utiliser",
+    "Le nombre de clics est trop faible"
+   ],
+   "e": "Les gens cliquent, puis sont déçus. L'annonce et la page doivent se correspondre."
+  },
+  {
+   "id": "cv7",
+   "c": "conv",
+   "k": "t",
+   "type": "m",
+   "q": "Quel chiffre améliore-t-on d'abord avec chaque action ?",
+   "opts": [
+    "CTR",
+    "Taux de conversion"
+   ],
+   "items": [
+    [
+     "Écrire un appel à l'action plus clair dans l'annonce",
+     0
+    ],
+    [
+     "Retirer cinq champs du formulaire de commande",
+     1
+    ],
+    [
+     "Afficher le prix total avant le paiement",
+     1
+    ],
+    [
+     "Choisir une image plus parlante pour l'annonce",
+     0
+    ]
+   ],
+   "e": "Avant le clic, on travaille l'annonce. Après le clic, on travaille la page."
+  },
+  {
+   "id": "cu1",
+   "c": "cout",
+   "k": "b",
+   "q": "Quelle est la différence entre le ROAS et le ROI ?",
+   "a": [
+    "Le ROAS part du chiffre d'affaires, le ROI de la marge",
+    "Le ROAS part de la marge, le ROI du chiffre d'affaires",
+    "Le ROAS mesure les vues, le ROI mesure les clics",
+    "Il n'y a aucune différence entre les deux"
+   ],
+   "e": "Seul le ROI dit si la campagne gagne de l'argent.",
+   "d": 1
+  },
+  {
+   "id": "cu2",
+   "c": "cout",
+   "k": "b",
+   "q": "Une campagne coûte 300 francs et apporte 150 clics. Quel est le CPC ?",
+   "a": [
+    "2 francs",
+    "0.50 franc",
+    "450 francs",
+    "20 francs"
+   ],
+   "e": "300 ÷ 150 font 2 francs par clic."
+  },
+  {
+   "id": "cu3",
+   "c": "cout",
+   "k": "b",
+   "q": "Pourquoi le coût par résultat est-il souvent plus utile que le coût par clic ?",
+   "a": [
+    "Il mesure le prix de ce qui compte vraiment",
+    "Il est toujours plus bas que le coût par clic",
+    "Il ne demande aucun calcul",
+    "Il ne dépend pas des dépenses"
+   ],
+   "e": "Beaucoup de clics peuvent donner très peu de ventes."
+  },
+  {
+   "id": "cu4",
+   "c": "cout",
+   "k": "t",
+   "q": "Dépenses 600 francs, chiffre d'affaires 1 800 francs, marge brute 25 %. Quel est le ROI ?",
+   "a": [
+    "−25 %",
+    "200 %",
+    "25 %",
+    "300 %"
+   ],
+   "e": "La marge est de 450 francs. (450 − 600) ÷ 600 × 100 donne −25 %.",
+   "w": {
+    "1": "Vous avez utilisé le chiffre d'affaires au lieu de la marge."
+   },
+   "h": "Calculez d'abord la marge en francs."
+  },
+  {
+   "id": "cu5",
+   "c": "cout",
+   "k": "t",
+   "q": "Dépenses 400 francs, chiffre d'affaires 1 600 francs, marge brute 50 %. Quelle conclusion est juste ?",
+   "a": [
+    "ROI de 100 %, la campagne gagne de l'argent",
+    "ROI de 400 %, la campagne gagne de l'argent",
+    "ROI de −50 %, la campagne perd de l'argent",
+    "ROI de 0 %, la campagne ne change rien"
+   ],
+   "e": "La marge est de 800 francs. (800 − 400) ÷ 400 × 100 donne 100 %."
+  },
+  {
+   "id": "cu6",
+   "c": "cout",
+   "k": "t",
+   "q": "« Notre ROAS est de 4, la campagne est très rentable. » Quelle information manque ?",
+   "a": [
+    "La marge brute sur les produits vendus",
+    "Le nombre de mentions j'aime",
+    "La date de création du compte",
+    "Le nombre de concurrents"
+   ],
+   "e": "Avec une marge de 20 %, un ROAS de 4 fait encore perdre de l'argent."
+  },
+  {
+   "id": "cu7",
+   "c": "cout",
+   "k": "t",
+   "q": "Annonce A, 200 clics à 1 franc et 4 ventes. Annonce B, 100 clics à 2 francs et 10 ventes. Laquelle garder ?",
+   "a": [
+    "B, une vente y coûte 20 francs",
+    "A, un clic y coûte moins cher",
+    "A, elle apporte plus de clics",
+    "Aucune, elles coûtent pareil"
+   ],
+   "e": "Chacune coûte 200 francs. Une vente revient à 50 francs avec A, à 20 francs avec B."
+  },
+  {
+   "id": "ot1",
+   "c": "outil",
+   "k": "b",
+   "q": "Que montrent les statistiques d'un réseau social ?",
+   "a": [
+    "La portée et les interactions",
+    "Les ventes en magasin",
+    "Le stock restant",
+    "Le salaire de l'équipe"
+   ],
+   "e": "Elles s'arrêtent à ce qui se passe sur le réseau.",
+   "d": 1
+  },
+  {
+   "id": "ot2",
+   "c": "outil",
+   "k": "b",
+   "q": "À quoi sert un code promo propre à la campagne ?",
+   "a": [
+    "À relier chaque vente à la campagne",
+    "À augmenter la portée des publications",
+    "À remplacer la caisse du magasin",
+    "À calculer la fréquence moyenne"
+   ],
+   "e": "Il marche aussi pour des ventes en magasin."
+  },
+  {
+   "id": "ot3",
+   "c": "outil",
+   "k": "b",
+   "q": "Quel outil montre le comportement des visiteurs sur le site ?",
+   "a": [
+    "Google Analytics 4",
+    "La caisse du magasin",
+    "Le registre du commerce",
+    "Le journal local"
+   ],
+   "e": "Il montre aussi la provenance des visites."
+  },
+  {
+   "id": "ot4",
+   "c": "outil",
+   "k": "t",
+   "type": "m",
+   "q": "Où trouver chaque chiffre ?",
+   "opts": [
+    "Statistiques du réseau",
+    "Google Analytics 4",
+    "Caisse ou boutique en ligne"
+   ],
+   "items": [
+    [
+     "Le nombre d'enregistrements d'un carrousel",
+     0
+    ],
+    [
+     "Les visites du site venues d'une story",
+     1
+    ],
+    [
+     "Le montant des ventes avec le code ÉTÉ",
+     2
+    ]
+   ],
+   "e": "Chaque chiffre a sa source."
+  },
+  {
+   "id": "ot5",
+   "c": "outil",
+   "k": "t",
+   "q": "Un restaurant utilise le même code sur ses flyers, son site et ses stories. Que ne pourra-t-il pas savoir ?",
+   "a": [
+    "Quel canal a apporté chaque client",
+    "Combien de fois le code a été utilisé",
+    "Combien de rabais il a accordé",
+    "Quand le code a été utilisé"
+   ],
+   "e": "Un code différent par canal permettrait de les comparer."
+  },
+  {
+   "id": "ot6",
+   "c": "outil",
+   "k": "t",
+   "q": "Le réseau annonce 500 clics, Google Analytics seulement 410 visites. Quelle réaction est la bonne ?",
+   "a": [
+    "Garder une source par chiffre, car les outils comptent différemment",
+    "Additionner les deux chiffres puis diviser par deux pour ne rien perdre",
+    "Choisir le plus élevé, car il est plus flatteur",
+    "Conclure que l'un des deux outils est en panne"
+   ],
+   "e": "Certaines personnes quittent la page avant son chargement ou refusent le suivi. De petits écarts sont normaux."
+  },
+  {
+   "id": "ot7",
+   "c": "outil",
+   "k": "t",
+   "q": "Un magasin veut suivre ses visiteurs en ligne avec un outil de mesure. À quoi doit-il aussi penser ?",
+   "a": [
+    "À informer les visiteurs et à protéger leurs données",
+    "À publier la liste des visiteurs sur son site",
+    "À vendre les données pour payer l'outil",
+    "À supprimer la page de contact"
+   ],
+   "e": "Les données de navigation peuvent être des données personnelles."
+  },
+  {
+   "id": "ec1",
+   "c": "ecart",
+   "k": "b",
+   "q": "Objectif 80 ventes, résultat 60. Quel est l'écart ?",
+   "a": [
+    "Moins 20 ventes",
+    "Plus 20 ventes",
+    "75 ventes",
+    "140 ventes"
+   ],
+   "e": "L'écart est le résultat moins l'objectif.",
+   "d": 1
+  },
+  {
+   "id": "ec2",
+   "c": "ecart",
+   "k": "b",
+   "q": "Dans quel ordre lit-on un tableau de bord ?",
+   "a": [
+    "Dans l'ordre du parcours du client",
+    "Du plus grand chiffre au plus petit",
+    "Dans l'ordre alphabétique",
+    "De la dernière ligne à la première"
+   ],
+   "e": "Portée, clics, conversion. On voit ainsi où le client décroche."
+  },
+  {
+   "id": "ec3",
+   "c": "ecart",
+   "k": "b",
+   "q": "La portée passe de 1 900 à 450 en une semaine. Que fait-on d'abord ?",
+   "a": [
+    "On cherche la cause",
+    "On double le budget",
+    "On change le logo",
+    "On ferme le compte"
+   ],
+   "e": "Un budget épuisé ou une publication interrompue peuvent l'expliquer."
+  },
+  {
+   "id": "ec4",
+   "c": "ecart",
+   "k": "t",
+   "q": "Réalisation des objectifs. Portée 105 %, CTR 40 %, conversion 98 %. Où est le maillon faible ?",
+   "a": [
+    "L'annonce, qui ne donne pas envie de cliquer",
+    "La page, qui ne convainc pas les visiteurs",
+    "Le budget, qui ne touche pas assez de monde",
+    "Nulle part, la moyenne est correcte"
+   ],
+   "e": "La portée et la page sont bonnes. C'est le clic qui manque."
+  },
+  {
+   "id": "ec5",
+   "c": "ecart",
+   "k": "t",
+   "q": "Le taux d'engagement passe de 4 % à 5 %. Quelle phrase est juste ?",
+   "a": [
+    "Il gagne un point, soit une hausse relative de 25 %",
+    "Il gagne 1 %, soit une hausse d'un quart de point",
+    "Il gagne 25 points, soit une hausse de 1 %",
+    "Il gagne 5 points, soit une hausse relative de 4 %"
+   ],
+   "e": "Entre deux pourcentages, l'écart se dit en points. 1 ÷ 4 donne 25 % de hausse relative."
+  },
+  {
+   "id": "ec6",
+   "c": "ecart",
+   "k": "t",
+   "type": "m",
+   "q": "Où se situe le problème ?",
+   "opts": [
+    "Portée",
+    "Annonce",
+    "Page de vente"
+   ],
+   "items": [
+    [
+     "Très peu de personnes touchées, mais beaucoup de clics parmi elles",
+     0
+    ],
+    [
+     "Beaucoup de vues, presque aucun clic",
+     1
+    ],
+    [
+     "Beaucoup de visites, presque aucun achat",
+     2
+    ]
+   ],
+   "e": "On regarde le passage où les clients se perdent."
+  },
+  {
+   "id": "ec7",
+   "c": "ecart",
+   "k": "t",
+   "q": "Une campagne réalise 180 % de son objectif de ventes. Faut-il seulement se réjouir ?",
+   "a": [
+    "Non, l'objectif était peut-être trop bas",
+    "Oui, un objectif dépassé ne s'analyse pas",
+    "Non, un tel résultat est forcément faux",
+    "Oui, il faut arrêter de mesurer"
+   ],
+   "e": "On cherche pourquoi, puis on ajuste le prochain objectif."
+  },
+  {
+   "id": "ot8",
+   "c": "opti",
+   "k": "b",
+   "q": "Combien de variables change-t-on dans un test A/B ?",
+   "a": [
+    "Une seule",
+    "Deux, une par version",
+    "Trois au minimum",
+    "Toutes"
+   ],
+   "e": "Sinon, on ne sait pas ce qui explique la différence.",
+   "d": 1
+  },
+  {
+   "id": "op2",
+   "c": "opti",
+   "k": "b",
+   "q": "Une page a un taux de conversion faible. Quelle action viser ?",
+   "a": [
+    "Simplifier la page, avec un seul bouton",
+    "Montrer l'annonce à plus de monde",
+    "Publier davantage de stories",
+    "Changer le nom de la marque"
+   ],
+   "e": "On agit sur l'étape qui bloque."
+  },
+  {
+   "id": "op3",
+   "c": "opti",
+   "k": "b",
+   "q": "Que contient un bon rapport, en plus des chiffres clés ?",
+   "a": [
+    "Des causes et des recommandations chiffrées",
+    "Seulement les résultats positifs",
+    "La liste de tous les abonnés",
+    "Les captures d'écran des publications concurrentes"
+   ],
+   "e": "Il se termine par la date de la prochaine mesure."
+  },
+  {
+   "id": "op4",
+   "c": "opti",
+   "k": "t",
+   "type": "m",
+   "q": "Ce test A/B est-il bien construit ?",
+   "opts": [
+    "Oui",
+    "Non"
+   ],
+   "items": [
+    [
+     "Deux textes de bouton, même page, même semaine",
+     0
+    ],
+    [
+     "Une nouvelle page en mars, l'ancienne en février",
+     1
+    ],
+    [
+     "Une autre image, un autre texte et une autre cible",
+     1
+    ],
+    [
+     "Deux images, même texte, même cible, même jour",
+     0
+    ]
+   ],
+   "e": "Une seule variable, en même temps."
+  },
+  {
+   "id": "op5",
+   "c": "opti",
+   "k": "t",
+   "q": "Après deux heures, la version B a 3 ventes et la version A 2. Faut-il garder B ?",
+   "a": [
+    "Non, les chiffres sont trop petits pour conclure",
+    "Oui, B a déjà vendu 50 % de plus que la version A",
+    "Oui, car le test a assez duré",
+    "Non, il faut toujours garder A"
+   ],
+   "e": "Une seule vente de différence peut venir du hasard. On attend davantage de résultats."
+  },
+  {
+   "id": "op6",
+   "c": "opti",
+   "k": "t",
+   "q": "Quelle recommandation est la plus utile dans un rapport ?",
+   "a": [
+    "Passer le formulaire de 9 à 4 champs et viser 4 % de conversion en mai",
+    "Améliorer le formulaire dès que possible pour obtenir de meilleurs résultats",
+    "Réfléchir en équipe à la meilleure manière de motiver les visiteurs",
+    "Continuer les efforts fournis, car la campagne a globalement bien marché"
+   ],
+   "e": "Elle dit quoi changer, avec quel objectif et pour quand."
+  },
+  {
+   "id": "op7",
+   "c": "opti",
+   "k": "t",
+   "q": "La fréquence d'une publicité atteint 7 et les clics chutent. Quelle correction convient ?",
+   "a": [
+    "Changer le visuel ou élargir la cible",
+    "Augmenter le budget sur la même cible",
+    "Montrer la même publicité plus longtemps",
+    "Retirer des champs du formulaire"
+   ],
+   "e": "La cible se lasse. Insister aggraverait le problème."
+  }
+ ],
+ "cas_final": {
+  "texte": "Situation fictive. « Café Jonction » vend des ateliers de latte art à 60 francs, avec une marge brute de 40 %. Objectif de mars, 50 inscriptions. La campagne coûte 480 francs. Résultats, 8 000 personnes touchées, 16 000 vues, 320 clics (autant de visites) et 16 inscriptions. Le formulaire compte onze champs.",
+  "questions": [
+   {
+    "id": "f1",
+    "c": "conv",
+    "k": "t",
+    "q": "Quels sont le CTR et le taux de conversion ?",
+    "a": [
+     "2 % et 5 %",
+     "4 % et 5 %",
+     "2 % et 16 %",
+     "5 % et 2 %"
+    ],
+    "e": "320 ÷ 16 000 donne 2 %. 16 ÷ 320 donne 5 %.",
+    "w": {
+     "1": "Le CTR se calcule ici sur les vues, pas sur la portée."
+    }
+   },
+   {
+    "id": "f2",
+    "c": "ecart",
+    "k": "t",
+    "q": "Quel est le taux de réalisation de l'objectif ?",
+    "a": [
+     "32 %",
+     "34 %",
+     "16 %",
+     "66 %"
+    ],
+    "e": "16 ÷ 50 × 100 donne 32 %."
+   },
+   {
+    "id": "f3",
+    "c": "cout",
+    "k": "t",
+    "q": "La campagne est-elle rentable ?",
+    "a": [
+     "Non, le ROI est de −20 %",
+     "Oui, le ROAS est de 2",
+     "Oui, le ROI est de 100 %",
+     "Non, le ROAS est inférieur à 1"
+    ],
+    "e": "Le chiffre d'affaires est de 960 francs, la marge de 384 francs. (384 − 480) ÷ 480 × 100 donne −20 %."
+   },
+   {
+    "id": "f4",
+    "c": "opti",
+    "k": "t",
+    "q": "Quel premier test proposer ?",
+    "a": [
+     "Le formulaire actuel contre un formulaire de quatre champs",
+     "Un nouveau prix, un nouveau texte et une nouvelle cible",
+     "La même page en avril, puis une autre page en mai",
+     "La même annonce, avec un budget deux fois plus élevé"
+    ],
+    "e": "Une seule variable change, à l'étape où les visiteurs doivent agir."
+   }
+  ]
+ }
+}

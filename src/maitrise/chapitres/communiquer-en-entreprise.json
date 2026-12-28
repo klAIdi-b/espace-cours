@@ -1,0 +1,1092 @@
+{
+ "titre": "Communiquer à l'intérieur de l'entreprise",
+ "classe": "3e CFC",
+ "cours": "cfc-c6",
+ "chapitre": "c1",
+ "config": {
+  "cible": 3,
+  "focus": 2,
+  "parFocus": 4,
+  "revisions": 2,
+  "ok2": 3,
+  "ok3": 4
+ },
+ "competences": [
+  {
+   "id": "sch",
+   "nom": "Le schéma de communication",
+   "pre": [],
+   "rappel": [
+    "Six éléments. Émetteur, message, code, canal, récepteur, feedback.",
+    "Le code est le langage utilisé. Le canal est le moyen par lequel passe le message.",
+    "Le bruit est tout ce qui perturbe la transmission, au sens propre ou figuré."
+   ],
+   "lecon": {
+    "objectif": "Analyser une situation avec les six éléments et trouver ce qui bloque.",
+    "points": [
+     "L'émetteur envoie un message au récepteur, dans un code (langue, mots, images) et par un canal (réunion, e-mail, affiche).",
+     "Le feedback est la réaction du récepteur. Il montre comment le message a été compris.",
+     "Le bruit est tout ce qui perturbe la transmission. Une machine bruyante, un jargon inconnu ou une boîte mail surchargée."
+    ],
+    "exemple": {
+     "situation": "La gérante annonce la fermeture du magasin par une affiche. Une cliente demande à la caisse quand il rouvrira.",
+     "etapes": [
+      "Émetteur, la gérante. Récepteur, les clients. Message, la fermeture.",
+      "Canal, l'affiche. Code, le français écrit.",
+      "La question de la cliente est le feedback. Il révèle que la date de réouverture manque dans le message."
+     ]
+    },
+    "guide": {
+     "id": "g-sch",
+     "q": "Une vidéo de formation en allemand est envoyée à une équipe francophone. Quel élément pose problème ?",
+     "a": [
+      "Le code",
+      "Le canal",
+      "L'émetteur"
+     ],
+     "h": "La vidéo elle-même pourrait très bien convenir.",
+     "e": "La langue fait partie du code. Émetteur et récepteur doivent le partager."
+    }
+   }
+  },
+  {
+   "id": "obj",
+   "nom": "Les objectifs d'un message",
+   "pre": [
+    "sch"
+   ],
+   "rappel": [
+    "Cognitif, faire connaître. Affectif, faire aimer. Conatif, faire agir.",
+    "Informatif, transmettre un fait pratique sans chercher à convaincre.",
+    "On cherche l'objectif principal, celui que l'émetteur veut atteindre."
+   ],
+   "lecon": {
+    "objectif": "Identifier l'objectif principal d'un message.",
+    "points": [
+     "Un message cognitif fait connaître une offre ou une marque. Un message affectif crée une émotion et soigne l'image. Un message conatif cherche à faire agir.",
+     "Un message informatif donne un fait pratique, comme un horaire, sans chercher à convaincre.",
+     "Un message contient souvent plusieurs éléments. On se demande ce que l'émetteur attend du récepteur."
+    ],
+    "exemple": {
+     "situation": "Une affiche en caisse annonce « 20 % de rabais sur les infusions jusqu'à samedi ».",
+     "etapes": [
+      "Le message contient une information, le rabais.",
+      "Le délai pousse le client à se décider vite.",
+      "Le but est de faire acheter. L'objectif principal est conatif."
+     ]
+    },
+    "guide": {
+     "id": "g-obj",
+     "q": "« Notre magasin déménage au 12, rue de Carouge le 1er mars. » Quel objectif principal ?",
+     "a": [
+      "Informatif",
+      "Affectif",
+      "Conatif"
+     ],
+     "h": "L'émetteur cherche-t-il à convaincre ?",
+     "e": "C'est un fait pratique, donné sans chercher à convaincre."
+    }
+   }
+  },
+  {
+   "id": "part",
+   "nom": "Les parties prenantes et la cible",
+   "pre": [
+    "sch"
+   ],
+   "rappel": [
+    "Interne, elle fait partie de l'entreprise. Externe, elle n'en fait pas partie.",
+    "L'importance ou la fréquence ne change pas l'appartenance.",
+    "Les attentes peuvent s'opposer. La communication aide à gérer le conflit, elle ne le supprime pas."
+   ],
+   "lecon": {
+    "objectif": "Classer une partie prenante, repérer ses attentes et adapter le message.",
+    "points": [
+     "Une partie prenante interne fait partie de l'entreprise. Une partie prenante externe n'en fait pas partie, même si elle est indispensable.",
+     "Chacune a ses attentes, et elles peuvent s'opposer. On adapte le message à chaque cible.",
+     "La communication ne supprime pas un conflit d'intérêts. Elle aide à le gérer, en informant tôt, en expliquant et en proposant une mesure."
+    ],
+    "exemple": {
+     "situation": "Des camions partent à 5 h pour livrer les supermarchés. Les voisins se plaignent.",
+     "etapes": [
+      "Les supermarchés et les voisins sont externes.",
+      "Les uns veulent être livrés tôt, les autres veulent du calme.",
+      "L'entreprise informe les voisins, explique ses raisons et propose une mesure, par exemple une autre sortie pour les camions."
+     ]
+    },
+    "guide": {
+     "id": "g-part",
+     "q": "Un transporteur livre l'entreprise chaque jour depuis vingt ans. Il est…",
+     "a": [
+      "Externe",
+      "Interne"
+     ],
+     "h": "Fait-il partie de l'entreprise ?",
+     "e": "La fréquence ne change rien. Il reste un fournisseur, donc une partie prenante externe."
+    }
+   }
+  },
+  {
+   "id": "forme",
+   "nom": "Les formes de communication interne",
+   "pre": [
+    "part"
+   ],
+   "rappel": [
+    "Interpersonnelle formelle ou informelle, de groupe, de masse.",
+    "Formelle, l'échange est prévu et organisé.",
+    "La communication interne sert à informer, à coordonner, à expliquer les choix et à accompagner les changements."
+   ],
+   "lecon": {
+    "objectif": "Reconnaître la forme d'une communication interne et son but.",
+    "points": [
+     "Interpersonnelle, deux personnes échangent. Formelle si l'échange est prévu, informelle sinon.",
+     "De groupe, une équipe échange. De masse, tout le personnel reçoit le même message.",
+     "Elle sert à indiquer les tâches, à transmettre des informations, à créer une culture, à favoriser la coopération, à expliquer les choix et à accompagner les changements."
+    ],
+    "exemple": {
+     "situation": "La responsable reçoit chaque vendeuse, une fois par an, pour faire le bilan.",
+     "etapes": [
+      "Deux personnes échangent. La forme est interpersonnelle.",
+      "Le rendez-vous est prévu et organisé.",
+      "C'est une communication interpersonnelle formelle."
+     ]
+    },
+    "guide": {
+     "id": "g-forme",
+     "q": "Deux collègues parlent d'un dossier devant la machine à café. Quelle forme ?",
+     "a": [
+      "Interpersonnelle informelle",
+      "Interpersonnelle formelle",
+      "De groupe"
+     ],
+     "h": "L'échange était-il prévu ?",
+     "e": "Deux personnes, sans rendez-vous. C'est interpersonnel et informel."
+    }
+   }
+  },
+  {
+   "id": "canal",
+   "nom": "Choisir un canal interne",
+   "pre": [
+    "forme"
+   ],
+   "rappel": [
+    "Cinq critères. Urgence, confidentialité, besoin d'échange, accès des destinataires, trace écrite.",
+    "Une information délicate se donne d'abord de vive voix.",
+    "Un canal que les destinataires ne consultent pas ne sert à rien."
+   ],
+   "lecon": {
+    "objectif": "Choisir et justifier un canal à l'aide de cinq critères.",
+    "points": [
+     "Cinq critères guident le choix. L'urgence, la confidentialité, le besoin d'échange, l'accès des destinataires et la trace écrite.",
+     "On peut combiner deux canaux, par exemple un entretien suivi d'une confirmation écrite.",
+     "Le critère décisif change selon la situation."
+    ],
+    "exemple": {
+     "situation": "Il faut prévenir aujourd'hui 18 employés de production, sans adresse e-mail, d'un changement d'horaire.",
+     "etapes": [
+      "C'est urgent. Une affiche serait peut-être lue trop tard.",
+      "Ils n'ont pas accès à l'intranet ni aux e-mails.",
+      "Une brève réunion d'équipe au début du travail atteint tout le monde et permet les questions."
+     ]
+    },
+    "guide": {
+     "id": "g-canal",
+     "q": "Une collaboratrice doit apprendre que sa demande de temps partiel est refusée. Quel canal ?",
+     "a": [
+      "Un entretien individuel",
+      "Un message dans le groupe de l'équipe",
+      "Une note sur l'intranet"
+     ],
+     "h": "L'information est confidentielle et elle voudra réagir.",
+     "e": "L'entretien respecte la confidentialité et permet l'échange. Une confirmation écrite peut suivre."
+    }
+   }
+  },
+  {
+   "id": "mail",
+   "nom": "L'e-mail professionnel",
+   "pre": [
+    "canal"
+   ],
+   "rappel": [
+    "L'objet dit de quoi il s'agit et, si possible, l'action et le délai.",
+    "Cc informe, avec des adresses visibles. Cci cache les adresses.",
+    "Entre clients qui ne se connaissent pas, on utilise Cci."
+   ],
+   "lecon": {
+    "objectif": "Rédiger un objet précis et placer les destinataires dans le bon champ.",
+    "points": [
+     "L'objet est précis et court. Il dit le sujet et, si possible, l'action et le délai attendus.",
+     "À, la personne qui doit agir. Cc, celle qui doit seulement être informée. Toutes ces adresses sont visibles.",
+     "Cci cache les adresses aux autres destinataires. Une adresse e-mail est une donnée personnelle, on ne la montre pas à des inconnus."
+    ],
+    "exemple": {
+     "situation": "Vous invitez 60 clients à une soirée. Ils ne se connaissent pas.",
+     "etapes": [
+      "En À ou en Cc, chacun verrait les 59 autres adresses.",
+      "Ces adresses sont des données personnelles.",
+      "On les place toutes en Cci, et on écrit un objet clair, par exemple « Invitation du 12 mai, réponse avant le 2 »."
+     ]
+    },
+    "guide": {
+     "id": "g-mail",
+     "q": "Quel objet est le plus utile ?",
+     "a": [
+      "Planning de juin, vos vœux avant le 15",
+      "Info importante",
+      "Bonjour à toute l'équipe"
+     ],
+     "h": "Le destinataire doit savoir quoi faire et pour quand.",
+     "e": "Il donne le sujet, l'action et le délai."
+    }
+   }
+  },
+  {
+   "id": "ext",
+   "nom": "La communication externe et globale",
+   "pre": [
+    "obj",
+    "part"
+   ],
+   "rappel": [
+    "Institutionnelle, l'image et les valeurs. Commerciale, vendre une offre. Financière, informer les investisseurs.",
+    "La communication globale rend tous les messages cohérents.",
+    "On informe l'interne avant l'externe."
+   ],
+   "lecon": {
+    "objectif": "Reconnaître un type de communication externe et garantir la cohérence.",
+    "points": [
+     "La communication institutionnelle construit l'image de l'entreprise. La communication commerciale fait connaître et vendre une offre. La communication financière informe d'abord les investisseurs.",
+     "La communication globale rend cohérents les messages internes et externes.",
+     "Quand une nouvelle concerne tout le monde, les collaborateurs l'apprennent en premier, par l'entreprise."
+    ],
+    "exemple": {
+     "situation": "Une banque diffuse un film sur son soutien au sport régional.",
+     "etapes": [
+      "Le film ne présente aucun produit ni aucun prix.",
+      "Il montre des valeurs et un engagement.",
+      "C'est une communication institutionnelle."
+     ]
+    },
+    "guide": {
+     "id": "g-ext",
+     "q": "Une entreprise publie son rapport de gestion annuel. Quel type ?",
+     "a": [
+      "Financière",
+      "Commerciale",
+      "Institutionnelle"
+     ],
+     "h": "À qui s'adressent d'abord ces chiffres ?",
+     "e": "Le rapport informe surtout les investisseurs des résultats et de la situation financière."
+    }
+   }
+  }
+ ],
+ "questions": [
+  {
+   "id": "sc1",
+   "c": "sch",
+   "k": "b",
+   "q": "Dans le schéma de communication, qu'est-ce que le code ?",
+   "a": [
+    "Le langage commun à l'émetteur et au récepteur",
+    "Le moyen technique qui transporte le message",
+    "La réaction du récepteur après la réception",
+    "Le mot de passe qui protège le message"
+   ],
+   "e": "Mots, langue, images et symboles forment le code.",
+   "w": {
+    "1": "C'est le canal.",
+    "2": "C'est le feedback."
+   },
+   "d": 1
+  },
+  {
+   "id": "sc2",
+   "c": "sch",
+   "k": "b",
+   "q": "Quel élément montre à l'émetteur comment son message a été compris ?",
+   "a": [
+    "Le feedback",
+    "Le canal",
+    "Le code",
+    "Le bruit"
+   ],
+   "e": "C'est la réaction du récepteur."
+  },
+  {
+   "id": "sc3",
+   "c": "sch",
+   "k": "b",
+   "type": "m",
+   "q": "Le chef d'atelier explique les nouvelles règles en français lors de la réunion. Associez.",
+   "opts": [
+    "Émetteur",
+    "Code",
+    "Canal"
+   ],
+   "items": [
+    [
+     "Le chef d'atelier",
+     0
+    ],
+    [
+     "La langue française",
+     1
+    ],
+    [
+     "La réunion",
+     2
+    ]
+   ],
+   "e": "Le canal transporte le message, le code le met en mots."
+  },
+  {
+   "id": "sc4",
+   "c": "sch",
+   "k": "t",
+   "q": "Un e-mail essentiel se perd parmi cinquante autres. Comment analyser ce problème ?",
+   "a": [
+    "Il y a du bruit, au sens figuré",
+    "Le code n'est pas partagé",
+    "L'émetteur n'existe pas",
+    "Le feedback du récepteur arrive trop rapidement"
+   ],
+   "e": "Le bruit désigne tout ce qui perturbe la transmission, pas seulement les sons."
+  },
+  {
+   "id": "sc5",
+   "c": "sch",
+   "k": "t",
+   "q": "Un technicien écrit aux clients « Le firmware sera patché ce soir ». Personne ne comprend. Que faut-il corriger ?",
+   "a": [
+    "Les mots, pour utiliser un code commun",
+    "Le canal, pour passer à l'affichage",
+    "Le récepteur, pour viser d'autres clients",
+    "L'heure d'envoi, pour écrire plus tôt"
+   ],
+   "e": "Le jargon n'est pas partagé par les clients. Le canal n'est pas en cause."
+  },
+  {
+   "id": "sc6",
+   "c": "sch",
+   "k": "t",
+   "q": "Après une annonce, dix personnes demandent où se garer. Que peut en déduire l'émetteur ?",
+   "a": [
+    "Son message était incomplet",
+    "Son canal n'a touché personne",
+    "Ses destinataires n'ont rien lu",
+    "Son code était inconnu"
+   ],
+   "e": "Les questions prouvent que le message est arrivé. Elles montrent aussi ce qui manquait."
+  },
+  {
+   "id": "sc7",
+   "c": "sch",
+   "k": "t",
+   "q": "Un directeur dit « J'ai envoyé l'e-mail, donc tout le monde est informé ». Qu'oublie-t-il ?",
+   "a": [
+    "De vérifier la réception et la compréhension",
+    "D'envoyer le même e-mail une seconde fois",
+    "De choisir un émetteur plus important",
+    "De supprimer le feedback de ses équipes"
+   ],
+   "e": "Envoyer n'est pas communiquer. Sans feedback, on ne sait pas si le message est compris."
+  },
+  {
+   "id": "ob1",
+   "c": "obj",
+   "k": "b",
+   "q": "Que cherche un message conatif ?",
+   "a": [
+    "À faire agir le récepteur",
+    "À faire aimer la marque",
+    "À faire connaître une offre",
+    "À donner un fait pratique"
+   ],
+   "e": "Acheter, s'inscrire, changer un comportement.",
+   "d": 1
+  },
+  {
+   "id": "ob2",
+   "c": "obj",
+   "k": "b",
+   "q": "Quelle est la différence entre un message cognitif et un message informatif ?",
+   "a": [
+    "Le premier fait connaître une offre, le second un fait pratique",
+    "Le premier crée une émotion chez le client, le second le pousse à acheter",
+    "Le premier est écrit, le second est toujours oral",
+    "Le premier est interne, le second est externe"
+   ],
+   "e": "Le message informatif ne cherche pas à convaincre."
+  },
+  {
+   "id": "ob3",
+   "c": "obj",
+   "k": "b",
+   "type": "m",
+   "q": "Quel est l'objectif principal ?",
+   "opts": [
+    "Cognitif",
+    "Affectif",
+    "Conatif",
+    "Informatif"
+   ],
+   "items": [
+    [
+     "« Nouveau, notre abonnement inclut les bateaux du lac. »",
+     0
+    ],
+    [
+     "Un spot avec un repas de famille et une musique douce",
+     1
+    ],
+    [
+     "« Dernier jour pour profiter de l'offre. »",
+     2
+    ],
+    [
+     "« Fermeture à 17 h le 24 décembre. »",
+     3
+    ]
+   ],
+   "e": "Faire savoir, faire aimer, faire agir, ou signaler un fait."
+  },
+  {
+   "id": "ob4",
+   "c": "obj",
+   "k": "t",
+   "q": "« Rapportez vos piles usagées en magasin. » Pourquoi ce message n'est-il pas seulement informatif ?",
+   "a": [
+    "Il demande un changement de comportement",
+    "Il parle d'un produit que l'on peut acheter",
+    "Il est affiché dans un magasin",
+    "Il crée une émotion chez le client"
+   ],
+   "e": "L'objectif est conatif, même si rien n'est à vendre."
+  },
+  {
+   "id": "ob5",
+   "c": "obj",
+   "k": "t",
+   "q": "Une marque très connue mais mal aimée prépare une campagne. Quel objectif choisir en priorité ?",
+   "a": [
+    "Affectif, car il faut améliorer l'image",
+    "Cognitif, car il faut la faire connaître",
+    "Informatif, car il faut donner ses horaires",
+    "Conatif, car il faut vendre à tout prix"
+   ],
+   "e": "La notoriété existe déjà. C'est l'opinion qu'il faut changer."
+  },
+  {
+   "id": "ob6",
+   "c": "obj",
+   "k": "t",
+   "q": "Une jeune entreprise inconnue publie tout de suite « Achetez maintenant ». Les ventes restent nulles. Quelle explication est la plus probable ?",
+   "a": [
+    "La cible ne connaît pas encore l'offre",
+    "Le message manque de point d'exclamation",
+    "L'objectif conatif est interdit en ligne",
+    "Les clients préfèrent les messages longs"
+   ],
+   "e": "On fait souvent connaître avant de faire agir."
+  },
+  {
+   "id": "ob7",
+   "c": "obj",
+   "k": "t",
+   "q": "Un message annonce « Le parking est fermé lundi. Venez plutôt en tram. » Quels sont ses deux objectifs ?",
+   "a": [
+    "Informatif, puis conatif",
+    "Affectif, puis cognitif",
+    "Cognitif, puis affectif",
+    "Conatif, puis financier"
+   ],
+   "e": "La première phrase donne un fait, la seconde demande une action."
+  },
+  {
+   "id": "pa1",
+   "c": "part",
+   "k": "b",
+   "q": "Qu'est-ce qui rend une partie prenante interne ?",
+   "a": [
+    "Elle fait partie de l'entreprise",
+    "Elle est indispensable à l'entreprise",
+    "Elle vient chaque jour dans l'entreprise",
+    "Elle prête de l'argent à l'entreprise"
+   ],
+   "e": "Ni l'importance ni la fréquence ne comptent.",
+   "d": 1
+  },
+  {
+   "id": "pa2",
+   "c": "part",
+   "k": "b",
+   "q": "Qu'est-ce que la cible d'un message ?",
+   "a": [
+    "Le récepteur que l'on veut atteindre",
+    "Le but que l'on veut atteindre",
+    "Le canal que l'on veut utiliser",
+    "Le délai que l'on veut absolument respecter"
+   ],
+   "e": "Le but est l'objectif, à ne pas confondre avec la cible."
+  },
+  {
+   "id": "pa3",
+   "c": "part",
+   "k": "b",
+   "type": "m",
+   "q": "Quelle est l'attente principale ?",
+   "opts": [
+    "Paiements dans les délais",
+    "Remboursement et intérêts",
+    "Peu de nuisances"
+   ],
+   "items": [
+    [
+     "Fournisseur",
+     0
+    ],
+    [
+     "Banque",
+     1
+    ],
+    [
+     "Habitants voisins",
+     2
+    ]
+   ],
+   "e": "Chaque partie prenante a ses propres attentes."
+  },
+  {
+   "id": "pa4",
+   "c": "part",
+   "k": "t",
+   "q": "Un fitness veut ouvrir 24 heures sur 24. Quelles attentes s'opposent ?",
+   "a": [
+    "Celles des membres et des voisins",
+    "Celles des membres et de la banque",
+    "Celles des fournisseurs et de l'État",
+    "Celles des moniteurs et des médias"
+   ],
+   "e": "Les membres veulent de la souplesse, les voisins du calme la nuit."
+  },
+  {
+   "id": "pa5",
+   "c": "part",
+   "k": "t",
+   "q": "Une usine sait que son chantier sera bruyant pendant un mois. Quand et comment prévenir les voisins ?",
+   "a": [
+    "Avant les travaux, avec les dates et un contact",
+    "Après les premières plaintes, avec des excuses",
+    "Pendant les travaux, seulement par la presse",
+    "Jamais, pour ne pas attirer leur attention"
+   ],
+   "e": "Informer tôt, expliquer et proposer un contact réduit les tensions."
+  },
+  {
+   "id": "pa6",
+   "c": "part",
+   "k": "t",
+   "q": "La même hausse de prix doit être annoncée aux vendeurs et aux clients. Faut-il deux messages ?",
+   "a": [
+    "Oui, car leurs attentes et leurs questions diffèrent",
+    "Non, car l'information de départ est exactement identique",
+    "Non, car les vendeurs sont aussi des clients",
+    "Oui, car il faut cacher la raison aux vendeurs"
+   ],
+   "e": "Les vendeurs doivent pouvoir répondre aux clients. Les clients veulent savoir pourquoi et combien."
+  },
+  {
+   "id": "pa7",
+   "c": "part",
+   "k": "t",
+   "q": "« Après notre lettre aux voisins, il n'y a plus de conflit. » Pourquoi rester prudent ?",
+   "a": [
+    "Informer aide à gérer le conflit sans le supprimer",
+    "Une lettre crée toujours un nouveau conflit",
+    "Les voisins sont des parties prenantes internes",
+    "Seule la banque peut mettre fin au conflit"
+   ],
+   "e": "Les intérêts restent opposés. Il faut une mesure concrète et un suivi."
+  },
+  {
+   "id": "fo1",
+   "c": "forme",
+   "k": "b",
+   "q": "Quand une communication interpersonnelle est-elle formelle ?",
+   "a": [
+    "Quand elle est prévue et organisée",
+    "Quand elle se passe entre deux chefs",
+    "Quand elle concerne tout le personnel",
+    "Quand elle dure plus d'une heure"
+   ],
+   "e": "Un entretien annuel est formel, une discussion de couloir ne l'est pas.",
+   "d": 1
+  },
+  {
+   "id": "fo2",
+   "c": "forme",
+   "k": "b",
+   "q": "La directrice parle à tout le personnel réuni à la cafétéria. Quelle forme ?",
+   "a": [
+    "De masse",
+    "De groupe",
+    "Interpersonnelle formelle",
+    "Interpersonnelle informelle"
+   ],
+   "e": "Tout le personnel reçoit le même message en même temps."
+  },
+  {
+   "id": "fo3",
+   "c": "forme",
+   "k": "b",
+   "q": "Lequel est un objectif de la communication interne ?",
+   "a": [
+    "Expliquer les choix de la direction",
+    "Vendre une nouvelle offre aux clients fidèles",
+    "Informer les investisseurs",
+    "Fixer les prix de vente"
+   ],
+   "e": "Elle sert aussi à coordonner et à accompagner les changements."
+  },
+  {
+   "id": "fo4",
+   "c": "forme",
+   "k": "t",
+   "type": "m",
+   "q": "Quelle forme de communication interne ?",
+   "opts": [
+    "Interpersonnelle formelle",
+    "Interpersonnelle informelle",
+    "De groupe"
+   ],
+   "items": [
+    [
+     "L'équipe de vente fait le point chaque lundi",
+     2
+    ],
+    [
+     "Deux collègues se croisent dans l'ascenseur",
+     1
+    ],
+    [
+     "Un apprenti fait son bilan semestriel avec sa formatrice",
+     0
+    ]
+   ],
+   "e": "On compte les personnes, puis on regarde si l'échange est prévu."
+  },
+  {
+   "id": "fo5",
+   "c": "forme",
+   "k": "t",
+   "q": "Un changement de logiciel est annoncé par une seule note à tout le personnel. Trois équipes restent bloquées. Que fallait-il ajouter ?",
+   "a": [
+    "Des séances par équipe pour poser des questions",
+    "Une deuxième note identique la semaine suivante",
+    "Un message destiné aux clients de l'entreprise",
+    "Une affiche avec le logo du nouveau logiciel"
+   ],
+   "e": "La communication de masse informe. Accompagner un changement demande un échange."
+  },
+  {
+   "id": "fo6",
+   "c": "forme",
+   "k": "t",
+   "q": "Une rumeur de licenciements circule à la pause. Quelle réaction de la direction est la plus utile ?",
+   "a": [
+    "Informer vite et clairement tout le personnel",
+    "Interdire aux employés de parler à la pause",
+    "Attendre que la rumeur disparaisse seule",
+    "Répondre à une seule personne en privé"
+   ],
+   "e": "L'informel remplit le vide quand l'information officielle manque."
+  },
+  {
+   "id": "fo7",
+   "c": "forme",
+   "k": "t",
+   "q": "Une petite équipe règle tout de vive voix. Que risque-t-elle quand elle passe de 4 à 30 personnes ?",
+   "a": [
+    "Des informations perdues ou déformées",
+    "Trop de documents écrits à classer",
+    "La disparition de toute discussion",
+    "Une communication externe trop forte"
+   ],
+   "e": "L'informel ne suffit plus. Il faut des moments et des canaux organisés."
+  },
+  {
+   "id": "ca1",
+   "c": "canal",
+   "k": "b",
+   "q": "Lequel de ces critères sert à choisir un canal interne ?",
+   "a": [
+    "La confidentialité",
+    "La couleur du logo",
+    "Le secteur d'activité",
+    "Le chiffre d'affaires"
+   ],
+   "e": "Les cinq critères sont l'urgence, la confidentialité, l'échange, l'accès et la trace écrite.",
+   "d": 1
+  },
+  {
+   "id": "ca2",
+   "c": "canal",
+   "k": "b",
+   "q": "Pour garder une preuve de ce qui a été décidé, quel critère compte le plus ?",
+   "a": [
+    "La trace écrite",
+    "L'urgence",
+    "Le besoin d'échange",
+    "L'accès des destinataires"
+   ],
+   "e": "Un e-mail ou un procès-verbal garde une trace."
+  },
+  {
+   "id": "ca3",
+   "c": "canal",
+   "k": "b",
+   "q": "Un refus délicat doit être annoncé à une personne. Quel canal convient le mieux ?",
+   "a": [
+    "Un entretien individuel",
+    "Un e-mail à toute l'équipe",
+    "Une affiche à la cafétéria",
+    "Une newsletter interne"
+   ],
+   "e": "L'information est confidentielle et demande un échange."
+  },
+  {
+   "id": "ca4",
+   "c": "canal",
+   "k": "t",
+   "type": "m",
+   "q": "Quel critère est décisif dans chaque situation ?",
+   "opts": [
+    "Urgence",
+    "Confidentialité",
+    "Accès des destinataires"
+   ],
+   "items": [
+    [
+     "Une fuite de gaz est signalée dans le bâtiment",
+     0
+    ],
+    [
+     "On annonce une augmentation à un seul employé",
+     1
+    ],
+    [
+     "Les chauffeurs n'ont pas d'ordinateur",
+     2
+    ]
+   ],
+   "e": "Le critère décisif change avec la situation."
+  },
+  {
+   "id": "ca5",
+   "c": "canal",
+   "k": "t",
+   "q": "L'intranet annonce les nouveaux horaires. Les magasiniers n'ont pas d'accès. Quelle solution est la meilleure ?",
+   "a": [
+    "Une réunion d'équipe et une affiche au dépôt",
+    "Un second article plus long sur l'intranet",
+    "Un e-mail avec un lien vers l'intranet",
+    "Une newsletter envoyée à tous les clients"
+   ],
+   "e": "Il faut un canal qui atteint vraiment les destinataires."
+  },
+  {
+   "id": "ca6",
+   "c": "canal",
+   "k": "t",
+   "q": "Un chef annonce un nouveau procédé par téléphone. Un mois plus tard, deux versions circulent. Quel critère a-t-il négligé ?",
+   "a": [
+    "La trace écrite",
+    "L'urgence",
+    "Le besoin d'échange",
+    "La confidentialité"
+   ],
+   "e": "Le téléphone permet l'échange, mais ne laisse pas de version de référence."
+  },
+  {
+   "id": "ca7",
+   "c": "canal",
+   "k": "t",
+   "q": "Une réunion d'une heure réunit douze personnes pour lire un planning sans question. Quel meilleur choix ?",
+   "a": [
+    "Un e-mail avec le planning en pièce jointe",
+    "Un entretien individuel avec chacun",
+    "Une seconde réunion pour les absents",
+    "Une présentation orale encore plus détaillée du planning"
+   ],
+   "e": "Aucun échange n'est nécessaire, et il faut une trace écrite. L'e-mail suffit."
+  },
+  {
+   "id": "ma1",
+   "c": "mail",
+   "k": "b",
+   "q": "À quoi sert le champ Cci ?",
+   "a": [
+    "À cacher les adresses aux autres destinataires",
+    "À envoyer le message plus rapidement",
+    "À demander une confirmation de lecture à chaque destinataire",
+    "À joindre un document confidentiel"
+   ],
+   "e": "En Cc, au contraire, toutes les adresses sont visibles.",
+   "d": 1
+  },
+  {
+   "id": "ma2",
+   "c": "mail",
+   "k": "b",
+   "q": "Quel objet convient à un e-mail professionnel ?",
+   "a": [
+    "Commande 4512, livraison reportée à jeudi",
+    "Info à lire",
+    "Bonjour, une petite question rapide sur votre commande",
+    "URGENT !!!"
+   ],
+   "e": "L'objet dit précisément de quoi il s'agit."
+  },
+  {
+   "id": "ma3",
+   "c": "mail",
+   "k": "b",
+   "q": "Qui place-t-on en Cc ?",
+   "a": [
+    "Une personne à informer, sans action attendue",
+    "La personne qui doit réaliser la tâche",
+    "Des clients qui ne se connaissent pas",
+    "Une personne dont on veut cacher la présence"
+   ],
+   "e": "La personne qui doit agir va dans le champ À."
+  },
+  {
+   "id": "ma4",
+   "c": "mail",
+   "k": "t",
+   "type": "m",
+   "q": "Vous écrivez au fournisseur pour qu'il corrige une facture. Où placer chaque adresse ?",
+   "opts": [
+    "À",
+    "Cc"
+   ],
+   "items": [
+    [
+     "Le fournisseur, qui doit corriger",
+     0
+    ],
+    [
+     "Votre responsable, qui suit le dossier",
+     1
+    ]
+   ],
+   "e": "Celui qui agit va en À, celui qui suit va en Cc."
+  },
+  {
+   "id": "ma5",
+   "c": "mail",
+   "k": "t",
+   "q": "Une apprentie envoie une newsletter à 200 clients avec toutes les adresses en Cc. Pourquoi est-ce grave ?",
+   "a": [
+    "Elle transmet des données personnelles à des tiers",
+    "Elle dépasse le nombre maximal de caractères d'un e-mail",
+    "Elle rend l'objet du message illisible",
+    "Elle empêche les clients de répondre"
+   ],
+   "e": "Chaque client voit les adresses des autres. Il fallait utiliser Cci ou un outil d'envoi."
+  },
+  {
+   "id": "ma6",
+   "c": "mail",
+   "k": "t",
+   "q": "Un e-mail se termine par « Merci de faire le nécessaire rapidement ». Que faut-il améliorer ?",
+   "a": [
+    "Préciser l'action attendue et la date limite",
+    "Ajouter trois formules de politesse",
+    "Écrire la phrase entièrement en majuscules",
+    "Mettre toute l'équipe en Cc"
+   ],
+   "e": "« Le nécessaire » et « rapidement » sont compris différemment par chacun."
+  },
+  {
+   "id": "ma7",
+   "c": "mail",
+   "k": "t",
+   "q": "Vous recevez un e-mail agressif d'un client. Quelle première réaction est professionnelle ?",
+   "a": [
+    "Attendre un peu, puis répondre aux faits",
+    "Répondre aussitôt sur le même ton",
+    "Transférer le message à tous les collègues",
+    "Supprimer le message sans y répondre"
+   ],
+   "e": "Une réponse écrite reste. On prend du recul et on traite le problème."
+  },
+  {
+   "id": "ex1",
+   "c": "ext",
+   "k": "b",
+   "q": "Quels sont les trois types de communication externe ?",
+   "a": [
+    "Institutionnelle, commerciale, financière",
+    "Formelle, informelle, de masse",
+    "Cognitive, affective, conative",
+    "Écrite, orale, visuelle"
+   ],
+   "e": "Ils se distinguent par leur but et leur public.",
+   "d": 1
+  },
+  {
+   "id": "ex2",
+   "c": "ext",
+   "k": "b",
+   "q": "Que construit la communication institutionnelle ?",
+   "a": [
+    "L'image et les valeurs de l'entreprise",
+    "Les ventes d'un produit précis",
+    "Les comptes annuels de l'entreprise",
+    "Le planning des collaborateurs"
+   ],
+   "e": "Elle ne met pas en avant une offre précise."
+  },
+  {
+   "id": "ex3",
+   "c": "ext",
+   "k": "b",
+   "q": "Une nouvelle concerne le personnel et le public. Qui informer d'abord ?",
+   "a": [
+    "Les collaborateurs",
+    "Les journalistes",
+    "Les clients",
+    "Les concurrents"
+   ],
+   "e": "Ils doivent l'apprendre par l'entreprise, pas par la presse."
+  },
+  {
+   "id": "ex4",
+   "c": "ext",
+   "k": "t",
+   "type": "m",
+   "q": "Quel type de communication externe ?",
+   "opts": [
+    "Institutionnelle",
+    "Commerciale",
+    "Financière"
+   ],
+   "items": [
+    [
+     "Une vidéo sur l'engagement de l'entreprise pour l'apprentissage",
+     0
+    ],
+    [
+     "Une offre de lancement à moins 15 %",
+     1
+    ],
+    [
+     "Les résultats semestriels",
+     2
+    ]
+   ],
+   "e": "L'image, la vente, ou les chiffres pour les investisseurs."
+  },
+  {
+   "id": "ex5",
+   "c": "ext",
+   "k": "t",
+   "q": "Une marque affiche « Le respect avant tout ». Au même moment, ses employés apprennent un déménagement par la presse. Quel est le problème ?",
+   "a": [
+    "Les messages interne et externe se contredisent",
+    "La communication financière est trop détaillée",
+    "Le slogan aurait dû être plus long",
+    "La presse n'est pas une partie prenante"
+   ],
+   "e": "La communication globale demande de la cohérence entre ce que l'on dit et ce que l'on fait."
+  },
+  {
+   "id": "ex6",
+   "c": "ext",
+   "k": "t",
+   "q": "Une entreprise change son logo sur son site, mais garde l'ancien sur ses factures et ses véhicules. Quel effet craindre ?",
+   "a": [
+    "Une image confuse auprès du public",
+    "Une hausse immédiate des ventes",
+    "Une meilleure mémorisation du nom",
+    "Une obligation de changer de nom"
+   ],
+   "e": "Une charte commune à tous les supports renforce la reconnaissance."
+  },
+  {
+   "id": "ex7",
+   "c": "ext",
+   "k": "t",
+   "q": "Une banque veut paraître proche des jeunes. Elle hésite entre un spot sur un taux et un soutien à un tournoi scolaire. Que choisir pour son image ?",
+   "a": [
+    "Le tournoi, car il montre un engagement",
+    "Le taux, car il explique un produit",
+    "Le taux, car un chiffre rassure toujours",
+    "Aucun, une banque ne soigne pas son image"
+   ],
+   "e": "Le tournoi relève de la communication institutionnelle, le taux de la communication commerciale."
+  }
+ ],
+ "cas_final": {
+  "texte": "Situation fictive. « Thés du Rhône », 45 employés, quitte Carouge pour Meyrin dans quatre mois. Le directeur envoie un e-mail à tous, objet « Info ». Les 18 employés de production n'ont pas d'adresse e-mail. Le soir, un journal en ligne annonce la nouvelle, car un communiqué est parti le même jour. Le lendemain, des employés demandent s'ils seront licenciés.",
+  "questions": [
+   {
+    "id": "f1",
+    "c": "canal",
+    "k": "t",
+    "q": "Quel critère le directeur a-t-il d'abord négligé avec son e-mail ?",
+    "a": [
+     "L'accès des destinataires",
+     "La trace écrite",
+     "La confidentialité",
+     "Le prix du canal"
+    ],
+    "e": "Dix-huit employés ne pouvaient pas recevoir le message."
+   },
+   {
+    "id": "f2",
+    "c": "mail",
+    "k": "t",
+    "q": "Quel objet aurait été le meilleur ?",
+    "a": [
+     "Déménagement à Meyrin en mai, séance jeudi à 9 h",
+     "Info importante pour tout le personnel de l'entreprise",
+     "Une grande nouvelle pour notre avenir à tous",
+     "À lire absolument avant la fin de la semaine"
+    ],
+    "e": "Il donne le sujet et l'action attendue."
+   },
+   {
+    "id": "f3",
+    "c": "ext",
+    "k": "t",
+    "q": "Quelle erreur a été commise avec le communiqué ?",
+    "a": [
+     "Il est parti sans que l'interne soit d'abord informé",
+     "Il aurait dû être un message commercial",
+     "Il ne fallait jamais prévenir la presse",
+     "Il devait être envoyé en Cci à tous les employés de l'usine"
+    ],
+    "e": "Des employés ont appris la nouvelle par la presse."
+   },
+   {
+    "id": "f4",
+    "c": "sch",
+    "k": "t",
+    "q": "Que révèle la question sur les licenciements ?",
+    "a": [
+     "Le feedback montre une inquiétude que le message ignore",
+     "Le code du message était dans une langue étrangère au personnel",
+     "Le canal choisi était trop confidentiel",
+     "Le récepteur n'a pas reçu le message"
+    ],
+    "e": "Il faut compléter le message, de préférence lors d'une séance où chacun peut poser ses questions."
+   }
+  ]
+ }
+}

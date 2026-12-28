@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<!-- GÉNÉRÉ par outils/maitrise.py à partir de src/maitrise/moteur.html et de src/maitrise/chapitres/creativite-marketing-digital.json. Ne pas modifier cette page à la main. -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mode maîtrise, Développer sa créativité en marketing digital</title>
+<!-- Mode maîtrise (13.12.2026). Moteur commun, src/maitrise/moteur.html. Les pages maitrise-*.html de src/ressources/
+     sont GÉNÉRÉES par outils/maitrise.py à partir de ce moteur et d'un fichier de src/maitrise/chapitres/. -->
+<style>
+/* Variables propres au mode maîtrise (préfixe --mm-), valeurs de la charte Geist (DESIGN.md) */
+:root{--mm-fond:#F5F2EC;--mm-surface:#FFFFFF;--mm-surface-2:#EAE5DC;--mm-encre:#111014;--mm-doux:#5E5966;--mm-trait:#DDD7CC;--mm-trait-champ:#8A8495;--mm-action:#111014;--mm-sur-action:#FFFFFF;--mm-signal:#2FD39A;--mm-jaune:#FFD84D;--mm-ok:#0F7A57;--mm-ok-pale:#DDF5E6;--mm-ko:#B3261E;--mm-ko-pale:#FCE8E6;--mm-focus:#111014}
+:root[data-theme="dark"]{--mm-fond:#121016;--mm-surface:#1C1A22;--mm-surface-2:#26232D;--mm-encre:#F3F0EA;--mm-doux:#ADA8B8;--mm-trait:#34303C;--mm-trait-champ:#7E7A8A;--mm-action:#F3F0EA;--mm-sur-action:#121016;--mm-ok:#5FE3B2;--mm-ok-pale:#173A27;--mm-ko:#F2A099;--mm-ko-pale:#3A1F1D;--mm-focus:#F3F0EA}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--mm-fond);color:var(--mm-encre);font:16px/1.5 "Geist","Segoe UI",Roboto,system-ui,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.mm{max-width:760px;margin:0 auto;padding:24px 16px 48px}
+.mm-tete{margin-bottom:22px}
+.mm-etiquette{font-size:13px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--mm-doux)}
+.mm-tete h1{margin:6px 0 0;font-size:clamp(34px,6vw,48px);line-height:1.02;letter-spacing:-.035em;font-weight:700}
+.mm-carte{background:var(--mm-surface);border:1px solid var(--mm-trait);border-radius:22px;padding:22px;margin-bottom:16px}
+.mm-carte h2{margin:0 0 10px;font-size:1.5rem;line-height:1.1;letter-spacing:-.02em}
+.mm-carte p{margin:0 0 10px}
+.mm-doux{color:var(--mm-doux)}
+.mm-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:999px;border:2px solid var(--mm-action);background:var(--mm-action);color:var(--mm-sur-action);font-family:inherit;font-weight:700;font-size:16px;line-height:1.2;cursor:pointer;touch-action:manipulation}
+.mm-btn.mm-second{background:transparent;color:var(--mm-encre)}
+.mm-btn:disabled{opacity:.4;cursor:not-allowed}
+.mm-petit{min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--mm-encre);background:transparent;color:var(--mm-encre);font-family:inherit;font-weight:600;font-size:14px;line-height:1.2;cursor:pointer}
+.mm :focus-visible{outline:3px solid var(--mm-focus);outline-offset:2px}
+.mm-rang{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.mm-global{display:flex;align-items:center;gap:14px;margin:4px 0 14px}
+.mm-piste{flex:1;height:14px;background:var(--mm-surface-2);border:1.5px solid var(--mm-encre);border-radius:999px;overflow:hidden}
+.mm-plein{height:100%;background:var(--mm-signal)}
+.mm-pct{font-size:28px;font-weight:700;line-height:1}
+.mm-comp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:14px 0;border-top:1px solid var(--mm-trait)}
+.mm-nom{font-weight:700}
+.mm-nom small{font-weight:400;color:var(--mm-doux)}
+.mm-suite{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:7px;background:var(--mm-jaune);color:#111014;font-size:13px;font-weight:600}
+.mm-niv{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mm-cases{display:flex;gap:4px}
+.mm-case{width:26px;height:14px;border-radius:4px;background:var(--mm-surface-2);border:1.5px solid var(--mm-trait)}
+.mm-case.mm-on{background:var(--mm-signal);border-color:var(--mm-encre)}
+.mm-case.mm-cible{border-width:2.5px;border-color:var(--mm-encre)}
+.mm-libniv{font-size:14px;color:var(--mm-doux)}
+.mm-comp .mm-petit{grid-column:2;grid-row:1/3}
+.mm-legende{margin:10px 0 0;padding-left:18px;color:var(--mm-doux);font-size:15px}
+.mm-legende li{margin:3px 0}
+.mm-avance{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--mm-doux);margin-bottom:10px}
+.mm-theme{display:inline-block;padding:2px 10px;border-radius:7px;border:1.5px solid var(--mm-encre);font-size:13px;font-weight:600}
+.mm-q{font-size:1.2rem;font-weight:700;line-height:1.35;margin:14px 0 16px}
+.mm-cas{background:var(--mm-surface-2);border-radius:14px;padding:12px 14px;margin-top:12px}
+.mm-choix{display:grid;gap:10px}
+.mm-c{text-align:left;width:100%;min-height:52px;padding:12px 16px;border-radius:14px;border:1.5px solid var(--mm-trait-champ);background:var(--mm-surface);color:var(--mm-encre);font-family:inherit;font-size:16px;line-height:1.35;cursor:pointer}
+.mm-c.mm-sel{border:2.5px solid var(--mm-encre);background:var(--mm-surface-2)}
+.mm-c.mm-juste{border:2.5px solid var(--mm-ok);background:var(--mm-ok-pale)}
+.mm-c.mm-faux{border:2.5px solid var(--mm-ko);background:var(--mm-ko-pale)}
+.mm-item{display:grid;gap:6px;padding:10px 0;border-top:1px solid var(--mm-trait)}
+.mm-item:first-child{border-top:0}
+.mm select{width:100%;min-height:48px;padding:8px 12px;border-radius:14px;border:1.5px solid var(--mm-trait-champ);background:var(--mm-surface);color:var(--mm-encre);font-family:inherit;font-size:16px}
+.mm select.mm-juste{border:2.5px solid var(--mm-ok)} .mm select.mm-faux{border:2.5px solid var(--mm-ko)}
+.mm-attendu{font-size:14px;font-weight:600;color:var(--mm-ok)}
+.mm-retour{border-radius:14px;padding:14px 16px;margin-top:16px}
+.mm-retour.mm-ok{background:var(--mm-ok-pale)} .mm-retour.mm-ko{background:var(--mm-ko-pale)}
+.mm-retour strong{display:block}
+.mm-retour.mm-ok strong{color:var(--mm-ok)} .mm-retour.mm-ko strong{color:var(--mm-ko)}
+.mm-retour p{margin:6px 0 0}
+.mm-indice{margin-top:12px;padding:10px 14px;border-left:4px solid var(--mm-encre);background:var(--mm-surface-2);border-radius:8px}
+.mm-rappel li{margin:6px 0}
+.mm-changes{list-style:none;padding:0;margin:8px 0}
+.mm-changes li{padding:8px 0;border-top:1px solid var(--mm-trait)}
+.mm-ens{margin-top:24px;font-size:14px;color:var(--mm-doux)}
+.mm-ens .mm-rang{margin-top:8px}
+/* Carte des notions (26.12.2026), affichée seulement si le chapitre déclare des prérequis ou des leçons */
+.mm-graphe{position:relative;margin:6px 0 4px;padding:4px 0}
+.mm-graphe svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.mm-graphe path{fill:none;stroke:var(--mm-trait-champ);stroke-width:1.5}
+.mm-couche{position:relative;display:flex;justify-content:center;gap:10px;margin:0 0 26px}
+.mm-couche:last-of-type{margin-bottom:0}
+.mm-noeud{flex:0 1 200px;min-height:58px;padding:9px 10px;border-radius:14px;border:1.5px solid var(--mm-trait-champ);background:var(--mm-surface);color:var(--mm-encre);font-family:inherit;font-size:14px;font-weight:700;line-height:1.25;text-align:center;cursor:pointer;touch-action:manipulation}
+.mm-noeud small{display:block;margin-top:3px;font-size:12px;font-weight:500;color:var(--mm-doux)}
+.mm-noeud.mm-acquis{background:var(--mm-ok-pale);border-color:var(--mm-ok)}
+.mm-noeud.mm-acquis small{color:var(--mm-ok)}
+.mm-noeud.mm-encours{border:2.5px solid var(--mm-encre)}
+.mm-noeud.mm-verrou{background:var(--mm-surface-2);border-style:dashed;color:var(--mm-doux)}
+.mm-noeud[aria-pressed="true"]{outline:3px solid var(--mm-focus);outline-offset:2px}
+.mm-etats{display:flex;flex-wrap:wrap;gap:6px 16px;margin:14px 0 0;padding:0;list-style:none;font-size:13px;color:var(--mm-doux)}
+.mm-etats li{display:flex;align-items:center;gap:6px}
+.mm-pastille{display:inline-block;width:16px;height:12px;border-radius:4px;border:1.5px solid var(--mm-trait-champ);background:var(--mm-surface)}
+.mm-pastille.mm-acquis{background:var(--mm-ok-pale);border-color:var(--mm-ok)}
+.mm-pastille.mm-encours{border:2.5px solid var(--mm-encre)}
+.mm-pastille.mm-verrou{background:var(--mm-surface-2);border-style:dashed}
+.mm-detail{margin-top:16px;padding:16px;border-radius:14px;background:var(--mm-surface-2)}
+.mm-detail h3{margin:0 0 6px;font-size:1.15rem}
+.mm-detail p{margin:6px 0}
+.mm-lien{display:inline;padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
+.mm-lecon h3{margin:18px 0 6px;font-size:1rem;letter-spacing:.02em}
+.mm-lecon ul,.mm-lecon ol{margin:6px 0;padding-left:20px}
+.mm-lecon li{margin:6px 0}
+.mm-exemple{margin-top:10px;padding:14px 16px;border-radius:14px;background:var(--mm-surface-2)}
+@media (max-width:480px){.mm-noeud{font-size:13px;padding:8px 6px}.mm-couche{gap:6px}}
+@media (max-width:480px){.mm-case{width:18px}.mm-btn{width:100%}.mm-carte{padding:18px}}
+</style>
+</head>
+<body>
+<div class="mm">
+  <header class="mm-tete">
+    <div class="mm-etiquette">Mode maîtrise · 3e CFC</div>
+    <h1>Développer sa créativité en marketing digital</h1>
+  </header>
+  <main id="mm-app"></main>
+  <footer class="mm-ens" id="mm-ens"></footer>
+</div>
+<script type="application/json" id="mm-donnees">{"titre":"Développer sa créativité en marketing digital","classe":"3e CFC","cours":"cfc-c6","chapitre":"c3","config":{"cible":3,"focus":2,"parFocus":4,"revisions":2,"ok2":3,"ok3":4},"competences":[{"id":"idee","nom":"Reconnaître une idée créative","pre":[],"rappel":["Une idée créative est nouvelle pour la cible et utile à l'objectif.","Une idée drôle dont on oublie la marque n'est pas une bonne idée.","On analyse une campagne avec l'idée centrale, l'insight, la cible, les canaux et le résultat."],"lecon":{"objectif":"Juger une idée sur deux critères, nouvelle et utile.","points":["Une idée créative réunit deux qualités. Elle est nouvelle pour la cible et utile à l'objectif de l'entreprise.","Originale mais inutile, elle amuse sans servir la marque. Utile mais déjà vue, elle passe inaperçue.","Pour s'inspirer d'une campagne, on cherche son idée centrale et ce qu'elle a compris de sa cible. On ne copie pas sa forme."],"exemple":{"situation":"Une vidéo drôle fait rire tout le monde. Personne ne sait qu'elle vient d'un garage.","etapes":["Elle est nouvelle et originale.","Elle n'aide pas le garage, puisque la marque est oubliée.","Il manque l'utilité. Ce n'est pas une bonne idée créative."]},"guide":{"id":"g-idee","q":"Un magasin de sport publie la même photo de baskets que tous ses concurrents. Que manque-t-il ?","a":["La nouveauté","L'utilité"],"h":"La cible a-t-elle déjà vu ce contenu ailleurs ?","e":"La photo peut servir l'objectif, mais elle n'a rien de nouveau pour la cible."}}},{"id":"ins","nom":"L'insight consommateur","pre":["idee"],"rappel":["Un insight est une vérité humaine sur la cible, avec une tension.","On le formule souvent « Je… mais… ».","La donnée mesure. L'insight explique ce que vit la personne."],"lecon":{"objectif":"Distinguer une donnée d'un insight et formuler un insight.","points":["Un insight est une vérité humaine sur la cible, à laquelle la marque peut répondre.","Il contient une tension. On le formule à la première personne, « Je… mais… ».","Une donnée mesure un fait. L'insight explique ce que la personne ressent ou ce qui la bloque."],"exemple":{"situation":"Un avis dit « Super pièces, mais on y passe une heure à fouiller ».","etapes":["Le client aime trouver des pièces uniques.","Quelque chose le freine, le temps.","« J'adore dénicher des pièces uniques, mais je n'ai pas une heure pour fouiller. »"]},"guide":{"id":"g-ins","q":"« 62 % des jeunes interrogés manquent de temps pour cuisiner. » Donnée ou insight ?","a":["Une donnée","Un insight"],"h":"La phrase mesure-t-elle ou explique-t-elle ?","e":"C'est un chiffre. L'insight dirait ce que vit la personne et ce qui la bloque."}}},{"id":"brief","nom":"Le brief créatif","pre":["ins"],"rappel":["Le brief est la commande écrite qui guide l'équipe. Il tient sur une page.","Un seul message clé.","L'objectif est un résultat chiffré et daté. Le message clé est ce que la cible doit retenir."],"lecon":{"objectif":"Rédiger un brief avec un seul message clé.","points":["Le brief créatif est la commande écrite qui guide l'équipe. Il tient sur une page.","Il contient un seul message clé. Avec trois messages, la cible risque de n'en retenir aucun.","L'objectif est ce que l'entreprise veut obtenir, chiffré et daté. Le message clé est ce que la cible doit retenir."],"exemple":{"situation":"Un glacier écrit « Vendre 300 pots d'hiver d'ici au 31 janvier » et « La glace, c'est encore meilleur quand il fait froid ».","etapes":["La première phrase contient un nombre et une date. C'est l'objectif.","La seconde s'adresse au client.","C'est le message clé."]},"guide":{"id":"g-brief","q":"Un brief demande de montrer le prix, la qualité, l'histoire et les horaires. Que lui conseiller ?","a":["Choisir un seul message clé","Ajouter un cinquième message"],"h":"Que retiendra la cible ?","e":"Une cible retient une idée. Les autres informations peuvent aller ailleurs."}}},{"id":"tech","nom":"Les techniques de créativité","pre":["brief"],"rappel":["Produire, le brainstorming ou le 6-3-5. Transformer, SCAMPER. Organiser, la carte mentale.","Pendant la production, aucune critique.","6-3-5, six personnes, trois idées, cinq minutes."],"lecon":{"objectif":"Choisir la technique adaptée au besoin.","points":["Pour produire, le brainstorming (quantité, aucune critique, rebondir, idées folles) ou le brainwriting 6-3-5, où six personnes écrivent trois idées en cinq minutes, puis passent la feuille.","Pour transformer ce qui existe, SCAMPER pose sept questions, par exemple remplacer, combiner ou éliminer.","Pour organiser les idées, la carte mentale. On trie seulement après avoir produit."],"exemple":{"situation":"Dans un groupe, deux personnes parlent beaucoup et quatre se taisent.","etapes":["Un brainstorming oral donnerait surtout les idées des deux premières.","Avec le 6-3-5, chacun écrit.","Toutes les idées sont lues de la même façon."]},"guide":{"id":"g-tech","q":"Une librairie veut améliorer sa soirée lecture, qui existe déjà. Quelle technique ?","a":["SCAMPER","La carte mentale","Le vote à points"],"h":"On part d'une chose qui existe.","e":"SCAMPER transforme une idée, un produit ou un service existant."}}},{"id":"rec","nom":"Récit, formats et contenus","pre":["brief"],"rappel":["Dans un récit de marque, le héros est le client. La marque est le guide.","Quatre familles de contenus. Informer, divertir, faire participer, vendre.","Le carrousel explique en plusieurs images, la story est éphémère et interactive."],"lecon":{"objectif":"Raconter une histoire et choisir le bon format.","points":["Un bon récit a un héros, un problème et une transformation. Le héros est le client. La marque l'aide.","Un compte varie quatre familles de contenus, informer, divertir, faire participer et vendre.","Le format suit le but. Le carrousel explique étape par étape et reste sur le profil. La story, éphémère, convient à un sondage."],"exemple":{"situation":"Une marque de marmites écrit « Nous existons depuis 1950, nous avons trois usines, nous sommes les meilleurs ».","etapes":["La marque parle seulement d'elle.","Il n'y a ni client, ni problème, ni transformation.","On raconte plutôt Paul, qui ratait ses risottos et invite maintenant ses amis."]},"guide":{"id":"g-rec","q":"Vous voulez expliquer cinq étapes qui restent visibles sur le profil. Quel format ?","a":["Un carrousel","Une story"],"h":"Lequel ne disparaît pas ?","e":"Le carrousel montre une étape par image et reste sur le profil."}}},{"id":"col","nom":"UGC, influence et IA, les règles","pre":["rec"],"rappel":["UGC, un contenu créé par un client, sans contrepartie. On demande son accord avant de le republier.","Un cadeau est une contrepartie. La collaboration doit être signalée clairement.","L'IA est un assistant. On vérifie, on trie, on modifie."],"lecon":{"objectif":"Utiliser les contenus des autres et l'IA de façon loyale.","points":["L'UGC est un contenu créé par un utilisateur, sans contrepartie. Être identifié ne donne pas le droit de le republier. On demande l'accord.","Un influenceur qui reçoit de l'argent, un produit ou une invitation le signale clairement, par exemple « #pub » au début. On le choisit pour sa communauté, pas pour son nombre d'abonnés.","L'IA générative aide à trouver des pistes. Elle peut inventer des faits et propose souvent des idées banales. L'humain vérifie et décide."],"exemple":{"situation":"Une influenceuse invitée par un restaurant publie « Meilleur brunch de Genève ! ».","etapes":["L'invitation est une contrepartie.","Ses abonnés croient lire un avis indépendant.","Elle doit signaler la collaboration de façon claire et visible, dès le début."]},"guide":{"id":"g-col","q":"Une cliente publie une photo de votre produit et vous identifie. Pouvez-vous la republier ?","a":["Oui, si elle donne son accord","Oui, car elle vous a identifié","Non, dans aucun cas"],"h":"À qui appartient cette photo ?","e":"La photo lui appartient. L'identification n'est pas une autorisation."}}},{"id":"cho","nom":"Choisir et présenter l'idée","pre":["tech"],"rappel":["On note chaque idée sur des critères, comme la nouveauté, l'utilité et la faisabilité.","La grande idée se décline partout. L'accroche est le slogan.","L'appel à l'action crée une action que l'on peut compter."],"lecon":{"objectif":"Sélectionner une idée, la décliner et la défendre.","points":["Après la production, on trie. Un vote à points donne un premier choix, puis une grille note la nouveauté, l'utilité et la faisabilité.","La grande idée résume la campagne et se décline sur tous les canaux. L'accroche est la phrase que lit le public.","Un appel à l'action clair (visite, code, inscription) relie la campagne à un résultat. Dans un pitch, l'idée occupe la plus grande part."],"exemple":{"situation":"Un glacier retient « Plus il fait froid, plus la glace est à vous ». L'affiche dit « Il fait 2 degrés. Parfait. ».","etapes":["La première phrase résume toute la campagne et peut donner un rabais, une story ou une affiche. C'est la grande idée.","La seconde est ce que lit le passant. C'est l'accroche.","Il reste à ajouter une action, par exemple un code à montrer en caisse."]},"guide":{"id":"g-cho","q":"Une idée géniale dépasse largement le budget. Que faire ?","a":["Chercher une version moins chère","La lancer quand même","La jeter sans discuter"],"h":"Quel critère est faible, et peut-on le corriger ?","e":"La faisabilité est faible. On garde le principe et on adapte, par exemple avec SCAMPER."}}}],"questions":[{"id":"id1","c":"idee","k":"b","q":"En marketing, une idée créative est…","a":["Nouvelle pour la cible et utile à l'objectif","Drôle et partagée par le plus grand nombre","Chère à produire et facile à remarquer","Inspirée d'une campagne qui a déjà marché"],"e":"Il faut les deux qualités ensemble.","d":1},{"id":"id2","c":"idee","k":"b","q":"Une vidéo est très partagée, mais personne ne retient la marque. Que manque-t-il ?","a":["L'utilité pour l'entreprise","La nouveauté pour le public","Une musique plus connue","Un plus grand nombre de vues"],"e":"L'originalité ne suffit pas."},{"id":"id3","c":"idee","k":"b","q":"Que cherche-t-on d'abord quand on analyse une campagne réussie ?","a":["L'idée centrale et ce qu'elle a compris de la cible","Le nombre de couleurs et la taille du logo utilisés","Le nom de l'agence et le salaire de son équipe","La marque de l'appareil photo et la durée du tournage"],"e":"On s'inspire du raisonnement, pas de la forme."},{"id":"id4","c":"idee","k":"t","type":"m","q":"Quelle qualité manque à chaque idée ?","opts":["La nouveauté","L'utilité"],"items":[["Une dixième promotion « moins 20 % » identique",0],["Une danse virale sans aucun lien avec la fiduciaire qui la paie",1],["La photo de croissant que publient toutes les boulangeries",0]],"e":"On pose toujours les deux questions."},{"id":"id5","c":"idee","k":"t","q":"Une affiche sans texte primée dans un festival fait baisser les ventes. Comment l'expliquer ?","a":["Le jury et la cible n'ont pas les mêmes attentes","Un prix est interdit aux marques commerciales","Une affiche sans texte ne peut jamais marcher","Les ventes baissent toujours après un prix"],"e":"Une idée se juge d'abord sur son effet auprès de la cible."},{"id":"id6","c":"idee","k":"t","q":"Une technique courante au Japon arrive dans un salon de coiffure genevois. Est-ce nouveau ?","a":["Oui, si la clientèle genevoise ne la connaît pas","Non, car elle existe déjà dans un autre pays","Non, car une idée doit être unique au monde","Oui, mais seulement si elle coûte plus cher"],"e":"La nouveauté se mesure du point de vue de la cible."},{"id":"id7","c":"idee","k":"t","q":"Un groupe veut reprendre le visuel et le slogan d'une campagne célèbre. Que lui répondre ?","a":["On peut s'inspirer du principe, pas copier la forme","On peut tout copier si l'on change une couleur","On peut copier si la marque est étrangère","On ne doit jamais regarder d'autres campagnes"],"e":"Copier peut violer le droit d'auteur ou être déloyal."},{"id":"in1","c":"ins","k":"b","q":"Qu'est-ce qu'un insight ?","a":["Une vérité humaine sur la cible, avec une tension","Un chiffre récent publié par un institut reconnu","Une phrase courte affichée sur une publicité","Un résumé des ventes du dernier trimestre"],"e":"La marque peut répondre à cette tension.","d":1},{"id":"in2","c":"ins","k":"b","q":"Quelle phrase est un insight ?","a":["« Je veux faire du sport, mais j'ai peur d'être jugé »","« 48 % des apprentis de l'école viennent en bus »","« Notre salle compte 40 appareils et trois moniteurs »","« Venez essayer notre salle gratuitement lundi »"],"e":"Elle exprime un désir et ce qui le bloque."},{"id":"in3","c":"ins","k":"b","q":"À quoi reconnaît-on une donnée ?","a":["Elle mesure un fait","Elle exprime une peur","Elle commence par « Je »","Elle propose une solution"],"e":"Une donnée peut servir de point de départ à un insight."},{"id":"in4","c":"ins","k":"t","type":"m","q":"Donnée ou insight ?","opts":["Donnée","Insight"],"items":[["Une personne sur trois renonce à son panier en ligne",0],["« J'aime le bon café, mais je n'ai pas le temps de le préparer »",1],["Le panier moyen est de 34 francs",0],["« Je veux offrir un cadeau, mais je ne sais jamais quoi choisir »",1]],"e":"La donnée compte, l'insight fait comprendre."},{"id":"in5","c":"ins","k":"t","q":"« Super jeux, mais on ne sait jamais lequel choisir. » Quel insight en tirer ?","a":["« J'aime jouer, mais j'ai peur de gâcher la soirée avec un mauvais choix »","« Je joue une fois par mois avec quatre amis dans un bar du quartier »","« Je veux que le bar achète encore plus de jeux de société récents »","« Je pense que les jeux de société coûtent trop cher aujourd'hui »"],"e":"On garde le désir (jouer) et le frein (choisir)."},{"id":"in6","c":"ins","k":"t","q":"« Je veux acheter notre nouveau yogourt à la vanille. » Pourquoi n'est-ce pas un insight ?","a":["C'est le souhait de la marque, pas celui de la cible","La phrase est trop courte pour être un insight","Un insight ne parle jamais de nourriture","Il manque un pourcentage pour la rendre fiable"],"e":"Un insight existe avant le produit. Il parle de la vie de la cible."},{"id":"in7","c":"ins","k":"t","q":"Un groupe a une donnée, « 7 élèves sur 10 sautent le petit-déjeuner ». Comment arriver à un insight ?","a":["Demander à des élèves pourquoi ils le sautent","Chercher le même chiffre dans un autre pays","Arrondir le chiffre pour le rendre plus parlant","Écrire tout de suite un slogan sur le matin"],"e":"Des entretiens expliquent la tension que le chiffre ne dit pas."},{"id":"br1","c":"brief","k":"b","q":"Combien de messages clés contient un bon brief créatif ?","a":["Un seul","Trois au minimum","Un par canal","Autant que nécessaire"],"e":"La cible ne retient qu'une idée.","d":1},{"id":"br2","c":"brief","k":"b","q":"« Vendre 300 pots entre le 1er décembre et le 31 janvier. » De quoi s'agit-il ?","a":["De l'objectif","Du message clé","De l'insight","De l'accroche"],"e":"C'est un résultat chiffré et daté."},{"id":"br3","c":"brief","k":"b","q":"À quoi sert le brief créatif ?","a":["À guider l'équipe qui crée","À facturer la campagne au client","À mesurer les résultats obtenus","À présenter la marque au public"],"e":"C'est une commande écrite, à usage interne."},{"id":"br4","c":"brief","k":"t","type":"m","q":"Associez chaque phrase à son rôle dans le brief.","opts":["Objectif","Message clé","Insight"],"items":[["« Obtenir 80 inscriptions d'ici au 15 mai »",0],["« Ici, on débute sans se sentir ridicule »",1],["« J'aimerais danser, mais j'ai peur du regard des autres »",2]],"e":"L'entreprise veut, la cible retient, la cible ressent."},{"id":"br5","c":"brief","k":"t","q":"Un client dit « Faites quelque chose de moderne, pour les jeunes ». Que faut-il demander d'abord ?","a":["Quel résultat il veut, et auprès de quels jeunes","Quelle couleur il préfère pour son nouveau logo","Quelle agence a réalisé sa dernière publicité","Quel réseau social il utilise pendant ses loisirs"],"e":"Sans objectif ni cible précise, l'équipe ne peut pas créer utile."},{"id":"br6","c":"brief","k":"t","q":"Le message clé d'un brief est « Notre crème contient 3 % d'urée ». Comment l'améliorer ?","a":["Dire ce que la cible y gagne, par exemple des mains sans tiraillement","Ajouter la liste complète des autres composants de la crème","Remplacer le pourcentage par un chiffre plus impressionnant","Écrire la même phrase en anglais pour paraître moderne"],"e":"Une caractéristique devient un message quand elle parle du bénéfice."},{"id":"br7","c":"brief","k":"t","q":"L'équipe présente une idée superbe, qui vise les retraités. Le brief parlait d'étudiants. Que faire ?","a":["Revenir au brief et adapter ou changer l'idée","Changer la cible du client sans le prévenir","Lancer l'idée, puisqu'elle est superbe","Écrire un second brief après la campagne"],"e":"Le brief sert de référence pour juger les idées."},{"id":"te1","c":"tech","k":"b","q":"Quelle règle s'applique pendant un brainstorming ?","a":["Aucune critique des idées","Une seule idée par personne","Seulement des idées réalisables","Un silence complet du groupe"],"e":"On cherche la quantité. Le tri vient après.","d":1},{"id":"te2","c":"tech","k":"b","q":"Que veut dire 6-3-5 ?","a":["Six personnes, trois idées, cinq minutes","Six idées, trois personnes, cinq séances","Six minutes, trois groupes, cinq idées","Six canaux, trois messages, cinq cibles"],"e":"Chacun écrit, puis passe sa feuille au voisin."},{"id":"te3","c":"tech","k":"b","q":"Quelle technique part d'un produit déjà existant pour le transformer ?","a":["SCAMPER","Le brainstorming","La carte mentale","Le vote à points"],"e":"Ses questions invitent à remplacer, combiner, adapter ou éliminer."},{"id":"te4","c":"tech","k":"t","type":"m","q":"Quelle technique pour quel besoin ?","opts":["Produire","Transformer","Organiser"],"items":[["Un groupe part d'une page blanche et veut 60 idées",0],["Un service existant doit être renouvelé",1],["Quarante idées en désordre doivent être reliées entre elles",2]],"e":"Brainstorming ou 6-3-5, SCAMPER, puis carte mentale."},{"id":"te5","c":"tech","k":"t","q":"Un 6-3-5 complet dure six tours. Combien d'idées au maximum ?","a":["108","18","30","90"],"e":"Six personnes écrivent trois idées à chaque tour, soit 18. Sur six tours, on arrive à 108.","h":"Calculez d'abord les idées d'un seul tour."},{"id":"te6","c":"tech","k":"t","q":"Au bout de deux minutes, la cheffe dit « Trop cher, trop bizarre, idée suivante ». Que va-t-il se passer ?","a":["Les autres vont proposer moins d'idées","Les idées suivantes seront bien meilleures","Le groupe gagnera un temps précieux","La carte mentale se fera toute seule"],"e":"La critique trop tôt bloque la production. Le tri vient plus tard."},{"id":"te7","c":"tech","k":"t","q":"Un food truck supprime son menu papier et n'offre plus qu'un plat du jour. Quel verbe de SCAMPER ?","a":["Éliminer","Combiner","Agrandir","Inverser"],"e":"Il retire des éléments pour simplifier l'offre."},{"id":"re1","c":"rec","k":"b","q":"Dans un bon récit de marque, qui est le héros ?","a":["Le client","La marque","Le directeur","Le produit"],"e":"La marque est le guide qui l'aide.","d":1},{"id":"re2","c":"rec","k":"b","q":"Quelles sont les quatre familles de contenus ?","a":["Informer, divertir, faire participer, vendre","Écrire, filmer, photographier, dessiner","Découvrir, comparer, acheter, recommander","Payer, posséder, gagner, partager"],"e":"On les varie pour ne pas lasser le public."},{"id":"re3","c":"rec","k":"b","q":"Quel format convient le mieux à un sondage rapide ?","a":["La story","Le carrousel","L'article de blog","Le communiqué de presse"],"e":"Elle est interactive et éphémère."},{"id":"re4","c":"rec","k":"t","type":"m","q":"À quelle famille appartient chaque contenu ?","opts":["Informer","Faire participer","Vendre"],"items":[["« Trois astuces pour garder vos pâtes fraîches »",0],["« Quel parfum voulez-vous en mars ? Votez »",1],["« Moins 15 % sur les kits jusqu'à dimanche »",2]],"e":"On regarde ce que le contenu apporte ou demande."},{"id":"re5","c":"rec","k":"t","q":"Quel début de récit est le plus efficace pour un magasin de vélos ?","a":["« Chaque matin, Inès arrivait en retard et énervée par les bouchons »","« Notre magasin a ouvert en 1998 et compte aujourd'hui huit employés »","« Nos vélos sont les meilleurs du canton depuis plus de vingt ans »","« Découvrez notre large gamme de vélos à tous les prix »"],"e":"On y trouve une héroïne et un problème. La marque pourra ensuite l'aider."},{"id":"re6","c":"rec","k":"t","q":"Un compte publie dix promotions de suite et perd des abonnés. Que lui conseiller ?","a":["Remplacer plusieurs promotions par des contenus utiles","Doubler le nombre de promotions chaque semaine","Publier les mêmes promotions la nuit","Supprimer le compte et en ouvrir un autre"],"e":"Un compte qui ne fait que vendre lasse son public."},{"id":"re7","c":"rec","k":"t","q":"Une recette en huit étapes est publiée dans une seule story de texte. Quel est le défaut principal ?","a":["Le format est illisible et disparaît vite","La recette est un contenu trop divertissant","Une recette ne peut pas être publiée en ligne","La story reste trop longtemps sur le profil"],"e":"Un carrousel montrerait une étape par image et resterait disponible."},{"id":"cl1","c":"col","k":"b","q":"Qu'est-ce que l'UGC ?","a":["Un contenu créé par un utilisateur","Une règle de la loi sur la publicité","Un format vidéo vertical","Un indicateur de performance"],"e":"User-generated content, un contenu créé sans contrepartie.","d":1},{"id":"cl2","c":"col","k":"b","q":"Un influenceur reçoit un produit gratuit et en parle. Que doit-il faire ?","a":["Signaler clairement la collaboration","Attendre une semaine avant de publier","Acheter ensuite le produit","Publier seulement en story"],"e":"Un cadeau est une contrepartie. Une publicité doit être reconnaissable comme telle."},{"id":"cl3","c":"col","k":"b","q":"Sur quel critère choisir d'abord un influenceur ?","a":["La ressemblance entre sa communauté et la cible","Le nombre total de ses abonnés","La qualité de son appareil photo","Le nombre de marques qu'il représente"],"e":"Une petite communauté proche de la cible vaut souvent mieux qu'une grande audience dispersée."},{"id":"cl4","c":"col","k":"t","type":"m","q":"Ce comportement est-il correct ?","opts":["Correct","À corriger"],"items":[["Republier la photo d'un client avec son accord écrit",0],["Faire écrire dix faux avis par une IA",1],["Vérifier un fait donné par une IA avant de publier",0],["Cacher « #pub » après vingt autres hashtags",1]],"e":"L'accord, la vérité et la clarté sont les trois réflexes."},{"id":"cl5","c":"col","k":"t","q":"Une petite épicerie de Meyrin peut engager une star nationale ou une habitante suivie par 3 000 personnes du quartier. Que choisir ?","a":["L'habitante, car sa communauté peut venir au magasin","La star, car elle a beaucoup plus d'abonnés","La star, car elle n'a pas besoin de dire #pub","Aucune, car l'influence est interdite aux épiceries"],"e":"Pour une cible locale, la proximité compte plus que le volume."},{"id":"cl6","c":"col","k":"t","q":"Une IA propose dix accroches. Cinq sont banales, deux contiennent un faux chiffre. Quel est le bon usage ?","a":["Garder des pistes, vérifier et réécrire","Publier les dix, la quantité compte","Publier celles qui ont un chiffre","Refuser toute aide de l'IA"],"e":"L'IA assiste. L'humain trie, contrôle et signe."},{"id":"cl7","c":"col","k":"t","q":"Une cliente retire son accord pour sa photo, déjà en ligne sur votre compte. Que faire ?","a":["La retirer rapidement et la remercier","La garder, car l'accord a été donné","Demander l'avis des autres abonnés","La republier en noir et blanc"],"e":"La photo la concerne personnellement. Respecter sa demande protège aussi la confiance envers la marque."},{"id":"ch1","c":"cho","k":"b","q":"Quelle est la différence entre la grande idée et l'accroche ?","a":["L'une se décline partout, l'autre est la phrase du public","L'une est chiffrée et datée, l'autre est une émotion","L'une est réservée à l'affiche, l'autre à la vidéo","L'une vient du client, l'autre vient de la concurrence"],"e":"L'accroche est une expression de la grande idée.","d":1},{"id":"ch2","c":"cho","k":"b","q":"À quoi sert un vote à points ?","a":["À faire un premier tri rapide","À produire de nouvelles idées","À mesurer les ventes","À rédiger le brief"],"e":"On approfondit ensuite les idées retenues avec des critères."},{"id":"ch3","c":"cho","k":"b","q":"Pourquoi ajouter un appel à l'action ?","a":["Pour créer une action que l'on peut compter","Pour rallonger le texte de la publication","Pour remplacer le message clé du brief","Pour respecter une obligation légale"],"e":"Un code, une visite ou une inscription relie la campagne à un résultat."},{"id":"ch4","c":"cho","k":"t","type":"m","q":"Quel critère est faible ?","opts":["Nouveauté","Utilité","Faisabilité"],"items":[["Louer un dirigeable avec 500 francs",2],["Offrir un stylo avec le logo, comme tout le monde",0],["Un concours de dessin qui n'a aucun lien avec l'offre",1]],"e":"Un critère faible peut souvent se corriger."},{"id":"ch5","c":"cho","k":"t","q":"Dans un pitch de cinq minutes, un groupe parle trois minutes de l'histoire du client. Que lui conseiller ?","a":["Donner la plus grande place à l'idée","Parler plus vite pour tout dire","Supprimer la présentation de l'idée","Ajouter deux minutes sur le client"],"e":"Le client connaît sa propre histoire. Il veut voir l'idée."},{"id":"ch6","c":"cho","k":"t","q":"Une idée fonctionne sur une affiche, mais personne n'arrive à l'imaginer en story ou en magasin. Que révèle ce test ?","a":["Ce n'est sans doute pas une grande idée","L'affiche est le seul média utile","Le budget de la campagne est trop élevé","La cible n'utilise aucun réseau"],"e":"Une grande idée se décline facilement sur plusieurs supports."},{"id":"ch7","c":"cho","k":"t","q":"Une story se termine par « À bientôt ! ». L'objectif est de remplir un atelier. Quelle fin est meilleure ?","a":["« Réservez votre place avant jeudi, lien ici »","« Merci d'avoir regardé notre story »","« Partagez votre bonne humeur »","« Notre équipe vous souhaite une belle semaine »"],"e":"Elle dit quoi faire, pour quand et comment. On pourra compter les réservations."}],"cas_final":{"texte":"Situation fictive. « La Page », librairie de Plainpalais, veut attirer les 18 à 25 ans le jeudi soir. Objectif, 60 participants par mois d'ici au 30 avril. Lors d'entretiens, un étudiant dit « J'aimerais lire plus, mais le soir je finis toujours sur mon téléphone ». Le groupe imagine des soirées où l'on dépose son téléphone à l'entrée. Budget, 400 francs.","questions":[{"id":"f1","c":"ins","k":"t","q":"Que représente la phrase de l'étudiant ?","a":["Un insight, avec un désir et un frein","Une donnée, car elle vient d'un entretien","Un message clé, car elle est courte","Un objectif, car elle parle de lire plus"],"e":"Il veut lire, mais son téléphone l'en empêche."},{"id":"f2","c":"idee","k":"t","q":"Pourquoi l'idée du téléphone à l'entrée est-elle créative ?","a":["Elle surprend et répond au frein de la cible","Elle est gratuite pour la librairie","Elle a déjà été copiée partout","Elle interdit les réseaux sociaux"],"e":"Elle est nouvelle pour la cible et utile à l'objectif."},{"id":"f3","c":"col","k":"t","q":"Une étudiante suivie par 2 000 jeunes de l'université est invitée avec un livre offert. Que faut-il prévoir ?","a":["Qu'elle signale clairement la collaboration","Qu'elle cache le cadeau à ses abonnés","Qu'elle promette 60 participants","Qu'elle publie un avis écrit par la librairie"],"e":"Le livre offert est une contrepartie."},{"id":"f4","c":"cho","k":"t","q":"Quel appel à l'action sert le mieux l'objectif ?","a":["« Réservez votre jeudi sans écran, lien en bio »","« La lecture est une fenêtre sur le monde »","« Suivez-nous pour ne rien manquer »","« Découvrez notre belle librairie »"],"e":"Une réservation se compte et se compare à l'objectif de 60 participants."}]}}</script>
+<script>
+(function(){
+"use strict";
+var CLE = "maitrise-creativite-marketing-digital:v1";
+var D = JSON.parse(document.getElementById("mm-donnees").textContent);
+var COMPETENCES = D.competences, QUESTIONS = D.questions, CAS_FINAL = D.cas_final;
+var CFG = Object.assign({cible:3,focus:2,parFocus:3,revisions:2,ok2:2,ok3:3}, D.config || {});
+var CIBLE = CFG.cible, memoire = null;
+var LIBELLES = ["À découvrir","Premiers pas","En progrès","Acquis","Solide dans le temps","Validé à l'oral"];
+function lire(){ try { var s = localStorage.getItem(CLE); if (s) return JSON.parse(s); } catch(e){} return memoire; }
+function ecrire(){ memoire = S; try { localStorage.setItem(CLE, JSON.stringify(S)); } catch(e){} }
+function neuf(){ var a = {}; COMPETENCES.forEach(function(c){ a[c.id] = []; }); return {v:1, diag:false, att:a, seen:{}, off:0, final:null, lu:{}, dok:{}}; }
+var S = lire() || neuf();
+COMPETENCES.forEach(function(c){ if (!S.att[c.id]) S.att[c.id] = []; });
+if (!S.lu) S.lu = {}; if (!S.dok) S.dok = {};
+/* Carte des notions (26.12.2026). Active seulement si le chapitre déclare des prérequis (pre) ou des leçons (lecon). Sinon, rien ne change. */
+var CARTE = COMPETENCES.some(function(c){ return (c.pre && c.pre.length) || c.lecon; });
+var app = document.getElementById("mm-app");
+var PARID = {}; QUESTIONS.concat(CAS_FINAL ? CAS_FINAL.questions : []).forEach(function(q){ PARID[q.id] = q; });
+function aujourdhui(){ var d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000) + (S.off || 0); }
+function el(t, a, k){ var e = document.createElement(t); if (a) for (var n in a){ if (n === "text") e.textContent = a[n]; else if (n === "cls") e.className = a[n]; else if (n.slice(0,2) === "on") e.addEventListener(n.slice(2), a[n]); else e.setAttribute(n, a[n]); } (k || []).forEach(function(c){ if (c) e.appendChild(typeof c === "string" ? document.createTextNode(c) : c); }); return e; }
+function melange(a){ a = a.slice(); for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function comp(id){ for (var i = 0; i < COMPETENCES.length; i++) if (COMPETENCES[i].id === id) return COMPETENCES[i]; }
+function vider(){ app.innerHTML = ""; window.scrollTo(0, 0); }
+
+/* ---------- niveaux, recalculés à partir de l'historique ---------- */
+function niveau(cid){
+  var A = S.att[cid] || []; if (!A.length) return 0;
+  var ok = A.filter(function(x){ return x.ok; });
+  var jours = {}; ok.forEach(function(x){ jours[x.d] = 1; }); var nj = Object.keys(jours).length;
+  var der = A.slice(-4), taux = der.filter(function(x){ return x.ok; }).length / der.length;
+  var L = 0;
+  if (ok.length >= 1) L = 1;
+  if (ok.length >= CFG.ok2 && taux >= 0.5 && ok.some(function(x){ return !x.h; })) L = 2;
+  if (L >= 2 && nj >= 2 && taux >= 0.75 && ok.length >= CFG.ok3) L = 3;
+  if (L >= 3 && nj >= 3 && taux >= 0.75 && ok.some(function(x){ return x.k === "t" && !x.h; }) && ok.some(function(x){ return x.rv; })) L = 4;
+  return L;
+}
+function attendUnJour(cid){
+  var A = S.att[cid] || [], ok = A.filter(function(x){ return x.ok; }), jours = {}; ok.forEach(function(x){ jours[x.d] = 1; });
+  var der = A.slice(-4), taux = der.length ? der.filter(function(x){ return x.ok; }).length / der.length : 0, L = niveau(cid), nj = Object.keys(jours).length;
+  return (L === 2 && nj < 2 && taux >= 0.75 && ok.length >= CFG.ok3) || (L === 3 && nj < 3 && taux >= 0.75);
+}
+function base(cid){ return niveau(cid) >= 2 || !!S.dok[cid]; }
+function ouvert(cid){ if (!CARTE) return true; return (S.att[cid] || []).length > 0 || (comp(cid).pre || []).every(base); }  /* une notion déjà travaillée reste ouverte (progressions antérieures à la carte) */
+function ouverts(){ var o = {}; COMPETENCES.forEach(function(c){ o[c.id] = ouvert(c.id); }); return o; }
+var PROF = {}; function prof(cid){ if (PROF[cid] !== undefined) return PROF[cid]; PROF[cid] = 0; var p = comp(cid).pre || []; var m = p.length ? 1 + Math.max.apply(null, p.map(prof)) : 0; PROF[cid] = m; return m; }
+function etatNotion(cid){ var L = niveau(cid); if (L >= CIBLE) return "acquis"; if (L >= 1 || S.dok[cid]) return "encours"; return ouvert(cid) ? "dispo" : "verrou"; }
+var LIB_ETAT = {acquis:"Acquis", encours:"En cours", dispo:"Disponible", verrou:"À débloquer"};
+function debloque(cid){ return COMPETENCES.filter(function(c){ return (c.pre || []).indexOf(cid) >= 0; }); }
+function niveaux(){ var o = {}; COMPETENCES.forEach(function(c){ o[c.id] = niveau(c.id); }); return o; }
+function noter(q, ok, o){ S.att[q.c].push({d:aujourdhui(), ok:ok, k:q.k, h:!!o.h, rv:!!o.rv}); S.seen[q.id] = aujourdhui(); ecrire(); }
+
+/* ---------- choix des questions ---------- */
+function reserve(cid){ return QUESTIONS.filter(function(q){ return q.c === cid; }); }
+function choisir(cid, n, exclure){
+  var L = niveau(cid), t = aujourdhui();
+  var p = melange(reserve(cid).filter(function(q){ return !exclure[q.id]; })).sort(function(a, b){
+    var sa = S.seen[a.id] === undefined ? -1 : S.seen[a.id], sb = S.seen[b.id] === undefined ? -1 : S.seen[b.id];
+    var ta = sa === t ? 1 : 0, tb = sb === t ? 1 : 0; if (ta !== tb) return ta - tb;
+    var ka = L < 2 ? (a.k === "b" ? 0 : 1) : (a.k === "t" ? 0 : 1), kb = L < 2 ? (b.k === "b" ? 0 : 1) : (b.k === "t" ? 0 : 1); if (ka !== kb) return ka - kb;
+    return sa - sb;
+  });
+  var r = p.slice(0, n); r.sort(function(a, b){ return (a.k === "b" ? 0 : 1) - (b.k === "b" ? 0 : 1); });
+  r.forEach(function(q){ exclure[q.id] = 1; }); return r;
+}
+function dernierJour(cid){ var A = S.att[cid]; return A.length ? A[A.length - 1].d : -1; }
+function seance(seule){
+  var lv = niveaux(), ex = {}, focus = [];
+  if (seule) focus = [seule];
+  else {
+    var ordre = COMPETENCES.slice();
+    if (CARTE) ordre = ordre.filter(function(c){ return ouvert(c.id); }).sort(function(a, b){ return ((lv[a.id] > 0 ? 0 : 1) - (lv[b.id] > 0 ? 0 : 1)) || (prof(a.id) - prof(b.id)) || (COMPETENCES.indexOf(a) - COMPETENCES.indexOf(b)); });
+    ordre.forEach(function(c){ if (focus.length < CFG.focus && lv[c.id] < CIBLE) focus.push(c.id); });
+    if (!focus.length){ var bas = COMPETENCES.filter(function(c){ return ouvert(c.id); }).sort(function(a, b){ return lv[a.id] - lv[b.id]; })[0]; if (lv[bas.id] < 4) focus = [bas.id]; }
+  }
+  var par = seule ? 6 : (focus.length === 1 ? CFG.parFocus * CFG.focus : CFG.parFocus);
+  var groupes = focus.map(function(f){ return choisir(f, par, ex).map(function(q){ return {q:q, rv:false}; }); });
+  var items = [], mx = Math.max.apply(null, groupes.map(function(g){ return g.length; }).concat([0]));
+  for (var i = 0; i < mx; i++) groupes.forEach(function(g){ if (g[i]) items.push(g[i]); });
+  var autres = COMPETENCES.filter(function(c){ return focus.indexOf(c.id) < 0 && S.att[c.id].length; }).sort(function(a, b){ return dernierJour(a.id) - dernierJour(b.id); });
+  var nrev = focus.length ? CFG.revisions : 8, rev = [], k = 0;
+  while (rev.length < nrev && autres.length && k < 20){ var c = autres[k % autres.length]; var pris = choisir(c.id, 1, ex); if (pris.length) rev.push(pris[0]); k++; }
+  var R = rev.map(function(q){ return {q:q, rv:true}; });
+  if (!focus.length) return {focus:[], items:melange(R)};
+  R.forEach(function(r, j){ var pos = Math.round((j + 1) * items.length / (R.length + 1)) + j; items.splice(Math.min(pos, items.length), 0, r); });
+  return {focus:focus, items:items};
+}
+
+/* ---------- carte des compétences ---------- */
+function cases(L){ var d = el("div", {cls:"mm-cases", "aria-hidden":"true"}); for (var i = 1; i <= 5; i++) d.appendChild(el("span", {cls:"mm-case" + (i <= L ? " mm-on" : "") + (i === CIBLE ? " mm-cible" : "")})); return d; }
+function accueil(msg){
+  vider(); var lv = niveaux();
+  if (!S.diag){
+    app.appendChild(el("section", {cls:"mm-carte"}, [
+      el("h2", {text:"Où en êtes-vous\u00a0?"}),
+      el("p", {text:"Ce parcours vous fait travailler les " + COMPETENCES.length + " compétences du chapitre jusqu'à ce qu'elles soient acquises, en quelques séances de dix minutes."}),
+      el("p", {text:"On commence par " + COMPETENCES.length + " questions, une par compétence, pour voir ce que vous savez déjà. Répondez seul·e, sans votre dossier. Se tromper ici n'a aucune conséquence."}),
+      CARTE ? el("p", {text:"Les notions du chapitre forment une carte. Chacune s'appuie sur les précédentes. Ce que vous savez déjà ouvre directement les notions suivantes, et chaque nouvelle notion commence par une courte leçon."}) : null,
+      el("div", {cls:"mm-rang"}, [el("button", {cls:"mm-btn", type:"button", text:"Commencer le diagnostic →", onclick:diagnostic})])
+    ])); outils(); return;
+  }
+  var somme = 0; COMPETENCES.forEach(function(c){ somme += Math.min(lv[c.id], CIBLE); });
+  var pct = Math.round(somme / (COMPETENCES.length * CIBLE) * 100);
+  var tout = COMPETENCES.every(function(c){ return lv[c.id] >= CIBLE; });
+  var s = seance(null);
+  var carte = el("section", {cls:"mm-carte"});
+  if (msg) carte.appendChild(el("p", {text:msg}));
+  carte.appendChild(el("h2", {text:CARTE ? "Ma carte des notions" : "Ma carte de compétences"}));
+  carte.appendChild(el("div", {cls:"mm-global"}, [el("div", {cls:"mm-piste", role:"img", "aria-label":"Objectif du chapitre atteint à " + pct + " %"}, [el("div", {cls:"mm-plein", style:"width:" + pct + "%"})]), el("span", {cls:"mm-pct", text:pct + " %"})]));
+  if (CARTE){ carte.appendChild(graphe(s)); carte.appendChild(el("h3", {style:"margin:22px 0 0;font-size:1.1rem", text:"Mes niveaux"})); }
+  COMPETENCES.forEach(function(c){
+    var L = lv[c.id], ouv = ouvert(c.id);
+    var nom = el("div", {cls:"mm-nom"}, [c.nom + " ", c.cours ? el("small", {text:"(cours " + c.cours + ")"}) : null]);
+    if (s.focus.indexOf(c.id) >= 0) nom.appendChild(el("span", {cls:"mm-suite", text:"prochaine séance"}));
+    carte.appendChild(el("div", {cls:"mm-comp"}, [
+      nom,
+      ouv ? el("button", {cls:"mm-petit", type:"button", text:"S'entraîner", "aria-label":"S'entraîner, " + c.nom, onclick:function(){ lancer(c.id); }})
+          : el("span", {cls:"mm-libniv", style:"grid-column:2;grid-row:1/3", text:"À débloquer"}),
+      el("div", {cls:"mm-niv"}, [cases(L), el("span", {cls:"mm-libniv", text:"Niveau " + L + " sur 5, " + LIBELLES[L].toLowerCase()})])
+    ]));
+  });
+  var bf = el("button", {cls:"mm-btn mm-second", type:"button", text:tout ? "Évaluation finale →" : "Évaluation finale (à débloquer)", onclick:finale});
+  if (!tout || !CAS_FINAL){ bf.disabled = true; bf.title = "Toutes les compétences doivent atteindre le niveau " + CIBLE + "."; }
+  carte.appendChild(el("div", {cls:"mm-rang"}, [el("button", {cls:"mm-btn", type:"button", text:"Séance du jour →", onclick:function(){ lancer(null); }}), bf]));
+  if (S.final && S.final.ok) carte.appendChild(el("p", {cls:"mm-doux", style:"margin-top:12px", text:"Évaluation finale réussie (" + S.final.score + " sur " + S.final.sur + "). Continuez les séances pour garder vos acquis."}));
+  app.appendChild(carte);
+  if (CARTE) tracerLiens();
+  var leg = el("ul", {cls:"mm-legende"});
+  [["1","au moins une bonne réponse"],["2",CFG.ok2 + " bonnes réponses, dont une sans indice"],["3","réussi lors de deux jours différents, avec au moins " + CFG.ok3 + " bonnes réponses. C'est l'objectif du chapitre (case bordée de noir)"],["4","réussi lors de trois jours différents, avec une question difficile et une révision"],["5","validé à l'oral avec votre enseignant"]].forEach(function(x){ leg.appendChild(el("li", {text:"Niveau " + x[0] + ", " + x[1] + "."})); });
+  app.appendChild(el("section", {cls:"mm-carte"}, [el("h2", {text:"Comment monter de niveau\u00a0?"}), el("p", {cls:"mm-doux", text:"Les niveaux se gagnent en répondant juste plusieurs fois, sur plusieurs jours. Des questions sur les compétences déjà travaillées reviennent sans prévenir. Si vous ne les réussissez plus, le niveau redescend. Votre progression reste sur cet appareil. Pour la reprendre ailleurs, utilisez «\u00a0Transférer ma progression\u00a0» sur l'accueil d'Espace cours."}), leg]));
+  outils();
+}
+
+/* ---------- carte des notions (graphe des prérequis) ---------- */
+var CHOIX = null;
+function graphe(s){
+  var g = el("div", {cls:"mm-graphe", id:"mm-graphe"}), couches = [];
+  COMPETENCES.forEach(function(c){ var p = prof(c.id); (couches[p] = couches[p] || []).push(c); });
+  /* ordre dans chaque rangée selon la position moyenne des prérequis, pour éviter que les liens se croisent */
+  var pos = {};
+  couches.forEach(function(couche, k){
+    if (k > 0) couche.sort(function(a, b){
+      function m(c){ var p = (c.pre || []).filter(function(x){ return pos[x] !== undefined; }); return p.length ? p.reduce(function(s, x){ return s + pos[x]; }, 0) / p.length : 0.5; }
+      return m(a) - m(b);
+    });
+    couche.forEach(function(c, i){ pos[c.id] = (i + 0.5) / couche.length; });
+  });
+  if (!CHOIX || !comp(CHOIX)) CHOIX = s.focus[0] || COMPETENCES[0].id;
+  g.appendChild(document.createElementNS("http://www.w3.org/2000/svg", "svg")).setAttribute("aria-hidden", "true");
+  couches.forEach(function(couche){
+    var r = el("div", {cls:"mm-couche"});
+    couche.forEach(function(c){
+      var e = etatNotion(c.id);
+      r.appendChild(el("button", {cls:"mm-noeud mm-" + e, type:"button", "data-id":c.id, "aria-pressed":String(c.id === CHOIX), "aria-label":c.nom + ", " + LIB_ETAT[e], onclick:function(){ CHOIX = c.id; Array.prototype.forEach.call(document.querySelectorAll(".mm-noeud"), function(x){ x.setAttribute("aria-pressed", String(x.getAttribute("data-id") === c.id)); }); var ancien = document.querySelector(".mm-detail"); if (ancien) ancien.parentNode.replaceChild(detail(c.id), ancien); }}, [c.nom, el("small", {text:(e === "verrou" ? "🔒 " : e === "acquis" ? "✓ " : "") + LIB_ETAT[e]})]));
+    });
+    g.appendChild(r);
+  });
+  var bloc = el("div", {}, [g]);
+  var leg = el("ul", {cls:"mm-etats", "aria-label":"Légende"});
+  ["acquis","encours","dispo","verrou"].forEach(function(e){ leg.appendChild(el("li", {}, [el("span", {cls:"mm-pastille mm-" + e, "aria-hidden":"true"}), LIB_ETAT[e]])); });
+  bloc.appendChild(leg);
+  bloc.appendChild(detail(CHOIX));
+  return bloc;
+}
+function nomsListe(l){ return l.map(function(c){ return c.nom; }).join(", "); }
+function detail(cid){
+  var c = comp(cid), e = etatNotion(cid), d = el("div", {cls:"mm-detail", "aria-live":"polite"});
+  d.appendChild(el("span", {cls:"mm-theme", text:LIB_ETAT[e]}));
+  d.appendChild(el("h3", {style:"margin-top:10px", text:c.nom}));
+  if (c.lecon && c.lecon.objectif) d.appendChild(el("p", {text:"Objectif. " + c.lecon.objectif}));
+  var pre = (c.pre || []).map(comp);
+  if (pre.length) d.appendChild(el("p", {cls:"mm-doux", text:"S'appuie sur " + nomsListe(pre) + "."}));
+  var sui = debloque(cid);
+  if (sui.length) d.appendChild(el("p", {cls:"mm-doux", text:"Ouvre ensuite " + nomsListe(sui) + "."}));
+  if (e === "verrou"){
+    var manque = pre.filter(function(p){ return !base(p.id); });
+    d.appendChild(el("p", {text:"Pour l'ouvrir, atteignez le niveau 2 en " + nomsListe(manque) + "."}));
+  } else {
+    var rang = el("div", {cls:"mm-rang", style:"margin-top:10px"});
+    if (c.lecon) rang.appendChild(el("button", {cls:"mm-petit", type:"button", text:S.lu[cid] !== undefined ? "Revoir la leçon" : "Voir la leçon", onclick:function(){ lecon(cid, true); }}));
+    rang.appendChild(el("button", {cls:"mm-petit", type:"button", text:"S'entraîner sur cette notion", onclick:function(){ lancer(cid); }}));
+    d.appendChild(rang);
+  }
+  return d;
+}
+function tracerLiens(){
+  var g = document.getElementById("mm-graphe"); if (!g) return;
+  var svg = g.querySelector("svg"), b = g.getBoundingClientRect(); svg.innerHTML = "";
+  COMPETENCES.forEach(function(c){
+    var n = g.querySelector('[data-id="' + c.id + '"]'); if (!n) return; var r = n.getBoundingClientRect();
+    (c.pre || []).forEach(function(pid){
+      var m = g.querySelector('[data-id="' + pid + '"]'); if (!m) return; var q = m.getBoundingClientRect();
+      var x1 = q.left + q.width / 2 - b.left, y1 = q.bottom - b.top, x2 = r.left + r.width / 2 - b.left, y2 = r.top - b.top, ym = (y1 + y2) / 2;
+      var path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      path.setAttribute("d", "M" + x1 + " " + y1 + " C" + x1 + " " + ym + " " + x2 + " " + ym + " " + x2 + " " + y2); svg.appendChild(path);
+    });
+  });
+}
+addEventListener("resize", function(){ if (!R) tracerLiens(); });
+function lecon(cid, seule){
+  vider(); var c = comp(cid), L = c.lecon; S.lu[cid] = aujourdhui(); ecrire();
+  var pts = el("ul"); L.points.forEach(function(t){ pts.appendChild(el("li", {text:t})); });
+  var et = el("ol"); L.exemple.etapes.forEach(function(t){ et.appendChild(el("li", {text:t})); });
+  var carte = el("section", {cls:"mm-carte mm-lecon"}, [
+    R && !seule ? el("div", {cls:"mm-avance"}, [el("span", {text:"Nouvelle notion"}), el("span", {text:"Leçon"})]) : null,
+    el("span", {cls:"mm-theme", text:c.nom}),
+    el("h2", {style:"margin-top:12px", text:"Ce que vous allez apprendre"}),
+    el("p", {text:L.objectif}),
+    el("h3", {text:"L'essentiel"}), pts,
+    el("h3", {text:"Exemple commenté"}),
+    el("div", {cls:"mm-exemple"}, [el("p", {style:"font-weight:600", text:L.exemple.situation}), et]),
+    L.guide && !seule ? el("p", {cls:"mm-doux", style:"margin-top:14px", text:"À vous maintenant. La première question est accompagnée d'un indice."}) : null
+  ]);
+  var b = seule ? el("button", {cls:"mm-btn", type:"button", text:"Retour à ma carte →", onclick:function(){ accueil(); }})
+                : el("button", {cls:"mm-btn", type:"button", text:"J'ai compris, à moi →", onclick:function(){ R.i++; var n2 = R.items[R.i]; if (n2 && n2.guidee) R.indice = true; suivante(); }});
+  carte.appendChild(el("div", {cls:"mm-rang"}, [b]));
+  app.appendChild(carte); b.focus();
+}
+
+/* ---------- moteur des questions ---------- */
+var R = null;
+function diagnostic(){
+  var items = COMPETENCES.map(function(c){ return {q:QUESTIONS.filter(function(x){ return x.c === c.id && x.d; })[0], rv:false}; }).filter(function(it){ return it.q; });
+  R = {mode:"diag", items:items, i:0, ok:0, avant:niveaux(), ouv:ouverts(), serie:{}}; suivante();
+}
+function lancer(seule){
+  if (seule && !ouvert(seule)){ accueil("Cette notion est encore verrouillée."); return; }
+  var s = seance(seule);
+  if (!s.items.length){ accueil("Aucune question disponible pour le moment."); return; }
+  if (CARTE){
+    var avec = [], faite = {};
+    s.items.forEach(function(it){
+      var c = comp(it.q.c);
+      if (!it.rv && !faite[c.id] && c.lecon && S.lu[c.id] === undefined && !S.dok[c.id] && niveau(c.id) < 2){
+        faite[c.id] = 1; avec.push({lecon:c.id});
+        if (c.lecon.guide) avec.push({q:Object.assign({c:c.id, k:"b"}, c.lecon.guide), rv:false, guidee:true});
+      }
+      avec.push(it);
+    });
+    s.items = avec;
+  }
+  R = {mode:"seance", items:s.items, i:0, ok:0, avant:niveaux(), ouv:ouverts(), serie:{}, indice:false, pris:{}};
+  s.items.forEach(function(it){ if (it.q) R.pris[it.q.id] = 1; }); suivante();
+}
+function finale(){
+  var items = [];
+  COMPETENCES.forEach(function(c){ var p = reserve(c.id).filter(function(q){ return q.k === "t"; }); var q = melange(p).sort(function(a, b){ return (S.seen[a.id] === aujourdhui() ? 1 : 0) - (S.seen[b.id] === aujourdhui() ? 1 : 0); })[0]; if (q) items.push({q:q, rv:true}); });
+  items = melange(items);
+  CAS_FINAL.questions.forEach(function(q){ items.push({q:q, rv:true, cas:true}); });
+  R = {mode:"finale", items:items, i:0, ok:0, avant:niveaux(), serie:{}}; suivante();
+}
+function nbQuestions(){ return R.items.filter(function(x){ return x.q; }).length; }
+function suivante(){ if (R.i >= R.items.length){ bilan(); return; } var it = R.items[R.i]; if (it.lecon) lecon(it.lecon, false); else if (it.rappel) rappel(it.rappel, it.base); else question(it); }
+function rappel(cid, bas){
+  vider(); var c = comp(cid), ul = el("ul", {cls:"mm-rappel"}); c.rappel.forEach(function(t){ ul.appendChild(el("li", {text:t})); });
+  app.appendChild(el("section", {cls:"mm-carte"}, [
+    el("span", {cls:"mm-theme", text:c.nom}),
+    el("h2", {style:"margin-top:12px", text:"Petit rappel avant de continuer"}),
+    el("p", {cls:"mm-doux", text:"Deux erreurs de suite sur cette compétence. Relisez l'essentiel, puis réessayez."}), ul,
+    bas ? el("p", {text:"Cette notion s'appuie sur «\u00a0" + comp(bas).nom + "\u00a0». La prochaine question vérifie cette base."}) : null,
+    el("div", {cls:"mm-rang"}, [el("button", {cls:"mm-btn", type:"button", text:"J'ai lu, je continue →", onclick:function(){ R.i++; suivante(); }})])
+  ]));
+  app.querySelector(".mm-btn").focus();
+}
+function question(it){
+  vider(); var q = it.q, c = comp(q.c), total = nbQuestions();
+  var n = R.items.slice(0, R.i + 1).filter(function(x){ return x.q; }).length;
+  var titre = R.mode === "diag" ? "Diagnostic" : R.mode === "finale" ? "Évaluation finale" : "Séance";
+  var carte = el("section", {cls:"mm-carte"});
+  carte.appendChild(el("div", {cls:"mm-avance"}, [el("span", {text:titre}), el("span", {text:"Question " + n + " sur " + total})]));
+  carte.appendChild(el("span", {cls:"mm-theme", text:it.cas ? "Cas pratique" : c.nom}));
+  if (it.cas) carte.appendChild(el("div", {cls:"mm-cas", text:CAS_FINAL.texte}));
+  carte.appendChild(el("div", {cls:"mm-q", id:"mm-enonce", text:q.q}));
+  var etat = {sel:null, indice:false, fini:false}, zone, listes = [];
+  if (q.type === "m"){
+    zone = el("div");
+    q.items.forEach(function(item){
+      var s = el("select", {"aria-label":item[0]}); s.appendChild(el("option", {value:"", text:"Choisir…"}));
+      q.opts.forEach(function(o, oi){ s.appendChild(el("option", {value:String(oi), text:o})); });
+      s.addEventListener("change", pret); listes.push(s);
+      zone.appendChild(el("div", {cls:"mm-item"}, [el("span", {text:item[0]}), s]));
+    });
+  } else {
+    zone = el("div", {cls:"mm-choix", role:"radiogroup", "aria-labelledby":"mm-enonce"});
+    melange(q.a.map(function(t, i){ return i; })).forEach(function(i){
+      var b = el("button", {cls:"mm-c", type:"button", role:"radio", "aria-checked":"false", text:q.a[i], onclick:function(){
+        if (etat.fini) return; etat.sel = i;
+        Array.prototype.forEach.call(zone.children, function(x){ x.classList.remove("mm-sel"); x.setAttribute("aria-checked", "false"); });
+        b.classList.add("mm-sel"); b.setAttribute("aria-checked", "true"); pret();
+      }});
+      b.dataset.i = i; zone.appendChild(b);
+    });
+  }
+  carte.appendChild(zone);
+  var boite = el("div"); carte.appendChild(boite);
+  if (q.h && R.mode === "seance"){
+    if (R.indice || niveau(q.c) < 1){ etat.indice = true; boite.appendChild(el("div", {cls:"mm-indice", text:"Indice. " + q.h})); }
+    else boite.appendChild(el("button", {cls:"mm-petit", type:"button", style:"margin-top:12px", text:"Voir un indice", onclick:function(){ etat.indice = true; boite.innerHTML = ""; boite.appendChild(el("div", {cls:"mm-indice", text:"Indice. " + q.h})); }}));
+  }
+  var bSur = el("button", {cls:"mm-btn", type:"button", text:R.mode === "diag" ? "Valider" : "Valider, je suis sûr·e", onclick:function(){ valider(true); }});
+  var bPas = el("button", {cls:"mm-btn mm-second", type:"button", text:"Valider, pas sûr·e", onclick:function(){ valider(false); }});
+  bSur.disabled = true; bPas.disabled = true;
+  var actions = el("div", {cls:"mm-rang"}, [bSur, R.mode === "diag" ? null : bPas]);
+  carte.appendChild(actions);
+  var fb = el("div", {"aria-live":"polite"}); carte.appendChild(fb);
+  app.appendChild(carte);
+  function pret(){ var ok = q.type === "m" ? listes.every(function(s){ return s.value !== ""; }) : etat.sel !== null; bSur.disabled = !ok; bPas.disabled = !ok; }
+  function valider(sur){
+    if (etat.fini) return; etat.fini = true; actions.remove();
+    var ok, pourquoi = null;
+    if (q.type === "m"){
+      ok = true;
+      listes.forEach(function(s, ix){ var bon = Number(s.value) === q.items[ix][1]; s.disabled = true; s.classList.add(bon ? "mm-juste" : "mm-faux"); if (!bon){ ok = false; s.parentNode.appendChild(el("span", {cls:"mm-attendu", text:"Réponse attendue, " + q.opts[q.items[ix][1]]})); } });
+    } else {
+      ok = etat.sel === 0;
+      Array.prototype.forEach.call(zone.children, function(b){ b.disabled = true; var i = Number(b.dataset.i); if (i === 0) b.classList.add("mm-juste"); else if (i === etat.sel) b.classList.add("mm-faux"); });
+      if (!ok && q.w && q.w[etat.sel]) pourquoi = q.w[etat.sel];
+    }
+    noter(q, ok, {h:etat.indice, rv:it.rv});
+    if (R.mode === "diag" && ok){ S.dok[q.c] = 1; ecrire(); }
+    if (ok) R.ok++;
+    var r = el("div", {cls:"mm-retour " + (ok ? "mm-ok" : "mm-ko")}, [el("strong", {text:ok ? "Juste." : "Pas encore."})]);
+    if (pourquoi) r.appendChild(el("p", {text:"Votre réponse. " + pourquoi}));
+    r.appendChild(el("p", {text:q.e}));
+    if (!ok && sur && R.mode !== "diag") r.appendChild(el("p", {text:"Vous étiez sûr·e de vous. Lisez bien l'explication, ce genre d'erreur est souvent celui qu'on retient le mieux ensuite."}));
+    if (ok && !sur) r.appendChild(el("p", {text:"Juste, mais vous n'étiez pas sûr·e. Cette question reviendra pour consolider."}));
+    fb.appendChild(r);
+    R.indice = false;
+    if (R.mode === "seance" && !it.rv && !it.base){
+      R.serie[q.c] = ok ? 0 : (R.serie[q.c] || 0) + 1;
+      if (R.serie[q.c] >= 2){
+        R.serie[q.c] = 0;
+        var g = reserve(q.c).filter(function(x){ return !R.pris[x.id] && x.k === "b"; }), guidee = g.filter(function(x){ return x.h; })[0] || g[0];
+        var bas = null;
+        if (CARTE) (comp(q.c).pre || []).forEach(function(p){ if (niveau(p) < CIBLE && (!bas || niveau(p) < niveau(bas))) bas = p; });
+        var qb = bas ? reserve(bas).filter(function(x){ return !R.pris[x.id] && x.k === "b"; })[0] : null;
+        var ajout = [{rappel:q.c, base:qb ? bas : null}];
+        if (qb){ R.pris[qb.id] = 1; ajout.push({q:qb, rv:false, base:bas}); }
+        if (guidee){ R.pris[guidee.id] = 1; ajout.push({q:guidee, rv:false, guidee:true}); }
+        Array.prototype.splice.apply(R.items, [R.i + 1, 0].concat(ajout));
+      }
+    }
+    var b = el("button", {cls:"mm-btn", type:"button", text:R.i + 1 >= R.items.length ? "Voir le bilan →" : "Continuer →", onclick:function(){ R.i++; var n2 = R.items[R.i]; if (n2 && n2.guidee) R.indice = true; suivante(); }});
+    fb.appendChild(el("div", {cls:"mm-rang"}, [b])); b.focus();
+  }
+}
+function bilan(){
+  vider(); var apres = niveaux(), n = nbQuestions(), carte = el("section", {cls:"mm-carte"});
+  if (R.mode === "finale"){
+    var seuil = Math.ceil(n * 0.75), reussi = R.ok >= seuil;
+    S.final = {ok:reussi || !!(S.final && S.final.ok), score:R.ok, sur:n, d:aujourdhui()}; ecrire();
+    carte.appendChild(el("h2", {text:reussi ? "Chapitre validé" : "Pas encore validé"}));
+    carte.appendChild(el("p", {text:R.ok + " réponses justes sur " + n + ". Il en faut au moins " + seuil + "."}));
+    carte.appendChild(el("p", {text:reussi ? "Vous maîtrisez les compétences du chapitre. Le niveau 5 se valide à l'oral avec votre enseignant." : "Reprenez les séances du jour. L'évaluation finale reste disponible tant que vos compétences sont au niveau " + CIBLE + "."}));
+  } else {
+    if (R.mode === "diag"){ S.diag = true; ecrire(); }
+    carte.appendChild(el("h2", {text:R.mode === "diag" ? "Voici votre point de départ" : "Bilan de la séance"}));
+    carte.appendChild(el("p", {text:R.ok + " réponses justes sur " + n + "."}));
+    var ul = el("ul", {cls:"mm-changes"}), change = false;
+    COMPETENCES.forEach(function(c){ var a = R.avant[c.id], b = apres[c.id]; if (a !== b){ change = true; ul.appendChild(el("li", {text:c.nom + ", niveau " + a + " → " + b + (b > a ? ", en hausse" : ", en baisse")})); } });
+    if (change) carte.appendChild(ul); else if (R.mode !== "diag") carte.appendChild(el("p", {cls:"mm-doux", text:"Pas de changement de niveau cette fois."}));
+    if (CARTE){ var nouv = COMPETENCES.filter(function(c){ return !R.ouv[c.id] && ouvert(c.id); }); if (nouv.length) carte.appendChild(el("p", {style:"font-weight:600", text:(nouv.length > 1 ? "Nouvelles notions ouvertes, " : "Nouvelle notion ouverte, ") + nomsListe(nouv) + "."})); }
+    var attente = COMPETENCES.filter(function(c){ return attendUnJour(c.id); });
+    if (attente.length) carte.appendChild(el("p", {text:"Prêt pour le niveau suivant en " + attente.map(function(c){ return c.nom; }).join(", ") + ". Il faut le confirmer un autre jour. Revenez demain, la mémoire se consolide entre deux séances."}));
+  }
+  carte.appendChild(el("div", {cls:"mm-rang"}, [el("button", {cls:"mm-btn", type:"button", text:"Retour à ma carte →", onclick:function(){ R = null; accueil(); }})]));
+  app.appendChild(carte); carte.querySelector(".mm-btn").focus();
+}
+
+/* ---------- outils de l'enseignant, visibles seulement avec #enseignant à la fin de l'adresse ---------- */
+var confirmer = false;
+function outils(){
+  var f = document.getElementById("mm-ens"); f.innerHTML = "";
+  if (location.hash !== "#enseignant") return;
+  f.appendChild(el("p", {text:"Outils de démonstration. Progression enregistrée seulement dans ce navigateur. Jours simulés, " + (S.off || 0) + "."}));
+  f.appendChild(el("div", {cls:"mm-rang"}, [
+    el("button", {cls:"mm-petit", type:"button", text:"Simuler le jour suivant", onclick:function(){ S.off = (S.off || 0) + 1; ecrire(); accueil("Jour simulé, +" + S.off + "."); }}),
+    el("button", {cls:"mm-petit", type:"button", text:confirmer ? "Confirmer l'effacement" : "Effacer la progression", onclick:function(){ if (!confirmer){ confirmer = true; outils(); return; } S = neuf(); ecrire(); confirmer = false; accueil(); }})
+  ]));
+}
+addEventListener("hashchange", function(){ if (!R) outils(); });
+window.__mm = {etat:function(){ return S; }, niveau:niveau, parId:PARID, ouvert:ouvert, carte:CARTE};
+accueil();
+})();
+</script>
+</body>
+</html>

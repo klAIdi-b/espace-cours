@@ -1,0 +1,1104 @@
+{
+ "titre": "Consolider ses connaissances marketing",
+ "classe": "3e CFC",
+ "cours": "cfc-c6",
+ "chapitre": "c2",
+ "config": {
+  "cible": 3,
+  "focus": 2,
+  "parFocus": 4,
+  "revisions": 2,
+  "ok2": 3,
+  "ok3": 4
+ },
+ "competences": [
+  {
+   "id": "dem",
+   "nom": "La démarche marketing",
+   "pre": [],
+   "rappel": [
+    "Le marketing consiste à comprendre les besoins et à y répondre mieux que les concurrents, de façon rentable.",
+    "Cinq étapes. Analyser, choisir, agir, contrôler, améliorer.",
+    "La publicité n'est qu'une partie de l'étape agir."
+   ],
+   "lecon": {
+    "objectif": "Expliquer pourquoi l'analyse vient avant l'action.",
+    "points": [
+     "Le marketing consiste à comprendre les besoins des clients et à y répondre mieux que les concurrents, de façon rentable.",
+     "La démarche suit cinq étapes. Analyser, choisir une cible, agir avec le mix, contrôler, améliorer.",
+     "Commencer par la publicité, c'est dépenser sans savoir à qui parler, quoi dire ni où."
+    ],
+    "exemple": {
+     "situation": "Une pizzeria perd ses clients du midi. Le patron veut lancer une campagne vidéo.",
+     "etapes": [
+      "Il veut agir avant d'avoir analysé.",
+      "Il interroge d'abord ses clients et observe les passants à midi. Ce sont des employés pressés.",
+      "Il adapte alors son offre, une pizza prête en dix minutes, puis il communique."
+     ]
+    },
+    "guide": {
+     "id": "g-dem",
+     "q": "Une salle a vendu 22 abonnements sur 50 prévus. Quelle est la meilleure suite ?",
+     "a": [
+      "Chercher pourquoi, puis ajuster l'offre",
+      "Doubler la publicité sans rien changer"
+     ],
+     "h": "Après le contrôle vient l'amélioration, fondée sur une cause.",
+     "e": "Sans connaître la cause, on risque de dépenser plus pour le même résultat."
+    }
+   }
+  },
+  {
+   "id": "etu",
+   "nom": "L'étude de marché",
+   "pre": [
+    "dem"
+   ],
+   "rappel": [
+    "Données secondaires, déjà publiées. Primaires, collectées pour la question posée.",
+    "Quantitatif, combien. Qualitatif, pourquoi.",
+    "L'échantillon doit ressembler à la population. Une question reste neutre et ne porte que sur une idée."
+   ],
+   "lecon": {
+    "objectif": "Choisir des données fiables et poser des questions neutres.",
+    "points": [
+     "Les données secondaires existent déjà. Les données primaires sont collectées pour la question posée. Une enquête quantitative mesure, une enquête qualitative explique.",
+     "L'échantillon est le groupe interrogé. Il doit ressembler à la population que l'on veut connaître.",
+     "Une bonne question est neutre et ne contient qu'une idée. Un chiffre cité indique sa source, son année et sa date de consultation."
+    ],
+    "exemple": {
+     "situation": "Un vendeur de vélos demande « N'êtes-vous pas d'accord que le vélo est pratique et bon marché ? ».",
+     "etapes": [
+      "« N'êtes-vous pas d'accord » pousse vers le oui.",
+      "La question mélange deux idées, pratique et bon marché.",
+      "On pose deux questions neutres, par exemple « Comment jugez-vous le prix d'un vélo ? », avec une échelle."
+     ]
+    },
+    "guide": {
+     "id": "g-etu",
+     "q": "Vous interrogez six clients pendant vingt minutes chacun. Quel type de données ?",
+     "a": [
+      "Primaires et qualitatives",
+      "Secondaires et quantitatives",
+      "Primaires et quantitatives"
+     ],
+     "h": "Vous les collectez vous-même et vous cherchez le pourquoi.",
+     "e": "Peu de personnes, des réponses détaillées, collectées pour votre question."
+    }
+   }
+  },
+  {
+   "id": "seg",
+   "nom": "Segmenter et choisir une stratégie",
+   "pre": [
+    "etu"
+   ],
+   "rappel": [
+    "Quatre familles de critères. Géographique, démographique, comportementale, psychologique.",
+    "Indifférenciée, une offre pour tous. Différenciée, une offre par segment. Concentrée, un ou deux segments. Niche, un segment très précis.",
+    "L'avantage recherché est un critère comportemental."
+   ],
+   "lecon": {
+    "objectif": "Segmenter un marché et justifier une stratégie de ciblage.",
+    "points": [
+     "On segmente avec quatre familles de critères, géographique, démographique, comportementale et psychologique.",
+     "Quatre stratégies existent. Indifférenciée, une même offre pour tous. Différenciée, une offre par segment. Concentrée, un ou deux segments. De niche, un petit segment très précis.",
+     "Une petite entreprise a souvent intérêt à se concentrer, car ses moyens sont limités."
+    ],
+    "exemple": {
+     "situation": "Un atelier vend seulement des vélos cargo d'occasion pour les familles.",
+     "etapes": [
+      "Le segment est très étroit, un type de vélo, d'occasion, pour des familles.",
+      "Peu de concurrents s'y intéressent.",
+      "C'est une stratégie de niche."
+     ]
+    },
+    "guide": {
+     "id": "g-seg",
+     "q": "« Des clients qui cherchent d'abord le prix le plus bas. » Quel type de critère ?",
+     "a": [
+      "Comportemental",
+      "Démographique",
+      "Psychologique"
+     ],
+     "h": "C'est un avantage recherché à l'achat.",
+     "e": "L'avantage recherché décrit un comportement d'achat, pas une valeur ni un âge."
+    }
+   }
+  },
+  {
+   "id": "pers",
+   "nom": "Persona et parcours d'achat",
+   "pre": [
+    "seg"
+   ],
+   "rappel": [
+    "Un persona est un client-type semi-fictif, construit sur des données réelles.",
+    "Médias utilisés, motivations et freins guident les décisions.",
+    "À chaque étape du parcours, le client a une question différente."
+   ],
+   "lecon": {
+    "objectif": "Construire un persona utile et adapter le message à l'étape du parcours.",
+    "points": [
+     "Un persona représente un segment sous les traits d'une personne. Chaque rubrique se justifie par une donnée.",
+     "Les rubriques utiles sont celles qui changent une décision, comme les freins, les motivations et les médias utilisés.",
+     "Le parcours d'achat va du besoin à l'après-achat, en passant par la comparaison. On répond à la question que se pose le client à ce moment-là."
+    ],
+    "exemple": {
+     "situation": "Une cliente hésite entre deux vélos d'occasion et se demande « Et s'il tombe en panne ? ».",
+     "etapes": [
+      "Elle connaît déjà l'offre. Elle est à l'étape de comparaison.",
+      "Son frein est la peur d'une panne.",
+      "Une page claire sur la garantie répond à sa question au bon moment."
+     ]
+    },
+    "guide": {
+     "id": "g-pers",
+     "q": "Quelle information d'un persona aide le plus à choisir un canal ?",
+     "a": [
+      "Les médias qu'il utilise chaque jour",
+      "Son plat préféré",
+      "Sa couleur favorite"
+     ],
+     "h": "On cherche où lui parler.",
+     "e": "On choisit un canal là où la cible se trouve."
+    }
+   }
+  },
+  {
+   "id": "pos",
+   "nom": "Se différencier et se positionner",
+   "pre": [
+    "seg"
+   ],
+   "rappel": [
+    "Proposition de valeur. Pourquoi acheter chez nous plutôt qu'ailleurs ?",
+    "Se différencier, offrir ce que les autres n'offrent pas. Se positionner, choisir sa place dans l'esprit des clients.",
+    "La carte perceptuelle place les marques sur deux axes importants pour la cible."
+   ],
+   "lecon": {
+    "objectif": "Formuler une proposition de valeur et lire une carte perceptuelle.",
+    "points": [
+     "La proposition de valeur dit pour qui, quel bénéfice et quelle différence. La mission, elle, dit la raison d'être de l'entreprise.",
+     "Se différencier, c'est offrir ce que les concurrents n'offrent pas. Se positionner, c'est choisir la place à occuper dans l'esprit des clients.",
+     "Une carte perceptuelle place les marques sur deux axes qui comptent pour la cible. Un espace vide n'est intéressant que si des clients le veulent."
+    ],
+    "exemple": {
+     "situation": "Une pizzeria hésite entre « La passion de la pizza » et « Pour les employés du quartier, une pizza prête en 10 minutes ».",
+     "etapes": [
+      "La première phrase pourrait servir à toutes les pizzerias.",
+      "La seconde nomme la cible, le bénéfice et la différence.",
+      "La seconde est une proposition de valeur. La première est un slogan."
+     ]
+    },
+    "guide": {
+     "id": "g-pos",
+     "q": "« Rendre la mobilité durable accessible à tous. » De quoi s'agit-il ?",
+     "a": [
+      "D'une mission",
+      "D'une proposition de valeur",
+      "D'une carte perceptuelle"
+     ],
+     "h": "Y a-t-il une cible et un bénéfice précis ?",
+     "e": "C'est une raison d'être, sans cible ni bénéfice précis."
+    }
+   }
+  },
+  {
+   "id": "mix",
+   "nom": "Le marketing mix cohérent",
+   "pre": [
+    "pos"
+   ],
+   "rappel": [
+    "Produit sur trois niveaux. Cœur, produit réel, services associés.",
+    "Prix par les coûts, la concurrence ou la valeur perçue.",
+    "Médias payés, possédés, gagnés. Les quatre P servent la même cible."
+   ],
+   "lecon": {
+    "objectif": "Construire un mix cohérent et calculer un prix.",
+    "points": [
+     "Le produit se lit sur trois niveaux, le cœur (le besoin), le produit réel et les services associés. Le prix part des coûts, de la concurrence ou de la valeur perçue.",
+     "Un média payé est acheté, un média possédé nous appartient, un média gagné vient des autres.",
+     "Le mix est cohérent quand les quatre P visent la même cible."
+    ],
+    "exemple": {
+     "situation": "Un vélo révisé revient à 180 francs. Le vendeur veut une marge de 50 % sur ce coût, pour des étudiants.",
+     "etapes": [
+      "50 % de 180 font 90 francs.",
+      "180 plus 90 donnent un prix de 270 francs.",
+      "On vérifie ensuite que des étudiants acceptent ce prix et que les concurrents ne sont pas bien moins chers."
+     ]
+    },
+    "guide": {
+     "id": "g-mix",
+     "q": "L'avis spontané d'un client sur internet est un média…",
+     "a": [
+      "Gagné",
+      "Payé",
+      "Possédé"
+     ],
+     "h": "L'entreprise l'a-t-elle acheté, ou le contrôle-t-elle ?",
+     "e": "D'autres parlent de l'entreprise, sans être payés. C'est un média gagné."
+    }
+   }
+  },
+  {
+   "id": "sma",
+   "nom": "Objectif SMART et marketing responsable",
+   "pre": [
+    "mix"
+   ],
+   "rappel": [
+    "SMART. Spécifique, mesurable, atteignable, réaliste, temporel.",
+    "Le greenwashing donne une image écologique trompeuse.",
+    "En Suisse, une indication sur l'impact climatique doit pouvoir être prouvée."
+   ],
+   "lecon": {
+    "objectif": "Rédiger un objectif SMART et repérer une allégation trompeuse.",
+    "points": [
+     "Un objectif SMART est spécifique, mesurable, atteignable, réaliste et limité dans le temps.",
+     "Le greenwashing consiste à donner une image écologique trompeuse d'un produit ou d'une entreprise.",
+     "La loi contre la concurrence déloyale (LCD) exige que les indications sur l'impact climatique soient prouvées sur des bases objectives et vérifiables."
+    ],
+    "exemple": {
+     "situation": "Une salle de grimpe veut « avoir plus de monde le matin ».",
+     "etapes": [
+      "On ne sait ni combien, ni quand.",
+      "On ajoute un nombre et une date.",
+      "« Vendre 50 abonnements du matin de plus d'ici au 31 mars » peut être contrôlé."
+     ]
+    },
+    "guide": {
+     "id": "g-sma",
+     "q": "« Vélo 100 % neutre en CO₂ », sans aucune preuve. Que faire de cette phrase ?",
+     "a": [
+      "La retirer ou la prouver",
+      "La garder, car elle est positive",
+      "L'écrire en plus petit"
+     ],
+     "h": "La loi demande une base vérifiable.",
+     "e": "Sans preuve objective et vérifiable, cette indication est déloyale."
+    }
+   }
+  }
+ ],
+ "questions": [
+  {
+   "id": "de1",
+   "c": "dem",
+   "k": "b",
+   "q": "Que veut dire « faire du marketing » ?",
+   "a": [
+    "Répondre aux besoins mieux que les concurrents, avec profit",
+    "Diffuser le plus de publicité possible sur tous les canaux",
+    "Vendre au prix le plus bas pour attirer tout le monde",
+    "Créer un produit original avant de chercher des clients"
+   ],
+   "e": "Le produit, le prix, la distribution et le service en font aussi partie.",
+   "d": 1
+  },
+  {
+   "id": "de2",
+   "c": "dem",
+   "k": "b",
+   "q": "Quelle étape vient avant toutes les autres ?",
+   "a": [
+    "Analyser",
+    "Agir",
+    "Contrôler",
+    "Améliorer"
+   ],
+   "e": "Sans analyse, on ne sait ni à qui parler, ni quoi dire."
+  },
+  {
+   "id": "de3",
+   "c": "dem",
+   "k": "b",
+   "q": "Quelle action relève du marketing sans être de la publicité ?",
+   "a": [
+    "Adapter ses horaires à la cible",
+    "Acheter une annonce en ligne",
+    "Imprimer des affiches",
+    "Tourner un spot radio"
+   ],
+   "e": "Les horaires touchent la distribution, une décision marketing."
+  },
+  {
+   "id": "de4",
+   "c": "dem",
+   "k": "t",
+   "type": "m",
+   "q": "À quelle étape correspond chaque action ?",
+   "opts": [
+    "Analyser",
+    "Agir",
+    "Contrôler"
+   ],
+   "items": [
+    [
+     "Interroger les clients du midi",
+     0
+    ],
+    [
+     "Lancer une carte de fidélité",
+     1
+    ],
+    [
+     "Comparer les ventes à l'objectif",
+     2
+    ]
+   ],
+   "e": "On comprend, on agit, puis on mesure."
+  },
+  {
+   "id": "de5",
+   "c": "dem",
+   "k": "t",
+   "q": "Un café imite la campagne à succès d'un concurrent. Rien ne se passe. Quelle étape a-t-il sautée ?",
+   "a": [
+    "L'analyse de ses propres clients",
+    "Le choix d'une musique à la mode",
+    "L'impression des affiches",
+    "La signature d'un contrat"
+   ],
+   "e": "Ce qui marche ailleurs répond peut-être à une autre cible."
+  },
+  {
+   "id": "de6",
+   "c": "dem",
+   "k": "t",
+   "q": "Un magasin baisse tous ses prix de 30 %. Il vend davantage, mais perd de l'argent. Quelle partie de la définition oublie-t-il ?",
+   "a": [
+    "De façon rentable",
+    "Comprendre les besoins",
+    "Mieux que les concurrents",
+    "Répondre aux clients"
+   ],
+   "e": "Satisfaire des clients à perte n'est pas du marketing réussi."
+  },
+  {
+   "id": "de7",
+   "c": "dem",
+   "k": "t",
+   "q": "Une campagne atteint son objectif. Faut-il quand même passer par l'étape « améliorer » ?",
+   "a": [
+    "Oui, pour comprendre ce qui a marché et le renforcer",
+    "Non, on améliore seulement après un échec",
+    "Non, car le contrôle des résultats remplace l'amélioration",
+    "Oui, en changeant tout ce qui a bien marché"
+   ],
+   "e": "La démarche est un cycle. Un succès s'analyse aussi."
+  },
+  {
+   "id": "et1",
+   "c": "etu",
+   "k": "b",
+   "q": "Qu'est-ce qu'une donnée primaire ?",
+   "a": [
+    "Une donnée collectée pour la question posée",
+    "Une donnée déjà publiée par un organisme",
+    "La donnée la plus importante d'un rapport",
+    "La première donnée trouvée en ligne"
+   ],
+   "e": "Un questionnaire maison produit des données primaires.",
+   "w": {
+    "1": "C'est une donnée secondaire."
+   },
+   "d": 1
+  },
+  {
+   "id": "et2",
+   "c": "etu",
+   "k": "b",
+   "q": "Quelle question est neutre ?",
+   "a": [
+    "Comment jugez-vous nos prix, de très bas à très élevés ?",
+    "N'êtes-vous pas d'accord que nos prix sont bas ?",
+    "Pourquoi trouvez-vous nos prix trop élevés ?",
+    "Nos prix bas et notre service rapide vous plaisent-ils toujours ?"
+   ],
+   "e": "Les autres orientent la réponse, supposent une opinion ou mélangent deux idées."
+  },
+  {
+   "id": "et3",
+   "c": "etu",
+   "k": "b",
+   "q": "Que faut-il indiquer quand on cite un chiffre ?",
+   "a": [
+    "La source, l'année et la date de consultation",
+    "Le nom et la fonction de la personne qui l'a trouvé",
+    "La couleur du graphique utilisé",
+    "Le nombre de pages du document"
+   ],
+   "e": "Le lecteur doit pouvoir le vérifier."
+  },
+  {
+   "id": "et4",
+   "c": "etu",
+   "k": "t",
+   "type": "m",
+   "q": "Primaire ou secondaire ?",
+   "opts": [
+    "Primaire",
+    "Secondaire"
+   ],
+   "items": [
+    [
+     "Une statistique cantonale sur les transports",
+     1
+    ],
+    [
+     "Le sondage de votre classe auprès des clients",
+     0
+    ],
+    [
+     "Un rapport de branche",
+     1
+    ],
+    [
+     "Le comptage des passants devant la boutique",
+     0
+    ]
+   ],
+   "e": "On se demande si la donnée existait avant notre question."
+  },
+  {
+   "id": "et5",
+   "c": "etu",
+   "k": "t",
+   "q": "Sur 120 répondants, 42 disent « plutôt oui ». Quelle part cela représente-t-il ?",
+   "a": [
+    "35 %",
+    "42 %",
+    "78 %",
+    "50 %"
+   ],
+   "e": "42 ÷ 120 × 100 donne 35 %."
+  },
+  {
+   "id": "et6",
+   "c": "etu",
+   "k": "t",
+   "q": "Un fitness interroge seulement ses membres du soir pour connaître tous les habitants du quartier. Quel est le défaut ?",
+   "a": [
+    "L'échantillon ne ressemble pas à la population",
+    "Les données sont secondaires au lieu de primaires",
+    "L'enquête est qualitative au lieu de quantitative",
+    "Les membres du soir n'ont pas le droit de répondre"
+   ],
+   "e": "Les habitants qui ne viennent pas, ou viennent le matin, sont oubliés."
+  },
+  {
+   "id": "et7",
+   "c": "etu",
+   "k": "t",
+   "q": "Une IA vous donne « 47 % des Genevois roulent à vélo », sans source. Que faites-vous ?",
+   "a": [
+    "Je cherche la source, sinon je ne l'utilise pas",
+    "Je l'arrondis à 50 % pour rester prudent",
+    "Je cite l'IA comme source du chiffre",
+    "Je l'utilise, car un chiffre précis est fiable"
+   ],
+   "e": "Une IA peut produire un chiffre faux avec beaucoup d'assurance."
+  },
+  {
+   "id": "sg1",
+   "c": "seg",
+   "k": "b",
+   "q": "Quelles sont les quatre familles de critères de segmentation ?",
+   "a": [
+    "Géographique, démographique, comportementale, psychologique",
+    "Économique, politique, juridique, technologique",
+    "Produit, prix, distribution, communication",
+    "Interne, externe, positive, négative"
+   ],
+   "e": "Lieu, profil, habitudes d'achat, style de vie et valeurs.",
+   "d": 1
+  },
+  {
+   "id": "sg2",
+   "c": "seg",
+   "k": "b",
+   "q": "Une entreprise vend la même offre à tout le marché. Quelle stratégie ?",
+   "a": [
+    "Indifférenciée",
+    "Différenciée",
+    "Concentrée",
+    "De niche"
+   ],
+   "e": "Elle ne fait pas de différence entre les segments."
+  },
+  {
+   "id": "sg3",
+   "c": "seg",
+   "k": "b",
+   "q": "Pourquoi une petite entreprise choisit-elle souvent une stratégie concentrée ?",
+   "a": [
+    "Ses moyens limités ne permettent pas de servir tout le monde",
+    "La loi lui interdit de viser plusieurs segments",
+    "Elle n'a encore aucun concurrent sur tous les autres segments",
+    "Une seule personne peut devenir sa cliente"
+   ],
+   "e": "Mieux vaut bien servir un ou deux segments que se disperser."
+  },
+  {
+   "id": "sg4",
+   "c": "seg",
+   "k": "t",
+   "type": "m",
+   "q": "Quelle famille de critères ?",
+   "opts": [
+    "Géographique",
+    "Démographique",
+    "Comportemental",
+    "Psychologique"
+   ],
+   "items": [
+    [
+     "Habite à moins de deux kilomètres",
+     0
+    ],
+    [
+     "A entre 18 et 25 ans",
+     1
+    ],
+    [
+     "Achète chaque semaine",
+     2
+    ],
+    [
+     "Accorde de l'importance à l'écologie",
+     3
+    ]
+   ],
+   "e": "Où, qui, comment il achète, et ce qui compte pour lui."
+  },
+  {
+   "id": "sg5",
+   "c": "seg",
+   "k": "t",
+   "q": "Une marque de chaussures propose une ligne de course, une ligne de ville et une ligne pour enfants. Quelle stratégie ?",
+   "a": [
+    "Différenciée",
+    "Indifférenciée",
+    "Concentrée",
+    "De niche"
+   ],
+   "e": "Chaque segment reçoit une offre adaptée."
+  },
+  {
+   "id": "sg6",
+   "c": "seg",
+   "k": "t",
+   "q": "Un traiteur vise « les femmes de 30 à 50 ans ». Ses clientes ont des besoins très différents. Que lui conseiller ?",
+   "a": [
+    "Ajouter un critère d'usage ou d'avantage recherché",
+    "Élargir la cible à toutes les femmes de Suisse",
+    "Remplacer l'âge par la couleur préférée",
+    "Supprimer la segmentation et viser tout le monde"
+   ],
+   "e": "L'âge et le genre seuls n'expliquent pas pourquoi elles achètent."
+  },
+  {
+   "id": "sg7",
+   "c": "seg",
+   "k": "t",
+   "q": "Une niche compte 40 clients possibles, qui achètent une fois en dix ans. Quel est le risque ?",
+   "a": [
+    "Le segment est trop petit pour être rentable",
+    "Les concurrents y sont beaucoup trop nombreux",
+    "Les clients y sont trop faciles à atteindre",
+    "La stratégie devient indifférenciée"
+   ],
+   "e": "Un segment doit être assez grand et assez actif pour faire vivre l'entreprise."
+  },
+  {
+   "id": "pe1",
+   "c": "pers",
+   "k": "b",
+   "q": "Qu'est-ce qu'un persona ?",
+   "a": [
+    "Un client-type construit sur des données réelles",
+    "Le meilleur client de l'entreprise, avec son nom",
+    "Un acteur engagé pour une publicité",
+    "Une personne chargée du marketing"
+   ],
+   "e": "Il est semi-fictif et représente un segment.",
+   "d": 1
+  },
+  {
+   "id": "pe2",
+   "c": "pers",
+   "k": "b",
+   "q": "À quelle étape le client se demande-t-il « Et s'il tombe en panne ? »",
+   "a": [
+    "La comparaison",
+    "La prise de conscience du besoin",
+    "L'après-achat",
+    "La recommandation"
+   ],
+   "e": "Il connaît l'offre et cherche à se rassurer avant de décider."
+  },
+  {
+   "id": "pe3",
+   "c": "pers",
+   "k": "b",
+   "q": "Quelle rubrique d'un persona guide le plus les décisions ?",
+   "a": [
+    "Ses freins à l'achat",
+    "Son prénom",
+    "Sa couleur préférée",
+    "Son signe astrologique"
+   ],
+   "e": "Connaître un frein permet d'y répondre."
+  },
+  {
+   "id": "pe4",
+   "c": "pers",
+   "k": "t",
+   "type": "m",
+   "q": "À quelle étape du parcours ce contenu est-il le plus utile ?",
+   "opts": [
+    "Découverte",
+    "Comparaison",
+    "Après-achat"
+   ],
+   "items": [
+    [
+     "Une courte vidéo qui présente la marque",
+     0
+    ],
+    [
+     "Un tableau des garanties et des prix",
+     1
+    ],
+    [
+     "Un guide d'entretien envoyé par e-mail",
+     2
+    ]
+   ],
+   "e": "On répond à la question que se pose le client à ce moment."
+  },
+  {
+   "id": "pe5",
+   "c": "pers",
+   "k": "t",
+   "q": "Un groupe invente un persona en dix minutes, sans aucune donnée. Quel est le risque ?",
+   "a": [
+    "Bâtir la campagne sur ses propres idées reçues",
+    "Obtenir un persona trop proche de la réalité",
+    "Dépasser le budget de l'étude de marché",
+    "Choisir un prénom que la cible n'aime pas"
+   ],
+   "e": "Chaque rubrique doit pouvoir se justifier par une donnée."
+  },
+  {
+   "id": "pe6",
+   "c": "pers",
+   "k": "t",
+   "q": "Le persona craint que les vêtements d'occasion soient sales. Quelle action répond à ce frein ?",
+   "a": [
+    "Montrer comment chaque pièce est lavée et contrôlée",
+    "Baisser le prix de toutes les pièces de 10 % le samedi",
+    "Publier davantage de photos de la vitrine",
+    "Rallonger les horaires d'ouverture du samedi"
+   ],
+   "e": "L'action doit viser le frein. Un prix plus bas ne rassure pas sur la propreté."
+  },
+  {
+   "id": "pe7",
+   "c": "pers",
+   "k": "t",
+   "q": "Beaucoup de clients remplissent leur panier en ligne, puis partent en voyant les frais de port. Où agir ?",
+   "a": [
+    "Au moment de la décision d'achat",
+    "Au moment de la découverte",
+    "Pendant l'après-achat",
+    "Avant même la naissance du besoin"
+   ],
+   "e": "Le besoin et l'intérêt existent. C'est le passage à l'achat qui bloque."
+  },
+  {
+   "id": "po1",
+   "c": "pos",
+   "k": "b",
+   "q": "À quelle question répond une proposition de valeur ?",
+   "a": [
+    "Pourquoi acheter chez nous plutôt qu'ailleurs ?",
+    "Combien de clients avons-nous chaque mois ?",
+    "Quand l'entreprise a-t-elle été fondée ?",
+    "Quels réseaux sociaux allons-nous utiliser ?"
+   ],
+   "e": "Elle nomme la cible, le bénéfice et la différence.",
+   "d": 1
+  },
+  {
+   "id": "po2",
+   "c": "pos",
+   "k": "b",
+   "q": "Que veut dire se positionner ?",
+   "a": [
+    "Choisir sa place dans l'esprit des clients",
+    "Choisir l'adresse de son magasin",
+    "Être le premier résultat en ligne",
+    "Copier l'offre du leader de son marché"
+   ],
+   "e": "Le positionnement se construit par rapport aux concurrents."
+  },
+  {
+   "id": "po3",
+   "c": "pos",
+   "k": "b",
+   "q": "À quoi sert une carte perceptuelle ?",
+   "a": [
+    "À comparer la place des marques sur deux axes",
+    "À localiser les magasins sur un plan de ville",
+    "À présenter les étapes du parcours d'achat",
+    "À répartir le budget entre plusieurs médias"
+   ],
+   "e": "Elle montre aussi les espaces peu occupés."
+  },
+  {
+   "id": "po4",
+   "c": "pos",
+   "k": "t",
+   "type": "m",
+   "q": "Mission, slogan ou proposition de valeur ?",
+   "opts": [
+    "Mission",
+    "Slogan",
+    "Proposition de valeur"
+   ],
+   "items": [
+    [
+     "« Contribuer à une ville sans déchets »",
+     0
+    ],
+    [
+     "« La réparation, avec passion »",
+     1
+    ],
+    [
+     "« Pour les étudiants, un écran réparé en une heure, garanti un an »",
+     2
+    ]
+   ],
+   "e": "Seule la proposition de valeur nomme une cible, un bénéfice et une différence."
+  },
+  {
+   "id": "po5",
+   "c": "pos",
+   "k": "t",
+   "q": "Un atelier choisit pour sa carte les axes « prix » et « nombre de machines à coudre ». Que critiquer ?",
+   "a": [
+    "Le second axe ne compte pas pour les clients",
+    "Le prix ne peut jamais servir d'axe",
+    "Une carte doit toujours avoir au moins cinq axes",
+    "Les deux axes doivent parler du prix"
+   ],
+   "e": "Les axes doivent être deux critères importants pour la cible."
+  },
+  {
+   "id": "po6",
+   "c": "pos",
+   "k": "t",
+   "q": "Une case de la carte est vide, « cher et peu pratique ». Est-ce une bonne occasion ?",
+   "a": [
+    "Non, aucun client ne recherche cette place",
+    "Oui, car il n'y a aucun concurrent",
+    "Oui, car le prix y est élevé",
+    "Non, car une carte n'a jamais de case vide"
+   ],
+   "e": "Un espace libre n'a d'intérêt que si des clients le veulent."
+  },
+  {
+   "id": "po7",
+   "c": "pos",
+   "k": "t",
+   "q": "Une boulangerie dit « Nous sommes différents, notre pain est bon ». Pourquoi cela ne suffit-il pas ?",
+   "a": [
+    "Tous les concurrents peuvent en dire autant",
+    "Le goût ne peut pas intéresser un client",
+    "Une boulangerie n'a pas de concurrents",
+    "Une différence doit toujours porter sur le prix"
+   ],
+   "e": "Une différence utile est propre à l'entreprise et compte pour la cible."
+  },
+  {
+   "id": "mi1",
+   "c": "mix",
+   "k": "b",
+   "q": "Pour un vélo, la garantie d'un an fait partie…",
+   "a": [
+    "Des services associés",
+    "Du cœur du produit",
+    "Du produit réel",
+    "De la promotion"
+   ],
+   "e": "Le cadre et l'éclairage sont le produit réel. Le cœur est le besoin de se déplacer.",
+   "d": 1
+  },
+  {
+   "id": "mi2",
+   "c": "mix",
+   "k": "b",
+   "q": "Le compte Instagram de l'entreprise est un média…",
+   "a": [
+    "Possédé",
+    "Payé",
+    "Gagné",
+    "Perdu"
+   ],
+   "e": "L'entreprise le contrôle."
+  },
+  {
+   "id": "mi3",
+   "c": "mix",
+   "k": "b",
+   "q": "Quelle est la limite d'un prix fixé seulement par les coûts ?",
+   "a": [
+    "Il ignore ce que le client est prêt à payer",
+    "Il oblige toujours à vendre à perte",
+    "Il change chaque jour avec la météo",
+    "Il ne tient pas compte des coûts réels du produit"
+   ],
+   "e": "Il faut aussi regarder la concurrence et la valeur perçue."
+  },
+  {
+   "id": "mi4",
+   "c": "mix",
+   "k": "t",
+   "q": "Le coût de revient est de 240 francs. La marge voulue est de 25 % du coût. Quel est le prix ?",
+   "a": [
+    "300 francs",
+    "265 francs",
+    "320 francs",
+    "180 francs"
+   ],
+   "e": "25 % de 240 font 60. 240 plus 60 donnent 300 francs.",
+   "w": {
+    "2": "320 francs correspond à une marge de 25 % du prix de vente, pas du coût."
+   }
+  },
+  {
+   "id": "mi5",
+   "c": "mix",
+   "k": "t",
+   "type": "m",
+   "q": "Payé, possédé ou gagné ?",
+   "opts": [
+    "Payé",
+    "Possédé",
+    "Gagné"
+   ],
+   "items": [
+    [
+     "Une annonce sponsorisée",
+     0
+    ],
+    [
+     "La newsletter de l'entreprise",
+     1
+    ],
+    [
+     "Un article spontané du journal local",
+     2
+    ],
+    [
+     "Un avis cinq étoiles d'un client",
+     2
+    ]
+   ],
+   "e": "On achète, on contrôle, ou d'autres parlent de nous."
+  },
+  {
+   "id": "mi6",
+   "c": "mix",
+   "k": "t",
+   "q": "Un vélo étudiant de base est vendu 1 290 francs dans une boutique de luxe, avec une annonce dans un magazine pour seniors. Que corriger ?",
+   "a": [
+    "Le prix, le lieu et le média, pour viser des étudiants",
+    "Seulement le média, car le prix montre la qualité",
+    "Seulement la couleur du vélo, pour plaire aux seniors",
+    "Rien, car chaque élément attire une cible différente"
+   ],
+   "e": "Trois P sur quatre ne correspondent pas à la cible."
+  },
+  {
+   "id": "mi7",
+   "c": "mix",
+   "k": "t",
+   "q": "Une salle de grimpe est pleine le soir et vide le matin. Quelle décision de prix aide le plus ?",
+   "a": [
+    "Un abonnement du matin moins cher",
+    "Une hausse de prix le matin",
+    "Un prix unique toute la journée",
+    "Un rabais valable seulement le soir"
+   ],
+   "e": "Le prix peut déplacer une partie de la demande vers les heures creuses."
+  },
+  {
+   "id": "sm1",
+   "c": "sma",
+   "k": "b",
+   "q": "Quel objectif est SMART ?",
+   "a": [
+    "Vendre 15 vélos par mois à des étudiants d'ici au 30 juin",
+    "Vendre beaucoup plus de vélos à tous les jeunes de la ville",
+    "Devenir le meilleur magasin de vélos de toute la Suisse",
+    "Augmenter les ventes de vélos dès que ce sera possible"
+   ],
+   "e": "Il est précis, chiffré et daté.",
+   "d": 1
+  },
+  {
+   "id": "sm2",
+   "c": "sma",
+   "k": "b",
+   "q": "Qu'est-ce que le greenwashing ?",
+   "a": [
+    "Une image écologique trompeuse",
+    "Un produit fabriqué avec soin",
+    "Une publicité de couleur verte",
+    "Un label contrôlé par un organisme"
+   ],
+   "e": "La communication dépasse ce que l'entreprise fait réellement."
+  },
+  {
+   "id": "sm3",
+   "c": "sma",
+   "k": "b",
+   "q": "Que demande la loi suisse pour une indication sur l'impact climatique ?",
+   "a": [
+    "Des preuves objectives et vérifiables",
+    "Une image de nature sur l'emballage",
+    "L'accord écrit des concurrents",
+    "Un prix plus bas que la moyenne"
+   ],
+   "e": "C'est la loi contre la concurrence déloyale (LCD) qui le prévoit."
+  },
+  {
+   "id": "sm4",
+   "c": "sma",
+   "k": "t",
+   "type": "m",
+   "q": "Que manque-t-il surtout à chaque objectif ?",
+   "opts": [
+    "Un chiffre",
+    "Un délai"
+   ],
+   "items": [
+    [
+     "« Gagner des abonnés d'ici au 1er mai »",
+     0
+    ],
+    [
+     "« Obtenir 200 inscriptions »",
+     1
+    ],
+    [
+     "« Augmenter les ventes avant Noël »",
+     0
+    ]
+   ],
+   "e": "Un objectif se contrôle avec un nombre et une date."
+  },
+  {
+   "id": "sm5",
+   "c": "sma",
+   "k": "t",
+   "q": "Un atelier de cinq personnes vise « 10 000 clients de plus d'ici à vendredi ». Quel critère pose problème ?",
+   "a": [
+    "Atteignable",
+    "Mesurable",
+    "Temporel",
+    "Spécifique"
+   ],
+   "e": "Le nombre et la date existent, mais l'objectif est hors de portée."
+  },
+  {
+   "id": "sm6",
+   "c": "sma",
+   "k": "t",
+   "q": "Quelle phrase peut-on afficher sans risque, si le chiffre est documenté ?",
+   "a": [
+    "« 1 200 vêtements réparés dans notre atelier en 2025 »",
+    "« La mode totalement neutre pour la planète »",
+    "« Le vêtement le plus écologique du monde »",
+    "« Une marque sans aucun impact sur le climat ni sur l'eau »"
+   ],
+   "e": "Elle est précise et vérifiable. Les autres sont absolues et presque impossibles à prouver."
+  },
+  {
+   "id": "sm7",
+   "c": "sma",
+   "k": "t",
+   "q": "Une marque met en avant ses étiquettes recyclées, alors que ses vêtements viennent par avion. Pourquoi est-ce trompeur ?",
+   "a": [
+    "Un détail vrai cache l'essentiel de l'impact",
+    "Une étiquette ne peut pas être recyclée",
+    "Le transport par avion est interdit en Suisse",
+    "La marque aurait dû utiliser du vert foncé"
+   ],
+   "e": "L'information est exacte, mais l'impression générale est fausse."
+  }
+ ],
+ "cas_final": {
+  "texte": "Situation fictive. « Vélo Jonction » vend des vélos reconditionnés à Genève. Une enquête auprès de 200 jeunes montre que 130 trouvent le neuf trop cher et que 90 craignent une panne. Un vélo revient à 200 francs. La gérante veut une marge de 40 % sur ce coût. Elle prévoit d'écrire « Nos vélos sauvent la planète » et de « vendre plus ».",
+  "questions": [
+   {
+    "id": "f1",
+    "c": "etu",
+    "k": "t",
+    "q": "Quelle part des jeunes trouve le neuf trop cher ?",
+    "a": [
+     "65 %",
+     "45 %",
+     "130 %",
+     "70 %"
+    ],
+    "e": "130 ÷ 200 × 100 donne 65 %."
+   },
+   {
+    "id": "f2",
+    "c": "mix",
+    "k": "t",
+    "q": "Quel est le prix de vente par les coûts ?",
+    "a": [
+     "280 francs",
+     "240 francs",
+     "333 francs",
+     "120 francs"
+    ],
+    "e": "40 % de 200 font 80. 200 plus 80 donnent 280 francs."
+   },
+   {
+    "id": "f3",
+    "c": "pos",
+    "k": "t",
+    "q": "Quelle proposition de valeur répond le mieux à l'enquête ?",
+    "a": [
+     "« Pour les étudiants, un vélo révisé à petit prix, garanti un an »",
+     "« Le plaisir de rouler à Genève, chaque jour et par tous les temps »",
+     "« Notre mission est de changer la mobilité pour les générations futures »",
+     "« Des vélos pour tout le monde, avec la passion du travail bien fait »"
+    ],
+    "e": "Elle vise la cible et répond aux deux freins, le prix et la panne."
+   },
+   {
+    "id": "f4",
+    "c": "sma",
+    "k": "t",
+    "q": "Que faire des deux phrases de la gérante ?",
+    "a": [
+     "Prouver ou retirer la première, chiffrer et dater la seconde",
+     "Garder la première, supprimer tout objectif de vente",
+     "Traduire la première, écrire la seconde en plus grand",
+     "Garder les deux, car elles sont courtes et positives"
+    ],
+    "e": "La première est une allégation non prouvée. La seconde n'est pas SMART."
+   }
+  ]
+ }
+}
