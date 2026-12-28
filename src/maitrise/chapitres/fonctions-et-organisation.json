@@ -1,0 +1,991 @@
+{
+ "titre": "Les fonctions et l'organisation en entreprise",
+ "classe": "1re AFP",
+ "cours": "afp-c2",
+ "chapitre": "c1",
+ "config": {
+  "cible": 3,
+  "focus": 2,
+  "parFocus": 3,
+  "revisions": 2,
+  "ok2": 2,
+  "ok3": 3
+ },
+ "competences": [
+  {
+   "id": "fonc",
+   "nom": "Les fonctions de l'entreprise",
+   "pre": [],
+   "rappel": [
+    "Une fonction est un regroupement de tâches qui ont le même objectif.",
+    "Neuf fonctions. Direction, Finance, Achat, Production, Ressources humaines, Logistique, Communication, Vente / Marketing, Administration.",
+    "La liste change selon la taille et l'activité de l'entreprise."
+   ],
+   "lecon": {
+    "objectif": "Relier une tâche à la bonne fonction.",
+    "points": [
+     "Une fonction est un regroupement de tâches qui ont le même objectif. On dit aussi un département.",
+     "La Direction fixe les objectifs. La Finance gère l'argent. L'Achat trouve les fournisseurs. La Production fabrique. Les Ressources humaines gèrent le personnel.",
+     "La Logistique transporte et livre. La Communication transmet l'information. La Vente / Marketing s'occupe des clients. L'Administration soutient les autres fonctions."
+    ],
+    "exemple": {
+     "situation": "Au Garage du Lac, un client se plaint d'un bruit après une réparation.",
+     "etapes": [
+      "On cherche l'objectif de la tâche. Il faut s'occuper d'un client.",
+      "La fonction tournée vers les clients est la Vente / Marketing.",
+      "Traiter une réclamation relève donc de la Vente / Marketing."
+     ]
+    },
+    "guide": {
+     "id": "g-fonc",
+     "q": "Recruter un nouveau collaborateur. Quelle fonction ?",
+     "a": [
+      "Les Ressources humaines",
+      "La Finance",
+      "La Communication"
+     ],
+     "h": "Qui s'occupe du personnel ?",
+     "e": "Les Ressources humaines recrutent, accueillent et forment le personnel."
+    }
+   }
+  },
+  {
+   "id": "proche",
+   "nom": "Les fonctions à ne pas confondre",
+   "pre": [
+    "fonc"
+   ],
+   "rappel": [
+    "La Production fabrique, la Logistique déplace.",
+    "La Finance gère l'argent, les Ressources humaines gèrent les personnes.",
+    "L'Achat traite avec les fournisseurs, la Vente avec les clients."
+   ],
+   "lecon": {
+    "objectif": "Distinguer deux fonctions qui se ressemblent.",
+    "points": [
+     "Production ou Logistique ? La Production fabrique et contrôle la qualité. La Logistique transporte et livre.",
+     "Finance ou Ressources humaines ? La Finance s'occupe de l'argent, salaires versés compris. Les Ressources humaines s'occupent des personnes.",
+     "Achat ou Vente ? L'Achat traite avec les fournisseurs. La Vente traite avec les clients."
+    ],
+    "exemple": {
+     "situation": "Chaque fin de mois, une employée verse les salaires.",
+     "etapes": [
+      "Un salaire concerne une personne. On peut penser aux Ressources humaines.",
+      "La tâche est pourtant de verser de l'argent.",
+      "Verser les salaires relève de la Finance."
+     ]
+    },
+    "guide": {
+     "id": "g-proche",
+     "q": "Négocier le prix du bois avec un fournisseur. Quelle fonction ?",
+     "a": [
+      "L'Achat",
+      "La Vente / Marketing"
+     ],
+     "h": "Parle-t-on à un fournisseur ou à un client ?",
+     "e": "On traite avec un fournisseur. C'est l'Achat."
+    }
+   }
+  },
+  {
+   "id": "orga",
+   "nom": "Structurelle ou procédurale",
+   "pre": [
+    "fonc"
+   ],
+   "rappel": [
+    "L'organisation structurelle dit qui fait quoi.",
+    "L'organisation procédurale dit comment on travaille.",
+    "Structurelle, l'organigramme, la description de poste, le cahier des charges. Procédurale, les processus et les procédures."
+   ],
+   "lecon": {
+    "objectif": "Reconnaître les deux types d'organisation et leurs outils.",
+    "points": [
+     "L'organisation structurelle répond à la question « Qui fait quoi ? ».",
+     "Ses outils sont l'organigramme, la description de poste et le cahier des charges.",
+     "L'organisation procédurale répond à la question « Comment ? ». Ses outils sont les processus et les procédures."
+    ],
+    "exemple": {
+     "situation": "Lina commence son apprentissage. Elle reçoit l'organigramme et une marche à suivre pour ouvrir un dossier client.",
+     "etapes": [
+      "L'organigramme montre qui est sa responsable. Il dit qui fait quoi.",
+      "La marche à suivre explique le travail étape par étape. Elle dit comment.",
+      "L'organigramme est structurel, la marche à suivre est procédurale."
+     ]
+    },
+    "guide": {
+     "id": "g-orga",
+     "q": "Le cahier des charges liste les tâches d'un poste. Quel type d'organisation ?",
+     "a": [
+      "Structurelle",
+      "Procédurale"
+     ],
+     "h": "Dit-il qui fait quoi, ou comment on le fait ?",
+     "e": "Il dit quelles tâches reviennent à quel poste. C'est l'organisation structurelle."
+    }
+   }
+  },
+  {
+   "id": "lien",
+   "nom": "Lire un organigramme",
+   "pre": [
+    "orga"
+   ],
+   "rappel": [
+    "L'organigramme montre sous la responsabilité de qui se trouve chaque personne.",
+    "Subordination, deux niveaux différents avec autorité. Collaboration, même niveau.",
+    "Conseil, un poste sur le côté qui aide sans diriger."
+   ],
+   "lecon": {
+    "objectif": "Reconnaître les trois types de liens dans un organigramme.",
+    "points": [
+     "L'organigramme est un schéma. Il montre qui est le supérieur de qui.",
+     "Le lien de subordination relie deux niveaux différents. L'un a autorité sur l'autre.",
+     "Le lien de collaboration relie deux personnes du même niveau. Le lien de conseil relie un poste placé sur le côté, qui aide sans diriger."
+    ],
+    "exemple": {
+     "situation": "Dans un hôtel, le directeur a deux chefs sous ses ordres, la cheffe de réception et le chef de cuisine. Une juriste le conseille.",
+     "etapes": [
+      "Le directeur et le chef de cuisine sont à deux niveaux. C'est la subordination.",
+      "La cheffe de réception et le chef de cuisine sont au même niveau. C'est la collaboration.",
+      "La juriste aide sans diriger personne. C'est le conseil."
+     ]
+    },
+    "guide": {
+     "id": "g-lien",
+     "q": "Une cheffe des ventes et son vendeur. Quel lien ?",
+     "a": [
+      "Subordination",
+      "Collaboration",
+      "Conseil"
+     ],
+     "h": "Sont-ils au même niveau ?",
+     "e": "La cheffe a autorité sur le vendeur. C'est un lien de subordination."
+    }
+   }
+  },
+  {
+   "id": "proc",
+   "nom": "Le processus",
+   "pre": [
+    "orga"
+   ],
+   "rappel": [
+    "Un processus est une suite d'activités pour atteindre un but fixé à l'avance.",
+    "L'ordre des étapes compte.",
+    "On décrit un processus pour que chacun sache quoi faire et dans quel ordre."
+   ],
+   "lecon": {
+    "objectif": "Mettre les étapes d'un processus dans le bon ordre.",
+    "points": [
+     "Un processus est une suite d'activités menées pour atteindre un but fixé à l'avance.",
+     "L'ordre compte. Chaque étape prépare la suivante.",
+     "Décrire un processus permet à chacun de savoir quoi faire, même quand un collègue est absent."
+    ],
+    "exemple": {
+     "situation": "Une entreprise recrute une assistante.",
+     "etapes": [
+      "On publie le poste, puis on trie les CV et les lettres.",
+      "On présélectionne des candidats. Ils passent un premier entretien, puis des tests.",
+      "Après un deuxième entretien, on choisit. Chaque étape dépend de la précédente."
+     ]
+    },
+    "guide": {
+     "id": "g-proc",
+     "q": "Peut-on envoyer la facture avant d'avoir reçu la commande ?",
+     "a": [
+      "Non, l'ordre des étapes compte",
+      "Oui, l'ordre n'a pas d'importance"
+     ],
+     "h": "Que doit-on savoir pour écrire une facture ?",
+     "e": "Sans commande, on ne sait ni qui facturer, ni quoi. La commande vient avant."
+    }
+   }
+  },
+  {
+   "id": "inter",
+   "nom": "Les fonctions travaillent ensemble",
+   "pre": [
+    "proc"
+   ],
+   "rappel": [
+    "Un processus passe d'une fonction à l'autre. Chaque passage est une interface.",
+    "Chaque fonction attend quelque chose de la précédente.",
+    "Un retard ou une information oubliée bloque les fonctions suivantes."
+   ],
+   "lecon": {
+    "objectif": "Dire ce qu'une fonction attend d'une autre et prévoir l'effet d'un oubli.",
+    "points": [
+     "Un processus passe souvent par plusieurs fonctions. Chaque passage de l'une à l'autre s'appelle une interface.",
+     "Chaque fonction attend quelque chose de la précédente, une information, un document ou un produit.",
+     "Si une fonction oublie de transmettre, les suivantes sont bloquées. L'Achat, par exemple, se situe en amont de la Production."
+    ],
+    "exemple": {
+     "situation": "Une entreprise reçoit une commande de 20 chaises.",
+     "etapes": [
+      "La Vente enregistre la commande et transmet l'adresse et la quantité.",
+      "La Logistique attend ces informations pour livrer. Elle confirme ensuite la livraison.",
+      "La Finance attend cette confirmation pour envoyer la facture."
+     ]
+    },
+    "guide": {
+     "id": "g-inter",
+     "q": "L'Achat oublie de commander le bois. Quelle fonction est bloquée en premier ?",
+     "a": [
+      "La Production",
+      "La Communication",
+      "La Direction"
+     ],
+     "h": "Qui a besoin du bois pour travailler ?",
+     "e": "Sans bois, la Production ne peut pas fabriquer."
+    }
+   }
+  }
+ ],
+ "questions": [
+  {
+   "id": "fo1",
+   "c": "fonc",
+   "k": "b",
+   "q": "Qu'est-ce qu'une fonction dans une entreprise ?",
+   "a": [
+    "Des tâches qui ont le même objectif",
+    "Une suite d'étapes dans le bon ordre",
+    "Un schéma qui montre les chefs",
+    "Une liste de tous les employés"
+   ],
+   "e": "On parle aussi de département.",
+   "w": {
+    "1": "C'est un processus.",
+    "2": "C'est un organigramme."
+   },
+   "d": 1
+  },
+  {
+   "id": "fo2",
+   "c": "fonc",
+   "k": "b",
+   "q": "Quelle fonction est le cœur du métier ?",
+   "a": [
+    "La Production",
+    "L'Administration",
+    "La Finance",
+    "La Communication"
+   ],
+   "e": "Elle réalise le bien ou le service que l'entreprise vend."
+  },
+  {
+   "id": "fo3",
+   "c": "fonc",
+   "k": "b",
+   "q": "Fixer les objectifs et la stratégie. Quelle fonction ?",
+   "a": [
+    "La Direction",
+    "L'Administration",
+    "La Vente / Marketing",
+    "Les Ressources humaines"
+   ],
+   "e": "La Direction pilote l'entreprise."
+  },
+  {
+   "id": "fo4",
+   "c": "fonc",
+   "k": "b",
+   "type": "m",
+   "q": "À quelle fonction appartient chaque tâche ?",
+   "opts": [
+    "Administration",
+    "Communication",
+    "Achat"
+   ],
+   "items": [
+    [
+     "Tenir les agendas et archiver",
+     0
+    ],
+    [
+     "Organiser une conférence de presse",
+     1
+    ],
+    [
+     "Chercher un nouveau fournisseur",
+     2
+    ],
+    [
+     "Accueillir les visiteurs à la réception",
+     0
+    ]
+   ],
+   "e": "L'Administration soutient les autres. La Communication transmet l'information. L'Achat s'occupe des fournisseurs."
+  },
+  {
+   "id": "fo5",
+   "c": "fonc",
+   "k": "t",
+   "q": "Une marque de chocolat demande à 500 personnes quels goûts elles préfèrent. Quelle fonction s'en occupe ?",
+   "a": [
+    "La Vente / Marketing",
+    "La Production",
+    "La Communication",
+    "L'Achat"
+   ],
+   "e": "C'est une étude de marché. Elle sert à connaître les besoins des clients.",
+   "w": {
+    "1": "La Production fabriquera le chocolat, une fois le goût choisi."
+   }
+  },
+  {
+   "id": "fo6",
+   "c": "fonc",
+   "k": "t",
+   "q": "Un garage vend et répare des voitures, mais n'en fabrique pas. Que montre cet exemple ?",
+   "a": [
+    "Les fonctions varient selon l'activité",
+    "Toutes les entreprises ont les mêmes fonctions",
+    "Un garage n'est pas une entreprise",
+    "Un garage n'a aucune fonction"
+   ],
+   "e": "La liste des fonctions dépend de la taille et de l'activité."
+  },
+  {
+   "id": "fo7",
+   "c": "fonc",
+   "k": "t",
+   "q": "Un message annonce à tous les employés les nouveaux horaires. Quelle fonction le diffuse ?",
+   "a": [
+    "La Communication",
+    "La Logistique",
+    "L'Achat",
+    "La Production"
+   ],
+   "e": "La Communication informe aussi à l'interne, pas seulement le public."
+  },
+  {
+   "id": "pr1",
+   "c": "proche",
+   "k": "b",
+   "q": "Quelle est la différence entre la Production et la Logistique ?",
+   "a": [
+    "L'une fabrique, l'autre transporte et livre",
+    "L'une vend, l'autre achète",
+    "L'une gère l'argent, l'autre les personnes",
+    "Il n'y a aucune différence entre les deux"
+   ],
+   "e": "La Production fabrique. La Logistique déplace les biens.",
+   "d": 1
+  },
+  {
+   "id": "pr2",
+   "c": "proche",
+   "k": "b",
+   "q": "Avec qui l'Achat traite-t-il ?",
+   "a": [
+    "Avec les fournisseurs",
+    "Avec les clients",
+    "Avec les candidats",
+    "Avec les journalistes"
+   ],
+   "e": "La Vente, elle, traite avec les clients."
+  },
+  {
+   "id": "pr3",
+   "c": "proche",
+   "k": "b",
+   "q": "Organiser une formation pour les employés. Quelle fonction ?",
+   "a": [
+    "Les Ressources humaines",
+    "La Finance",
+    "La Production",
+    "La Logistique"
+   ],
+   "e": "La formation concerne les personnes."
+  },
+  {
+   "id": "pr4",
+   "c": "proche",
+   "k": "t",
+   "type": "m",
+   "q": "Finance ou Ressources humaines ?",
+   "opts": [
+    "Finance",
+    "Ressources humaines"
+   ],
+   "items": [
+    [
+     "Payer les impôts",
+     0
+    ],
+    [
+     "Accueillir un nouveau collègue",
+     1
+    ],
+    [
+     "Verser les salaires",
+     0
+    ],
+    [
+     "Publier une offre d'emploi",
+     1
+    ]
+   ],
+   "e": "L'argent relève de la Finance. Les personnes relèvent des Ressources humaines."
+  },
+  {
+   "id": "pr5",
+   "c": "proche",
+   "k": "t",
+   "type": "m",
+   "q": "Production ou Logistique ?",
+   "opts": [
+    "Production",
+    "Logistique"
+   ],
+   "items": [
+    [
+     "Contrôler la qualité des tables fabriquées",
+     0
+    ],
+    [
+     "Préparer la tournée du camion",
+     1
+    ],
+    [
+     "Assembler les pieds et le plateau",
+     0
+    ],
+    [
+     "Livrer les tables à Lausanne",
+     1
+    ]
+   ],
+   "e": "Fabriquer et contrôler, c'est produire. Transporter et livrer, c'est la Logistique."
+  },
+  {
+   "id": "pr6",
+   "c": "proche",
+   "k": "t",
+   "q": "Sami écrit « Le service après-vente dépend de l'Achat, car le client a acheté ». Quelle est son erreur ?",
+   "a": [
+    "Le service après-vente concerne les clients, donc la Vente",
+    "Le service après-vente concerne toujours la Finance",
+    "Le client n'a rien acheté à l'entreprise",
+    "Il n'y a aucune erreur dans sa phrase"
+   ],
+   "e": "L'Achat désigne ce que l'entreprise achète à ses fournisseurs."
+  },
+  {
+   "id": "pr7",
+   "c": "proche",
+   "k": "t",
+   "q": "Une employée décide combien gagnera un nouveau poste. Une autre verse le salaire chaque mois. Quelles fonctions, dans cet ordre ?",
+   "a": [
+    "Ressources humaines, puis Finance",
+    "Finance, puis Ressources humaines",
+    "Direction, puis Logistique",
+    "Finance pour les deux tâches"
+   ],
+   "e": "Les Ressources humaines s'occupent de la politique de rémunération. La Finance verse l'argent."
+  },
+  {
+   "id": "or1",
+   "c": "orga",
+   "k": "b",
+   "q": "À quelle question répond l'organisation structurelle ?",
+   "a": [
+    "Qui fait quoi ?",
+    "Comment fait-on ?",
+    "Combien ça coûte ?",
+    "Quand est-ce fini ?"
+   ],
+   "e": "Elle montre comment les tâches et le pouvoir sont répartis.",
+   "w": {
+    "1": "C'est la question de l'organisation procédurale."
+   },
+   "d": 1
+  },
+  {
+   "id": "or2",
+   "c": "orga",
+   "k": "b",
+   "q": "Quel outil appartient à l'organisation procédurale ?",
+   "a": [
+    "Le processus",
+    "L'organigramme",
+    "La description de poste",
+    "Le cahier des charges"
+   ],
+   "e": "Le processus dit comment on travaille. Les trois autres disent qui fait quoi."
+  },
+  {
+   "id": "or3",
+   "c": "orga",
+   "k": "b",
+   "q": "Pourquoi une entreprise s'organise-t-elle ?",
+   "a": [
+    "Pour que chacun travaille efficacement",
+    "Pour avoir le plus de chefs possible",
+    "Pour écrire davantage de documents",
+    "Pour surveiller ses clients"
+   ],
+   "e": "Une bonne organisation évite les oublis, les doublons et les pertes de temps."
+  },
+  {
+   "id": "or4",
+   "c": "orga",
+   "k": "t",
+   "type": "m",
+   "q": "Structurelle ou procédurale ?",
+   "opts": [
+    "Structurelle",
+    "Procédurale"
+   ],
+   "items": [
+    [
+     "Le schéma qui montre les chefs",
+     0
+    ],
+    [
+     "Les étapes pour traiter une réclamation",
+     1
+    ],
+    [
+     "La liste des tâches de la réceptionniste",
+     0
+    ],
+    [
+     "La marche à suivre pour commander du papier",
+     1
+    ]
+   ],
+   "e": "Qui fait quoi, c'est la structure. Comment on fait, c'est la procédure."
+  },
+  {
+   "id": "or5",
+   "c": "orga",
+   "k": "t",
+   "q": "Nora est absente. Son collègue doit ouvrir un dossier client pour la première fois. Quel document l'aide le plus ?",
+   "a": [
+    "La procédure d'ouverture d'un dossier",
+    "L'organigramme de l'entreprise",
+    "La description de son propre poste",
+    "La liste des employés"
+   ],
+   "e": "Il cherche comment faire. Il lui faut une procédure."
+  },
+  {
+   "id": "or6",
+   "c": "orga",
+   "k": "t",
+   "q": "Deux employées font la même tâche sans le savoir. Quel document faut-il d'abord vérifier ?",
+   "a": [
+    "Leurs cahiers des charges",
+    "La procédure de commande",
+    "Le plan du bâtiment",
+    "Le catalogue des produits"
+   ],
+   "e": "Le problème est de savoir qui fait quoi. Le cahier des charges fixe les tâches de chaque poste."
+  },
+  {
+   "id": "or7",
+   "c": "orga",
+   "k": "t",
+   "q": "Une entreprise a un bel organigramme, mais chacun traite les commandes à sa façon. Que lui manque-t-il ?",
+   "a": [
+    "Une procédure commune",
+    "Un deuxième organigramme",
+    "Un nouveau directeur",
+    "Des clients"
+   ],
+   "e": "L'organigramme ne dit pas comment travailler."
+  },
+  {
+   "id": "li1",
+   "c": "lien",
+   "k": "b",
+   "q": "Qu'est-ce qu'un lien de subordination ?",
+   "a": [
+    "Un lien entre deux niveaux, avec une autorité",
+    "Un lien entre deux personnes du même niveau",
+    "Un lien entre une entreprise et ses clients",
+    "Un lien entre deux étapes d'un même processus"
+   ],
+   "e": "L'un est le supérieur de l'autre.",
+   "w": {
+    "1": "C'est un lien de collaboration."
+   },
+   "d": 1
+  },
+  {
+   "id": "li2",
+   "c": "lien",
+   "k": "b",
+   "q": "Deux chefs de département sont au même niveau. Quel lien ont-ils ?",
+   "a": [
+    "Collaboration",
+    "Subordination",
+    "Conseil",
+    "Aucun lien"
+   ],
+   "e": "Ils travaillent ensemble sans autorité l'un sur l'autre."
+  },
+  {
+   "id": "li3",
+   "c": "lien",
+   "k": "b",
+   "q": "Que montre un organigramme ?",
+   "a": [
+    "Qui se trouve sous la responsabilité de qui",
+    "Les étapes à suivre pour une tâche",
+    "Le salaire de chaque collaborateur",
+    "Les produits vendus par l'entreprise"
+   ],
+   "e": "C'est un schéma de la hiérarchie."
+  },
+  {
+   "id": "li4",
+   "c": "lien",
+   "k": "t",
+   "type": "m",
+   "q": "Dans une fiduciaire, Mme Rey dirige. M. Costa et Mme Diallo sont chefs de groupe. Paul travaille avec M. Costa, qui est son chef. Quel lien ?",
+   "opts": [
+    "Subordination",
+    "Collaboration"
+   ],
+   "items": [
+    [
+     "Mme Rey et Mme Diallo",
+     0
+    ],
+    [
+     "M. Costa et Mme Diallo",
+     1
+    ],
+    [
+     "M. Costa et Paul",
+     0
+    ]
+   ],
+   "e": "Les deux chefs de groupe sont au même niveau. Les autres paires ont deux niveaux différents."
+  },
+  {
+   "id": "li5",
+   "c": "lien",
+   "k": "t",
+   "q": "Une assistante aide la directrice à préparer ses décisions. Elle ne dirige personne. Quel lien ?",
+   "a": [
+    "Conseil",
+    "Subordination de la directrice",
+    "Collaboration entre chefs",
+    "Procédure"
+   ],
+   "e": "Sur l'organigramme, ce poste est placé sur le côté."
+  },
+  {
+   "id": "li6",
+   "c": "lien",
+   "k": "t",
+   "q": "Paul veut poser une semaine de vacances. Sa cheffe directe est Mme Diallo, qui dépend de la directrice. À qui demande-t-il d'abord ?",
+   "a": [
+    "À Mme Diallo",
+    "À la directrice",
+    "À un collègue du même niveau",
+    "À l'assistante de direction"
+   ],
+   "e": "On s'adresse d'abord à son supérieur direct."
+  },
+  {
+   "id": "li7",
+   "c": "lien",
+   "k": "t",
+   "q": "Le chef de cuisine donne un ordre à la réceptionniste, qui dépend de la cheffe de réception. Pourquoi est-ce un problème ?",
+   "a": [
+    "Il n'est pas son supérieur",
+    "Il est moins âgé qu'elle",
+    "La cuisine ne parle jamais à la réception",
+    "La réceptionniste est sa supérieure"
+   ],
+   "e": "Il doit passer par la cheffe de réception, avec qui il collabore."
+  },
+  {
+   "id": "po1",
+   "c": "proc",
+   "k": "b",
+   "q": "Qu'est-ce qu'un processus ?",
+   "a": [
+    "Une suite d'activités pour atteindre un but",
+    "Un groupe de tâches du même département",
+    "Un schéma de la hiérarchie",
+    "Un contrat avec un fournisseur"
+   ],
+   "e": "Le but est fixé à l'avance.",
+   "w": {
+    "1": "C'est une fonction."
+   },
+   "d": 1
+  },
+  {
+   "id": "po2",
+   "c": "proc",
+   "k": "b",
+   "q": "Dans un recrutement, que fait-on juste après le tri des CV et des lettres ?",
+   "a": [
+    "La présélection des candidats",
+    "La publication du poste",
+    "Le deuxième entretien",
+    "La signature du contrat"
+   ],
+   "e": "On choisit d'abord les candidats que l'on veut rencontrer."
+  },
+  {
+   "id": "po3",
+   "c": "proc",
+   "k": "b",
+   "q": "Pourquoi décrire un processus par écrit ?",
+   "a": [
+    "Pour savoir quoi faire et dans quel ordre",
+    "Pour savoir qui est le chef de qui",
+    "Pour fixer le salaire des employés",
+    "Pour remplacer les employés absents"
+   ],
+   "e": "Le travail est fait de la même manière à chaque fois."
+  },
+  {
+   "id": "po4",
+   "c": "proc",
+   "k": "t",
+   "type": "m",
+   "q": "Remettez dans l'ordre le traitement du courrier du matin.",
+   "opts": [
+    "1re étape",
+    "2e étape",
+    "3e étape",
+    "4e étape"
+   ],
+   "items": [
+    [
+     "Trier les lettres par département",
+     2
+    ],
+    [
+     "Relever la boîte aux lettres",
+     0
+    ],
+    [
+     "Distribuer à chaque destinataire",
+     3
+    ],
+    [
+     "Ouvrir et dater les lettres",
+     1
+    ]
+   ],
+   "e": "On relève, on ouvre et on date, on trie, puis on distribue."
+  },
+  {
+   "id": "po5",
+   "c": "proc",
+   "k": "t",
+   "q": "Un employé livre le colis avant de vérifier la commande. Que risque-t-on ?",
+   "a": [
+    "Livrer le mauvais article",
+    "Livrer trop peu de factures",
+    "Changer d'organigramme",
+    "Rien, l'ordre ne compte pas"
+   ],
+   "e": "La vérification prépare la livraison. Sans elle, l'erreur part chez le client."
+  },
+  {
+   "id": "po6",
+   "c": "proc",
+   "k": "t",
+   "q": "Un processus de commande compte une étape inutile, une signature que personne ne lit. Que faire ?",
+   "a": [
+    "La supprimer et mettre à jour le document",
+    "La garder, un processus ne change jamais",
+    "Ajouter une deuxième signature",
+    "Supprimer tout le processus"
+   ],
+   "e": "Un processus se corrige quand une étape n'aide pas à atteindre le but."
+  },
+  {
+   "id": "po7",
+   "c": "proc",
+   "k": "t",
+   "q": "Laquelle de ces situations est un processus ?",
+   "a": [
+    "Accueillir un apprenti, du contrat au premier jour",
+    "La liste des neuf fonctions de l'entreprise",
+    "Le nom de la directrice sur l'organigramme",
+    "Le nombre de collaborateurs de l'entreprise"
+   ],
+   "e": "C'est une suite d'activités dans un ordre précis, avec un but."
+  },
+  {
+   "id": "in1",
+   "c": "inter",
+   "k": "b",
+   "q": "Qu'est-ce qu'une interface ?",
+   "a": [
+    "Le passage d'une fonction à l'autre",
+    "Le supérieur d'un département",
+    "La dernière étape d'un recrutement",
+    "Le document qui décrit un poste"
+   ],
+   "e": "À chaque passage, il faut transmettre quelque chose.",
+   "d": 1
+  },
+  {
+   "id": "in2",
+   "c": "inter",
+   "k": "b",
+   "q": "Où se situe l'Achat par rapport à la Production ?",
+   "a": [
+    "En amont, avant elle",
+    "En aval, après elle",
+    "Au-dessus, il la dirige",
+    "Il n'a aucun lien avec elle"
+   ],
+   "e": "L'Achat fournit ce dont la Production a besoin."
+  },
+  {
+   "id": "in3",
+   "c": "inter",
+   "k": "b",
+   "q": "De quoi la Logistique a-t-elle besoin pour livrer un client ?",
+   "a": [
+    "De l'adresse et de la quantité",
+    "Du CV du client",
+    "Du bilan de l'entreprise",
+    "De l'organigramme du client"
+   ],
+   "e": "La Vente lui transmet ces informations."
+  },
+  {
+   "id": "in4",
+   "c": "inter",
+   "k": "t",
+   "type": "m",
+   "q": "Une cliente commande 10 lampes. Quelle fonction s'occupe de chaque étape ?",
+   "opts": [
+    "Vente / Marketing",
+    "Logistique",
+    "Finance"
+   ],
+   "items": [
+    [
+     "Enregistrer la commande",
+     0
+    ],
+    [
+     "Livrer les lampes",
+     1
+    ],
+    [
+     "Envoyer la facture",
+     2
+    ],
+    [
+     "Contrôler le paiement",
+     2
+    ]
+   ],
+   "e": "La commande passe de la Vente à la Logistique, puis à la Finance."
+  },
+  {
+   "id": "in5",
+   "c": "inter",
+   "k": "t",
+   "q": "La Vente promet une livraison demain, sans demander à la Logistique. Le camion est déjà plein. Quel est le problème ?",
+   "a": [
+    "Les deux fonctions ne se sont pas coordonnées",
+    "La Finance n'a pas encore payé le camion",
+    "Le client a commandé trop tôt",
+    "La Logistique doit refuser tous les clients"
+   ],
+   "e": "L'information n'est pas passée à l'interface entre Vente et Logistique."
+  },
+  {
+   "id": "in6",
+   "c": "inter",
+   "k": "t",
+   "q": "La Logistique livre, mais ne prévient personne. Quelle conséquence est la plus probable ?",
+   "a": [
+    "La facture part en retard",
+    "Le client reçoit deux salaires",
+    "La Production fabrique plus vite",
+    "L'Achat perd ses fournisseurs"
+   ],
+   "e": "La Finance attend la confirmation de la livraison pour facturer."
+  },
+  {
+   "id": "in7",
+   "c": "inter",
+   "k": "t",
+   "q": "Les Ressources humaines engagent Lina pour lundi. Qui faut-il prévenir pour que son ordinateur soit prêt ?",
+   "a": [
+    "La Logistique, qui gère la maintenance informatique",
+    "La Production, qui fabrique les produits à vendre",
+    "La Vente, qui s'occupe de tous les clients",
+    "Personne, Lina s'en occupera lundi matin"
+   ],
+   "e": "Dans le dossier, la maintenance informatique relève de la Logistique. Ailleurs, un service informatique peut s'en charger."
+  }
+ ],
+ "cas_final": {
+  "texte": "Situation fictive. « Bois & Co » fabrique des étagères. La directrice, Mme Favre, a deux chefs sous ses ordres, M. Rossi à la Production et Mme Aydin à la Vente. Un lundi, Mme Aydin accepte une commande de 40 étagères pour vendredi. Elle oublie d'en parler à M. Rossi. Le mercredi, il découvre la commande. Il manque du bois.",
+  "questions": [
+   {
+    "id": "f1",
+    "c": "lien",
+    "k": "t",
+    "q": "Quel lien existe entre M. Rossi et Mme Aydin ?",
+    "a": [
+     "Collaboration",
+     "Subordination",
+     "Conseil",
+     "Aucun"
+    ],
+    "e": "Ils sont au même niveau, sous la directrice."
+   },
+   {
+    "id": "f2",
+    "c": "inter",
+    "k": "t",
+    "q": "Quelle est la cause principale du retard ?",
+    "a": [
+     "L'information n'est pas passée à la Production",
+     "La directrice a deux chefs sous ses ordres",
+     "Les étagères sont trop lourdes à livrer",
+     "La Production travaille trop lentement"
+    ],
+    "e": "L'oubli a eu lieu à l'interface entre la Vente et la Production."
+   },
+   {
+    "id": "f3",
+    "c": "proche",
+    "k": "t",
+    "q": "Quelle fonction doit trouver du bois rapidement ?",
+    "a": [
+     "L'Achat",
+     "La Vente",
+     "La Finance",
+     "La Communication"
+    ],
+    "e": "Le bois vient d'un fournisseur."
+   },
+   {
+    "id": "f4",
+    "c": "orga",
+    "k": "t",
+    "q": "Que peut créer l'entreprise pour éviter cet oubli à l'avenir ?",
+    "a": [
+     "Une procédure pour transmettre les commandes",
+     "Un nouvel organigramme avec trois chefs",
+     "Une publicité pour les étagères",
+     "Un cahier des charges pour les clients"
+    ],
+    "e": "Il faut dire comment on transmet une commande, étape par étape."
+   }
+  ]
+ }
+}

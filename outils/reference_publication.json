@@ -58,11 +58,14 @@
   "maitrise-democratie-et-medias",
   "maitrise-environnement-de-l-entreprise",
   "maitrise-flux-financiers",
+  "maitrise-fonctions-et-organisation",
   "maitrise-gerer-les-changements",
   "maitrise-journal-et-cloture",
+  "maitrise-les-assurances",
   "maitrise-marche-du-travail",
   "maitrise-mecanismes-du-marche",
   "maitrise-organisation-du-travail",
+  "maitrise-planifier-un-evenement",
   "maitrise-politiques-economiques",
   "maitrise-reponse-marketing",
   "maitrise-salaire-budget-endettement",
@@ -899,6 +902,24 @@
    "espace-cours-theme-v1",
    "espace-cours-travail-v1",
    "maitrise-reponse-marketing:v1"
+  ],
+  "ressources/maitrise-fonctions-et-organisation.html": [
+   "espace-cours-serie-v1",
+   "espace-cours-theme-v1",
+   "espace-cours-travail-v1",
+   "maitrise-fonctions-et-organisation:v1"
+  ],
+  "ressources/maitrise-les-assurances.html": [
+   "espace-cours-serie-v1",
+   "espace-cours-theme-v1",
+   "espace-cours-travail-v1",
+   "maitrise-les-assurances:v1"
+  ],
+  "ressources/maitrise-planifier-un-evenement.html": [
+   "espace-cours-serie-v1",
+   "espace-cours-theme-v1",
+   "espace-cours-travail-v1",
+   "maitrise-planifier-un-evenement:v1"
   ]
  },
  "cles_enseignant": [

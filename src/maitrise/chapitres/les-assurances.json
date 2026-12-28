@@ -1,0 +1,1260 @@
+{
+ "titre": "Les assurances",
+ "classe": "2e AFP",
+ "cours": "afp2-a",
+ "chapitre": "c1",
+ "config": {
+  "cible": 3,
+  "focus": 2,
+  "parFocus": 3,
+  "revisions": 2,
+  "ok2": 2,
+  "ok3": 3
+ },
+ "competences": [
+  {
+   "id": "voc",
+   "nom": "Les mots du contrat",
+   "pre": [],
+   "rappel": [
+    "L'assuré paie une prime. L'assureur paie en cas de sinistre.",
+    "La prime se paie régulièrement. La franchise se paie seulement en cas de sinistre.",
+    "La police est le document du contrat. La somme assurée est le montant maximal versé."
+   ],
+   "lecon": {
+    "objectif": "Comprendre les mots d'un contrat d'assurance.",
+    "points": [
+     "Une assurance protège contre les conséquences financières d'un risque. Beaucoup de personnes paient, et l'argent aide celles qui sont touchées.",
+     "L'assureur est la compagnie. L'assuré est la personne couverte. Le bénéficiaire reçoit l'argent.",
+     "La prime est payée régulièrement. La franchise est la part que l'assuré paie lui-même à chaque sinistre. La somme assurée est le montant maximal versé."
+    ],
+    "exemple": {
+     "situation": "On vole le vélo de Marco. Il vaut CHF 900.-. Sa franchise est de CHF 200.-.",
+     "etapes": [
+      "Marco est l'assuré. Sa compagnie est l'assureur.",
+      "Il paie lui-même la franchise de CHF 200.-.",
+      "L'assureur verse le reste. 900 moins 200 font CHF 700.-."
+     ]
+    },
+    "guide": {
+     "id": "g-voc",
+     "q": "Lina paie CHF 25.- chaque mois à son assurance. Comment s'appelle ce montant ?",
+     "a": [
+      "La prime",
+      "La franchise",
+      "La somme assurée"
+     ],
+     "h": "Elle paie chaque mois, même sans sinistre.",
+     "e": "La prime se paie régulièrement, qu'il y ait un sinistre ou non."
+    }
+   }
+  },
+  {
+   "id": "sin",
+   "nom": "Sinistre, réticence et faute grave",
+   "pre": [
+    "voc"
+   ],
+   "rappel": [
+    "Un sinistre est un dommage causé par un évènement soudain et imprévu.",
+    "La réticence est une fausse déclaration à la signature du contrat.",
+    "La faute grave, c'est ne pas prendre une précaution essentielle."
+   ],
+   "lecon": {
+    "objectif": "Distinguer une réticence d'une faute grave.",
+    "points": [
+     "Un sinistre est un dommage causé par un évènement soudain et imprévu.",
+     "La réticence est une fausse déclaration au moment de signer le contrat.",
+     "La faute grave arrive plus tard. L'assuré n'a pas pris une précaution essentielle. L'assureur peut réduire sa prestation."
+    ],
+    "exemple": {
+     "situation": "Yan part en vacances et laisse une fenêtre ouverte. Un voleur entre.",
+     "etapes": [
+      "Yan n'a pas menti dans son contrat. Ce n'est pas une réticence.",
+      "Il a oublié une précaution essentielle, fermer la fenêtre.",
+      "C'est une faute grave. L'assureur peut verser moins."
+     ]
+    },
+    "guide": {
+     "id": "g-sin",
+     "q": "Sara signe un contrat et cache ses trois accidents. Comment s'appelle cette faute ?",
+     "a": [
+      "Une réticence",
+      "Une faute grave"
+     ],
+     "h": "Est-ce au moment de signer ou au moment du sinistre ?",
+     "e": "Elle fait une fausse déclaration à la signature. C'est une réticence."
+    }
+   }
+  },
+  {
+   "id": "soc",
+   "nom": "Sociale ou privée, obligatoire ou facultative",
+   "pre": [
+    "voc"
+   ],
+   "rappel": [
+    "Sociale ou privée dit qui gère l'assurance.",
+    "Obligatoire ou facultative dit si l'on doit la conclure.",
+    "Une assurance privée peut être obligatoire, comme la RC véhicule."
+   ],
+   "lecon": {
+    "objectif": "Classer une assurance selon deux questions différentes.",
+    "points": [
+     "Première question, qui la gère ? L'État pour les assurances sociales, comme l'AVS. Une compagnie pour les assurances privées, comme l'assurance ménage.",
+     "Seconde question, est-elle obligatoire ? L'AVS, l'assurance maladie de base et la RC véhicule le sont. La RC privée et la casco sont facultatives.",
+     "Les deux questions sont indépendantes. La RC véhicule est privée et obligatoire."
+    ],
+    "exemple": {
+     "situation": "Léo achète un scooter.",
+     "etapes": [
+      "La RC véhicule est proposée par une compagnie. Elle est privée.",
+      "La loi impose de l'avoir. Elle est obligatoire.",
+      "La casco est privée aussi, mais Léo peut choisir. Elle est facultative."
+     ]
+    },
+    "guide": {
+     "id": "g-soc",
+     "q": "La RC privée est-elle obligatoire en Suisse ?",
+     "a": [
+      "Non, mais elle est recommandée",
+      "Oui, pour tout le monde"
+     ],
+     "h": "Ne la confondez pas avec la RC véhicule.",
+     "e": "La RC privée est facultative. Elle est fortement recommandée, car les frais peuvent être très élevés. Pour les propriétaires de chien, elle est obligatoire dans beaucoup de cantons."
+    }
+   }
+  },
+  {
+   "id": "typ",
+   "nom": "Personnes, patrimoine ou choses",
+   "pre": [
+    "soc"
+   ],
+   "rappel": [
+    "Ma santé ou mon revenu, assurance de personnes.",
+    "Mes objets, assurance de choses.",
+    "Un dommage que je cause à quelqu'un d'autre, assurance de patrimoine."
+   ],
+   "lecon": {
+    "objectif": "Trouver le type d'assurance selon ce qui est touché.",
+    "points": [
+     "On se demande toujours qui ou quoi est touché.",
+     "Ma santé ou mon revenu, c'est une assurance de personnes, comme l'AVS ou la LAMal. Mes objets, c'est une assurance de choses, comme l'assurance ménage.",
+     "Un dommage que je cause à quelqu'un d'autre, c'est une assurance de patrimoine, comme la RC privée. Elle protège ma fortune."
+    ],
+    "exemple": {
+     "situation": "Votre chien mord un voisin, qui doit aller chez le médecin.",
+     "etapes": [
+      "Ni votre santé ni vos objets ne sont touchés.",
+      "Vous devez payer les frais de quelqu'un d'autre.",
+      "C'est une assurance de patrimoine, la RC privée."
+     ]
+    },
+    "guide": {
+     "id": "g-typ",
+     "q": "Un dégât d'eau abîme votre canapé. Quel type d'assurance ?",
+     "a": [
+      "Assurance de choses",
+      "Assurance de patrimoine",
+      "Assurance de personnes"
+     ],
+     "h": "À qui appartient le canapé ?",
+     "e": "Le canapé est votre objet. C'est une assurance de choses."
+    }
+   }
+  },
+  {
+   "id": "pil",
+   "nom": "Les trois piliers",
+   "pre": [
+    "soc"
+   ],
+   "rappel": [
+    "1er pilier, l'AVS et l'AI, géré par l'État, pour les besoins vitaux.",
+    "2e pilier, la LPP, lié au travail, pour garder son niveau de vie habituel avec le 1er.",
+    "3e pilier, individuel et facultatif, pour compléter."
+   ],
+   "lecon": {
+    "objectif": "Dire à quel pilier appartient une assurance et à quoi elle sert.",
+    "points": [
+     "Le 1er pilier est l'AVS et l'AI. Géré par l'État, il couvre les besoins vitaux. Le S de AVS veut dire survivants.",
+     "Le 2e pilier est la LPP, la caisse de pension. Il concerne les salariés qui gagnent plus qu'un minimum fixé par la loi. Avec le 1er, il aide à garder son niveau de vie.",
+     "Le 3e pilier est une épargne individuelle et facultative."
+    ],
+    "exemple": {
+     "situation": "Kevin, 27 ans, travaille à plein temps dans un bureau.",
+     "etapes": [
+      "Il travaille en Suisse. Il cotise à l'AVS et à l'AI, le 1er pilier.",
+      "Il est salarié et gagne plus que le minimum. Il est aussi assuré à la LPP, le 2e pilier.",
+      "Pour le 3e pilier, c'est lui qui décide."
+     ]
+    },
+    "guide": {
+     "id": "g-pil",
+     "q": "Quel pilier est facultatif ?",
+     "a": [
+      "Le 3e pilier",
+      "Le 1er pilier",
+      "Le 2e pilier pour un salarié à plein temps"
+     ],
+     "h": "Lequel dépend d'une décision personnelle ?",
+     "e": "Le 3e pilier est une épargne individuelle. Personne n'est obligé d'en avoir un."
+    }
+   }
+  },
+  {
+   "id": "pers",
+   "nom": "Maladie, accident, chômage, perte de gain",
+   "pre": [
+    "soc"
+   ],
+   "rappel": [
+    "LAMal, les frais de maladie. LAA, les accidents des salariés.",
+    "AC, le chômage. APG, le salaire perdu pendant le service militaire ou le congé maternité, par exemple.",
+    "Franchise LAMal plus élevée, prime plus basse."
+   ],
+   "lecon": {
+    "objectif": "Choisir la bonne assurance selon la situation.",
+    "points": [
+     "La LAMal participe aux frais de maladie. L'assuré paie lui-même ses primes. Plus la franchise choisie est élevée, plus la prime est basse.",
+     "La LAA couvre les accidents des salariés, au travail (AAP) et pendant les loisirs (ANP) pour un emploi à plein temps.",
+     "L'AC verse des indemnités en cas de chômage. Les APG compensent le salaire perdu, par exemple pendant le service militaire ou le congé maternité."
+    ],
+    "exemple": {
+     "situation": "Mila travaille à plein temps. Elle se casse le bras au ski, le samedi.",
+     "etapes": [
+      "Ce n'est pas une maladie, c'est un accident.",
+      "Il arrive pendant ses loisirs. C'est un accident non professionnel (ANP).",
+      "L'assurance qui paie est la LAA de son employeur, pas la LAMal."
+     ]
+    },
+    "guide": {
+     "id": "g-pers",
+     "q": "Ahmed a la grippe et achète des médicaments. Quelle assurance participe ?",
+     "a": [
+      "La LAMal",
+      "La LAA",
+      "L'AC"
+     ],
+     "h": "La grippe est-elle une maladie ou un accident ?",
+     "e": "La grippe est une maladie. C'est la LAMal."
+    }
+   }
+  },
+  {
+   "id": "rc",
+   "nom": "Les assurances de patrimoine",
+   "pre": [
+    "typ"
+   ],
+   "rappel": [
+    "Elles paient les dommages que je cause aux autres.",
+    "RC privée dans la vie privée, RC véhicule avec un véhicule, RC entreprise au travail.",
+    "La protection juridique aide en cas de procès."
+   ],
+   "lecon": {
+    "objectif": "Choisir la bonne RC selon la situation.",
+    "points": [
+     "Celui qui cause un dommage à quelqu'un doit le réparer. La responsabilité civile (RC) paie à sa place.",
+     "RC privée dans la vie privée, aussi pour les enfants, les animaux et le logement loué. RC véhicule avec un véhicule. RC entreprise dans le travail.",
+     "La protection juridique est différente. Elle aide en cas de procès, par exemple pour payer un avocat."
+    ],
+    "exemple": {
+     "situation": "Le fils de Joana, 8 ans, casse la vitre du voisin avec son ballon.",
+     "etapes": [
+      "Le dommage touche quelqu'un d'autre, le voisin.",
+      "Il a lieu dans la vie privée, sans véhicule.",
+      "C'est la RC privée de Joana qui paie."
+     ]
+    },
+    "guide": {
+     "id": "g-rc",
+     "q": "Un serveur renverse un café sur le costume d'un client. Quelle assurance ?",
+     "a": [
+      "La RC entreprise",
+      "La RC privée",
+      "La RC véhicule"
+     ],
+     "h": "Le dommage a-t-il lieu au travail ou dans la vie privée ?",
+     "e": "Le serveur travaille. C'est la RC entreprise."
+    }
+   }
+  },
+  {
+   "id": "cho",
+   "nom": "Ménage et casco",
+   "pre": [
+    "typ"
+   ],
+   "rappel": [
+    "L'assurance ménage protège mes objets contre cinq risques.",
+    "Incendie, dégâts d'eau, évènements naturels, vol, bris de glace.",
+    "Casco partielle, je ne suis pas responsable. Casco complète, aussi quand c'est ma faute."
+   ],
+   "lecon": {
+    "objectif": "Distinguer l'assurance ménage, la casco partielle et la casco complète.",
+    "points": [
+     "L'assurance ménage protège vos objets contre cinq risques, l'incendie, les dégâts d'eau, les évènements naturels, le vol et le bris de glace.",
+     "Elle rembourse en général le prix du bien neuf.",
+     "La casco protège votre propre véhicule. Partielle, pour les dommages dont vous n'êtes pas responsable, comme la grêle ou le vol. Complète, aussi pour ceux que vous causez."
+    ],
+    "exemple": {
+     "situation": "Vous rayez votre scooter contre un mur, par une mauvaise manœuvre. Vous avez une casco partielle.",
+     "etapes": [
+      "L'objet touché est votre propre véhicule. On pense à la casco.",
+      "Vous êtes responsable du dommage.",
+      "La casco partielle ne paie pas. Il aurait fallu une casco complète."
+     ]
+    },
+    "guide": {
+     "id": "g-cho",
+     "q": "La grêle abîme la voiture garée de Nina. Quelle casco suffit ?",
+     "a": [
+      "La casco partielle",
+      "Aucune casco ne couvre la grêle"
+     ],
+     "h": "Nina est-elle responsable de la grêle ?",
+     "e": "Nina n'est pas responsable. La casco partielle suffit."
+    }
+   }
+  }
+ ],
+ "questions": [
+  {
+   "id": "vo1",
+   "c": "voc",
+   "k": "b",
+   "q": "À quoi sert une assurance ?",
+   "a": [
+    "À protéger contre les frais d'un risque",
+    "À empêcher les accidents",
+    "À gagner de l'argent chaque mois",
+    "À payer moins d'impôts"
+   ],
+   "e": "Elle n'empêche pas le risque. Elle aide à en payer les conséquences.",
+   "d": 1
+  },
+  {
+   "id": "vo2",
+   "c": "voc",
+   "k": "b",
+   "q": "Quelle est la différence entre la prime et la franchise ?",
+   "a": [
+    "La prime est régulière, la franchise liée au sinistre",
+    "La prime est liée au sinistre, la franchise régulière",
+    "La prime est payée par l'assureur, la franchise aussi",
+    "Ce sont deux mots pour le même montant"
+   ],
+   "e": "La franchise est la part que l'assuré paie lui-même à chaque sinistre."
+  },
+  {
+   "id": "vo3",
+   "c": "voc",
+   "k": "b",
+   "type": "m",
+   "q": "Associez chaque mot à sa définition.",
+   "opts": [
+    "Assureur",
+    "Assuré",
+    "Bénéficiaire"
+   ],
+   "items": [
+    [
+     "La compagnie qui fournit les prestations",
+     0
+    ],
+    [
+     "La personne qui est couverte",
+     1
+    ],
+    [
+     "La personne qui reçoit l'argent",
+     2
+    ]
+   ],
+   "e": "L'assuré est souvent aussi le bénéficiaire, mais pas toujours."
+  },
+  {
+   "id": "vo4",
+   "c": "voc",
+   "k": "t",
+   "q": "On vole l'ordinateur de Lina, assuré pour sa valeur de CHF 1'200.-. Sa franchise est de CHF 300.-. Combien verse l'assureur ?",
+   "a": [
+    "CHF 900.-",
+    "CHF 1'200.-",
+    "CHF 1'500.-",
+    "CHF 300.-"
+   ],
+   "e": "1'200 moins 300 font CHF 900.-.",
+   "w": {
+    "3": "C'est la part que Lina paie elle-même."
+   }
+  },
+  {
+   "id": "vo5",
+   "c": "voc",
+   "k": "t",
+   "q": "Un dégât coûte CHF 150.-. La franchise est de CHF 200.-. Que verse l'assureur ?",
+   "a": [
+    "Rien, le dégât est sous la franchise",
+    "CHF 150.-, tout le dégât",
+    "CHF 50.-, la différence",
+    "CHF 350.-, les deux montants"
+   ],
+   "e": "L'assuré paie lui-même jusqu'à CHF 200.-. Le dégât coûte moins."
+  },
+  {
+   "id": "vo6",
+   "c": "voc",
+   "k": "t",
+   "q": "Paul a une assurance vie. À son décès, sa fille reçoit l'argent. Quel est le rôle de sa fille ?",
+   "a": [
+    "Bénéficiaire",
+    "Assurée",
+    "Assureur",
+    "Témoin"
+   ],
+   "e": "Paul est l'assuré, car c'est sa vie qui est couverte."
+  },
+  {
+   "id": "vo7",
+   "c": "voc",
+   "k": "t",
+   "q": "La somme assurée de Paul est de CHF 20'000.-. Un incendie détruit pour CHF 30'000.- de meubles. Que peut-il recevoir au maximum ?",
+   "a": [
+    "CHF 20'000.-",
+    "CHF 30'000.-",
+    "CHF 50'000.-",
+    "CHF 10'000.-"
+   ],
+   "e": "La somme assurée est un plafond. Paul était mal assuré."
+  },
+  {
+   "id": "si1",
+   "c": "sin",
+   "k": "b",
+   "q": "Qu'est-ce qu'un sinistre ?",
+   "a": [
+    "Un dommage soudain et imprévu",
+    "Un document du contrat",
+    "Une somme payée chaque mois",
+    "Une fausse déclaration"
+   ],
+   "e": "Un vol ou un incendie en sont des exemples.",
+   "d": 1
+  },
+  {
+   "id": "si2",
+   "c": "sin",
+   "k": "b",
+   "q": "Quand a lieu une réticence ?",
+   "a": [
+    "À la signature du contrat",
+    "Au moment du vol",
+    "Après le remboursement",
+    "Chaque mois"
+   ],
+   "e": "C'est une fausse déclaration faite en concluant le contrat."
+  },
+  {
+   "id": "si3",
+   "c": "sin",
+   "k": "b",
+   "q": "Que peut faire l'assureur en cas de faute grave ?",
+   "a": [
+    "Réduire ce qu'il verse",
+    "Doubler ce qu'il verse",
+    "Garder l'objet volé",
+    "Rien du tout"
+   ],
+   "e": "L'assuré n'a pas pris une précaution essentielle."
+  },
+  {
+   "id": "si4",
+   "c": "sin",
+   "k": "t",
+   "type": "m",
+   "q": "Réticence ou faute grave ?",
+   "opts": [
+    "Réticence",
+    "Faute grave"
+   ],
+   "items": [
+    [
+     "Laisser les clés sur la voiture dans la rue",
+     1
+    ],
+    [
+     "Cacher une maladie dans le questionnaire du contrat",
+     0
+    ],
+    [
+     "Partir en laissant une bougie allumée",
+     1
+    ],
+    [
+     "Mentir sur son âge en signant",
+     0
+    ]
+   ],
+   "e": "Mentir à la signature, c'est la réticence. Être très imprudent, c'est la faute grave."
+  },
+  {
+   "id": "si5",
+   "c": "sin",
+   "k": "t",
+   "q": "La foudre détruit le téléviseur d'Inès, qui avait tout fait correctement. De quoi s'agit-il ?",
+   "a": [
+    "D'un simple sinistre",
+    "D'une faute grave",
+    "D'une réticence",
+    "D'une franchise"
+   ],
+   "e": "L'évènement est soudain et Inès n'a rien fait de faux."
+  },
+  {
+   "id": "si6",
+   "c": "sin",
+   "k": "t",
+   "q": "Un ami conseille à Léo de ne pas parler de son ancien accident dans le questionnaire. Que risque Léo ?",
+   "a": [
+    "De perdre sa couverture",
+    "De payer une prime trop élevée",
+    "De devenir l'assureur",
+    "Rien, personne ne vérifie"
+   ],
+   "e": "L'assureur peut mettre fin au contrat s'il découvre la fausse déclaration."
+  },
+  {
+   "id": "si7",
+   "c": "sin",
+   "k": "t",
+   "q": "Sami oublie une casserole sur le feu et sort deux heures. Un incendie éclate. Pourquoi l'assureur pourrait-il payer moins ?",
+   "a": [
+    "Sami a commis une faute grave",
+    "Sami a fait une réticence",
+    "Un incendie n'est pas un sinistre",
+    "Sami a payé sa prime trop tôt"
+   ],
+   "e": "Éteindre la plaque avant de sortir est une précaution essentielle."
+  },
+  {
+   "id": "so1",
+   "c": "soc",
+   "k": "b",
+   "q": "Que veut dire « assurance sociale » ?",
+   "a": [
+    "Elle est gérée par l'État",
+    "Elle est vendue par une compagnie",
+    "Elle est toujours facultative",
+    "Elle protège les objets"
+   ],
+   "e": "L'AVS, l'AI et l'assurance chômage en sont des exemples.",
+   "d": 1
+  },
+  {
+   "id": "so2",
+   "c": "soc",
+   "k": "b",
+   "q": "Laquelle de ces assurances est obligatoire pour un propriétaire de scooter ?",
+   "a": [
+    "La RC véhicule",
+    "La casco partielle",
+    "La protection juridique",
+    "La casco complète"
+   ],
+   "e": "Elle paie les dommages causés aux autres."
+  },
+  {
+   "id": "so3",
+   "c": "soc",
+   "k": "b",
+   "q": "Qui doit avoir une assurance maladie de base (LAMal) ?",
+   "a": [
+    "Toute personne qui réside en Suisse",
+    "Seulement les salariés",
+    "Seulement les adultes",
+    "Seulement les personnes malades"
+   ],
+   "e": "Chaque personne est assurée, même un nouveau-né."
+  },
+  {
+   "id": "so4",
+   "c": "soc",
+   "k": "t",
+   "type": "m",
+   "q": "Obligatoire ou facultative ?",
+   "opts": [
+    "Obligatoire",
+    "Facultative"
+   ],
+   "items": [
+    [
+     "AVS",
+     0
+    ],
+    [
+     "RC privée",
+     1
+    ],
+    [
+     "Assurance maladie de base",
+     0
+    ],
+    [
+     "Protection juridique",
+     1
+    ]
+   ],
+   "e": "Une assurance facultative peut quand même être très utile."
+  },
+  {
+   "id": "so5",
+   "c": "soc",
+   "k": "t",
+   "q": "Un élève dit « La RC véhicule est obligatoire, donc c'est une assurance sociale ». Quelle est son erreur ?",
+   "a": [
+    "Il confond qui la gère et si on doit l'avoir",
+    "Il confond la prime et la franchise",
+    "La RC véhicule est en fait facultative",
+    "Il n'y a aucune erreur dans sa phrase"
+   ],
+   "e": "Elle est obligatoire, mais proposée par des compagnies privées."
+  },
+  {
+   "id": "so6",
+   "c": "soc",
+   "k": "t",
+   "q": "Aïcha, 19 ans, commence son premier emploi à Genève. Doit-elle cotiser à l'AVS ?",
+   "a": [
+    "Oui, car elle travaille en Suisse",
+    "Non, elle est trop jeune",
+    "Seulement si elle le souhaite",
+    "Seulement à partir de 25 ans"
+   ],
+   "e": "L'AVS est obligatoire pour les personnes qui travaillent en Suisse."
+  },
+  {
+   "id": "so7",
+   "c": "soc",
+   "k": "t",
+   "q": "Une RC privée coûte peu. Un accident causé à vélo peut coûter très cher. Que peut-on en conclure ?",
+   "a": [
+    "Une assurance facultative peut être très utile",
+    "Une assurance facultative ne sert jamais à rien",
+    "La RC privée est obligatoire à vélo",
+    "Il faut arrêter de faire du vélo"
+   ],
+   "e": "Facultatif ne veut pas dire inutile."
+  },
+  {
+   "id": "ty1",
+   "c": "typ",
+   "k": "b",
+   "q": "Que protège une assurance de choses ?",
+   "a": [
+    "Mes objets",
+    "Ma santé",
+    "Les objets des autres",
+    "Mon salaire"
+   ],
+   "e": "L'assurance ménage et la casco sont des assurances de choses.",
+   "d": 1
+  },
+  {
+   "id": "ty2",
+   "c": "typ",
+   "k": "b",
+   "q": "L'AVS est une assurance…",
+   "a": [
+    "De personnes",
+    "De choses",
+    "De patrimoine",
+    "De véhicules"
+   ],
+   "e": "Elle couvre la vieillesse et le décès."
+  },
+  {
+   "id": "ty3",
+   "c": "typ",
+   "k": "b",
+   "q": "Dans ce chapitre, que veut dire « patrimoine » ?",
+   "a": [
+    "La fortune de l'assuré",
+    "Les monuments de la ville",
+    "Le salaire du mois",
+    "La santé de la famille"
+   ],
+   "e": "L'assurance de patrimoine évite de payer avec sa propre fortune."
+  },
+  {
+   "id": "ty4",
+   "c": "typ",
+   "k": "t",
+   "type": "m",
+   "q": "Quel type d'assurance ?",
+   "opts": [
+    "Personnes",
+    "Patrimoine",
+    "Choses"
+   ],
+   "items": [
+    [
+     "On vole votre téléphone chez vous",
+     2
+    ],
+    [
+     "Votre fils raye une voiture garée",
+     1
+    ],
+    [
+     "Vous êtes malade une semaine",
+     0
+    ],
+    [
+     "Vous prenez votre retraite",
+     0
+    ]
+   ],
+   "e": "Moi, les autres, ou mes objets. La question est toujours la même."
+  },
+  {
+   "id": "ty5",
+   "c": "typ",
+   "k": "t",
+   "q": "Chez un ami, vous renversez de l'eau sur son ordinateur. Pourquoi n'est-ce pas une assurance de choses ?",
+   "a": [
+    "L'ordinateur n'est pas à vous",
+    "L'ordinateur n'est pas une chose",
+    "L'eau n'est pas un risque",
+    "Votre ami est aussi assuré"
+   ],
+   "e": "C'est un dommage causé à quelqu'un d'autre, donc une assurance de patrimoine."
+  },
+  {
+   "id": "ty6",
+   "c": "typ",
+   "k": "t",
+   "q": "Une « ménage RC » réunit quels deux types d'assurances ?",
+   "a": [
+    "Choses et patrimoine",
+    "Personnes et choses",
+    "Personnes et patrimoine",
+    "Deux assurances de choses"
+   ],
+   "e": "Le ménage protège vos objets. La RC paie les dommages que vous causez."
+  },
+  {
+   "id": "ty7",
+   "c": "typ",
+   "k": "t",
+   "q": "Un incendie détruit votre canapé et vous brûle la main. Combien de types d'assurances sont concernés ?",
+   "a": [
+    "Deux, choses et personnes",
+    "Un seul, choses",
+    "Un seul, personnes",
+    "Trois, avec le patrimoine"
+   ],
+   "e": "Le canapé est un objet, la main concerne votre santé."
+  },
+  {
+   "id": "pi1",
+   "c": "pil",
+   "k": "b",
+   "q": "De quelles assurances se compose surtout le 1er pilier ?",
+   "a": [
+    "L'AVS et l'AI",
+    "La LPP et le 3a",
+    "La LAMal et la LAA",
+    "La RC et la casco"
+   ],
+   "e": "Elles sont gérées par l'État.",
+   "d": 1
+  },
+  {
+   "id": "pi2",
+   "c": "pil",
+   "k": "b",
+   "q": "Comment appelle-t-on aussi le 2e pilier ?",
+   "a": [
+    "La prévoyance professionnelle",
+    "La prévoyance individuelle",
+    "L'assurance maladie",
+    "L'assurance chômage"
+   ],
+   "e": "La LPP est liée au travail salarié."
+  },
+  {
+   "id": "pi3",
+   "c": "pil",
+   "k": "b",
+   "q": "Que veut dire le S de AVS ?",
+   "a": [
+    "Survivants",
+    "Salariés",
+    "Santé",
+    "Suisse"
+   ],
+   "e": "L'AVS verse aussi des rentes de survivants, par exemple aux orphelins."
+  },
+  {
+   "id": "pi4",
+   "c": "pil",
+   "k": "t",
+   "type": "m",
+   "q": "À quel pilier appartient chaque élément ?",
+   "opts": [
+    "1er pilier",
+    "2e pilier",
+    "3e pilier"
+   ],
+   "items": [
+    [
+     "La rente d'orphelin de Tom",
+     0
+    ],
+    [
+     "La caisse de pension de l'entreprise",
+     1
+    ],
+    [
+     "L'épargne volontaire de Kevin sur un compte 3a",
+     2
+    ],
+    [
+     "La rente d'invalidité versée par l'État",
+     0
+    ]
+   ],
+   "e": "L'État, le travail, puis le choix personnel."
+  },
+  {
+   "id": "pi5",
+   "c": "pil",
+   "k": "t",
+   "q": "Après un grave accident, Inès ne pourra plus jamais travailler. Quelle assurance du 1er pilier l'aide ?",
+   "a": [
+    "L'AI",
+    "L'AVS",
+    "L'AC",
+    "La LAMal"
+   ],
+   "e": "L'AI verse des rentes d'invalidité et aide aussi à retrouver un travail quand c'est possible."
+  },
+  {
+   "id": "pi6",
+   "c": "pil",
+   "k": "t",
+   "q": "Une collègue dit « J'ai l'AVS, je garderai donc tout mon salaire à la retraite ». Que lui répondre ?",
+   "a": [
+    "L'AVS couvre seulement les besoins vitaux",
+    "L'AVS verse toujours plus que le salaire",
+    "L'AVS n'existe que pour les indépendants",
+    "L'AVS est versée seulement aux malades"
+   ],
+   "e": "C'est pour cela que le 2e et le 3e pilier existent."
+  },
+  {
+   "id": "pi7",
+   "c": "pil",
+   "k": "t",
+   "q": "Sur sa fiche de salaire, Kevin voit une déduction AVS. Qui paie l'autre part ?",
+   "a": [
+    "Son employeur",
+    "Sa commune",
+    "Sa banque",
+    "Personne"
+   ],
+   "e": "Pour un salarié, la cotisation est partagée avec l'employeur."
+  },
+  {
+   "id": "pe1",
+   "c": "pers",
+   "k": "b",
+   "q": "Quelle assurance participe aux frais de maladie ?",
+   "a": [
+    "La LAMal",
+    "La LAA",
+    "L'AC",
+    "L'AVS"
+   ],
+   "e": "Le M de LAMal fait penser à maladie.",
+   "d": 1
+  },
+  {
+   "id": "pe2",
+   "c": "pers",
+   "k": "b",
+   "q": "Que veut dire ANP ?",
+   "a": [
+    "Accident non professionnel",
+    "Assurance nationale privée",
+    "Allocation non payée",
+    "Accident au niveau personnel"
+   ],
+   "e": "Il arrive pendant les loisirs."
+  },
+  {
+   "id": "pe3",
+   "c": "pers",
+   "k": "b",
+   "q": "On choisit une franchise LAMal plus élevée. Que devient la prime ?",
+   "a": [
+    "Elle baisse",
+    "Elle augmente",
+    "Elle ne change pas",
+    "Elle disparaît"
+   ],
+   "e": "En échange, on paie soi-même une plus grande part des frais."
+  },
+  {
+   "id": "pe4",
+   "c": "pers",
+   "k": "t",
+   "type": "m",
+   "q": "Quelle assurance dans chaque situation ?",
+   "opts": [
+    "LAMal",
+    "LAA",
+    "AC",
+    "APG"
+   ],
+   "items": [
+    [
+     "Lucie perd son emploi",
+     2
+    ],
+    [
+     "Jana est en congé maternité",
+     3
+    ],
+    [
+     "Un salarié à plein temps tombe dans l'escalier du bureau",
+     1
+    ],
+    [
+     "Ahmed a une angine",
+     0
+    ]
+   ],
+   "e": "On cherche d'abord la cause, maladie, accident, chômage ou perte de salaire."
+  },
+  {
+   "id": "pe5",
+   "c": "pers",
+   "k": "t",
+   "q": "Une employée à plein temps se blesse en jouant au foot le dimanche. Quel type d'accident ?",
+   "a": [
+    "Non professionnel, couvert par la LAA",
+    "Professionnel, couvert par la LAA",
+    "Non professionnel, jamais couvert",
+    "Professionnel, couvert par la LAMal"
+   ],
+   "e": "C'est pendant ses loisirs. La LAA couvre aussi ce cas pour un emploi à plein temps."
+  },
+  {
+   "id": "pe6",
+   "c": "pers",
+   "k": "t",
+   "q": "Nora est souvent malade et va beaucoup chez le médecin. Une franchise très élevée est-elle un bon choix ?",
+   "a": [
+    "Non, elle paierait beaucoup de frais elle-même",
+    "Oui, car sa prime serait plus élevée",
+    "Oui, car l'assurance paierait tout",
+    "Non, car la franchise est interdite"
+   ],
+   "e": "Une franchise élevée convient plutôt à une personne qui a peu de frais et de l'argent de côté."
+  },
+  {
+   "id": "pe7",
+   "c": "pers",
+   "k": "t",
+   "q": "Un apprenti cherche ses primes d'assurance maladie sur sa fiche de salaire. Il ne les trouve pas. Pourquoi ?",
+   "a": [
+    "L'assuré les paie lui-même à sa caisse",
+    "Son employeur a fait une erreur de calcul",
+    "Les apprentis ne sont pas assurés",
+    "Elles sont cachées dans l'AVS"
+   ],
+   "e": "L'AVS et l'assurance chômage sont déduites du salaire, pas la LAMal."
+  },
+  {
+   "id": "rc1",
+   "c": "rc",
+   "k": "b",
+   "q": "Que paie une assurance responsabilité civile (RC) ?",
+   "a": [
+    "Les dommages que je cause aux autres",
+    "Les dommages à mes propres objets",
+    "Mes frais de maladie",
+    "Ma rente de vieillesse"
+   ],
+   "e": "Autrui veut dire les autres. C'est le mot clé de la RC.",
+   "d": 1
+  },
+  {
+   "id": "rc2",
+   "c": "rc",
+   "k": "b",
+   "q": "Quelle assurance aide à payer un avocat ?",
+   "a": [
+    "La protection juridique",
+    "La RC privée",
+    "La casco",
+    "L'assurance ménage"
+   ],
+   "e": "Elle prend en charge des frais de justice."
+  },
+  {
+   "id": "rc3",
+   "c": "rc",
+   "k": "b",
+   "q": "La RC véhicule paie-t-elle la réparation de votre propre voiture ?",
+   "a": [
+    "Non, seulement les dommages aux autres",
+    "Oui, toujours",
+    "Oui, si la voiture est neuve",
+    "Non, seulement le vol"
+   ],
+   "e": "Pour votre propre voiture, il faut une casco."
+  },
+  {
+   "id": "rc4",
+   "c": "rc",
+   "k": "t",
+   "type": "m",
+   "q": "Quelle assurance paie ?",
+   "opts": [
+    "RC privée",
+    "RC véhicule",
+    "RC entreprise"
+   ],
+   "items": [
+    [
+     "En jouant, vous cassez le téléphone d'un camarade",
+     0
+    ],
+    [
+     "En scooter, Martina renverse un piéton",
+     1
+    ],
+    [
+     "Un mécanicien abîme le moteur d'un client",
+     2
+    ],
+    [
+     "Le chat de Lisa griffe un enfant",
+     0
+    ]
+   ],
+   "e": "Vie privée, véhicule ou travail. On regarde où le dommage a lieu."
+  },
+  {
+   "id": "rc5",
+   "c": "rc",
+   "k": "t",
+   "q": "Mehdi quitte son appartement loué. Il a abîmé le parquet. Quelle assurance peut payer ?",
+   "a": [
+    "Sa RC privée, comme locataire",
+    "Son assurance ménage, comme propriétaire",
+    "Sa RC véhicule",
+    "Sa protection juridique"
+   ],
+   "e": "Le parquet appartient au propriétaire. Mehdi a causé un dommage à quelqu'un d'autre."
+  },
+  {
+   "id": "rc6",
+   "c": "rc",
+   "k": "t",
+   "q": "Sofia conteste son licenciement au tribunal. Une collègue lui dit d'appeler sa RC privée. A-t-elle raison ?",
+   "a": [
+    "Non, il faut une protection juridique",
+    "Oui, car c'est un problème privé",
+    "Oui, car elle a causé un dommage",
+    "Non, il faut une casco complète"
+   ],
+   "e": "Sofia n'a causé de dommage à personne. Elle a besoin d'aide dans un procès."
+  },
+  {
+   "id": "rc7",
+   "c": "rc",
+   "k": "t",
+   "q": "Un livreur en camionnette de l'entreprise abîme une voiture garée. Quelle assurance paie la voiture ?",
+   "a": [
+    "La RC véhicule de la camionnette",
+    "La RC privée du livreur",
+    "L'assurance ménage du livreur",
+    "La casco de la camionnette"
+   ],
+   "e": "Le dommage est causé avec un véhicule. La casco protégerait seulement la camionnette."
+  },
+  {
+   "id": "ch1",
+   "c": "cho",
+   "k": "b",
+   "q": "Lequel n'est pas un risque couvert par l'assurance ménage ?",
+   "a": [
+    "Le chômage",
+    "L'incendie",
+    "Le vol",
+    "Les dégâts d'eau"
+   ],
+   "e": "Les cinq risques sont l'incendie, les dégâts d'eau, les évènements naturels, le vol et le bris de glace.",
+   "d": 1
+  },
+  {
+   "id": "ch2",
+   "c": "cho",
+   "k": "b",
+   "q": "Quelle casco paie un dommage que vous avez causé à votre voiture ?",
+   "a": [
+    "La casco complète",
+    "La casco partielle",
+    "Les deux",
+    "Aucune"
+   ],
+   "e": "La casco partielle couvre seulement les dommages dont vous n'êtes pas responsable."
+  },
+  {
+   "id": "ch3",
+   "c": "cho",
+   "k": "b",
+   "q": "De quoi dépend la prime de l'assurance ménage ?",
+   "a": [
+    "De la valeur des biens",
+    "Du salaire",
+    "De l'âge des enfants",
+    "Du nombre d'amis"
+   ],
+   "e": "Plus les biens valent cher, plus la prime est élevée."
+  },
+  {
+   "id": "ch4",
+   "c": "cho",
+   "k": "t",
+   "type": "m",
+   "q": "Quelle assurance paie ?",
+   "opts": [
+    "Ménage",
+    "Casco partielle",
+    "Casco complète"
+   ],
+   "items": [
+    [
+     "Un incendie détruit vos meubles",
+     0
+    ],
+    [
+     "On vole votre voiture",
+     1
+    ],
+    [
+     "Vous reculez dans un poteau avec votre voiture",
+     2
+    ],
+    [
+     "Un tuyau éclate et abîme votre tapis",
+     0
+    ]
+   ],
+   "e": "Vos objets, c'est le ménage. Votre véhicule, c'est la casco, partielle ou complète selon la responsabilité."
+  },
+  {
+   "id": "ch5",
+   "c": "cho",
+   "k": "t",
+   "q": "Léo veut être le mieux couvert possible avec son scooter neuf. Que conclure ?",
+   "a": [
+    "Une RC véhicule et une casco complète",
+    "Une casco complète sans RC véhicule",
+    "Une RC privée et une assurance ménage",
+    "Une RC véhicule et une casco partielle"
+   ],
+   "e": "La RC véhicule paie les autres, la casco complète paie son scooter dans tous les cas couverts."
+  },
+  {
+   "id": "ch6",
+   "c": "cho",
+   "k": "t",
+   "q": "Une voiture de quinze ans vaut CHF 1'500.-. La casco complète coûte CHF 900.- par an. Que peut-on se demander ?",
+   "a": [
+    "Si la casco vaut encore son prix",
+    "Si la RC véhicule est encore obligatoire",
+    "Si la voiture est un objet",
+    "Si la franchise existe encore"
+   ],
+   "e": "En deux ans, les primes dépassent la valeur de la voiture. La RC véhicule reste obligatoire."
+  },
+  {
+   "id": "ch7",
+   "c": "cho",
+   "k": "t",
+   "q": "Votre téléphone tombe et l'écran se casse. L'assurance ménage du cours paie-t-elle ?",
+   "a": [
+    "Non, une chute n'est pas un des cinq risques",
+    "Oui, elle couvre tout ce qui m'appartient",
+    "Oui, un écran est toujours un bris de glace",
+    "Non, car un téléphone n'est pas un objet"
+   ],
+   "e": "Certaines compagnies proposent une couverture en plus. On vérifie toujours son contrat."
+  }
+ ],
+ "cas_final": {
+  "texte": "Situation fictive. Mina, 22 ans, travaille à plein temps à Genève. Elle recule avec sa voiture et heurte celle de son voisin. Les deux voitures sont abîmées. Mina a une RC véhicule et une casco partielle. La réparation de la voiture du voisin coûte CHF 1'800.-, celle de Mina CHF 1'100.-. Le soir, un tuyau éclate et abîme son canapé.",
+  "questions": [
+   {
+    "id": "f1",
+    "c": "rc",
+    "k": "t",
+    "q": "Quelle assurance paie la voiture du voisin ?",
+    "a": [
+     "La RC véhicule de Mina",
+     "La casco partielle de Mina",
+     "La RC privée de Mina",
+     "L'assurance ménage du voisin"
+    ],
+    "e": "Mina a causé un dommage à quelqu'un d'autre avec un véhicule."
+   },
+   {
+    "id": "f2",
+    "c": "cho",
+    "k": "t",
+    "q": "Qui paie la réparation de la voiture de Mina ?",
+    "a": [
+     "Mina elle-même",
+     "Sa casco partielle",
+     "Sa RC véhicule",
+     "L'assurance du voisin"
+    ],
+    "e": "Elle est responsable du dommage. Il aurait fallu une casco complète."
+   },
+   {
+    "id": "f3",
+    "c": "voc",
+    "k": "t",
+    "q": "Mina a une assurance ménage avec une franchise de CHF 200.-. Le canapé coûte CHF 850.- neuf. Que reçoit-elle ?",
+    "a": [
+     "CHF 650.-",
+     "CHF 850.-",
+     "CHF 1'050.-",
+     "CHF 200.-"
+    ],
+    "e": "Un dégât d'eau est couvert. 850 moins 200 font CHF 650.-."
+   },
+   {
+    "id": "f4",
+    "c": "soc",
+    "k": "t",
+    "q": "Laquelle de ses assurances était-elle obligée d'avoir ?",
+    "a": [
+     "La RC véhicule",
+     "La casco partielle",
+     "L'assurance ménage à Genève",
+     "Aucune des trois"
+    ],
+    "e": "La casco est facultative. L'assurance ménage l'est aussi dans la plupart des cantons, dont Genève."
+   }
+  ]
+ }
+}

@@ -665,6 +665,14 @@
          "url": "ressources/flashcards-afp-c2.html#c1",
          "date": "11.12.2026",
          "duree": "10 min"
+        },
+        {
+         "id": "rbec24ae3",
+         "titre": "Mode maîtrise, Fonctions et organisation",
+         "type": "revision",
+         "url": "ressources/maitrise-fonctions-et-organisation.html",
+         "date": "28.12.2026",
+         "duree": "10 min par séance"
         }
        ]
       },
@@ -732,6 +740,14 @@
          "url": "ressources/flashcards-afp-d1.html#c1",
          "date": "11.12.2026",
          "duree": "10 min"
+        },
+        {
+         "id": "rbec24aff",
+         "titre": "Mode maîtrise, Planifier un évènement",
+         "type": "revision",
+         "url": "ressources/maitrise-planifier-un-evenement.html",
+         "date": "28.12.2026",
+         "duree": "10 min par séance"
         }
        ]
       },
@@ -775,6 +791,14 @@
          "url": "ressources/flashcards-afp2-a.html#c1",
          "date": "11.12.2026",
          "duree": "10 min"
+        },
+        {
+         "id": "rbec24b1a",
+         "titre": "Mode maîtrise, Les assurances",
+         "type": "revision",
+         "url": "ressources/maitrise-les-assurances.html",
+         "date": "28.12.2026",
+         "duree": "10 min par séance"
         }
        ]
       },
@@ -2479,11 +2503,6 @@
  "annonces": [],
  "journal": [
   {
-   "quand": "2026-11-09T16:08:06.285Z",
-   "resume": "Textes, ordre ou réglages modifiés",
-   "par": "u_ZkQTWdJ5dVa8Sg5oXuDSeA"
-  },
-  {
    "quand": "2026-11-09T16:08:39.404Z",
    "resume": "Textes, ordre ou réglages modifiés",
    "par": "u_ZkQTWdJ5dVa8Sg5oXuDSeA"
@@ -2635,6 +2654,18 @@
   {
    "quand": "2026-12-28T22:11:50.000Z",
    "resume": "1 ressource ajoutée (Mode maîtrise, Les flux financiers)"
+  },
+  {
+   "quand": "2026-12-28T22:25:33.000Z",
+   "resume": "1 ressource ajoutée (Mode maîtrise, Fonctions et organisation)"
+  },
+  {
+   "quand": "2026-12-28T22:25:33.000Z",
+   "resume": "1 ressource ajoutée (Mode maîtrise, Planifier un évènement)"
+  },
+  {
+   "quand": "2026-12-28T22:25:33.000Z",
+   "resume": "1 ressource ajoutée (Mode maîtrise, Les assurances)"
   }
  ]
 }
