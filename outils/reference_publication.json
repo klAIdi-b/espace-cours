@@ -16,6 +16,7 @@
   "entrainement-environnement-proche",
   "entrainement-journal-et-cloture",
   "entrainement-organisation-du-travail",
+  "entrainement-recherche-information",
   "entrainement-salaire-budget-endettement",
   "erreur-de-livraison",
   "erreur-de-livraison-exercice",
@@ -34,6 +35,7 @@
   "flashcards-cfc-dco-e3",
   "flashcards-cfc-finances",
   "flashcards-cfc-organisation",
+  "flashcards-cfc-recherche",
   "flashcards-prequalifiant-cg1-cg2",
   "flashcards-prequalifiant-cg3",
   "flashcards-prequalifiant-cg4",
@@ -64,6 +66,7 @@
   "maitrise-mecanismes-du-marche",
   "maitrise-organisation-du-travail",
   "maitrise-politiques-economiques",
+  "maitrise-recherche-information",
   "maitrise-reponse-marketing",
   "maitrise-salaire-budget-endettement",
   "mini-jeux-afp",
@@ -132,6 +135,7 @@
   "cfc-mini-jeux-3e",
   "cfc-organisation",
   "cfc-r3",
+  "cfc-recherche",
   "fiscalab",
   "mp-finances-comptabilite",
   "prequalifiant-au-bureau",
@@ -165,6 +169,7 @@
    "entrainement-contrats:v1",
    "entrainement-journal-et-cloture:v1",
    "entrainement-organisation-du-travail:v1",
+   "entrainement-recherche-information:v1",
    "entrainement-salaire-budget-endettement:v1",
    "espace-cours-avant-import-v1",
    "espace-cours-classe-v1",
@@ -193,6 +198,7 @@
    "flashcards-cfc-dco-e3:v1",
    "flashcards-cfc-finances:v1",
    "flashcards-cfc-organisation:v1",
+   "flashcards-cfc-recherche:v1",
    "flashcards-prequalifiant-cg1-cg2:v1",
    "flashcards-prequalifiant-cg3:v1",
    "flashcards-prequalifiant-cg4:v1",
@@ -899,6 +905,25 @@
    "espace-cours-theme-v1",
    "espace-cours-travail-v1",
    "maitrise-reponse-marketing:v1"
+  ],
+  "ressources/entrainement-recherche-information.html": [
+   "entrainement-recherche-information:v1",
+   "espace-cours-serie-v1",
+   "espace-cours-theme-v1",
+   "espace-cours-travail-v1"
+  ],
+  "ressources/flashcards-cfc-recherche.html": [
+   "espace-cours-rdj-v1",
+   "espace-cours-serie-v1",
+   "espace-cours-theme-v1",
+   "espace-cours-travail-v1",
+   "flashcards-cfc-recherche:v1"
+  ],
+  "ressources/maitrise-recherche-information.html": [
+   "espace-cours-serie-v1",
+   "espace-cours-theme-v1",
+   "espace-cours-travail-v1",
+   "maitrise-recherche-information:v1"
   ]
  },
  "cles_enseignant": [

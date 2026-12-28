@@ -2045,6 +2045,49 @@
      ]
     },
     {
+     "id": "cfc-recherche",
+     "titre": "Recherche d'information",
+     "classe": "1re CFC",
+     "matiere": "entreprise",
+     "description": "Chercher, contrôler et transmettre une information fiable, avec des situations fictives.",
+     "chapitres": [
+      {
+       "id": "c1",
+       "titre": "La recherche d'information",
+       "resume": "De la demande à la réponse, avec les mots-clés, la sécurité, le contrôle des sources et leur mention.",
+       "objectif": "À la fin, vous saurez : cerner une demande, chercher en sécurité, contrôler une source et transmettre un résultat clair.",
+       "code": "DCO E CA2",
+       "visible": true,
+       "ressources": [
+        {
+         "id": "rabf66727",
+         "titre": "Entraînement, La recherche d'information",
+         "type": "entrainement",
+         "url": "ressources/entrainement-recherche-information.html",
+         "date": "28.12.2026",
+         "duree": "10 à 12 min par série"
+        },
+        {
+         "id": "r86631836",
+         "titre": "Flashcards, La recherche d'information",
+         "type": "revision",
+         "url": "ressources/flashcards-cfc-recherche.html#c1",
+         "date": "28.12.2026",
+         "duree": "10 min"
+        },
+        {
+         "id": "rcc98014a",
+         "titre": "Mode maîtrise, La recherche d'information",
+         "type": "revision",
+         "url": "ressources/maitrise-recherche-information.html",
+         "date": "28.12.2026",
+         "duree": "10 min par séance"
+        }
+       ]
+      }
+     ]
+    },
+    {
      "id": "cfc-au-bureau-1re",
      "titre": "Au bureau",
      "classe": "1re CFC",
