@@ -2328,7 +2328,7 @@
      "id": "ressources-philosophie",
      "titre": "Philosophie",
      "classe": "Ressources communes",
-     "description": "Les grandes questions que tout le monde se pose, avec des philosophes qui ne sont pas d'accord entre eux.",
+     "description": "Des histoires, des dilemmes et des débats pour découvrir la philosophie.",
      "chapitres": [
       {
        "id": "c1",
