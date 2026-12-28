@@ -983,7 +983,7 @@ h1,h2,h3{font-family:var(--f-titre);font-weight:700;letter-spacing:-.035em;line-
 .pied-site .pied-maj{margin-left:auto;color:var(--doux)}
 .pied-sites{flex-basis:100%;min-width:0;margin:10px 0 14px}
 .pied-sites .g-label{margin:0 0 14px;color:var(--doux-fort)}
-.pied-sites ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.pied-sites ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .pied-site-carte{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:104px;padding:20px 24px;border-radius:var(--r-carte);color:var(--noir);text-decoration:none;transition:transform var(--d-rapide) var(--sortie)}
 .pied-site-carte strong{min-width:0;font:700 clamp(26px,3.1vw,42px)/1 var(--f-titre);letter-spacing:-.035em}
 .pied-site-carte svg.ic{flex:none;box-sizing:border-box;width:44px;height:44px;padding:11px;border-radius:50%;background:var(--noir);color:var(--blanc);stroke-width:2.5;transition:transform var(--d-rapide) var(--sortie)}
@@ -993,6 +993,8 @@ h1,h2,h3{font-family:var(--f-titre);font-weight:700;letter-spacing:-.035em;line-
 .pied-site-carte.tacompta svg.ic{background:#FFFFFF;color:#0B6E5F}
 .pied-site-carte.oeconomia{background:#C8C2E8;color:#1E5A43}
 .pied-site-carte.oeconomia svg.ic{background:#1E5A43;color:#FFFFFF}
+.pied-site-carte.philosophia{background:#24366B;color:#FFFFFF}
+.pied-site-carte.philosophia svg.ic{background:#FFFFFF;color:#24366B}
 @media (hover:hover){ .pied-site-carte:hover{box-shadow:inset 0 0 0 3px currentColor} .pied-site-carte:hover svg.ic{transform:translateX(4px)} }
 .pied-site-carte:active{transform:scale(.98)}
 .pied-site-carte:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
@@ -2935,8 +2937,8 @@ function carteSerie(){
     sem
   ]);
 }
-/* Pied de page (23.12.2026, demande de Le K) : liens vers les trois sites de l'enseignant. L'adresse vient de la ressource du site, un lien retiré disparaît donc aussi d'ici. */
-var AUTRES_SITES = [["Fiscalab", "fiscalab", "ressources/fiscalab.html"], ["TaCompta", "tacompta", "https://klaidi-b.github.io/compta-pme/"], ["Œconomia", "oeconomia", "https://klaidi-b.github.io/oeconomia/"]];
+/* Pied de page (23.12.2026, demande de Le K) : liens vers les quatre sites de l'enseignant (Philosophia ajouté le 28.12.2026). L'adresse vient de la ressource du site, un lien retiré disparaît donc aussi d'ici. */
+var AUTRES_SITES = [["Fiscalab", "fiscalab", "ressources/fiscalab.html"], ["TaCompta", "tacompta", "https://klaidi-b.github.io/compta-pme/"], ["Œconomia", "oeconomia", "https://klaidi-b.github.io/oeconomia/"], ["Philosophia", "philosophia", "https://klaidi-b.github.io/philosophia/"]];
 function liensAutresSites(){
   if (etat.edition) return null;
   var tout = toutesRessources(), l = AUTRES_SITES.map(function(x){

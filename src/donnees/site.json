@@ -4,7 +4,7 @@
   "soustitre": "",
   "titreAccueil": "Vos cours, vos exercices, votre rythme",
   "message": "Choisissez votre classe et commencez. Chaque exercice se corrige tout de suite, sur ordinateur comme sur téléphone.",
-  "maj": "27.12.2026",
+  "maj": "28.12.2026",
   "rev": "fiscalab041226",
   "aliasClasses": {
    "classe-3e-annee-cfc": "3e CFC",
@@ -2323,6 +2323,29 @@
        ]
       }
      ]
+    },
+    {
+     "id": "ressources-philosophie",
+     "titre": "Philosophie",
+     "classe": "Ressources communes",
+     "description": "Les grandes questions que tout le monde se pose, avec des philosophes qui ne sont pas d'accord entre eux.",
+     "chapitres": [
+      {
+       "id": "c1",
+       "titre": "Le site Philosophia",
+       "resume": "Des questions, des portraits, des textes commentés, des dilemmes et des expériences de pensée. Chaque page commence par une histoire et se lit en quelques minutes.",
+       "visible": true,
+       "ressources": [
+        {
+         "id": "r7b1c04e6",
+         "titre": "Philosophia, la philosophie pour tout le monde",
+         "type": "lien",
+         "url": "https://klaidi-b.github.io/philosophia/",
+         "date": "28.12.2026"
+        }
+       ]
+      }
+     ]
     }
    ]
   }
@@ -2462,6 +2485,10 @@
   {
    "quand": "2026-12-26T18:42:32.000Z",
    "resume": "1 ressource ajoutée (Mode maîtrise, Connaître les politiques économiques)"
+  },
+  {
+   "quand": "2026-12-28T15:39:54.000Z",
+   "resume": "1 cours ajouté (Philosophie)"
   }
  ]
 }
