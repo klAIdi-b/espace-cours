@@ -1,0 +1,1229 @@
+{
+ "titre": "Planifier un petit évènement",
+ "classe": "1re AFP",
+ "cours": "afp-d1",
+ "chapitre": "c1",
+ "config": {
+  "cible": 3,
+  "focus": 2,
+  "parFocus": 3,
+  "revisions": 2,
+  "ok2": 2,
+  "ok3": 3
+ },
+ "competences": [
+  {
+   "id": "etap",
+   "nom": "Les six étapes d'un évènement",
+   "pre": [],
+   "rappel": [
+    "Six étapes. Définir, rassembler les informations, planifier, communiquer, réaliser, faire le bilan.",
+    "Elles se suivent toujours dans le même ordre.",
+    "Le bilan sert de point de départ pour le prochain évènement."
+   ],
+   "lecon": {
+    "objectif": "Placer une action dans la bonne étape.",
+    "points": [
+     "Un évènement se prépare en six étapes, toujours dans le même ordre.",
+     "1 définir, 2 rassembler les informations, 3 planifier. Tout cela se passe avant d'inviter.",
+     "4 communiquer, 5 réaliser, 6 faire le bilan. Le bilan sert pour le prochain évènement."
+    ],
+    "exemple": {
+     "situation": "Un garage accueille 12 apprentis. Nora demande deux offres de croissants.",
+     "etapes": [
+      "Le but et le budget sont déjà fixés. L'étape 1 est terminée.",
+      "Elle cherche des prix pour pouvoir choisir.",
+      "Demander des offres, c'est l'étape 2, rassembler les informations."
+     ]
+    },
+    "guide": {
+     "id": "g-etap",
+     "q": "Envoyer les invitations. Quelle étape ?",
+     "a": [
+      "Communiquer",
+      "Définir",
+      "Faire le bilan"
+     ],
+     "h": "On informe les invités.",
+     "e": "Inviter et informer, c'est l'étape 4, communiquer."
+    }
+   }
+  },
+  {
+   "id": "fiche",
+   "nom": "La fiche évènement",
+   "pre": [
+    "etap"
+   ],
+   "rappel": [
+    "La fiche répond à sept questions. Quoi, pourquoi, qui, où, quand, comment, combien.",
+    "On la remplit avant de planifier.",
+    "S'il manque une information, on la demande tout de suite."
+   ],
+   "lecon": {
+    "objectif": "Remplir une fiche évènement et repérer ce qui manque.",
+    "points": [
+     "La fiche évènement rassemble toutes les informations de la demande.",
+     "Elle répond à sept questions. Quoi, pourquoi, qui, où, quand, comment, combien.",
+     "Une demande est souvent incomplète. On note ce qui manque et on le demande avant de planifier."
+    ],
+    "exemple": {
+     "situation": "Une pharmacie écrit « Nous voulons une soirée pour nos 20 meilleurs clients, au printemps, dans la pharmacie ».",
+     "etapes": [
+      "On sait qui, 20 clients, et où, la pharmacie.",
+      "Quand n'est pas précis. Il manque la date et l'heure.",
+      "Il manque aussi combien, le budget. On pose ces questions à la pharmacie."
+     ]
+    },
+    "guide": {
+     "id": "g-fiche",
+     "q": "« Le budget est de CHF 800.- au maximum. » À quelle question répond cette phrase ?",
+     "a": [
+      "Combien",
+      "Comment",
+      "Quand"
+     ],
+     "h": "On parle d'argent.",
+     "e": "Le budget répond à la question combien."
+    }
+   }
+  },
+  {
+   "id": "offre",
+   "nom": "Comparer des offres",
+   "pre": [
+    "fiche"
+   ],
+   "rappel": [
+    "On compare au moins deux offres.",
+    "On regarde le prix total, ce qui est compris et la disponibilité.",
+    "On note la source et la date de consultation d'un prix."
+   ],
+   "lecon": {
+    "objectif": "Calculer le total de deux offres et choisir.",
+    "points": [
+     "On compare toujours au moins deux offres.",
+     "On regarde le prix total, ce qui est compris et la disponibilité. Le prix par personne ne suffit pas.",
+     "Un prix peut changer. On note où on l'a trouvé et à quelle date."
+    ],
+    "exemple": {
+     "situation": "Pour 20 petits-déjeuners, A demande CHF 6.- par personne, livraison comprise. B demande CHF 5.- par personne, plus CHF 30.- de livraison.",
+     "etapes": [
+      "A coûte 20 × 6, soit CHF 120.-.",
+      "B coûte 20 × 5, soit CHF 100.-, plus 30. Le total est de CHF 130.-.",
+      "A est moins cher au total, même si son prix par personne est plus élevé."
+     ]
+    },
+    "guide": {
+     "id": "g-offre",
+     "q": "Traiteur, 10 personnes à CHF 15.-, plus CHF 40.- de service. Quel est le total ?",
+     "a": [
+      "CHF 190.-",
+      "CHF 150.-",
+      "CHF 55.-"
+     ],
+     "h": "Multipliez d'abord, puis ajoutez le service.",
+     "e": "10 × 15 font 150. Avec 40 de service, le total est de CHF 190.-."
+    }
+   }
+  },
+  {
+   "id": "tache",
+   "nom": "Une tâche bien écrite",
+   "pre": [
+    "etap"
+   ],
+   "rappel": [
+    "Une bonne tâche a un verbe, un responsable et un délai.",
+    "Sans responsable, personne ne la fait. Sans délai, elle est faite trop tard."
+   ],
+   "lecon": {
+    "objectif": "Écrire une tâche claire.",
+    "points": [
+     "Une tâche commence par un verbe. On sait tout de suite quoi faire.",
+     "Elle a un responsable, une seule personne qui s'en occupe.",
+     "Elle a un délai, une date précise. « Bientôt » n'est pas un délai."
+    ],
+    "exemple": {
+     "situation": "Sur une liste, on lit « Badges ».",
+     "etapes": [
+      "Il n'y a pas de verbe. Faut-il les commander, les imprimer, les trier ?",
+      "Il n'y a ni responsable ni délai.",
+      "On écrit « Commander les badges, Nora, vendredi 6 août »."
+     ]
+    },
+    "guide": {
+     "id": "g-tache",
+     "q": "« Réserver la salle, 13 novembre. » Que manque-t-il ?",
+     "a": [
+      "Le responsable",
+      "Le verbe",
+      "Le délai"
+     ],
+     "h": "Qui va le faire ?",
+     "e": "On sait quoi faire et pour quand, mais pas qui doit le faire."
+    }
+   }
+  },
+  {
+   "id": "prio",
+   "nom": "Choisir ses priorités",
+   "pre": [
+    "tache"
+   ],
+   "rappel": [
+    "Deux questions. Est-ce urgent ? Est-ce important ?",
+    "Urgent et important, je le fais tout de suite. Important mais pas urgent, je le planifie.",
+    "Urgent mais pas important, je le confie si possible. Ni l'un ni l'autre, plus tard ou pas du tout."
+   ],
+   "lecon": {
+    "objectif": "Classer une tâche selon l'urgence et l'importance.",
+    "points": [
+     "Urgent veut dire que le délai est très proche. Important veut dire que l'évènement en dépend.",
+     "Urgent et important, je le fais tout de suite. Important mais pas urgent, je le planifie.",
+     "Urgent mais pas important, je le confie à quelqu'un si possible. Ni urgent ni important, plus tard ou pas du tout."
+    ],
+    "exemple": {
+     "situation": "La boulangerie ferme à midi et attend la commande pour demain.",
+     "etapes": [
+      "Il reste peu de temps. C'est urgent.",
+      "Sans commande, pas de croissants pour les invités. C'est important.",
+      "Samir appelle tout de suite."
+     ]
+    },
+    "guide": {
+     "id": "g-prio",
+     "q": "Préparer la check-list d'un apéritif prévu dans trois semaines. Que faire ?",
+     "a": [
+      "La planifier dans l'agenda",
+      "La faire tout de suite",
+      "L'oublier"
+     ],
+     "h": "C'est important, mais est-ce urgent ?",
+     "e": "La check-list est importante, mais il reste trois semaines. On la planifie."
+    }
+   }
+  },
+  {
+   "id": "retro",
+   "nom": "Le rétroplanning",
+   "pre": [
+    "tache"
+   ],
+   "rappel": [
+    "On part de la date de l'évènement et on remonte le temps.",
+    "Une semaine avant, c'est le même jour moins 7. Deux semaines, moins 14.",
+    "Chaque tâche reçoit ainsi sa date limite."
+   ],
+   "lecon": {
+    "objectif": "Calculer la date limite d'une tâche.",
+    "points": [
+     "Le rétroplanning part de la date de l'évènement. On remonte ensuite dans le temps.",
+     "Une semaine avant, on enlève 7 jours. Deux semaines avant, 14 jours. Le jour de la semaine ne change pas.",
+     "Quand on change de mois, on compte les jours du mois précédent."
+    ],
+    "exemple": {
+     "situation": "L'apéritif a lieu le vendredi 18 juin 2027. Les invitations partent 4 semaines avant.",
+     "etapes": [
+      "Quatre semaines font 28 jours.",
+      "18 jours en arrière, on arrive au 31 mai. Il reste 10 jours à enlever.",
+      "31 moins 10 font 21. Les invitations partent le vendredi 21 mai."
+     ]
+    },
+    "guide": {
+     "id": "g-retro",
+     "q": "L'évènement a lieu le vendredi 18 juin. Le traiteur doit être confirmé 2 semaines avant. Quelle date ?",
+     "a": [
+      "Vendredi 4 juin",
+      "Vendredi 11 juin",
+      "Mercredi 16 juin"
+     ],
+     "h": "Deux semaines font 14 jours.",
+     "e": "18 moins 14 font 4. C'est le vendredi 4 juin."
+    }
+   }
+  },
+  {
+   "id": "temps",
+   "nom": "Gérer son temps",
+   "pre": [
+    "prio"
+   ],
+   "rappel": [
+    "L'agenda partagé montre les disponibilités des collègues.",
+    "Le journal de temps compare le temps prévu et le temps réel.",
+    "Une bonne mesure est concrète. Elle dit quoi faire, quand et combien de temps."
+   ],
+   "lecon": {
+    "objectif": "Trouver où passe le temps et proposer une mesure concrète.",
+    "points": [
+     "Le journal de temps note chaque tâche, le temps prévu et le temps réel. Un grand écart montre un problème.",
+     "Les voleurs de temps sont les interruptions, les notifications, les recherches mal préparées, les réunions sans ordre du jour et les tâches remises au lendemain.",
+     "Une bonne mesure dit quoi faire, quand et combien de temps. « Mieux m'organiser » est seulement un souhait."
+    ],
+    "exemple": {
+     "situation": "Samir a prévu 20 minutes pour une invitation. Il en a mis 50, car il répondait à chaque message.",
+     "etapes": [
+      "L'écart est de 30 minutes.",
+      "Le voleur de temps est la messagerie, avec ses notifications.",
+      "Mesure concrète, couper les notifications pendant 30 minutes quand il rédige."
+     ]
+    },
+    "guide": {
+     "id": "g-temps",
+     "q": "Quel outil compare le temps prévu et le temps réel ?",
+     "a": [
+      "Le journal de temps",
+      "L'agenda partagé",
+      "La check-list"
+     ],
+     "h": "Il faut noter combien de temps chaque tâche a pris.",
+     "e": "Le journal de temps note le temps prévu et le temps réel."
+    }
+   }
+  },
+  {
+   "id": "outil",
+   "nom": "Gantt, jalon et check-list",
+   "pre": [
+    "retro"
+   ],
+   "rappel": [
+    "Le diagramme de Gantt montre ce qui se fait en même temps.",
+    "Un jalon est une étape importante avec une date fixe.",
+    "La check-list se coche, surtout le jour même."
+   ],
+   "lecon": {
+    "objectif": "Choisir le bon outil de planification.",
+    "points": [
+     "Le diagramme de Gantt montre chaque tâche par une barre sur une ligne du temps. On voit ce qui se fait en même temps.",
+     "Un jalon est une étape importante avec une date fixe. Si on le manque, la suite est bloquée.",
+     "La check-list sert à cocher ce qui est fait, surtout le jour de l'évènement."
+    ],
+    "exemple": {
+     "situation": "Le matin de l'apéritif, Lina veut être sûre de ne rien oublier.",
+     "etapes": [
+      "Elle n'a plus besoin de fixer des dates. Le rétroplanning ne suffit pas.",
+      "Elle a besoin d'une liste à cocher, clés, boissons, badges.",
+      "L'outil est la check-list."
+     ]
+    },
+    "guide": {
+     "id": "g-outil",
+     "q": "La formatrice veut voir quelles tâches se font la même semaine. Quel outil ?",
+     "a": [
+      "Le diagramme de Gantt",
+      "La check-list",
+      "La fiche évènement"
+     ],
+     "h": "Il faut une ligne du temps.",
+     "e": "Dans le Gantt, les barres placées l'une sous l'autre montrent ce qui se fait en même temps."
+    }
+   }
+  }
+ ],
+ "questions": [
+  {
+   "id": "et1",
+   "c": "etap",
+   "k": "b",
+   "q": "Quelle est la première étape d'un évènement ?",
+   "a": [
+    "Définir l'évènement",
+    "Envoyer les invitations",
+    "Faire la liste des tâches",
+    "Réserver le traiteur"
+   ],
+   "e": "On fixe d'abord le but, la date et le budget.",
+   "d": 1
+  },
+  {
+   "id": "et2",
+   "c": "etap",
+   "k": "b",
+   "q": "Quel est l'ordre correct ?",
+   "a": [
+    "Planifier, communiquer, réaliser, faire le bilan",
+    "Communiquer, planifier, faire le bilan, réaliser",
+    "Réaliser, communiquer, planifier, faire le bilan",
+    "Planifier, réaliser, communiquer, faire le bilan"
+   ],
+   "e": "On planifie avant d'inviter. Le bilan vient toujours à la fin."
+  },
+  {
+   "id": "et3",
+   "c": "etap",
+   "k": "b",
+   "q": "Lire les réponses au questionnaire de satisfaction. Quelle étape ?",
+   "a": [
+    "Faire le bilan",
+    "Réaliser",
+    "Communiquer",
+    "Rassembler les informations"
+   ],
+   "e": "Le questionnaire se lit après l'évènement."
+  },
+  {
+   "id": "et4",
+   "c": "etap",
+   "k": "t",
+   "type": "m",
+   "q": "Placez chaque action dans son étape.",
+   "opts": [
+    "Rassembler",
+    "Communiquer",
+    "Réaliser"
+   ],
+   "items": [
+    [
+     "Comparer deux salles",
+     0
+    ],
+    [
+     "Envoyer un rappel aux invités",
+     1
+    ],
+    [
+     "Accueillir les invités à l'entrée",
+     2
+    ],
+    [
+     "Installer les tables une heure avant",
+     2
+    ]
+   ],
+   "e": "On cherche, on informe, puis on réalise."
+  },
+  {
+   "id": "et5",
+   "c": "etap",
+   "k": "t",
+   "q": "Nora a fixé le budget et reçu deux offres. Que fait-elle maintenant ?",
+   "a": [
+    "La liste des tâches et leurs dates",
+    "L'accueil des invités",
+    "Le questionnaire de satisfaction",
+    "Le choix du but"
+   ],
+   "e": "Les étapes 1 et 2 sont faites. Elle passe à l'étape 3, planifier."
+  },
+  {
+   "id": "et6",
+   "c": "etap",
+   "k": "t",
+   "q": "Samir envoie les invitations avant d'avoir réservé la salle. Que risque-t-il ?",
+   "a": [
+    "De devoir changer le lieu annoncé",
+    "De dépasser le nombre de badges",
+    "De finir le bilan trop tôt",
+    "Rien, l'ordre n'a pas d'importance"
+   ],
+   "e": "Si la salle n'est pas libre, il faut écrire à tous les invités une deuxième fois."
+  },
+  {
+   "id": "et7",
+   "c": "etap",
+   "k": "t",
+   "q": "L'an dernier, il manquait des chaises. À quoi sert de l'avoir noté dans le bilan ?",
+   "a": [
+    "À en prévoir assez cette année",
+    "À punir le responsable",
+    "À annuler l'évènement",
+    "À rien, l'évènement est terminé"
+   ],
+   "e": "Le bilan est le point de départ de l'évènement suivant."
+  },
+  {
+   "id": "fi1",
+   "c": "fiche",
+   "k": "b",
+   "q": "À quoi sert la fiche évènement ?",
+   "a": [
+    "À noter toutes les informations de la demande",
+    "À cocher ce qui est fait le jour même",
+    "À noter combien de temps a pris une tâche",
+    "À remercier les participants après l'évènement"
+   ],
+   "e": "On la remplit avant de planifier.",
+   "w": {
+    "1": "C'est la check-list.",
+    "2": "C'est le journal de temps."
+   },
+   "d": 1
+  },
+  {
+   "id": "fi2",
+   "c": "fiche",
+   "k": "b",
+   "q": "« 12 apprentis et 8 formateurs. » Quelle question ?",
+   "a": [
+    "Qui",
+    "Quoi",
+    "Combien",
+    "Comment"
+   ],
+   "e": "Qui décrit le public et le nombre de participants.",
+   "w": {
+    "2": "Combien concerne le budget et les coûts."
+   }
+  },
+  {
+   "id": "fi3",
+   "c": "fiche",
+   "k": "b",
+   "q": "« Remercier les bénévoles. » Quelle question ?",
+   "a": [
+    "Pourquoi",
+    "Quoi",
+    "Qui",
+    "Où"
+   ],
+   "e": "C'est le but de l'évènement."
+  },
+  {
+   "id": "fi4",
+   "c": "fiche",
+   "k": "t",
+   "type": "m",
+   "q": "À quelle question répond chaque information ?",
+   "opts": [
+    "Quand",
+    "Où",
+    "Combien"
+   ],
+   "items": [
+    [
+     "Jeudi, de 17 h à 19 h",
+     0
+    ],
+    [
+     "Dans la cafétéria",
+     1
+    ],
+    [
+     "CHF 15.- par personne au maximum",
+     2
+    ]
+   ],
+   "e": "La date et l'heure disent quand, le lieu dit où, l'argent dit combien."
+  },
+  {
+   "id": "fi5",
+   "c": "fiche",
+   "k": "t",
+   "q": "« Pouvez-vous préparer un apéritif pour 30 personnes, le 4 mai à 17 h, à la salle Rive ? » Que manque-t-il surtout ?",
+   "a": [
+    "Le budget",
+    "Le lieu",
+    "La date",
+    "Le nombre d'invités"
+   ],
+   "e": "Tout est donné, sauf la question combien."
+  },
+  {
+   "id": "fi6",
+   "c": "fiche",
+   "k": "t",
+   "q": "La demande ne donne pas l'heure. Que fait Lina ?",
+   "a": [
+    "Elle la demande avant de planifier",
+    "Elle choisit une heure au hasard",
+    "Elle attend le jour de l'évènement",
+    "Elle annule la demande"
+   ],
+   "e": "Une information oubliée au début peut bloquer toute la suite."
+  },
+  {
+   "id": "fi7",
+   "c": "fiche",
+   "k": "t",
+   "q": "Lina veut savoir combien coûtaient les croissants l'an dernier. Où chercher en premier ?",
+   "a": [
+    "Dans les documents de l'an dernier",
+    "Sur le site d'un concurrent",
+    "Dans l'agenda de sa collègue",
+    "Dans la liste des invités"
+   ],
+   "e": "Les archives donnent l'ancien prix. Pour le prix actuel, elle demandera une offre."
+  },
+  {
+   "id": "of1",
+   "c": "offre",
+   "k": "b",
+   "q": "Combien d'offres faut-il comparer au minimum ?",
+   "a": [
+    "Deux",
+    "Une",
+    "Cinq",
+    "Dix"
+   ],
+   "e": "Avec une seule offre, on ne peut rien comparer.",
+   "d": 1
+  },
+  {
+   "id": "of2",
+   "c": "offre",
+   "k": "b",
+   "q": "Que regarde-t-on pour comparer deux offres ?",
+   "a": [
+    "Le prix total, ce qui est compris, la disponibilité",
+    "Le prix par personne, sans regarder le reste",
+    "La couleur du site, le logo et le nom",
+    "L'âge du traiteur et la taille de son camion"
+   ],
+   "e": "Le prix par personne ne dit pas tout."
+  },
+  {
+   "id": "of3",
+   "c": "offre",
+   "k": "b",
+   "q": "Pourquoi noter la date où l'on a vu un prix ?",
+   "a": [
+    "Le prix peut changer",
+    "Le prix est toujours faux",
+    "La date remplace l'offre",
+    "C'est plus joli"
+   ],
+   "e": "Un prix est valable à un moment donné."
+  },
+  {
+   "id": "of4",
+   "c": "offre",
+   "k": "t",
+   "q": "Pour 30 personnes, A demande CHF 20.-, service compris. B demande CHF 18.-, plus CHF 100.- de service. Quelle offre est la moins chère ?",
+   "a": [
+    "A, avec CHF 600.-",
+    "B, avec CHF 540.-",
+    "B, avec CHF 640.-",
+    "Les deux coûtent pareil"
+   ],
+   "e": "A coûte CHF 600.-. B coûte 540 plus 100, soit CHF 640.-.",
+   "w": {
+    "1": "Il manque les CHF 100.- de service."
+   },
+   "h": "Calculez le total de chaque offre, frais compris."
+  },
+  {
+   "id": "of5",
+   "c": "offre",
+   "k": "t",
+   "q": "La salle A coûte CHF 200.- et n'est pas libre le jour choisi. La salle B coûte CHF 230.- et elle est libre. La date est fixe. Que choisir ?",
+   "a": [
+    "La salle B, car elle est disponible",
+    "La salle A, car elle est moins chère",
+    "Aucune, il faut une troisième salle gratuite",
+    "La salle A, en espérant qu'elle se libère"
+   ],
+   "e": "Un prix bas ne sert à rien si la salle est déjà prise."
+  },
+  {
+   "id": "of6",
+   "c": "offre",
+   "k": "t",
+   "q": "Un budget est de CHF 400.-. Le traiteur demande CHF 12.- par personne, tout compris. Combien de personnes au maximum ?",
+   "a": [
+    "33",
+    "40",
+    "28",
+    "48"
+   ],
+   "e": "33 × 12 font CHF 396.-. Avec 34 personnes, on arrive à CHF 408.-."
+  },
+  {
+   "id": "of7",
+   "c": "offre",
+   "k": "t",
+   "q": "Deux offres coûtent CHF 300.-. L'une comprend les verres et la livraison, l'autre non. Que peut-on dire ?",
+   "a": [
+    "La première est plus avantageuse",
+    "Elles sont identiques",
+    "La seconde est plus avantageuse",
+    "On ne peut jamais les comparer"
+   ],
+   "e": "Pour le même prix, la première contient davantage."
+  },
+  {
+   "id": "ta1",
+   "c": "tache",
+   "k": "b",
+   "q": "Que contient une tâche bien écrite ?",
+   "a": [
+    "Un verbe, un responsable, un délai",
+    "Un titre, une couleur, un logo",
+    "Un but, un budget, un lieu",
+    "Un prix, une source, une date"
+   ],
+   "e": "On sait quoi faire, qui le fait et pour quand.",
+   "d": 1
+  },
+  {
+   "id": "ta2",
+   "c": "tache",
+   "k": "b",
+   "q": "Quelle tâche est bien écrite ?",
+   "a": [
+    "Commander les fleurs, Yanis, 3 mai",
+    "Fleurs, Yanis, 3 mai",
+    "Commander les fleurs, 3 mai",
+    "Commander les fleurs, Yanis, bientôt"
+   ],
+   "e": "Il y a un verbe, une personne et une date précise."
+  },
+  {
+   "id": "ta3",
+   "c": "tache",
+   "k": "b",
+   "q": "Que risque une tâche sans responsable ?",
+   "a": [
+    "Que personne ne la fasse",
+    "Qu'elle soit faite trop tôt",
+    "Qu'elle coûte plus cher",
+    "Qu'elle soit trop bien faite"
+   ],
+   "e": "Chacun pense que quelqu'un d'autre s'en occupe."
+  },
+  {
+   "id": "ta4",
+   "c": "tache",
+   "k": "t",
+   "type": "m",
+   "q": "Que manque-t-il à chaque tâche ?",
+   "opts": [
+    "Le verbe",
+    "Le responsable",
+    "Le délai"
+   ],
+   "items": [
+    [
+     "« Imprimer le programme, Lina »",
+     2
+    ],
+    [
+     "« Boissons, Samir, 8 juin »",
+     0
+    ],
+    [
+     "« Réserver le projecteur, 5 juin »",
+     1
+    ]
+   ],
+   "e": "On vérifie toujours les trois éléments."
+  },
+  {
+   "id": "ta5",
+   "c": "tache",
+   "k": "t",
+   "q": "« S'occuper de tout pour la salle, Nora, 5 juin. » Comment améliorer cette tâche ?",
+   "a": [
+    "La couper en plusieurs tâches précises",
+    "Enlever le nom de Nora",
+    "Remplacer la date par « bientôt »",
+    "La donner à toute l'équipe"
+   ],
+   "e": "« Tout » est trop vague. Réserver, payer et préparer la salle sont trois tâches."
+  },
+  {
+   "id": "ta6",
+   "c": "tache",
+   "k": "t",
+   "q": "Une tâche a trois responsables, « Lina, Samir et Nora ». Quel est le risque ?",
+   "a": [
+    "Chacun compte sur les autres",
+    "La tâche a trop de verbes",
+    "Le délai devient plus court",
+    "Il n'y a aucun risque"
+   ],
+   "e": "On nomme un seul responsable. Les autres peuvent l'aider."
+  },
+  {
+   "id": "ta7",
+   "c": "tache",
+   "k": "t",
+   "q": "Le 10 juin, il faut confirmer 25 repas au traiteur. Nora s'en occupe. Comment l'écrire ?",
+   "a": [
+    "Confirmer 25 repas au traiteur, Nora, 10 juin",
+    "Traiteur, Nora, 25 repas, au début du mois de juin",
+    "Nora doit penser aux repas des participants",
+    "Il faut confirmer les repas le 10 juin"
+   ],
+   "e": "Verbe, responsable, délai. Tout y est."
+  },
+  {
+   "id": "pi1",
+   "c": "prio",
+   "k": "b",
+   "q": "Une tâche est urgente et importante. Que faire ?",
+   "a": [
+    "La faire tout de suite",
+    "La planifier",
+    "La confier à quelqu'un",
+    "La laisser de côté"
+   ],
+   "e": "Elle passe avant toutes les autres.",
+   "d": 1
+  },
+  {
+   "id": "pi2",
+   "c": "prio",
+   "k": "b",
+   "q": "Une tâche est importante, mais pas urgente. Que faire ?",
+   "a": [
+    "La planifier dans son agenda",
+    "La faire tout de suite",
+    "Ne pas la faire",
+    "La confier à un client"
+   ],
+   "e": "Il reste du temps, mais il ne faut pas l'oublier."
+  },
+  {
+   "id": "pi3",
+   "c": "prio",
+   "k": "b",
+   "q": "Quelles deux questions pose-t-on pour classer une tâche ?",
+   "a": [
+    "Est-ce urgent ? Est-ce important ?",
+    "Est-ce facile ? Est-ce rapide ?",
+    "Est-ce cher ? Est-ce utile ?",
+    "Est-ce amusant ? Est-ce nouveau ?"
+   ],
+   "e": "Les deux réponses donnent quatre cases."
+  },
+  {
+   "id": "pi4",
+   "c": "prio",
+   "k": "t",
+   "type": "m",
+   "q": "L'apéritif a lieu ce soir. Que fait-on de chaque tâche ?",
+   "opts": [
+    "Tout de suite",
+    "Confier si possible",
+    "Plus tard ou pas du tout"
+   ],
+   "items": [
+    [
+     "Rappeler le traiteur, qui ne trouve pas l'adresse",
+     0
+    ],
+    [
+     "Porter une lettre à la poste avant 17 h",
+     1
+    ],
+    [
+     "Trier de vieilles photos",
+     2
+    ]
+   ],
+   "e": "L'appel décide de la soirée. La lettre est urgente, mais quelqu'un d'autre peut la porter. Les photos peuvent attendre."
+  },
+  {
+   "id": "pi5",
+   "c": "prio",
+   "k": "t",
+   "q": "Une collègue demande « tout de suite » un avis sur la couleur des serviettes. L'évènement est dans un mois. Comment classer cette demande ?",
+   "a": [
+    "Ni urgente ni importante",
+    "Urgente et importante",
+    "Importante, mais pas urgente",
+    "Urgente, car elle le dit"
+   ],
+   "e": "Une demande pressée n'est pas toujours urgente. L'évènement ne dépend pas de cette couleur."
+  },
+  {
+   "id": "pi6",
+   "c": "prio",
+   "k": "t",
+   "q": "Lina repousse chaque semaine la réservation de la salle, importante mais pas urgente. Que va-t-il se passer ?",
+   "a": [
+    "Elle deviendra urgente",
+    "Elle deviendra inutile",
+    "Elle se fera toute seule",
+    "Elle coûtera moins cher"
+   ],
+   "e": "Une tâche importante remise trop longtemps finit dans l'urgence, et la salle peut être prise."
+  },
+  {
+   "id": "pi7",
+   "c": "prio",
+   "k": "t",
+   "q": "Il est 11 h. Le fleuriste ferme à midi, la réunion de bilan est dans dix jours. Par quoi commencer ?",
+   "a": [
+    "Appeler le fleuriste",
+    "Préparer la réunion",
+    "Ranger le bureau",
+    "Faire les deux en même temps"
+   ],
+   "e": "Le fleuriste ne pourra plus répondre dans une heure."
+  },
+  {
+   "id": "rt1",
+   "c": "retro",
+   "k": "b",
+   "q": "De quelle date part un rétroplanning ?",
+   "a": [
+    "De la date de l'évènement",
+    "De la date d'aujourd'hui",
+    "De la date des invitations",
+    "De la date du bilan"
+   ],
+   "e": "On remonte ensuite le temps.",
+   "d": 1
+  },
+  {
+   "id": "rt2",
+   "c": "retro",
+   "k": "b",
+   "q": "L'évènement a lieu un jeudi. Une tâche est prévue exactement 3 semaines avant. Quel jour ?",
+   "a": [
+    "Un jeudi",
+    "Un lundi",
+    "Un mercredi",
+    "Un dimanche"
+   ],
+   "e": "Le jour de la semaine ne change pas quand on compte en semaines entières."
+  },
+  {
+   "id": "rt3",
+   "c": "retro",
+   "k": "b",
+   "q": "Trois semaines avant, combien de jours enlève-t-on ?",
+   "a": [
+    "21",
+    "14",
+    "28",
+    "30"
+   ],
+   "e": "Une semaine compte 7 jours. 3 × 7 font 21."
+  },
+  {
+   "id": "rt4",
+   "c": "retro",
+   "k": "t",
+   "q": "La sortie a lieu le jeudi 25 mars 2027. Le car se réserve 3 semaines avant. Quelle date ?",
+   "a": [
+    "Jeudi 4 mars",
+    "Jeudi 11 mars",
+    "Jeudi 18 mars",
+    "Lundi 22 mars"
+   ],
+   "e": "25 moins 21 font 4."
+  },
+  {
+   "id": "rt5",
+   "c": "retro",
+   "k": "t",
+   "q": "La fête a lieu le vendredi 18 juin 2027. Le programme part 3 semaines avant. Quelle date ?",
+   "a": [
+    "Vendredi 28 mai",
+    "Vendredi 4 juin",
+    "Vendredi 21 mai",
+    "Mardi 15 juin"
+   ],
+   "e": "18 jours en arrière, c'est le 31 mai. Il reste 3 jours à enlever, donc le 28 mai.",
+   "h": "Mai compte 31 jours."
+  },
+  {
+   "id": "rt6",
+   "c": "retro",
+   "k": "t",
+   "type": "m",
+   "q": "L'évènement a lieu le vendredi 17 septembre 2027. Associez chaque délai à sa date.",
+   "opts": [
+    "10 septembre",
+    "3 septembre"
+   ],
+   "items": [
+    [
+     "Confirmer le nombre d'invités, 1 semaine avant",
+     0
+    ],
+    [
+     "Commander les boissons, 2 semaines avant",
+     1
+    ]
+   ],
+   "e": "17 moins 7 font 10. 17 moins 14 font 3."
+  },
+  {
+   "id": "rt7",
+   "c": "retro",
+   "k": "t",
+   "q": "Le rétroplanning donne une date limite un dimanche. Le fournisseur est fermé. Que faire ?",
+   "a": [
+    "Avancer la tâche au vendredi",
+    "Reculer la tâche au lundi",
+    "Laisser la date au dimanche",
+    "Supprimer la tâche"
+   ],
+   "e": "On avance toujours. Reculer ferait perdre de la marge."
+  },
+  {
+   "id": "te1",
+   "c": "temps",
+   "k": "b",
+   "q": "Quel outil montre les disponibilités des collègues ?",
+   "a": [
+    "L'agenda partagé",
+    "Le journal de temps",
+    "La check-list",
+    "La fiche évènement"
+   ],
+   "e": "On voit les plages libres et occupées de chacun.",
+   "d": 1
+  },
+  {
+   "id": "te2",
+   "c": "temps",
+   "k": "b",
+   "q": "Qu'est-ce qu'un voleur de temps ?",
+   "a": [
+    "Une habitude qui fait perdre du temps",
+    "Un collègue qui arrive en retard",
+    "Une tâche très importante",
+    "Un délai trop court"
+   ],
+   "e": "Les notifications et les interruptions en sont des exemples."
+  },
+  {
+   "id": "te3",
+   "c": "temps",
+   "k": "b",
+   "q": "Quelle mesure est concrète ?",
+   "a": [
+    "Couper mon téléphone de 9 h à 10 h",
+    "Mieux gérer mon temps cette semaine",
+    "Faire plus attention à mon travail",
+    "Être plus efficace qu'avant"
+   ],
+   "e": "Elle dit quoi faire et quand. On peut vérifier si elle est appliquée."
+  },
+  {
+   "id": "te4",
+   "c": "temps",
+   "k": "t",
+   "type": "m",
+   "q": "Associez chaque situation à son voleur de temps.",
+   "opts": [
+    "Notifications",
+    "Réunion sans ordre du jour",
+    "Recherche mal préparée"
+   ],
+   "items": [
+    [
+     "Samir lit chaque message dès qu'il arrive",
+     0
+    ],
+    [
+     "L'équipe parle une heure et ne décide rien",
+     1
+    ],
+    [
+     "Lina ouvre vingt sites sans savoir quoi chercher",
+     2
+    ]
+   ],
+   "e": "Nommer le voleur de temps aide à trouver la bonne mesure."
+  },
+  {
+   "id": "te5",
+   "c": "temps",
+   "k": "t",
+   "q": "Prévu 30 min, réel 30 min pour les offres. Prévu 20 min, réel 60 min pour l'invitation. Que faut-il analyser ?",
+   "a": [
+    "L'invitation, car l'écart est grand",
+    "Les offres, car elles durent 30 minutes",
+    "Les deux, car elles sont finies",
+    "Rien, le travail est fait"
+   ],
+   "e": "Le journal sert à repérer les écarts, puis à chercher leur cause."
+  },
+  {
+   "id": "te6",
+   "c": "temps",
+   "k": "t",
+   "q": "Des collègues interrompent Nora toutes les dix minutes. Quelle mesure est la plus réaliste ?",
+   "a": [
+    "Fixer une heure sans interruption le matin",
+    "Ne plus jamais parler à ses collègues",
+    "Travailler tous les soirs jusqu'à minuit",
+    "Espérer que cela s'arrête"
+   ],
+   "e": "La mesure est concrète et l'équipe peut l'accepter."
+  },
+  {
+   "id": "te7",
+   "c": "temps",
+   "k": "t",
+   "q": "Une réunion d'organisation dure toujours trop longtemps. Que préparer avant ?",
+   "a": [
+    "Un ordre du jour avec un temps par point",
+    "Une liste d'invités plus longue",
+    "Un questionnaire de satisfaction",
+    "Une salle plus grande"
+   ],
+   "e": "L'ordre du jour dit de quoi on parle et combien de temps."
+  },
+  {
+   "id": "ou1",
+   "c": "outil",
+   "k": "b",
+   "q": "Que montre un diagramme de Gantt ?",
+   "a": [
+    "Les tâches sur une ligne du temps",
+    "Le budget de l'évènement",
+    "Les réponses des invités",
+    "Le plan de la salle"
+   ],
+   "e": "Chaque barre montre quand une tâche commence et finit.",
+   "d": 1
+  },
+  {
+   "id": "ou2",
+   "c": "outil",
+   "k": "b",
+   "q": "Qu'est-ce qu'un jalon ?",
+   "a": [
+    "Une étape clé avec une date fixe",
+    "Une petite tâche sans délai",
+    "Une liste à cocher",
+    "Un voleur de temps"
+   ],
+   "e": "Si on le manque, la suite est bloquée."
+  },
+  {
+   "id": "ou3",
+   "c": "outil",
+   "k": "b",
+   "q": "Quand utilise-t-on surtout la check-list ?",
+   "a": [
+    "Le jour de l'évènement",
+    "Un an avant l'évènement",
+    "Pendant le choix du budget",
+    "Après le bilan"
+   ],
+   "e": "On coche ce qui est fait pour ne rien oublier."
+  },
+  {
+   "id": "ou4",
+   "c": "outil",
+   "k": "t",
+   "type": "m",
+   "q": "Quel outil pour quel besoin ?",
+   "opts": [
+    "Rétroplanning",
+    "Gantt",
+    "Check-list"
+   ],
+   "items": [
+    [
+     "Fixer la date limite de chaque tâche",
+     0
+    ],
+    [
+     "Voir ce qui se fait en même temps",
+     1
+    ],
+    [
+     "Vérifier que les clés et les badges sont là",
+     2
+    ]
+   ],
+   "e": "Chaque outil répond à une question différente."
+  },
+  {
+   "id": "ou5",
+   "c": "outil",
+   "k": "t",
+   "q": "Quel est un bon jalon pour un repas de 50 personnes ?",
+   "a": [
+    "La fin des inscriptions",
+    "Le choix de la musique",
+    "La pause café de l'équipe",
+    "La couleur des nappes"
+   ],
+   "e": "Sans le nombre exact, on ne peut pas confirmer les repas."
+  },
+  {
+   "id": "ou6",
+   "c": "outil",
+   "k": "t",
+   "q": "Sur le Gantt, trois grosses tâches de Lina tombent la même semaine. Que faire ?",
+   "a": [
+    "Avancer ou confier une des tâches",
+    "Supprimer le diagramme de Gantt",
+    "Ajouter une quatrième tâche",
+    "Attendre cette semaine pour voir"
+   ],
+   "e": "Le Gantt montre la surcharge à l'avance. On peut encore la corriger."
+  },
+  {
+   "id": "ou7",
+   "c": "outil",
+   "k": "t",
+   "q": "Le jalon « autorisation reçue » est manqué. Que dit ce retard pour la suite ?",
+   "a": [
+    "Les tâches qui en dépendent sont bloquées",
+    "Seule la décoration change",
+    "L'évènement est forcément réussi",
+    "Rien, un jalon est facultatif"
+   ],
+   "e": "Il faut réagir tout de suite, par exemple appeler le service concerné."
+  }
+ ],
+ "cas_final": {
+  "texte": "Situation fictive. L'école organise un apéritif pour 25 parrains de stage, le vendredi 18 juin 2027 à 17 h, dans la cafétéria. Le budget est de CHF 500.-. Lina est responsable. Deux traiteurs répondent. A demande CHF 18.- par personne, tout compris. B demande CHF 16.- par personne, plus CHF 80.- de livraison.",
+  "questions": [
+   {
+    "id": "f1",
+    "c": "offre",
+    "k": "t",
+    "q": "Quelle offre est la moins chère ?",
+    "a": [
+     "A, avec CHF 450.-",
+     "B, avec CHF 400.-",
+     "B, avec CHF 480.-",
+     "A, avec CHF 530.-"
+    ],
+    "e": "A coûte 25 × 18, soit CHF 450.-. B coûte 400 plus 80, soit CHF 480.-."
+   },
+   {
+    "id": "f2",
+    "c": "retro",
+    "k": "t",
+    "q": "Les invitations partent 4 semaines avant. Quelle date ?",
+    "a": [
+     "Vendredi 21 mai",
+     "Vendredi 28 mai",
+     "Vendredi 4 juin",
+     "Mercredi 26 mai"
+    ],
+    "e": "28 jours avant le 18 juin, c'est le 21 mai."
+   },
+   {
+    "id": "f3",
+    "c": "tache",
+    "k": "t",
+    "q": "Quelle tâche est bien écrite ?",
+    "a": [
+     "Envoyer les invitations, Lina, 21 mai",
+     "Invitations pour les parrains, 21 mai",
+     "Lina, penser aux invitations des parrains",
+     "Envoyer les invitations dès que possible"
+    ],
+    "e": "Verbe, responsable et délai sont présents."
+   },
+   {
+    "id": "f4",
+    "c": "prio",
+    "k": "t",
+    "q": "Le 18 juin à 16 h, le traiteur appelle, il est perdu. Au même moment, un collègue veut parler du prochain évènement. Que fait Lina ?",
+    "a": [
+     "Elle répond d'abord au traiteur",
+     "Elle discute d'abord avec son collègue",
+     "Elle éteint son téléphone",
+     "Elle commence le bilan"
+    ],
+    "e": "L'appel du traiteur est urgent et important."
+   }
+  ]
+ }
+}

@@ -1,0 +1,947 @@
+{
+ "titre": "Réaliser une campagne de communication numérique",
+ "classe": "3e CFC",
+ "cours": "cfc-c6",
+ "chapitre": "c5",
+ "config": {
+  "cible": 3,
+  "focus": 2,
+  "parFocus": 4,
+  "revisions": 2,
+  "ok2": 3,
+  "ok3": 4
+ },
+ "competences": [
+  {
+   "id": "c360",
+   "nom": "Campagne 360 et parcours en ligne",
+   "pre": [],
+   "rappel": [
+    "Une campagne 360 combine plusieurs canaux autour d'un même message.",
+    "Médias payés, possédés, gagnés.",
+    "Quatre étapes. Découvrir, s'intéresser, agir, revenir. On agit sur l'étape qui bloque."
+   ],
+   "lecon": {
+    "objectif": "Combiner les médias et trouver l'étape qui bloque.",
+    "points": [
+     "Une campagne 360 combine plusieurs canaux autour d'un même message et d'une même identité.",
+     "Un média payé est acheté, un média possédé est contrôlé par la marque, un média gagné vient des autres.",
+     "Le parcours en ligne a quatre étapes, découvrir, s'intéresser, agir et revenir. On mesure chaque étape pour savoir où agir."
+    ],
+    "exemple": {
+     "situation": "Une campagne obtient 20 000 vues, beaucoup de réactions et aucune vente.",
+     "etapes": [
+      "Les gens découvrent et s'intéressent.",
+      "Personne n'agit. Le blocage est entre l'intérêt et l'action.",
+      "On travaille l'appel à l'action, la page de destination ou l'offre."
+     ]
+    },
+    "guide": {
+     "id": "g-c360",
+     "q": "Un article du journal local parle de la friperie, sans être payé. Quel média ?",
+     "a": [
+      "Gagné",
+      "Payé",
+      "Possédé"
+     ],
+     "h": "Qui a décidé d'en parler ?",
+     "e": "Le journal a choisi d'en parler. C'est un média gagné."
+    }
+   }
+  },
+  {
+   "id": "res",
+   "nom": "Choisir ses réseaux",
+   "pre": [
+    "c360"
+   ],
+   "rappel": [
+    "Quatre critères. La cible, le format, les ressources, l'objectif.",
+    "Mieux vaut deux réseaux bien tenus que cinq comptes abandonnés.",
+    "On note la date d'une statistique, car les usages changent vite."
+   ],
+   "lecon": {
+    "objectif": "Choisir deux réseaux et justifier ce choix.",
+    "points": [
+     "On note chaque réseau sur quatre critères. La cible y est-elle ? Le format convient-il ? A-t-on les ressources ? Sert-il l'objectif ?",
+     "Deux réseaux bien tenus valent mieux que cinq comptes abandonnés.",
+     "Une veille observe les concurrents pour s'inspirer ou se différencier. Copier un visuel ou un slogan n'est pas de la veille."
+    ],
+    "exemple": {
+     "situation": "Un escape game veut vendre des sorties d'équipe aux entreprises.",
+     "etapes": [
+      "Les personnes qui décident sont des responsables RH. On les trouve sur LinkedIn.",
+      "Il faut aussi montrer l'ambiance. Instagram convient aux images.",
+      "Deux réseaux suffisent, chacun avec un rôle."
+     ]
+    },
+    "guide": {
+     "id": "g-res",
+     "q": "Une petite boutique tenue par une seule personne veut ouvrir six comptes. Quel critère oublie-t-elle ?",
+     "a": [
+      "Les ressources",
+      "La cible",
+      "Le format"
+     ],
+     "h": "Qui va alimenter ces comptes ?",
+     "e": "Une personne ne peut pas tenir six comptes correctement."
+    }
+   }
+  },
+  {
+   "id": "spon",
+   "nom": "Organique ou sponsorisé",
+   "pre": [
+    "res"
+   ],
+   "rappel": [
+    "Organique, surtout les abonnés et leurs proches. Sponsorisé, une cible choisie contre paiement.",
+    "On sponsorise un contenu qui marche déjà, pour une cible précise et une durée courte.",
+    "Acheter des abonnés n'apporte aucun client."
+   ],
+   "lecon": {
+    "objectif": "Utiliser un petit budget de façon efficace.",
+    "points": [
+     "Une publication organique touche surtout les abonnés et leurs proches. Une publication sponsorisée touche une cible choisie par âge, lieu et intérêts.",
+     "Avec un petit budget, on sponsorise un contenu qui fonctionne déjà, pour une cible précise et une durée courte.",
+     "On garde une réserve pour renforcer le meilleur contenu. Acheter des abonnés nuit à la crédibilité."
+    ],
+    "exemple": {
+     "situation": "Un café a 100 francs pour faire connaître son offre étudiante.",
+     "etapes": [
+      "Toute la Suisse pendant un an diluerait le budget.",
+      "Il choisit la publication la plus partagée.",
+      "Il cible les 18 à 25 ans de Genève pendant une semaine."
+     ]
+    },
+    "guide": {
+     "id": "g-spon",
+     "q": "Quelle publication sponsoriser en premier ?",
+     "a": [
+      "Celle qui a déjà le plus de partages",
+      "Celle que personne n'a regardée",
+      "La plus ancienne du compte"
+     ],
+     "h": "Laquelle a déjà prouvé qu'elle plaît ?",
+     "e": "Un contenu qui marche en organique a plus de chances de marcher avec un budget."
+    }
+   }
+  },
+  {
+   "id": "vis",
+   "nom": "Identité visuelle et lisibilité",
+   "pre": [
+    "c360"
+   ],
+   "rappel": [
+    "L'identité visuelle fait reconnaître la marque. La charte graphique fixe les règles d'utilisation.",
+    "Un logo reste simple et lisible en tout petit.",
+    "Contraste suffisant, sous-titres, format vertical pour un Reel."
+   ],
+   "lecon": {
+    "objectif": "Contrôler la cohérence et la lisibilité d'un visuel.",
+    "points": [
+     "L'identité visuelle réunit les éléments qui font reconnaître la marque, logo, couleurs, police. La charte graphique fixe leurs règles d'utilisation.",
+     "Un bon logo est simple. Il reste lisible dans le rond d'une photo de profil, sans être déformé.",
+     "Le texte doit contraster avec le fond. Les sous-titres aident ceux qui regardent sans le son. Un Reel se tourne en vertical (9:16)."
+    ],
+    "exemple": {
+     "situation": "Trois stagiaires publient pour la même marque, chacun avec ses couleurs.",
+     "etapes": [
+      "Les publications ne se ressemblent pas.",
+      "Le public ne reconnaît plus la marque.",
+      "Une charte graphique donnerait les mêmes règles à tous."
+     ]
+    },
+    "guide": {
+     "id": "g-vis",
+     "q": "Un texte jaune clair est posé sur un fond blanc. Quel est le problème ?",
+     "a": [
+      "Le contraste est trop faible",
+      "Le texte est trop court",
+      "Le jaune est interdit"
+     ],
+     "h": "Peut-on lire ce texte au soleil, sur un téléphone ?",
+     "e": "Le contraste est insuffisant, surtout pour les personnes malvoyantes."
+    }
+   }
+  },
+  {
+   "id": "cont",
+   "nom": "Contenus, légendes et calendrier",
+   "pre": [
+    "vis"
+   ],
+   "rappel": [
+    "Environ 80 % de contenus utiles ou divertissants, 20 % de promotion. C'est un repère, pas une loi.",
+    "La première ligne d'une légende est une accroche.",
+    "On publie régulièrement. Le lien mène à une page dédiée, avec un seul bouton."
+   ],
+   "lecon": {
+    "objectif": "Équilibrer un calendrier et écrire une légende efficace.",
+    "points": [
+     "Un repère pratique est d'environ 80 % de contenus utiles ou divertissants pour 20 % de promotion.",
+     "La première ligne d'une légende accroche. Elle se termine par un appel à l'action et quelques hashtags précis.",
+     "On répartit les publications dans le temps. Le lien mène à une page dédiée, avec les informations utiles et un seul bouton."
+    ],
+    "exemple": {
+     "situation": "Une légende commence par « Bonjour à tous ! Nous sommes très heureux de vous annoncer que… ».",
+     "etapes": [
+      "La première ligne ne dit rien d'intéressant.",
+      "Le lecteur continue de défiler.",
+      "On écrit plutôt « Il fait 2 degrés. Parfait pour une glace au marron. »"
+     ]
+    },
+    "guide": {
+     "id": "g-cont",
+     "q": "Une story invite à réserver un tournoi. Le lien mène à la page d'accueil. Que proposer ?",
+     "a": [
+      "Une page dédiée avec un seul bouton",
+      "Un lien vers trois pages différentes"
+     ],
+     "h": "Que doit faire la personne après son clic ?",
+     "e": "Elle doit trouver tout de suite la date, le prix et le bouton « Je réserve »."
+    }
+   }
+  },
+  {
+   "id": "loi",
+   "nom": "Les règles à respecter",
+   "pre": [
+    "spon",
+    "cont"
+   ],
+   "rappel": [
+    "Une musique connue demande une licence pour un usage commercial.",
+    "Une personne reconnaissable doit donner son accord.",
+    "Une newsletter demande un consentement (opt-in) et un lien de désinscription."
+   ],
+   "lecon": {
+    "objectif": "Contrôler une publication avant de la mettre en ligne.",
+    "points": [
+     "Un compte professionnel n'utilise que des musiques autorisées pour un usage commercial.",
+     "On demande l'accord d'une personne reconnaissable avant de publier sa photo. C'est la protection de la personnalité.",
+     "Une newsletter s'envoie à des personnes qui l'ont acceptée (opt-in), avec un lien de désinscription gratuit. Une collaboration payée se signale clairement."
+    ],
+    "exemple": {
+     "situation": "Un bar veut envoyer sa newsletter à 300 adresses copiées dans un annuaire.",
+     "etapes": [
+      "Ces personnes n'ont rien demandé.",
+      "La loi contre la concurrence déloyale (LCD) exige un consentement préalable.",
+      "Le bar propose une inscription volontaire, avec une case que la personne coche elle-même."
+     ]
+    },
+    "guide": {
+     "id": "g-loi",
+     "q": "Un glacier veut un tube connu dans son Reel publicitaire, sans licence. Que lui dire ?",
+     "a": [
+      "C'est interdit pour un usage commercial",
+      "C'est permis pendant 30 secondes"
+     ],
+     "h": "Le Reel sert-il à vendre ?",
+     "e": "L'usage est commercial. Il doit choisir une musique autorisée pour cet usage."
+    }
+   }
+  }
+ ],
+ "questions": [
+  {
+   "id": "c1",
+   "c": "c360",
+   "k": "b",
+   "q": "Qu'est-ce qu'une campagne 360 ?",
+   "a": [
+    "Plusieurs canaux autour d'un même message",
+    "Une vidéo filmée avec une caméra ronde",
+    "Une campagne qui dure 360 jours",
+    "Un message différent sur chaque canal"
+   ],
+   "e": "Le message et l'identité restent les mêmes, la forme s'adapte au canal.",
+   "d": 1
+  },
+  {
+   "id": "c2",
+   "c": "c360",
+   "k": "b",
+   "q": "Quel est l'ordre du parcours client en ligne ?",
+   "a": [
+    "Découvrir, s'intéresser, agir, revenir",
+    "S'intéresser, agir, découvrir, revenir",
+    "Agir, découvrir, revenir, s'intéresser",
+    "Découvrir, revenir, agir, s'intéresser"
+   ],
+   "e": "Chaque étape a son indicateur."
+  },
+  {
+   "id": "c3",
+   "c": "c360",
+   "k": "b",
+   "type": "m",
+   "q": "Payé, possédé ou gagné ?",
+   "opts": [
+    "Payé",
+    "Possédé",
+    "Gagné"
+   ],
+   "items": [
+    [
+     "Une annonce sur un moteur de recherche",
+     0
+    ],
+    [
+     "Le site de la marque",
+     1
+    ],
+    [
+     "Un avis spontané d'un client",
+     2
+    ]
+   ],
+   "e": "On achète, on contrôle, ou d'autres parlent de nous."
+  },
+  {
+   "id": "c4",
+   "c": "c360",
+   "k": "t",
+   "q": "Beaucoup de clients achètent une fois et ne reviennent jamais. Quelle action viser ?",
+   "a": [
+    "Un e-mail utile et une offre après l'achat",
+    "Une vidéo de présentation pour les inconnus",
+    "Une plus grande portée auprès de nouveaux publics",
+    "Une affiche à l'entrée de la ville"
+   ],
+   "e": "Le blocage se situe à l'étape « revenir »."
+  },
+  {
+   "id": "c5",
+   "c": "c360",
+   "k": "t",
+   "q": "Une marque promet la qualité sur ses affiches et le prix le plus bas sur ses réseaux. Quel est le risque ?",
+   "a": [
+    "Un message contradictoire et une image floue",
+    "Une campagne trop cohérente et répétitive",
+    "Un budget plus faible que prévu",
+    "Une portée trop élevée sur les affiches"
+   ],
+   "e": "Une campagne 360 garde le même message partout."
+  },
+  {
+   "id": "c6",
+   "c": "c360",
+   "k": "t",
+   "q": "Une page de produit reçoit très peu de visites, mais une personne sur dix achète. Où agir en priorité ?",
+   "a": [
+    "À l'étape découvrir, pour amener du monde",
+    "À l'étape agir, pour changer la page de vente",
+    "À l'étape revenir, pour fidéliser",
+    "Nulle part, car tout fonctionne"
+   ],
+   "e": "La page convainc. C'est le nombre de visiteurs qui manque."
+  },
+  {
+   "id": "c7",
+   "c": "c360",
+   "k": "t",
+   "q": "Pourquoi ne pas compter seulement sur les médias gagnés ?",
+   "a": [
+    "On ne contrôle ni le moment ni le contenu",
+    "Ils coûtent toujours plus cher que les autres",
+    "Ils sont interdits aux petites entreprises",
+    "Personne ne fait confiance aux avis"
+   ],
+   "e": "Ils sont crédibles, mais imprévisibles. On les combine avec les autres."
+  },
+  {
+   "id": "r1",
+   "c": "res",
+   "k": "b",
+   "q": "Quels sont les quatre critères pour choisir un réseau ?",
+   "a": [
+    "Cible, format, ressources, objectif",
+    "Âge, couleur, musique, durée",
+    "Produit, prix, place, promotion",
+    "Portée, vues, clics, ventes"
+   ],
+   "e": "On note chaque réseau, puis on compare.",
+   "d": 1
+  },
+  {
+   "id": "r2",
+   "c": "res",
+   "k": "b",
+   "q": "Une fiduciaire veut toucher des dirigeants de PME. Quel réseau étudier en premier ?",
+   "a": [
+    "LinkedIn",
+    "Snapchat",
+    "TikTok",
+    "Pinterest"
+   ],
+   "e": "Les professionnels y sont, dans un contexte de travail."
+  },
+  {
+   "id": "r3",
+   "c": "res",
+   "k": "b",
+   "q": "Quelle est la différence entre la veille et la copie ?",
+   "a": [
+    "La veille observe pour s'inspirer, la copie reprend",
+    "La veille est interdite aux marques, la copie est permise",
+    "La veille se fait la nuit, la copie le jour",
+    "La veille coûte cher, la copie est gratuite"
+   ],
+   "e": "Reprendre un visuel ou un slogan peut violer le droit d'auteur."
+  },
+  {
+   "id": "r4",
+   "c": "res",
+   "k": "t",
+   "type": "m",
+   "q": "Quel critère pose problème ?",
+   "opts": [
+    "Cible",
+    "Ressources",
+    "Format"
+   ],
+   "items": [
+    [
+     "Une apprentie seule doit tourner cinq vidéos par jour",
+     1
+    ],
+    [
+     "Un magasin de déambulateurs mise tout sur un réseau d'adolescents",
+     0
+    ],
+    [
+     "Un guide de vingt pages est publié dans une image carrée",
+     2
+    ]
+   ],
+   "e": "Un réseau peut être excellent et ne pas convenir au projet."
+  },
+  {
+   "id": "r5",
+   "c": "res",
+   "k": "t",
+   "q": "Un groupe justifie son choix avec une statistique de 2021 sur les réseaux. Que lui dire ?",
+   "a": [
+    "Les usages ont pu changer, il faut un chiffre récent",
+    "Un chiffre publié reste valable plusieurs années",
+    "Il vaut mieux ne citer aucune date dans le rapport",
+    "Les statistiques sur les réseaux sont toutes fausses"
+   ],
+   "e": "On note toujours la date et on cherche la donnée la plus récente."
+  },
+  {
+   "id": "r6",
+   "c": "res",
+   "k": "t",
+   "q": "Aucun concurrent d'un bar à jeux n'affiche ses prix. Que peut-il en tirer ?",
+   "a": [
+    "Se différencier en affichant clairement les siens",
+    "Cacher aussi ses prix, puisque c'est l'usage de la branche",
+    "Copier les publications du plus connu",
+    "Conclure que les prix n'intéressent personne"
+   ],
+   "e": "Ce qui manque chez les autres peut être une occasion."
+  },
+  {
+   "id": "r7",
+   "c": "res",
+   "k": "t",
+   "q": "Une boutique a cinq comptes, dont trois sans publication depuis un an. Quel conseil ?",
+   "a": [
+    "Fermer ou suspendre trois comptes et soigner deux",
+    "Ouvrir un sixième compte pour relancer l'intérêt",
+    "Publier le même message partout une fois par an",
+    "Laisser les comptes, ils ne se voient pas"
+   ],
+   "e": "Un compte abandonné donne une mauvaise image."
+  },
+  {
+   "id": "s1",
+   "c": "spon",
+   "k": "b",
+   "q": "Que permet une publication sponsorisée ?",
+   "a": [
+    "De toucher une cible choisie, contre paiement",
+    "De toucher seulement ses propres abonnés et leurs amis",
+    "D'obtenir des ventes garanties",
+    "De publier sans respecter de règles"
+   ],
+   "e": "On choisit l'âge, le lieu et les intérêts.",
+   "d": 1
+  },
+  {
+   "id": "s2",
+   "c": "spon",
+   "k": "b",
+   "q": "Quel contenu vaut-il la peine de sponsoriser ?",
+   "a": [
+    "Un contenu qui marche déjà en organique",
+    "Un contenu qui n'a eu aucune réaction",
+    "Un contenu sans appel à l'action",
+    "Un contenu publié il y a deux ans"
+   ],
+   "e": "Il a déjà montré qu'il intéresse la cible."
+  },
+  {
+   "id": "s3",
+   "c": "spon",
+   "k": "b",
+   "q": "Pourquoi garder une réserve dans le budget ?",
+   "a": [
+    "Pour renforcer le contenu qui marche le mieux",
+    "Pour acheter des abonnés à la fin de la campagne",
+    "Pour payer les mentions j'aime",
+    "Pour rembourser les clients déçus"
+   ],
+   "e": "On ne sait pas à l'avance quel contenu plaira."
+  },
+  {
+   "id": "s4",
+   "c": "spon",
+   "k": "t",
+   "q": "Avec 150 francs, un fleuriste de Carouge hésite entre quatre ciblages. Lequel est le meilleur ?",
+   "a": [
+    "Carouge et environs, une semaine avant la fête des Mères",
+    "Toute la Suisse, pendant un an, tous les âges",
+    "Toute l'Europe, une seule journée, tous les amateurs de fleurs",
+    "Genève, pendant douze mois, les moins de 12 ans"
+   ],
+   "e": "Une zone, un moment et une cible précis concentrent le budget."
+  },
+  {
+   "id": "s5",
+   "c": "spon",
+   "k": "t",
+   "q": "Un compte achète 5 000 abonnés. Son taux d'engagement s'effondre. Pourquoi ?",
+   "a": [
+    "Ces abonnés ne s'intéressent pas à la marque",
+    "Le compte publie désormais trop souvent",
+    "Les vrais abonnés reçoivent un remboursement",
+    "Le format des images a changé"
+   ],
+   "e": "Les faux abonnés ne réagissent pas et n'achètent rien."
+  },
+  {
+   "id": "s6",
+   "c": "spon",
+   "k": "t",
+   "type": "m",
+   "q": "Organique ou sponsorisé, que choisir d'abord ?",
+   "opts": [
+    "Organique",
+    "Sponsorisé"
+   ],
+   "items": [
+    [
+     "Remercier sa communauté fidèle",
+     0
+    ],
+    [
+     "Faire connaître une ouverture à des habitants qui ne vous suivent pas",
+     1
+    ],
+    [
+     "Tester quatre idées avant de dépenser",
+     0
+    ]
+   ],
+   "e": "L'organique parle aux abonnés et sert de test. Le sponsorisé va chercher de nouvelles personnes."
+  },
+  {
+   "id": "s7",
+   "c": "spon",
+   "k": "t",
+   "q": "Une publicité à 200 francs apporte 10 ventes, une autre à 200 francs en apporte 25. Il reste 100 francs. Que faire ?",
+   "a": [
+    "Les mettre sur la seconde publicité",
+    "Les partager à parts égales",
+    "Les mettre sur la première pour l'aider",
+    "Créer un troisième compte"
+   ],
+   "e": "On renforce ce qui donne le meilleur résultat."
+  },
+  {
+   "id": "v1",
+   "c": "vis",
+   "k": "b",
+   "q": "Que fixe une charte graphique ?",
+   "a": [
+    "Les règles d'utilisation des éléments visuels",
+    "Le calendrier et les horaires des publications du mois",
+    "Le budget de la campagne numérique",
+    "La liste des clients de la marque"
+   ],
+   "e": "Elle garantit la cohérence, quel que soit l'auteur.",
+   "d": 1
+  },
+  {
+   "id": "v2",
+   "c": "vis",
+   "k": "b",
+   "q": "Pourquoi ajouter des sous-titres à une vidéo courte ?",
+   "a": [
+    "Beaucoup de gens regardent sans le son",
+    "La loi l'impose à toutes les marques",
+    "Ils rendent la musique plus forte",
+    "Ils remplacent la légende"
+   ],
+   "e": "Ils aident aussi les personnes malentendantes."
+  },
+  {
+   "id": "v3",
+   "c": "vis",
+   "k": "b",
+   "q": "Dans quel format tourne-t-on un Reel ?",
+   "a": [
+    "Vertical, 9:16",
+    "Horizontal, 16:9",
+    "Carré, 1:1",
+    "Panoramique, 21:9"
+   ],
+   "e": "Il occupe ainsi tout l'écran du téléphone."
+  },
+  {
+   "id": "v4",
+   "c": "vis",
+   "k": "t",
+   "type": "m",
+   "q": "Quel est le défaut du visuel ?",
+   "opts": [
+    "Contraste",
+    "Logo mal utilisé",
+    "Format"
+   ],
+   "items": [
+    [
+     "Un texte gris clair sur fond blanc",
+     0
+    ],
+    [
+     "Un logo étiré en largeur",
+     1
+    ],
+    [
+     "Un Reel tourné à l'horizontale",
+     2
+    ]
+   ],
+   "e": "On contrôle ces trois points avant de publier."
+  },
+  {
+   "id": "v5",
+   "c": "vis",
+   "k": "t",
+   "q": "Un logo contient le nom, un slogan, trois dessins et six couleurs. Quel test révèle vite le problème ?",
+   "a": [
+    "L'afficher en tout petit, en photo de profil",
+    "L'imprimer sur une très grande affiche en couleurs",
+    "Le montrer à son créateur",
+    "Le traduire dans une autre langue"
+   ],
+   "e": "À petite taille, les détails deviennent illisibles."
+  },
+  {
+   "id": "v6",
+   "c": "vis",
+   "k": "t",
+   "q": "Une marque change de couleurs à chaque publication « pour surprendre ». Quel effet à long terme ?",
+   "a": [
+    "Le public la reconnaît moins bien",
+    "Le public la retient beaucoup mieux",
+    "Les ventes doublent chaque mois",
+    "Le logo devient plus lisible"
+   ],
+   "e": "La répétition des mêmes codes construit la reconnaissance."
+  },
+  {
+   "id": "v7",
+   "c": "vis",
+   "k": "t",
+   "q": "Une affiche très belle porte un texte en rouge foncé sur du noir. Le créateur dit « C'est un choix artistique ». Que répondre ?",
+   "a": [
+    "Un message que la cible ne peut pas lire est inutile",
+    "Un choix artistique ne se discute jamais, même en publicité",
+    "Le rouge foncé se lit mieux sur du noir",
+    "Il suffit d'ajouter davantage de texte"
+   ],
+   "e": "La lisibilité passe avant l'effet."
+  },
+  {
+   "id": "k1",
+   "c": "cont",
+   "k": "b",
+   "q": "Que dit le repère des 80/20 pour les contenus ?",
+   "a": [
+    "Surtout de l'utile ou du divertissant, un peu de promotion",
+    "Surtout de la promotion, un peu d'utile ou de divertissant",
+    "Autant de promotions que d'autres contenus",
+    "Une promotion par jour et rien d'autre"
+   ],
+   "e": "C'est un repère pratique, pas une norme scientifique.",
+   "d": 1
+  },
+  {
+   "id": "k2",
+   "c": "cont",
+   "k": "b",
+   "q": "Que doit faire la première ligne d'une légende ?",
+   "a": [
+    "Accrocher le lecteur",
+    "Saluer tout le monde",
+    "Donner la liste des hashtags",
+    "Présenter l'histoire de la marque"
+   ],
+   "e": "Sinon la personne décroche avant la suite."
+  },
+  {
+   "id": "k3",
+   "c": "cont",
+   "k": "b",
+   "q": "Combien d'actions propose une bonne page de destination ?",
+   "a": [
+    "Une seule, avec un bouton clair",
+    "Cinq, pour laisser le choix",
+    "Aucune, elle informe seulement",
+    "Une par produit de la marque"
+   ],
+   "e": "Plus il y a de choix, plus la personne hésite."
+  },
+  {
+   "id": "k4",
+   "c": "cont",
+   "k": "t",
+   "type": "m",
+   "q": "Associez chaque publication à sa famille de contenu.",
+   "opts": [
+    "Informatif",
+    "Participatif",
+    "Promotionnel"
+   ],
+   "items": [
+    [
+     "« Comment entretenir vos chaussures en cuir »",
+     0
+    ],
+    [
+     "« Devinez le poids de ce fromage »",
+     1
+    ],
+    [
+     "« Deux paires pour le prix d'une »",
+     2
+    ]
+   ],
+   "e": "On varie les trois au fil du calendrier."
+  },
+  {
+   "id": "k5",
+   "c": "cont",
+   "k": "t",
+   "q": "Un calendrier prévoit douze publications la première semaine, puis plus rien. Que proposer avec le même travail ?",
+   "a": [
+    "Trois publications par semaine pendant quatre semaines",
+    "Douze publications le même jour, toutes à la même heure",
+    "Une publication par mois pendant un an",
+    "Vingt-quatre publications la première semaine"
+   ],
+   "e": "La régularité entretient l'attention et permet d'ajuster."
+  },
+  {
+   "id": "k6",
+   "c": "cont",
+   "k": "t",
+   "q": "Quelle légende est la meilleure pour un cours de poterie à moitié vide ?",
+   "a": [
+    "« Mains sales, tête vide. Il reste 4 places jeudi, réservez ici. »",
+    "« Bonjour, nous avons le plaisir de vous proposer un cours. »",
+    "« #poterie #love #happy #fun #cool #jeudi #art #vie »",
+    "« La poterie est un art très ancien, pratiqué partout. »"
+   ],
+   "e": "Une accroche, une information utile et une action claire."
+  },
+  {
+   "id": "k7",
+   "c": "cont",
+   "k": "t",
+   "q": "Sur les dix dernières publications, huit sont des promotions. Quel premier changement proposer ?",
+   "a": [
+    "Remplacer environ six promotions par d'autres contenus",
+    "Ajouter deux promotions pour arriver à un total de dix sur dix",
+    "Supprimer toutes les promotions pour toujours",
+    "Publier les huit promotions en même temps"
+   ],
+   "e": "On revient à environ deux promotions sur dix."
+  },
+  {
+   "id": "l1",
+   "c": "loi",
+   "k": "b",
+   "q": "Que signifie opt-in ?",
+   "a": [
+    "La personne accepte elle-même de recevoir les messages",
+    "La personne reçoit les messages jusqu'à ce qu'elle refuse",
+    "L'entreprise achète une liste d'adresses",
+    "L'entreprise envoie un seul message par an"
+   ],
+   "e": "Chaque envoi contient aussi un lien de désinscription gratuit.",
+   "w": {
+    "1": "C'est l'inverse, l'opt-out."
+   },
+   "d": 1
+  },
+  {
+   "id": "l2",
+   "c": "loi",
+   "k": "b",
+   "q": "Avant de publier la photo d'un client reconnaissable, il faut…",
+   "a": [
+    "Lui demander son accord",
+    "Flouter le logo du magasin",
+    "Ajouter le hashtag #client",
+    "Attendre un mois"
+   ],
+   "e": "La protection de la personnalité s'applique."
+  },
+  {
+   "id": "l3",
+   "c": "loi",
+   "k": "b",
+   "q": "Quelle musique un compte professionnel peut-il utiliser ?",
+   "a": [
+    "Une musique autorisée pour un usage commercial",
+    "N'importe quel tube, si l'extrait est court",
+    "Une chanson téléchargée pour ses loisirs",
+    "Toute musique, si l'on cite l'artiste"
+   ],
+   "e": "Citer l'artiste ne remplace pas une licence."
+  },
+  {
+   "id": "l4",
+   "c": "loi",
+   "k": "t",
+   "type": "m",
+   "q": "Peut-on publier tel quel ?",
+   "opts": [
+    "Oui",
+    "Non, à corriger"
+   ],
+   "items": [
+    [
+     "Un Reel sous-titré avec une musique autorisée",
+     0
+    ],
+    [
+     "« Mon nouveau spot préféré », après une soirée offerte par le bar",
+     1
+    ],
+    [
+     "Une photo d'équipe gagnante prise sans demander",
+     1
+    ],
+    [
+     "Un sondage « Carotte ou courgette ? »",
+     0
+    ]
+   ],
+   "e": "La contrepartie se signale, et les personnes reconnaissables donnent leur accord."
+  },
+  {
+   "id": "l5",
+   "c": "loi",
+   "k": "t",
+   "q": "Une cliente a donné son adresse pour recevoir un ticket de caisse. La boutique l'ajoute à sa newsletter. Est-ce correct ?",
+   "a": [
+    "Non, elle n'a pas accepté la newsletter",
+    "Oui, puisqu'elle a donné son adresse",
+    "Oui, si la newsletter est jolie",
+    "Non, un ticket ne s'envoie jamais par e-mail"
+   ],
+   "e": "Elle n'a été ni prévenue ni consultée. Pour la newsletter, on demande un accord séparé."
+  },
+  {
+   "id": "l6",
+   "c": "loi",
+   "k": "t",
+   "q": "Une influenceuse écrit « merci au restaurant » à la fin d'une longue légende, après un repas offert. Est-ce suffisant ?",
+   "a": [
+    "Non, la mention doit être claire et visible dès le début",
+    "Oui, un remerciement suffit dans tous les cas, même à la fin",
+    "Oui, car un repas n'est pas de l'argent",
+    "Non, elle doit supprimer son compte"
+   ],
+   "e": "Un repas offert est une contrepartie. Le public doit le comprendre tout de suite."
+  },
+  {
+   "id": "l7",
+   "c": "loi",
+   "k": "t",
+   "q": "Une newsletter cache le lien de désinscription en blanc sur blanc. Pourquoi est-ce un mauvais calcul ?",
+   "a": [
+    "C'est contraire aux règles et cela irrite les lecteurs",
+    "Cela augmente le nombre de clients satisfaits",
+    "Le lien de désinscription est réservé aux grandes entreprises",
+    "Les lecteurs préfèrent recevoir plus de messages"
+   ],
+   "e": "Une personne qui ne peut pas partir se plaint ou signale le message comme indésirable."
+  }
+ ],
+ "cas_final": {
+  "texte": "Situation fictive. « Dé à Coudre », bar à jeux de Carouge, organise un tournoi le 20 mars. Une seule personne gère la communication. Elle ouvre cinq comptes, publie un Reel horizontal avec un tube connu, puis sponsorise pour 80 francs une annonce visant toute la Suisse. Résultat, 9 000 vues, 400 clics vers la page d'accueil et 3 inscriptions.",
+  "questions": [
+   {
+    "id": "f1",
+    "c": "c360",
+    "k": "t",
+    "q": "À quelle étape du parcours la campagne bloque-t-elle surtout ?",
+    "a": [
+     "Entre l'intérêt et l'action",
+     "À la découverte",
+     "Après l'achat",
+     "À aucune étape"
+    ],
+    "e": "Les gens voient et cliquent, mais ne s'inscrivent pas."
+   },
+   {
+    "id": "f2",
+    "c": "cont",
+    "k": "t",
+    "q": "Quelle correction agit directement sur ce blocage ?",
+    "a": [
+     "Un lien vers une page du tournoi avec un seul bouton",
+     "Un second Reel avec davantage de couleurs",
+     "Un sixième compte sur un autre réseau",
+     "Une annonce plus longue visant aussi toute la France voisine"
+    ],
+    "e": "La page d'accueil ne permet pas de s'inscrire facilement."
+   },
+   {
+    "id": "f3",
+    "c": "loi",
+    "k": "t",
+    "q": "Que faut-il changer dans le Reel pour respecter les règles ?",
+    "a": [
+     "Remplacer le tube par une musique autorisée",
+     "Ajouter le nom de l'artiste en bas de la légende",
+     "Raccourcir la musique à dix secondes",
+     "Baisser le volume de la musique"
+    ],
+    "e": "L'usage est commercial, il faut une musique autorisée. Le format doit aussi passer en vertical."
+   },
+   {
+    "id": "f4",
+    "c": "spon",
+    "k": "t",
+    "q": "Comment mieux utiliser 80 francs ?",
+    "a": [
+     "Cibler Carouge et Genève la semaine avant le tournoi",
+     "Garder toute la Suisse et doubler la durée",
+     "Acheter des abonnés de la région pour paraître plus connu",
+     "Payer pour une publication sans date ni lieu"
+    ],
+    "e": "Les participants viennent de la région. Une cible et une durée précises concentrent le budget."
+   }
+  ]
+ }
+}

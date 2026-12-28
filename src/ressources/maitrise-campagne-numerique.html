@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<!-- GÉNÉRÉ par outils/maitrise.py à partir de src/maitrise/moteur.html et de src/maitrise/chapitres/campagne-numerique.json. Ne pas modifier cette page à la main. -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mode maîtrise, Réaliser une campagne de communication numérique</title>
+<!-- Mode maîtrise (13.12.2026). Moteur commun, src/maitrise/moteur.html. Les pages maitrise-*.html de src/ressources/
+     sont GÉNÉRÉES par outils/maitrise.py à partir de ce moteur et d'un fichier de src/maitrise/chapitres/. -->
+<style>
+/* Variables propres au mode maîtrise (préfixe --mm-), valeurs de la charte Geist (DESIGN.md) */
+:root{--mm-fond:#F5F2EC;--mm-surface:#FFFFFF;--mm-surface-2:#EAE5DC;--mm-encre:#111014;--mm-doux:#5E5966;--mm-trait:#DDD7CC;--mm-trait-champ:#8A8495;--mm-action:#111014;--mm-sur-action:#FFFFFF;--mm-signal:#2FD39A;--mm-jaune:#FFD84D;--mm-ok:#0F7A57;--mm-ok-pale:#DDF5E6;--mm-ko:#B3261E;--mm-ko-pale:#FCE8E6;--mm-focus:#111014}
+:root[data-theme="dark"]{--mm-fond:#121016;--mm-surface:#1C1A22;--mm-surface-2:#26232D;--mm-encre:#F3F0EA;--mm-doux:#ADA8B8;--mm-trait:#34303C;--mm-trait-champ:#7E7A8A;--mm-action:#F3F0EA;--mm-sur-action:#121016;--mm-ok:#5FE3B2;--mm-ok-pale:#173A27;--mm-ko:#F2A099;--mm-ko-pale:#3A1F1D;--mm-focus:#F3F0EA}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--mm-fond);color:var(--mm-encre);font:16px/1.5 "Geist","Segoe UI",Roboto,system-ui,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.mm{max-width:760px;margin:0 auto;padding:24px 16px 48px}
+.mm-tete{margin-bottom:22px}
+.mm-etiquette{font-size:13px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--mm-doux)}
+.mm-tete h1{margin:6px 0 0;font-size:clamp(34px,6vw,48px);line-height:1.02;letter-spacing:-.035em;font-weight:700}
+.mm-carte{background:var(--mm-surface);border:1px solid var(--mm-trait);border-radius:22px;padding:22px;margin-bottom:16px}
+.mm-carte h2{margin:0 0 10px;font-size:1.5rem;line-height:1.1;letter-spacing:-.02em}
+.mm-carte p{margin:0 0 10px}
+.mm-doux{color:var(--mm-doux)}
+.mm-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:999px;border:2px solid var(--mm-action);background:var(--mm-action);color:var(--mm-sur-action);font-family:inherit;font-weight:700;font-size:16px;line-height:1.2;cursor:pointer;touch-action:manipulation}
+.mm-btn.mm-second{background:transparent;color:var(--mm-encre)}
+.mm-btn:disabled{opacity:.4;cursor:not-allowed}
+.mm-petit{min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--mm-encre);background:transparent;color:var(--mm-encre);font-family:inherit;font-weight:600;font-size:14px;line-height:1.2;cursor:pointer}
+.mm :focus-visible{outline:3px solid var(--mm-focus);outline-offset:2px}
+.mm-rang{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.mm-global{display:flex;align-items:center;gap:14px;margin:4px 0 14px}
+.mm-piste{flex:1;height:14px;background:var(--mm-surface-2);border:1.5px solid var(--mm-encre);border-radius:999px;overflow:hidden}
+.mm-plein{height:100%;background:var(--mm-signal)}
+.mm-pct{font-size:28px;font-weight:700;line-height:1}
+.mm-comp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:14px 0;border-top:1px solid var(--mm-trait)}
+.mm-nom{font-weight:700}
+.mm-nom small{font-weight:400;color:var(--mm-doux)}
+.mm-suite{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:7px;background:var(--mm-jaune);color:#111014;font-size:13px;font-weight:600}
+.mm-niv{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mm-cases{display:flex;gap:4px}
+.mm-case{width:26px;height:14px;border-radius:4px;background:var(--mm-surface-2);border:1.5px solid var(--mm-trait)}
+.mm-case.mm-on{background:var(--mm-signal);border-color:var(--mm-encre)}
+.mm-case.mm-cible{border-width:2.5px;border-color:var(--mm-encre)}
+.mm-libniv{font-size:14px;color:var(--mm-doux)}
+.mm-comp .mm-petit{grid-column:2;grid-row:1/3}
+.mm-legende{margin:10px 0 0;padding-left:18px;color:var(--mm-doux);font-size:15px}
+.mm-legende li{margin:3px 0}
+.mm-avance{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--mm-doux);margin-bottom:10px}
+.mm-theme{display:inline-block;padding:2px 10px;border-radius:7px;border:1.5px solid var(--mm-encre);font-size:13px;font-weight:600}
+.mm-q{font-size:1.2rem;font-weight:700;line-height:1.35;margin:14px 0 16px}
+.mm-cas{background:var(--mm-surface-2);border-radius:14px;padding:12px 14px;margin-top:12px}
+.mm-choix{display:grid;gap:10px}
+.mm-c{text-align:left;width:100%;min-height:52px;padding:12px 16px;border-radius:14px;border:1.5px solid var(--mm-trait-champ);background:var(--mm-surface);color:var(--mm-encre);font-family:inherit;font-size:16px;line-height:1.35;cursor:pointer}
+.mm-c.mm-sel{border:2.5px solid var(--mm-encre);background:var(--mm-surface-2)}
+.mm-c.mm-juste{border:2.5px solid var(--mm-ok);background:var(--mm-ok-pale)}
+.mm-c.mm-faux{border:2.5px solid var(--mm-ko);background:var(--mm-ko-pale)}
+.mm-item{display:grid;gap:6px;padding:10px 0;border-top:1px solid var(--mm-trait)}
+.mm-item:first-child{border-top:0}
+.mm select{width:100%;min-height:48px;padding:8px 12px;border-radius:14px;border:1.5px solid var(--mm-trait-champ);background:var(--mm-surface);color:var(--mm-encre);font-family:inherit;font-size:16px}
+.mm select.mm-juste{border:2.5px solid var(--mm-ok)} .mm select.mm-faux{border:2.5px solid var(--mm-ko)}
+.mm-attendu{font-size:14px;font-weight:600;color:var(--mm-ok)}
+.mm-retour{border-radius:14px;padding:14px 16px;margin-top:16px}
+.mm-retour.mm-ok{background:var(--mm-ok-pale)} .mm-retour.mm-ko{background:var(--mm-ko-pale)}
+.mm-retour strong{display:block}
+.mm-retour.mm-ok strong{color:var(--mm-ok)} .mm-retour.mm-ko strong{color:var(--mm-ko)}
+.mm-retour p{margin:6px 0 0}
+.mm-indice{margin-top:12px;padding:10px 14px;border-left:4px solid var(--mm-encre);background:var(--mm-surface-2);border-radius:8px}
+.mm-rappel li{margin:6px 0}
+.mm-changes{list-style:none;padding:0;margin:8px 0}
+.mm-changes li{padding:8px 0;border-top:1px solid var(--mm-trait)}
+.mm-ens{margin-top:24px;font-size:14px;color:var(--mm-doux)}
+.mm-ens .mm-rang{margin-top:8px}
+/* Carte des notions (26.12.2026), affichée seulement si le chapitre déclare des prérequis ou des leçons */
+.mm-graphe{position:relative;margin:6px 0 4px;padding:4px 0}
+.mm-graphe svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.mm-graphe path{fill:none;stroke:var(--mm-trait-champ);stroke-width:1.5}
+.mm-couche{position:relative;display:flex;justify-content:center;gap:10px;margin:0 0 26px}
+.mm-couche:last-of-type{margin-bottom:0}
+.mm-noeud{flex:0 1 200px;min-height:58px;padding:9px 10px;border-radius:14px;border:1.5px solid var(--mm-trait-champ);background:var(--mm-surface);color:var(--mm-encre);font-family:inherit;font-size:14px;font-weight:700;line-height:1.25;text-align:center;cursor:pointer;touch-action:manipulation}
+.mm-noeud small{display:block;margin-top:3px;font-size:12px;font-weight:500;color:var(--mm-doux)}
+.mm-noeud.mm-acquis{background:var(--mm-ok-pale);border-color:var(--mm-ok)}
+.mm-noeud.mm-acquis small{color:var(--mm-ok)}
+.mm-noeud.mm-encours{border:2.5px solid var(--mm-encre)}
+.mm-noeud.mm-verrou{background:var(--mm-surface-2);border-style:dashed;color:var(--mm-doux)}
+.mm-noeud[aria-pressed="true"]{outline:3px solid var(--mm-focus);outline-offset:2px}
+.mm-etats{display:flex;flex-wrap:wrap;gap:6px 16px;margin:14px 0 0;padding:0;list-style:none;font-size:13px;color:var(--mm-doux)}
+.mm-etats li{display:flex;align-items:center;gap:6px}
+.mm-pastille{display:inline-block;width:16px;height:12px;border-radius:4px;border:1.5px solid var(--mm-trait-champ);background:var(--mm-surface)}
+.mm-pastille.mm-acquis{background:var(--mm-ok-pale);border-color:var(--mm-ok)}
+.mm-pastille.mm-encours{border:2.5px solid var(--mm-encre)}
+.mm-pastille.mm-verrou{background:var(--mm-surface-2);border-style:dashed}
+.mm-detail{margin-top:16px;padding:16px;border-radius:14px;background:var(--mm-surface-2)}
+.mm-detail h3{margin:0 0 6px;font-size:1.15rem}
+.mm-detail p{margin:6px 0}
+.mm-lien{display:inline;padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
+.mm-lecon h3{margin:18px 0 6px;font-size:1rem;letter-spacing:.02em}
+.mm-lecon ul,.mm-lecon ol{margin:6px 0;padding-left:20px}
+.mm-lecon li{margin:6px 0}
+.mm-exemple{margin-top:10px;padding:14px 16px;border-radius:14px;background:var(--mm-surface-2)}
+@media (max-width:480px){.mm-noeud{font-size:13px;padding:8px 6px}.mm-couche{gap:6px}}
+@media (max-width:480px){.mm-case{width:18px}.mm-btn{width:100%}.mm-carte{padding:18px}}
+</style>
+</head>
+<body>
+<div class="mm">
+  <header class="mm-tete">
+    <div class="mm-etiquette">Mode maîtrise · 3e CFC</div>
+    <h1>Réaliser une campagne de communication numérique</h1>
+  </header>
+  <main id="mm-app"></main>
+  <footer class="mm-ens" id="mm-ens"></footer>
+</div>
+<script type="application/json" id="mm-donnees">{"titre":"Réaliser une campagne de communication numérique","classe":"3e CFC","cours":"cfc-c6","chapitre":"c5","config":{"cible":3,"focus":2,"parFocus":4,"revisions":2,"ok2":3,"ok3":4},"competences":[{"id":"c360","nom":"Campagne 360 et parcours en ligne","pre":[],"rappel":["Une campagne 360 combine plusieurs canaux autour d'un même message.","Médias payés, possédés, gagnés.","Quatre étapes. Découvrir, s'intéresser, agir, revenir. On agit sur l'étape qui bloque."],"lecon":{"objectif":"Combiner les médias et trouver l'étape qui bloque.","points":["Une campagne 360 combine plusieurs canaux autour d'un même message et d'une même identité.","Un média payé est acheté, un média possédé est contrôlé par la marque, un média gagné vient des autres.","Le parcours en ligne a quatre étapes, découvrir, s'intéresser, agir et revenir. On mesure chaque étape pour savoir où agir."],"exemple":{"situation":"Une campagne obtient 20 000 vues, beaucoup de réactions et aucune vente.","etapes":["Les gens découvrent et s'intéressent.","Personne n'agit. Le blocage est entre l'intérêt et l'action.","On travaille l'appel à l'action, la page de destination ou l'offre."]},"guide":{"id":"g-c360","q":"Un article du journal local parle de la friperie, sans être payé. Quel média ?","a":["Gagné","Payé","Possédé"],"h":"Qui a décidé d'en parler ?","e":"Le journal a choisi d'en parler. C'est un média gagné."}}},{"id":"res","nom":"Choisir ses réseaux","pre":["c360"],"rappel":["Quatre critères. La cible, le format, les ressources, l'objectif.","Mieux vaut deux réseaux bien tenus que cinq comptes abandonnés.","On note la date d'une statistique, car les usages changent vite."],"lecon":{"objectif":"Choisir deux réseaux et justifier ce choix.","points":["On note chaque réseau sur quatre critères. La cible y est-elle ? Le format convient-il ? A-t-on les ressources ? Sert-il l'objectif ?","Deux réseaux bien tenus valent mieux que cinq comptes abandonnés.","Une veille observe les concurrents pour s'inspirer ou se différencier. Copier un visuel ou un slogan n'est pas de la veille."],"exemple":{"situation":"Un escape game veut vendre des sorties d'équipe aux entreprises.","etapes":["Les personnes qui décident sont des responsables RH. On les trouve sur LinkedIn.","Il faut aussi montrer l'ambiance. Instagram convient aux images.","Deux réseaux suffisent, chacun avec un rôle."]},"guide":{"id":"g-res","q":"Une petite boutique tenue par une seule personne veut ouvrir six comptes. Quel critère oublie-t-elle ?","a":["Les ressources","La cible","Le format"],"h":"Qui va alimenter ces comptes ?","e":"Une personne ne peut pas tenir six comptes correctement."}}},{"id":"spon","nom":"Organique ou sponsorisé","pre":["res"],"rappel":["Organique, surtout les abonnés et leurs proches. Sponsorisé, une cible choisie contre paiement.","On sponsorise un contenu qui marche déjà, pour une cible précise et une durée courte.","Acheter des abonnés n'apporte aucun client."],"lecon":{"objectif":"Utiliser un petit budget de façon efficace.","points":["Une publication organique touche surtout les abonnés et leurs proches. Une publication sponsorisée touche une cible choisie par âge, lieu et intérêts.","Avec un petit budget, on sponsorise un contenu qui fonctionne déjà, pour une cible précise et une durée courte.","On garde une réserve pour renforcer le meilleur contenu. Acheter des abonnés nuit à la crédibilité."],"exemple":{"situation":"Un café a 100 francs pour faire connaître son offre étudiante.","etapes":["Toute la Suisse pendant un an diluerait le budget.","Il choisit la publication la plus partagée.","Il cible les 18 à 25 ans de Genève pendant une semaine."]},"guide":{"id":"g-spon","q":"Quelle publication sponsoriser en premier ?","a":["Celle qui a déjà le plus de partages","Celle que personne n'a regardée","La plus ancienne du compte"],"h":"Laquelle a déjà prouvé qu'elle plaît ?","e":"Un contenu qui marche en organique a plus de chances de marcher avec un budget."}}},{"id":"vis","nom":"Identité visuelle et lisibilité","pre":["c360"],"rappel":["L'identité visuelle fait reconnaître la marque. La charte graphique fixe les règles d'utilisation.","Un logo reste simple et lisible en tout petit.","Contraste suffisant, sous-titres, format vertical pour un Reel."],"lecon":{"objectif":"Contrôler la cohérence et la lisibilité d'un visuel.","points":["L'identité visuelle réunit les éléments qui font reconnaître la marque, logo, couleurs, police. La charte graphique fixe leurs règles d'utilisation.","Un bon logo est simple. Il reste lisible dans le rond d'une photo de profil, sans être déformé.","Le texte doit contraster avec le fond. Les sous-titres aident ceux qui regardent sans le son. Un Reel se tourne en vertical (9:16)."],"exemple":{"situation":"Trois stagiaires publient pour la même marque, chacun avec ses couleurs.","etapes":["Les publications ne se ressemblent pas.","Le public ne reconnaît plus la marque.","Une charte graphique donnerait les mêmes règles à tous."]},"guide":{"id":"g-vis","q":"Un texte jaune clair est posé sur un fond blanc. Quel est le problème ?","a":["Le contraste est trop faible","Le texte est trop court","Le jaune est interdit"],"h":"Peut-on lire ce texte au soleil, sur un téléphone ?","e":"Le contraste est insuffisant, surtout pour les personnes malvoyantes."}}},{"id":"cont","nom":"Contenus, légendes et calendrier","pre":["vis"],"rappel":["Environ 80 % de contenus utiles ou divertissants, 20 % de promotion. C'est un repère, pas une loi.","La première ligne d'une légende est une accroche.","On publie régulièrement. Le lien mène à une page dédiée, avec un seul bouton."],"lecon":{"objectif":"Équilibrer un calendrier et écrire une légende efficace.","points":["Un repère pratique est d'environ 80 % de contenus utiles ou divertissants pour 20 % de promotion.","La première ligne d'une légende accroche. Elle se termine par un appel à l'action et quelques hashtags précis.","On répartit les publications dans le temps. Le lien mène à une page dédiée, avec les informations utiles et un seul bouton."],"exemple":{"situation":"Une légende commence par « Bonjour à tous ! Nous sommes très heureux de vous annoncer que… ».","etapes":["La première ligne ne dit rien d'intéressant.","Le lecteur continue de défiler.","On écrit plutôt « Il fait 2 degrés. Parfait pour une glace au marron. »"]},"guide":{"id":"g-cont","q":"Une story invite à réserver un tournoi. Le lien mène à la page d'accueil. Que proposer ?","a":["Une page dédiée avec un seul bouton","Un lien vers trois pages différentes"],"h":"Que doit faire la personne après son clic ?","e":"Elle doit trouver tout de suite la date, le prix et le bouton « Je réserve »."}}},{"id":"loi","nom":"Les règles à respecter","pre":["spon","cont"],"rappel":["Une musique connue demande une licence pour un usage commercial.","Une personne reconnaissable doit donner son accord.","Une newsletter demande un consentement (opt-in) et un lien de désinscription."],"lecon":{"objectif":"Contrôler une publication avant de la mettre en ligne.","points":["Un compte professionnel n'utilise que des musiques autorisées pour un usage commercial.","On demande l'accord d'une personne reconnaissable avant de publier sa photo. C'est la protection de la personnalité.","Une newsletter s'envoie à des personnes qui l'ont acceptée (opt-in), avec un lien de désinscription gratuit. Une collaboration payée se signale clairement."],"exemple":{"situation":"Un bar veut envoyer sa newsletter à 300 adresses copiées dans un annuaire.","etapes":["Ces personnes n'ont rien demandé.","La loi contre la concurrence déloyale (LCD) exige un consentement préalable.","Le bar propose une inscription volontaire, avec une case que la personne coche elle-même."]},"guide":{"id":"g-loi","q":"Un glacier veut un tube connu dans son Reel publicitaire, sans licence. Que lui dire ?","a":["C'est interdit pour un usage commercial","C'est permis pendant 30 secondes"],"h":"Le Reel sert-il à vendre ?","e":"L'usage est commercial. Il doit choisir une musique autorisée pour cet usage."}}}],"questions":[{"id":"c1","c":"c360","k":"b","q":"Qu'est-ce qu'une campagne 360 ?","a":["Plusieurs canaux autour d'un même message","Une vidéo filmée avec une caméra ronde","Une campagne qui dure 360 jours","Un message différent sur chaque canal"],"e":"Le message et l'identité restent les mêmes, la forme s'adapte au canal.","d":1},{"id":"c2","c":"c360","k":"b","q":"Quel est l'ordre du parcours client en ligne ?","a":["Découvrir, s'intéresser, agir, revenir","S'intéresser, agir, découvrir, revenir","Agir, découvrir, revenir, s'intéresser","Découvrir, revenir, agir, s'intéresser"],"e":"Chaque étape a son indicateur."},{"id":"c3","c":"c360","k":"b","type":"m","q":"Payé, possédé ou gagné ?","opts":["Payé","Possédé","Gagné"],"items":[["Une annonce sur un moteur de recherche",0],["Le site de la marque",1],["Un avis spontané d'un client",2]],"e":"On achète, on contrôle, ou d'autres parlent de nous."},{"id":"c4","c":"c360","k":"t","q":"Beaucoup de clients achètent une fois et ne reviennent jamais. Quelle action viser ?","a":["Un e-mail utile et une offre après l'achat","Une vidéo de présentation pour les inconnus","Une plus grande portée auprès de nouveaux publics","Une affiche à l'entrée de la ville"],"e":"Le blocage se situe à l'étape « revenir »."},{"id":"c5","c":"c360","k":"t","q":"Une marque promet la qualité sur ses affiches et le prix le plus bas sur ses réseaux. Quel est le risque ?","a":["Un message contradictoire et une image floue","Une campagne trop cohérente et répétitive","Un budget plus faible que prévu","Une portée trop élevée sur les affiches"],"e":"Une campagne 360 garde le même message partout."},{"id":"c6","c":"c360","k":"t","q":"Une page de produit reçoit très peu de visites, mais une personne sur dix achète. Où agir en priorité ?","a":["À l'étape découvrir, pour amener du monde","À l'étape agir, pour changer la page de vente","À l'étape revenir, pour fidéliser","Nulle part, car tout fonctionne"],"e":"La page convainc. C'est le nombre de visiteurs qui manque."},{"id":"c7","c":"c360","k":"t","q":"Pourquoi ne pas compter seulement sur les médias gagnés ?","a":["On ne contrôle ni le moment ni le contenu","Ils coûtent toujours plus cher que les autres","Ils sont interdits aux petites entreprises","Personne ne fait confiance aux avis"],"e":"Ils sont crédibles, mais imprévisibles. On les combine avec les autres."},{"id":"r1","c":"res","k":"b","q":"Quels sont les quatre critères pour choisir un réseau ?","a":["Cible, format, ressources, objectif","Âge, couleur, musique, durée","Produit, prix, place, promotion","Portée, vues, clics, ventes"],"e":"On note chaque réseau, puis on compare.","d":1},{"id":"r2","c":"res","k":"b","q":"Une fiduciaire veut toucher des dirigeants de PME. Quel réseau étudier en premier ?","a":["LinkedIn","Snapchat","TikTok","Pinterest"],"e":"Les professionnels y sont, dans un contexte de travail."},{"id":"r3","c":"res","k":"b","q":"Quelle est la différence entre la veille et la copie ?","a":["La veille observe pour s'inspirer, la copie reprend","La veille est interdite aux marques, la copie est permise","La veille se fait la nuit, la copie le jour","La veille coûte cher, la copie est gratuite"],"e":"Reprendre un visuel ou un slogan peut violer le droit d'auteur."},{"id":"r4","c":"res","k":"t","type":"m","q":"Quel critère pose problème ?","opts":["Cible","Ressources","Format"],"items":[["Une apprentie seule doit tourner cinq vidéos par jour",1],["Un magasin de déambulateurs mise tout sur un réseau d'adolescents",0],["Un guide de vingt pages est publié dans une image carrée",2]],"e":"Un réseau peut être excellent et ne pas convenir au projet."},{"id":"r5","c":"res","k":"t","q":"Un groupe justifie son choix avec une statistique de 2021 sur les réseaux. Que lui dire ?","a":["Les usages ont pu changer, il faut un chiffre récent","Un chiffre publié reste valable plusieurs années","Il vaut mieux ne citer aucune date dans le rapport","Les statistiques sur les réseaux sont toutes fausses"],"e":"On note toujours la date et on cherche la donnée la plus récente."},{"id":"r6","c":"res","k":"t","q":"Aucun concurrent d'un bar à jeux n'affiche ses prix. Que peut-il en tirer ?","a":["Se différencier en affichant clairement les siens","Cacher aussi ses prix, puisque c'est l'usage de la branche","Copier les publications du plus connu","Conclure que les prix n'intéressent personne"],"e":"Ce qui manque chez les autres peut être une occasion."},{"id":"r7","c":"res","k":"t","q":"Une boutique a cinq comptes, dont trois sans publication depuis un an. Quel conseil ?","a":["Fermer ou suspendre trois comptes et soigner deux","Ouvrir un sixième compte pour relancer l'intérêt","Publier le même message partout une fois par an","Laisser les comptes, ils ne se voient pas"],"e":"Un compte abandonné donne une mauvaise image."},{"id":"s1","c":"spon","k":"b","q":"Que permet une publication sponsorisée ?","a":["De toucher une cible choisie, contre paiement","De toucher seulement ses propres abonnés et leurs amis","D'obtenir des ventes garanties","De publier sans respecter de règles"],"e":"On choisit l'âge, le lieu et les intérêts.","d":1},{"id":"s2","c":"spon","k":"b","q":"Quel contenu vaut-il la peine de sponsoriser ?","a":["Un contenu qui marche déjà en organique","Un contenu qui n'a eu aucune réaction","Un contenu sans appel à l'action","Un contenu publié il y a deux ans"],"e":"Il a déjà montré qu'il intéresse la cible."},{"id":"s3","c":"spon","k":"b","q":"Pourquoi garder une réserve dans le budget ?","a":["Pour renforcer le contenu qui marche le mieux","Pour acheter des abonnés à la fin de la campagne","Pour payer les mentions j'aime","Pour rembourser les clients déçus"],"e":"On ne sait pas à l'avance quel contenu plaira."},{"id":"s4","c":"spon","k":"t","q":"Avec 150 francs, un fleuriste de Carouge hésite entre quatre ciblages. Lequel est le meilleur ?","a":["Carouge et environs, une semaine avant la fête des Mères","Toute la Suisse, pendant un an, tous les âges","Toute l'Europe, une seule journée, tous les amateurs de fleurs","Genève, pendant douze mois, les moins de 12 ans"],"e":"Une zone, un moment et une cible précis concentrent le budget."},{"id":"s5","c":"spon","k":"t","q":"Un compte achète 5 000 abonnés. Son taux d'engagement s'effondre. Pourquoi ?","a":["Ces abonnés ne s'intéressent pas à la marque","Le compte publie désormais trop souvent","Les vrais abonnés reçoivent un remboursement","Le format des images a changé"],"e":"Les faux abonnés ne réagissent pas et n'achètent rien."},{"id":"s6","c":"spon","k":"t","type":"m","q":"Organique ou sponsorisé, que choisir d'abord ?","opts":["Organique","Sponsorisé"],"items":[["Remercier sa communauté fidèle",0],["Faire connaître une ouverture à des habitants qui ne vous suivent pas",1],["Tester quatre idées avant de dépenser",0]],"e":"L'organique parle aux abonnés et sert de test. Le sponsorisé va chercher de nouvelles personnes."},{"id":"s7","c":"spon","k":"t","q":"Une publicité à 200 francs apporte 10 ventes, une autre à 200 francs en apporte 25. Il reste 100 francs. Que faire ?","a":["Les mettre sur la seconde publicité","Les partager à parts égales","Les mettre sur la première pour l'aider","Créer un troisième compte"],"e":"On renforce ce qui donne le meilleur résultat."},{"id":"v1","c":"vis","k":"b","q":"Que fixe une charte graphique ?","a":["Les règles d'utilisation des éléments visuels","Le calendrier et les horaires des publications du mois","Le budget de la campagne numérique","La liste des clients de la marque"],"e":"Elle garantit la cohérence, quel que soit l'auteur.","d":1},{"id":"v2","c":"vis","k":"b","q":"Pourquoi ajouter des sous-titres à une vidéo courte ?","a":["Beaucoup de gens regardent sans le son","La loi l'impose à toutes les marques","Ils rendent la musique plus forte","Ils remplacent la légende"],"e":"Ils aident aussi les personnes malentendantes."},{"id":"v3","c":"vis","k":"b","q":"Dans quel format tourne-t-on un Reel ?","a":["Vertical, 9:16","Horizontal, 16:9","Carré, 1:1","Panoramique, 21:9"],"e":"Il occupe ainsi tout l'écran du téléphone."},{"id":"v4","c":"vis","k":"t","type":"m","q":"Quel est le défaut du visuel ?","opts":["Contraste","Logo mal utilisé","Format"],"items":[["Un texte gris clair sur fond blanc",0],["Un logo étiré en largeur",1],["Un Reel tourné à l'horizontale",2]],"e":"On contrôle ces trois points avant de publier."},{"id":"v5","c":"vis","k":"t","q":"Un logo contient le nom, un slogan, trois dessins et six couleurs. Quel test révèle vite le problème ?","a":["L'afficher en tout petit, en photo de profil","L'imprimer sur une très grande affiche en couleurs","Le montrer à son créateur","Le traduire dans une autre langue"],"e":"À petite taille, les détails deviennent illisibles."},{"id":"v6","c":"vis","k":"t","q":"Une marque change de couleurs à chaque publication « pour surprendre ». Quel effet à long terme ?","a":["Le public la reconnaît moins bien","Le public la retient beaucoup mieux","Les ventes doublent chaque mois","Le logo devient plus lisible"],"e":"La répétition des mêmes codes construit la reconnaissance."},{"id":"v7","c":"vis","k":"t","q":"Une affiche très belle porte un texte en rouge foncé sur du noir. Le créateur dit « C'est un choix artistique ». Que répondre ?","a":["Un message que la cible ne peut pas lire est inutile","Un choix artistique ne se discute jamais, même en publicité","Le rouge foncé se lit mieux sur du noir","Il suffit d'ajouter davantage de texte"],"e":"La lisibilité passe avant l'effet."},{"id":"k1","c":"cont","k":"b","q":"Que dit le repère des 80/20 pour les contenus ?","a":["Surtout de l'utile ou du divertissant, un peu de promotion","Surtout de la promotion, un peu d'utile ou de divertissant","Autant de promotions que d'autres contenus","Une promotion par jour et rien d'autre"],"e":"C'est un repère pratique, pas une norme scientifique.","d":1},{"id":"k2","c":"cont","k":"b","q":"Que doit faire la première ligne d'une légende ?","a":["Accrocher le lecteur","Saluer tout le monde","Donner la liste des hashtags","Présenter l'histoire de la marque"],"e":"Sinon la personne décroche avant la suite."},{"id":"k3","c":"cont","k":"b","q":"Combien d'actions propose une bonne page de destination ?","a":["Une seule, avec un bouton clair","Cinq, pour laisser le choix","Aucune, elle informe seulement","Une par produit de la marque"],"e":"Plus il y a de choix, plus la personne hésite."},{"id":"k4","c":"cont","k":"t","type":"m","q":"Associez chaque publication à sa famille de contenu.","opts":["Informatif","Participatif","Promotionnel"],"items":[["« Comment entretenir vos chaussures en cuir »",0],["« Devinez le poids de ce fromage »",1],["« Deux paires pour le prix d'une »",2]],"e":"On varie les trois au fil du calendrier."},{"id":"k5","c":"cont","k":"t","q":"Un calendrier prévoit douze publications la première semaine, puis plus rien. Que proposer avec le même travail ?","a":["Trois publications par semaine pendant quatre semaines","Douze publications le même jour, toutes à la même heure","Une publication par mois pendant un an","Vingt-quatre publications la première semaine"],"e":"La régularité entretient l'attention et permet d'ajuster."},{"id":"k6","c":"cont","k":"t","q":"Quelle légende est la meilleure pour un cours de poterie à moitié vide ?","a":["« Mains sales, tête vide. Il reste 4 places jeudi, réservez ici. »","« Bonjour, nous avons le plaisir de vous proposer un cours. »","« #poterie #love #happy #fun #cool #jeudi #art #vie »","« La poterie est un art très ancien, pratiqué partout. »"],"e":"Une accroche, une information utile et une action claire."},{"id":"k7","c":"cont","k":"t","q":"Sur les dix dernières publications, huit sont des promotions. Quel premier changement proposer ?","a":["Remplacer environ six promotions par d'autres contenus","Ajouter deux promotions pour arriver à un total de dix sur dix","Supprimer toutes les promotions pour toujours","Publier les huit promotions en même temps"],"e":"On revient à environ deux promotions sur dix."},{"id":"l1","c":"loi","k":"b","q":"Que signifie opt-in ?","a":["La personne accepte elle-même de recevoir les messages","La personne reçoit les messages jusqu'à ce qu'elle refuse","L'entreprise achète une liste d'adresses","L'entreprise envoie un seul message par an"],"e":"Chaque envoi contient aussi un lien de désinscription gratuit.","w":{"1":"C'est l'inverse, l'opt-out."},"d":1},{"id":"l2","c":"loi","k":"b","q":"Avant de publier la photo d'un client reconnaissable, il faut…","a":["Lui demander son accord","Flouter le logo du magasin","Ajouter le hashtag #client","Attendre un mois"],"e":"La protection de la personnalité s'applique."},{"id":"l3","c":"loi","k":"b","q":"Quelle musique un compte professionnel peut-il utiliser ?","a":["Une musique autorisée pour un usage commercial","N'importe quel tube, si l'extrait est court","Une chanson téléchargée pour ses loisirs","Toute musique, si l'on cite l'artiste"],"e":"Citer l'artiste ne remplace pas une licence."},{"id":"l4","c":"loi","k":"t","type":"m","q":"Peut-on publier tel quel ?","opts":["Oui","Non, à corriger"],"items":[["Un Reel sous-titré avec une musique autorisée",0],["« Mon nouveau spot préféré », après une soirée offerte par le bar",1],["Une photo d'équipe gagnante prise sans demander",1],["Un sondage « Carotte ou courgette ? »",0]],"e":"La contrepartie se signale, et les personnes reconnaissables donnent leur accord."},{"id":"l5","c":"loi","k":"t","q":"Une cliente a donné son adresse pour recevoir un ticket de caisse. La boutique l'ajoute à sa newsletter. Est-ce correct ?","a":["Non, elle n'a pas accepté la newsletter","Oui, puisqu'elle a donné son adresse","Oui, si la newsletter est jolie","Non, un ticket ne s'envoie jamais par e-mail"],"e":"Elle n'a été ni prévenue ni consultée. Pour la newsletter, on demande un accord séparé."},{"id":"l6","c":"loi","k":"t","q":"Une influenceuse écrit « merci au restaurant » à la fin d'une longue légende, après un repas offert. Est-ce suffisant ?","a":["Non, la mention doit être claire et visible dès le début","Oui, un remerciement suffit dans tous les cas, même à la fin","Oui, car un repas n'est pas de l'argent","Non, elle doit supprimer son compte"],"e":"Un repas offert est une contrepartie. Le public doit le comprendre tout de suite."},{"id":"l7","c":"loi","k":"t","q":"Une newsletter cache le lien de désinscription en blanc sur blanc. Pourquoi est-ce un mauvais calcul ?","a":["C'est contraire aux règles et cela irrite les lecteurs","Cela augmente le nombre de clients satisfaits","Le lien de désinscription est réservé aux grandes entreprises","Les lecteurs préfèrent recevoir plus de messages"],"e":"Une personne qui ne peut pas partir se plaint ou signale le message comme indésirable."}],"cas_final":{"texte":"Situation fictive. « Dé à Coudre », bar à jeux de Carouge, organise un tournoi le 20 mars. Une seule personne gère la communication. Elle ouvre cinq comptes, publie un Reel horizontal avec un tube connu, puis sponsorise pour 80 francs une annonce visant toute la Suisse. Résultat, 9 000 vues, 400 clics vers la page d'accueil et 3 inscriptions.","questions":[{"id":"f1","c":"c360","k":"t","q":"À quelle étape du parcours la campagne bloque-t-elle surtout ?","a":["Entre l'intérêt et l'action","À la découverte","Après l'achat","À aucune étape"],"e":"Les gens voient et cliquent, mais ne s'inscrivent pas."},{"id":"f2","c":"cont","k":"t","q":"Quelle correction agit directement sur ce blocage ?","a":["Un lien vers une page du tournoi avec un seul bouton","Un second Reel avec davantage de couleurs","Un sixième compte sur un autre réseau","Une annonce plus longue visant aussi toute la France voisine"],"e":"La page d'accueil ne permet pas de s'inscrire facilement."},{"id":"f3","c":"loi","k":"t","q":"Que faut-il changer dans le Reel pour respecter les règles ?","a":["Remplacer le tube par une musique autorisée","Ajouter le nom de l'artiste en bas de la légende","Raccourcir la musique à dix secondes","Baisser le volume de la musique"],"e":"L'usage est commercial, il faut une musique autorisée. Le format doit aussi passer en vertical."},{"id":"f4","c":"spon","k":"t","q":"Comment mieux utiliser 80 francs ?","a":["Cibler Carouge et Genève la semaine avant le tournoi","Garder toute la Suisse et doubler la durée","Acheter des abonnés de la région pour paraître plus connu","Payer pour une publication sans date ni lieu"],"e":"Les participants viennent de la région. Une cible et une durée précises concentrent le budget."}]}}</script>
+<script>
+(function(){
+"use strict";
+var CLE = "maitrise-campagne-numerique:v1";
+var D = JSON.parse(document.getElementById("mm-donnees").textContent);
+var COMPETENCES = D.competences, QUESTIONS = D.questions, CAS_FINAL = D.cas_final;
+var CFG = Object.assign({cible:3,focus:2,parFocus:3,revisions:2,ok2:2,ok3:3}, D.config || {});
+var CIBLE = CFG.cible, memoire = null;
+var LIBELLES = ["À découvrir","Premiers pas","En progrès","Acquis","Solide dans le temps","Validé à l'oral"];
+function lire(){ try { var s = localStorage.getItem(CLE); if (s) return JSON.parse(s); } catch(e){} return memoire; }
+function ecrire(){ memoire = S; try { localStorage.setItem(CLE, JSON.stringify(S)); } catch(e){} }
+function neuf(){ var a = {}; COMPETENCES.forEach(function(c){ a[c.id] = []; }); return {v:1, diag:false, att:a, seen:{}, off:0, final:null, lu:{}, dok:{}}; }
+var S = lire() || neuf();
+COMPETENCES.forEach(function(c){ if (!S.att[c.id]) S.att[c.id] = []; });
+if (!S.lu) S.lu = {}; if (!S.dok) S.dok = {};
+/* Carte des notions (26.12.2026). Active seulement si le chapitre déclare des prérequis (pre) ou des leçons (lecon). Sinon, rien ne change. */
+var CARTE = COMPETENCES.some(function(c){ return (c.pre && c.pre.length) || c.lecon; });
+var app = document.getElementById("mm-app");
+var PARID = {}; QUESTIONS.concat(CAS_FINAL ? CAS_FINAL.questions : []).forEach(function(q){ PARID[q.id] = q; });
+function aujourdhui(){ var d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000) + (S.off || 0); }
+function el(t, a, k){ var e = document.createElement(t); if (a) for (var n in a){ if (n === "text") e.textContent = a[n]; else if (n === "cls") e.className = a[n]; else if (n.slice(0,2) === "on") e.addEventListener(n.slice(2), a[n]); else e.setAttribute(n, a[n]); } (k || []).forEach(function(c){ if (c) e.appendChild(typeof c === "string" ? document.createTextNode(c) : c); }); return e; }
+function melange(a){ a = a.slice(); for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function comp(id){ for (var i = 0; i < COMPETENCES.length; i++) if (COMPETENCES[i].id === id) return COMPETENCES[i]; }
+function vider(){ app.innerHTML = ""; window.scrollTo(0, 0); }
+
+/* ---------- niveaux, recalculés à partir de l'historique ---------- */
+function niveau(cid){
+  var A = S.att[cid] || []; if (!A.length) return 0;
+  var ok = A.filter(function(x){ return x.ok; });
+  var jours = {}; ok.forEach(function(x){ jours[x.d] = 1; }); var nj = Object.keys(jours).length;
+  var der = A.slice(-4), taux = der.filter(function(x){ return x.ok; }).length / der.length;
+  var L = 0;
+  if (ok.length >= 1) L = 1;
+  if (ok.length >= CFG.ok2 && taux >= 0.5 && ok.some(function(x){ return !x.h; })) L = 2;
+  if (L >= 2 && nj >= 2 && taux >= 0.75 && ok.length >= CFG.ok3) L = 3;
+  if (L >= 3 && nj >= 3 && taux >= 0.75 && ok.some(function(x){ return x.k === "t" && !x.h; }) && ok.some(function(x){ return x.rv; })) L = 4;
+  return L;
+}
+function attendUnJour(cid){
+  var A = S.att[cid] || [], ok = A.filter(function(x){ return x.ok; }), jours = {}; ok.forEach(function(x){ jours[x.d] = 1; });
+  var der = A.slice(-4), taux = der.length ? der.filter(function(x){ return x.ok; }).length / der.length : 0, L = niveau(cid), nj = Object.keys(jours).length;
+  return (L === 2 && nj < 2 && taux >= 0.75 && ok.length >= CFG.ok3) || (L === 3 && nj < 3 && taux >= 0.75);
+}
+function base(cid){ return niveau(cid) >= 2 || !!S.dok[cid]; }
+function ouvert(cid){ if (!CARTE) return true; return (S.att[cid] || []).length > 0 || (comp(cid).pre || []).every(base); }  /* une notion déjà travaillée reste ouverte (progressions antérieures à la carte) */
+function ouverts(){ var o = {}; COMPETENCES.forEach(function(c){ o[c.id] = ouvert(c.id); }); return o; }
+var PROF = {}; function prof(cid){ if (PROF[cid] !== undefined) return PROF[cid]; PROF[cid] = 0; var p = comp(cid).pre || []; var m = p.length ? 1 + Math.max.apply(null, p.map(prof)) : 0; PROF[cid] = m; return m; }
+function etatNotion(cid){ var L = niveau(cid); if (L >= CIBLE) return "acquis"; if (L >= 1 || S.dok[cid]) return "encours"; return ouvert(cid) ? "dispo" : "verrou"; }
+var LIB_ETAT = {acquis:"Acquis", encours:"En cours", dispo:"Disponible", verrou:"À débloquer"};
+function debloque(cid){ return COMPETENCES.filter(function(c){ return (c.pre || []).indexOf(cid) >= 0; }); }
+function niveaux(){ var o = {}; COMPETENCES.forEach(function(c){ o[c.id] = niveau(c.id); }); return o; }
+function noter(q, ok, o){ S.att[q.c].push({d:aujourdhui(), ok:ok, k:q.k, h:!!o.h, rv:!!o.rv}); S.seen[q.id] = aujourdhui(); ecrire(); }
+
+/* ---------- choix des questions ---------- */
+function reserve(cid){ return QUESTIONS.filter(function(q){ return q.c === cid; }); }
+function choisir(cid, n, exclure){
+  var L = niveau(cid), t = aujourdhui();
+  var p = melange(reserve(cid).filter(function(q){ return !exclure[q.id]; })).sort(function(a, b){
+    var sa = S.seen[a.id] === undefined ? -1 : S.seen[a.id], sb = S.seen[b.id] === undefined ? -1 : S.seen[b.id];
+    var ta = sa === t ? 1 : 0, tb = sb === t ? 1 : 0; if (ta !== tb) return ta - tb;
+    var ka = L < 2 ? (a.k === "b" ? 0 : 1) : (a.k === "t" ? 0 : 1), kb = L < 2 ? (b.k === "b" ? 0 : 1) : (b.k === "t" ? 0 : 1); if (ka !== kb) return ka - kb;
+    return sa - sb;
+  });
+  var r = p.slice(0, n); r.sort(function(a, b){ return (a.k === "b" ? 0 : 1) - (b.k === "b" ? 0 : 1); });
+  r.forEach(function(q){ exclure[q.id] = 1; }); return r;
+}
+function dernierJour(cid){ var A = S.att[cid]; return A.length ? A[A.length - 1].d : -1; }
+function seance(seule){
+  var lv = niveaux(), ex = {}, focus = [];
+  if (seule) focus = [seule];
+  else {
+    var ordre = COMPETENCES.slice();
+    if (CARTE) ordre = ordre.filter(function(c){ return ouvert(c.id); }).sort(function(a, b){ return ((lv[a.id] > 0 ? 0 : 1) - (lv[b.id] > 0 ? 0 : 1)) || (prof(a.id) - prof(b.id)) || (COMPETENCES.indexOf(a) - COMPETENCES.indexOf(b)); });
+    ordre.forEach(function(c){ if (focus.length < CFG.focus && lv[c.id] < CIBLE) focus.push(c.id); });
+    if (!focus.length){ var bas = COMPETENCES.filter(function(c){ return ouvert(c.id); }).sort(function(a, b){ return lv[a.id] - lv[b.id]; })[0]; if (lv[bas.id] < 4) focus = [bas.id]; }
+  }
+  var par = seule ? 6 : (focus.length === 1 ? CFG.parFocus * CFG.focus : CFG.parFocus);
+  var groupes = focus.map(function(f){ return choisir(f, par, ex).map(function(q){ return {q:q, rv:false}; }); });
+  var items = [], mx = Math.max.apply(null, groupes.map(function(g){ return g.length; }).concat([0]));
+  for (var i = 0; i < mx; i++) groupes.forEach(function(g){ if (g[i]) items.push(g[i]); });
+  var autres = COMPETENCES.filter(function(c){ return focus.indexOf(c.id) < 0 && S.att[c.id].length; }).sort(function(a, b){ return dernierJour(a.id) - dernierJour(b.id); });
+  var nrev = focus.length ? CFG.revisions : 8, rev = [], k = 0;
+  while (rev.length < nrev && autres.length && k < 20){ var c = autres[k % autres.length]; var pris = choisir(c.id, 1, ex); if (pris.length) rev.push(pris[0]); k++; }
+  var R = rev.map(function(q){ return {q:q, rv:true}; });
+  if (!focus.length) return {focus:[], items:melange(R)};
+  R.forEach(function(r, j){ var pos = Math.round((j + 1) * items.length / (R.length + 1)) + j; items.splice(Math.min(pos, items.length), 0, r); });
+  return {focus:focus, items:items};
+}
+
+/* ---------- carte des compétences ---------- */
+function cases(L){ var d = el("div", {cls:"mm-cases", "aria-hidden":"true"}); for (var i = 1; i <= 5; i++) d.appendChild(el("span", {cls:"mm-case" + (i <= L ? " mm-on" : "") + (i === CIBLE ? " mm-cible" : "")})); return d; }
+function accueil(msg){
+  vider(); var lv = niveaux();
+  if (!S.diag){
+    app.appendChild(el("section", {cls:"mm-carte"}, [
+      el("h2", {text:"Où en êtes-vous\u00a0?"}),
+      el("p", {text:"Ce parcours vous fait travailler les " + COMPETENCES.length + " compétences du chapitre jusqu'à ce qu'elles soient acquises, en quelques séances de dix minutes."}),
+      el("p", {text:"On commence par " + COMPETENCES.length + " questions, une par compétence, pour voir ce que vous savez déjà. Répondez seul·e, sans votre dossier. Se tromper ici n'a aucune conséquence."}),
+      CARTE ? el("p", {text:"Les notions du chapitre forment une carte. Chacune s'appuie sur les précédentes. Ce que vous savez déjà ouvre directement les notions suivantes, et chaque nouvelle notion commence par une courte leçon."}) : null,
+      el("div", {cls:"mm-rang"}, [el("button", {cls:"mm-btn", type:"button", text:"Commencer le diagnostic →", onclick:diagnostic})])
+    ])); outils(); return;
+  }
+  var somme = 0; COMPETENCES.forEach(function(c){ somme += Math.min(lv[c.id], CIBLE); });
+  var pct = Math.round(somme / (COMPETENCES.length * CIBLE) * 100);
+  var tout = COMPETENCES.every(function(c){ return lv[c.id] >= CIBLE; });
+  var s = seance(null);
+  var carte = el("section", {cls:"mm-carte"});
+  if (msg) carte.appendChild(el("p", {text:msg}));
+  carte.appendChild(el("h2", {text:CARTE ? "Ma carte des notions" : "Ma carte de compétences"}));
+  carte.appendChild(el("div", {cls:"mm-global"}, [el("div", {cls:"mm-piste", role:"img", "aria-label":"Objectif du chapitre atteint à " + pct + " %"}, [el("div", {cls:"mm-plein", style:"width:" + pct + "%"})]), el("span", {cls:"mm-pct", text:pct + " %"})]));
+  if (CARTE){ carte.appendChild(graphe(s)); carte.appendChild(el("h3", {style:"margin:22px 0 0;font-size:1.1rem", text:"Mes niveaux"})); }
+  COMPETENCES.forEach(function(c){
+    var L = lv[c.id], ouv = ouvert(c.id);
+    var nom = el("div", {cls:"mm-nom"}, [c.nom + " ", c.cours ? el("small", {text:"(cours " + c.cours + ")"}) : null]);
+    if (s.focus.indexOf(c.id) >= 0) nom.appendChild(el("span", {cls:"mm-suite", text:"prochaine séance"}));
+    carte.appendChild(el("div", {cls:"mm-comp"}, [
+      nom,
+      ouv ? el("button", {cls:"mm-petit", type:"button", text:"S'entraîner", "aria-label":"S'entraîner, " + c.nom, onclick:function(){ lancer(c.id); }})
+          : el("span", {cls:"mm-libniv", style:"grid-column:2;grid-row:1/3", text:"À débloquer"}),
+      el("div", {cls:"mm-niv"}, [cases(L), el("span", {cls:"mm-libniv", text:"Niveau " + L + " sur 5, " + LIBELLES[L].toLowerCase()})])
+    ]));
+  });
+  var bf = el("button", {cls:"mm-btn mm-second", type:"button", text:tout ? "Évaluation finale →" : "Évaluation finale (à débloquer)", onclick:finale});
+  if (!tout || !CAS_FINAL){ bf.disabled = true; bf.title = "Toutes les compétences doivent atteindre le niveau " + CIBLE + "."; }
+  carte.appendChild(el("div", {cls:"mm-rang"}, [el("button", {cls:"mm-btn", type:"button", text:"Séance du jour →", onclick:function(){ lancer(null); }}), bf]));
+  if (S.final && S.final.ok) carte.appendChild(el("p", {cls:"mm-doux", style:"margin-top:12px", text:"Évaluation finale réussie (" + S.final.score + " sur " + S.final.sur + "). Continuez les séances pour garder vos acquis."}));
+  app.appendChild(carte);
+  if (CARTE) tracerLiens();
+  var leg = el("ul", {cls:"mm-legende"});
+  [["1","au moins une bonne réponse"],["2",CFG.ok2 + " bonnes réponses, dont une sans indice"],["3","réussi lors de deux jours différents, avec au moins " + CFG.ok3 + " bonnes réponses. C'est l'objectif du chapitre (case bordée de noir)"],["4","réussi lors de trois jours différents, avec une question difficile et une révision"],["5","validé à l'oral avec votre enseignant"]].forEach(function(x){ leg.appendChild(el("li", {text:"Niveau " + x[0] + ", " + x[1] + "."})); });
+  app.appendChild(el("section", {cls:"mm-carte"}, [el("h2", {text:"Comment monter de niveau\u00a0?"}), el("p", {cls:"mm-doux", text:"Les niveaux se gagnent en répondant juste plusieurs fois, sur plusieurs jours. Des questions sur les compétences déjà travaillées reviennent sans prévenir. Si vous ne les réussissez plus, le niveau redescend. Votre progression reste sur cet appareil. Pour la reprendre ailleurs, utilisez «\u00a0Transférer ma progression\u00a0» sur l'accueil d'Espace cours."}), leg]));
+  outils();
+}
+
+/* ---------- carte des notions (graphe des prérequis) ---------- */
+var CHOIX = null;
+function graphe(s){
+  var g = el("div", {cls:"mm-graphe", id:"mm-graphe"}), couches = [];
+  COMPETENCES.forEach(function(c){ var p = prof(c.id); (couches[p] = couches[p] || []).push(c); });
+  /* ordre dans chaque rangée selon la position moyenne des prérequis, pour éviter que les liens se croisent */
+  var pos = {};
+  couches.forEach(function(couche, k){
+    if (k > 0) couche.sort(function(a, b){
+      function m(c){ var p = (c.pre || []).filter(function(x){ return pos[x] !== undefined; }); return p.length ? p.reduce(function(s, x){ return s + pos[x]; }, 0) / p.length : 0.5; }
+      return m(a) - m(b);
+    });
+    couche.forEach(function(c, i){ pos[c.id] = (i + 0.5) / couche.length; });
+  });
+  if (!CHOIX || !comp(CHOIX)) CHOIX = s.focus[0] || COMPETENCES[0].id;
+  g.appendChild(document.createElementNS("http://www.w3.org/2000/svg", "svg")).setAttribute("aria-hidden", "true");
+  couches.forEach(function(couche){
+    var r = el("div", {cls:"mm-couche"});
+    couche.forEach(function(c){
+      var e = etatNotion(c.id);
+      r.appendChild(el("button", {cls:"mm-noeud mm-" + e, type:"button", "data-id":c.id, "aria-pressed":String(c.id === CHOIX), "aria-label":c.nom + ", " + LIB_ETAT[e], onclick:function(){ CHOIX = c.id; Array.prototype.forEach.call(document.querySelectorAll(".mm-noeud"), function(x){ x.setAttribute("aria-pressed", String(x.getAttribute("data-id") === c.id)); }); var ancien = document.querySelector(".mm-detail"); if (ancien) ancien.parentNode.replaceChild(detail(c.id), ancien); }}, [c.nom, el("small", {text:(e === "verrou" ? "🔒 " : e === "acquis" ? "✓ " : "") + LIB_ETAT[e]})]));
+    });
+    g.appendChild(r);
+  });
+  var bloc = el("div", {}, [g]);
+  var leg = el("ul", {cls:"mm-etats", "aria-label":"Légende"});
+  ["acquis","encours","dispo","verrou"].forEach(function(e){ leg.appendChild(el("li", {}, [el("span", {cls:"mm-pastille mm-" + e, "aria-hidden":"true"}), LIB_ETAT[e]])); });
+  bloc.appendChild(leg);
+  bloc.appendChild(detail(CHOIX));
+  return bloc;
+}
+function nomsListe(l){ return l.map(function(c){ return c.nom; }).join(", "); }
+function detail(cid){
+  var c = comp(cid), e = etatNotion(cid), d = el("div", {cls:"mm-detail", "aria-live":"polite"});
+  d.appendChild(el("span", {cls:"mm-theme", text:LIB_ETAT[e]}));
+  d.appendChild(el("h3", {style:"margin-top:10px", text:c.nom}));
+  if (c.lecon && c.lecon.objectif) d.appendChild(el("p", {text:"Objectif. " + c.lecon.objectif}));
+  var pre = (c.pre || []).map(comp);
+  if (pre.length) d.appendChild(el("p", {cls:"mm-doux", text:"S'appuie sur " + nomsListe(pre) + "."}));
+  var sui = debloque(cid);
+  if (sui.length) d.appendChild(el("p", {cls:"mm-doux", text:"Ouvre ensuite " + nomsListe(sui) + "."}));
+  if (e === "verrou"){
+    var manque = pre.filter(function(p){ return !base(p.id); });
+    d.appendChild(el("p", {text:"Pour l'ouvrir, atteignez le niveau 2 en " + nomsListe(manque) + "."}));
+  } else {
+    var rang = el("div", {cls:"mm-rang", style:"margin-top:10px"});
+    if (c.lecon) rang.appendChild(el("button", {cls:"mm-petit", type:"button", text:S.lu[cid] !== undefined ? "Revoir la leçon" : "Voir la leçon", onclick:function(){ lecon(cid, true); }}));
+    rang.appendChild(el("button", {cls:"mm-petit", type:"button", text:"S'entraîner sur cette notion", onclick:function(){ lancer(cid); }}));
+    d.appendChild(rang);
+  }
+  return d;
+}
+function tracerLiens(){
+  var g = document.getElementById("mm-graphe"); if (!g) return;
+  var svg = g.querySelector("svg"), b = g.getBoundingClientRect(); svg.innerHTML = "";
+  COMPETENCES.forEach(function(c){
+    var n = g.querySelector('[data-id="' + c.id + '"]'); if (!n) return; var r = n.getBoundingClientRect();
+    (c.pre || []).forEach(function(pid){
+      var m = g.querySelector('[data-id="' + pid + '"]'); if (!m) return; var q = m.getBoundingClientRect();
+      var x1 = q.left + q.width / 2 - b.left, y1 = q.bottom - b.top, x2 = r.left + r.width / 2 - b.left, y2 = r.top - b.top, ym = (y1 + y2) / 2;
+      var path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      path.setAttribute("d", "M" + x1 + " " + y1 + " C" + x1 + " " + ym + " " + x2 + " " + ym + " " + x2 + " " + y2); svg.appendChild(path);
+    });
+  });
+}
+addEventListener("resize", function(){ if (!R) tracerLiens(); });
+function lecon(cid, seule){
+  vider(); var c = comp(cid), L = c.lecon; S.lu[cid] = aujourdhui(); ecrire();
+  var pts = el("ul"); L.points.forEach(function(t){ pts.appendChild(el("li", {text:t})); });
+  var et = el("ol"); L.exemple.etapes.forEach(function(t){ et.appendChild(el("li", {text:t})); });
+  var carte = el("section", {cls:"mm-carte mm-lecon"}, [
+    R && !seule ? el("div", {cls:"mm-avance"}, [el("span", {text:"Nouvelle notion"}), el("span", {text:"Leçon"})]) : null,
+    el("span", {cls:"mm-theme", text:c.nom}),
+    el("h2", {style:"margin-top:12px", text:"Ce que vous allez apprendre"}),
+    el("p", {text:L.objectif}),
+    el("h3", {text:"L'essentiel"}), pts,
+    el("h3", {text:"Exemple commenté"}),
+    el("div", {cls:"mm-exemple"}, [el("p", {style:"font-weight:600", text:L.exemple.situation}), et]),
+    L.guide && !seule ? el("p", {cls:"mm-doux", style:"margin-top:14px", text:"À vous maintenant. La première question est accompagnée d'un indice."}) : null
+  ]);
+  var b = seule ? el("button", {cls:"mm-btn", type:"button", text:"Retour à ma carte →", onclick:function(){ accueil(); }})
+                : el("button", {cls:"mm-btn", type:"button", text:"J'ai compris, à moi →", onclick:function(){ R.i++; var n2 = R.items[R.i]; if (n2 && n2.guidee) R.indice = true; suivante(); }});
+  carte.appendChild(el("div", {cls:"mm-rang"}, [b]));
+  app.appendChild(carte); b.focus();
+}
+
+/* ---------- moteur des questions ---------- */
+var R = null;
+function diagnostic(){
+  var items = COMPETENCES.map(function(c){ return {q:QUESTIONS.filter(function(x){ return x.c === c.id && x.d; })[0], rv:false}; }).filter(function(it){ return it.q; });
+  R = {mode:"diag", items:items, i:0, ok:0, avant:niveaux(), ouv:ouverts(), serie:{}}; suivante();
+}
+function lancer(seule){
+  if (seule && !ouvert(seule)){ accueil("Cette notion est encore verrouillée."); return; }
+  var s = seance(seule);
+  if (!s.items.length){ accueil("Aucune question disponible pour le moment."); return; }
+  if (CARTE){
+    var avec = [], faite = {};
+    s.items.forEach(function(it){
+      var c = comp(it.q.c);
+      if (!it.rv && !faite[c.id] && c.lecon && S.lu[c.id] === undefined && !S.dok[c.id] && niveau(c.id) < 2){
+        faite[c.id] = 1; avec.push({lecon:c.id});
+        if (c.lecon.guide) avec.push({q:Object.assign({c:c.id, k:"b"}, c.lecon.guide), rv:false, guidee:true});
+      }
+      avec.push(it);
+    });
+    s.items = avec;
+  }
+  R = {mode:"seance", items:s.items, i:0, ok:0, avant:niveaux(), ouv:ouverts(), serie:{}, indice:false, pris:{}};
+  s.items.forEach(function(it){ if (it.q) R.pris[it.q.id] = 1; }); suivante();
+}
+function finale(){
+  var items = [];
+  COMPETENCES.forEach(function(c){ var p = reserve(c.id).filter(function(q){ return q.k === "t"; }); var q = melange(p).sort(function(a, b){ return (S.seen[a.id] === aujourdhui() ? 1 : 0) - (S.seen[b.id] === aujourdhui() ? 1 : 0); })[0]; if (q) items.push({q:q, rv:true}); });
+  items = melange(items);
+  CAS_FINAL.questions.forEach(function(q){ items.push({q:q, rv:true, cas:true}); });
+  R = {mode:"finale", items:items, i:0, ok:0, avant:niveaux(), serie:{}}; suivante();
+}
+function nbQuestions(){ return R.items.filter(function(x){ return x.q; }).length; }
+function suivante(){ if (R.i >= R.items.length){ bilan(); return; } var it = R.items[R.i]; if (it.lecon) lecon(it.lecon, false); else if (it.rappel) rappel(it.rappel, it.base); else question(it); }
+function rappel(cid, bas){
+  vider(); var c = comp(cid), ul = el("ul", {cls:"mm-rappel"}); c.rappel.forEach(function(t){ ul.appendChild(el("li", {text:t})); });
+  app.appendChild(el("section", {cls:"mm-carte"}, [
+    el("span", {cls:"mm-theme", text:c.nom}),
+    el("h2", {style:"margin-top:12px", text:"Petit rappel avant de continuer"}),
+    el("p", {cls:"mm-doux", text:"Deux erreurs de suite sur cette compétence. Relisez l'essentiel, puis réessayez."}), ul,
+    bas ? el("p", {text:"Cette notion s'appuie sur «\u00a0" + comp(bas).nom + "\u00a0». La prochaine question vérifie cette base."}) : null,
+    el("div", {cls:"mm-rang"}, [el("button", {cls:"mm-btn", type:"button", text:"J'ai lu, je continue →", onclick:function(){ R.i++; suivante(); }})])
+  ]));
+  app.querySelector(".mm-btn").focus();
+}
+function question(it){
+  vider(); var q = it.q, c = comp(q.c), total = nbQuestions();
+  var n = R.items.slice(0, R.i + 1).filter(function(x){ return x.q; }).length;
+  var titre = R.mode === "diag" ? "Diagnostic" : R.mode === "finale" ? "Évaluation finale" : "Séance";
+  var carte = el("section", {cls:"mm-carte"});
+  carte.appendChild(el("div", {cls:"mm-avance"}, [el("span", {text:titre}), el("span", {text:"Question " + n + " sur " + total})]));
+  carte.appendChild(el("span", {cls:"mm-theme", text:it.cas ? "Cas pratique" : c.nom}));
+  if (it.cas) carte.appendChild(el("div", {cls:"mm-cas", text:CAS_FINAL.texte}));
+  carte.appendChild(el("div", {cls:"mm-q", id:"mm-enonce", text:q.q}));
+  var etat = {sel:null, indice:false, fini:false}, zone, listes = [];
+  if (q.type === "m"){
+    zone = el("div");
+    q.items.forEach(function(item){
+      var s = el("select", {"aria-label":item[0]}); s.appendChild(el("option", {value:"", text:"Choisir…"}));
+      q.opts.forEach(function(o, oi){ s.appendChild(el("option", {value:String(oi), text:o})); });
+      s.addEventListener("change", pret); listes.push(s);
+      zone.appendChild(el("div", {cls:"mm-item"}, [el("span", {text:item[0]}), s]));
+    });
+  } else {
+    zone = el("div", {cls:"mm-choix", role:"radiogroup", "aria-labelledby":"mm-enonce"});
+    melange(q.a.map(function(t, i){ return i; })).forEach(function(i){
+      var b = el("button", {cls:"mm-c", type:"button", role:"radio", "aria-checked":"false", text:q.a[i], onclick:function(){
+        if (etat.fini) return; etat.sel = i;
+        Array.prototype.forEach.call(zone.children, function(x){ x.classList.remove("mm-sel"); x.setAttribute("aria-checked", "false"); });
+        b.classList.add("mm-sel"); b.setAttribute("aria-checked", "true"); pret();
+      }});
+      b.dataset.i = i; zone.appendChild(b);
+    });
+  }
+  carte.appendChild(zone);
+  var boite = el("div"); carte.appendChild(boite);
+  if (q.h && R.mode === "seance"){
+    if (R.indice || niveau(q.c) < 1){ etat.indice = true; boite.appendChild(el("div", {cls:"mm-indice", text:"Indice. " + q.h})); }
+    else boite.appendChild(el("button", {cls:"mm-petit", type:"button", style:"margin-top:12px", text:"Voir un indice", onclick:function(){ etat.indice = true; boite.innerHTML = ""; boite.appendChild(el("div", {cls:"mm-indice", text:"Indice. " + q.h})); }}));
+  }
+  var bSur = el("button", {cls:"mm-btn", type:"button", text:R.mode === "diag" ? "Valider" : "Valider, je suis sûr·e", onclick:function(){ valider(true); }});
+  var bPas = el("button", {cls:"mm-btn mm-second", type:"button", text:"Valider, pas sûr·e", onclick:function(){ valider(false); }});
+  bSur.disabled = true; bPas.disabled = true;
+  var actions = el("div", {cls:"mm-rang"}, [bSur, R.mode === "diag" ? null : bPas]);
+  carte.appendChild(actions);
+  var fb = el("div", {"aria-live":"polite"}); carte.appendChild(fb);
+  app.appendChild(carte);
+  function pret(){ var ok = q.type === "m" ? listes.every(function(s){ return s.value !== ""; }) : etat.sel !== null; bSur.disabled = !ok; bPas.disabled = !ok; }
+  function valider(sur){
+    if (etat.fini) return; etat.fini = true; actions.remove();
+    var ok, pourquoi = null;
+    if (q.type === "m"){
+      ok = true;
+      listes.forEach(function(s, ix){ var bon = Number(s.value) === q.items[ix][1]; s.disabled = true; s.classList.add(bon ? "mm-juste" : "mm-faux"); if (!bon){ ok = false; s.parentNode.appendChild(el("span", {cls:"mm-attendu", text:"Réponse attendue, " + q.opts[q.items[ix][1]]})); } });
+    } else {
+      ok = etat.sel === 0;
+      Array.prototype.forEach.call(zone.children, function(b){ b.disabled = true; var i = Number(b.dataset.i); if (i === 0) b.classList.add("mm-juste"); else if (i === etat.sel) b.classList.add("mm-faux"); });
+      if (!ok && q.w && q.w[etat.sel]) pourquoi = q.w[etat.sel];
+    }
+    noter(q, ok, {h:etat.indice, rv:it.rv});
+    if (R.mode === "diag" && ok){ S.dok[q.c] = 1; ecrire(); }
+    if (ok) R.ok++;
+    var r = el("div", {cls:"mm-retour " + (ok ? "mm-ok" : "mm-ko")}, [el("strong", {text:ok ? "Juste." : "Pas encore."})]);
+    if (pourquoi) r.appendChild(el("p", {text:"Votre réponse. " + pourquoi}));
+    r.appendChild(el("p", {text:q.e}));
+    if (!ok && sur && R.mode !== "diag") r.appendChild(el("p", {text:"Vous étiez sûr·e de vous. Lisez bien l'explication, ce genre d'erreur est souvent celui qu'on retient le mieux ensuite."}));
+    if (ok && !sur) r.appendChild(el("p", {text:"Juste, mais vous n'étiez pas sûr·e. Cette question reviendra pour consolider."}));
+    fb.appendChild(r);
+    R.indice = false;
+    if (R.mode === "seance" && !it.rv && !it.base){
+      R.serie[q.c] = ok ? 0 : (R.serie[q.c] || 0) + 1;
+      if (R.serie[q.c] >= 2){
+        R.serie[q.c] = 0;
+        var g = reserve(q.c).filter(function(x){ return !R.pris[x.id] && x.k === "b"; }), guidee = g.filter(function(x){ return x.h; })[0] || g[0];
+        var bas = null;
+        if (CARTE) (comp(q.c).pre || []).forEach(function(p){ if (niveau(p) < CIBLE && (!bas || niveau(p) < niveau(bas))) bas = p; });
+        var qb = bas ? reserve(bas).filter(function(x){ return !R.pris[x.id] && x.k === "b"; })[0] : null;
+        var ajout = [{rappel:q.c, base:qb ? bas : null}];
+        if (qb){ R.pris[qb.id] = 1; ajout.push({q:qb, rv:false, base:bas}); }
+        if (guidee){ R.pris[guidee.id] = 1; ajout.push({q:guidee, rv:false, guidee:true}); }
+        Array.prototype.splice.apply(R.items, [R.i + 1, 0].concat(ajout));
+      }
+    }
+    var b = el("button", {cls:"mm-btn", type:"button", text:R.i + 1 >= R.items.length ? "Voir le bilan →" : "Continuer →", onclick:function(){ R.i++; var n2 = R.items[R.i]; if (n2 && n2.guidee) R.indice = true; suivante(); }});
+    fb.appendChild(el("div", {cls:"mm-rang"}, [b])); b.focus();
+  }
+}
+function bilan(){
+  vider(); var apres = niveaux(), n = nbQuestions(), carte = el("section", {cls:"mm-carte"});
+  if (R.mode === "finale"){
+    var seuil = Math.ceil(n * 0.75), reussi = R.ok >= seuil;
+    S.final = {ok:reussi || !!(S.final && S.final.ok), score:R.ok, sur:n, d:aujourdhui()}; ecrire();
+    carte.appendChild(el("h2", {text:reussi ? "Chapitre validé" : "Pas encore validé"}));
+    carte.appendChild(el("p", {text:R.ok + " réponses justes sur " + n + ". Il en faut au moins " + seuil + "."}));
+    carte.appendChild(el("p", {text:reussi ? "Vous maîtrisez les compétences du chapitre. Le niveau 5 se valide à l'oral avec votre enseignant." : "Reprenez les séances du jour. L'évaluation finale reste disponible tant que vos compétences sont au niveau " + CIBLE + "."}));
+  } else {
+    if (R.mode === "diag"){ S.diag = true; ecrire(); }
+    carte.appendChild(el("h2", {text:R.mode === "diag" ? "Voici votre point de départ" : "Bilan de la séance"}));
+    carte.appendChild(el("p", {text:R.ok + " réponses justes sur " + n + "."}));
+    var ul = el("ul", {cls:"mm-changes"}), change = false;
+    COMPETENCES.forEach(function(c){ var a = R.avant[c.id], b = apres[c.id]; if (a !== b){ change = true; ul.appendChild(el("li", {text:c.nom + ", niveau " + a + " → " + b + (b > a ? ", en hausse" : ", en baisse")})); } });
+    if (change) carte.appendChild(ul); else if (R.mode !== "diag") carte.appendChild(el("p", {cls:"mm-doux", text:"Pas de changement de niveau cette fois."}));
+    if (CARTE){ var nouv = COMPETENCES.filter(function(c){ return !R.ouv[c.id] && ouvert(c.id); }); if (nouv.length) carte.appendChild(el("p", {style:"font-weight:600", text:(nouv.length > 1 ? "Nouvelles notions ouvertes, " : "Nouvelle notion ouverte, ") + nomsListe(nouv) + "."})); }
+    var attente = COMPETENCES.filter(function(c){ return attendUnJour(c.id); });
+    if (attente.length) carte.appendChild(el("p", {text:"Prêt pour le niveau suivant en " + attente.map(function(c){ return c.nom; }).join(", ") + ". Il faut le confirmer un autre jour. Revenez demain, la mémoire se consolide entre deux séances."}));
+  }
+  carte.appendChild(el("div", {cls:"mm-rang"}, [el("button", {cls:"mm-btn", type:"button", text:"Retour à ma carte →", onclick:function(){ R = null; accueil(); }})]));
+  app.appendChild(carte); carte.querySelector(".mm-btn").focus();
+}
+
+/* ---------- outils de l'enseignant, visibles seulement avec #enseignant à la fin de l'adresse ---------- */
+var confirmer = false;
+function outils(){
+  var f = document.getElementById("mm-ens"); f.innerHTML = "";
+  if (location.hash !== "#enseignant") return;
+  f.appendChild(el("p", {text:"Outils de démonstration. Progression enregistrée seulement dans ce navigateur. Jours simulés, " + (S.off || 0) + "."}));
+  f.appendChild(el("div", {cls:"mm-rang"}, [
+    el("button", {cls:"mm-petit", type:"button", text:"Simuler le jour suivant", onclick:function(){ S.off = (S.off || 0) + 1; ecrire(); accueil("Jour simulé, +" + S.off + "."); }}),
+    el("button", {cls:"mm-petit", type:"button", text:confirmer ? "Confirmer l'effacement" : "Effacer la progression", onclick:function(){ if (!confirmer){ confirmer = true; outils(); return; } S = neuf(); ecrire(); confirmer = false; accueil(); }})
+  ]));
+}
+addEventListener("hashchange", function(){ if (!R) outils(); });
+window.__mm = {etat:function(){ return S; }, niveau:niveau, parId:PARID, ouvert:ouvert, carte:CARTE};
+accueil();
+})();
+</script>
+</body>
+</html>

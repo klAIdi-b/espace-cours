@@ -48,23 +48,32 @@
   "le-telephone-sonne",
   "le-telephone-sonne-exercice",
   "les-priorites-du-lundi-matin",
+  "maitrise-bases-du-marketing",
   "maitrise-besoins-et-entreprise",
   "maitrise-biens-rarete-et-prix",
+  "maitrise-campagne-numerique",
   "maitrise-charges-et-produits",
+  "maitrise-communiquer-en-entreprise",
   "maitrise-comptes-debit-credit",
+  "maitrise-concevoir-un-produit",
   "maitrise-conjoncture",
   "maitrise-contact-avec-les-clients",
   "maitrise-contexte-economique",
   "maitrise-contrats",
+  "maitrise-creativite-marketing-digital",
   "maitrise-croissance-economique",
   "maitrise-democratie-et-medias",
   "maitrise-environnement-de-l-entreprise",
   "maitrise-flux-financiers",
+  "maitrise-fonctions-et-organisation",
   "maitrise-gerer-les-changements",
   "maitrise-journal-et-cloture",
+  "maitrise-les-assurances",
   "maitrise-marche-du-travail",
   "maitrise-mecanismes-du-marche",
+  "maitrise-mesurer-et-optimiser",
   "maitrise-organisation-du-travail",
+  "maitrise-planifier-un-evenement",
   "maitrise-politiques-economiques",
   "maitrise-recherche-information",
   "maitrise-reponse-marketing",
@@ -924,6 +933,60 @@
    "espace-cours-theme-v1",
    "espace-cours-travail-v1",
    "maitrise-recherche-information:v1"
+  ],
+  "ressources/maitrise-bases-du-marketing.html": [
+   "espace-cours-serie-v1",
+   "espace-cours-theme-v1",
+   "espace-cours-travail-v1",
+   "maitrise-bases-du-marketing:v1"
+  ],
+  "ressources/maitrise-campagne-numerique.html": [
+   "espace-cours-serie-v1",
+   "espace-cours-theme-v1",
+   "espace-cours-travail-v1",
+   "maitrise-campagne-numerique:v1"
+  ],
+  "ressources/maitrise-communiquer-en-entreprise.html": [
+   "espace-cours-serie-v1",
+   "espace-cours-theme-v1",
+   "espace-cours-travail-v1",
+   "maitrise-communiquer-en-entreprise:v1"
+  ],
+  "ressources/maitrise-concevoir-un-produit.html": [
+   "espace-cours-serie-v1",
+   "espace-cours-theme-v1",
+   "espace-cours-travail-v1",
+   "maitrise-concevoir-un-produit:v1"
+  ],
+  "ressources/maitrise-creativite-marketing-digital.html": [
+   "espace-cours-serie-v1",
+   "espace-cours-theme-v1",
+   "espace-cours-travail-v1",
+   "maitrise-creativite-marketing-digital:v1"
+  ],
+  "ressources/maitrise-fonctions-et-organisation.html": [
+   "espace-cours-serie-v1",
+   "espace-cours-theme-v1",
+   "espace-cours-travail-v1",
+   "maitrise-fonctions-et-organisation:v1"
+  ],
+  "ressources/maitrise-les-assurances.html": [
+   "espace-cours-serie-v1",
+   "espace-cours-theme-v1",
+   "espace-cours-travail-v1",
+   "maitrise-les-assurances:v1"
+  ],
+  "ressources/maitrise-mesurer-et-optimiser.html": [
+   "espace-cours-serie-v1",
+   "espace-cours-theme-v1",
+   "espace-cours-travail-v1",
+   "maitrise-mesurer-et-optimiser:v1"
+  ],
+  "ressources/maitrise-planifier-un-evenement.html": [
+   "espace-cours-serie-v1",
+   "espace-cours-theme-v1",
+   "espace-cours-travail-v1",
+   "maitrise-planifier-un-evenement:v1"
   ]
  },
  "cles_enseignant": [
