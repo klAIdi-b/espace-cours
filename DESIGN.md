@@ -112,6 +112,10 @@ L'icône de l'onglet et les icônes de l'application (192, 512, 512 masquable, 1
 - Chapitres en cartes blanches : surtitre « Chapitre N · partie N sur M » en vert lisible, titre, compte (« 1 sur 2 » sur pastille menthe, « Fait »), objectif, puis les ressources en lignes (fond papier, étiquette de type neutre, titre, date, coche de 44 px). Un chapitre fait est replié quand le cours en a plus de deux.
 - Mode édition et cours archivés : inchangés.
 
+## Pourquoi ça marche (29.12.2026)
+
+Bloc court en bas de l'accueil et page complète à l'adresse `#pourquoi` (`pourquoiCaMarche` et `pagePourquoi` dans `src/portail.html`). N'y écrire que ce que le site fait vraiment et ce qu'une étude citée appuie. Les chiffres 61 % et 40 % viennent de Roediger et Karpicke (2006), l'expérience porte sur des étudiants. Si les rappels des flashcards changent (1, 3, 7, 14 jours), changer aussi ce texte.
+
 ## Ressources
 
 Les pages de `src/ressources/` gardent leur contenu et leur logique. `outils/construire.py` et `outils/couche_ressources.py` leur ajoutent une couche commune, calme :

@@ -16,7 +16,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <script id="ec-appli">
 /* Application installable (09.12.2026) : service worker de /espace-cours/, aucune donnée envoyée */
-window.EC_APPLI = true; window.EC_VERSION = "v-740b7c3d71b8";
+window.EC_APPLI = true; window.EC_VERSION = "v-99a732d16b89";
 addEventListener("beforeinstallprompt", function(e){ e.preventDefault(); window.EC_INSTALL = e; try { document.dispatchEvent(new Event("ec-install")); } catch(x){} });
 if ("serviceWorker" in navigator) addEventListener("load", function(){ navigator.serviceWorker.register("sw.js", {scope:"./", updateViaCache:"none"}).catch(function(){}); });
 </script>
@@ -997,6 +997,41 @@ h1,h2,h3{font-family:var(--f-titre);font-weight:700;letter-spacing:-.035em;line-
 }
 @media (max-width:420px){ .entete-in{gap:8px} .entete-outils{gap:6px} .logo-lien{padding:0} .logo-g{gap:4px} .logo-cours{font-size:19px;padding:1px 6px 3px} .logo-espace{font-size:15px} .logo-sous{font-size:12px} .btn-classe{padding:0 10px;gap:5px} }
 @media (max-width:374px){ .logo-cours{font-size:16px} .logo-espace{font-size:14px} .logo-sous{font-size:11.5px} .btn-classe{font-size:13px;padding:0 9px} }
+/* Pourquoi ça marche (29.12.2026) */
+.pq{background:var(--surface);border:1.5px solid var(--trait);border-radius:28px;padding:clamp(24px,4vw,48px)}
+.pq h2{font-size:clamp(32px,4.4vw,52px);margin:0}
+.pq-corps{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center}
+.pq-court{list-style:none;margin:22px 0 26px;padding:0;display:grid;gap:10px;font-size:18px;line-height:1.4}
+.pq-preuve{background:var(--fond);border-radius:20px;padding:24px}
+.pq-titre{margin:0 0 18px;font-weight:700;font-size:18px;line-height:1.3;text-wrap:balance}
+.pq-ligne{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:baseline;margin-bottom:16px}
+.pq-ligne strong{font-size:26px;letter-spacing:-.02em;line-height:1}
+.pq-piste{grid-column:1/-1;height:18px;border-radius:9px;background:var(--surface-2);overflow:hidden}
+.pq-barre{display:block;height:100%;border-radius:9px;background:var(--doux)}
+.pq-fort .pq-barre{background:var(--accent)}
+.pq-note{margin:4px 0 0;font-size:14px;color:var(--doux)}
+.pq-page{display:grid;gap:clamp(48px,6vw,80px)}
+.pq-page h2{font-size:clamp(25px,2.6vw,32px);margin:0 0 20px}
+.pq-page .btn,.pq-plus{text-decoration:none}
+.pq-page p{max-width:62ch}
+.pq-page .pq-corps{align-items:start}
+.pq-page .pq-preuve{background:var(--surface);border:1.5px solid var(--trait)}
+.pq-points{list-style:none;margin:0;padding:0;display:grid;gap:32px}
+.pq-points h3{font-size:20px;line-height:1.2;letter-spacing:-.02em;margin:0 0 8px}
+.pq-points p{margin:0}
+.pq-points .pq-site{margin-top:10px;color:var(--doux-fort)}
+.pq-site strong{color:var(--encre)}
+.pq-jours{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.pq-jours li{background:var(--surface);border:1.5px solid var(--trait);border-radius:20px;padding:20px}
+.pq-jours strong{font-size:20px;letter-spacing:-.02em}
+.pq-jours p{margin:8px 0 0}
+.pq-doux{margin:18px 0 0;color:var(--doux)}
+.pq-etudes{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.pq-etudes a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--encre);text-decoration:underline;text-underline-offset:4px}
+.pq-etudes p{margin:0}
+@media (max-width:1000px){ .pq-jours{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:860px){ .pq-corps{grid-template-columns:minmax(0,1fr)} }
+@media (max-width:620px){ .pq{padding:24px 18px;border-radius:24px} .pq-preuve{padding:18px} .pq-jours{grid-template-columns:minmax(0,1fr);gap:10px} .pq-court{font-size:17px} }
 /* Contenu et pied de page */
 .contenu{max-width:1280px;padding:48px max(4%,env(safe-area-inset-right,0px)) 72px max(4%,env(safe-area-inset-left,0px));gap:56px}
 .pied-site{background:var(--surface-2);color:var(--doux-fort);font-size:14px}
@@ -1058,7 +1093,7 @@ kbd{font-family:var(--f-texte)}
 .g-choix .g-label{margin-top:40px}
 .g-classes{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;max-width:960px}
 .g-classe{all:unset;box-sizing:border-box;width:100%;display:flex;flex-direction:column;justify-content:center;gap:6px;min-height:100px;padding:18px 22px;background:var(--surface);color:var(--encre);border:2px solid var(--encre);border-radius:var(--r-carte);cursor:pointer;transition:transform var(--d-rapide) var(--sortie)}
-.g-classe strong{font:700 30px/1 var(--f-titre);letter-spacing:-.03em;overflow-wrap:anywhere}
+.g-classe strong{font:700 25px/1.05 var(--f-titre);letter-spacing:-.03em;overflow-wrap:anywhere}
 .g-classe span{font-size:15px;color:var(--doux)}
 @media (hover:hover){ .g-classe:hover{background:var(--signal);color:var(--noir);border-color:var(--noir)} .g-classe:hover span{color:var(--noir)} }
 .g-classe:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
@@ -1170,7 +1205,7 @@ kbd{font-family:var(--f-texte)}
   .g-carte{min-height:0;padding:20px;border-radius:20px;gap:10px}
   .g-carte-titre{font-size:36px}.g-carte-titre.long{font-size:28px}
   .g-classes{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .g-classe{min-height:84px;padding:14px 16px}.g-classe strong{font-size:24px}
+  .g-classe{min-height:84px;padding:14px 12px 14px 14px}
 }
 @media (prefers-reduced-motion:reduce){ .g-btn,.g-carte,.g-classe{transition:none} .g-btn:active,.g-carte:active,.g-classe:active{transform:none} }
 /* ===== Identité Geist, étape 5 (10.12.2026) : page de cours. Bandeau de la couleur de la matière, carte « Prochaine étape », rangée des chapitres à toutes les largeurs, chapitres en cartes blanches, cases à cocher de 44 px. Voir DESIGN.md. ===== */
@@ -1256,7 +1291,7 @@ kbd{font-family:var(--f-texte)}
 .g-classe strong{overflow-wrap:normal;hyphens:manual}
 @media (max-width:620px){
   html{scroll-padding-bottom:calc(env(safe-area-inset-bottom,0px) + 96px)}
-  .g-classe strong{font-size:20px}
+  .g-classe strong{font-size:min(20px,5vw)}
   .g-progression{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:4px 14px;padding:14px 16px}
   .g-progression .g-label,.g-progression .g-prog,.g-progression-note{display:none}
   .g-progression .g-gros{font-size:48px;-webkit-text-stroke-width:1.5px}
@@ -1762,7 +1797,7 @@ function h(tag, attrs, enfants){
 }
 function slug(t){ return (t||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40) || "x"; }
 function idUnique(base, existants){ var id = base, n = 2; while (existants.indexOf(id) !== -1){ id = base + "-" + n; n++; } return id; }
-function tousIds(){ var ids=["accueil","tous-les-cours","jouer","ma-progression","application"]; DATA.filieres.forEach(function(f){ ids.push(f.id); f.cours.forEach(function(c){ ids.push(c.id); }); }); return ids; }
+function tousIds(){ var ids=["accueil","tous-les-cours","jouer","ma-progression","application","pourquoi"]; DATA.filieres.forEach(function(f){ ids.push(f.id); f.cours.forEach(function(c){ ids.push(c.id); }); }); return ids; }
 function lienSur(u){ u = (u||"").trim(); return /^https?:\/\//i.test(u) || u.indexOf("/_blob/") === 0 || /^ressources\/[a-z0-9-]+\.html(#[A-Za-z0-9_-]*)?$/.test(u) ? u : ""; }
 function lienExterne(u){ return /^https?:\/\//i.test((u||"").trim()); }
 function sansAccent(t){ return (t||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,""); }
@@ -2173,6 +2208,7 @@ function rendre(){
   else if (cible) pageFiliere(contenu, cible.filiere);
   else if (id === "ma-progression" && !etat.edition) pageProgression(contenu);
   else if (id === "application" && window.EC_APPLI && !etat.edition) pageApplication(contenu);
+  else if (id === "pourquoi" && !etat.edition) pagePourquoi(contenu);
   else if (id === "tous-les-cours") pageTousCours(contenu);
   else if (id === "jouer") pageJouer(contenu);
   else {
@@ -2187,6 +2223,7 @@ function rendre(){
     liensAutresSites(),
     h("div",{class:"pied-liens"},[
     !etat.edition && (Object.keys(faits()).length || recents().length || lire(CLE_CLASSE)) ? confirmerEnDeuxTemps(h("button",{type:"button",class:"btn petit pied-effacer",text:"Effacer ma progression sur cet appareil"}), "Confirmer : tout effacer sur cet appareil", effacerProgression) : null,
+    !etat.edition && id !== "pourquoi" ? h("a",{class:"btn petit",href:"#pourquoi",text:"Pourquoi ça marche"}) : null,
     !etat.edition ? h("a",{class:"btn petit pied-transfert",href:"#ma-progression",text:"Transférer ma progression"}) : null,
     !etat.edition && window.EC_APPLI && id !== "application" ? h("a",{class:"btn petit pied-appli",href:"#application",text:dejaInstalle() ? "Réviser sans réseau" : "Installer l'application"}) : null,
     h("button",{type:"button",class:"btn petit pied-theme",onclick:basculerTheme,text:themeActuel()==="dark" ? "Passer au thème clair" : "Passer au thème sombre"}),
@@ -2197,6 +2234,7 @@ function rendre(){
   if (!etat.edition) app.appendChild(barreBas(cible, cl));
   /* Étape 9 (09.12.2026) : titre de l'onglet propre à la vue, et titres sans saut de niveau pour les lecteurs d'écran */
   var nomVue = id === "tous-les-cours" ? "Tous les cours" : id === "jouer" ? "Jouer" : cl ? cl.nom : cible && cible.cours ? cible.cours.titre : cible && cible.jeux ? "Mini-jeux, " + cible.filiere.nom : cible && cible.bureau ? "Au bureau, " + cible.filiere.nom : cible && cible.bureauTout ? "Au bureau" : cible && cible.filiere ? cible.filiere.nom : "";
+  if (!nomVue && id === "pourquoi") nomVue = "Pourquoi ça marche";
   if (!nomVue && id === "ma-progression") nomVue = "Transférer ma progression";
   if (!nomVue && id === "application" && window.EC_APPLI) nomVue = "Installer l'application";
   document.title = nomVue ? nomVue + " · T'as compris ?" : TITRE_SITE;
@@ -2823,6 +2861,78 @@ function pageAccueil(w){
   if (etat.edition) return pageAccueilCarnet(w);
   var cl = classeRetenue();
   if (cl) accueilClasse(w, cl); else accueilChoix(w);
+  w.appendChild(pourquoiCaMarche());
+}
+/* « Pourquoi ça marche » (29.12.2026) : trois stratégies d'apprentissage que le site applique vraiment, et les études derrière.
+   Bloc court sur l'accueil, page complète à l'adresse #pourquoi. Chiffres de Roediger et Karpicke (2006), rappel après une semaine.
+   Rappels 1, 3, 7 et 14 jours, voir INTERVALLES des flashcards. */
+function pqGraphique(){
+  function barre(lib, n, cls){ return h("div",{class:"pq-ligne " + cls},[h("span",{class:"pq-lib",text:lib}), h("strong",{text:n + " %"}), h("span",{class:"pq-piste","aria-hidden":"true"},[h("span",{class:"pq-barre",style:"width:" + n + "%"})])]); }
+  return h("div",{class:"pq-preuve"},[
+    h("p",{class:"pq-titre",text:"Ce qu'on retient d'un texte, une semaine plus tard"}),
+    barre("En se testant", 61, "pq-fort"), barre("En relisant", 40, "pq-faible"),
+    h("p",{class:"pq-note",text:"Expérience de Roediger et Karpicke avec des étudiants, 2006."})
+  ]);
+}
+function pourquoiCaMarche(){
+  return h("section",{class:"pq","aria-labelledby":"pq-t"},[
+    h("div",{class:"pq-corps"},[
+      h("div",{},[
+        h("h2",{id:"pq-t",text:"Pourquoi ça marche"}),
+        h("ul",{class:"pq-court"},[
+          h("li",{text:"Vous cherchez la réponse au lieu de relire."}),
+          h("li",{text:"Vous voyez vos erreurs tout de suite."}),
+          h("li",{text:"Vous y revenez quelques jours plus tard."})
+        ]),
+        h("a",{class:"btn pq-plus",href:"#pourquoi",text:"En savoir plus"})
+      ]),
+      pqGraphique()
+    ])
+  ]);
+}
+function pagePourquoi(w){
+  function idee(titre, texte, site){ return h("li",{},[h("h3",{text:titre}), h("p",{text:texte}), h("p",{class:"pq-site"},[h("strong",{text:"Sur le site,"}), " " + site])]); }
+  function jour(quand, texte){ return h("li",{},[h("strong",{text:quand}), h("p",{text:texte})]); }
+  function etude(titre, apport, url){ return h("li",{},[h("a",{href:url,target:"_blank",rel:"noopener",text:titre}), h("p",{text:apport})]); }
+  w.appendChild(h("section",{class:"tete"},[h("h1",{text:"Pourquoi ça marche"}),
+    h("p",{class:"chapeau entier",text:"Bien réviser, ce n'est pas forcément travailler plus. C'est surtout travailler autrement. Voici ce que montre la recherche et comment vous en servir."})]));
+  w.appendChild(h("div",{class:"pq-page"},[
+    h("section",{"aria-labelledby":"pq-idees"},[
+      h("h2",{id:"pq-idees",text:"Trois idées"}),
+      h("div",{class:"pq-corps"},[
+        h("ol",{class:"pq-points"},[
+          idee("Cherchez la réponse","Retrouver une réponse par soi-même aide davantage à la retenir que relire son cours. L'effort que vous faites pour vous en souvenir est justement ce qui travaille la mémoire.","les flashcards, les quiz et les révisions vous posent la question avant de montrer la réponse."),
+          idee("Servez-vous de vos erreurs","Se tromper fait apprendre, à condition de recevoir la correction et de comprendre pourquoi. Une erreur corrigée aujourd'hui, c'est une erreur de moins le jour de l'évaluation.","la correction arrive tout de suite. Lisez l'explication avant de passer à la suite."),
+          idee("Revenez plus tard","Réviser un peu sur plusieurs jours tient mieux que tout revoir la veille.","une flashcard sue revient après 1, 3, 7 puis 14 jours. Une carte ratée repart du début.")
+        ]),
+        pqGraphique()
+      ])
+    ]),
+    h("section",{"aria-labelledby":"pq-semaine"},[
+      h("h2",{id:"pq-semaine",text:"Une semaine avant une évaluation"}),
+      h("ol",{class:"pq-jours"},[
+        jour("7 jours avant","Sans ouvrir votre cours, écrivez tout ce dont vous vous souvenez. Ouvrez-le ensuite et notez ce qui manque."),
+        jour("5 jours avant","Faites un exercice du chapitre. Lisez les explications de chaque erreur."),
+        jour("3 jours avant","Reprenez seulement ce que vous avez raté."),
+        jour("La veille","Testez-vous une dernière fois, sans rien commencer de nouveau. Puis dormez.")
+      ]),
+      h("p",{class:"pq-doux",text:"À chaque fois, répondez avant de regarder la solution. C'est ce qui fait la différence."})
+    ]),
+    h("section",{"aria-labelledby":"pq-moins"},[
+      h("h2",{id:"pq-moins",text:"Ce qui aide moins"}),
+      h("p",{text:"Relire et surligner donnent l'impression de savoir, parce que le texte devient familier. Reconnaître une réponse n'est pourtant pas la retrouver seul·e. Gardez ces méthodes pour découvrir un chapitre, puis passez aux questions."})
+    ]),
+    h("section",{"aria-labelledby":"pq-etudes"},[
+      h("h2",{id:"pq-etudes",text:"Les études"}),
+      h("ul",{class:"pq-etudes"},[
+        etude("Roediger et Karpicke, 2006","Des étudiants lisent un texte, puis se testent ou le relisent. Une semaine après, ceux qui se sont testés en retiennent davantage.","https://pubmed.ncbi.nlm.nih.gov/16507066/"),
+        etude("Metcalfe, 2017","Une synthèse des recherches sur l'erreur. Se tromper puis être corrigé aide à apprendre.","https://pubmed.ncbi.nlm.nih.gov/27648988/"),
+        etude("Dunlosky et ses collègues, 2013","Dix méthodes de travail comparées. Se tester et répartir ses révisions arrivent en tête.","https://scholars.duke.edu/publication/954654")
+      ]),
+      h("p",{class:"pq-doux",text:"Ces études sont en anglais. Elles décrivent des résultats moyens, qui peuvent varier d'une personne à l'autre."})
+    ]),
+    h("p",{},[h("a",{class:"btn primaire",href:"#accueil",text:"Commencer à réviser"})])
+  ]));
 }
 function accueilChoix(w){
   var lc = classesEleve();
