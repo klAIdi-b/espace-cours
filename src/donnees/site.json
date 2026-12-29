@@ -2,8 +2,8 @@
  "site": {
   "nom": "T'as compris ?",
   "soustitre": "ton espace de révision",
-  "titreAccueil": "Vos cours, vos exercices, votre rythme",
-  "message": "Choisissez votre classe et commencez. Chaque exercice se corrige tout de suite, sur ordinateur comme sur téléphone.",
+  "titreAccueil": "On avance ensemble, à ton rythme.",
+  "message": "Choisis ta classe pour commencer.",
   "maj": "30.12.2026",
   "rev": "fiscalab041226",
   "aliasClasses": {

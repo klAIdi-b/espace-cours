@@ -927,6 +927,7 @@ h1,h2,h3{font-family:var(--f-titre);font-weight:700;letter-spacing:-.035em;line-
 .logo-espace{font-size:19px;color:var(--encre);letter-spacing:-.01em}
 .logo-cours{display:inline-block;font-size:27px;letter-spacing:.03em;background:var(--accent);color:var(--sur-accent);padding:2px 10px 4px;border-radius:6px;transform:rotate(-3deg);white-space:nowrap}
 .logo-sous{font:600 13px/1 var(--f-texte);color:var(--doux);white-space:nowrap}
+.logo-sous b{font-weight:800;font-size:1.16em;color:var(--encre);border-bottom:3px solid var(--accent);padding-bottom:1px}
 /* En-tête */
 .entete{position:sticky;top:env(safe-area-inset-top,0px);z-index:8;background:var(--fond);border-bottom:1px solid var(--trait)}
 .entete-in{max-width:1280px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:14px max(4%,env(safe-area-inset-right,0px)) 14px max(4%,env(safe-area-inset-left,0px))}
@@ -2314,7 +2315,7 @@ function barre(cible, cl){
     h("a",{href:"#tous-les-cours","aria-current":r==="tous"?"page":null,text:"Tous les cours"}),
     h("a",{href:"#jouer","aria-current":r==="jouer"?"page":null,text:"Jouer"})]);
   return h("header",{class:"entete"},[h("div",{class:"entete-in"},[
-    h("a",{class:"logo-lien",href:"#accueil","aria-label":"T'as compris ? Ton espace de révision, accueil"},[logoTexte(), h("span",{class:"logo-sous","aria-hidden":"true",text:"ton espace de révision"})]),
+    h("a",{class:"logo-lien",href:"#accueil","aria-label":"T'as compris ? Ton espace de révision, accueil"},[logoTexte(), h("span",{class:"logo-sous","aria-hidden":"true"},[h("b",{text:"ton"}), " espace de révision"])]),
     nav,
     h("div",{class:"entete-outils"},[
       h("button",{type:"button",class:"champ-recherche",onclick:ouvrirPalette,"aria-label":"Rechercher une notion, un chapitre ou un exercice (Ctrl K)"},[ic("recherche"), h("span",{class:"lib",text:"Une notion, un chapitre…"}), h("kbd",{"aria-hidden":"true",text:"Ctrl K"})]),
@@ -2997,7 +2998,7 @@ function accueilChoix(w){
   w.appendChild(h("section",{class:"g-choix","aria-labelledby":"titre-accueil"},[
     h("h1",{id:"titre-accueil",text:DATA.site.titreAccueil || DATA.site.nom}),
     DATA.site.message ? h("p",{class:"chapeau",text:DATA.site.message}) : null,
-    h("h2",{class:"g-label",id:"pr-classes",text:"Votre classe"}),
+    h("h2",{class:"g-label",id:"pr-classes",text:"Ta classe"}),
     h("ul",{class:"g-classes","aria-labelledby":"pr-classes"}, lc.map(function(x){
       return h("li",{},[h("button",{type:"button",class:"g-classe",onclick:function(){ choisirClasse(x.id); }},[h("strong",{text:sansParenthese(x.nom)}), h("span",{text:(/\(([^()]*)\)\s*$/.exec(x.nom) ? /\(([^()]*)\)\s*$/.exec(x.nom)[1] + ", " : "") + pluriel(x.cours.length,"cours","cours")})])]);
     })),

@@ -1,6 +1,6 @@
 # Espace cours, consignes pour Claude
 
-**Nom public depuis le 29.12.2026 : « T'as compris ? », sous-titre « ton espace de révision »** (« Compris ? » sous l'icône de l'application). Le reste du site garde le vouvoiement. « Espace cours » reste le nom technique (dépôt, adresse, clés `espace-cours-…`, codes « EC1. »), à ne jamais renommer.
+**Nom public depuis le 29.12.2026 : « T'as compris ? », sous-titre « ton espace de révision »** (« Compris ? » sous l'icône de l'application). L'accueil avant le choix de la classe tutoie (titre, phrase, « Ta classe ») ; tout le reste du site garde le vouvoiement. « Espace cours » reste le nom technique (dépôt, adresse, clés `espace-cours-…`, codes « EC1. »), à ne jamais renommer.
 
 Site de cours de Le K (enseignant en école de commerce à Genève, branches commerciales). Il n'est pas informaticien. Il veut que créer et publier reste simple. Faire le travail technique à sa place, lui demander seulement les décisions et les validations.
 

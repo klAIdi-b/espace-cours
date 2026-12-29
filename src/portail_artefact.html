@@ -1763,7 +1763,7 @@ function pageAccueil(w){
     h("h1",{text:DATA.site.titreAccueil || DATA.site.nom}),
     DATA.site.message ? h("p",{class:"pr-chapeau",text:DATA.site.message}) : null,
     lc.length ? h("div",{class:"pr-classes"},[
-      h("span",{class:"pr-label",id:"pr-classes",text:"Votre année"}),
+      h("span",{class:"pr-label",id:"pr-classes",text:"Ton année"}),
       h("nav",{class:"pr-tickets","aria-labelledby":"pr-classes"}, lc.map(function(x){
         return h("a",{class:"pr-ticket",href:"#"+x.id},[h("span",{class:"pr-ticket-code",text:x.nom}), h("span",{class:"pr-ticket-n",text:pluriel(x.cours.length,"cours","cours")})]);
       })),
