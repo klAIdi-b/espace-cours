@@ -16,7 +16,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <script id="ec-appli">
 /* Application installable (09.12.2026) : service worker de /espace-cours/, aucune donnée envoyée */
-window.EC_APPLI = true; window.EC_VERSION = "v-16f01ea702e8";
+window.EC_APPLI = true; window.EC_VERSION = "v-43523644f589";
 addEventListener("beforeinstallprompt", function(e){ e.preventDefault(); window.EC_INSTALL = e; try { document.dispatchEvent(new Event("ec-install")); } catch(x){} });
 if ("serviceWorker" in navigator) addEventListener("load", function(){ navigator.serviceWorker.register("sw.js", {scope:"./", updateViaCache:"none"}).catch(function(){}); });
 </script>
@@ -1086,7 +1086,7 @@ h1,h2,h3{font-family:var(--f-titre);font-weight:700;letter-spacing:-.035em;line-
 @media (hover:hover){ .pied-site-carte:hover{box-shadow:inset 0 0 0 3px currentColor} .pied-site-carte:hover svg.ic{transform:translateX(4px)} }
 .pied-site-carte:active{transform:scale(.98)}
 .pied-site-carte:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
-@media (max-width:760px){ .pied-sites ul{grid-template-columns:minmax(0,1fr);gap:10px} .pied-site-carte{min-height:76px;padding:14px 18px;border-radius:20px} .pied-site-carte strong{font-size:32px} }
+@media (max-width:760px){ .pied-sites ul{grid-template-columns:minmax(0,1fr);gap:10px} .pied-site-carte{min-height:76px;padding:14px 18px;border-radius:20px} .pied-site-carte strong{font-size:min(32px,7.7vw)} }
 @media (prefers-reduced-motion:reduce){ .pied-site-carte,.pied-site-carte svg.ic{transition:none} .pied-site-carte:active,.pied-site-carte:hover svg.ic{transform:none} }
 .pied-site .btn.petit{min-height:44px;background:transparent;border:1.5px solid var(--trait-champ);color:var(--encre);font-weight:600}
 .pied-site .pied-effacer[data-confirme]{border-color:var(--danger);color:var(--danger)}
@@ -3154,7 +3154,7 @@ function carteSerie(){
   ]);
 }
 /* Pied de page (23.12.2026, demande de Le K) : liens vers les quatre sites de l'enseignant (Philosophia ajouté le 28.12.2026). L'adresse vient de la ressource du site, un lien retiré disparaît donc aussi d'ici. */
-var AUTRES_SITES = [["Fiscalab", "fiscalab", "ressources/fiscalab.html"], ["Débit ou Crédit ?", "tacompta", "https://klaidi-b.github.io/compta-pme/"], ["Œconomia", "oeconomia", "https://klaidi-b.github.io/oeconomia/"], ["Philosophia", "philosophia", "https://klaidi-b.github.io/philosophia/"]];
+var AUTRES_SITES = [["Fiscalab", "fiscalab", "ressources/fiscalab.html"], ["Débit ou Crédit\u00a0?", "tacompta", "https://klaidi-b.github.io/compta-pme/"], ["Œconomia", "oeconomia", "https://klaidi-b.github.io/oeconomia/"], ["Philosophia", "philosophia", "https://klaidi-b.github.io/philosophia/"]];
 function liensAutresSites(){
   if (etat.edition) return null;
   var tout = toutesRessources(), l = AUTRES_SITES.map(function(x){
