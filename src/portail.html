@@ -3132,7 +3132,7 @@ function carteSerie(){
   ]);
 }
 /* Pied de page (23.12.2026, demande de Le K) : liens vers les quatre sites de l'enseignant (Philosophia ajouté le 28.12.2026). L'adresse vient de la ressource du site, un lien retiré disparaît donc aussi d'ici. */
-var AUTRES_SITES = [["Fiscalab", "fiscalab", "ressources/fiscalab.html"], ["TaCompta", "tacompta", "https://klaidi-b.github.io/compta-pme/"], ["Œconomia", "oeconomia", "https://klaidi-b.github.io/oeconomia/"], ["Philosophia", "philosophia", "https://klaidi-b.github.io/philosophia/"]];
+var AUTRES_SITES = [["Fiscalab", "fiscalab", "ressources/fiscalab.html"], ["Débit ou Crédit ?", "tacompta", "https://klaidi-b.github.io/compta-pme/"], ["Œconomia", "oeconomia", "https://klaidi-b.github.io/oeconomia/"], ["Philosophia", "philosophia", "https://klaidi-b.github.io/philosophia/"]];
 function liensAutresSites(){
   if (etat.edition) return null;
   var tout = toutesRessources(), l = AUTRES_SITES.map(function(x){

@@ -4,7 +4,7 @@
   "soustitre": "ton espace de révision",
   "titreAccueil": "Vos cours, vos exercices, votre rythme",
   "message": "Choisissez votre classe et commencez. Chaque exercice se corrige tout de suite, sur ordinateur comme sur téléphone.",
-  "maj": "29.12.2026",
+  "maj": "30.12.2026",
   "rev": "fiscalab041226",
   "aliasClasses": {
    "classe-3e-annee-cfc": "3e CFC",
@@ -1841,13 +1841,13 @@
       },
       {
        "id": "c2",
-       "titre": "S'entraîner avec TaCompta",
+       "titre": "S'entraîner avec « Débit ou Crédit ? »",
        "resume": "Des notions courtes, des dossiers d'entreprises fictives et une correction immédiate, pour pratiquer la comptabilité suisse à votre rythme.",
        "visible": true,
        "ressources": [
         {
          "id": "r4df9e4a9",
-         "titre": "TaCompta, apprendre la comptabilité en pratiquant",
+         "titre": "Débit ou Crédit ? Apprendre la comptabilité en pratiquant",
          "type": "lien",
          "url": "https://klaidi-b.github.io/compta-pme/",
          "date": "11.12.2026"
@@ -2369,13 +2369,13 @@
      "chapitres": [
       {
        "id": "c1",
-       "titre": "S'entraîner avec TaCompta",
+       "titre": "S'entraîner avec « Débit ou Crédit ? »",
        "resume": "Des notions courtes, des dossiers d'entreprises fictives et une correction immédiate, pour pratiquer la comptabilité suisse à votre rythme.",
        "visible": true,
        "ressources": [
         {
          "id": "rc474b827",
-         "titre": "TaCompta, apprendre la comptabilité en pratiquant",
+         "titre": "Débit ou Crédit ? Apprendre la comptabilité en pratiquant",
          "type": "lien",
          "url": "https://klaidi-b.github.io/compta-pme/",
          "date": "11.12.2026"
