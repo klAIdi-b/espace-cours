@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<!-- GÉNÉRÉ par outils/maitrise.py à partir de src/maitrise/moteur.html et de src/maitrise/chapitres/droit-d-auteur.json. Ne pas modifier cette page à la main. -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mode maîtrise, Le droit d'auteur</title>
+<!-- Mode maîtrise (13.12.2026). Moteur commun, src/maitrise/moteur.html. Les pages maitrise-*.html de src/ressources/
+     sont GÉNÉRÉES par outils/maitrise.py à partir de ce moteur et d'un fichier de src/maitrise/chapitres/. -->
+<style>
+/* Variables propres au mode maîtrise (préfixe --mm-), valeurs de la charte Geist (DESIGN.md) */
+:root{--mm-fond:#F5F2EC;--mm-surface:#FFFFFF;--mm-surface-2:#EAE5DC;--mm-encre:#111014;--mm-doux:#5E5966;--mm-trait:#DDD7CC;--mm-trait-champ:#8A8495;--mm-action:#111014;--mm-sur-action:#FFFFFF;--mm-signal:#2FD39A;--mm-jaune:#FFD84D;--mm-ok:#0F7A57;--mm-ok-pale:#DDF5E6;--mm-ko:#B3261E;--mm-ko-pale:#FCE8E6;--mm-focus:#111014}
+:root[data-theme="dark"]{--mm-fond:#121016;--mm-surface:#1C1A22;--mm-surface-2:#26232D;--mm-encre:#F3F0EA;--mm-doux:#ADA8B8;--mm-trait:#34303C;--mm-trait-champ:#7E7A8A;--mm-action:#F3F0EA;--mm-sur-action:#121016;--mm-ok:#5FE3B2;--mm-ok-pale:#173A27;--mm-ko:#F2A099;--mm-ko-pale:#3A1F1D;--mm-focus:#F3F0EA}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--mm-fond);color:var(--mm-encre);font:16px/1.5 "Geist","Segoe UI",Roboto,system-ui,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.mm{max-width:760px;margin:0 auto;padding:24px 16px 48px}
+.mm-tete{margin-bottom:22px}
+.mm-etiquette{font-size:13px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--mm-doux)}
+.mm-mode{display:inline-block;margin-right:8px;padding:5px 11px;border-radius:7px;background:#6B4EFF;color:#fff;font:700 15px/1.2 "Geist",system-ui,sans-serif;letter-spacing:0;text-transform:none}
+.mm-tete h1{margin:6px 0 0;font-size:clamp(34px,6vw,48px);line-height:1.02;letter-spacing:-.035em;font-weight:700}
+.mm-carte{background:var(--mm-surface);border:1px solid var(--mm-trait);border-radius:22px;padding:22px;margin-bottom:16px}
+.mm-carte h2{margin:0 0 10px;font-size:1.5rem;line-height:1.1;letter-spacing:-.02em}
+.mm-carte p{margin:0 0 10px}
+.mm-doux{color:var(--mm-doux)}
+.mm-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:999px;border:2px solid var(--mm-action);background:var(--mm-action);color:var(--mm-sur-action);font-family:inherit;font-weight:700;font-size:16px;line-height:1.2;cursor:pointer;touch-action:manipulation}
+.mm-btn.mm-second{background:transparent;color:var(--mm-encre)}
+.mm-btn:disabled{opacity:.4;cursor:not-allowed}
+.mm-petit{min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--mm-encre);background:transparent;color:var(--mm-encre);font-family:inherit;font-weight:600;font-size:14px;line-height:1.2;cursor:pointer}
+.mm :focus-visible{outline:3px solid var(--mm-focus);outline-offset:2px}
+.mm-rang{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.mm-global{display:flex;align-items:center;gap:14px;margin:4px 0 14px}
+.mm-piste{flex:1;height:14px;background:var(--mm-surface-2);border:1.5px solid var(--mm-encre);border-radius:999px;overflow:hidden}
+.mm-plein{height:100%;background:var(--mm-signal)}
+.mm-pct{font-size:28px;font-weight:700;line-height:1}
+.mm-comp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:14px 0;border-top:1px solid var(--mm-trait)}
+.mm-nom{font-weight:700}
+.mm-nom small{font-weight:400;color:var(--mm-doux)}
+.mm-suite{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:7px;background:var(--mm-jaune);color:#111014;font-size:13px;font-weight:600}
+.mm-niv{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mm-cases{display:flex;gap:4px}
+.mm-case{width:26px;height:14px;border-radius:4px;background:var(--mm-surface-2);border:1.5px solid var(--mm-trait)}
+.mm-case.mm-on{background:var(--mm-signal);border-color:var(--mm-encre)}
+.mm-case.mm-cible{border-width:2.5px;border-color:var(--mm-encre)}
+.mm-libniv{font-size:14px;color:var(--mm-doux)}
+.mm-comp .mm-petit{grid-column:2;grid-row:1/3}
+.mm-legende{margin:10px 0 0;padding-left:18px;color:var(--mm-doux);font-size:15px}
+.mm-legende li{margin:3px 0}
+.mm-avance{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--mm-doux);margin-bottom:10px}
+.mm-theme{display:inline-block;padding:2px 10px;border-radius:7px;border:1.5px solid var(--mm-encre);font-size:13px;font-weight:600}
+.mm-q{font-size:1.2rem;font-weight:700;line-height:1.35;margin:14px 0 16px}
+.mm-cas{background:var(--mm-surface-2);border-radius:14px;padding:12px 14px;margin-top:12px}
+.mm-choix{display:grid;gap:10px}
+.mm-c{text-align:left;width:100%;min-height:52px;padding:12px 16px;border-radius:14px;border:1.5px solid var(--mm-trait-champ);background:var(--mm-surface);color:var(--mm-encre);font-family:inherit;font-size:16px;line-height:1.35;cursor:pointer}
+.mm-c.mm-sel{border:2.5px solid var(--mm-encre);background:var(--mm-surface-2)}
+.mm-c.mm-juste{border:2.5px solid var(--mm-ok);background:var(--mm-ok-pale)}
+.mm-c.mm-faux{border:2.5px solid var(--mm-ko);background:var(--mm-ko-pale)}
+.mm-item{display:grid;gap:6px;padding:10px 0;border-top:1px solid var(--mm-trait)}
+.mm-item:first-child{border-top:0}
+.mm select{width:100%;min-height:48px;padding:8px 12px;border-radius:14px;border:1.5px solid var(--mm-trait-champ);background:var(--mm-surface);color:var(--mm-encre);font-family:inherit;font-size:16px}
+.mm select.mm-juste{border:2.5px solid var(--mm-ok)} .mm select.mm-faux{border:2.5px solid var(--mm-ko)}
+.mm-attendu{font-size:14px;font-weight:600;color:var(--mm-ok)}
+.mm-retour{border-radius:14px;padding:14px 16px;margin-top:16px}
+.mm-retour.mm-ok{background:var(--mm-ok-pale)} .mm-retour.mm-ko{background:var(--mm-ko-pale)}
+.mm-retour strong{display:block}
+.mm-retour.mm-ok strong{color:var(--mm-ok)} .mm-retour.mm-ko strong{color:var(--mm-ko)}
+.mm-retour p{margin:6px 0 0}
+.mm-indice{margin-top:12px;padding:10px 14px;border-left:4px solid var(--mm-encre);background:var(--mm-surface-2);border-radius:8px}
+.mm-rappel li{margin:6px 0}
+.mm-changes{list-style:none;padding:0;margin:8px 0}
+.mm-changes li{padding:8px 0;border-top:1px solid var(--mm-trait)}
+.mm-ens{margin-top:24px;font-size:14px;color:var(--mm-doux)}
+.mm-ens .mm-rang{margin-top:8px}
+/* Carte des notions (26.12.2026), affichée seulement si le chapitre déclare des prérequis ou des leçons */
+.mm-graphe{position:relative;margin:6px 0 4px;padding:4px 0}
+.mm-graphe svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.mm-graphe path{fill:none;stroke:var(--mm-trait-champ);stroke-width:1.5}
+.mm-couche{position:relative;display:flex;justify-content:center;gap:10px;margin:0 0 26px}
+.mm-couche:last-of-type{margin-bottom:0}
+.mm-noeud{flex:0 1 200px;min-height:58px;padding:9px 10px;border-radius:14px;border:1.5px solid var(--mm-trait-champ);background:var(--mm-surface);color:var(--mm-encre);font-family:inherit;font-size:14px;font-weight:700;line-height:1.25;text-align:center;cursor:pointer;touch-action:manipulation}
+.mm-noeud small{display:block;margin-top:3px;font-size:12px;font-weight:500;color:var(--mm-doux)}
+.mm-noeud.mm-acquis{background:var(--mm-ok-pale);border-color:var(--mm-ok)}
+.mm-noeud.mm-acquis small{color:var(--mm-ok)}
+.mm-noeud.mm-encours{border:2.5px solid var(--mm-encre)}
+.mm-noeud.mm-verrou{background:var(--mm-surface-2);border-style:dashed;color:var(--mm-doux)}
+.mm-noeud[aria-pressed="true"]{outline:3px solid var(--mm-focus);outline-offset:2px}
+.mm-etats{display:flex;flex-wrap:wrap;gap:6px 16px;margin:14px 0 0;padding:0;list-style:none;font-size:13px;color:var(--mm-doux)}
+.mm-etats li{display:flex;align-items:center;gap:6px}
+.mm-pastille{display:inline-block;width:16px;height:12px;border-radius:4px;border:1.5px solid var(--mm-trait-champ);background:var(--mm-surface)}
+.mm-pastille.mm-acquis{background:var(--mm-ok-pale);border-color:var(--mm-ok)}
+.mm-pastille.mm-encours{border:2.5px solid var(--mm-encre)}
+.mm-pastille.mm-verrou{background:var(--mm-surface-2);border-style:dashed}
+.mm-detail{margin-top:16px;padding:16px;border-radius:14px;background:var(--mm-surface-2)}
+.mm-detail h3{margin:0 0 6px;font-size:1.15rem}
+.mm-detail p{margin:6px 0}
+.mm-lien{display:inline;padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
+.mm-lecon h3{margin:18px 0 6px;font-size:1rem;letter-spacing:.02em}
+.mm-lecon ul,.mm-lecon ol{margin:6px 0;padding-left:20px}
+.mm-lecon li{margin:6px 0}
+.mm-exemple{margin-top:10px;padding:14px 16px;border-radius:14px;background:var(--mm-surface-2)}
+@media (max-width:480px){.mm-noeud{font-size:13px;padding:8px 6px}.mm-couche{gap:6px}}
+@media (max-width:480px){.mm-case{width:18px}.mm-btn{width:100%}.mm-carte{padding:18px}}
+</style>
+</head>
+<body>
+<div class="mm">
+  <header class="mm-tete">
+    <div class="mm-etiquette"><span class="mm-mode">Mode maîtrise</span> 2e CFC</div>
+    <h1>Le droit d'auteur</h1>
+  </header>
+  <main id="mm-app"></main>
+  <footer class="mm-ens" id="mm-ens"></footer>
+</div>
+<script type="application/json" id="mm-donnees">{"titre":"Le droit d'auteur","classe":"2e CFC","cours":"cfc-dco-e12","chapitre":"c2","config":{"cible":3,"focus":2,"parFocus":4,"revisions":2,"ok2":3,"ok3":4},"competences":[{"id":"lo","nom":"Ce que la loi protège","pre":[],"rappel":["La protection est automatique. Il n'y a rien à déposer et aucun symbole à ajouter.","La loi protège la forme, pas les idées ni les faits bruts.","Toute photo prise par une personne est protégée, même banale."],"lecon":{"objectif":"Dire si un contenu est protégé par le droit d'auteur.","points":["Une œuvre est une création de l'esprit, littéraire ou artistique, qui a un caractère individuel. Le domaine est large, un texte, une photo, un plan, un logiciel.","La protection naît avec l'œuvre. L'absence de mention ne veut jamais dire que l'œuvre est libre.","Les idées et les faits bruts ne sont pas protégés. Leur mise en forme l'est."],"exemple":{"situation":"Un institut publie un chiffre et le graphique qui l'illustre.","etapes":["Le chiffre est un fait brut. On peut le reprendre en citant la source.","Le graphique est une mise en forme, il est protégé.","On cite la source et on refait son propre graphique."]},"guide":{"id":"g-lo","q":"Une photo trouvée sur un blog ne porte aucune mention. Est-elle libre ?","a":["Non, la protection est automatique","Oui, rien n'est indiqué","Oui, puisqu'elle se trouve en ligne","Non, sauf si elle est belle"],"h":"Faut-il déposer une œuvre pour la protéger ?","e":"Trouvé ne veut pas dire libre. La photo est protégée dès la prise de vue."}}},{"id":"du","nom":"La durée de la protection","pre":["lo"],"rappel":["Œuvres en général, 70 ans après le décès de l'auteur.","Logiciels, 50 ans après le décès. Photos banales, 50 ans après la prise de vue.","Ensuite, l'œuvre entre dans le domaine public."],"lecon":{"objectif":"Calculer si une œuvre est encore protégée.","points":["En général, la protection dure 70 ans après le décès de l'auteur. Pour un logiciel, 50 ans après le décès.","Une photo sans caractère individuel est protégée 50 ans après la prise de vue.","Le délai court jusqu'au 31 décembre. L'œuvre est libre dès le 1er janvier suivant."],"exemple":{"situation":"Une écrivaine est décédée en 1950.","etapes":["Un roman est protégé 70 ans après le décès.","1950 + 70 = 2020.","Ses romans sont libres depuis le 1er janvier 2021."]},"guide":{"id":"g-du","q":"Un peintre est décédé en 1940. Jusqu'à la fin de quelle année ses tableaux étaient-ils protégés ?","a":["2010","1990","2040","1970"],"h":"On ajoute 70 ans à l'année du décès.","e":"1940 + 70 = 2010. Ses tableaux sont libres depuis le 1er janvier 2011."}}},{"id":"rg","nom":"Les cinq régimes","pre":["lo"],"rappel":["Sans indication, une œuvre relève du régime tous droits réservés.","Creative Commons, l'auteur donne d'avance une autorisation avec des conditions.","Domaine public, l'utilisation est libre, même commerciale."],"lecon":{"objectif":"Trouver le régime d'un contenu et la règle qui va avec.","points":["Domaine public, le délai est écoulé, l'usage est libre. Tous droits réservés, il faut l'accord de l'auteur.","Creative Commons, une autorisation donnée d'avance avec des conditions. Autre licence, un contrat, souvent payant, avec une banque d'images.","Copyleft, on peut modifier, à condition de garder la même licence ouverte."],"exemple":{"situation":"Une agence vend une photo pour un an, pour un site internet.","etapes":["L'usage est fixé par un contrat.","Il vaut pour un support et une durée précis.","C'est une autre licence. Imprimer la photo sur une affiche n'est pas autorisé."]},"guide":{"id":"g-rg","q":"Une image ne porte aucune indication. Quel est son régime ?","a":["Tous droits réservés","Domaine public","Creative Commons","Copyleft"],"h":"Quel est le régime par défaut ?","e":"Sans indication, l'auteur garde tous ses droits."}}},{"id":"cc","nom":"Lire une licence Creative Commons","pre":["rg"],"rappel":["BY, citer l'auteur. NC, pas d'utilisation commerciale.","ND, pas de modification. SA, partager sous la même licence.","CC0, aucune condition."],"lecon":{"objectif":"Lire les sigles et dire ce qui est permis.","points":["BY demande de citer l'auteur. Il figure dans toutes les licences, sauf CC0.","NC interdit l'usage commercial. Une entreprise le vérifie en premier.","ND interdit de modifier. SA oblige à garder la même licence si l'on modifie."],"exemple":{"situation":"Une agence de voyages trouve une photo sous licence CC BY-NC.","etapes":["BY, il faudrait citer l'auteur.","NC, l'usage commercial est interdit.","L'agence vend des voyages. Elle ne peut pas utiliser cette photo."]},"guide":{"id":"g-cc","q":"Une photo porte la mention CC BY-ND. Peut-on la recadrer ?","a":["Non, ND interdit de modifier","Oui, en citant l'auteur","Oui, si l'usage est commercial","Non, BY interdit de l'utiliser"],"h":"Que signifie ND ?","e":"ND veut dire sans modification. On utilise la photo telle quelle."}}},{"id":"im","nom":"Droit d'auteur et droit à l'image","pre":["lo"],"rappel":["Le droit d'auteur appartient à la personne qui a créé la photo.","Le droit à l'image appartient à la personne photographiée.","Pour une photo avec une personne reconnaissable, il faut deux accords."],"lecon":{"objectif":"Dire quels accords il faut pour publier une photo.","points":["Le droit d'auteur protège la création. Il s'obtient par une licence ou l'accord du photographe.","Le droit à l'image protège la personne représentée. Il s'obtient par son consentement.","Les deux droits s'ajoutent. En avoir un ne donne pas l'autre."],"exemple":{"situation":"Une entreprise achète le portrait d'une ancienne employée à un photographe.","etapes":["L'achat règle le droit d'auteur du photographe.","L'employée est reconnaissable, elle a un droit sur son image.","Il faut aussi son consentement avant de publier."]},"guide":{"id":"g-im","q":"Vous publiez une photo que vous avez prise de deux amis. Quel accord faut-il ?","a":["Celui des deux amis","Aucun, la photo est à vous","Celui d'un photographe","Celui d'un seul ami"],"h":"Qui est l'auteur, et qui est sur la photo ?","e":"Vous êtes l'auteur, mais chaque ami a un droit sur son image."}}},{"id":"ci","nom":"Chercher un contenu et le citer","pre":["cc"],"rappel":["Une mention complète donne l'auteur, le titre, la source et la licence.","On lit la licence de l'image choisie, pas celle du site.","Un moteur de recherche n'est pas une source."],"lecon":{"objectif":"Écrire une mention correcte pour un contenu réutilisé.","points":["On cherche sur un site qui permet de filtrer par licence, puis on lit la licence de l'image précise.","La mention contient quatre éléments, l'auteur, le titre, la source et la licence.","Un filigrane signale une image non payée. On ne l'efface jamais."],"exemple":{"situation":"Vous utilisez une photo du lac trouvée sur Openverse.","etapes":["L'auteur est M. Reynard, le titre est Lac au petit matin.","La source est Openverse, la licence est CC BY 4.0.","Mention, Lac au petit matin, M. Reynard, Openverse, CC BY 4.0."]},"guide":{"id":"g-ci","q":"Une mention indique « Photo, Google Images ». Que lui manque-t-il ?","a":["L'auteur, le titre et la licence","Rien, elle est complète","Seulement la date","Seulement la taille de l'image"],"h":"Google est-il l'auteur de la photo ?","e":"Un moteur de recherche n'est ni l'auteur ni la source d'origine."}}}],"questions":[{"id":"lo1","c":"lo","k":"b","q":"Que faut-il faire pour qu'une œuvre soit protégée ?","a":["Rien, c'est automatique","La déposer auprès d'un office","Ajouter le symbole ©","Payer une taxe"],"e":"La protection naît avec l'œuvre.","d":1},{"id":"lo2","c":"lo","k":"b","type":"m","q":"Protégé ou non ? Classez chaque contenu.","opts":["Protégé","Non protégé"],"items":[["La photo d'un produit, prise par une collègue",0],["L'idée d'offrir un café le samedi",1],["Le logiciel de caisse d'un magasin",0],["Le nombre de colis livrés l'an dernier",1]],"e":"Une photo et un logiciel sont des formes protégées. Une idée et un fait brut ne le sont pas."},{"id":"lo3","c":"lo","k":"b","q":"Que protège le droit d'auteur ?","a":["La forme donnée à une création","Les idées, même non exprimées","Les chiffres publiés","Les œuvres connues seulement"],"e":"On peut reprendre une idée, mais pas la façon dont quelqu'un l'a exprimée."},{"id":"lo4","c":"lo","k":"b","q":"Une photo de vacances banale est-elle protégée en Suisse ?","a":["Oui, comme toute photo","Non, elle n'a rien d'original","Non, sauf si elle est vendue","Oui, si elle est imprimée"],"e":"La loi protège aussi les photos sans caractère individuel."},{"id":"lo5","c":"lo","k":"t","q":"Un collègue dit « Elle est sur Google, on peut la prendre ». Que lui répondez-vous ?","a":["Trouvé en ligne ne veut pas dire libre","Il a raison, tout ce qui est public est libre","Il a raison si l'image est petite","Il faut seulement citer Google"],"e":"Il faut une licence qui le permet ou l'accord de l'auteur."},{"id":"lo6","c":"lo","k":"t","q":"Vous voulez montrer un chiffre et un graphique d'un institut. Que faites-vous ?","a":["Je cite le chiffre et je refais le graphique","Je copie le graphique sans le logo","Je copie les deux en citant l'institut","Je ne reprends rien du tout"],"e":"Le chiffre est un fait, le graphique est une forme protégée.","w":{"1":"Retirer le logo ne donne aucun droit, au contraire."}},{"id":"lo7","c":"lo","k":"t","q":"Une IA produit l'image d'un personnage de dessin animé très connu. Peut-on l'utiliser librement ?","a":["Non, le personnage est protégé","Oui, une IA n'est pas un auteur","Oui, la consigne est de vous","Non, sauf si l'image est petite"],"e":"L'image reproduit une œuvre protégée. Les droits sur ce personnage s'appliquent."},{"id":"lo8","c":"lo","k":"t","q":"Deux boulangeries proposent le même concept de petit déjeuner. La seconde a recopié le texte du menu. Qu'est-ce qui pose problème ?","a":["Le texte recopié","Le concept repris","Les deux","Ni l'un ni l'autre"],"e":"Un concept est une idée, libre. Le texte est une forme d'expression, protégée."},{"id":"du1","c":"du","k":"b","q":"Combien de temps un roman est-il protégé en Suisse ?","a":["70 ans après le décès de l'auteur","70 ans après la publication","50 ans après l'achat","20 ans après le décès de l'auteur"],"e":"Le délai part du décès, pas de la publication.","d":1},{"id":"du2","c":"du","k":"b","q":"Combien de temps un logiciel est-il protégé ?","a":["50 ans après le décès de l'auteur","70 ans après le décès de l'auteur","50 ans après la vente","Tant qu'il est vendu"],"e":"Le délai des logiciels est plus court que celui des autres œuvres."},{"id":"du3","c":"du","k":"b","q":"Que devient une œuvre quand le délai est écoulé ?","a":["Elle entre dans le domaine public","Elle appartient à la Confédération","Elle ne peut plus être utilisée","Elle repart pour 70 ans"],"e":"Son utilisation devient libre, y compris commerciale."},{"id":"du4","c":"du","k":"b","q":"Une photo banale est protégée 50 ans. À partir de quand ?","a":["De la prise de vue","Du décès du photographe","De la mise en ligne","De la première vente"],"e":"Pour ces photos, le délai part de la prise de vue."},{"id":"du5","c":"du","k":"t","q":"Un auteur est décédé en 1960. En 2026, son roman est-il libre ?","a":["Non, il est protégé jusqu'à fin 2030","Oui, depuis 2010","Oui, depuis 2020","Non, il est protégé jusqu'à fin 2060"],"e":"1960 + 70 = 2030. Il sera libre dès le 1er janvier 2031.","w":{"1":"Vous avez ajouté 50 ans. C'est la durée des logiciels."}},{"id":"du6","c":"du","k":"t","q":"Une chanson a deux auteurs, décédés en 1980 et en 2005. Jusqu'à la fin de quelle année est-elle protégée ?","a":["2075","2050","2030","2055"],"e":"Le délai part du décès du dernier coauteur survivant. 2005 + 70 = 2075.","w":{"1":"Vous avez compté depuis le premier décès."}},{"id":"du7","c":"du","k":"t","type":"m","q":"En 2026, protégé ou libre ? Classez chaque contenu.","opts":["Encore protégé","Libre"],"items":[["Un logiciel d'un auteur décédé en 1970",1],["Une photo banale prise en 1980",0],["Un tableau d'un peintre décédé en 1940",1],["Un portrait artistique d'un photographe décédé en 1990",0]],"e":"1970 + 50 = 2020, libre. 1980 + 50 = 2030, protégé. 1940 + 70 = 2010, libre. 1990 + 70 = 2060, protégé."},{"id":"du8","c":"du","k":"t","q":"Un collègue utilise un roman publié il y a 75 ans, dont l'autrice est décédée il y a dix ans. A-t-il raison de le croire libre ?","a":["Non, le délai part du décès","Oui, 70 ans sont passés","Oui, le livre est ancien","Non, un roman n'est jamais libre"],"e":"Il reste soixante ans de protection. Le délai ne part pas de la publication."},{"id":"rg1","c":"rg","k":"b","q":"Quel est le régime par défaut d'une image sans indication ?","a":["Tous droits réservés","Domaine public","Creative Commons","Copyleft"],"e":"L'absence d'indication ne donne aucun droit.","d":1},{"id":"rg2","c":"rg","k":"b","q":"Que permet le domaine public ?","a":["Un usage libre, même commercial","Un usage privé uniquement","Un usage payant","Un usage avec l'accord des héritiers"],"e":"Le délai est écoulé. On continue de citer l'auteur."},{"id":"rg3","c":"rg","k":"b","q":"Qu'est-ce qu'une licence Creative Commons ?","a":["Une autorisation donnée d'avance","Un contrat signé avec une agence","Une interdiction totale d'utiliser","Une taxe à payer à l'auteur"],"e":"Les conditions sont écrites avec des sigles."},{"id":"rg4","c":"rg","k":"b","q":"Que demande le copyleft ?","a":["De garder la même licence ouverte","De payer à chaque copie","De ne jamais modifier l'œuvre","De supprimer le nom de l'auteur"],"e":"On peut modifier et partager, à condition de rester sous la même licence."},{"id":"rg5","c":"rg","k":"t","type":"m","q":"Quel est le régime de chaque contenu ?","opts":["Domaine public","Tous droits réservés","Creative Commons"],"items":[["Un tableau d'un peintre décédé en 1900",0],["La chanson d'une artiste vivante, vendue en ligne",1],["Un dessin avec la mention CC BY 4.0",2],["Une photo de blog sans mention",1]],"e":"Le délai du peintre est écoulé. Une chanson vendue et une photo sans mention sont réservées. CC BY est une licence Creative Commons."},{"id":"rg6","c":"rg","k":"t","q":"Votre entreprise a acheté une photo d'agence pour son site, pour un an. Peut-elle l'imprimer sur une affiche ?","a":["Non, le contrat ne le prévoit pas","Oui, la photo est payée","Oui, si l'affiche est petite","Non, une photo ne s'imprime jamais"],"e":"Une licence d'agence fixe le support et la durée. Il faut relire le contrat."},{"id":"rg7","c":"rg","k":"t","q":"Une affiche de 1890 est dans le domaine public. Peut-on l'utiliser dans une publicité ?","a":["Oui, l'usage commercial est libre","Non, la publicité est toujours exclue","Non, elle est trop ancienne","Oui, mais sans citer l'auteur"],"e":"Dans le domaine public, l'usage est libre. On garde l'habitude de citer l'auteur."},{"id":"rg8","c":"rg","k":"t","q":"Vous aimez une photo sous « tous droits réservés ». Quelle est la bonne démarche ?","a":["Demander l'accord de l'auteur","La recadrer avant de l'utiliser","L'utiliser en citant le site","La mettre en noir et blanc"],"e":"Modifier ou citer ne remplace pas une autorisation."},{"id":"cc1","c":"cc","k":"b","q":"Que signifie le sigle NC ?","a":["Pas d'usage commercial","Pas de modification","Citer l'auteur","Partager sous la même licence"],"e":"C'est la première chose qu'une entreprise vérifie.","d":1},{"id":"cc2","c":"cc","k":"b","q":"Que signifie le sigle BY ?","a":["Citer l'auteur","Payer l'auteur","Ne pas modifier","Ne pas vendre"],"e":"BY demande l'attribution, donc la mention de l'auteur."},{"id":"cc3","c":"cc","k":"b","q":"Que signifie le sigle ND ?","a":["Pas de modification","Pas d'usage commercial","Pas de mention","Même licence"],"e":"L'œuvre s'utilise telle quelle."},{"id":"cc4","c":"cc","k":"b","q":"Que signifie la mention CC0 ?","a":["Aucune condition n'est posée","Aucun usage n'est permis","Zéro franc pour les privés seulement","L'auteur est inconnu"],"e":"L'auteur renonce à ses droits. Le contenu s'utilise comme une œuvre du domaine public."},{"id":"cc5","c":"cc","k":"t","type":"m","q":"Une entreprise peut-elle utiliser ces images dans une publicité ?","opts":["Oui","Non"],"items":[["CC BY",0],["CC BY-NC",1],["CC BY-ND, sans la modifier",0],["CC BY-NC-SA",1]],"e":"Dès que NC figure, l'usage commercial est interdit."},{"id":"cc6","c":"cc","k":"t","q":"Vous voulez ajouter un texte sur une photo pour le site d'un magasin. Quelle licence convient ?","a":["CC BY","CC BY-ND","CC BY-NC","CC BY-NC-ND"],"e":"Ajouter un texte est une modification et un magasin a un usage commercial. Il faut donc éviter ND et NC.","w":{"1":"ND interdit d'ajouter un texte.","2":"NC interdit l'usage par un magasin."}},{"id":"cc7","c":"cc","k":"t","q":"Vous modifiez une image CC BY-SA, puis vous la publiez. Quelle condition s'ajoute à la mention de l'auteur ?","a":["Garder la même licence","Demander un accord écrit","Limiter l'usage à un an","Retirer le titre"],"e":"SA oblige à partager l'image modifiée sous la même licence."},{"id":"cc8","c":"cc","k":"t","q":"Un collègue utilise une image CC BY sans citer personne, car elle est gratuite. Que lui dites-vous ?","a":["La mention de l'auteur est obligatoire","Il a raison, une image gratuite est libre","Il doit payer une licence","Il doit la modifier d'abord"],"e":"Gratuit ne veut pas dire sans condition. BY impose de citer l'auteur."},{"id":"im1","c":"im","k":"b","q":"À qui appartient le droit d'auteur sur une photo ?","a":["À la personne qui l'a prise","À la personne photographiée","À la personne qui l'a trouvée","Au site qui la publie"],"e":"Le droit d'auteur protège la création.","d":1},{"id":"im2","c":"im","k":"b","q":"À qui appartient le droit à l'image ?","a":["À la personne photographiée","À la personne qui l'a prise","À l'entreprise qui l'a achetée","Au site qui la publie"],"e":"Il protège la personne représentée."},{"id":"im3","c":"im","k":"b","q":"Comment obtient-on le droit de montrer une personne reconnaissable ?","a":["Avec son consentement","Avec une licence d'agence","Avec une mention complète","Avec un filigrane"],"e":"Le droit à l'image demande l'accord de la personne."},{"id":"im4","c":"im","k":"b","type":"m","q":"Droit d'auteur ou droit à l'image ? Classez chaque phrase.","opts":["Droit d'auteur","Droit à l'image"],"items":[["Il appartient au photographe",0],["Il protège la personne représentée",1],["Il s'obtient par une licence",0],["Il demande le consentement de la personne",1]],"e":"Le premier protège la création, le second protège la personne."},{"id":"im5","c":"im","k":"t","q":"Vous avez acheté une photo où une cliente est reconnaissable. De quoi avez-vous encore besoin ?","a":["De l'accord de la cliente","De rien, la photo est payée","D'un second achat","De l'accord du magasin voisin"],"e":"L'achat règle le droit d'auteur. Il manque le droit à l'image."},{"id":"im6","c":"im","k":"t","q":"Une photo montre un paysage sans personne. Quel droit faut-il vérifier ?","a":["Le droit d'auteur seulement","Le droit à l'image seulement","Les deux","Aucun des deux"],"e":"Personne n'est reconnaissable, mais le photographe garde ses droits."},{"id":"im7","c":"im","k":"t","q":"Une employée avait accepté d'apparaître sur le site. Elle demande maintenant le retrait de sa photo. Quel droit est en jeu ?","a":["Le droit à l'image","Le droit d'auteur","Le copyleft","Le domaine public"],"e":"La demande vient de la personne représentée, pas du photographe."},{"id":"im8","c":"im","k":"t","q":"Vous photographiez la fête de l'entreprise et vous publiez le tout sans demander. Pourquoi est-ce un problème ?","a":["Chaque personne a un droit sur son image","Vous n'êtes pas l'auteur des photos","Une fête privée est dans le domaine public","Les photos ne sont pas protégées"],"e":"Vous êtes l'auteur, mais il faut l'accord des personnes reconnaissables."},{"id":"ci1","c":"ci","k":"b","q":"Quels éléments forment une mention complète ?","a":["Auteur, titre, source, licence","Auteur, date, prix, taille","Titre, couleur, site, prix","Source, date, format, taille"],"e":"Sans ces quatre éléments, l'attribution n'est pas remplie.","d":1},{"id":"ci2","c":"ci","k":"b","q":"Sur un site d'images, quelle licence lit-on ?","a":["Celle de l'image choisie","Celle de la page d'accueil","Celle du moteur de recherche","Aucune si l'image est gratuite"],"e":"Sur un même site, deux images peuvent avoir des licences différentes."},{"id":"ci3","c":"ci","k":"b","q":"Une image porte un filigrane. Que signifie-t-il ?","a":["L'image n'est pas payée","L'image est libre","L'image est ancienne","L'image est de bonne qualité"],"e":"C'est une image de démonstration. On ne l'utilise pas et on n'efface pas le filigrane."},{"id":"ci4","c":"ci","k":"b","q":"Pourquoi « Google Images » n'est-il pas une source ?","a":["Il montre des images faites par d'autres","Il est réservé aux entreprises","Il ne montre que des dessins","Il efface les licences de toutes les images"],"e":"Il faut remonter à la page d'origine pour trouver l'auteur et la licence."},{"id":"ci5","c":"ci","k":"t","q":"Une photo de Lea Martin, intitulée Marché du matin, est sur Openverse en CC BY 4.0. Quelle mention est complète ?","a":["Marché du matin, Lea Martin, Openverse, CC BY 4.0","Lea Martin, photo trouvée sur internet","Marché du matin, Openverse, photo gratuite, 2026","Photo libre de droits, CC BY 4.0"],"e":"Les quatre éléments sont là, le titre, l'auteur, la source et la licence."},{"id":"ci6","c":"ci","k":"t","q":"Vous avez trouvé une image parfaite, mais impossible de savoir qui l'a faite. Que faites-vous ?","a":["J'en cherche une autre avec une licence claire","Je l'utilise avec la mention auteur inconnu","Je l'utilise en petit format","Je l'utilise jusqu'à une plainte"],"e":"Sans auteur ni licence, on ne sait pas ce qui est permis."},{"id":"ci7","c":"ci","k":"t","q":"À quel moment note-t-on les éléments de la mention ?","a":["Au moment du téléchargement","Après une réclamation","À la fin de l'année","Quand la page est imprimée"],"e":"Plus tard, on ne retrouve souvent ni l'auteur ni la licence."},{"id":"ci8","c":"ci","k":"t","type":"m","q":"Mention correcte ou incomplète ? Classez chaque exemple.","opts":["Correcte","Incomplète"],"items":[["Vieux port, A. Roy, Wikimedia Commons, CC BY-SA 4.0",0],["Source, internet",1],["Photo de A. Roy",1],["Tram 12, L. Favre, Openverse, CC BY 4.0",0]],"e":"Il faut le titre, l'auteur, la source et la licence."}],"cas_final":{"texte":"Situation fictive. Nora prépare la page internet d'un salon de thé à Carouge. Elle a trouvé trois images. La photo A montre le lac, sans auteur ni licence. La photo B, Théière bleue de P. Monney, vient d'Openverse avec la licence CC BY 4.0. La photo C, prise par Nora, montre une cliente souriante, facile à reconnaître. Le salon vend aussi du thé en ligne.","questions":[{"id":"fi1","c":"rg","k":"t","q":"Nora peut-elle utiliser la photo A ?","a":["Non, elle est protégée par défaut","Oui, aucune licence n'est indiquée","Oui, le lac appartient à tous","Oui, si elle la recadre"],"e":"Sans indication, le régime est tous droits réservés."},{"id":"fi2","c":"cc","k":"t","q":"Le salon peut-il utiliser la photo B, alors qu'il vend du thé ?","a":["Oui, en citant l'auteur","Non, l'usage est commercial","Non, il faut l'acheter","Oui, sans aucune mention"],"e":"CC BY ne contient pas NC. L'usage commercial est permis, avec la mention de l'auteur."},{"id":"fi3","c":"ci","k":"t","q":"Quelle mention accompagne la photo B ?","a":["Théière bleue, P. Monney, Openverse, CC BY 4.0","P. Monney, tous droits réservés","Openverse, photo gratuite","Théière bleue, Google Images, photo gratuite"],"e":"Il faut les quatre éléments, le titre, l'auteur, la source et la licence."},{"id":"fi4","c":"im","k":"t","q":"Que doit faire Nora avant de publier la photo C ?","a":["Demander l'accord de la cliente","Demander l'accord d'Openverse","Rien, elle a pris la photo","Ajouter un filigrane"],"e":"Nora est l'autrice de la photo, mais la cliente a un droit sur son image."}]}}</script>
+<script>
+(function(){
+"use strict";
+var CLE = "maitrise-droit-d-auteur:v1";
+var D = JSON.parse(document.getElementById("mm-donnees").textContent);
+var COMPETENCES = D.competences, QUESTIONS = D.questions, CAS_FINAL = D.cas_final;
+var CFG = Object.assign({cible:3,focus:2,parFocus:3,revisions:2,ok2:2,ok3:3}, D.config || {});
+var CIBLE = CFG.cible, memoire = null;
+var LIBELLES = ["À découvrir","Premiers pas","En progrès","Acquis","Solide dans le temps","Validé à l'oral"];
+function lire(){ try { var s = localStorage.getItem(CLE); if (s) return JSON.parse(s); } catch(e){} return memoire; }
+function ecrire(){ memoire = S; try { localStorage.setItem(CLE, JSON.stringify(S)); } catch(e){} }
+function neuf(){ var a = {}; COMPETENCES.forEach(function(c){ a[c.id] = []; }); return {v:1, diag:false, att:a, seen:{}, off:0, final:null, lu:{}, dok:{}}; }
+var S = lire() || neuf();
+COMPETENCES.forEach(function(c){ if (!S.att[c.id]) S.att[c.id] = []; });
+if (!S.lu) S.lu = {}; if (!S.dok) S.dok = {};
+/* Carte des notions (26.12.2026). Active seulement si le chapitre déclare des prérequis (pre) ou des leçons (lecon). Sinon, rien ne change. */
+var CARTE = COMPETENCES.some(function(c){ return (c.pre && c.pre.length) || c.lecon; });
+var app = document.getElementById("mm-app");
+var PARID = {}; QUESTIONS.concat(CAS_FINAL ? CAS_FINAL.questions : []).forEach(function(q){ PARID[q.id] = q; });
+function aujourdhui(){ var d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000) + (S.off || 0); }
+function el(t, a, k){ var e = document.createElement(t); if (a) for (var n in a){ if (n === "text") e.textContent = a[n]; else if (n === "cls") e.className = a[n]; else if (n.slice(0,2) === "on") e.addEventListener(n.slice(2), a[n]); else e.setAttribute(n, a[n]); } (k || []).forEach(function(c){ if (c) e.appendChild(typeof c === "string" ? document.createTextNode(c) : c); }); return e; }
+function melange(a){ a = a.slice(); for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function comp(id){ for (var i = 0; i < COMPETENCES.length; i++) if (COMPETENCES[i].id === id) return COMPETENCES[i]; }
+function vider(){ app.innerHTML = ""; window.scrollTo(0, 0); }
+
+/* ---------- niveaux, recalculés à partir de l'historique ---------- */
+function niveau(cid){
+  var A = S.att[cid] || []; if (!A.length) return 0;
+  var ok = A.filter(function(x){ return x.ok; });
+  var jours = {}; ok.forEach(function(x){ jours[x.d] = 1; }); var nj = Object.keys(jours).length;
+  var der = A.slice(-4), taux = der.filter(function(x){ return x.ok; }).length / der.length;
+  var L = 0;
+  if (ok.length >= 1) L = 1;
+  if (ok.length >= CFG.ok2 && taux >= 0.5 && ok.some(function(x){ return !x.h; })) L = 2;
+  if (L >= 2 && nj >= 2 && taux >= 0.75 && ok.length >= CFG.ok3) L = 3;
+  if (L >= 3 && nj >= 3 && taux >= 0.75 && ok.some(function(x){ return x.k === "t" && !x.h; }) && ok.some(function(x){ return x.rv; })) L = 4;
+  return L;
+}
+function attendUnJour(cid){
+  var A = S.att[cid] || [], ok = A.filter(function(x){ return x.ok; }), jours = {}; ok.forEach(function(x){ jours[x.d] = 1; });
+  var der = A.slice(-4), taux = der.length ? der.filter(function(x){ return x.ok; }).length / der.length : 0, L = niveau(cid), nj = Object.keys(jours).length;
+  return (L === 2 && nj < 2 && taux >= 0.75 && ok.length >= CFG.ok3) || (L === 3 && nj < 3 && taux >= 0.75);
+}
+function base(cid){ return niveau(cid) >= 2 || !!S.dok[cid]; }
+function ouvert(cid){ if (!CARTE) return true; return (S.att[cid] || []).length > 0 || (comp(cid).pre || []).every(base); }  /* une notion déjà travaillée reste ouverte (progressions antérieures à la carte) */
+function ouverts(){ var o = {}; COMPETENCES.forEach(function(c){ o[c.id] = ouvert(c.id); }); return o; }
+var PROF = {}; function prof(cid){ if (PROF[cid] !== undefined) return PROF[cid]; PROF[cid] = 0; var p = comp(cid).pre || []; var m = p.length ? 1 + Math.max.apply(null, p.map(prof)) : 0; PROF[cid] = m; return m; }
+function etatNotion(cid){ var L = niveau(cid); if (L >= CIBLE) return "acquis"; if (L >= 1 || S.dok[cid]) return "encours"; return ouvert(cid) ? "dispo" : "verrou"; }
+var LIB_ETAT = {acquis:"Acquis", encours:"En cours", dispo:"Disponible", verrou:"À débloquer"};
+function debloque(cid){ return COMPETENCES.filter(function(c){ return (c.pre || []).indexOf(cid) >= 0; }); }
+function niveaux(){ var o = {}; COMPETENCES.forEach(function(c){ o[c.id] = niveau(c.id); }); return o; }
+function noter(q, ok, o){ S.att[q.c].push({d:aujourdhui(), ok:ok, k:q.k, h:!!o.h, rv:!!o.rv}); S.seen[q.id] = aujourdhui(); ecrire(); }
+
+/* ---------- choix des questions ---------- */
+function reserve(cid){ return QUESTIONS.filter(function(q){ return q.c === cid; }); }
+function choisir(cid, n, exclure){
+  var L = niveau(cid), t = aujourdhui();
+  var p = melange(reserve(cid).filter(function(q){ return !exclure[q.id]; })).sort(function(a, b){
+    var sa = S.seen[a.id] === undefined ? -1 : S.seen[a.id], sb = S.seen[b.id] === undefined ? -1 : S.seen[b.id];
+    var ta = sa === t ? 1 : 0, tb = sb === t ? 1 : 0; if (ta !== tb) return ta - tb;
+    var ka = L < 2 ? (a.k === "b" ? 0 : 1) : (a.k === "t" ? 0 : 1), kb = L < 2 ? (b.k === "b" ? 0 : 1) : (b.k === "t" ? 0 : 1); if (ka !== kb) return ka - kb;
+    return sa - sb;
+  });
+  var r = p.slice(0, n); r.sort(function(a, b){ return (a.k === "b" ? 0 : 1) - (b.k === "b" ? 0 : 1); });
+  r.forEach(function(q){ exclure[q.id] = 1; }); return r;
+}
+function dernierJour(cid){ var A = S.att[cid]; return A.length ? A[A.length - 1].d : -1; }
+function seance(seule){
+  var lv = niveaux(), ex = {}, focus = [];
+  if (seule) focus = [seule];
+  else {
+    var ordre = COMPETENCES.slice();
+    if (CARTE) ordre = ordre.filter(function(c){ return ouvert(c.id); }).sort(function(a, b){ return ((lv[a.id] > 0 ? 0 : 1) - (lv[b.id] > 0 ? 0 : 1)) || (prof(a.id) - prof(b.id)) || (COMPETENCES.indexOf(a) - COMPETENCES.indexOf(b)); });
+    ordre.forEach(function(c){ if (focus.length < CFG.focus && lv[c.id] < CIBLE) focus.push(c.id); });
+    if (!focus.length){ var bas = COMPETENCES.filter(function(c){ return ouvert(c.id); }).sort(function(a, b){ return lv[a.id] - lv[b.id]; })[0]; if (lv[bas.id] < 4) focus = [bas.id]; }
+  }
+  var par = seule ? 6 : (focus.length === 1 ? CFG.parFocus * CFG.focus : CFG.parFocus);
+  var groupes = focus.map(function(f){ return choisir(f, par, ex).map(function(q){ return {q:q, rv:false}; }); });
+  var items = [], mx = Math.max.apply(null, groupes.map(function(g){ return g.length; }).concat([0]));
+  for (var i = 0; i < mx; i++) groupes.forEach(function(g){ if (g[i]) items.push(g[i]); });
+  var autres = COMPETENCES.filter(function(c){ return focus.indexOf(c.id) < 0 && S.att[c.id].length; }).sort(function(a, b){ return dernierJour(a.id) - dernierJour(b.id); });
+  var nrev = focus.length ? CFG.revisions : 8, rev = [], k = 0;
+  while (rev.length < nrev && autres.length && k < 20){ var c = autres[k % autres.length]; var pris = choisir(c.id, 1, ex); if (pris.length) rev.push(pris[0]); k++; }
+  var R = rev.map(function(q){ return {q:q, rv:true}; });
+  if (!focus.length) return {focus:[], items:melange(R)};
+  R.forEach(function(r, j){ var pos = Math.round((j + 1) * items.length / (R.length + 1)) + j; items.splice(Math.min(pos, items.length), 0, r); });
+  return {focus:focus, items:items};
+}
+
+/* ---------- carte des compétences ---------- */
+function cases(L){ var d = el("div", {cls:"mm-cases", "aria-hidden":"true"}); for (var i = 1; i <= 5; i++) d.appendChild(el("span", {cls:"mm-case" + (i <= L ? " mm-on" : "") + (i === CIBLE ? " mm-cible" : "")})); return d; }
+function accueil(msg){
+  vider(); var lv = niveaux();
+  if (!S.diag){
+    app.appendChild(el("section", {cls:"mm-carte"}, [
+      el("h2", {text:"Où en êtes-vous\u00a0?"}),
+      el("p", {text:"Ce parcours vous fait travailler les " + COMPETENCES.length + " compétences du chapitre jusqu'à ce qu'elles soient acquises, en quelques séances de dix minutes."}),
+      el("p", {text:"On commence par " + COMPETENCES.length + " questions, une par compétence, pour voir ce que vous savez déjà. Répondez seul·e, sans votre dossier. Se tromper ici n'a aucune conséquence."}),
+      CARTE ? el("p", {text:"Les notions du chapitre forment une carte. Chacune s'appuie sur les précédentes. Ce que vous savez déjà ouvre directement les notions suivantes, et chaque nouvelle notion commence par une courte leçon."}) : null,
+      el("div", {cls:"mm-rang"}, [el("button", {cls:"mm-btn", type:"button", text:"Commencer le diagnostic →", onclick:diagnostic})])
+    ])); outils(); return;
+  }
+  var somme = 0; COMPETENCES.forEach(function(c){ somme += Math.min(lv[c.id], CIBLE); });
+  var pct = Math.round(somme / (COMPETENCES.length * CIBLE) * 100);
+  var tout = COMPETENCES.every(function(c){ return lv[c.id] >= CIBLE; });
+  var s = seance(null);
+  var carte = el("section", {cls:"mm-carte"});
+  if (msg) carte.appendChild(el("p", {text:msg}));
+  carte.appendChild(el("h2", {text:CARTE ? "Ma carte des notions" : "Ma carte de compétences"}));
+  carte.appendChild(el("div", {cls:"mm-global"}, [el("div", {cls:"mm-piste", role:"img", "aria-label":"Objectif du chapitre atteint à " + pct + " %"}, [el("div", {cls:"mm-plein", style:"width:" + pct + "%"})]), el("span", {cls:"mm-pct", text:pct + " %"})]));
+  if (CARTE){ carte.appendChild(graphe(s)); carte.appendChild(el("h3", {style:"margin:22px 0 0;font-size:1.1rem", text:"Mes niveaux"})); }
+  COMPETENCES.forEach(function(c){
+    var L = lv[c.id], ouv = ouvert(c.id);
+    var nom = el("div", {cls:"mm-nom"}, [c.nom + " ", c.cours ? el("small", {text:"(cours " + c.cours + ")"}) : null]);
+    if (s.focus.indexOf(c.id) >= 0) nom.appendChild(el("span", {cls:"mm-suite", text:"prochaine séance"}));
+    carte.appendChild(el("div", {cls:"mm-comp"}, [
+      nom,
+      ouv ? el("button", {cls:"mm-petit", type:"button", text:"S'entraîner", "aria-label":"S'entraîner, " + c.nom, onclick:function(){ lancer(c.id); }})
+          : el("span", {cls:"mm-libniv", style:"grid-column:2;grid-row:1/3", text:"À débloquer"}),
+      el("div", {cls:"mm-niv"}, [cases(L), el("span", {cls:"mm-libniv", text:"Niveau " + L + " sur 5, " + LIBELLES[L].toLowerCase()})])
+    ]));
+  });
+  var bf = el("button", {cls:"mm-btn mm-second", type:"button", text:tout ? "Évaluation finale →" : "Évaluation finale (à débloquer)", onclick:finale});
+  if (!tout || !CAS_FINAL){ bf.disabled = true; bf.title = "Toutes les compétences doivent atteindre le niveau " + CIBLE + "."; }
+  carte.appendChild(el("div", {cls:"mm-rang"}, [el("button", {cls:"mm-btn", type:"button", text:"Séance du jour →", onclick:function(){ lancer(null); }}), bf]));
+  if (S.final && S.final.ok) carte.appendChild(el("p", {cls:"mm-doux", style:"margin-top:12px", text:"Évaluation finale réussie (" + S.final.score + " sur " + S.final.sur + "). Continuez les séances pour garder vos acquis."}));
+  app.appendChild(carte);
+  if (CARTE) tracerLiens();
+  var leg = el("ul", {cls:"mm-legende"});
+  [["1","au moins une bonne réponse"],["2",CFG.ok2 + " bonnes réponses, dont une sans indice"],["3","réussi lors de deux jours différents, avec au moins " + CFG.ok3 + " bonnes réponses. C'est l'objectif du chapitre (case bordée de noir)"],["4","réussi lors de trois jours différents, avec une question difficile et une révision"],["5","validé à l'oral avec votre enseignant"]].forEach(function(x){ leg.appendChild(el("li", {text:"Niveau " + x[0] + ", " + x[1] + "."})); });
+  app.appendChild(el("section", {cls:"mm-carte"}, [el("h2", {text:"Comment monter de niveau\u00a0?"}), el("p", {cls:"mm-doux", text:"Les niveaux se gagnent en répondant juste plusieurs fois, sur plusieurs jours. Des questions sur les compétences déjà travaillées reviennent sans prévenir. Si vous ne les réussissez plus, le niveau redescend. Votre progression reste sur cet appareil. Pour la reprendre ailleurs, utilisez «\u00a0Transférer ma progression\u00a0» sur l'accueil du site."}), leg]));
+  outils();
+}
+
+/* ---------- carte des notions (graphe des prérequis) ---------- */
+var CHOIX = null;
+function graphe(s){
+  var g = el("div", {cls:"mm-graphe", id:"mm-graphe"}), couches = [];
+  COMPETENCES.forEach(function(c){ var p = prof(c.id); (couches[p] = couches[p] || []).push(c); });
+  /* ordre dans chaque rangée selon la position moyenne des prérequis, pour éviter que les liens se croisent */
+  var pos = {};
+  couches.forEach(function(couche, k){
+    if (k > 0) couche.sort(function(a, b){
+      function m(c){ var p = (c.pre || []).filter(function(x){ return pos[x] !== undefined; }); return p.length ? p.reduce(function(s, x){ return s + pos[x]; }, 0) / p.length : 0.5; }
+      return m(a) - m(b);
+    });
+    couche.forEach(function(c, i){ pos[c.id] = (i + 0.5) / couche.length; });
+  });
+  if (!CHOIX || !comp(CHOIX)) CHOIX = s.focus[0] || COMPETENCES[0].id;
+  g.appendChild(document.createElementNS("http://www.w3.org/2000/svg", "svg")).setAttribute("aria-hidden", "true");
+  couches.forEach(function(couche){
+    var r = el("div", {cls:"mm-couche"});
+    couche.forEach(function(c){
+      var e = etatNotion(c.id);
+      r.appendChild(el("button", {cls:"mm-noeud mm-" + e, type:"button", "data-id":c.id, "aria-pressed":String(c.id === CHOIX), "aria-label":c.nom + ", " + LIB_ETAT[e], onclick:function(){ CHOIX = c.id; Array.prototype.forEach.call(document.querySelectorAll(".mm-noeud"), function(x){ x.setAttribute("aria-pressed", String(x.getAttribute("data-id") === c.id)); }); var ancien = document.querySelector(".mm-detail"); if (ancien) ancien.parentNode.replaceChild(detail(c.id), ancien); }}, [c.nom, el("small", {text:(e === "verrou" ? "🔒 " : e === "acquis" ? "✓ " : "") + LIB_ETAT[e]})]));
+    });
+    g.appendChild(r);
+  });
+  var bloc = el("div", {}, [g]);
+  var leg = el("ul", {cls:"mm-etats", "aria-label":"Légende"});
+  ["acquis","encours","dispo","verrou"].forEach(function(e){ leg.appendChild(el("li", {}, [el("span", {cls:"mm-pastille mm-" + e, "aria-hidden":"true"}), LIB_ETAT[e]])); });
+  bloc.appendChild(leg);
+  bloc.appendChild(detail(CHOIX));
+  return bloc;
+}
+function nomsListe(l){ return l.map(function(c){ return c.nom; }).join(", "); }
+function detail(cid){
+  var c = comp(cid), e = etatNotion(cid), d = el("div", {cls:"mm-detail", "aria-live":"polite"});
+  d.appendChild(el("span", {cls:"mm-theme", text:LIB_ETAT[e]}));
+  d.appendChild(el("h3", {style:"margin-top:10px", text:c.nom}));
+  if (c.lecon && c.lecon.objectif) d.appendChild(el("p", {text:"Objectif. " + c.lecon.objectif}));
+  var pre = (c.pre || []).map(comp);
+  if (pre.length) d.appendChild(el("p", {cls:"mm-doux", text:"S'appuie sur " + nomsListe(pre) + "."}));
+  var sui = debloque(cid);
+  if (sui.length) d.appendChild(el("p", {cls:"mm-doux", text:"Ouvre ensuite " + nomsListe(sui) + "."}));
+  if (e === "verrou"){
+    var manque = pre.filter(function(p){ return !base(p.id); });
+    d.appendChild(el("p", {text:"Pour l'ouvrir, atteignez le niveau 2 en " + nomsListe(manque) + "."}));
+  } else {
+    var rang = el("div", {cls:"mm-rang", style:"margin-top:10px"});
+    if (c.lecon) rang.appendChild(el("button", {cls:"mm-petit", type:"button", text:S.lu[cid] !== undefined ? "Revoir la leçon" : "Voir la leçon", onclick:function(){ lecon(cid, true); }}));
+    rang.appendChild(el("button", {cls:"mm-petit", type:"button", text:"S'entraîner sur cette notion", onclick:function(){ lancer(cid); }}));
+    d.appendChild(rang);
+  }
+  return d;
+}
+function tracerLiens(){
+  var g = document.getElementById("mm-graphe"); if (!g) return;
+  var svg = g.querySelector("svg"), b = g.getBoundingClientRect(); svg.innerHTML = "";
+  COMPETENCES.forEach(function(c){
+    var n = g.querySelector('[data-id="' + c.id + '"]'); if (!n) return; var r = n.getBoundingClientRect();
+    (c.pre || []).forEach(function(pid){
+      var m = g.querySelector('[data-id="' + pid + '"]'); if (!m) return; var q = m.getBoundingClientRect();
+      var x1 = q.left + q.width / 2 - b.left, y1 = q.bottom - b.top, x2 = r.left + r.width / 2 - b.left, y2 = r.top - b.top, ym = (y1 + y2) / 2;
+      var path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      path.setAttribute("d", "M" + x1 + " " + y1 + " C" + x1 + " " + ym + " " + x2 + " " + ym + " " + x2 + " " + y2); svg.appendChild(path);
+    });
+  });
+}
+addEventListener("resize", function(){ if (!R) tracerLiens(); });
+function lecon(cid, seule){
+  vider(); var c = comp(cid), L = c.lecon; S.lu[cid] = aujourdhui(); ecrire();
+  var pts = el("ul"); L.points.forEach(function(t){ pts.appendChild(el("li", {text:t})); });
+  var et = el("ol"); L.exemple.etapes.forEach(function(t){ et.appendChild(el("li", {text:t})); });
+  var carte = el("section", {cls:"mm-carte mm-lecon"}, [
+    R && !seule ? el("div", {cls:"mm-avance"}, [el("span", {text:"Nouvelle notion"}), el("span", {text:"Leçon"})]) : null,
+    el("span", {cls:"mm-theme", text:c.nom}),
+    el("h2", {style:"margin-top:12px", text:"Ce que vous allez apprendre"}),
+    el("p", {text:L.objectif}),
+    el("h3", {text:"L'essentiel"}), pts,
+    el("h3", {text:"Exemple commenté"}),
+    el("div", {cls:"mm-exemple"}, [el("p", {style:"font-weight:600", text:L.exemple.situation}), et]),
+    L.guide && !seule ? el("p", {cls:"mm-doux", style:"margin-top:14px", text:"À vous maintenant. La première question est accompagnée d'un indice."}) : null
+  ]);
+  var b = seule ? el("button", {cls:"mm-btn", type:"button", text:"Retour à ma carte →", onclick:function(){ accueil(); }})
+                : el("button", {cls:"mm-btn", type:"button", text:"J'ai compris, à moi →", onclick:function(){ R.i++; var n2 = R.items[R.i]; if (n2 && n2.guidee) R.indice = true; suivante(); }});
+  carte.appendChild(el("div", {cls:"mm-rang"}, [b]));
+  app.appendChild(carte); b.focus();
+}
+
+/* ---------- moteur des questions ---------- */
+var R = null;
+function diagnostic(){
+  var items = COMPETENCES.map(function(c){ return {q:QUESTIONS.filter(function(x){ return x.c === c.id && x.d; })[0], rv:false}; }).filter(function(it){ return it.q; });
+  R = {mode:"diag", items:items, i:0, ok:0, avant:niveaux(), ouv:ouverts(), serie:{}}; suivante();
+}
+function lancer(seule){
+  if (seule && !ouvert(seule)){ accueil("Cette notion est encore verrouillée."); return; }
+  var s = seance(seule);
+  if (!s.items.length){ accueil("Aucune question disponible pour le moment."); return; }
+  if (CARTE){
+    var avec = [], faite = {};
+    s.items.forEach(function(it){
+      var c = comp(it.q.c);
+      if (!it.rv && !faite[c.id] && c.lecon && S.lu[c.id] === undefined && !S.dok[c.id] && niveau(c.id) < 2){
+        faite[c.id] = 1; avec.push({lecon:c.id});
+        if (c.lecon.guide) avec.push({q:Object.assign({c:c.id, k:"b"}, c.lecon.guide), rv:false, guidee:true});
+      }
+      avec.push(it);
+    });
+    s.items = avec;
+  }
+  R = {mode:"seance", items:s.items, i:0, ok:0, avant:niveaux(), ouv:ouverts(), serie:{}, indice:false, pris:{}};
+  s.items.forEach(function(it){ if (it.q) R.pris[it.q.id] = 1; }); suivante();
+}
+function finale(){
+  var items = [];
+  COMPETENCES.forEach(function(c){ var p = reserve(c.id).filter(function(q){ return q.k === "t"; }); var q = melange(p).sort(function(a, b){ return (S.seen[a.id] === aujourdhui() ? 1 : 0) - (S.seen[b.id] === aujourdhui() ? 1 : 0); })[0]; if (q) items.push({q:q, rv:true}); });
+  items = melange(items);
+  CAS_FINAL.questions.forEach(function(q){ items.push({q:q, rv:true, cas:true}); });
+  R = {mode:"finale", items:items, i:0, ok:0, avant:niveaux(), serie:{}}; suivante();
+}
+function nbQuestions(){ return R.items.filter(function(x){ return x.q; }).length; }
+function suivante(){ if (R.i >= R.items.length){ bilan(); return; } var it = R.items[R.i]; if (it.lecon) lecon(it.lecon, false); else if (it.rappel) rappel(it.rappel, it.base); else question(it); }
+function rappel(cid, bas){
+  vider(); var c = comp(cid), ul = el("ul", {cls:"mm-rappel"}); c.rappel.forEach(function(t){ ul.appendChild(el("li", {text:t})); });
+  app.appendChild(el("section", {cls:"mm-carte"}, [
+    el("span", {cls:"mm-theme", text:c.nom}),
+    el("h2", {style:"margin-top:12px", text:"Petit rappel avant de continuer"}),
+    el("p", {cls:"mm-doux", text:"Deux erreurs de suite sur cette compétence. Relisez l'essentiel, puis réessayez."}), ul,
+    bas ? el("p", {text:"Cette notion s'appuie sur «\u00a0" + comp(bas).nom + "\u00a0». La prochaine question vérifie cette base."}) : null,
+    el("div", {cls:"mm-rang"}, [el("button", {cls:"mm-btn", type:"button", text:"J'ai lu, je continue →", onclick:function(){ R.i++; suivante(); }})])
+  ]));
+  app.querySelector(".mm-btn").focus();
+}
+function question(it){
+  vider(); var q = it.q, c = comp(q.c), total = nbQuestions();
+  var n = R.items.slice(0, R.i + 1).filter(function(x){ return x.q; }).length;
+  var titre = R.mode === "diag" ? "Diagnostic" : R.mode === "finale" ? "Évaluation finale" : "Séance";
+  var carte = el("section", {cls:"mm-carte"});
+  carte.appendChild(el("div", {cls:"mm-avance"}, [el("span", {text:titre}), el("span", {text:"Question " + n + " sur " + total})]));
+  carte.appendChild(el("span", {cls:"mm-theme", text:it.cas ? "Cas pratique" : c.nom}));
+  if (it.cas) carte.appendChild(el("div", {cls:"mm-cas", text:CAS_FINAL.texte}));
+  carte.appendChild(el("div", {cls:"mm-q", id:"mm-enonce", text:q.q}));
+  var etat = {sel:null, indice:false, fini:false}, zone, listes = [];
+  if (q.type === "m"){
+    zone = el("div");
+    q.items.forEach(function(item){
+      var s = el("select", {"aria-label":item[0]}); s.appendChild(el("option", {value:"", text:"Choisir…"}));
+      q.opts.forEach(function(o, oi){ s.appendChild(el("option", {value:String(oi), text:o})); });
+      s.addEventListener("change", pret); listes.push(s);
+      zone.appendChild(el("div", {cls:"mm-item"}, [el("span", {text:item[0]}), s]));
+    });
+  } else {
+    zone = el("div", {cls:"mm-choix", role:"radiogroup", "aria-labelledby":"mm-enonce"});
+    melange(q.a.map(function(t, i){ return i; })).forEach(function(i){
+      var b = el("button", {cls:"mm-c", type:"button", role:"radio", "aria-checked":"false", text:q.a[i], onclick:function(){
+        if (etat.fini) return; etat.sel = i;
+        Array.prototype.forEach.call(zone.children, function(x){ x.classList.remove("mm-sel"); x.setAttribute("aria-checked", "false"); });
+        b.classList.add("mm-sel"); b.setAttribute("aria-checked", "true"); pret();
+      }});
+      b.dataset.i = i; zone.appendChild(b);
+    });
+  }
+  carte.appendChild(zone);
+  var boite = el("div"); carte.appendChild(boite);
+  if (q.h && R.mode === "seance"){
+    if (R.indice || niveau(q.c) < 1){ etat.indice = true; boite.appendChild(el("div", {cls:"mm-indice", text:"Indice. " + q.h})); }
+    else boite.appendChild(el("button", {cls:"mm-petit", type:"button", style:"margin-top:12px", text:"Voir un indice", onclick:function(){ etat.indice = true; boite.innerHTML = ""; boite.appendChild(el("div", {cls:"mm-indice", text:"Indice. " + q.h})); }}));
+  }
+  var bSur = el("button", {cls:"mm-btn", type:"button", text:R.mode === "diag" ? "Valider" : "Valider, je suis sûr·e", onclick:function(){ valider(true); }});
+  var bPas = el("button", {cls:"mm-btn mm-second", type:"button", text:"Valider, pas sûr·e", onclick:function(){ valider(false); }});
+  bSur.disabled = true; bPas.disabled = true;
+  var actions = el("div", {cls:"mm-rang"}, [bSur, R.mode === "diag" ? null : bPas]);
+  carte.appendChild(actions);
+  var fb = el("div", {"aria-live":"polite"}); carte.appendChild(fb);
+  app.appendChild(carte);
+  function pret(){ var ok = q.type === "m" ? listes.every(function(s){ return s.value !== ""; }) : etat.sel !== null; bSur.disabled = !ok; bPas.disabled = !ok; }
+  function valider(sur){
+    if (etat.fini) return; etat.fini = true; actions.remove();
+    var ok, pourquoi = null;
+    if (q.type === "m"){
+      ok = true;
+      listes.forEach(function(s, ix){ var bon = Number(s.value) === q.items[ix][1]; s.disabled = true; s.classList.add(bon ? "mm-juste" : "mm-faux"); if (!bon){ ok = false; s.parentNode.appendChild(el("span", {cls:"mm-attendu", text:"Réponse attendue, " + q.opts[q.items[ix][1]]})); } });
+    } else {
+      ok = etat.sel === 0;
+      Array.prototype.forEach.call(zone.children, function(b){ b.disabled = true; var i = Number(b.dataset.i); if (i === 0) b.classList.add("mm-juste"); else if (i === etat.sel) b.classList.add("mm-faux"); });
+      if (!ok && q.w && q.w[etat.sel]) pourquoi = q.w[etat.sel];
+    }
+    noter(q, ok, {h:etat.indice, rv:it.rv});
+    if (R.mode === "diag" && ok){ S.dok[q.c] = 1; ecrire(); }
+    if (ok) R.ok++;
+    var r = el("div", {cls:"mm-retour " + (ok ? "mm-ok" : "mm-ko")}, [el("strong", {text:ok ? "Juste." : "Pas encore."})]);
+    if (pourquoi) r.appendChild(el("p", {text:"Votre réponse. " + pourquoi}));
+    r.appendChild(el("p", {text:q.e}));
+    if (!ok && sur && R.mode !== "diag") r.appendChild(el("p", {text:"Vous étiez sûr·e de vous. Lisez bien l'explication, ce genre d'erreur est souvent celui qu'on retient le mieux ensuite."}));
+    if (ok && !sur) r.appendChild(el("p", {text:"Juste, mais vous n'étiez pas sûr·e. Cette question reviendra pour consolider."}));
+    fb.appendChild(r);
+    R.indice = false;
+    if (R.mode === "seance" && !it.rv && !it.base){
+      R.serie[q.c] = ok ? 0 : (R.serie[q.c] || 0) + 1;
+      if (R.serie[q.c] >= 2){
+        R.serie[q.c] = 0;
+        var g = reserve(q.c).filter(function(x){ return !R.pris[x.id] && x.k === "b"; }), guidee = g.filter(function(x){ return x.h; })[0] || g[0];
+        var bas = null;
+        if (CARTE) (comp(q.c).pre || []).forEach(function(p){ if (niveau(p) < CIBLE && (!bas || niveau(p) < niveau(bas))) bas = p; });
+        var qb = bas ? reserve(bas).filter(function(x){ return !R.pris[x.id] && x.k === "b"; })[0] : null;
+        var ajout = [{rappel:q.c, base:qb ? bas : null}];
+        if (qb){ R.pris[qb.id] = 1; ajout.push({q:qb, rv:false, base:bas}); }
+        if (guidee){ R.pris[guidee.id] = 1; ajout.push({q:guidee, rv:false, guidee:true}); }
+        Array.prototype.splice.apply(R.items, [R.i + 1, 0].concat(ajout));
+      }
+    }
+    var b = el("button", {cls:"mm-btn", type:"button", text:R.i + 1 >= R.items.length ? "Voir le bilan →" : "Continuer →", onclick:function(){ R.i++; var n2 = R.items[R.i]; if (n2 && n2.guidee) R.indice = true; suivante(); }});
+    fb.appendChild(el("div", {cls:"mm-rang"}, [b])); b.focus();
+  }
+}
+function bilan(){
+  vider(); var apres = niveaux(), n = nbQuestions(), carte = el("section", {cls:"mm-carte"});
+  if (R.mode === "finale"){
+    var seuil = Math.ceil(n * 0.75), reussi = R.ok >= seuil;
+    S.final = {ok:reussi || !!(S.final && S.final.ok), score:R.ok, sur:n, d:aujourdhui()}; ecrire();
+    carte.appendChild(el("h2", {text:reussi ? "Chapitre validé" : "Pas encore validé"}));
+    carte.appendChild(el("p", {text:R.ok + " réponses justes sur " + n + ". Il en faut au moins " + seuil + "."}));
+    carte.appendChild(el("p", {text:reussi ? "Vous maîtrisez les compétences du chapitre. Le niveau 5 se valide à l'oral avec votre enseignant." : "Reprenez les séances du jour. L'évaluation finale reste disponible tant que vos compétences sont au niveau " + CIBLE + "."}));
+  } else {
+    if (R.mode === "diag"){ S.diag = true; ecrire(); }
+    carte.appendChild(el("h2", {text:R.mode === "diag" ? "Voici votre point de départ" : "Bilan de la séance"}));
+    carte.appendChild(el("p", {text:R.ok + " réponses justes sur " + n + "."}));
+    var ul = el("ul", {cls:"mm-changes"}), change = false;
+    COMPETENCES.forEach(function(c){ var a = R.avant[c.id], b = apres[c.id]; if (a !== b){ change = true; ul.appendChild(el("li", {text:c.nom + ", niveau " + a + " → " + b + (b > a ? ", en hausse" : ", en baisse")})); } });
+    if (change) carte.appendChild(ul); else if (R.mode !== "diag") carte.appendChild(el("p", {cls:"mm-doux", text:"Pas de changement de niveau cette fois."}));
+    if (CARTE){ var nouv = COMPETENCES.filter(function(c){ return !R.ouv[c.id] && ouvert(c.id); }); if (nouv.length) carte.appendChild(el("p", {style:"font-weight:600", text:(nouv.length > 1 ? "Nouvelles notions ouvertes, " : "Nouvelle notion ouverte, ") + nomsListe(nouv) + "."})); }
+    var attente = COMPETENCES.filter(function(c){ return attendUnJour(c.id); });
+    if (attente.length) carte.appendChild(el("p", {text:"Prêt pour le niveau suivant en " + attente.map(function(c){ return c.nom; }).join(", ") + ". Il faut le confirmer un autre jour. Revenez demain, la mémoire se consolide entre deux séances."}));
+  }
+  carte.appendChild(el("div", {cls:"mm-rang"}, [el("button", {cls:"mm-btn", type:"button", text:"Retour à ma carte →", onclick:function(){ R = null; accueil(); }})]));
+  app.appendChild(carte); carte.querySelector(".mm-btn").focus();
+}
+
+/* ---------- outils de l'enseignant, visibles seulement avec #enseignant à la fin de l'adresse ---------- */
+var confirmer = false;
+function outils(){
+  var f = document.getElementById("mm-ens"); f.innerHTML = "";
+  if (location.hash !== "#enseignant") return;
+  f.appendChild(el("p", {text:"Outils de démonstration. Progression enregistrée seulement dans ce navigateur. Jours simulés, " + (S.off || 0) + "."}));
+  f.appendChild(el("div", {cls:"mm-rang"}, [
+    el("button", {cls:"mm-petit", type:"button", text:"Simuler le jour suivant", onclick:function(){ S.off = (S.off || 0) + 1; ecrire(); accueil("Jour simulé, +" + S.off + "."); }}),
+    el("button", {cls:"mm-petit", type:"button", text:confirmer ? "Confirmer l'effacement" : "Effacer la progression", onclick:function(){ if (!confirmer){ confirmer = true; outils(); return; } S = neuf(); ecrire(); confirmer = false; accueil(); }})
+  ]));
+}
+addEventListener("hashchange", function(){ if (!R) outils(); });
+window.__mm = {etat:function(){ return S; }, niveau:niveau, parId:PARID, ouvert:ouvert, carte:CARTE};
+accueil();
+})();
+</script>
+</body>
+</html>

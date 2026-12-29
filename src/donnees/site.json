@@ -975,21 +975,20 @@
          "duree": "12 min par module"
         },
         {
-         "id": "r6b021db3",
-         "titre": "Révisions espacées, chapitre 16",
-         "type": "revision",
-         "url": "ressources/revisions-espacees.html",
-         "date": "21.11.2026",
-         "artefact": "https://claude.ai/artifact/XCU3PRqR66D4Sg1UXApviv",
-         "duree": "10 min par jour"
-        },
-        {
          "id": "r65cf0bb2",
          "titre": "Flashcards, Protéger les données",
          "type": "revision",
          "url": "ressources/flashcards-cfc-dco-e12.html#c1",
          "date": "11.12.2026",
          "duree": "10 min"
+        },
+        {
+         "id": "rc3d607f8",
+         "titre": "Mode maîtrise, Protéger les données",
+         "type": "revision",
+         "url": "ressources/maitrise-protection-des-donnees.html",
+         "date": "29.12.2026",
+         "duree": "10 min par séance"
         }
        ]
       },
@@ -1011,21 +1010,20 @@
          "duree": "7 min par thème"
         },
         {
-         "id": "r6b021f5b",
-         "titre": "Révisions espacées, chapitre 17",
-         "type": "revision",
-         "url": "ressources/revisions-espacees.html",
-         "date": "21.11.2026",
-         "artefact": "https://claude.ai/artifact/XCU3PRqR66D4Sg1UXApviv",
-         "duree": "10 min par jour"
-        },
-        {
          "id": "r65cf0bb3",
          "titre": "Flashcards, Le droit d'auteur",
          "type": "revision",
          "url": "ressources/flashcards-cfc-dco-e12.html#c2",
          "date": "11.12.2026",
          "duree": "10 min"
+        },
+        {
+         "id": "rc3d60881",
+         "titre": "Mode maîtrise, Le droit d'auteur",
+         "type": "revision",
+         "url": "ressources/maitrise-droit-d-auteur.html",
+         "date": "29.12.2026",
+         "duree": "10 min par séance"
         }
        ]
       },
@@ -1715,21 +1713,12 @@
      "chapitres": [
       {
        "id": "c1",
-       "titre": "Révisions espacées",
-       "resume": "Dix minutes par jour, les cartes reviennent au bon moment. Premier chapitre : le bilan (CFC 1).",
+       "titre": "Le bilan",
+       "resume": "L'actif et le passif, les masses du bilan, la fortune nette et les variations.",
        "objectif": "À la fin, vous saurez : présenter la structure d'un bilan.",
        "code": "c5.ep1b",
        "visible": true,
        "ressources": [
-        {
-         "id": "r6b0204ba",
-         "titre": "Révisions espacées, le bilan",
-         "type": "revision",
-         "url": "ressources/revisions-espacees.html",
-         "date": "21.11.2026",
-         "artefact": "https://claude.ai/artifact/XCU3PRqR66D4Sg1UXApviv",
-         "duree": "10 min par jour"
-        },
         {
          "id": "r0fbb500a",
          "titre": "Flashcards, Le bilan",
@@ -1737,6 +1726,14 @@
          "url": "ressources/flashcards-cfc-comptabilite.html#c1",
          "date": "11.12.2026",
          "duree": "10 min"
+        },
+        {
+         "id": "rc3d60764",
+         "titre": "Mode maîtrise, Le bilan",
+         "type": "revision",
+         "url": "ressources/maitrise-le-bilan.html",
+         "date": "29.12.2026",
+         "duree": "10 min par séance"
         }
        ]
       },
@@ -2516,18 +2513,6 @@
  "annonces": [],
  "journal": [
   {
-   "quand": "2026-11-21T22:46:51.000Z",
-   "resume": "1 ressource ajoutée (Révisions espacées, DCO E1-E2 ch. 17)"
-  },
-  {
-   "quand": "2026-11-21T22:55:05.000Z",
-   "resume": "1 ressource ajoutée (Révisions espacées, B4 ch. 16)"
-  },
-  {
-   "quand": "2026-11-21T22:58:49.000Z",
-   "resume": "1 ressource ajoutée (Révisions espacées, B4 ch. 17)"
-  },
-  {
    "quand": "2026-11-21T23:03:39.000Z",
    "resume": "1 ressource ajoutée (Révisions espacées, B4 ch. 18)"
   },
@@ -2676,6 +2661,18 @@
   {
    "quand": "2026-12-28T22:33:56.000Z",
    "resume": "1 ressource ajoutée (Mode maîtrise, Mesurer et optimiser)"
+  },
+  {
+   "quand": "2026-12-29T22:05:13.000Z",
+   "resume": "1 ressource ajoutée (Mode maîtrise, Le bilan)"
+  },
+  {
+   "quand": "2026-12-29T22:05:13.000Z",
+   "resume": "1 ressource ajoutée (Mode maîtrise, Protéger les données)"
+  },
+  {
+   "quand": "2026-12-29T22:05:13.000Z",
+   "resume": "1 ressource ajoutée (Mode maîtrise, Le droit d'auteur)"
   }
  ]
 }

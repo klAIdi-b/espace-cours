@@ -1,0 +1,1059 @@
+{
+ "titre": "Le droit d'auteur",
+ "classe": "2e CFC",
+ "cours": "cfc-dco-e12",
+ "chapitre": "c2",
+ "config": {
+  "cible": 3,
+  "focus": 2,
+  "parFocus": 4,
+  "revisions": 2,
+  "ok2": 3,
+  "ok3": 4
+ },
+ "competences": [
+  {
+   "id": "lo",
+   "nom": "Ce que la loi protège",
+   "pre": [],
+   "rappel": [
+    "La protection est automatique. Il n'y a rien à déposer et aucun symbole à ajouter.",
+    "La loi protège la forme, pas les idées ni les faits bruts.",
+    "Toute photo prise par une personne est protégée, même banale."
+   ],
+   "lecon": {
+    "objectif": "Dire si un contenu est protégé par le droit d'auteur.",
+    "points": [
+     "Une œuvre est une création de l'esprit, littéraire ou artistique, qui a un caractère individuel. Le domaine est large, un texte, une photo, un plan, un logiciel.",
+     "La protection naît avec l'œuvre. L'absence de mention ne veut jamais dire que l'œuvre est libre.",
+     "Les idées et les faits bruts ne sont pas protégés. Leur mise en forme l'est."
+    ],
+    "exemple": {
+     "situation": "Un institut publie un chiffre et le graphique qui l'illustre.",
+     "etapes": [
+      "Le chiffre est un fait brut. On peut le reprendre en citant la source.",
+      "Le graphique est une mise en forme, il est protégé.",
+      "On cite la source et on refait son propre graphique."
+     ]
+    },
+    "guide": {
+     "id": "g-lo",
+     "q": "Une photo trouvée sur un blog ne porte aucune mention. Est-elle libre ?",
+     "a": [
+      "Non, la protection est automatique",
+      "Oui, rien n'est indiqué",
+      "Oui, puisqu'elle se trouve en ligne",
+      "Non, sauf si elle est belle"
+     ],
+     "h": "Faut-il déposer une œuvre pour la protéger ?",
+     "e": "Trouvé ne veut pas dire libre. La photo est protégée dès la prise de vue."
+    }
+   }
+  },
+  {
+   "id": "du",
+   "nom": "La durée de la protection",
+   "pre": [
+    "lo"
+   ],
+   "rappel": [
+    "Œuvres en général, 70 ans après le décès de l'auteur.",
+    "Logiciels, 50 ans après le décès. Photos banales, 50 ans après la prise de vue.",
+    "Ensuite, l'œuvre entre dans le domaine public."
+   ],
+   "lecon": {
+    "objectif": "Calculer si une œuvre est encore protégée.",
+    "points": [
+     "En général, la protection dure 70 ans après le décès de l'auteur. Pour un logiciel, 50 ans après le décès.",
+     "Une photo sans caractère individuel est protégée 50 ans après la prise de vue.",
+     "Le délai court jusqu'au 31 décembre. L'œuvre est libre dès le 1er janvier suivant."
+    ],
+    "exemple": {
+     "situation": "Une écrivaine est décédée en 1950.",
+     "etapes": [
+      "Un roman est protégé 70 ans après le décès.",
+      "1950 + 70 = 2020.",
+      "Ses romans sont libres depuis le 1er janvier 2021."
+     ]
+    },
+    "guide": {
+     "id": "g-du",
+     "q": "Un peintre est décédé en 1940. Jusqu'à la fin de quelle année ses tableaux étaient-ils protégés ?",
+     "a": [
+      "2010",
+      "1990",
+      "2040",
+      "1970"
+     ],
+     "h": "On ajoute 70 ans à l'année du décès.",
+     "e": "1940 + 70 = 2010. Ses tableaux sont libres depuis le 1er janvier 2011."
+    }
+   }
+  },
+  {
+   "id": "rg",
+   "nom": "Les cinq régimes",
+   "pre": [
+    "lo"
+   ],
+   "rappel": [
+    "Sans indication, une œuvre relève du régime tous droits réservés.",
+    "Creative Commons, l'auteur donne d'avance une autorisation avec des conditions.",
+    "Domaine public, l'utilisation est libre, même commerciale."
+   ],
+   "lecon": {
+    "objectif": "Trouver le régime d'un contenu et la règle qui va avec.",
+    "points": [
+     "Domaine public, le délai est écoulé, l'usage est libre. Tous droits réservés, il faut l'accord de l'auteur.",
+     "Creative Commons, une autorisation donnée d'avance avec des conditions. Autre licence, un contrat, souvent payant, avec une banque d'images.",
+     "Copyleft, on peut modifier, à condition de garder la même licence ouverte."
+    ],
+    "exemple": {
+     "situation": "Une agence vend une photo pour un an, pour un site internet.",
+     "etapes": [
+      "L'usage est fixé par un contrat.",
+      "Il vaut pour un support et une durée précis.",
+      "C'est une autre licence. Imprimer la photo sur une affiche n'est pas autorisé."
+     ]
+    },
+    "guide": {
+     "id": "g-rg",
+     "q": "Une image ne porte aucune indication. Quel est son régime ?",
+     "a": [
+      "Tous droits réservés",
+      "Domaine public",
+      "Creative Commons",
+      "Copyleft"
+     ],
+     "h": "Quel est le régime par défaut ?",
+     "e": "Sans indication, l'auteur garde tous ses droits."
+    }
+   }
+  },
+  {
+   "id": "cc",
+   "nom": "Lire une licence Creative Commons",
+   "pre": [
+    "rg"
+   ],
+   "rappel": [
+    "BY, citer l'auteur. NC, pas d'utilisation commerciale.",
+    "ND, pas de modification. SA, partager sous la même licence.",
+    "CC0, aucune condition."
+   ],
+   "lecon": {
+    "objectif": "Lire les sigles et dire ce qui est permis.",
+    "points": [
+     "BY demande de citer l'auteur. Il figure dans toutes les licences, sauf CC0.",
+     "NC interdit l'usage commercial. Une entreprise le vérifie en premier.",
+     "ND interdit de modifier. SA oblige à garder la même licence si l'on modifie."
+    ],
+    "exemple": {
+     "situation": "Une agence de voyages trouve une photo sous licence CC BY-NC.",
+     "etapes": [
+      "BY, il faudrait citer l'auteur.",
+      "NC, l'usage commercial est interdit.",
+      "L'agence vend des voyages. Elle ne peut pas utiliser cette photo."
+     ]
+    },
+    "guide": {
+     "id": "g-cc",
+     "q": "Une photo porte la mention CC BY-ND. Peut-on la recadrer ?",
+     "a": [
+      "Non, ND interdit de modifier",
+      "Oui, en citant l'auteur",
+      "Oui, si l'usage est commercial",
+      "Non, BY interdit de l'utiliser"
+     ],
+     "h": "Que signifie ND ?",
+     "e": "ND veut dire sans modification. On utilise la photo telle quelle."
+    }
+   }
+  },
+  {
+   "id": "im",
+   "nom": "Droit d'auteur et droit à l'image",
+   "pre": [
+    "lo"
+   ],
+   "rappel": [
+    "Le droit d'auteur appartient à la personne qui a créé la photo.",
+    "Le droit à l'image appartient à la personne photographiée.",
+    "Pour une photo avec une personne reconnaissable, il faut deux accords."
+   ],
+   "lecon": {
+    "objectif": "Dire quels accords il faut pour publier une photo.",
+    "points": [
+     "Le droit d'auteur protège la création. Il s'obtient par une licence ou l'accord du photographe.",
+     "Le droit à l'image protège la personne représentée. Il s'obtient par son consentement.",
+     "Les deux droits s'ajoutent. En avoir un ne donne pas l'autre."
+    ],
+    "exemple": {
+     "situation": "Une entreprise achète le portrait d'une ancienne employée à un photographe.",
+     "etapes": [
+      "L'achat règle le droit d'auteur du photographe.",
+      "L'employée est reconnaissable, elle a un droit sur son image.",
+      "Il faut aussi son consentement avant de publier."
+     ]
+    },
+    "guide": {
+     "id": "g-im",
+     "q": "Vous publiez une photo que vous avez prise de deux amis. Quel accord faut-il ?",
+     "a": [
+      "Celui des deux amis",
+      "Aucun, la photo est à vous",
+      "Celui d'un photographe",
+      "Celui d'un seul ami"
+     ],
+     "h": "Qui est l'auteur, et qui est sur la photo ?",
+     "e": "Vous êtes l'auteur, mais chaque ami a un droit sur son image."
+    }
+   }
+  },
+  {
+   "id": "ci",
+   "nom": "Chercher un contenu et le citer",
+   "pre": [
+    "cc"
+   ],
+   "rappel": [
+    "Une mention complète donne l'auteur, le titre, la source et la licence.",
+    "On lit la licence de l'image choisie, pas celle du site.",
+    "Un moteur de recherche n'est pas une source."
+   ],
+   "lecon": {
+    "objectif": "Écrire une mention correcte pour un contenu réutilisé.",
+    "points": [
+     "On cherche sur un site qui permet de filtrer par licence, puis on lit la licence de l'image précise.",
+     "La mention contient quatre éléments, l'auteur, le titre, la source et la licence.",
+     "Un filigrane signale une image non payée. On ne l'efface jamais."
+    ],
+    "exemple": {
+     "situation": "Vous utilisez une photo du lac trouvée sur Openverse.",
+     "etapes": [
+      "L'auteur est M. Reynard, le titre est Lac au petit matin.",
+      "La source est Openverse, la licence est CC BY 4.0.",
+      "Mention, Lac au petit matin, M. Reynard, Openverse, CC BY 4.0."
+     ]
+    },
+    "guide": {
+     "id": "g-ci",
+     "q": "Une mention indique « Photo, Google Images ». Que lui manque-t-il ?",
+     "a": [
+      "L'auteur, le titre et la licence",
+      "Rien, elle est complète",
+      "Seulement la date",
+      "Seulement la taille de l'image"
+     ],
+     "h": "Google est-il l'auteur de la photo ?",
+     "e": "Un moteur de recherche n'est ni l'auteur ni la source d'origine."
+    }
+   }
+  }
+ ],
+ "questions": [
+  {
+   "id": "lo1",
+   "c": "lo",
+   "k": "b",
+   "q": "Que faut-il faire pour qu'une œuvre soit protégée ?",
+   "a": [
+    "Rien, c'est automatique",
+    "La déposer auprès d'un office",
+    "Ajouter le symbole ©",
+    "Payer une taxe"
+   ],
+   "e": "La protection naît avec l'œuvre.",
+   "d": 1
+  },
+  {
+   "id": "lo2",
+   "c": "lo",
+   "k": "b",
+   "type": "m",
+   "q": "Protégé ou non ? Classez chaque contenu.",
+   "opts": [
+    "Protégé",
+    "Non protégé"
+   ],
+   "items": [
+    [
+     "La photo d'un produit, prise par une collègue",
+     0
+    ],
+    [
+     "L'idée d'offrir un café le samedi",
+     1
+    ],
+    [
+     "Le logiciel de caisse d'un magasin",
+     0
+    ],
+    [
+     "Le nombre de colis livrés l'an dernier",
+     1
+    ]
+   ],
+   "e": "Une photo et un logiciel sont des formes protégées. Une idée et un fait brut ne le sont pas."
+  },
+  {
+   "id": "lo3",
+   "c": "lo",
+   "k": "b",
+   "q": "Que protège le droit d'auteur ?",
+   "a": [
+    "La forme donnée à une création",
+    "Les idées, même non exprimées",
+    "Les chiffres publiés",
+    "Les œuvres connues seulement"
+   ],
+   "e": "On peut reprendre une idée, mais pas la façon dont quelqu'un l'a exprimée."
+  },
+  {
+   "id": "lo4",
+   "c": "lo",
+   "k": "b",
+   "q": "Une photo de vacances banale est-elle protégée en Suisse ?",
+   "a": [
+    "Oui, comme toute photo",
+    "Non, elle n'a rien d'original",
+    "Non, sauf si elle est vendue",
+    "Oui, si elle est imprimée"
+   ],
+   "e": "La loi protège aussi les photos sans caractère individuel."
+  },
+  {
+   "id": "lo5",
+   "c": "lo",
+   "k": "t",
+   "q": "Un collègue dit « Elle est sur Google, on peut la prendre ». Que lui répondez-vous ?",
+   "a": [
+    "Trouvé en ligne ne veut pas dire libre",
+    "Il a raison, tout ce qui est public est libre",
+    "Il a raison si l'image est petite",
+    "Il faut seulement citer Google"
+   ],
+   "e": "Il faut une licence qui le permet ou l'accord de l'auteur."
+  },
+  {
+   "id": "lo6",
+   "c": "lo",
+   "k": "t",
+   "q": "Vous voulez montrer un chiffre et un graphique d'un institut. Que faites-vous ?",
+   "a": [
+    "Je cite le chiffre et je refais le graphique",
+    "Je copie le graphique sans le logo",
+    "Je copie les deux en citant l'institut",
+    "Je ne reprends rien du tout"
+   ],
+   "e": "Le chiffre est un fait, le graphique est une forme protégée.",
+   "w": {
+    "1": "Retirer le logo ne donne aucun droit, au contraire."
+   }
+  },
+  {
+   "id": "lo7",
+   "c": "lo",
+   "k": "t",
+   "q": "Une IA produit l'image d'un personnage de dessin animé très connu. Peut-on l'utiliser librement ?",
+   "a": [
+    "Non, le personnage est protégé",
+    "Oui, une IA n'est pas un auteur",
+    "Oui, la consigne est de vous",
+    "Non, sauf si l'image est petite"
+   ],
+   "e": "L'image reproduit une œuvre protégée. Les droits sur ce personnage s'appliquent."
+  },
+  {
+   "id": "lo8",
+   "c": "lo",
+   "k": "t",
+   "q": "Deux boulangeries proposent le même concept de petit déjeuner. La seconde a recopié le texte du menu. Qu'est-ce qui pose problème ?",
+   "a": [
+    "Le texte recopié",
+    "Le concept repris",
+    "Les deux",
+    "Ni l'un ni l'autre"
+   ],
+   "e": "Un concept est une idée, libre. Le texte est une forme d'expression, protégée."
+  },
+  {
+   "id": "du1",
+   "c": "du",
+   "k": "b",
+   "q": "Combien de temps un roman est-il protégé en Suisse ?",
+   "a": [
+    "70 ans après le décès de l'auteur",
+    "70 ans après la publication",
+    "50 ans après l'achat",
+    "20 ans après le décès de l'auteur"
+   ],
+   "e": "Le délai part du décès, pas de la publication.",
+   "d": 1
+  },
+  {
+   "id": "du2",
+   "c": "du",
+   "k": "b",
+   "q": "Combien de temps un logiciel est-il protégé ?",
+   "a": [
+    "50 ans après le décès de l'auteur",
+    "70 ans après le décès de l'auteur",
+    "50 ans après la vente",
+    "Tant qu'il est vendu"
+   ],
+   "e": "Le délai des logiciels est plus court que celui des autres œuvres."
+  },
+  {
+   "id": "du3",
+   "c": "du",
+   "k": "b",
+   "q": "Que devient une œuvre quand le délai est écoulé ?",
+   "a": [
+    "Elle entre dans le domaine public",
+    "Elle appartient à la Confédération",
+    "Elle ne peut plus être utilisée",
+    "Elle repart pour 70 ans"
+   ],
+   "e": "Son utilisation devient libre, y compris commerciale."
+  },
+  {
+   "id": "du4",
+   "c": "du",
+   "k": "b",
+   "q": "Une photo banale est protégée 50 ans. À partir de quand ?",
+   "a": [
+    "De la prise de vue",
+    "Du décès du photographe",
+    "De la mise en ligne",
+    "De la première vente"
+   ],
+   "e": "Pour ces photos, le délai part de la prise de vue."
+  },
+  {
+   "id": "du5",
+   "c": "du",
+   "k": "t",
+   "q": "Un auteur est décédé en 1960. En 2026, son roman est-il libre ?",
+   "a": [
+    "Non, il est protégé jusqu'à fin 2030",
+    "Oui, depuis 2010",
+    "Oui, depuis 2020",
+    "Non, il est protégé jusqu'à fin 2060"
+   ],
+   "e": "1960 + 70 = 2030. Il sera libre dès le 1er janvier 2031.",
+   "w": {
+    "1": "Vous avez ajouté 50 ans. C'est la durée des logiciels."
+   }
+  },
+  {
+   "id": "du6",
+   "c": "du",
+   "k": "t",
+   "q": "Une chanson a deux auteurs, décédés en 1980 et en 2005. Jusqu'à la fin de quelle année est-elle protégée ?",
+   "a": [
+    "2075",
+    "2050",
+    "2030",
+    "2055"
+   ],
+   "e": "Le délai part du décès du dernier coauteur survivant. 2005 + 70 = 2075.",
+   "w": {
+    "1": "Vous avez compté depuis le premier décès."
+   }
+  },
+  {
+   "id": "du7",
+   "c": "du",
+   "k": "t",
+   "type": "m",
+   "q": "En 2026, protégé ou libre ? Classez chaque contenu.",
+   "opts": [
+    "Encore protégé",
+    "Libre"
+   ],
+   "items": [
+    [
+     "Un logiciel d'un auteur décédé en 1970",
+     1
+    ],
+    [
+     "Une photo banale prise en 1980",
+     0
+    ],
+    [
+     "Un tableau d'un peintre décédé en 1940",
+     1
+    ],
+    [
+     "Un portrait artistique d'un photographe décédé en 1990",
+     0
+    ]
+   ],
+   "e": "1970 + 50 = 2020, libre. 1980 + 50 = 2030, protégé. 1940 + 70 = 2010, libre. 1990 + 70 = 2060, protégé."
+  },
+  {
+   "id": "du8",
+   "c": "du",
+   "k": "t",
+   "q": "Un collègue utilise un roman publié il y a 75 ans, dont l'autrice est décédée il y a dix ans. A-t-il raison de le croire libre ?",
+   "a": [
+    "Non, le délai part du décès",
+    "Oui, 70 ans sont passés",
+    "Oui, le livre est ancien",
+    "Non, un roman n'est jamais libre"
+   ],
+   "e": "Il reste soixante ans de protection. Le délai ne part pas de la publication."
+  },
+  {
+   "id": "rg1",
+   "c": "rg",
+   "k": "b",
+   "q": "Quel est le régime par défaut d'une image sans indication ?",
+   "a": [
+    "Tous droits réservés",
+    "Domaine public",
+    "Creative Commons",
+    "Copyleft"
+   ],
+   "e": "L'absence d'indication ne donne aucun droit.",
+   "d": 1
+  },
+  {
+   "id": "rg2",
+   "c": "rg",
+   "k": "b",
+   "q": "Que permet le domaine public ?",
+   "a": [
+    "Un usage libre, même commercial",
+    "Un usage privé uniquement",
+    "Un usage payant",
+    "Un usage avec l'accord des héritiers"
+   ],
+   "e": "Le délai est écoulé. On continue de citer l'auteur."
+  },
+  {
+   "id": "rg3",
+   "c": "rg",
+   "k": "b",
+   "q": "Qu'est-ce qu'une licence Creative Commons ?",
+   "a": [
+    "Une autorisation donnée d'avance",
+    "Un contrat signé avec une agence",
+    "Une interdiction totale d'utiliser",
+    "Une taxe à payer à l'auteur"
+   ],
+   "e": "Les conditions sont écrites avec des sigles."
+  },
+  {
+   "id": "rg4",
+   "c": "rg",
+   "k": "b",
+   "q": "Que demande le copyleft ?",
+   "a": [
+    "De garder la même licence ouverte",
+    "De payer à chaque copie",
+    "De ne jamais modifier l'œuvre",
+    "De supprimer le nom de l'auteur"
+   ],
+   "e": "On peut modifier et partager, à condition de rester sous la même licence."
+  },
+  {
+   "id": "rg5",
+   "c": "rg",
+   "k": "t",
+   "type": "m",
+   "q": "Quel est le régime de chaque contenu ?",
+   "opts": [
+    "Domaine public",
+    "Tous droits réservés",
+    "Creative Commons"
+   ],
+   "items": [
+    [
+     "Un tableau d'un peintre décédé en 1900",
+     0
+    ],
+    [
+     "La chanson d'une artiste vivante, vendue en ligne",
+     1
+    ],
+    [
+     "Un dessin avec la mention CC BY 4.0",
+     2
+    ],
+    [
+     "Une photo de blog sans mention",
+     1
+    ]
+   ],
+   "e": "Le délai du peintre est écoulé. Une chanson vendue et une photo sans mention sont réservées. CC BY est une licence Creative Commons."
+  },
+  {
+   "id": "rg6",
+   "c": "rg",
+   "k": "t",
+   "q": "Votre entreprise a acheté une photo d'agence pour son site, pour un an. Peut-elle l'imprimer sur une affiche ?",
+   "a": [
+    "Non, le contrat ne le prévoit pas",
+    "Oui, la photo est payée",
+    "Oui, si l'affiche est petite",
+    "Non, une photo ne s'imprime jamais"
+   ],
+   "e": "Une licence d'agence fixe le support et la durée. Il faut relire le contrat."
+  },
+  {
+   "id": "rg7",
+   "c": "rg",
+   "k": "t",
+   "q": "Une affiche de 1890 est dans le domaine public. Peut-on l'utiliser dans une publicité ?",
+   "a": [
+    "Oui, l'usage commercial est libre",
+    "Non, la publicité est toujours exclue",
+    "Non, elle est trop ancienne",
+    "Oui, mais sans citer l'auteur"
+   ],
+   "e": "Dans le domaine public, l'usage est libre. On garde l'habitude de citer l'auteur."
+  },
+  {
+   "id": "rg8",
+   "c": "rg",
+   "k": "t",
+   "q": "Vous aimez une photo sous « tous droits réservés ». Quelle est la bonne démarche ?",
+   "a": [
+    "Demander l'accord de l'auteur",
+    "La recadrer avant de l'utiliser",
+    "L'utiliser en citant le site",
+    "La mettre en noir et blanc"
+   ],
+   "e": "Modifier ou citer ne remplace pas une autorisation."
+  },
+  {
+   "id": "cc1",
+   "c": "cc",
+   "k": "b",
+   "q": "Que signifie le sigle NC ?",
+   "a": [
+    "Pas d'usage commercial",
+    "Pas de modification",
+    "Citer l'auteur",
+    "Partager sous la même licence"
+   ],
+   "e": "C'est la première chose qu'une entreprise vérifie.",
+   "d": 1
+  },
+  {
+   "id": "cc2",
+   "c": "cc",
+   "k": "b",
+   "q": "Que signifie le sigle BY ?",
+   "a": [
+    "Citer l'auteur",
+    "Payer l'auteur",
+    "Ne pas modifier",
+    "Ne pas vendre"
+   ],
+   "e": "BY demande l'attribution, donc la mention de l'auteur."
+  },
+  {
+   "id": "cc3",
+   "c": "cc",
+   "k": "b",
+   "q": "Que signifie le sigle ND ?",
+   "a": [
+    "Pas de modification",
+    "Pas d'usage commercial",
+    "Pas de mention",
+    "Même licence"
+   ],
+   "e": "L'œuvre s'utilise telle quelle."
+  },
+  {
+   "id": "cc4",
+   "c": "cc",
+   "k": "b",
+   "q": "Que signifie la mention CC0 ?",
+   "a": [
+    "Aucune condition n'est posée",
+    "Aucun usage n'est permis",
+    "Zéro franc pour les privés seulement",
+    "L'auteur est inconnu"
+   ],
+   "e": "L'auteur renonce à ses droits. Le contenu s'utilise comme une œuvre du domaine public."
+  },
+  {
+   "id": "cc5",
+   "c": "cc",
+   "k": "t",
+   "type": "m",
+   "q": "Une entreprise peut-elle utiliser ces images dans une publicité ?",
+   "opts": [
+    "Oui",
+    "Non"
+   ],
+   "items": [
+    [
+     "CC BY",
+     0
+    ],
+    [
+     "CC BY-NC",
+     1
+    ],
+    [
+     "CC BY-ND, sans la modifier",
+     0
+    ],
+    [
+     "CC BY-NC-SA",
+     1
+    ]
+   ],
+   "e": "Dès que NC figure, l'usage commercial est interdit."
+  },
+  {
+   "id": "cc6",
+   "c": "cc",
+   "k": "t",
+   "q": "Vous voulez ajouter un texte sur une photo pour le site d'un magasin. Quelle licence convient ?",
+   "a": [
+    "CC BY",
+    "CC BY-ND",
+    "CC BY-NC",
+    "CC BY-NC-ND"
+   ],
+   "e": "Ajouter un texte est une modification et un magasin a un usage commercial. Il faut donc éviter ND et NC.",
+   "w": {
+    "1": "ND interdit d'ajouter un texte.",
+    "2": "NC interdit l'usage par un magasin."
+   }
+  },
+  {
+   "id": "cc7",
+   "c": "cc",
+   "k": "t",
+   "q": "Vous modifiez une image CC BY-SA, puis vous la publiez. Quelle condition s'ajoute à la mention de l'auteur ?",
+   "a": [
+    "Garder la même licence",
+    "Demander un accord écrit",
+    "Limiter l'usage à un an",
+    "Retirer le titre"
+   ],
+   "e": "SA oblige à partager l'image modifiée sous la même licence."
+  },
+  {
+   "id": "cc8",
+   "c": "cc",
+   "k": "t",
+   "q": "Un collègue utilise une image CC BY sans citer personne, car elle est gratuite. Que lui dites-vous ?",
+   "a": [
+    "La mention de l'auteur est obligatoire",
+    "Il a raison, une image gratuite est libre",
+    "Il doit payer une licence",
+    "Il doit la modifier d'abord"
+   ],
+   "e": "Gratuit ne veut pas dire sans condition. BY impose de citer l'auteur."
+  },
+  {
+   "id": "im1",
+   "c": "im",
+   "k": "b",
+   "q": "À qui appartient le droit d'auteur sur une photo ?",
+   "a": [
+    "À la personne qui l'a prise",
+    "À la personne photographiée",
+    "À la personne qui l'a trouvée",
+    "Au site qui la publie"
+   ],
+   "e": "Le droit d'auteur protège la création.",
+   "d": 1
+  },
+  {
+   "id": "im2",
+   "c": "im",
+   "k": "b",
+   "q": "À qui appartient le droit à l'image ?",
+   "a": [
+    "À la personne photographiée",
+    "À la personne qui l'a prise",
+    "À l'entreprise qui l'a achetée",
+    "Au site qui la publie"
+   ],
+   "e": "Il protège la personne représentée."
+  },
+  {
+   "id": "im3",
+   "c": "im",
+   "k": "b",
+   "q": "Comment obtient-on le droit de montrer une personne reconnaissable ?",
+   "a": [
+    "Avec son consentement",
+    "Avec une licence d'agence",
+    "Avec une mention complète",
+    "Avec un filigrane"
+   ],
+   "e": "Le droit à l'image demande l'accord de la personne."
+  },
+  {
+   "id": "im4",
+   "c": "im",
+   "k": "b",
+   "type": "m",
+   "q": "Droit d'auteur ou droit à l'image ? Classez chaque phrase.",
+   "opts": [
+    "Droit d'auteur",
+    "Droit à l'image"
+   ],
+   "items": [
+    [
+     "Il appartient au photographe",
+     0
+    ],
+    [
+     "Il protège la personne représentée",
+     1
+    ],
+    [
+     "Il s'obtient par une licence",
+     0
+    ],
+    [
+     "Il demande le consentement de la personne",
+     1
+    ]
+   ],
+   "e": "Le premier protège la création, le second protège la personne."
+  },
+  {
+   "id": "im5",
+   "c": "im",
+   "k": "t",
+   "q": "Vous avez acheté une photo où une cliente est reconnaissable. De quoi avez-vous encore besoin ?",
+   "a": [
+    "De l'accord de la cliente",
+    "De rien, la photo est payée",
+    "D'un second achat",
+    "De l'accord du magasin voisin"
+   ],
+   "e": "L'achat règle le droit d'auteur. Il manque le droit à l'image."
+  },
+  {
+   "id": "im6",
+   "c": "im",
+   "k": "t",
+   "q": "Une photo montre un paysage sans personne. Quel droit faut-il vérifier ?",
+   "a": [
+    "Le droit d'auteur seulement",
+    "Le droit à l'image seulement",
+    "Les deux",
+    "Aucun des deux"
+   ],
+   "e": "Personne n'est reconnaissable, mais le photographe garde ses droits."
+  },
+  {
+   "id": "im7",
+   "c": "im",
+   "k": "t",
+   "q": "Une employée avait accepté d'apparaître sur le site. Elle demande maintenant le retrait de sa photo. Quel droit est en jeu ?",
+   "a": [
+    "Le droit à l'image",
+    "Le droit d'auteur",
+    "Le copyleft",
+    "Le domaine public"
+   ],
+   "e": "La demande vient de la personne représentée, pas du photographe."
+  },
+  {
+   "id": "im8",
+   "c": "im",
+   "k": "t",
+   "q": "Vous photographiez la fête de l'entreprise et vous publiez le tout sans demander. Pourquoi est-ce un problème ?",
+   "a": [
+    "Chaque personne a un droit sur son image",
+    "Vous n'êtes pas l'auteur des photos",
+    "Une fête privée est dans le domaine public",
+    "Les photos ne sont pas protégées"
+   ],
+   "e": "Vous êtes l'auteur, mais il faut l'accord des personnes reconnaissables."
+  },
+  {
+   "id": "ci1",
+   "c": "ci",
+   "k": "b",
+   "q": "Quels éléments forment une mention complète ?",
+   "a": [
+    "Auteur, titre, source, licence",
+    "Auteur, date, prix, taille",
+    "Titre, couleur, site, prix",
+    "Source, date, format, taille"
+   ],
+   "e": "Sans ces quatre éléments, l'attribution n'est pas remplie.",
+   "d": 1
+  },
+  {
+   "id": "ci2",
+   "c": "ci",
+   "k": "b",
+   "q": "Sur un site d'images, quelle licence lit-on ?",
+   "a": [
+    "Celle de l'image choisie",
+    "Celle de la page d'accueil",
+    "Celle du moteur de recherche",
+    "Aucune si l'image est gratuite"
+   ],
+   "e": "Sur un même site, deux images peuvent avoir des licences différentes."
+  },
+  {
+   "id": "ci3",
+   "c": "ci",
+   "k": "b",
+   "q": "Une image porte un filigrane. Que signifie-t-il ?",
+   "a": [
+    "L'image n'est pas payée",
+    "L'image est libre",
+    "L'image est ancienne",
+    "L'image est de bonne qualité"
+   ],
+   "e": "C'est une image de démonstration. On ne l'utilise pas et on n'efface pas le filigrane."
+  },
+  {
+   "id": "ci4",
+   "c": "ci",
+   "k": "b",
+   "q": "Pourquoi « Google Images » n'est-il pas une source ?",
+   "a": [
+    "Il montre des images faites par d'autres",
+    "Il est réservé aux entreprises",
+    "Il ne montre que des dessins",
+    "Il efface les licences de toutes les images"
+   ],
+   "e": "Il faut remonter à la page d'origine pour trouver l'auteur et la licence."
+  },
+  {
+   "id": "ci5",
+   "c": "ci",
+   "k": "t",
+   "q": "Une photo de Lea Martin, intitulée Marché du matin, est sur Openverse en CC BY 4.0. Quelle mention est complète ?",
+   "a": [
+    "Marché du matin, Lea Martin, Openverse, CC BY 4.0",
+    "Lea Martin, photo trouvée sur internet",
+    "Marché du matin, Openverse, photo gratuite, 2026",
+    "Photo libre de droits, CC BY 4.0"
+   ],
+   "e": "Les quatre éléments sont là, le titre, l'auteur, la source et la licence."
+  },
+  {
+   "id": "ci6",
+   "c": "ci",
+   "k": "t",
+   "q": "Vous avez trouvé une image parfaite, mais impossible de savoir qui l'a faite. Que faites-vous ?",
+   "a": [
+    "J'en cherche une autre avec une licence claire",
+    "Je l'utilise avec la mention auteur inconnu",
+    "Je l'utilise en petit format",
+    "Je l'utilise jusqu'à une plainte"
+   ],
+   "e": "Sans auteur ni licence, on ne sait pas ce qui est permis."
+  },
+  {
+   "id": "ci7",
+   "c": "ci",
+   "k": "t",
+   "q": "À quel moment note-t-on les éléments de la mention ?",
+   "a": [
+    "Au moment du téléchargement",
+    "Après une réclamation",
+    "À la fin de l'année",
+    "Quand la page est imprimée"
+   ],
+   "e": "Plus tard, on ne retrouve souvent ni l'auteur ni la licence."
+  },
+  {
+   "id": "ci8",
+   "c": "ci",
+   "k": "t",
+   "type": "m",
+   "q": "Mention correcte ou incomplète ? Classez chaque exemple.",
+   "opts": [
+    "Correcte",
+    "Incomplète"
+   ],
+   "items": [
+    [
+     "Vieux port, A. Roy, Wikimedia Commons, CC BY-SA 4.0",
+     0
+    ],
+    [
+     "Source, internet",
+     1
+    ],
+    [
+     "Photo de A. Roy",
+     1
+    ],
+    [
+     "Tram 12, L. Favre, Openverse, CC BY 4.0",
+     0
+    ]
+   ],
+   "e": "Il faut le titre, l'auteur, la source et la licence."
+  }
+ ],
+ "cas_final": {
+  "texte": "Situation fictive. Nora prépare la page internet d'un salon de thé à Carouge. Elle a trouvé trois images. La photo A montre le lac, sans auteur ni licence. La photo B, Théière bleue de P. Monney, vient d'Openverse avec la licence CC BY 4.0. La photo C, prise par Nora, montre une cliente souriante, facile à reconnaître. Le salon vend aussi du thé en ligne.",
+  "questions": [
+   {
+    "id": "fi1",
+    "c": "rg",
+    "k": "t",
+    "q": "Nora peut-elle utiliser la photo A ?",
+    "a": [
+     "Non, elle est protégée par défaut",
+     "Oui, aucune licence n'est indiquée",
+     "Oui, le lac appartient à tous",
+     "Oui, si elle la recadre"
+    ],
+    "e": "Sans indication, le régime est tous droits réservés."
+   },
+   {
+    "id": "fi2",
+    "c": "cc",
+    "k": "t",
+    "q": "Le salon peut-il utiliser la photo B, alors qu'il vend du thé ?",
+    "a": [
+     "Oui, en citant l'auteur",
+     "Non, l'usage est commercial",
+     "Non, il faut l'acheter",
+     "Oui, sans aucune mention"
+    ],
+    "e": "CC BY ne contient pas NC. L'usage commercial est permis, avec la mention de l'auteur."
+   },
+   {
+    "id": "fi3",
+    "c": "ci",
+    "k": "t",
+    "q": "Quelle mention accompagne la photo B ?",
+    "a": [
+     "Théière bleue, P. Monney, Openverse, CC BY 4.0",
+     "P. Monney, tous droits réservés",
+     "Openverse, photo gratuite",
+     "Théière bleue, Google Images, photo gratuite"
+    ],
+    "e": "Il faut les quatre éléments, le titre, l'auteur, la source et la licence."
+   },
+   {
+    "id": "fi4",
+    "c": "im",
+    "k": "t",
+    "q": "Que doit faire Nora avant de publier la photo C ?",
+    "a": [
+     "Demander l'accord de la cliente",
+     "Demander l'accord d'Openverse",
+     "Rien, elle a pris la photo",
+     "Ajouter un filigrane"
+    ],
+    "e": "Nora est l'autrice de la photo, mais la cliente a un droit sur son image."
+   }
+  ]
+ }
+}

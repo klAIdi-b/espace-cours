@@ -1003,13 +1003,22 @@ h1,h2,h3{font-family:var(--f-titre);font-weight:700;letter-spacing:-.035em;line-
 .pq-jours li{background:var(--surface);border:1.5px solid var(--trait);border-radius:20px;padding:20px}
 .pq-jours strong{font-size:20px;letter-spacing:-.02em}
 .pq-jours p{margin:8px 0 0}
+.pq-modes{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pq-noms{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pq-noms .mode{margin:0}
+.pq-quand{font-size:15.5px;color:var(--doux-fort)}
+.pq-aide{margin:0}
 .pq-doux{margin:18px 0 0;color:var(--doux)}
 .pq-etudes{list-style:none;margin:0;padding:0;display:grid;gap:16px}
 .pq-etudes a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--encre);text-decoration:underline;text-underline-offset:4px}
 .pq-etudes p{margin:0}
-@media (max-width:1000px){ .pq-jours{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:1000px){ .pq-modes{grid-template-columns:minmax(0,1fr)!important} .pq-jours{grid-template-columns:repeat(2,minmax(0,1fr))} }
 @media (max-width:860px){ .pq-corps{grid-template-columns:minmax(0,1fr)} }
 @media (max-width:620px){ .pq{padding:24px 18px;border-radius:24px} .pq-preuve{padding:18px} .pq-jours{grid-template-columns:minmax(0,1fr);gap:10px} .pq-court{font-size:17px} }
+/* Étiquette de mode (29.12.2026) */
+.mode{display:block;width:fit-content;margin:0 0 7px;padding:4px 10px;border:1.5px solid currentColor;border-radius:7px;font:700 14px/1.2 var(--f-texte);letter-spacing:0}
+.mode.maitrise{background:var(--accent);border-color:var(--accent);color:var(--sur-accent)}
+.g-rdj-titre .mode,.g-etape-titre .mode{font-size:16px;margin-bottom:10px}
 /* Trouver plus vite (29.12.2026) */
 .g-carte-bloc{display:flex;flex-direction:column;gap:10px;min-width:0}
 .g-carte-bloc>.g-carte{flex:1}
@@ -1316,6 +1325,7 @@ kbd{font-family:var(--f-texte)}
   .palette-res a:has(>.puce){flex-wrap:wrap;gap:6px}
   .palette-res a:has(>.puce) .txt{flex:1 1 100%}
 }
+.puce.maitrise{background:var(--accent)!important;color:var(--sur-accent)!important}
 </style>
 
 <div id="app"></div>
@@ -2403,9 +2413,18 @@ function genre(r){
 }
 
 /* Ligne de ressource */
+/* 29.12.2026 : le mode sort du titre et devient une étiquette (« Mode maîtrise », puis « Charges, produits et compte de résultat »).
+   Les titres de site.json ne changent pas, un titre sans mode reconnu s'affiche tel quel. */
+function titreMode(r){
+  var m = /^(Mode maîtrise|Flashcards|Révisions espacées|Révision générale|Ticket de sortie|Entraînement|Remédiation|Révisions?)(?:,\s*|\s+)(\S[\s\S]*)$/.exec(r.titre || "");
+  if (!m) return {mode:"", titre:r.titre};
+  return {mode:m[1] === "Révisions" ? "Révision" : m[1], titre:m[2].charAt(0).toUpperCase() + m[2].slice(1)};
+}
+function etiqMode(r){ var t = titreMode(r); return t.mode ? h("span",{class:"mode" + (t.mode === "Mode maîtrise" ? " maitrise" : "")},[t.mode, h("span",{class:"lecteur-seul",text:", "})]) : null; }
+function titreAvecMode(r){ return [etiqMode(r), h("span",{class:"mode-titre",text:titreMode(r).titre})]; }
 function ligneRessource(it, avecContexte, outils, etape){
   var r = it.r, url = lienSur(r.url);
-  var titre = h("span",{class:"ress-titre"},[r.titre, estNouveau(r) ? " " : null, estNouveau(r) ? h("span",{class:"etiquette nouveau",text:"Nouveau"}) : null]);
+  var titre = h("span",{class:"ress-titre"},[etape ? etiqMode(r) : null, etape ? h("span",{class:"mode-titre",text:titreMode(r).titre}) : r.titre, estNouveau(r) ? " " : null, estNouveau(r) ? h("span",{class:"etiquette nouveau",text:"Nouveau"}) : null]);
   if (etape && genre(r).sert) titre.appendChild(h("span",{class:"ress-sert",text:genre(r).sert}));
   if (avecContexte) titre.appendChild(h("span",{class:"ress-ou",text:it.c.titre + " · " + it.f.nom}));
   var corps = [puce(r.type), titre, h("span",{class:"ress-date"},[r.duree ? h("span",{class:"ress-duree",text:r.duree}) : null, r.date || "", url ? (lienExterne(url) ? ic("externe") : null) : h("span",{text:"Lien à venir"})])];
@@ -2917,9 +2936,11 @@ function pourquoiCaMarche(){
     ])
   ]);
 }
+var pqVise = false;
 function pagePourquoi(w){
   function idee(titre, texte, site){ return h("li",{},[h("h3",{text:titre}), h("p",{text:texte}), h("p",{class:"pq-site"},[h("strong",{text:"Sur le site,"}), " " + site])]); }
   function jour(quand, texte){ return h("li",{},[h("strong",{text:quand}), h("p",{text:texte})]); }
+  function mode(etape, noms, texte, quand){ return h("li",{},[h("strong",{text:etape}), h("div",{class:"pq-noms"}, noms.map(function(n){ return h("span",{class:"mode" + (n === "Mode maîtrise" ? " maitrise" : ""),text:n}); })), h("p",{text:texte}), h("p",{class:"pq-quand"},[h("b",{text:"Quand ? "}), quand])]); }
   function etude(titre, apport, url){ return h("li",{},[h("a",{href:url,target:"_blank",rel:"noopener",text:titre}), h("p",{text:apport})]); }
   w.appendChild(h("section",{class:"tete"},[h("h1",{text:"Pourquoi ça marche"}),
     h("p",{class:"chapeau entier",text:"Bien réviser, ce n'est pas forcément travailler plus. C'est surtout travailler autrement. Voici ce que montre la recherche et comment vous en servir."})]));
@@ -2934,6 +2955,15 @@ function pagePourquoi(w){
         ]),
         pqGraphique()
       ])
+    ]),
+    h("section",{"aria-labelledby":"pq-modes"},[
+      h("h2",{id:"pq-modes",text:"Les étapes d'un chapitre"}),
+      h("ol",{class:"pq-jours pq-modes"},[
+        mode("S'entraîner", ["Révision", "Entraînement"], "Des exercices corrigés tout de suite, pour appliquer ce que vous avez vu en classe.", "Juste après le cours."),
+        mode("Mémoriser", ["Flashcards"], "Une question, vous cherchez, puis vous retournez la carte. Vous dites vous-même si vous saviez.", "Dès le lendemain, quelques minutes par jour."),
+        mode("Vérifier", ["Mode maîtrise"], "Quelques questions repèrent ce que vous savez déjà. Vous travaillez ensuite le reste, une compétence à la fois, jusqu'à l'évaluation finale.", "Au moins une semaine avant l'évaluation, car les niveaux se gagnent sur plusieurs jours.")
+      ]),
+      h("p",{class:"pq-doux",text:"Certains chapitres n'ont pas toutes les étapes. Rien ne vous oblige à les suivre dans l'ordre."})
     ]),
     h("section",{"aria-labelledby":"pq-semaine"},[
       h("h2",{id:"pq-semaine",text:"Une semaine avant une évaluation"}),
@@ -2960,6 +2990,7 @@ function pagePourquoi(w){
     ]),
     h("p",{},[h("a",{class:"btn primaire",href:"#accueil",text:"Commencer à réviser"})])
   ]));
+  if (pqVise){ pqVise = false; setTimeout(function(){ var t = document.getElementById("pq-modes"); if (t){ t.setAttribute("tabindex", "-1"); window.scrollTo(0, t.getBoundingClientRect().top + window.scrollY - 96); t.focus({preventScroll:true}); } }, 60); }
 }
 function accueilChoix(w){
   var lc = classesEleve();
@@ -3062,11 +3093,11 @@ function carteDuJour(cl){
   var neuf = !j.commence && !dejaVenu(cl);
   if (neuf && j.premier) return {titre:"Par où commencer\u00a0?", carte: bloc("", "noire", "Pour commencer", [
     nombreCartes(j.premier.n, "premières cartes"),
-    h("p",{class:"g-rdj-sous",text:sansParenthese(j.premier.it.c.titre) + ", " + j.premier.it.ch.titre + ". Une question, vous cherchez, puis vous vérifiez."}),
+    h("p",{class:"g-rdj-sous",text:sansParenthese(j.premier.it.c.titre) + " · " + j.premier.it.ch.titre + ". Une question, vous cherchez, puis vous vérifiez."}),
     boutonCartes(j.premier.page, "debut-" + j.premier.paquet, "les premières cartes")])};
   return {titre: neuf ? "Par où commencer\u00a0?" : "On continue\u00a0?", carte: etape ? bloc(" calme", "jaune", "Prochaine étape", [
-    h("p",{class:"g-rdj-titre",text:etape.it.r.titre}),
-    h("p",{class:"g-rdj-sous",text:(etape.fini ? "Tout est fait. La révision la plus récente, " : "") + sansParenthese(etape.it.c.titre) + ", " + etape.it.ch.titre}),
+    h("p",{class:"g-rdj-titre"},titreAvecMode(etape.it.r)),
+    h("p",{class:"g-rdj-sous",text:(etape.fini ? "Tout est fait. La révision la plus récente, " : "") + sansParenthese(etape.it.c.titre) + (titreMode(etape.it.r).titre === etape.it.ch.titre ? "" : " · " + etape.it.ch.titre)}),
     h("p",{class:"g-rdj-sous fort",text:texteEtape(etape.it.ch, etape.it.r) + (etape.it.r.duree ? " · " + etape.it.r.duree : "")}),
     lienRessource(etape.it, "g-btn", [neuf ? "Commencer" : "Continuer", h("span",{class:"lecteur-seul",text:", " + etape.it.r.titre}), ic("fleche")]),
     rappel("g-rdj-rappel"), !j.commence && !j.essaye ? inviteCartes(j.paquets, etape.it) : null]) : null};
@@ -3567,7 +3598,7 @@ function carteEtape(c, chs, suite){
   var ou = (chS ? (/^chapitre\s/i.test(chS.titre) ? "" : numChap(chS, iS, chs.length).long + " · ") + chS.titre + " · " : "") + (chS ? texteEtape(chS, suite) : TYPES[suite.type] || "Document") + (suite.duree ? " · " + suite.duree : "");
   return h("section",{class:"g-etape","aria-labelledby":"etape-t"},[
     h("div",{class:"g-etape-texte"},[h("p",{class:"g-etiq jaune",id:"etape-t",text:"Prochaine étape"}),
-      h("p",{class:"g-etape-titre",text:suite.titre}), h("p",{class:"g-etape-ou",text:ou}), ligneAvancementReel(avancementReel(suite))]),
+      h("p",{class:"g-etape-titre"},titreAvecMode(suite)), h("p",{class:"g-etape-ou",text:ou}), ligneAvancementReel(avancementReel(suite))]),
     h("a",{class:"g-btn",href:lienSur(suite.url),"data-depuis":depuisCours(c),onclick:function(){ noterRecent(suite.url, {c:c, r:suite}); }},[p.faits ? "Continuer" : "Commencer", h("span",{"aria-hidden":"true",text:"→"})])
   ]);
 }
@@ -3661,7 +3692,7 @@ function pageCours(w, f, c){
         var ligne = ligneRessource({r:r,ch:ch,c:c,f:f}, false, outils, lecture ? x : null);
         if (lecture){
           var tt = ligne.querySelector(".ress-titre");
-          if (r === suite){ ligne.classList.add("prochain"); if (tt) tt.insertBefore(h("span",{class:"tag-prochain",text:"Prochain"}), tt.childNodes[1] || null); }
+          if (r === suite){ ligne.classList.add("prochain"); var mt = tt && tt.querySelector(".mode-titre"); if (mt) tt.insertBefore(h("span",{class:"tag-prochain",text:"Prochain"}), mt.nextSibling); }
           var av = ligneAvancementReel(avancementReel(r)); if (av && tt) tt.appendChild(av);
         }
         if (lecture) (x.plus ? plus : l).appendChild(h("li",{},[ligne])); else l.appendChild(ligne);
@@ -3680,6 +3711,7 @@ function pageCours(w, f, c){
   });
   grille.appendChild(col); if (chs.length > 1) grille.appendChild(som);
   w.appendChild(grille);
+  if (lecture && !estJeux(c) && !estBureau(c)) w.appendChild(h("p",{class:"pq-aide"},[h("a",{class:"g-lien-souligne",href:"#pourquoi",onclick:function(){ pqVise = true; },text:"Flashcards, mode maîtrise, à quoi ça sert\u00a0?"})]));
   if (lecture && voisins) w.appendChild(voisins);
   var vise = lecture && chapVise && chapVise.c === c.id ? chapVise.id : null; chapVise = null;
   if (lecture) setTimeout(function(){ majMargeDefilement(); suivreChapitres(); if (vise) allerChapitre(vise); }, 0);
@@ -3829,8 +3861,8 @@ function ouvrirPalette(){
     trouve.forEach(function(x){
       if (groupeDe(x) !== g){ g = groupeDe(x); var gp = g.split(" · "); res.appendChild(h("div",{class:"palette-groupe",role:"presentation"},[gp[0], gp[1] ? " · " : null, gp[1] ? h("span",{class:"palette-classe",text:gp[1]}) : null])); }
       var a = h("a",{id:"pal-opt-"+liens.length,href:x.href,role:"option",target:x.externe?"_blank":null,rel:x.externe?"noopener":null,"data-depuis":x.ress && x.c ? depuisCours(x.c) : null},[
-        x.type ? puce(x.type, x.r ? genre(x.r).nom : null) : ic(x.ic),
-        h("span",{class:"txt"},[h("span",{class:"t",text:x.t}),h("span",{class:"s",text:x.s||""})]),
+        x.type ? puce(x.type + (x.r && genre(x.r).nom === "Mode maîtrise" ? " maitrise" : ""), x.r ? titreMode(x.r).mode || genre(x.r).nom : null) : ic(x.ic),
+        h("span",{class:"txt"},[h("span",{class:"t",text:x.r ? titreMode(x.r).titre : x.t}),h("span",{class:"s",text:x.s||""})]),
         x.externe ? ic("externe") : null
       ]);
       a.addEventListener("click",function(){ if (x.ress) noterRecent(x.r.url, x); fermer(); });

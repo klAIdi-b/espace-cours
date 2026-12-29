@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<!-- GÉNÉRÉ par outils/maitrise.py à partir de src/maitrise/moteur.html et de src/maitrise/chapitres/le-bilan.json. Ne pas modifier cette page à la main. -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mode maîtrise, Le bilan</title>
+<!-- Mode maîtrise (13.12.2026). Moteur commun, src/maitrise/moteur.html. Les pages maitrise-*.html de src/ressources/
+     sont GÉNÉRÉES par outils/maitrise.py à partir de ce moteur et d'un fichier de src/maitrise/chapitres/. -->
+<style>
+/* Variables propres au mode maîtrise (préfixe --mm-), valeurs de la charte Geist (DESIGN.md) */
+:root{--mm-fond:#F5F2EC;--mm-surface:#FFFFFF;--mm-surface-2:#EAE5DC;--mm-encre:#111014;--mm-doux:#5E5966;--mm-trait:#DDD7CC;--mm-trait-champ:#8A8495;--mm-action:#111014;--mm-sur-action:#FFFFFF;--mm-signal:#2FD39A;--mm-jaune:#FFD84D;--mm-ok:#0F7A57;--mm-ok-pale:#DDF5E6;--mm-ko:#B3261E;--mm-ko-pale:#FCE8E6;--mm-focus:#111014}
+:root[data-theme="dark"]{--mm-fond:#121016;--mm-surface:#1C1A22;--mm-surface-2:#26232D;--mm-encre:#F3F0EA;--mm-doux:#ADA8B8;--mm-trait:#34303C;--mm-trait-champ:#7E7A8A;--mm-action:#F3F0EA;--mm-sur-action:#121016;--mm-ok:#5FE3B2;--mm-ok-pale:#173A27;--mm-ko:#F2A099;--mm-ko-pale:#3A1F1D;--mm-focus:#F3F0EA}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--mm-fond);color:var(--mm-encre);font:16px/1.5 "Geist","Segoe UI",Roboto,system-ui,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.mm{max-width:760px;margin:0 auto;padding:24px 16px 48px}
+.mm-tete{margin-bottom:22px}
+.mm-etiquette{font-size:13px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--mm-doux)}
+.mm-mode{display:inline-block;margin-right:8px;padding:5px 11px;border-radius:7px;background:#6B4EFF;color:#fff;font:700 15px/1.2 "Geist",system-ui,sans-serif;letter-spacing:0;text-transform:none}
+.mm-tete h1{margin:6px 0 0;font-size:clamp(34px,6vw,48px);line-height:1.02;letter-spacing:-.035em;font-weight:700}
+.mm-carte{background:var(--mm-surface);border:1px solid var(--mm-trait);border-radius:22px;padding:22px;margin-bottom:16px}
+.mm-carte h2{margin:0 0 10px;font-size:1.5rem;line-height:1.1;letter-spacing:-.02em}
+.mm-carte p{margin:0 0 10px}
+.mm-doux{color:var(--mm-doux)}
+.mm-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:999px;border:2px solid var(--mm-action);background:var(--mm-action);color:var(--mm-sur-action);font-family:inherit;font-weight:700;font-size:16px;line-height:1.2;cursor:pointer;touch-action:manipulation}
+.mm-btn.mm-second{background:transparent;color:var(--mm-encre)}
+.mm-btn:disabled{opacity:.4;cursor:not-allowed}
+.mm-petit{min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--mm-encre);background:transparent;color:var(--mm-encre);font-family:inherit;font-weight:600;font-size:14px;line-height:1.2;cursor:pointer}
+.mm :focus-visible{outline:3px solid var(--mm-focus);outline-offset:2px}
+.mm-rang{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.mm-global{display:flex;align-items:center;gap:14px;margin:4px 0 14px}
+.mm-piste{flex:1;height:14px;background:var(--mm-surface-2);border:1.5px solid var(--mm-encre);border-radius:999px;overflow:hidden}
+.mm-plein{height:100%;background:var(--mm-signal)}
+.mm-pct{font-size:28px;font-weight:700;line-height:1}
+.mm-comp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:14px 0;border-top:1px solid var(--mm-trait)}
+.mm-nom{font-weight:700}
+.mm-nom small{font-weight:400;color:var(--mm-doux)}
+.mm-suite{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:7px;background:var(--mm-jaune);color:#111014;font-size:13px;font-weight:600}
+.mm-niv{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mm-cases{display:flex;gap:4px}
+.mm-case{width:26px;height:14px;border-radius:4px;background:var(--mm-surface-2);border:1.5px solid var(--mm-trait)}
+.mm-case.mm-on{background:var(--mm-signal);border-color:var(--mm-encre)}
+.mm-case.mm-cible{border-width:2.5px;border-color:var(--mm-encre)}
+.mm-libniv{font-size:14px;color:var(--mm-doux)}
+.mm-comp .mm-petit{grid-column:2;grid-row:1/3}
+.mm-legende{margin:10px 0 0;padding-left:18px;color:var(--mm-doux);font-size:15px}
+.mm-legende li{margin:3px 0}
+.mm-avance{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--mm-doux);margin-bottom:10px}
+.mm-theme{display:inline-block;padding:2px 10px;border-radius:7px;border:1.5px solid var(--mm-encre);font-size:13px;font-weight:600}
+.mm-q{font-size:1.2rem;font-weight:700;line-height:1.35;margin:14px 0 16px}
+.mm-cas{background:var(--mm-surface-2);border-radius:14px;padding:12px 14px;margin-top:12px}
+.mm-choix{display:grid;gap:10px}
+.mm-c{text-align:left;width:100%;min-height:52px;padding:12px 16px;border-radius:14px;border:1.5px solid var(--mm-trait-champ);background:var(--mm-surface);color:var(--mm-encre);font-family:inherit;font-size:16px;line-height:1.35;cursor:pointer}
+.mm-c.mm-sel{border:2.5px solid var(--mm-encre);background:var(--mm-surface-2)}
+.mm-c.mm-juste{border:2.5px solid var(--mm-ok);background:var(--mm-ok-pale)}
+.mm-c.mm-faux{border:2.5px solid var(--mm-ko);background:var(--mm-ko-pale)}
+.mm-item{display:grid;gap:6px;padding:10px 0;border-top:1px solid var(--mm-trait)}
+.mm-item:first-child{border-top:0}
+.mm select{width:100%;min-height:48px;padding:8px 12px;border-radius:14px;border:1.5px solid var(--mm-trait-champ);background:var(--mm-surface);color:var(--mm-encre);font-family:inherit;font-size:16px}
+.mm select.mm-juste{border:2.5px solid var(--mm-ok)} .mm select.mm-faux{border:2.5px solid var(--mm-ko)}
+.mm-attendu{font-size:14px;font-weight:600;color:var(--mm-ok)}
+.mm-retour{border-radius:14px;padding:14px 16px;margin-top:16px}
+.mm-retour.mm-ok{background:var(--mm-ok-pale)} .mm-retour.mm-ko{background:var(--mm-ko-pale)}
+.mm-retour strong{display:block}
+.mm-retour.mm-ok strong{color:var(--mm-ok)} .mm-retour.mm-ko strong{color:var(--mm-ko)}
+.mm-retour p{margin:6px 0 0}
+.mm-indice{margin-top:12px;padding:10px 14px;border-left:4px solid var(--mm-encre);background:var(--mm-surface-2);border-radius:8px}
+.mm-rappel li{margin:6px 0}
+.mm-changes{list-style:none;padding:0;margin:8px 0}
+.mm-changes li{padding:8px 0;border-top:1px solid var(--mm-trait)}
+.mm-ens{margin-top:24px;font-size:14px;color:var(--mm-doux)}
+.mm-ens .mm-rang{margin-top:8px}
+/* Carte des notions (26.12.2026), affichée seulement si le chapitre déclare des prérequis ou des leçons */
+.mm-graphe{position:relative;margin:6px 0 4px;padding:4px 0}
+.mm-graphe svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.mm-graphe path{fill:none;stroke:var(--mm-trait-champ);stroke-width:1.5}
+.mm-couche{position:relative;display:flex;justify-content:center;gap:10px;margin:0 0 26px}
+.mm-couche:last-of-type{margin-bottom:0}
+.mm-noeud{flex:0 1 200px;min-height:58px;padding:9px 10px;border-radius:14px;border:1.5px solid var(--mm-trait-champ);background:var(--mm-surface);color:var(--mm-encre);font-family:inherit;font-size:14px;font-weight:700;line-height:1.25;text-align:center;cursor:pointer;touch-action:manipulation}
+.mm-noeud small{display:block;margin-top:3px;font-size:12px;font-weight:500;color:var(--mm-doux)}
+.mm-noeud.mm-acquis{background:var(--mm-ok-pale);border-color:var(--mm-ok)}
+.mm-noeud.mm-acquis small{color:var(--mm-ok)}
+.mm-noeud.mm-encours{border:2.5px solid var(--mm-encre)}
+.mm-noeud.mm-verrou{background:var(--mm-surface-2);border-style:dashed;color:var(--mm-doux)}
+.mm-noeud[aria-pressed="true"]{outline:3px solid var(--mm-focus);outline-offset:2px}
+.mm-etats{display:flex;flex-wrap:wrap;gap:6px 16px;margin:14px 0 0;padding:0;list-style:none;font-size:13px;color:var(--mm-doux)}
+.mm-etats li{display:flex;align-items:center;gap:6px}
+.mm-pastille{display:inline-block;width:16px;height:12px;border-radius:4px;border:1.5px solid var(--mm-trait-champ);background:var(--mm-surface)}
+.mm-pastille.mm-acquis{background:var(--mm-ok-pale);border-color:var(--mm-ok)}
+.mm-pastille.mm-encours{border:2.5px solid var(--mm-encre)}
+.mm-pastille.mm-verrou{background:var(--mm-surface-2);border-style:dashed}
+.mm-detail{margin-top:16px;padding:16px;border-radius:14px;background:var(--mm-surface-2)}
+.mm-detail h3{margin:0 0 6px;font-size:1.15rem}
+.mm-detail p{margin:6px 0}
+.mm-lien{display:inline;padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
+.mm-lecon h3{margin:18px 0 6px;font-size:1rem;letter-spacing:.02em}
+.mm-lecon ul,.mm-lecon ol{margin:6px 0;padding-left:20px}
+.mm-lecon li{margin:6px 0}
+.mm-exemple{margin-top:10px;padding:14px 16px;border-radius:14px;background:var(--mm-surface-2)}
+@media (max-width:480px){.mm-noeud{font-size:13px;padding:8px 6px}.mm-couche{gap:6px}}
+@media (max-width:480px){.mm-case{width:18px}.mm-btn{width:100%}.mm-carte{padding:18px}}
+</style>
+</head>
+<body>
+<div class="mm">
+  <header class="mm-tete">
+    <div class="mm-etiquette"><span class="mm-mode">Mode maîtrise</span> 1re CFC</div>
+    <h1>Le bilan</h1>
+  </header>
+  <main id="mm-app"></main>
+  <footer class="mm-ens" id="mm-ens"></footer>
+</div>
+<script type="application/json" id="mm-donnees">{"titre":"Le bilan","classe":"1re CFC","cours":"cfc-comptabilite","chapitre":"c1","config":{"cible":3,"focus":2,"parFocus":4,"revisions":2,"ok2":3,"ok3":4},"competences":[{"id":"ro","nom":"Le rôle du bilan","pre":[],"rappel":["Le bilan montre le patrimoine de l'entreprise à une date précise.","Le total de l'actif est toujours égal au total du passif.","L'inventaire se fait avant le bilan. Il recense ce que l'entreprise possède et ce qu'elle doit."],"lecon":{"objectif":"Dire ce que montre un bilan et comment on le prépare.","points":["Le bilan est une photographie du patrimoine à un jour donné, par exemple le 31 décembre.","Avant de le dresser, on fait les inventaires. On recense tout ce que l'entreprise possède et tout ce qu'elle doit.","Les fonds utilisés viennent forcément de quelque part. L'actif et le passif ont donc toujours le même total."],"exemple":{"situation":"Une fleuriste prépare son bilan au 31 décembre.","etapes":["Elle compte sa caisse, relève ses comptes et dresse la liste de ses marchandises.","Elle note les factures que ses clients n'ont pas encore payées, puis celles qu'elle doit payer.","Elle place chaque élément à l'actif ou au passif. Les deux totaux sont égaux."]},"guide":{"id":"g-ro","q":"L'actif d'un bilan totalise 52'000.00. Quel est le total du passif ?","a":["52'000.00","0.00","26'000.00","104'000.00"],"h":"Pensez à la règle qui lie les deux côtés.","e":"Les deux côtés du bilan ont toujours le même total."}}},{"id":"ap","nom":"Actif et passif","pre":[],"rappel":["L'actif, à gauche, montre comment les fonds sont utilisés.","Le passif, à droite, montre d'où viennent les fonds.","Les dettes et l'apport du propriétaire sont au passif."],"lecon":{"objectif":"Placer un élément à l'actif ou au passif.","points":["L'actif, à gauche, montre l'emploi des fonds. L'argent, les créances, les marchandises, les machines.","Le passif, à droite, montre l'origine des fonds. Les dettes envers des tiers et l'apport du propriétaire.","Une créance est de l'argent que l'on va recevoir. Une dette est de l'argent que l'on va verser."],"exemple":{"situation":"Un garage a envoyé à un client une facture qui n'est pas encore payée.","etapes":["Le client doit de l'argent au garage.","Le garage va recevoir cette somme, il a une créance.","Une créance se place à l'actif, dans Créances clients."]},"guide":{"id":"g-ap","q":"Un café doit encore payer une livraison de grains de café. Où place-t-on cette facture ?","a":["Au passif, c'est une dette","À l'actif, c'est une créance","À l'actif, c'est un stock","Hors du bilan"],"h":"Le café va-t-il recevoir ou verser cet argent ?","e":"Le café va verser cette somme. C'est une dette, donc au passif."}}},{"id":"ma","nom":"Les masses du bilan","pre":["ap"],"rappel":["Les actifs circulants deviennent vite de l'argent. Les actifs immobilisés servent plus d'un an.","Les dettes à court terme se paient dans les douze mois. Au-delà, elles sont à long terme.","Le capital fait partie des capitaux propres."],"lecon":{"objectif":"Ranger un compte dans la bonne masse, dans le bon ordre.","points":["À l'actif, les actifs circulants (caisse, banque, créances, stock), puis les actifs immobilisés (mobilier, véhicules, immeubles).","Au passif, les capitaux étrangers à court terme, puis à long terme, et enfin les capitaux propres.","Les actifs vont du plus liquide au moins liquide. Les dettes vont de la plus exigible à la moins exigible."],"exemple":{"situation":"Une boulangerie possède un four utilisé depuis trois ans et un stock de farine.","etapes":["Le four sert plusieurs années. Il va dans les actifs immobilisés.","La farine sera vite utilisée puis vendue sous forme de pain. Elle va dans les actifs circulants.","Le stock est plus liquide que le four, il vient donc en premier."]},"guide":{"id":"g-ma","q":"Dans quelle masse range-t-on la camionnette de livraison d'un fleuriste ?","a":["Les actifs immobilisés","Les actifs circulants","Les capitaux propres","Les capitaux étrangers"],"h":"Combien de temps la camionnette va-t-elle servir ?","e":"Elle sert plus d'un an. C'est un actif immobilisé."}}},{"id":"fn","nom":"Fortune nette et découvert","pre":["ma"],"rappel":["Capitaux propres = actifs − capitaux étrangers.","Un résultat positif est une fortune nette, placée au passif.","Un résultat négatif est un découvert, placé à l'actif."],"lecon":{"objectif":"Calculer les capitaux propres et reconnaître un découvert.","points":["Les capitaux propres sont ce qui resterait au propriétaire après avoir payé toutes les dettes.","On calcule actifs − capitaux étrangers. Si le résultat est positif, c'est la fortune nette, au passif.","Si les dettes dépassent les actifs, c'est un découvert. On le place à l'actif pour que le bilan reste équilibré."],"exemple":{"situation":"Un atelier possède 40'000.00 d'actifs et doit 46'000.00.","etapes":["40'000.00 − 46'000.00 = −6'000.00.","Le résultat est négatif, les dettes dépassent les actifs.","Il y a un découvert de 6'000.00, placé à l'actif."]},"guide":{"id":"g-fn","q":"Les actifs valent 70'000.00 et les dettes 45'000.00. Que valent les capitaux propres ?","a":["25'000.00","115'000.00","45'000.00","70'000.00"],"h":"On retire les dettes des actifs.","e":"70'000.00 − 45'000.00 = 25'000.00."}}},{"id":"va","nom":"Les variations du bilan","pre":["ma"],"rappel":["Chaque opération touche au moins deux postes du bilan.","Une permutation change deux postes du même côté. Le total ne bouge pas.","Si l'actif et le passif varient ensemble, le total change."],"lecon":{"objectif":"Dire quel effet une opération a sur le bilan.","points":["On cherche d'abord les deux postes touchés, puis on dit si chacun augmente ou diminue.","Deux postes du même côté, l'un monte, l'autre descend. C'est une permutation, le total reste le même.","Un poste de l'actif et un poste du passif varient dans le même sens. Le total augmente ou diminue."],"exemple":{"situation":"Une librairie achète une étagère à crédit pour 900.00.","etapes":["Le mobilier augmente à l'actif.","La dette envers le vendeur augmente au passif.","Actif + et passif +, le total du bilan augmente de 900.00."]},"guide":{"id":"g-va","q":"Un client paie sa facture par virement bancaire. Quel est l'effet sur le total du bilan ?","a":["Il ne change pas","Il augmente","Il diminue","Il devient nul"],"h":"Les deux postes touchés sont Banque (n/avoir) et Créances clients.","e":"La banque augmente et la créance diminue. Ce sont deux actifs, le total reste le même."}}},{"id":"pl","nom":"Le plan comptable","pre":["ma"],"rappel":["Le premier chiffre d'un numéro de compte indique la classe.","Classe 1, les actifs. Classe 2, les passifs.","Plus le numéro est long, plus il est précis."],"lecon":{"objectif":"Lire un numéro de compte.","points":["Le plan comptable est la liste ordonnée de tous les comptes.","Le premier chiffre donne la classe, 1 pour les actifs, 2 pour les passifs, 3 pour les ventes, 5 pour les charges de personnel.","Chaque chiffre de plus précise. 1 la classe, 10 la masse, 100 le groupe, 1000 le compte Caisse."],"exemple":{"situation":"Une collègue vous demande ce qu'est le compte 1000.","etapes":["Le premier chiffre est 1, c'est un actif.","10 désigne les actifs circulants et 100 les liquidités.","1000 est le compte Caisse."]},"guide":{"id":"g-pl","q":"Un numéro de compte commence par 2. De quel côté du bilan se trouve ce compte ?","a":["Au passif","À l'actif","Des deux côtés","Il n'est pas au bilan"],"h":"Classe 1, les actifs. Et la classe 2 ?","e":"La classe 2 regroupe les passifs, dettes et capital."}}}],"questions":[{"id":"ro1","c":"ro","k":"b","q":"Que représente le bilan ?","a":["Le patrimoine de l'entreprise à un jour donné","Les charges et les produits de toute l'année","Les opérations dans l'ordre chronologique","La liste ordonnée de tous les comptes"],"e":"Le bilan est une photographie à une date précise. Les charges et les produits sont au compte de résultat.","w":{"1":"C'est le rôle du compte de résultat.","2":"C'est le rôle du journal.","3":"C'est le plan comptable."},"d":1},{"id":"ro2","c":"ro","k":"b","q":"Que fait-on juste avant de dresser le bilan ?","a":["Les inventaires","La publicité","Les salaires du mois suivant","Les commandes de l'année"],"e":"On recense d'abord tout ce que l'entreprise possède et tout ce qu'elle doit."},{"id":"ro3","c":"ro","k":"b","q":"Le passif d'un bilan totalise 87'400.00. Quel est le total de l'actif ?","a":["87'400.00","43'700.00","174'800.00","0.00"],"e":"Les deux côtés ont toujours le même total."},{"id":"ro4","c":"ro","k":"b","q":"À quoi sert un inventaire ?","a":["À recenser les biens et les dettes","À calculer les heures de travail","À fixer les prix de vente","À choisir les fournisseurs"],"e":"Sans inventaire, on ne sait pas quels montants inscrire au bilan."},{"id":"ro5","c":"ro","k":"t","q":"Un bilan montre 64'000.00 à l'actif et 61'500.00 au passif. Que pouvez-vous en conclure ?","a":["Il y a une erreur ou un oubli","L'entreprise a gagné 2'500.00","L'entreprise a perdu 2'500.00","Le bilan est correct et terminé"],"e":"Les deux totaux doivent être égaux. S'ils diffèrent, il manque un élément ou un montant est faux.","w":{"1":"Un bénéfice figure lui aussi dans le bilan. Les deux totaux restent égaux."}},{"id":"ro6","c":"ro","k":"t","q":"Un ami lit le bilan au 31 décembre pour connaître les ventes de l'année. Que lui répondez-vous ?","a":["Il doit lire le compte de résultat","Il doit additionner l'actif et le passif","Il doit lire la ligne Créances clients","Il doit attendre le prochain bilan"],"e":"Le bilan montre un patrimoine à un jour donné. Les ventes de l'année sont au compte de résultat."},{"id":"ro7","c":"ro","k":"t","q":"Une gérante dresse son bilan sans compter son stock. Quelle est la conséquence ?","a":["Le montant du stock risque d'être faux","Le bilan perd son total du passif","Les dettes disparaissent du bilan","Le stock passe dans les immobilisations"],"e":"Seul le comptage permet d'inscrire la bonne valeur."},{"id":"ro8","c":"ro","k":"t","q":"Deux bilans de la même entreprise, au 30 juin et au 31 décembre, sont différents. Comment l'expliquer ?","a":["Chaque bilan ne vaut que pour sa date","L'un des deux est forcément faux","Le plan comptable a dû changer","Le bilan se fait une fois tous les dix ans"],"e":"Chaque opération modifie le bilan. Une photographie prise six mois plus tard est donc différente."},{"id":"ap1","c":"ap","k":"b","type":"m","q":"Actif ou passif ? Classez chaque compte.","opts":["Actif","Passif"],"items":[["Caisse",0],["Dettes fournisseurs",1],["Véhicules",0],["Capital",1]],"e":"La caisse et les véhicules sont utilisés par l'entreprise. Les dettes et le capital disent d'où viennent les fonds.","d":1},{"id":"ap2","c":"ap","k":"b","q":"Que montre l'actif ?","a":["Comment les fonds sont utilisés","D'où viennent les fonds","Ce que l'entreprise doit","Ce que l'entreprise a vendu"],"e":"L'actif, à gauche, montre l'emploi des fonds."},{"id":"ap3","c":"ap","k":"b","q":"Que montre le passif ?","a":["D'où viennent les fonds","Comment les fonds sont utilisés","Ce que les clients doivent","Ce que l'entreprise a en stock"],"e":"Le passif, à droite, montre l'origine des fonds."},{"id":"ap4","c":"ap","k":"b","q":"Que sont les capitaux étrangers ?","a":["Les dettes envers des tiers","L'argent reçu d'un autre pays","L'apport du propriétaire","Les factures à encaisser"],"e":"Le mot étranger veut dire que ces fonds appartiennent à d'autres que le propriétaire.","w":{"1":"Étranger ne parle pas ici d'un pays, mais de personnes extérieures à l'entreprise."}},{"id":"ap5","c":"ap","k":"t","q":"Un hôtel a envoyé une facture à une agence, qui paiera dans 30 jours. Comment le bilan de l'hôtel le montre-t-il ?","a":["Une créance, à l'actif","Une dette, au passif","Une créance, au passif","Une dette, à l'actif"],"e":"L'hôtel va recevoir cet argent. C'est une créance, donc un actif."},{"id":"ap6","c":"ap","k":"t","q":"La même facture figure aussi au bilan de l'agence. Où ?","a":["Au passif, comme dette","À l'actif, comme créance","À l'actif, comme liquidité","Au passif, comme capital"],"e":"Ce qui est une créance pour l'hôtel est une dette pour l'agence.","h":"Mettez-vous à la place de l'agence."},{"id":"ap7","c":"ap","k":"t","q":"Une collègue place l'emprunt bancaire à l'actif, car l'argent est arrivé sur le compte. Que lui dites-vous ?","a":["L'emprunt est une dette, il va au passif","Elle a raison, l'argent est bien là","L'emprunt va dans la caisse","L'emprunt ne figure nulle part au bilan"],"e":"L'argent reçu est à l'actif, dans la banque. L'origine de cet argent, l'emprunt, est au passif."},{"id":"ap8","c":"ap","k":"t","q":"Le propriétaire apporte 15'000.00 sur le compte bancaire. Quels sont les deux postes touchés ?","a":["Banque à l'actif, Capital au passif","Banque au passif, Capital à l'actif","Banque et Capital, tous deux à l'actif","Banque et Capital, tous deux au passif"],"e":"L'argent est utilisé sur le compte (actif). Il vient du propriétaire (passif)."},{"id":"ma1","c":"ma","k":"b","type":"m","q":"Circulant ou immobilisé ? Classez chaque actif.","opts":["Actifs circulants","Actifs immobilisés"],"items":[["Stock de marchandises",0],["Mobilier",1],["Créances clients",0],["Véhicules",1]],"e":"Le stock et les créances deviennent vite de l'argent. Le mobilier et les véhicules servent plus d'un an.","d":1},{"id":"ma2","c":"ma","k":"b","q":"Dans quel ordre range-t-on les actifs ?","a":["Du plus liquide au moins liquide","Du moins liquide au plus liquide","Du plus grand au plus petit montant","Dans l'ordre alphabétique"],"e":"On commence par la caisse, la poste et la banque. On termine par les immobilisations."},{"id":"ma3","c":"ma","k":"b","q":"Dans quel ordre range-t-on les dettes ?","a":["De la plus exigible à la moins exigible","De la moins exigible à la plus exigible","Du plus petit au plus grand montant","De la plus récente à la plus ancienne"],"e":"On commence par ce qu'il faut payer le plus tôt."},{"id":"ma4","c":"ma","k":"b","q":"Une dette doit être remboursée dans huit mois. Dans quelle masse la range-t-on ?","a":["Capitaux étrangers à court terme","Capitaux étrangers à long terme","Capitaux propres","Actifs circulants"],"e":"Une dette à payer dans les douze mois est à court terme."},{"id":"ma5","c":"ma","k":"t","type":"m","q":"Classez chaque compte du passif.","opts":["Court terme","Long terme","Capitaux propres"],"items":[["Dettes fournisseurs",0],["Dettes hypothécaires",1],["Capital",2],["Banque (n/dette)",0]],"e":"Les fournisseurs et le découvert bancaire se paient vite. L'hypothèque se rembourse sur des années. Le capital vient du propriétaire."},{"id":"ma6","c":"ma","k":"t","q":"Un magasin d'informatique possède vingt ordinateurs à vendre et deux pour son bureau. Comment les ranger ?","a":["Vingt en stock, deux en immobilisations","Vingt-deux en stock de marchandises","Vingt-deux en immobilisations","Vingt en immobilisations, deux en stock"],"e":"C'est l'usage qui compte. Les ordinateurs à vendre sont des marchandises, ceux du bureau servent plusieurs années.","w":{"1":"Les deux ordinateurs du bureau ne sont pas destinés à la vente."}},{"id":"ma7","c":"ma","k":"t","q":"Une comptable place Véhicules avant Créances clients. Quelle règle a-t-elle oubliée ?","a":["Le plus liquide vient d'abord","Le plus cher vient d'abord","Le plus ancien vient d'abord","Le plus exigible vient d'abord"],"e":"Une créance devient de l'argent plus vite qu'un véhicule. Elle vient donc avant."},{"id":"ma8","c":"ma","k":"t","q":"Le compte bancaire d'un atelier est à découvert de 3'000.00. Où cela figure-t-il au bilan ?","a":["Dans les capitaux étrangers à court terme","Dans les actifs circulants, en négatif","Dans les actifs immobilisés","Dans les capitaux propres"],"e":"L'atelier doit cet argent à la banque. Le compte s'appelle alors Banque (n/dette)."},{"id":"fn1","c":"fn","k":"b","q":"Comment calcule-t-on les capitaux propres ?","a":["Actifs − capitaux étrangers","Actifs + capitaux étrangers","Capitaux étrangers − actifs","Actifs − stock"],"e":"On retire les dettes de ce que l'entreprise possède.","d":1},{"id":"fn2","c":"fn","k":"b","q":"Les actifs valent 90'000.00, les dettes 62'000.00. Quelle est la fortune nette ?","a":["28'000.00","152'000.00","62'000.00","90'000.00"],"e":"90'000.00 − 62'000.00 = 28'000.00.","w":{"1":"Vous avez additionné. On retire les dettes des actifs."}},{"id":"fn3","c":"fn","k":"b","q":"Quand y a-t-il un découvert ?","a":["Quand les dettes dépassent les actifs","Quand la caisse est vide depuis un mois","Quand le stock est trop grand","Quand un client paie en retard"],"e":"Le calcul actifs − dettes donne alors un nombre négatif."},{"id":"fn4","c":"fn","k":"b","q":"De quel côté du bilan place-t-on un découvert ?","a":["À l'actif","Au passif","Des deux côtés","Hors du bilan"],"e":"À l'actif, pour que les deux côtés gardent le même total."},{"id":"fn5","c":"fn","k":"t","q":"Actifs 38'000.00, capitaux étrangers 44'500.00. Quelle est la situation ?","a":["Découvert de 6'500.00, à l'actif","Découvert de 6'500.00, au passif","Fortune nette de 6'500.00, au passif","Fortune nette de 82'500.00, au passif"],"e":"38'000.00 − 44'500.00 = −6'500.00. Le résultat est négatif, c'est un découvert, placé à l'actif."},{"id":"fn6","c":"fn","k":"t","q":"Le bilan totalise 120'000.00. Les dettes à court terme valent 25'000.00, celles à long terme 55'000.00. Que vaut le capital ?","a":["40'000.00","95'000.00","65'000.00","80'000.00"],"e":"25'000.00 + 55'000.00 = 80'000.00 de dettes. 120'000.00 − 80'000.00 = 40'000.00.","w":{"1":"Vous avez oublié les dettes à long terme.","2":"Vous avez oublié les dettes à court terme.","3":"C'est le total des dettes. Il reste à le retirer des actifs."}},{"id":"fn7","c":"fn","k":"t","q":"Un entrepreneur dit que son capital de 30'000.00 est disponible dans la caisse. Que lui répondez-vous ?","a":["Le capital peut être investi dans d'autres actifs","Il a raison, capital et caisse sont identiques","Le capital se trouve toujours à la banque","Le capital est une dette envers un client"],"e":"Le capital dit d'où viennent les fonds. Ces fonds ont pu servir à acheter du mobilier ou des marchandises."},{"id":"fn8","c":"fn","k":"t","q":"Une entreprise emprunte 10'000.00, versés sur son compte. Que devient sa fortune nette ?","a":["Elle ne change pas","Elle augmente de 10'000.00","Elle diminue de 10'000.00","Elle devient un découvert"],"e":"Les actifs et les dettes augmentent du même montant. La différence reste la même."},{"id":"va1","c":"va","k":"b","q":"Un scooter est acheté à crédit. Quel est l'effet sur le bilan ?","a":["Actif + et passif +, le total augmente","Actif − et passif −, le total diminue","Actif + et actif −, le total reste le même","Passif + et passif −, le total reste le même"],"e":"Le scooter entre à l'actif et la dette augmente le passif.","d":1},{"id":"va2","c":"va","k":"b","q":"On retire 400.00 de la banque pour alimenter la caisse. Que se passe-t-il ?","a":["Le total du bilan ne change pas","Le total augmente de 400.00","Le total diminue de 400.00","Le total augmente de 800.00"],"e":"La caisse augmente, la banque diminue. C'est une permutation entre deux actifs."},{"id":"va3","c":"va","k":"b","q":"On paie une dette par la banque. Que devient le total du bilan ?","a":["Il diminue","Il augmente","Il ne change pas","Il double"],"e":"L'actif et le passif diminuent tous les deux."},{"id":"va4","c":"va","k":"b","q":"Qu'est-ce qu'une permutation ?","a":["Deux postes du même côté varient en sens inverse","L'actif et le passif augmentent ensemble","L'actif et le passif diminuent ensemble","Un seul poste du bilan varie pendant l'année"],"e":"L'un monte, l'autre descend du même montant. Le total ne bouge pas."},{"id":"va5","c":"va","k":"t","type":"m","q":"Quel est l'effet de chaque opération sur le total du bilan ?","opts":["Le total augmente","Le total diminue","Le total ne change pas"],"items":[["Achat de mobilier payé par la banque",2],["Achat de marchandises à crédit",0],["Paiement d'un fournisseur par la poste",1],["Un client paie sa facture en espèces",2]],"e":"Mobilier contre banque et caisse contre créance sont des permutations. L'achat à crédit augmente les deux côtés, le paiement d'une dette les diminue."},{"id":"va6","c":"va","k":"t","q":"Le bilan totalise 50'000.00. L'entreprise achète une machine de 8'000.00 à crédit, puis paie 3'000.00 par la banque. Quel est le nouveau total ?","a":["55'000.00","58'000.00","47'000.00","61'000.00"],"e":"50'000.00 + 8'000.00 − 3'000.00 = 55'000.00.","w":{"1":"Vous avez oublié le paiement, qui diminue la banque et la dette."}},{"id":"va7","c":"va","k":"t","q":"Une dette envers un fournisseur est transformée en emprunt à long terme. Quel est l'effet ?","a":["Permutation de passifs, total inchangé","Permutation d'actifs, total inchangé","Actif + et passif +, le total augmente","Actif − et passif −, le total diminue"],"e":"Une dette diminue, une autre augmente. Les deux sont au passif."},{"id":"va8","c":"va","k":"t","q":"Un collègue dit que chaque achat augmente le total du bilan. Quel exemple prouve le contraire ?","a":["Un bureau payé aussitôt par la banque","Un bureau acheté à crédit à un fournisseur","Un stock acheté à crédit","Un véhicule financé par un emprunt"],"e":"Payé tout de suite, le bureau remplace de l'argent. Le total ne change pas. Dans les autres cas, une dette s'ajoute."},{"id":"pl1","c":"pl","k":"b","q":"Dans un numéro de compte, qu'indique le premier chiffre ?","a":["La classe","La masse","Le groupe","Le montant"],"e":"Le premier chiffre donne la classe, le deuxième précise la masse, le troisième le groupe.","d":1},{"id":"pl2","c":"pl","k":"b","q":"Que contient la classe 1 ?","a":["Les actifs","Les passifs","Les ventes","Les salaires"],"e":"Classe 1, les actifs. Classe 2, les passifs."},{"id":"pl3","c":"pl","k":"b","q":"Que contient la classe 2 ?","a":["Les passifs","Les actifs","Les charges de personnel","Le chiffre d'affaires"],"e":"Les capitaux étrangers et les capitaux propres se trouvent en classe 2."},{"id":"pl4","c":"pl","k":"b","q":"Qu'est-ce que le plan comptable ?","a":["La liste ordonnée de tous les comptes","Le programme financier de l'année à venir","Le résumé des opérations du mois","Le patrimoine à un jour donné"],"e":"Il permet de donner à chaque compte un numéro et une place."},{"id":"pl5","c":"pl","k":"t","q":"Le compte 1000 est la Caisse. À quoi correspond le nombre 10 ?","a":["À la masse des actifs circulants","À la classe des passifs","Au compte Banque","À la masse des immobilisations"],"e":"1 désigne la classe des actifs, 10 la masse des actifs circulants, 100 le groupe des liquidités."},{"id":"pl6","c":"pl","k":"t","q":"Une stagiaire cherche le numéro du compte Capital. Dans quelle classe doit-elle regarder ?","a":["La classe 2","La classe 1","La classe 3","La classe 5"],"e":"Le capital est au passif, donc en classe 2."},{"id":"pl7","c":"pl","k":"t","q":"Un compte porte un numéro qui commence par 5. Le trouve-t-on au bilan ?","a":["Non, c'est une charge de personnel","Oui, c'est un actif immobilisé","Oui, c'est une dette à court terme","Non, c'est un compte de vente"],"e":"Le bilan contient les classes 1 et 2. La classe 5 appartient au compte de résultat."},{"id":"pl8","c":"pl","k":"t","q":"Deux comptes ont des numéros qui commencent par 10. Que savez-vous d'eux ?","a":["Ils font partie des actifs circulants","Ils ont le même montant","Ils sont tous les deux des dettes","Ils font partie des immobilisations"],"e":"Le même début de numéro indique la même classe et la même masse."}],"cas_final":{"texte":"Situation fictive. Sami ouvre un petit café à Plainpalais. Au 31 mars, il possède 1'200.00 en caisse, 8'800.00 à la banque, 2'000.00 de marchandises et 18'000.00 de mobilier. Il doit 3'000.00 à ses fournisseurs et 12'000.00 à la banque, un emprunt à rembourser en cinq ans.","questions":[{"id":"fi1","c":"ap","k":"t","q":"Quel est le total de l'actif ?","a":["30'000.00","12'000.00","45'000.00","28'000.00"],"e":"1'200.00 + 8'800.00 + 2'000.00 + 18'000.00 = 30'000.00."},{"id":"fi2","c":"fn","k":"t","q":"Que vaut le capital de Sami ?","a":["15'000.00","30'000.00","27'000.00","18'000.00"],"e":"30'000.00 − 3'000.00 − 12'000.00 = 15'000.00."},{"id":"fi3","c":"ma","k":"t","q":"Dans quelle masse range-t-on l'emprunt ?","a":["Capitaux étrangers à long terme","Capitaux étrangers à court terme","Capitaux propres","Actifs immobilisés"],"e":"L'emprunt se rembourse en cinq ans, donc au-delà de douze mois."},{"id":"fi4","c":"va","k":"t","q":"Sami paie 1'000.00 à un fournisseur par la banque. Quel est le nouveau total du bilan ?","a":["29'000.00","30'000.00","31'000.00","28'000.00"],"e":"La banque et la dette diminuent de 1'000.00. Le total passe à 29'000.00."},{"id":"fi5","c":"va","k":"t","q":"Il achète ensuite une chaise de 200.00 payée en espèces. Que devient le total ?","a":["Il ne change pas","Il augmente de 200.00","Il diminue de 200.00","Il augmente de 400.00"],"e":"Le mobilier augmente, la caisse diminue. C'est une permutation d'actifs."}]}}</script>
+<script>
+(function(){
+"use strict";
+var CLE = "maitrise-le-bilan:v1";
+var D = JSON.parse(document.getElementById("mm-donnees").textContent);
+var COMPETENCES = D.competences, QUESTIONS = D.questions, CAS_FINAL = D.cas_final;
+var CFG = Object.assign({cible:3,focus:2,parFocus:3,revisions:2,ok2:2,ok3:3}, D.config || {});
+var CIBLE = CFG.cible, memoire = null;
+var LIBELLES = ["À découvrir","Premiers pas","En progrès","Acquis","Solide dans le temps","Validé à l'oral"];
+function lire(){ try { var s = localStorage.getItem(CLE); if (s) return JSON.parse(s); } catch(e){} return memoire; }
+function ecrire(){ memoire = S; try { localStorage.setItem(CLE, JSON.stringify(S)); } catch(e){} }
+function neuf(){ var a = {}; COMPETENCES.forEach(function(c){ a[c.id] = []; }); return {v:1, diag:false, att:a, seen:{}, off:0, final:null, lu:{}, dok:{}}; }
+var S = lire() || neuf();
+COMPETENCES.forEach(function(c){ if (!S.att[c.id]) S.att[c.id] = []; });
+if (!S.lu) S.lu = {}; if (!S.dok) S.dok = {};
+/* Carte des notions (26.12.2026). Active seulement si le chapitre déclare des prérequis (pre) ou des leçons (lecon). Sinon, rien ne change. */
+var CARTE = COMPETENCES.some(function(c){ return (c.pre && c.pre.length) || c.lecon; });
+var app = document.getElementById("mm-app");
+var PARID = {}; QUESTIONS.concat(CAS_FINAL ? CAS_FINAL.questions : []).forEach(function(q){ PARID[q.id] = q; });
+function aujourdhui(){ var d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000) + (S.off || 0); }
+function el(t, a, k){ var e = document.createElement(t); if (a) for (var n in a){ if (n === "text") e.textContent = a[n]; else if (n === "cls") e.className = a[n]; else if (n.slice(0,2) === "on") e.addEventListener(n.slice(2), a[n]); else e.setAttribute(n, a[n]); } (k || []).forEach(function(c){ if (c) e.appendChild(typeof c === "string" ? document.createTextNode(c) : c); }); return e; }
+function melange(a){ a = a.slice(); for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function comp(id){ for (var i = 0; i < COMPETENCES.length; i++) if (COMPETENCES[i].id === id) return COMPETENCES[i]; }
+function vider(){ app.innerHTML = ""; window.scrollTo(0, 0); }
+
+/* ---------- niveaux, recalculés à partir de l'historique ---------- */
+function niveau(cid){
+  var A = S.att[cid] || []; if (!A.length) return 0;
+  var ok = A.filter(function(x){ return x.ok; });
+  var jours = {}; ok.forEach(function(x){ jours[x.d] = 1; }); var nj = Object.keys(jours).length;
+  var der = A.slice(-4), taux = der.filter(function(x){ return x.ok; }).length / der.length;
+  var L = 0;
+  if (ok.length >= 1) L = 1;
+  if (ok.length >= CFG.ok2 && taux >= 0.5 && ok.some(function(x){ return !x.h; })) L = 2;
+  if (L >= 2 && nj >= 2 && taux >= 0.75 && ok.length >= CFG.ok3) L = 3;
+  if (L >= 3 && nj >= 3 && taux >= 0.75 && ok.some(function(x){ return x.k === "t" && !x.h; }) && ok.some(function(x){ return x.rv; })) L = 4;
+  return L;
+}
+function attendUnJour(cid){
+  var A = S.att[cid] || [], ok = A.filter(function(x){ return x.ok; }), jours = {}; ok.forEach(function(x){ jours[x.d] = 1; });
+  var der = A.slice(-4), taux = der.length ? der.filter(function(x){ return x.ok; }).length / der.length : 0, L = niveau(cid), nj = Object.keys(jours).length;
+  return (L === 2 && nj < 2 && taux >= 0.75 && ok.length >= CFG.ok3) || (L === 3 && nj < 3 && taux >= 0.75);
+}
+function base(cid){ return niveau(cid) >= 2 || !!S.dok[cid]; }
+function ouvert(cid){ if (!CARTE) return true; return (S.att[cid] || []).length > 0 || (comp(cid).pre || []).every(base); }  /* une notion déjà travaillée reste ouverte (progressions antérieures à la carte) */
+function ouverts(){ var o = {}; COMPETENCES.forEach(function(c){ o[c.id] = ouvert(c.id); }); return o; }
+var PROF = {}; function prof(cid){ if (PROF[cid] !== undefined) return PROF[cid]; PROF[cid] = 0; var p = comp(cid).pre || []; var m = p.length ? 1 + Math.max.apply(null, p.map(prof)) : 0; PROF[cid] = m; return m; }
+function etatNotion(cid){ var L = niveau(cid); if (L >= CIBLE) return "acquis"; if (L >= 1 || S.dok[cid]) return "encours"; return ouvert(cid) ? "dispo" : "verrou"; }
+var LIB_ETAT = {acquis:"Acquis", encours:"En cours", dispo:"Disponible", verrou:"À débloquer"};
+function debloque(cid){ return COMPETENCES.filter(function(c){ return (c.pre || []).indexOf(cid) >= 0; }); }
+function niveaux(){ var o = {}; COMPETENCES.forEach(function(c){ o[c.id] = niveau(c.id); }); return o; }
+function noter(q, ok, o){ S.att[q.c].push({d:aujourdhui(), ok:ok, k:q.k, h:!!o.h, rv:!!o.rv}); S.seen[q.id] = aujourdhui(); ecrire(); }
+
+/* ---------- choix des questions ---------- */
+function reserve(cid){ return QUESTIONS.filter(function(q){ return q.c === cid; }); }
+function choisir(cid, n, exclure){
+  var L = niveau(cid), t = aujourdhui();
+  var p = melange(reserve(cid).filter(function(q){ return !exclure[q.id]; })).sort(function(a, b){
+    var sa = S.seen[a.id] === undefined ? -1 : S.seen[a.id], sb = S.seen[b.id] === undefined ? -1 : S.seen[b.id];
+    var ta = sa === t ? 1 : 0, tb = sb === t ? 1 : 0; if (ta !== tb) return ta - tb;
+    var ka = L < 2 ? (a.k === "b" ? 0 : 1) : (a.k === "t" ? 0 : 1), kb = L < 2 ? (b.k === "b" ? 0 : 1) : (b.k === "t" ? 0 : 1); if (ka !== kb) return ka - kb;
+    return sa - sb;
+  });
+  var r = p.slice(0, n); r.sort(function(a, b){ return (a.k === "b" ? 0 : 1) - (b.k === "b" ? 0 : 1); });
+  r.forEach(function(q){ exclure[q.id] = 1; }); return r;
+}
+function dernierJour(cid){ var A = S.att[cid]; return A.length ? A[A.length - 1].d : -1; }
+function seance(seule){
+  var lv = niveaux(), ex = {}, focus = [];
+  if (seule) focus = [seule];
+  else {
+    var ordre = COMPETENCES.slice();
+    if (CARTE) ordre = ordre.filter(function(c){ return ouvert(c.id); }).sort(function(a, b){ return ((lv[a.id] > 0 ? 0 : 1) - (lv[b.id] > 0 ? 0 : 1)) || (prof(a.id) - prof(b.id)) || (COMPETENCES.indexOf(a) - COMPETENCES.indexOf(b)); });
+    ordre.forEach(function(c){ if (focus.length < CFG.focus && lv[c.id] < CIBLE) focus.push(c.id); });
+    if (!focus.length){ var bas = COMPETENCES.filter(function(c){ return ouvert(c.id); }).sort(function(a, b){ return lv[a.id] - lv[b.id]; })[0]; if (lv[bas.id] < 4) focus = [bas.id]; }
+  }
+  var par = seule ? 6 : (focus.length === 1 ? CFG.parFocus * CFG.focus : CFG.parFocus);
+  var groupes = focus.map(function(f){ return choisir(f, par, ex).map(function(q){ return {q:q, rv:false}; }); });
+  var items = [], mx = Math.max.apply(null, groupes.map(function(g){ return g.length; }).concat([0]));
+  for (var i = 0; i < mx; i++) groupes.forEach(function(g){ if (g[i]) items.push(g[i]); });
+  var autres = COMPETENCES.filter(function(c){ return focus.indexOf(c.id) < 0 && S.att[c.id].length; }).sort(function(a, b){ return dernierJour(a.id) - dernierJour(b.id); });
+  var nrev = focus.length ? CFG.revisions : 8, rev = [], k = 0;
+  while (rev.length < nrev && autres.length && k < 20){ var c = autres[k % autres.length]; var pris = choisir(c.id, 1, ex); if (pris.length) rev.push(pris[0]); k++; }
+  var R = rev.map(function(q){ return {q:q, rv:true}; });
+  if (!focus.length) return {focus:[], items:melange(R)};
+  R.forEach(function(r, j){ var pos = Math.round((j + 1) * items.length / (R.length + 1)) + j; items.splice(Math.min(pos, items.length), 0, r); });
+  return {focus:focus, items:items};
+}
+
+/* ---------- carte des compétences ---------- */
+function cases(L){ var d = el("div", {cls:"mm-cases", "aria-hidden":"true"}); for (var i = 1; i <= 5; i++) d.appendChild(el("span", {cls:"mm-case" + (i <= L ? " mm-on" : "") + (i === CIBLE ? " mm-cible" : "")})); return d; }
+function accueil(msg){
+  vider(); var lv = niveaux();
+  if (!S.diag){
+    app.appendChild(el("section", {cls:"mm-carte"}, [
+      el("h2", {text:"Où en êtes-vous\u00a0?"}),
+      el("p", {text:"Ce parcours vous fait travailler les " + COMPETENCES.length + " compétences du chapitre jusqu'à ce qu'elles soient acquises, en quelques séances de dix minutes."}),
+      el("p", {text:"On commence par " + COMPETENCES.length + " questions, une par compétence, pour voir ce que vous savez déjà. Répondez seul·e, sans votre dossier. Se tromper ici n'a aucune conséquence."}),
+      CARTE ? el("p", {text:"Les notions du chapitre forment une carte. Chacune s'appuie sur les précédentes. Ce que vous savez déjà ouvre directement les notions suivantes, et chaque nouvelle notion commence par une courte leçon."}) : null,
+      el("div", {cls:"mm-rang"}, [el("button", {cls:"mm-btn", type:"button", text:"Commencer le diagnostic →", onclick:diagnostic})])
+    ])); outils(); return;
+  }
+  var somme = 0; COMPETENCES.forEach(function(c){ somme += Math.min(lv[c.id], CIBLE); });
+  var pct = Math.round(somme / (COMPETENCES.length * CIBLE) * 100);
+  var tout = COMPETENCES.every(function(c){ return lv[c.id] >= CIBLE; });
+  var s = seance(null);
+  var carte = el("section", {cls:"mm-carte"});
+  if (msg) carte.appendChild(el("p", {text:msg}));
+  carte.appendChild(el("h2", {text:CARTE ? "Ma carte des notions" : "Ma carte de compétences"}));
+  carte.appendChild(el("div", {cls:"mm-global"}, [el("div", {cls:"mm-piste", role:"img", "aria-label":"Objectif du chapitre atteint à " + pct + " %"}, [el("div", {cls:"mm-plein", style:"width:" + pct + "%"})]), el("span", {cls:"mm-pct", text:pct + " %"})]));
+  if (CARTE){ carte.appendChild(graphe(s)); carte.appendChild(el("h3", {style:"margin:22px 0 0;font-size:1.1rem", text:"Mes niveaux"})); }
+  COMPETENCES.forEach(function(c){
+    var L = lv[c.id], ouv = ouvert(c.id);
+    var nom = el("div", {cls:"mm-nom"}, [c.nom + " ", c.cours ? el("small", {text:"(cours " + c.cours + ")"}) : null]);
+    if (s.focus.indexOf(c.id) >= 0) nom.appendChild(el("span", {cls:"mm-suite", text:"prochaine séance"}));
+    carte.appendChild(el("div", {cls:"mm-comp"}, [
+      nom,
+      ouv ? el("button", {cls:"mm-petit", type:"button", text:"S'entraîner", "aria-label":"S'entraîner, " + c.nom, onclick:function(){ lancer(c.id); }})
+          : el("span", {cls:"mm-libniv", style:"grid-column:2;grid-row:1/3", text:"À débloquer"}),
+      el("div", {cls:"mm-niv"}, [cases(L), el("span", {cls:"mm-libniv", text:"Niveau " + L + " sur 5, " + LIBELLES[L].toLowerCase()})])
+    ]));
+  });
+  var bf = el("button", {cls:"mm-btn mm-second", type:"button", text:tout ? "Évaluation finale →" : "Évaluation finale (à débloquer)", onclick:finale});
+  if (!tout || !CAS_FINAL){ bf.disabled = true; bf.title = "Toutes les compétences doivent atteindre le niveau " + CIBLE + "."; }
+  carte.appendChild(el("div", {cls:"mm-rang"}, [el("button", {cls:"mm-btn", type:"button", text:"Séance du jour →", onclick:function(){ lancer(null); }}), bf]));
+  if (S.final && S.final.ok) carte.appendChild(el("p", {cls:"mm-doux", style:"margin-top:12px", text:"Évaluation finale réussie (" + S.final.score + " sur " + S.final.sur + "). Continuez les séances pour garder vos acquis."}));
+  app.appendChild(carte);
+  if (CARTE) tracerLiens();
+  var leg = el("ul", {cls:"mm-legende"});
+  [["1","au moins une bonne réponse"],["2",CFG.ok2 + " bonnes réponses, dont une sans indice"],["3","réussi lors de deux jours différents, avec au moins " + CFG.ok3 + " bonnes réponses. C'est l'objectif du chapitre (case bordée de noir)"],["4","réussi lors de trois jours différents, avec une question difficile et une révision"],["5","validé à l'oral avec votre enseignant"]].forEach(function(x){ leg.appendChild(el("li", {text:"Niveau " + x[0] + ", " + x[1] + "."})); });
+  app.appendChild(el("section", {cls:"mm-carte"}, [el("h2", {text:"Comment monter de niveau\u00a0?"}), el("p", {cls:"mm-doux", text:"Les niveaux se gagnent en répondant juste plusieurs fois, sur plusieurs jours. Des questions sur les compétences déjà travaillées reviennent sans prévenir. Si vous ne les réussissez plus, le niveau redescend. Votre progression reste sur cet appareil. Pour la reprendre ailleurs, utilisez «\u00a0Transférer ma progression\u00a0» sur l'accueil du site."}), leg]));
+  outils();
+}
+
+/* ---------- carte des notions (graphe des prérequis) ---------- */
+var CHOIX = null;
+function graphe(s){
+  var g = el("div", {cls:"mm-graphe", id:"mm-graphe"}), couches = [];
+  COMPETENCES.forEach(function(c){ var p = prof(c.id); (couches[p] = couches[p] || []).push(c); });
+  /* ordre dans chaque rangée selon la position moyenne des prérequis, pour éviter que les liens se croisent */
+  var pos = {};
+  couches.forEach(function(couche, k){
+    if (k > 0) couche.sort(function(a, b){
+      function m(c){ var p = (c.pre || []).filter(function(x){ return pos[x] !== undefined; }); return p.length ? p.reduce(function(s, x){ return s + pos[x]; }, 0) / p.length : 0.5; }
+      return m(a) - m(b);
+    });
+    couche.forEach(function(c, i){ pos[c.id] = (i + 0.5) / couche.length; });
+  });
+  if (!CHOIX || !comp(CHOIX)) CHOIX = s.focus[0] || COMPETENCES[0].id;
+  g.appendChild(document.createElementNS("http://www.w3.org/2000/svg", "svg")).setAttribute("aria-hidden", "true");
+  couches.forEach(function(couche){
+    var r = el("div", {cls:"mm-couche"});
+    couche.forEach(function(c){
+      var e = etatNotion(c.id);
+      r.appendChild(el("button", {cls:"mm-noeud mm-" + e, type:"button", "data-id":c.id, "aria-pressed":String(c.id === CHOIX), "aria-label":c.nom + ", " + LIB_ETAT[e], onclick:function(){ CHOIX = c.id; Array.prototype.forEach.call(document.querySelectorAll(".mm-noeud"), function(x){ x.setAttribute("aria-pressed", String(x.getAttribute("data-id") === c.id)); }); var ancien = document.querySelector(".mm-detail"); if (ancien) ancien.parentNode.replaceChild(detail(c.id), ancien); }}, [c.nom, el("small", {text:(e === "verrou" ? "🔒 " : e === "acquis" ? "✓ " : "") + LIB_ETAT[e]})]));
+    });
+    g.appendChild(r);
+  });
+  var bloc = el("div", {}, [g]);
+  var leg = el("ul", {cls:"mm-etats", "aria-label":"Légende"});
+  ["acquis","encours","dispo","verrou"].forEach(function(e){ leg.appendChild(el("li", {}, [el("span", {cls:"mm-pastille mm-" + e, "aria-hidden":"true"}), LIB_ETAT[e]])); });
+  bloc.appendChild(leg);
+  bloc.appendChild(detail(CHOIX));
+  return bloc;
+}
+function nomsListe(l){ return l.map(function(c){ return c.nom; }).join(", "); }
+function detail(cid){
+  var c = comp(cid), e = etatNotion(cid), d = el("div", {cls:"mm-detail", "aria-live":"polite"});
+  d.appendChild(el("span", {cls:"mm-theme", text:LIB_ETAT[e]}));
+  d.appendChild(el("h3", {style:"margin-top:10px", text:c.nom}));
+  if (c.lecon && c.lecon.objectif) d.appendChild(el("p", {text:"Objectif. " + c.lecon.objectif}));
+  var pre = (c.pre || []).map(comp);
+  if (pre.length) d.appendChild(el("p", {cls:"mm-doux", text:"S'appuie sur " + nomsListe(pre) + "."}));
+  var sui = debloque(cid);
+  if (sui.length) d.appendChild(el("p", {cls:"mm-doux", text:"Ouvre ensuite " + nomsListe(sui) + "."}));
+  if (e === "verrou"){
+    var manque = pre.filter(function(p){ return !base(p.id); });
+    d.appendChild(el("p", {text:"Pour l'ouvrir, atteignez le niveau 2 en " + nomsListe(manque) + "."}));
+  } else {
+    var rang = el("div", {cls:"mm-rang", style:"margin-top:10px"});
+    if (c.lecon) rang.appendChild(el("button", {cls:"mm-petit", type:"button", text:S.lu[cid] !== undefined ? "Revoir la leçon" : "Voir la leçon", onclick:function(){ lecon(cid, true); }}));
+    rang.appendChild(el("button", {cls:"mm-petit", type:"button", text:"S'entraîner sur cette notion", onclick:function(){ lancer(cid); }}));
+    d.appendChild(rang);
+  }
+  return d;
+}
+function tracerLiens(){
+  var g = document.getElementById("mm-graphe"); if (!g) return;
+  var svg = g.querySelector("svg"), b = g.getBoundingClientRect(); svg.innerHTML = "";
+  COMPETENCES.forEach(function(c){
+    var n = g.querySelector('[data-id="' + c.id + '"]'); if (!n) return; var r = n.getBoundingClientRect();
+    (c.pre || []).forEach(function(pid){
+      var m = g.querySelector('[data-id="' + pid + '"]'); if (!m) return; var q = m.getBoundingClientRect();
+      var x1 = q.left + q.width / 2 - b.left, y1 = q.bottom - b.top, x2 = r.left + r.width / 2 - b.left, y2 = r.top - b.top, ym = (y1 + y2) / 2;
+      var path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      path.setAttribute("d", "M" + x1 + " " + y1 + " C" + x1 + " " + ym + " " + x2 + " " + ym + " " + x2 + " " + y2); svg.appendChild(path);
+    });
+  });
+}
+addEventListener("resize", function(){ if (!R) tracerLiens(); });
+function lecon(cid, seule){
+  vider(); var c = comp(cid), L = c.lecon; S.lu[cid] = aujourdhui(); ecrire();
+  var pts = el("ul"); L.points.forEach(function(t){ pts.appendChild(el("li", {text:t})); });
+  var et = el("ol"); L.exemple.etapes.forEach(function(t){ et.appendChild(el("li", {text:t})); });
+  var carte = el("section", {cls:"mm-carte mm-lecon"}, [
+    R && !seule ? el("div", {cls:"mm-avance"}, [el("span", {text:"Nouvelle notion"}), el("span", {text:"Leçon"})]) : null,
+    el("span", {cls:"mm-theme", text:c.nom}),
+    el("h2", {style:"margin-top:12px", text:"Ce que vous allez apprendre"}),
+    el("p", {text:L.objectif}),
+    el("h3", {text:"L'essentiel"}), pts,
+    el("h3", {text:"Exemple commenté"}),
+    el("div", {cls:"mm-exemple"}, [el("p", {style:"font-weight:600", text:L.exemple.situation}), et]),
+    L.guide && !seule ? el("p", {cls:"mm-doux", style:"margin-top:14px", text:"À vous maintenant. La première question est accompagnée d'un indice."}) : null
+  ]);
+  var b = seule ? el("button", {cls:"mm-btn", type:"button", text:"Retour à ma carte →", onclick:function(){ accueil(); }})
+                : el("button", {cls:"mm-btn", type:"button", text:"J'ai compris, à moi →", onclick:function(){ R.i++; var n2 = R.items[R.i]; if (n2 && n2.guidee) R.indice = true; suivante(); }});
+  carte.appendChild(el("div", {cls:"mm-rang"}, [b]));
+  app.appendChild(carte); b.focus();
+}
+
+/* ---------- moteur des questions ---------- */
+var R = null;
+function diagnostic(){
+  var items = COMPETENCES.map(function(c){ return {q:QUESTIONS.filter(function(x){ return x.c === c.id && x.d; })[0], rv:false}; }).filter(function(it){ return it.q; });
+  R = {mode:"diag", items:items, i:0, ok:0, avant:niveaux(), ouv:ouverts(), serie:{}}; suivante();
+}
+function lancer(seule){
+  if (seule && !ouvert(seule)){ accueil("Cette notion est encore verrouillée."); return; }
+  var s = seance(seule);
+  if (!s.items.length){ accueil("Aucune question disponible pour le moment."); return; }
+  if (CARTE){
+    var avec = [], faite = {};
+    s.items.forEach(function(it){
+      var c = comp(it.q.c);
+      if (!it.rv && !faite[c.id] && c.lecon && S.lu[c.id] === undefined && !S.dok[c.id] && niveau(c.id) < 2){
+        faite[c.id] = 1; avec.push({lecon:c.id});
+        if (c.lecon.guide) avec.push({q:Object.assign({c:c.id, k:"b"}, c.lecon.guide), rv:false, guidee:true});
+      }
+      avec.push(it);
+    });
+    s.items = avec;
+  }
+  R = {mode:"seance", items:s.items, i:0, ok:0, avant:niveaux(), ouv:ouverts(), serie:{}, indice:false, pris:{}};
+  s.items.forEach(function(it){ if (it.q) R.pris[it.q.id] = 1; }); suivante();
+}
+function finale(){
+  var items = [];
+  COMPETENCES.forEach(function(c){ var p = reserve(c.id).filter(function(q){ return q.k === "t"; }); var q = melange(p).sort(function(a, b){ return (S.seen[a.id] === aujourdhui() ? 1 : 0) - (S.seen[b.id] === aujourdhui() ? 1 : 0); })[0]; if (q) items.push({q:q, rv:true}); });
+  items = melange(items);
+  CAS_FINAL.questions.forEach(function(q){ items.push({q:q, rv:true, cas:true}); });
+  R = {mode:"finale", items:items, i:0, ok:0, avant:niveaux(), serie:{}}; suivante();
+}
+function nbQuestions(){ return R.items.filter(function(x){ return x.q; }).length; }
+function suivante(){ if (R.i >= R.items.length){ bilan(); return; } var it = R.items[R.i]; if (it.lecon) lecon(it.lecon, false); else if (it.rappel) rappel(it.rappel, it.base); else question(it); }
+function rappel(cid, bas){
+  vider(); var c = comp(cid), ul = el("ul", {cls:"mm-rappel"}); c.rappel.forEach(function(t){ ul.appendChild(el("li", {text:t})); });
+  app.appendChild(el("section", {cls:"mm-carte"}, [
+    el("span", {cls:"mm-theme", text:c.nom}),
+    el("h2", {style:"margin-top:12px", text:"Petit rappel avant de continuer"}),
+    el("p", {cls:"mm-doux", text:"Deux erreurs de suite sur cette compétence. Relisez l'essentiel, puis réessayez."}), ul,
+    bas ? el("p", {text:"Cette notion s'appuie sur «\u00a0" + comp(bas).nom + "\u00a0». La prochaine question vérifie cette base."}) : null,
+    el("div", {cls:"mm-rang"}, [el("button", {cls:"mm-btn", type:"button", text:"J'ai lu, je continue →", onclick:function(){ R.i++; suivante(); }})])
+  ]));
+  app.querySelector(".mm-btn").focus();
+}
+function question(it){
+  vider(); var q = it.q, c = comp(q.c), total = nbQuestions();
+  var n = R.items.slice(0, R.i + 1).filter(function(x){ return x.q; }).length;
+  var titre = R.mode === "diag" ? "Diagnostic" : R.mode === "finale" ? "Évaluation finale" : "Séance";
+  var carte = el("section", {cls:"mm-carte"});
+  carte.appendChild(el("div", {cls:"mm-avance"}, [el("span", {text:titre}), el("span", {text:"Question " + n + " sur " + total})]));
+  carte.appendChild(el("span", {cls:"mm-theme", text:it.cas ? "Cas pratique" : c.nom}));
+  if (it.cas) carte.appendChild(el("div", {cls:"mm-cas", text:CAS_FINAL.texte}));
+  carte.appendChild(el("div", {cls:"mm-q", id:"mm-enonce", text:q.q}));
+  var etat = {sel:null, indice:false, fini:false}, zone, listes = [];
+  if (q.type === "m"){
+    zone = el("div");
+    q.items.forEach(function(item){
+      var s = el("select", {"aria-label":item[0]}); s.appendChild(el("option", {value:"", text:"Choisir…"}));
+      q.opts.forEach(function(o, oi){ s.appendChild(el("option", {value:String(oi), text:o})); });
+      s.addEventListener("change", pret); listes.push(s);
+      zone.appendChild(el("div", {cls:"mm-item"}, [el("span", {text:item[0]}), s]));
+    });
+  } else {
+    zone = el("div", {cls:"mm-choix", role:"radiogroup", "aria-labelledby":"mm-enonce"});
+    melange(q.a.map(function(t, i){ return i; })).forEach(function(i){
+      var b = el("button", {cls:"mm-c", type:"button", role:"radio", "aria-checked":"false", text:q.a[i], onclick:function(){
+        if (etat.fini) return; etat.sel = i;
+        Array.prototype.forEach.call(zone.children, function(x){ x.classList.remove("mm-sel"); x.setAttribute("aria-checked", "false"); });
+        b.classList.add("mm-sel"); b.setAttribute("aria-checked", "true"); pret();
+      }});
+      b.dataset.i = i; zone.appendChild(b);
+    });
+  }
+  carte.appendChild(zone);
+  var boite = el("div"); carte.appendChild(boite);
+  if (q.h && R.mode === "seance"){
+    if (R.indice || niveau(q.c) < 1){ etat.indice = true; boite.appendChild(el("div", {cls:"mm-indice", text:"Indice. " + q.h})); }
+    else boite.appendChild(el("button", {cls:"mm-petit", type:"button", style:"margin-top:12px", text:"Voir un indice", onclick:function(){ etat.indice = true; boite.innerHTML = ""; boite.appendChild(el("div", {cls:"mm-indice", text:"Indice. " + q.h})); }}));
+  }
+  var bSur = el("button", {cls:"mm-btn", type:"button", text:R.mode === "diag" ? "Valider" : "Valider, je suis sûr·e", onclick:function(){ valider(true); }});
+  var bPas = el("button", {cls:"mm-btn mm-second", type:"button", text:"Valider, pas sûr·e", onclick:function(){ valider(false); }});
+  bSur.disabled = true; bPas.disabled = true;
+  var actions = el("div", {cls:"mm-rang"}, [bSur, R.mode === "diag" ? null : bPas]);
+  carte.appendChild(actions);
+  var fb = el("div", {"aria-live":"polite"}); carte.appendChild(fb);
+  app.appendChild(carte);
+  function pret(){ var ok = q.type === "m" ? listes.every(function(s){ return s.value !== ""; }) : etat.sel !== null; bSur.disabled = !ok; bPas.disabled = !ok; }
+  function valider(sur){
+    if (etat.fini) return; etat.fini = true; actions.remove();
+    var ok, pourquoi = null;
+    if (q.type === "m"){
+      ok = true;
+      listes.forEach(function(s, ix){ var bon = Number(s.value) === q.items[ix][1]; s.disabled = true; s.classList.add(bon ? "mm-juste" : "mm-faux"); if (!bon){ ok = false; s.parentNode.appendChild(el("span", {cls:"mm-attendu", text:"Réponse attendue, " + q.opts[q.items[ix][1]]})); } });
+    } else {
+      ok = etat.sel === 0;
+      Array.prototype.forEach.call(zone.children, function(b){ b.disabled = true; var i = Number(b.dataset.i); if (i === 0) b.classList.add("mm-juste"); else if (i === etat.sel) b.classList.add("mm-faux"); });
+      if (!ok && q.w && q.w[etat.sel]) pourquoi = q.w[etat.sel];
+    }
+    noter(q, ok, {h:etat.indice, rv:it.rv});
+    if (R.mode === "diag" && ok){ S.dok[q.c] = 1; ecrire(); }
+    if (ok) R.ok++;
+    var r = el("div", {cls:"mm-retour " + (ok ? "mm-ok" : "mm-ko")}, [el("strong", {text:ok ? "Juste." : "Pas encore."})]);
+    if (pourquoi) r.appendChild(el("p", {text:"Votre réponse. " + pourquoi}));
+    r.appendChild(el("p", {text:q.e}));
+    if (!ok && sur && R.mode !== "diag") r.appendChild(el("p", {text:"Vous étiez sûr·e de vous. Lisez bien l'explication, ce genre d'erreur est souvent celui qu'on retient le mieux ensuite."}));
+    if (ok && !sur) r.appendChild(el("p", {text:"Juste, mais vous n'étiez pas sûr·e. Cette question reviendra pour consolider."}));
+    fb.appendChild(r);
+    R.indice = false;
+    if (R.mode === "seance" && !it.rv && !it.base){
+      R.serie[q.c] = ok ? 0 : (R.serie[q.c] || 0) + 1;
+      if (R.serie[q.c] >= 2){
+        R.serie[q.c] = 0;
+        var g = reserve(q.c).filter(function(x){ return !R.pris[x.id] && x.k === "b"; }), guidee = g.filter(function(x){ return x.h; })[0] || g[0];
+        var bas = null;
+        if (CARTE) (comp(q.c).pre || []).forEach(function(p){ if (niveau(p) < CIBLE && (!bas || niveau(p) < niveau(bas))) bas = p; });
+        var qb = bas ? reserve(bas).filter(function(x){ return !R.pris[x.id] && x.k === "b"; })[0] : null;
+        var ajout = [{rappel:q.c, base:qb ? bas : null}];
+        if (qb){ R.pris[qb.id] = 1; ajout.push({q:qb, rv:false, base:bas}); }
+        if (guidee){ R.pris[guidee.id] = 1; ajout.push({q:guidee, rv:false, guidee:true}); }
+        Array.prototype.splice.apply(R.items, [R.i + 1, 0].concat(ajout));
+      }
+    }
+    var b = el("button", {cls:"mm-btn", type:"button", text:R.i + 1 >= R.items.length ? "Voir le bilan →" : "Continuer →", onclick:function(){ R.i++; var n2 = R.items[R.i]; if (n2 && n2.guidee) R.indice = true; suivante(); }});
+    fb.appendChild(el("div", {cls:"mm-rang"}, [b])); b.focus();
+  }
+}
+function bilan(){
+  vider(); var apres = niveaux(), n = nbQuestions(), carte = el("section", {cls:"mm-carte"});
+  if (R.mode === "finale"){
+    var seuil = Math.ceil(n * 0.75), reussi = R.ok >= seuil;
+    S.final = {ok:reussi || !!(S.final && S.final.ok), score:R.ok, sur:n, d:aujourdhui()}; ecrire();
+    carte.appendChild(el("h2", {text:reussi ? "Chapitre validé" : "Pas encore validé"}));
+    carte.appendChild(el("p", {text:R.ok + " réponses justes sur " + n + ". Il en faut au moins " + seuil + "."}));
+    carte.appendChild(el("p", {text:reussi ? "Vous maîtrisez les compétences du chapitre. Le niveau 5 se valide à l'oral avec votre enseignant." : "Reprenez les séances du jour. L'évaluation finale reste disponible tant que vos compétences sont au niveau " + CIBLE + "."}));
+  } else {
+    if (R.mode === "diag"){ S.diag = true; ecrire(); }
+    carte.appendChild(el("h2", {text:R.mode === "diag" ? "Voici votre point de départ" : "Bilan de la séance"}));
+    carte.appendChild(el("p", {text:R.ok + " réponses justes sur " + n + "."}));
+    var ul = el("ul", {cls:"mm-changes"}), change = false;
+    COMPETENCES.forEach(function(c){ var a = R.avant[c.id], b = apres[c.id]; if (a !== b){ change = true; ul.appendChild(el("li", {text:c.nom + ", niveau " + a + " → " + b + (b > a ? ", en hausse" : ", en baisse")})); } });
+    if (change) carte.appendChild(ul); else if (R.mode !== "diag") carte.appendChild(el("p", {cls:"mm-doux", text:"Pas de changement de niveau cette fois."}));
+    if (CARTE){ var nouv = COMPETENCES.filter(function(c){ return !R.ouv[c.id] && ouvert(c.id); }); if (nouv.length) carte.appendChild(el("p", {style:"font-weight:600", text:(nouv.length > 1 ? "Nouvelles notions ouvertes, " : "Nouvelle notion ouverte, ") + nomsListe(nouv) + "."})); }
+    var attente = COMPETENCES.filter(function(c){ return attendUnJour(c.id); });
+    if (attente.length) carte.appendChild(el("p", {text:"Prêt pour le niveau suivant en " + attente.map(function(c){ return c.nom; }).join(", ") + ". Il faut le confirmer un autre jour. Revenez demain, la mémoire se consolide entre deux séances."}));
+  }
+  carte.appendChild(el("div", {cls:"mm-rang"}, [el("button", {cls:"mm-btn", type:"button", text:"Retour à ma carte →", onclick:function(){ R = null; accueil(); }})]));
+  app.appendChild(carte); carte.querySelector(".mm-btn").focus();
+}
+
+/* ---------- outils de l'enseignant, visibles seulement avec #enseignant à la fin de l'adresse ---------- */
+var confirmer = false;
+function outils(){
+  var f = document.getElementById("mm-ens"); f.innerHTML = "";
+  if (location.hash !== "#enseignant") return;
+  f.appendChild(el("p", {text:"Outils de démonstration. Progression enregistrée seulement dans ce navigateur. Jours simulés, " + (S.off || 0) + "."}));
+  f.appendChild(el("div", {cls:"mm-rang"}, [
+    el("button", {cls:"mm-petit", type:"button", text:"Simuler le jour suivant", onclick:function(){ S.off = (S.off || 0) + 1; ecrire(); accueil("Jour simulé, +" + S.off + "."); }}),
+    el("button", {cls:"mm-petit", type:"button", text:confirmer ? "Confirmer l'effacement" : "Effacer la progression", onclick:function(){ if (!confirmer){ confirmer = true; outils(); return; } S = neuf(); ecrire(); confirmer = false; accueil(); }})
+  ]));
+}
+addEventListener("hashchange", function(){ if (!R) outils(); });
+window.__mm = {etat:function(){ return S; }, niveau:niveau, parId:PARID, ouvert:ouvert, carte:CARTE};
+accueil();
+})();
+</script>
+</body>
+</html>

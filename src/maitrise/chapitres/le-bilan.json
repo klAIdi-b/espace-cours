@@ -1,0 +1,1050 @@
+{
+ "titre": "Le bilan",
+ "classe": "1re CFC",
+ "cours": "cfc-comptabilite",
+ "chapitre": "c1",
+ "config": {
+  "cible": 3,
+  "focus": 2,
+  "parFocus": 4,
+  "revisions": 2,
+  "ok2": 3,
+  "ok3": 4
+ },
+ "competences": [
+  {
+   "id": "ro",
+   "nom": "Le rôle du bilan",
+   "pre": [],
+   "rappel": [
+    "Le bilan montre le patrimoine de l'entreprise à une date précise.",
+    "Le total de l'actif est toujours égal au total du passif.",
+    "L'inventaire se fait avant le bilan. Il recense ce que l'entreprise possède et ce qu'elle doit."
+   ],
+   "lecon": {
+    "objectif": "Dire ce que montre un bilan et comment on le prépare.",
+    "points": [
+     "Le bilan est une photographie du patrimoine à un jour donné, par exemple le 31 décembre.",
+     "Avant de le dresser, on fait les inventaires. On recense tout ce que l'entreprise possède et tout ce qu'elle doit.",
+     "Les fonds utilisés viennent forcément de quelque part. L'actif et le passif ont donc toujours le même total."
+    ],
+    "exemple": {
+     "situation": "Une fleuriste prépare son bilan au 31 décembre.",
+     "etapes": [
+      "Elle compte sa caisse, relève ses comptes et dresse la liste de ses marchandises.",
+      "Elle note les factures que ses clients n'ont pas encore payées, puis celles qu'elle doit payer.",
+      "Elle place chaque élément à l'actif ou au passif. Les deux totaux sont égaux."
+     ]
+    },
+    "guide": {
+     "id": "g-ro",
+     "q": "L'actif d'un bilan totalise 52'000.00. Quel est le total du passif ?",
+     "a": [
+      "52'000.00",
+      "0.00",
+      "26'000.00",
+      "104'000.00"
+     ],
+     "h": "Pensez à la règle qui lie les deux côtés.",
+     "e": "Les deux côtés du bilan ont toujours le même total."
+    }
+   }
+  },
+  {
+   "id": "ap",
+   "nom": "Actif et passif",
+   "pre": [],
+   "rappel": [
+    "L'actif, à gauche, montre comment les fonds sont utilisés.",
+    "Le passif, à droite, montre d'où viennent les fonds.",
+    "Les dettes et l'apport du propriétaire sont au passif."
+   ],
+   "lecon": {
+    "objectif": "Placer un élément à l'actif ou au passif.",
+    "points": [
+     "L'actif, à gauche, montre l'emploi des fonds. L'argent, les créances, les marchandises, les machines.",
+     "Le passif, à droite, montre l'origine des fonds. Les dettes envers des tiers et l'apport du propriétaire.",
+     "Une créance est de l'argent que l'on va recevoir. Une dette est de l'argent que l'on va verser."
+    ],
+    "exemple": {
+     "situation": "Un garage a envoyé à un client une facture qui n'est pas encore payée.",
+     "etapes": [
+      "Le client doit de l'argent au garage.",
+      "Le garage va recevoir cette somme, il a une créance.",
+      "Une créance se place à l'actif, dans Créances clients."
+     ]
+    },
+    "guide": {
+     "id": "g-ap",
+     "q": "Un café doit encore payer une livraison de grains de café. Où place-t-on cette facture ?",
+     "a": [
+      "Au passif, c'est une dette",
+      "À l'actif, c'est une créance",
+      "À l'actif, c'est un stock",
+      "Hors du bilan"
+     ],
+     "h": "Le café va-t-il recevoir ou verser cet argent ?",
+     "e": "Le café va verser cette somme. C'est une dette, donc au passif."
+    }
+   }
+  },
+  {
+   "id": "ma",
+   "nom": "Les masses du bilan",
+   "pre": [
+    "ap"
+   ],
+   "rappel": [
+    "Les actifs circulants deviennent vite de l'argent. Les actifs immobilisés servent plus d'un an.",
+    "Les dettes à court terme se paient dans les douze mois. Au-delà, elles sont à long terme.",
+    "Le capital fait partie des capitaux propres."
+   ],
+   "lecon": {
+    "objectif": "Ranger un compte dans la bonne masse, dans le bon ordre.",
+    "points": [
+     "À l'actif, les actifs circulants (caisse, banque, créances, stock), puis les actifs immobilisés (mobilier, véhicules, immeubles).",
+     "Au passif, les capitaux étrangers à court terme, puis à long terme, et enfin les capitaux propres.",
+     "Les actifs vont du plus liquide au moins liquide. Les dettes vont de la plus exigible à la moins exigible."
+    ],
+    "exemple": {
+     "situation": "Une boulangerie possède un four utilisé depuis trois ans et un stock de farine.",
+     "etapes": [
+      "Le four sert plusieurs années. Il va dans les actifs immobilisés.",
+      "La farine sera vite utilisée puis vendue sous forme de pain. Elle va dans les actifs circulants.",
+      "Le stock est plus liquide que le four, il vient donc en premier."
+     ]
+    },
+    "guide": {
+     "id": "g-ma",
+     "q": "Dans quelle masse range-t-on la camionnette de livraison d'un fleuriste ?",
+     "a": [
+      "Les actifs immobilisés",
+      "Les actifs circulants",
+      "Les capitaux propres",
+      "Les capitaux étrangers"
+     ],
+     "h": "Combien de temps la camionnette va-t-elle servir ?",
+     "e": "Elle sert plus d'un an. C'est un actif immobilisé."
+    }
+   }
+  },
+  {
+   "id": "fn",
+   "nom": "Fortune nette et découvert",
+   "pre": [
+    "ma"
+   ],
+   "rappel": [
+    "Capitaux propres = actifs − capitaux étrangers.",
+    "Un résultat positif est une fortune nette, placée au passif.",
+    "Un résultat négatif est un découvert, placé à l'actif."
+   ],
+   "lecon": {
+    "objectif": "Calculer les capitaux propres et reconnaître un découvert.",
+    "points": [
+     "Les capitaux propres sont ce qui resterait au propriétaire après avoir payé toutes les dettes.",
+     "On calcule actifs − capitaux étrangers. Si le résultat est positif, c'est la fortune nette, au passif.",
+     "Si les dettes dépassent les actifs, c'est un découvert. On le place à l'actif pour que le bilan reste équilibré."
+    ],
+    "exemple": {
+     "situation": "Un atelier possède 40'000.00 d'actifs et doit 46'000.00.",
+     "etapes": [
+      "40'000.00 − 46'000.00 = −6'000.00.",
+      "Le résultat est négatif, les dettes dépassent les actifs.",
+      "Il y a un découvert de 6'000.00, placé à l'actif."
+     ]
+    },
+    "guide": {
+     "id": "g-fn",
+     "q": "Les actifs valent 70'000.00 et les dettes 45'000.00. Que valent les capitaux propres ?",
+     "a": [
+      "25'000.00",
+      "115'000.00",
+      "45'000.00",
+      "70'000.00"
+     ],
+     "h": "On retire les dettes des actifs.",
+     "e": "70'000.00 − 45'000.00 = 25'000.00."
+    }
+   }
+  },
+  {
+   "id": "va",
+   "nom": "Les variations du bilan",
+   "pre": [
+    "ma"
+   ],
+   "rappel": [
+    "Chaque opération touche au moins deux postes du bilan.",
+    "Une permutation change deux postes du même côté. Le total ne bouge pas.",
+    "Si l'actif et le passif varient ensemble, le total change."
+   ],
+   "lecon": {
+    "objectif": "Dire quel effet une opération a sur le bilan.",
+    "points": [
+     "On cherche d'abord les deux postes touchés, puis on dit si chacun augmente ou diminue.",
+     "Deux postes du même côté, l'un monte, l'autre descend. C'est une permutation, le total reste le même.",
+     "Un poste de l'actif et un poste du passif varient dans le même sens. Le total augmente ou diminue."
+    ],
+    "exemple": {
+     "situation": "Une librairie achète une étagère à crédit pour 900.00.",
+     "etapes": [
+      "Le mobilier augmente à l'actif.",
+      "La dette envers le vendeur augmente au passif.",
+      "Actif + et passif +, le total du bilan augmente de 900.00."
+     ]
+    },
+    "guide": {
+     "id": "g-va",
+     "q": "Un client paie sa facture par virement bancaire. Quel est l'effet sur le total du bilan ?",
+     "a": [
+      "Il ne change pas",
+      "Il augmente",
+      "Il diminue",
+      "Il devient nul"
+     ],
+     "h": "Les deux postes touchés sont Banque (n/avoir) et Créances clients.",
+     "e": "La banque augmente et la créance diminue. Ce sont deux actifs, le total reste le même."
+    }
+   }
+  },
+  {
+   "id": "pl",
+   "nom": "Le plan comptable",
+   "pre": [
+    "ma"
+   ],
+   "rappel": [
+    "Le premier chiffre d'un numéro de compte indique la classe.",
+    "Classe 1, les actifs. Classe 2, les passifs.",
+    "Plus le numéro est long, plus il est précis."
+   ],
+   "lecon": {
+    "objectif": "Lire un numéro de compte.",
+    "points": [
+     "Le plan comptable est la liste ordonnée de tous les comptes.",
+     "Le premier chiffre donne la classe, 1 pour les actifs, 2 pour les passifs, 3 pour les ventes, 5 pour les charges de personnel.",
+     "Chaque chiffre de plus précise. 1 la classe, 10 la masse, 100 le groupe, 1000 le compte Caisse."
+    ],
+    "exemple": {
+     "situation": "Une collègue vous demande ce qu'est le compte 1000.",
+     "etapes": [
+      "Le premier chiffre est 1, c'est un actif.",
+      "10 désigne les actifs circulants et 100 les liquidités.",
+      "1000 est le compte Caisse."
+     ]
+    },
+    "guide": {
+     "id": "g-pl",
+     "q": "Un numéro de compte commence par 2. De quel côté du bilan se trouve ce compte ?",
+     "a": [
+      "Au passif",
+      "À l'actif",
+      "Des deux côtés",
+      "Il n'est pas au bilan"
+     ],
+     "h": "Classe 1, les actifs. Et la classe 2 ?",
+     "e": "La classe 2 regroupe les passifs, dettes et capital."
+    }
+   }
+  }
+ ],
+ "questions": [
+  {
+   "id": "ro1",
+   "c": "ro",
+   "k": "b",
+   "q": "Que représente le bilan ?",
+   "a": [
+    "Le patrimoine de l'entreprise à un jour donné",
+    "Les charges et les produits de toute l'année",
+    "Les opérations dans l'ordre chronologique",
+    "La liste ordonnée de tous les comptes"
+   ],
+   "e": "Le bilan est une photographie à une date précise. Les charges et les produits sont au compte de résultat.",
+   "w": {
+    "1": "C'est le rôle du compte de résultat.",
+    "2": "C'est le rôle du journal.",
+    "3": "C'est le plan comptable."
+   },
+   "d": 1
+  },
+  {
+   "id": "ro2",
+   "c": "ro",
+   "k": "b",
+   "q": "Que fait-on juste avant de dresser le bilan ?",
+   "a": [
+    "Les inventaires",
+    "La publicité",
+    "Les salaires du mois suivant",
+    "Les commandes de l'année"
+   ],
+   "e": "On recense d'abord tout ce que l'entreprise possède et tout ce qu'elle doit."
+  },
+  {
+   "id": "ro3",
+   "c": "ro",
+   "k": "b",
+   "q": "Le passif d'un bilan totalise 87'400.00. Quel est le total de l'actif ?",
+   "a": [
+    "87'400.00",
+    "43'700.00",
+    "174'800.00",
+    "0.00"
+   ],
+   "e": "Les deux côtés ont toujours le même total."
+  },
+  {
+   "id": "ro4",
+   "c": "ro",
+   "k": "b",
+   "q": "À quoi sert un inventaire ?",
+   "a": [
+    "À recenser les biens et les dettes",
+    "À calculer les heures de travail",
+    "À fixer les prix de vente",
+    "À choisir les fournisseurs"
+   ],
+   "e": "Sans inventaire, on ne sait pas quels montants inscrire au bilan."
+  },
+  {
+   "id": "ro5",
+   "c": "ro",
+   "k": "t",
+   "q": "Un bilan montre 64'000.00 à l'actif et 61'500.00 au passif. Que pouvez-vous en conclure ?",
+   "a": [
+    "Il y a une erreur ou un oubli",
+    "L'entreprise a gagné 2'500.00",
+    "L'entreprise a perdu 2'500.00",
+    "Le bilan est correct et terminé"
+   ],
+   "e": "Les deux totaux doivent être égaux. S'ils diffèrent, il manque un élément ou un montant est faux.",
+   "w": {
+    "1": "Un bénéfice figure lui aussi dans le bilan. Les deux totaux restent égaux."
+   }
+  },
+  {
+   "id": "ro6",
+   "c": "ro",
+   "k": "t",
+   "q": "Un ami lit le bilan au 31 décembre pour connaître les ventes de l'année. Que lui répondez-vous ?",
+   "a": [
+    "Il doit lire le compte de résultat",
+    "Il doit additionner l'actif et le passif",
+    "Il doit lire la ligne Créances clients",
+    "Il doit attendre le prochain bilan"
+   ],
+   "e": "Le bilan montre un patrimoine à un jour donné. Les ventes de l'année sont au compte de résultat."
+  },
+  {
+   "id": "ro7",
+   "c": "ro",
+   "k": "t",
+   "q": "Une gérante dresse son bilan sans compter son stock. Quelle est la conséquence ?",
+   "a": [
+    "Le montant du stock risque d'être faux",
+    "Le bilan perd son total du passif",
+    "Les dettes disparaissent du bilan",
+    "Le stock passe dans les immobilisations"
+   ],
+   "e": "Seul le comptage permet d'inscrire la bonne valeur."
+  },
+  {
+   "id": "ro8",
+   "c": "ro",
+   "k": "t",
+   "q": "Deux bilans de la même entreprise, au 30 juin et au 31 décembre, sont différents. Comment l'expliquer ?",
+   "a": [
+    "Chaque bilan ne vaut que pour sa date",
+    "L'un des deux est forcément faux",
+    "Le plan comptable a dû changer",
+    "Le bilan se fait une fois tous les dix ans"
+   ],
+   "e": "Chaque opération modifie le bilan. Une photographie prise six mois plus tard est donc différente."
+  },
+  {
+   "id": "ap1",
+   "c": "ap",
+   "k": "b",
+   "type": "m",
+   "q": "Actif ou passif ? Classez chaque compte.",
+   "opts": [
+    "Actif",
+    "Passif"
+   ],
+   "items": [
+    [
+     "Caisse",
+     0
+    ],
+    [
+     "Dettes fournisseurs",
+     1
+    ],
+    [
+     "Véhicules",
+     0
+    ],
+    [
+     "Capital",
+     1
+    ]
+   ],
+   "e": "La caisse et les véhicules sont utilisés par l'entreprise. Les dettes et le capital disent d'où viennent les fonds.",
+   "d": 1
+  },
+  {
+   "id": "ap2",
+   "c": "ap",
+   "k": "b",
+   "q": "Que montre l'actif ?",
+   "a": [
+    "Comment les fonds sont utilisés",
+    "D'où viennent les fonds",
+    "Ce que l'entreprise doit",
+    "Ce que l'entreprise a vendu"
+   ],
+   "e": "L'actif, à gauche, montre l'emploi des fonds."
+  },
+  {
+   "id": "ap3",
+   "c": "ap",
+   "k": "b",
+   "q": "Que montre le passif ?",
+   "a": [
+    "D'où viennent les fonds",
+    "Comment les fonds sont utilisés",
+    "Ce que les clients doivent",
+    "Ce que l'entreprise a en stock"
+   ],
+   "e": "Le passif, à droite, montre l'origine des fonds."
+  },
+  {
+   "id": "ap4",
+   "c": "ap",
+   "k": "b",
+   "q": "Que sont les capitaux étrangers ?",
+   "a": [
+    "Les dettes envers des tiers",
+    "L'argent reçu d'un autre pays",
+    "L'apport du propriétaire",
+    "Les factures à encaisser"
+   ],
+   "e": "Le mot étranger veut dire que ces fonds appartiennent à d'autres que le propriétaire.",
+   "w": {
+    "1": "Étranger ne parle pas ici d'un pays, mais de personnes extérieures à l'entreprise."
+   }
+  },
+  {
+   "id": "ap5",
+   "c": "ap",
+   "k": "t",
+   "q": "Un hôtel a envoyé une facture à une agence, qui paiera dans 30 jours. Comment le bilan de l'hôtel le montre-t-il ?",
+   "a": [
+    "Une créance, à l'actif",
+    "Une dette, au passif",
+    "Une créance, au passif",
+    "Une dette, à l'actif"
+   ],
+   "e": "L'hôtel va recevoir cet argent. C'est une créance, donc un actif."
+  },
+  {
+   "id": "ap6",
+   "c": "ap",
+   "k": "t",
+   "q": "La même facture figure aussi au bilan de l'agence. Où ?",
+   "a": [
+    "Au passif, comme dette",
+    "À l'actif, comme créance",
+    "À l'actif, comme liquidité",
+    "Au passif, comme capital"
+   ],
+   "e": "Ce qui est une créance pour l'hôtel est une dette pour l'agence.",
+   "h": "Mettez-vous à la place de l'agence."
+  },
+  {
+   "id": "ap7",
+   "c": "ap",
+   "k": "t",
+   "q": "Une collègue place l'emprunt bancaire à l'actif, car l'argent est arrivé sur le compte. Que lui dites-vous ?",
+   "a": [
+    "L'emprunt est une dette, il va au passif",
+    "Elle a raison, l'argent est bien là",
+    "L'emprunt va dans la caisse",
+    "L'emprunt ne figure nulle part au bilan"
+   ],
+   "e": "L'argent reçu est à l'actif, dans la banque. L'origine de cet argent, l'emprunt, est au passif."
+  },
+  {
+   "id": "ap8",
+   "c": "ap",
+   "k": "t",
+   "q": "Le propriétaire apporte 15'000.00 sur le compte bancaire. Quels sont les deux postes touchés ?",
+   "a": [
+    "Banque à l'actif, Capital au passif",
+    "Banque au passif, Capital à l'actif",
+    "Banque et Capital, tous deux à l'actif",
+    "Banque et Capital, tous deux au passif"
+   ],
+   "e": "L'argent est utilisé sur le compte (actif). Il vient du propriétaire (passif)."
+  },
+  {
+   "id": "ma1",
+   "c": "ma",
+   "k": "b",
+   "type": "m",
+   "q": "Circulant ou immobilisé ? Classez chaque actif.",
+   "opts": [
+    "Actifs circulants",
+    "Actifs immobilisés"
+   ],
+   "items": [
+    [
+     "Stock de marchandises",
+     0
+    ],
+    [
+     "Mobilier",
+     1
+    ],
+    [
+     "Créances clients",
+     0
+    ],
+    [
+     "Véhicules",
+     1
+    ]
+   ],
+   "e": "Le stock et les créances deviennent vite de l'argent. Le mobilier et les véhicules servent plus d'un an.",
+   "d": 1
+  },
+  {
+   "id": "ma2",
+   "c": "ma",
+   "k": "b",
+   "q": "Dans quel ordre range-t-on les actifs ?",
+   "a": [
+    "Du plus liquide au moins liquide",
+    "Du moins liquide au plus liquide",
+    "Du plus grand au plus petit montant",
+    "Dans l'ordre alphabétique"
+   ],
+   "e": "On commence par la caisse, la poste et la banque. On termine par les immobilisations."
+  },
+  {
+   "id": "ma3",
+   "c": "ma",
+   "k": "b",
+   "q": "Dans quel ordre range-t-on les dettes ?",
+   "a": [
+    "De la plus exigible à la moins exigible",
+    "De la moins exigible à la plus exigible",
+    "Du plus petit au plus grand montant",
+    "De la plus récente à la plus ancienne"
+   ],
+   "e": "On commence par ce qu'il faut payer le plus tôt."
+  },
+  {
+   "id": "ma4",
+   "c": "ma",
+   "k": "b",
+   "q": "Une dette doit être remboursée dans huit mois. Dans quelle masse la range-t-on ?",
+   "a": [
+    "Capitaux étrangers à court terme",
+    "Capitaux étrangers à long terme",
+    "Capitaux propres",
+    "Actifs circulants"
+   ],
+   "e": "Une dette à payer dans les douze mois est à court terme."
+  },
+  {
+   "id": "ma5",
+   "c": "ma",
+   "k": "t",
+   "type": "m",
+   "q": "Classez chaque compte du passif.",
+   "opts": [
+    "Court terme",
+    "Long terme",
+    "Capitaux propres"
+   ],
+   "items": [
+    [
+     "Dettes fournisseurs",
+     0
+    ],
+    [
+     "Dettes hypothécaires",
+     1
+    ],
+    [
+     "Capital",
+     2
+    ],
+    [
+     "Banque (n/dette)",
+     0
+    ]
+   ],
+   "e": "Les fournisseurs et le découvert bancaire se paient vite. L'hypothèque se rembourse sur des années. Le capital vient du propriétaire."
+  },
+  {
+   "id": "ma6",
+   "c": "ma",
+   "k": "t",
+   "q": "Un magasin d'informatique possède vingt ordinateurs à vendre et deux pour son bureau. Comment les ranger ?",
+   "a": [
+    "Vingt en stock, deux en immobilisations",
+    "Vingt-deux en stock de marchandises",
+    "Vingt-deux en immobilisations",
+    "Vingt en immobilisations, deux en stock"
+   ],
+   "e": "C'est l'usage qui compte. Les ordinateurs à vendre sont des marchandises, ceux du bureau servent plusieurs années.",
+   "w": {
+    "1": "Les deux ordinateurs du bureau ne sont pas destinés à la vente."
+   }
+  },
+  {
+   "id": "ma7",
+   "c": "ma",
+   "k": "t",
+   "q": "Une comptable place Véhicules avant Créances clients. Quelle règle a-t-elle oubliée ?",
+   "a": [
+    "Le plus liquide vient d'abord",
+    "Le plus cher vient d'abord",
+    "Le plus ancien vient d'abord",
+    "Le plus exigible vient d'abord"
+   ],
+   "e": "Une créance devient de l'argent plus vite qu'un véhicule. Elle vient donc avant."
+  },
+  {
+   "id": "ma8",
+   "c": "ma",
+   "k": "t",
+   "q": "Le compte bancaire d'un atelier est à découvert de 3'000.00. Où cela figure-t-il au bilan ?",
+   "a": [
+    "Dans les capitaux étrangers à court terme",
+    "Dans les actifs circulants, en négatif",
+    "Dans les actifs immobilisés",
+    "Dans les capitaux propres"
+   ],
+   "e": "L'atelier doit cet argent à la banque. Le compte s'appelle alors Banque (n/dette)."
+  },
+  {
+   "id": "fn1",
+   "c": "fn",
+   "k": "b",
+   "q": "Comment calcule-t-on les capitaux propres ?",
+   "a": [
+    "Actifs − capitaux étrangers",
+    "Actifs + capitaux étrangers",
+    "Capitaux étrangers − actifs",
+    "Actifs − stock"
+   ],
+   "e": "On retire les dettes de ce que l'entreprise possède.",
+   "d": 1
+  },
+  {
+   "id": "fn2",
+   "c": "fn",
+   "k": "b",
+   "q": "Les actifs valent 90'000.00, les dettes 62'000.00. Quelle est la fortune nette ?",
+   "a": [
+    "28'000.00",
+    "152'000.00",
+    "62'000.00",
+    "90'000.00"
+   ],
+   "e": "90'000.00 − 62'000.00 = 28'000.00.",
+   "w": {
+    "1": "Vous avez additionné. On retire les dettes des actifs."
+   }
+  },
+  {
+   "id": "fn3",
+   "c": "fn",
+   "k": "b",
+   "q": "Quand y a-t-il un découvert ?",
+   "a": [
+    "Quand les dettes dépassent les actifs",
+    "Quand la caisse est vide depuis un mois",
+    "Quand le stock est trop grand",
+    "Quand un client paie en retard"
+   ],
+   "e": "Le calcul actifs − dettes donne alors un nombre négatif."
+  },
+  {
+   "id": "fn4",
+   "c": "fn",
+   "k": "b",
+   "q": "De quel côté du bilan place-t-on un découvert ?",
+   "a": [
+    "À l'actif",
+    "Au passif",
+    "Des deux côtés",
+    "Hors du bilan"
+   ],
+   "e": "À l'actif, pour que les deux côtés gardent le même total."
+  },
+  {
+   "id": "fn5",
+   "c": "fn",
+   "k": "t",
+   "q": "Actifs 38'000.00, capitaux étrangers 44'500.00. Quelle est la situation ?",
+   "a": [
+    "Découvert de 6'500.00, à l'actif",
+    "Découvert de 6'500.00, au passif",
+    "Fortune nette de 6'500.00, au passif",
+    "Fortune nette de 82'500.00, au passif"
+   ],
+   "e": "38'000.00 − 44'500.00 = −6'500.00. Le résultat est négatif, c'est un découvert, placé à l'actif."
+  },
+  {
+   "id": "fn6",
+   "c": "fn",
+   "k": "t",
+   "q": "Le bilan totalise 120'000.00. Les dettes à court terme valent 25'000.00, celles à long terme 55'000.00. Que vaut le capital ?",
+   "a": [
+    "40'000.00",
+    "95'000.00",
+    "65'000.00",
+    "80'000.00"
+   ],
+   "e": "25'000.00 + 55'000.00 = 80'000.00 de dettes. 120'000.00 − 80'000.00 = 40'000.00.",
+   "w": {
+    "1": "Vous avez oublié les dettes à long terme.",
+    "2": "Vous avez oublié les dettes à court terme.",
+    "3": "C'est le total des dettes. Il reste à le retirer des actifs."
+   }
+  },
+  {
+   "id": "fn7",
+   "c": "fn",
+   "k": "t",
+   "q": "Un entrepreneur dit que son capital de 30'000.00 est disponible dans la caisse. Que lui répondez-vous ?",
+   "a": [
+    "Le capital peut être investi dans d'autres actifs",
+    "Il a raison, capital et caisse sont identiques",
+    "Le capital se trouve toujours à la banque",
+    "Le capital est une dette envers un client"
+   ],
+   "e": "Le capital dit d'où viennent les fonds. Ces fonds ont pu servir à acheter du mobilier ou des marchandises."
+  },
+  {
+   "id": "fn8",
+   "c": "fn",
+   "k": "t",
+   "q": "Une entreprise emprunte 10'000.00, versés sur son compte. Que devient sa fortune nette ?",
+   "a": [
+    "Elle ne change pas",
+    "Elle augmente de 10'000.00",
+    "Elle diminue de 10'000.00",
+    "Elle devient un découvert"
+   ],
+   "e": "Les actifs et les dettes augmentent du même montant. La différence reste la même."
+  },
+  {
+   "id": "va1",
+   "c": "va",
+   "k": "b",
+   "q": "Un scooter est acheté à crédit. Quel est l'effet sur le bilan ?",
+   "a": [
+    "Actif + et passif +, le total augmente",
+    "Actif − et passif −, le total diminue",
+    "Actif + et actif −, le total reste le même",
+    "Passif + et passif −, le total reste le même"
+   ],
+   "e": "Le scooter entre à l'actif et la dette augmente le passif.",
+   "d": 1
+  },
+  {
+   "id": "va2",
+   "c": "va",
+   "k": "b",
+   "q": "On retire 400.00 de la banque pour alimenter la caisse. Que se passe-t-il ?",
+   "a": [
+    "Le total du bilan ne change pas",
+    "Le total augmente de 400.00",
+    "Le total diminue de 400.00",
+    "Le total augmente de 800.00"
+   ],
+   "e": "La caisse augmente, la banque diminue. C'est une permutation entre deux actifs."
+  },
+  {
+   "id": "va3",
+   "c": "va",
+   "k": "b",
+   "q": "On paie une dette par la banque. Que devient le total du bilan ?",
+   "a": [
+    "Il diminue",
+    "Il augmente",
+    "Il ne change pas",
+    "Il double"
+   ],
+   "e": "L'actif et le passif diminuent tous les deux."
+  },
+  {
+   "id": "va4",
+   "c": "va",
+   "k": "b",
+   "q": "Qu'est-ce qu'une permutation ?",
+   "a": [
+    "Deux postes du même côté varient en sens inverse",
+    "L'actif et le passif augmentent ensemble",
+    "L'actif et le passif diminuent ensemble",
+    "Un seul poste du bilan varie pendant l'année"
+   ],
+   "e": "L'un monte, l'autre descend du même montant. Le total ne bouge pas."
+  },
+  {
+   "id": "va5",
+   "c": "va",
+   "k": "t",
+   "type": "m",
+   "q": "Quel est l'effet de chaque opération sur le total du bilan ?",
+   "opts": [
+    "Le total augmente",
+    "Le total diminue",
+    "Le total ne change pas"
+   ],
+   "items": [
+    [
+     "Achat de mobilier payé par la banque",
+     2
+    ],
+    [
+     "Achat de marchandises à crédit",
+     0
+    ],
+    [
+     "Paiement d'un fournisseur par la poste",
+     1
+    ],
+    [
+     "Un client paie sa facture en espèces",
+     2
+    ]
+   ],
+   "e": "Mobilier contre banque et caisse contre créance sont des permutations. L'achat à crédit augmente les deux côtés, le paiement d'une dette les diminue."
+  },
+  {
+   "id": "va6",
+   "c": "va",
+   "k": "t",
+   "q": "Le bilan totalise 50'000.00. L'entreprise achète une machine de 8'000.00 à crédit, puis paie 3'000.00 par la banque. Quel est le nouveau total ?",
+   "a": [
+    "55'000.00",
+    "58'000.00",
+    "47'000.00",
+    "61'000.00"
+   ],
+   "e": "50'000.00 + 8'000.00 − 3'000.00 = 55'000.00.",
+   "w": {
+    "1": "Vous avez oublié le paiement, qui diminue la banque et la dette."
+   }
+  },
+  {
+   "id": "va7",
+   "c": "va",
+   "k": "t",
+   "q": "Une dette envers un fournisseur est transformée en emprunt à long terme. Quel est l'effet ?",
+   "a": [
+    "Permutation de passifs, total inchangé",
+    "Permutation d'actifs, total inchangé",
+    "Actif + et passif +, le total augmente",
+    "Actif − et passif −, le total diminue"
+   ],
+   "e": "Une dette diminue, une autre augmente. Les deux sont au passif."
+  },
+  {
+   "id": "va8",
+   "c": "va",
+   "k": "t",
+   "q": "Un collègue dit que chaque achat augmente le total du bilan. Quel exemple prouve le contraire ?",
+   "a": [
+    "Un bureau payé aussitôt par la banque",
+    "Un bureau acheté à crédit à un fournisseur",
+    "Un stock acheté à crédit",
+    "Un véhicule financé par un emprunt"
+   ],
+   "e": "Payé tout de suite, le bureau remplace de l'argent. Le total ne change pas. Dans les autres cas, une dette s'ajoute."
+  },
+  {
+   "id": "pl1",
+   "c": "pl",
+   "k": "b",
+   "q": "Dans un numéro de compte, qu'indique le premier chiffre ?",
+   "a": [
+    "La classe",
+    "La masse",
+    "Le groupe",
+    "Le montant"
+   ],
+   "e": "Le premier chiffre donne la classe, le deuxième précise la masse, le troisième le groupe.",
+   "d": 1
+  },
+  {
+   "id": "pl2",
+   "c": "pl",
+   "k": "b",
+   "q": "Que contient la classe 1 ?",
+   "a": [
+    "Les actifs",
+    "Les passifs",
+    "Les ventes",
+    "Les salaires"
+   ],
+   "e": "Classe 1, les actifs. Classe 2, les passifs."
+  },
+  {
+   "id": "pl3",
+   "c": "pl",
+   "k": "b",
+   "q": "Que contient la classe 2 ?",
+   "a": [
+    "Les passifs",
+    "Les actifs",
+    "Les charges de personnel",
+    "Le chiffre d'affaires"
+   ],
+   "e": "Les capitaux étrangers et les capitaux propres se trouvent en classe 2."
+  },
+  {
+   "id": "pl4",
+   "c": "pl",
+   "k": "b",
+   "q": "Qu'est-ce que le plan comptable ?",
+   "a": [
+    "La liste ordonnée de tous les comptes",
+    "Le programme financier de l'année à venir",
+    "Le résumé des opérations du mois",
+    "Le patrimoine à un jour donné"
+   ],
+   "e": "Il permet de donner à chaque compte un numéro et une place."
+  },
+  {
+   "id": "pl5",
+   "c": "pl",
+   "k": "t",
+   "q": "Le compte 1000 est la Caisse. À quoi correspond le nombre 10 ?",
+   "a": [
+    "À la masse des actifs circulants",
+    "À la classe des passifs",
+    "Au compte Banque",
+    "À la masse des immobilisations"
+   ],
+   "e": "1 désigne la classe des actifs, 10 la masse des actifs circulants, 100 le groupe des liquidités."
+  },
+  {
+   "id": "pl6",
+   "c": "pl",
+   "k": "t",
+   "q": "Une stagiaire cherche le numéro du compte Capital. Dans quelle classe doit-elle regarder ?",
+   "a": [
+    "La classe 2",
+    "La classe 1",
+    "La classe 3",
+    "La classe 5"
+   ],
+   "e": "Le capital est au passif, donc en classe 2."
+  },
+  {
+   "id": "pl7",
+   "c": "pl",
+   "k": "t",
+   "q": "Un compte porte un numéro qui commence par 5. Le trouve-t-on au bilan ?",
+   "a": [
+    "Non, c'est une charge de personnel",
+    "Oui, c'est un actif immobilisé",
+    "Oui, c'est une dette à court terme",
+    "Non, c'est un compte de vente"
+   ],
+   "e": "Le bilan contient les classes 1 et 2. La classe 5 appartient au compte de résultat."
+  },
+  {
+   "id": "pl8",
+   "c": "pl",
+   "k": "t",
+   "q": "Deux comptes ont des numéros qui commencent par 10. Que savez-vous d'eux ?",
+   "a": [
+    "Ils font partie des actifs circulants",
+    "Ils ont le même montant",
+    "Ils sont tous les deux des dettes",
+    "Ils font partie des immobilisations"
+   ],
+   "e": "Le même début de numéro indique la même classe et la même masse."
+  }
+ ],
+ "cas_final": {
+  "texte": "Situation fictive. Sami ouvre un petit café à Plainpalais. Au 31 mars, il possède 1'200.00 en caisse, 8'800.00 à la banque, 2'000.00 de marchandises et 18'000.00 de mobilier. Il doit 3'000.00 à ses fournisseurs et 12'000.00 à la banque, un emprunt à rembourser en cinq ans.",
+  "questions": [
+   {
+    "id": "fi1",
+    "c": "ap",
+    "k": "t",
+    "q": "Quel est le total de l'actif ?",
+    "a": [
+     "30'000.00",
+     "12'000.00",
+     "45'000.00",
+     "28'000.00"
+    ],
+    "e": "1'200.00 + 8'800.00 + 2'000.00 + 18'000.00 = 30'000.00."
+   },
+   {
+    "id": "fi2",
+    "c": "fn",
+    "k": "t",
+    "q": "Que vaut le capital de Sami ?",
+    "a": [
+     "15'000.00",
+     "30'000.00",
+     "27'000.00",
+     "18'000.00"
+    ],
+    "e": "30'000.00 − 3'000.00 − 12'000.00 = 15'000.00."
+   },
+   {
+    "id": "fi3",
+    "c": "ma",
+    "k": "t",
+    "q": "Dans quelle masse range-t-on l'emprunt ?",
+    "a": [
+     "Capitaux étrangers à long terme",
+     "Capitaux étrangers à court terme",
+     "Capitaux propres",
+     "Actifs immobilisés"
+    ],
+    "e": "L'emprunt se rembourse en cinq ans, donc au-delà de douze mois."
+   },
+   {
+    "id": "fi4",
+    "c": "va",
+    "k": "t",
+    "q": "Sami paie 1'000.00 à un fournisseur par la banque. Quel est le nouveau total du bilan ?",
+    "a": [
+     "29'000.00",
+     "30'000.00",
+     "31'000.00",
+     "28'000.00"
+    ],
+    "e": "La banque et la dette diminuent de 1'000.00. Le total passe à 29'000.00."
+   },
+   {
+    "id": "fi5",
+    "c": "va",
+    "k": "t",
+    "q": "Il achète ensuite une chaise de 200.00 payée en espèces. Que devient le total ?",
+    "a": [
+     "Il ne change pas",
+     "Il augmente de 200.00",
+     "Il diminue de 200.00",
+     "Il augmente de 400.00"
+    ],
+    "e": "Le mobilier augmente, la caisse diminue. C'est une permutation d'actifs."
+   }
+  ]
+ }
+}

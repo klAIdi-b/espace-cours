@@ -122,7 +122,8 @@ Bloc court en bas de l'accueil et page complète à l'adresse `#pourquoi` (`pour
 - Page de cours : les chapitres sous le titre, puis la prochaine étape, les autres cours en bas.
 - « Nouveau » sur un cours seulement si l'élève l'a commencé.
 - « Tous les cours » : filières repliées, celle de la classe ouverte et en premier.
-- Chaque activité a son nom et une phrase qui dit à quoi elle sert (`genre`). Un chapitre vise trois étapes, s'entraîner, mémoriser (flashcards), vérifier (mode maîtrise). « Révisions espacées » ne reste que dans les chapitres sans mode maîtrise. Sa page reste en ligne, ne pas la supprimer.
+- Chaque activité a son nom et une phrase qui dit à quoi elle sert (`genre`). Un chapitre vise trois étapes, s'entraîner, mémoriser (flashcards), vérifier (mode maîtrise). « Révisions espacées » n'est plus proposé dans aucun chapitre (29.12.2026). Sa page reste en ligne pour les liens déjà donnés, ne pas la supprimer.
+- Étiquette de mode (`titreMode`, `etiqMode`) : le mode sort du titre et s'affiche au-dessus, violet pour « Mode maîtrise », contour pour les autres. Les titres de `site.json` gardent la forme « Mode maîtrise, <chapitre> ».
 
 ## Ressources
 

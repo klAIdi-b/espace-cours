@@ -63,11 +63,13 @@
   "maitrise-creativite-marketing-digital",
   "maitrise-croissance-economique",
   "maitrise-democratie-et-medias",
+  "maitrise-droit-d-auteur",
   "maitrise-environnement-de-l-entreprise",
   "maitrise-flux-financiers",
   "maitrise-fonctions-et-organisation",
   "maitrise-gerer-les-changements",
   "maitrise-journal-et-cloture",
+  "maitrise-le-bilan",
   "maitrise-les-assurances",
   "maitrise-marche-du-travail",
   "maitrise-mecanismes-du-marche",
@@ -75,6 +77,7 @@
   "maitrise-organisation-du-travail",
   "maitrise-planifier-un-evenement",
   "maitrise-politiques-economiques",
+  "maitrise-protection-des-donnees",
   "maitrise-recherche-information",
   "maitrise-reponse-marketing",
   "maitrise-salaire-budget-endettement",
@@ -987,6 +990,24 @@
    "espace-cours-theme-v1",
    "espace-cours-travail-v1",
    "maitrise-planifier-un-evenement:v1"
+  ],
+  "ressources/maitrise-droit-d-auteur.html": [
+   "espace-cours-serie-v1",
+   "espace-cours-theme-v1",
+   "espace-cours-travail-v1",
+   "maitrise-droit-d-auteur:v1"
+  ],
+  "ressources/maitrise-le-bilan.html": [
+   "espace-cours-serie-v1",
+   "espace-cours-theme-v1",
+   "espace-cours-travail-v1",
+   "maitrise-le-bilan:v1"
+  ],
+  "ressources/maitrise-protection-des-donnees.html": [
+   "espace-cours-serie-v1",
+   "espace-cours-theme-v1",
+   "espace-cours-travail-v1",
+   "maitrise-protection-des-donnees:v1"
   ]
  },
  "cles_enseignant": [

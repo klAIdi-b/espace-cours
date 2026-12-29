@@ -1,0 +1,1257 @@
+{
+ "titre": "Protéger les données",
+ "classe": "2e CFC",
+ "cours": "cfc-dco-e12",
+ "chapitre": "c1",
+ "config": {
+  "cible": 3,
+  "focus": 2,
+  "parFocus": 4,
+  "revisions": 2,
+  "ok2": 3,
+  "ok3": 4
+ },
+ "competences": [
+  {
+   "id": "ni",
+   "nom": "Les niveaux de données",
+   "pre": [],
+   "rappel": [
+    "Une donnée est personnelle dès qu'on peut remonter à une personne, même indirectement.",
+    "La santé, la religion, les opinions politiques ou syndicales sont des données sensibles.",
+    "Une information sur un produit ou sur l'entreprise n'est pas une donnée personnelle."
+   ],
+   "lecon": {
+    "objectif": "Dire si une information est non personnelle, personnelle ou sensible.",
+    "points": [
+     "La loi protège la personne derrière les données, pas les données pour elles-mêmes.",
+     "Une donnée est personnelle si elle permet de reconnaître quelqu'un, directement (son nom) ou indirectement (un numéro relié à un nom).",
+     "Certaines données sont sensibles et mieux protégées, comme la santé, la religion, les opinions politiques ou syndicales, la biométrie."
+    ],
+    "exemple": {
+     "situation": "Un magasin note seulement le numéro de carte de fidélité d'une cliente.",
+     "etapes": [
+      "Le numéro seul ne dit pas de nom.",
+      "Le magasin garde pourtant la liste qui relie chaque numéro à une personne.",
+      "On peut remonter à la cliente. La donnée est donc personnelle."
+     ]
+    },
+    "guide": {
+     "id": "g-ni",
+     "q": "Quel est le niveau d'un certificat médical ?",
+     "a": [
+      "Donnée sensible",
+      "Donnée non personnelle",
+      "Donnée anonyme",
+      "Donnée publique"
+     ],
+     "h": "De quel domaine de la vie parle ce document ?",
+     "e": "La santé fait partie des données sensibles."
+    }
+   }
+  },
+  {
+   "id": "pr",
+   "nom": "Les principes à respecter",
+   "pre": [
+    "ni"
+   ],
+   "rappel": [
+    "Finalité, on n'utilise les données que pour le but annoncé.",
+    "Proportionnalité, on ne collecte que le nécessaire et on ne garde pas trop longtemps.",
+    "Transparence, la personne sait ce qui est collecté et pourquoi."
+   ],
+   "lecon": {
+    "objectif": "Reconnaître le principe en jeu dans une situation.",
+    "points": [
+     "Licéité et bonne foi, on a le droit de traiter la donnée et on l'a obtenue loyalement. Finalité, on s'en tient au but annoncé.",
+     "Proportionnalité, seulement le nécessaire. Transparence, la personne est informée.",
+     "Exactitude, les données sont justes et à jour. Sécurité, elles sont protégées contre les accès et les pertes."
+    ],
+    "exemple": {
+     "situation": "Un atelier a noté des adresses pour envoyer des factures. Il veut maintenant envoyer de la publicité.",
+     "etapes": [
+      "Le but annoncé était la facture.",
+      "La publicité est un autre but.",
+      "Le principe de finalité est en jeu. Il faut l'accord des clients."
+     ]
+    },
+    "guide": {
+     "id": "g-pr",
+     "q": "Un formulaire de lettre d'information demande la date de naissance. Quel principe est oublié ?",
+     "a": [
+      "Proportionnalité",
+      "Exactitude",
+      "Sécurité",
+      "Licéité"
+     ],
+     "h": "A-t-on besoin de cette information pour envoyer une lettre ?",
+     "e": "La date de naissance n'est pas nécessaire. On ne collecte que ce qui est utile au but."
+    }
+   }
+  },
+  {
+   "id": "dr",
+   "nom": "Les droits de la personne",
+   "pre": [
+    "ni"
+   ],
+   "rappel": [
+    "Droit d'accès, savoir quelles données l'entreprise détient.",
+    "Rectification, faire corriger. Opposition, faire cesser un usage. Effacement, faire supprimer.",
+    "L'effacement a une limite, les pièces que la loi oblige à conserver."
+   ],
+   "lecon": {
+    "objectif": "Répondre correctement à la demande d'une personne.",
+    "points": [
+     "Chacun peut demander quelles données sont détenues sur lui. La réponse est en principe gratuite et donnée dans les trente jours.",
+     "Chacun peut faire corriger une donnée fausse ou s'opposer à un usage, sans se justifier.",
+     "L'entreprise efface sur demande, sauf ce qu'une autre loi oblige à garder, comme les pièces comptables."
+    ],
+    "exemple": {
+     "situation": "Un client écrit qu'il ne veut plus recevoir de publicité.",
+     "etapes": [
+      "Il ne demande pas la suppression de toutes ses données.",
+      "Il refuse un usage précis.",
+      "C'est le droit d'opposition. On le désinscrit et on vérifie que cela fonctionne."
+     ]
+    },
+    "guide": {
+     "id": "g-dr",
+     "q": "Un client signale que son adresse est fausse. Quel droit utilise-t-il ?",
+     "a": [
+      "Rectification",
+      "Opposition",
+      "Effacement",
+      "Information"
+     ],
+     "h": "Veut-il supprimer ou corriger ?",
+     "e": "Il demande une correction. C'est le droit de rectification."
+    }
+   }
+  },
+  {
+   "id": "ob",
+   "nom": "Ce que la sécurité protège",
+   "pre": [],
+   "rappel": [
+    "Confidentialité, seules les personnes autorisées voient l'information.",
+    "Intégrité, l'information reste exacte et complète.",
+    "Disponibilité, l'information est accessible quand on en a besoin."
+   ],
+   "lecon": {
+    "objectif": "Dire quel objectif de la sécurité est touché par un incident.",
+    "points": [
+     "Confidentialité, seules les personnes autorisées accèdent à l'information. Une fuite la menace.",
+     "Intégrité, l'information n'est pas modifiée sans contrôle. Un montant falsifié la menace.",
+     "Disponibilité, on peut accéder à l'information au bon moment. Une panne la menace."
+    ],
+    "exemple": {
+     "situation": "Un matin, le serveur d'une fiduciaire est en panne.",
+     "etapes": [
+      "Personne n'a lu les dossiers, la confidentialité est respectée.",
+      "Les chiffres n'ont pas été modifiés, l'intégrité aussi.",
+      "On ne peut plus ouvrir les dossiers. C'est la disponibilité qui est touchée."
+     ]
+    },
+    "guide": {
+     "id": "g-ob",
+     "q": "Une liste de salaires est envoyée par erreur à toute l'entreprise. Quel objectif est touché ?",
+     "a": [
+      "Confidentialité",
+      "Intégrité",
+      "Disponibilité",
+      "Aucun des objectifs"
+     ],
+     "h": "Les salaires ont-ils été modifiés, perdus ou lus ?",
+     "e": "Des personnes non autorisées ont lu l'information."
+    }
+   }
+  },
+  {
+   "id": "ha",
+   "nom": "Repérer un message frauduleux",
+   "pre": [
+    "ob"
+   ],
+   "rappel": [
+    "On regarde l'adresse réelle de l'expéditeur, pas le nom affiché.",
+    "L'urgence, la discrétion demandée et les menaces doivent alerter.",
+    "On vérifie toujours par un canal que l'on connaît déjà."
+   ],
+   "lecon": {
+    "objectif": "Repérer les signes d'un hameçonnage et bien réagir.",
+    "points": [
+     "L'hameçonnage imite une banque, un collègue ou un transporteur pour obtenir un mot de passe ou de l'argent.",
+     "Les signes sont une adresse presque juste, une urgence, une demande de mot de passe, un lien vers un autre site.",
+     "On ne clique pas et on ne répond pas. On vérifie par le numéro ou l'adresse que l'on connaît déjà."
+    ],
+    "exemple": {
+     "situation": "La gérante semble demander par courriel un virement urgent, en exigeant la discrétion.",
+     "etapes": [
+      "L'adresse est une messagerie privée, pas celle de l'entreprise.",
+      "Urgence et discrétion sont la marque de la fraude au président.",
+      "On ne paie pas. On appelle la gérante à son numéro habituel."
+     ]
+    },
+    "guide": {
+     "id": "g-ha",
+     "q": "Un courriel de votre banque demande votre mot de passe. Que faites-vous ?",
+     "a": [
+      "J'ouvre moi-même le site de la banque",
+      "Je réponds avec mon mot de passe",
+      "Je clique pour vérifier où mène le lien",
+      "J'envoie le message à un ami"
+     ],
+     "h": "Une banque demande-t-elle un mot de passe par courriel ?",
+     "e": "Aucune banque ne le demande. On passe par l'adresse que l'on connaît."
+    }
+   }
+  },
+  {
+   "id": "ge",
+   "nom": "Les bons gestes au poste",
+   "pre": [
+    "ob"
+   ],
+   "rappel": [
+    "Un bon mot de passe est long, et différent pour chaque service.",
+    "La double authentification ajoute un second contrôle.",
+    "On verrouille sa session dès qu'on quitte son poste."
+   ],
+   "lecon": {
+    "objectif": "Choisir le geste qui protège ses accès et son poste.",
+    "points": [
+     "La longueur d'un mot de passe compte plus que les symboles. Quatre mots sans lien résistent mieux qu'un mot court.",
+     "Un mot de passe par service. Un gestionnaire de mots de passe aide à les retenir.",
+     "On verrouille avec Windows et L, on ne branche jamais une clé USB inconnue et on évite le wifi ouvert pour une opération sensible."
+    ],
+    "exemple": {
+     "situation": "Vous partez cinq minutes, une fiche client est ouverte à l'écran.",
+     "etapes": [
+      "Une personne de passage peut lire ou modifier la fiche.",
+      "Éteindre l'écran ne suffit pas, la session reste ouverte.",
+      "On appuie sur Windows et L pour verrouiller la session."
+     ]
+    },
+    "guide": {
+     "id": "g-ge",
+     "q": "Lequel de ces mots de passe résiste le mieux ?",
+     "a": [
+      "girafe-tram-citron-nuage",
+      "Pa55w0rd!",
+      "Geneve2026!Geneve2026!",
+      "azerty123"
+     ],
+     "h": "Qu'est-ce qui compte le plus, la longueur ou les symboles ?",
+     "e": "Quatre mots sans lien sont difficiles à deviner. Un nom de ville avec une année se devine vite, même répété."
+    }
+   }
+  },
+  {
+   "id": "inc",
+   "nom": "Réagir à un incident",
+   "pre": [
+    "ha",
+    "ge"
+   ],
+   "rappel": [
+    "On isole d'abord l'appareil en le déconnectant du réseau.",
+    "On prévient tout de suite, sans chercher à cacher l'erreur.",
+    "On ne paie jamais une rançon."
+   ],
+   "lecon": {
+    "objectif": "Suivre le bon ordre après un incident.",
+    "points": [
+     "Isoler. On cesse toute manipulation et on déconnecte l'appareil du réseau.",
+     "Annoncer. On prévient sans tarder le responsable informatique et la direction.",
+     "Réparer. On vérifie si des données personnelles sont touchées, on restaure la sauvegarde et on note ce qui s'est passé."
+    ],
+    "exemple": {
+     "situation": "Une employée ouvre une pièce jointe, puis ses fichiers deviennent illisibles.",
+     "etapes": [
+      "C'est un rançongiciel, il peut se propager aux autres postes.",
+      "Elle débranche son poste du réseau.",
+      "Elle prévient aussitôt. Les fichiers seront restaurés depuis la sauvegarde."
+     ]
+    },
+    "guide": {
+     "id": "g-inc",
+     "q": "Vous venez d'ouvrir une pièce jointe suspecte. Quel est le premier geste ?",
+     "a": [
+      "Déconnecter l'appareil du réseau",
+      "Continuer et surveiller",
+      "Effacer le courriel reçu",
+      "Attendre la fin de la journée"
+     ],
+     "h": "Il faut d'abord éviter que le problème se propage.",
+     "e": "On isole l'appareil, puis on prévient."
+    }
+   }
+  }
+ ],
+ "questions": [
+  {
+   "id": "ni1",
+   "c": "ni",
+   "k": "b",
+   "type": "m",
+   "q": "Quel est le niveau de chaque information ?",
+   "opts": [
+    "Non personnelle",
+    "Personnelle",
+    "Sensible"
+   ],
+   "items": [
+    [
+     "Le prix d'un vélo",
+     0
+    ],
+    [
+     "L'adresse électronique d'une cliente",
+     1
+    ],
+    [
+     "Un certificat médical",
+     2
+    ],
+    [
+     "Le chiffre d'affaires du magasin",
+     0
+    ]
+   ],
+   "e": "Un prix et un chiffre d'affaires ne concernent aucune personne. Une adresse désigne quelqu'un. La santé est sensible.",
+   "d": 1
+  },
+  {
+   "id": "ni2",
+   "c": "ni",
+   "k": "b",
+   "q": "Que protège la loi sur la protection des données ?",
+   "a": [
+    "La personne derrière les données",
+    "Les ordinateurs de l'entreprise",
+    "Les brevets de l'entreprise",
+    "Les prix de vente"
+   ],
+   "e": "La loi protège la vie privée des personnes, pas les données pour elles-mêmes."
+  },
+  {
+   "id": "ni3",
+   "c": "ni",
+   "k": "b",
+   "q": "Laquelle de ces données est sensible ?",
+   "a": [
+    "L'appartenance à un syndicat",
+    "Le numéro de client à la caisse",
+    "L'adresse de livraison",
+    "La date d'un achat"
+   ],
+   "e": "Les opinions et activités syndicales, politiques et religieuses sont sensibles."
+  },
+  {
+   "id": "ni4",
+   "c": "ni",
+   "k": "b",
+   "q": "Quand une donnée est-elle personnelle ?",
+   "a": [
+    "Quand elle permet de remonter à une personne",
+    "Quand elle est écrite à la main",
+    "Quand elle est enregistrée sur un serveur",
+    "Quand elle concerne un produit"
+   ],
+   "e": "Le lien avec une personne peut être direct ou indirect."
+  },
+  {
+   "id": "ni5",
+   "c": "ni",
+   "k": "t",
+   "q": "Un collègue affirme qu'un numéro de carte de fidélité est anonyme. Le magasin garde la liste des titulaires. Qu'en pensez-vous ?",
+   "a": [
+    "Il a tort, on peut retrouver la personne",
+    "Il a raison, aucun nom n'apparaît",
+    "Il a raison, un numéro n'est pas une donnée",
+    "Il a tort, c'est une donnée sensible"
+   ],
+   "e": "La liste relie le numéro à un nom. La donnée est personnelle, mais pas sensible.",
+   "w": {
+    "3": "Elle est bien personnelle, mais elle ne parle ni de santé, ni de religion, ni d'opinions."
+   }
+  },
+  {
+   "id": "ni6",
+   "c": "ni",
+   "k": "t",
+   "type": "m",
+   "q": "Ces cas sont moins évidents. Quel est le niveau de chaque information ?",
+   "opts": [
+    "Non personnelle",
+    "Personnelle",
+    "Sensible"
+   ],
+   "items": [
+    [
+     "L'empreinte digitale qui ouvre la caisse",
+     2
+    ],
+    [
+     "Les horaires du magasin",
+     0
+    ],
+    [
+     "Le numéro direct d'un représentant",
+     1
+    ],
+    [
+     "La religion d'un employé",
+     2
+    ]
+   ],
+   "e": "Une empreinte qui identifie une personne est biométrique, donc sensible. Un numéro professionnel reste personnel."
+  },
+  {
+   "id": "ni7",
+   "c": "ni",
+   "k": "t",
+   "q": "Un sondage interne ne garde que le total des réponses par question. Ces totaux sont-ils des données personnelles ?",
+   "a": [
+    "Non, on ne peut retrouver personne",
+    "Oui, des employés ont répondu",
+    "Oui, tout sondage est sensible",
+    "Non, car le sondage est interne"
+   ],
+   "e": "Un total qui ne permet de reconnaître personne n'est plus une donnée personnelle."
+  },
+  {
+   "id": "ni8",
+   "c": "ni",
+   "k": "t",
+   "q": "Une liste d'absences indique le nom et la maladie de chaque employé. Quelle colonne demande le plus de précautions ?",
+   "a": [
+    "La maladie",
+    "Le nom",
+    "La date",
+    "Le service"
+   ],
+   "e": "La maladie est une donnée de santé, donc sensible."
+  },
+  {
+   "id": "pr1",
+   "c": "pr",
+   "k": "b",
+   "q": "« Est-ce que j'utilise cette donnée pour le but annoncé ? » À quel principe correspond cette question ?",
+   "a": [
+    "Finalité",
+    "Exactitude",
+    "Sécurité",
+    "Proportionnalité"
+   ],
+   "e": "Les données ne servent qu'au but annoncé au moment de la collecte.",
+   "d": 1
+  },
+  {
+   "id": "pr2",
+   "c": "pr",
+   "k": "b",
+   "q": "« Ai-je vraiment besoin de cette donnée ? » À quel principe correspond cette question ?",
+   "a": [
+    "Proportionnalité",
+    "Transparence",
+    "Exactitude",
+    "Sécurité"
+   ],
+   "e": "On ne collecte que le nécessaire."
+  },
+  {
+   "id": "pr3",
+   "c": "pr",
+   "k": "b",
+   "q": "Des adresses de clients n'ont pas été mises à jour depuis huit ans. Quel principe est en jeu ?",
+   "a": [
+    "Exactitude",
+    "Finalité",
+    "Transparence",
+    "Licéité"
+   ],
+   "e": "Les données doivent être justes et tenues à jour."
+  },
+  {
+   "id": "pr4",
+   "c": "pr",
+   "k": "b",
+   "q": "Une entreprise enregistre les appels sans le dire. Quel principe oublie-t-elle ?",
+   "a": [
+    "Transparence",
+    "Exactitude",
+    "Proportionnalité",
+    "Finalité"
+   ],
+   "e": "La personne doit savoir que ses données sont collectées et pourquoi."
+  },
+  {
+   "id": "pr5",
+   "c": "pr",
+   "k": "t",
+   "type": "m",
+   "q": "Associez chaque situation au principe oublié.",
+   "opts": [
+    "Sécurité",
+    "Finalité",
+    "Proportionnalité"
+   ],
+   "items": [
+    [
+     "Le fichier des salaires est ouvert à tous",
+     0
+    ],
+    [
+     "Les adresses des factures servent à la publicité",
+     1
+    ],
+    [
+     "Un concours demande le numéro AVS",
+     2
+    ],
+    [
+     "Un ancien fichier partagé n'a pas de mot de passe",
+     0
+    ]
+   ],
+   "e": "Un fichier accessible à tous touche la sécurité. Un nouvel usage touche la finalité. Une demande inutile touche la proportionnalité."
+  },
+  {
+   "id": "pr6",
+   "c": "pr",
+   "k": "t",
+   "q": "Votre responsable veut ajouter la date de naissance au fichier clients, au cas où. Que répondez-vous ?",
+   "a": [
+    "Sans but précis, on ne la collecte pas",
+    "On l'ajoute, elle servira peut-être",
+    "On l'ajoute, mais sans le dire",
+    "On l'ajoute, puis on demande l'accord"
+   ],
+   "e": "« Au cas où » n'est pas un but. C'est contraire à la proportionnalité."
+  },
+  {
+   "id": "pr7",
+   "c": "pr",
+   "k": "t",
+   "q": "Un magasin garde les dossiers de candidats refusés pendant dix ans. Quel est le problème ?",
+   "a": [
+    "Il garde les données trop longtemps",
+    "Il aurait dû publier les dossiers",
+    "Il n'a pas le droit de recevoir des dossiers",
+    "Il doit les garder encore plus longtemps"
+   ],
+   "e": "La proportionnalité vaut aussi pour la durée. On supprime ce qui n'est plus utile."
+  },
+  {
+   "id": "pr8",
+   "c": "pr",
+   "k": "t",
+   "q": "Une agence reçoit un fichier clients pour un concours. Quelle version lui transmettre ?",
+   "a": [
+    "Les noms et adresses des clients d'accord",
+    "Le fichier complet, avec les achats",
+    "Le fichier complet, avec les naissances",
+    "Les données de tous les clients"
+   ],
+   "e": "On transmet le strict nécessaire, et seulement pour les personnes qui ont accepté."
+  },
+  {
+   "id": "dr1",
+   "c": "dr",
+   "k": "b",
+   "q": "Une cliente demande quelles données vous avez sur elle. Quel droit exerce-t-elle ?",
+   "a": [
+    "Le droit d'accès",
+    "Le droit de rectification",
+    "Le droit d'opposition",
+    "Le droit à l'effacement"
+   ],
+   "e": "Le droit d'accès permet de savoir quelles données sont détenues et à qui elles ont été transmises.",
+   "d": 1
+  },
+  {
+   "id": "dr2",
+   "c": "dr",
+   "k": "b",
+   "q": "Comment répond-on à une demande d'accès ?",
+   "a": [
+    "En principe en trente jours, gratuitement",
+    "En six mois, et seulement contre paiement",
+    "Seulement si la personne se justifie",
+    "Seulement sur décision d'un juge"
+   ],
+   "e": "La personne n'a pas à se justifier et la réponse est en principe gratuite."
+  },
+  {
+   "id": "dr3",
+   "c": "dr",
+   "k": "b",
+   "q": "Un client ne veut plus recevoir de publicité. Quel droit exerce-t-il ?",
+   "a": [
+    "Opposition",
+    "Accès",
+    "Rectification",
+    "Information"
+   ],
+   "e": "Il demande de cesser un usage précis de ses données."
+  },
+  {
+   "id": "dr4",
+   "c": "dr",
+   "k": "b",
+   "q": "Qui doit répondre du respect de la loi ?",
+   "a": [
+    "L'organisation qui décide du but",
+    "La personne dont on traite les données",
+    "Le fabricant de l'ordinateur",
+    "Le client qui a rempli le formulaire"
+   ],
+   "e": "On l'appelle le responsable du traitement."
+  },
+  {
+   "id": "dr5",
+   "c": "dr",
+   "k": "t",
+   "type": "m",
+   "q": "Quel droit chaque personne exerce-t-elle ?",
+   "opts": [
+    "Accès",
+    "Rectification",
+    "Effacement"
+   ],
+   "items": [
+    [
+     "« Mon nom est mal écrit. »",
+     1
+    ],
+    [
+     "« Que savez-vous sur moi ? »",
+     0
+    ],
+    [
+     "« Supprimez mon ancien compte. »",
+     2
+    ],
+    [
+     "« À qui avez-vous donné mon adresse ? »",
+     0
+    ]
+   ],
+   "e": "Corriger relève de la rectification, savoir relève de l'accès, supprimer relève de l'effacement."
+  },
+  {
+   "id": "dr6",
+   "c": "dr",
+   "k": "t",
+   "q": "Un ancien client demande de tout effacer. Vous avez une facture de l'an dernier à son nom. Que faites-vous ?",
+   "a": [
+    "Je garde la facture et j'efface le reste",
+    "J'efface tout, y compris la facture",
+    "Je refuse, il a déjà acheté chez nous",
+    "Je garde tout et je ne réponds pas"
+   ],
+   "e": "Les pièces comptables doivent être conservées. L'effacement porte sur le reste, et on informe le client.",
+   "w": {
+    "1": "Une autre loi oblige à conserver les pièces comptables.",
+    "2": "Le droit à l'effacement existe, même pour un ancien client."
+   }
+  },
+  {
+   "id": "dr7",
+   "c": "dr",
+   "k": "t",
+   "q": "Un client demande l'accès à ses données depuis une adresse privée, sans lien ni pièce jointe. Comment traiter ce message ?",
+   "a": [
+    "Comme une demande légitime, à transmettre",
+    "Comme un hameçonnage, à supprimer",
+    "Comme une publicité, à ignorer",
+    "Comme une plainte à traiter plus tard"
+   ],
+   "e": "Une adresse privée est normale pour un client. Il exerce son droit d'accès."
+  },
+  {
+   "id": "dr8",
+   "c": "dr",
+   "k": "t",
+   "q": "Un employé désinscrit un client de la publicité, qui continue pourtant d'arriver. Quelle étape a-t-il oubliée ?",
+   "a": [
+    "Vérifier que la désinscription fonctionne",
+    "Demander au client de se justifier",
+    "Facturer la désinscription au client",
+    "Supprimer toutes les factures du client"
+   ],
+   "e": "Le droit d'opposition n'est respecté que si l'envoi s'arrête réellement."
+  },
+  {
+   "id": "ob1",
+   "c": "ob",
+   "k": "b",
+   "type": "m",
+   "q": "Quel objectif est touché par chaque incident ?",
+   "opts": [
+    "Confidentialité",
+    "Intégrité",
+    "Disponibilité"
+   ],
+   "items": [
+    [
+     "Une liste de clients est publiée par erreur",
+     0
+    ],
+    [
+     "Des montants sont modifiés en secret",
+     1
+    ],
+    [
+     "Le site de vente est en panne",
+     2
+    ],
+    [
+     "Un inconnu lit des dossiers",
+     0
+    ]
+   ],
+   "e": "Une fuite touche la confidentialité, une modification l'intégrité, une panne la disponibilité.",
+   "d": 1
+  },
+  {
+   "id": "ob2",
+   "c": "ob",
+   "k": "b",
+   "q": "Que veut dire intégrité ?",
+   "a": [
+    "L'information reste exacte et complète",
+    "L'information est réservée à certains",
+    "L'information est toujours accessible",
+    "L'information est gratuite"
+   ],
+   "e": "Elle n'est ni modifiée ni abîmée sans contrôle."
+  },
+  {
+   "id": "ob3",
+   "c": "ob",
+   "k": "b",
+   "q": "Que veut dire disponibilité ?",
+   "a": [
+    "On accède à l'information quand il le faut",
+    "Tout le monde peut lire l'information",
+    "L'information n'est jamais modifiée",
+    "L'information est envoyée par courriel"
+   ],
+   "e": "Une panne ou un fichier illisible touche la disponibilité.",
+   "w": {
+    "1": "Ouvrir l'information à tous menacerait la confidentialité."
+   }
+  },
+  {
+   "id": "ob4",
+   "c": "ob",
+   "k": "b",
+   "q": "Quelle est la cause la plus fréquente d'un incident ?",
+   "a": [
+    "Une erreur humaine",
+    "Un orage",
+    "Un ordinateur trop récent",
+    "Un mot de passe trop long"
+   ],
+   "e": "Un clic de trop ou une pièce jointe ouverte trop vite suffit souvent."
+  },
+  {
+   "id": "ob5",
+   "c": "ob",
+   "k": "t",
+   "q": "Un rançongiciel rend les fichiers illisibles. Quel objectif est touché en premier ?",
+   "a": [
+    "La disponibilité",
+    "La confidentialité",
+    "La transparence",
+    "La finalité"
+   ],
+   "e": "On ne peut plus utiliser ses fichiers. La transparence et la finalité sont des principes de la protection des données."
+  },
+  {
+   "id": "ob6",
+   "c": "ob",
+   "k": "t",
+   "q": "Quelle mesure protège surtout la disponibilité ?",
+   "a": [
+    "Une sauvegarde régulière et testée",
+    "Une fenêtre de confidentialité sur l'écran",
+    "Un accès réservé à deux personnes",
+    "Une clause de secret dans le contrat"
+   ],
+   "e": "Si les fichiers disparaissent, la sauvegarde permet de les retrouver."
+  },
+  {
+   "id": "ob7",
+   "c": "ob",
+   "k": "t",
+   "q": "Un stagiaire peut modifier les factures de toute l'entreprise. Quel est le risque principal ?",
+   "a": [
+    "Des montants pourraient être changés",
+    "Les factures deviendraient trop longues",
+    "Le serveur tomberait en panne",
+    "Les clients paieraient plus vite"
+   ],
+   "e": "Trop d'accès en écriture menacent l'intégrité des données."
+  },
+  {
+   "id": "ob8",
+   "c": "ob",
+   "k": "t",
+   "q": "Une collègue imprime une liste de salaires et l'oublie à l'imprimante. Quel objectif est touché ?",
+   "a": [
+    "La confidentialité",
+    "L'intégrité",
+    "La disponibilité",
+    "Aucun, c'est du papier"
+   ],
+   "e": "Un document papier se protège comme un fichier. N'importe qui peut le lire."
+  },
+  {
+   "id": "ha1",
+   "c": "ha",
+   "k": "b",
+   "q": "Quel est le signe le plus fiable d'un hameçonnage ?",
+   "a": [
+    "Une adresse d'expéditeur presque juste",
+    "Un message très poli",
+    "Un message venu de l'extérieur",
+    "Une pièce jointe envoyée en format PDF"
+   ],
+   "e": "On regarde l'adresse réelle. Une lettre ou un mot en trop trahit l'imitation.",
+   "d": 1
+  },
+  {
+   "id": "ha2",
+   "c": "ha",
+   "k": "b",
+   "q": "Un faux directeur réclame un virement urgent et demande la discrétion. Comment s'appelle cette menace ?",
+   "a": [
+    "La fraude au président",
+    "Le rançongiciel",
+    "La perte de données",
+    "Le copyleft"
+   ],
+   "e": "Elle joue sur l'autorité et l'urgence."
+  },
+  {
+   "id": "ha3",
+   "c": "ha",
+   "k": "b",
+   "q": "Pourquoi un message frauduleux insiste-t-il sur l'urgence ?",
+   "a": [
+    "Pour empêcher de réfléchir",
+    "Pour respecter un délai légal",
+    "Pour aider le client",
+    "Pour gagner de la place"
+   ],
+   "e": "Sous pression, on vérifie moins."
+  },
+  {
+   "id": "ha4",
+   "c": "ha",
+   "k": "b",
+   "q": "Que fait-on face à un message douteux de sa banque ?",
+   "a": [
+    "On ouvre soi-même le site de la banque",
+    "On clique pour voir où mène le lien",
+    "On répond pour demander une preuve",
+    "On transmet son mot de passe"
+   ],
+   "e": "On passe toujours par une adresse ou un numéro que l'on connaît déjà."
+  },
+  {
+   "id": "ha5",
+   "c": "ha",
+   "k": "t",
+   "type": "m",
+   "q": "Fiable ou suspect ? Classez chaque message.",
+   "opts": [
+    "Plutôt fiable",
+    "Suspect"
+   ],
+   "items": [
+    [
+     "Votre compte sera fermé dans 24 heures, cliquez ici",
+     1
+    ],
+    [
+     "Le planning de la semaine, envoyé par votre responsable",
+     0
+    ],
+    [
+     "Le fournisseur a un nouvel IBAN, payez aujourd'hui",
+     1
+    ],
+    [
+     "Payez 2.90 de douane pour votre colis",
+     1
+    ]
+   ],
+   "e": "L'urgence, le changement d'IBAN et le petit montant à payer sont des pièges classiques."
+  },
+  {
+   "id": "ha6",
+   "c": "ha",
+   "k": "t",
+   "q": "Un fournisseur annonce par courriel un nouvel IBAN. Le message cite une vraie facture. Que faites-vous ?",
+   "a": [
+    "J'appelle le fournisseur au numéro connu",
+    "Je paie, la facture est bien réelle",
+    "J'appelle le numéro du message",
+    "Je réponds au courriel pour confirmer"
+   ],
+   "e": "Le fraudeur cite une vraie facture pour paraître crédible. On vérifie par un numéro que l'on connaît déjà.",
+   "w": {
+    "2": "Le numéro du message peut être celui du fraudeur."
+   }
+  },
+  {
+   "id": "ha7",
+   "c": "ha",
+   "k": "t",
+   "q": "Un technicien au téléphone demande votre mot de passe pour une mise à jour. Que faites-vous ?",
+   "a": [
+    "Je raccroche et je rappelle le prestataire",
+    "Je lui donne, il est du métier",
+    "Je donne seulement les premiers signes",
+    "Je l'envoie plutôt par courriel"
+   ],
+   "e": "Un mot de passe ne se communique à personne. On vérifie auprès du prestataire à son numéro habituel."
+  },
+  {
+   "id": "ha8",
+   "c": "ha",
+   "k": "t",
+   "q": "Vous attendez un colis. Un SMS vous demande 1.90 pour la livraison, avec un lien. Que faites-vous ?",
+   "a": [
+    "Je vérifie le suivi sur le site officiel",
+    "Je paie, le montant est minuscule",
+    "Je réponds STOP au message",
+    "Je clique, j'attends vraiment un colis"
+   ],
+   "e": "Le petit montant sert à obtenir votre numéro de carte.",
+   "w": {
+    "2": "Répondre confirme que votre numéro est actif."
+   }
+  },
+  {
+   "id": "ge1",
+   "c": "ge",
+   "k": "b",
+   "q": "Qu'est-ce qui rend un mot de passe solide ?",
+   "a": [
+    "Sa longueur",
+    "Une date de naissance",
+    "Un zéro à la place du o",
+    "Le nom de l'entreprise"
+   ],
+   "e": "La longueur compte plus que les symboles. Les remplacements connus n'apportent presque rien.",
+   "d": 1
+  },
+  {
+   "id": "ge2",
+   "c": "ge",
+   "k": "b",
+   "q": "À quoi sert la double authentification ?",
+   "a": [
+    "À bloquer un mot de passe volé",
+    "À retenir ses mots de passe",
+    "À accélérer la connexion",
+    "À chiffrer le disque"
+   ],
+   "e": "Même volé, le mot de passe ne suffit plus. Il faut un second code."
+  },
+  {
+   "id": "ge3",
+   "c": "ge",
+   "k": "b",
+   "q": "Quelle combinaison verrouille la session Windows ?",
+   "a": [
+    "Windows et L",
+    "Ctrl et S",
+    "Alt et F4",
+    "Windows et D"
+   ],
+   "e": "Une seconde suffit, et personne ne peut utiliser votre poste."
+  },
+  {
+   "id": "ge4",
+   "c": "ge",
+   "k": "b",
+   "q": "Vous trouvez une clé USB sur le parking. Qu'en faites-vous ?",
+   "a": [
+    "Je la remets au service informatique",
+    "Je la branche pour trouver son propriétaire",
+    "Je la branche sur un vieux poste",
+    "Je la garde pour mes fichiers"
+   ],
+   "e": "Une clé piégée agit dès le branchement. On ne branche jamais un support inconnu."
+  },
+  {
+   "id": "ge5",
+   "c": "ge",
+   "k": "t",
+   "q": "Un collègue utilise le même mot de passe très long partout. Quel est le problème ?",
+   "a": [
+    "Un seul vol ouvre tous ses comptes",
+    "Un mot de passe long est interdit",
+    "Un mot de passe long est plus faible",
+    "Il n'y a aucun problème"
+   ],
+   "e": "Il faut un mot de passe différent pour chaque service. Un gestionnaire aide à les retenir."
+  },
+  {
+   "id": "ge6",
+   "c": "ge",
+   "k": "t",
+   "q": "Au café, vous devez consulter votre compte bancaire. Que choisissez-vous ?",
+   "a": [
+    "Mes données mobiles",
+    "Le wifi ouvert, en mode privé",
+    "Le wifi ouvert, le site est connu",
+    "Le wifi du voisin de table"
+   ],
+   "e": "Un réseau ouvert peut être imité ou surveillé. Le mode privé n'efface que l'historique."
+  },
+  {
+   "id": "ge7",
+   "c": "ge",
+   "k": "t",
+   "q": "Une application de lampe de poche demande l'accès à vos contacts. Que faites-vous ?",
+   "a": [
+    "Je refuse, elle n'en a pas besoin",
+    "J'accepte, sinon elle s'arrête",
+    "J'accepte seulement pour un mois",
+    "J'accepte, elle est gratuite"
+   ],
+   "e": "Une application qui demande plus que nécessaire collecte vos données pour autre chose."
+  },
+  {
+   "id": "ge8",
+   "c": "ge",
+   "k": "t",
+   "type": "m",
+   "q": "Geste sûr ou risqué ? Classez chaque habitude.",
+   "opts": [
+    "Sûr",
+    "Risqué"
+   ],
+   "items": [
+    [
+     "Noter son mot de passe sous le clavier",
+     1
+    ],
+    [
+     "Verrouiller sa session avant la pause",
+     0
+    ],
+    [
+     "Prêter son accès à un collègue pressé",
+     1
+    ],
+    [
+     "Utiliser un gestionnaire de mots de passe",
+     0
+    ]
+   ],
+   "e": "Un accès est personnel. On ne l'affiche pas et on ne le prête pas."
+  },
+  {
+   "id": "inc1",
+   "c": "inc",
+   "k": "b",
+   "q": "Vos fichiers deviennent illisibles et une rançon est demandée. Quel est le premier geste ?",
+   "a": [
+    "Déconnecter le poste du réseau",
+    "Payer la rançon",
+    "Redémarrer et continuer à travailler",
+    "Effacer le message"
+   ],
+   "e": "On évite d'abord que le programme se propage aux autres postes.",
+   "d": 1
+  },
+  {
+   "id": "inc2",
+   "c": "inc",
+   "k": "b",
+   "q": "Pourquoi ne paie-t-on jamais une rançon ?",
+   "a": [
+    "Rien ne garantit de retrouver ses fichiers",
+    "Le paiement prend toujours beaucoup de temps",
+    "La banque refuse toujours ce paiement",
+    "Les fichiers reviennent tout seuls"
+   ],
+   "e": "Payer ne garantit rien et finance l'attaque suivante."
+  },
+  {
+   "id": "inc3",
+   "c": "inc",
+   "k": "b",
+   "q": "Qui prévient-on après un incident ?",
+   "a": [
+    "Le responsable informatique et la direction",
+    "Seulement un collègue proche",
+    "Les clients, par un message sur les réseaux",
+    "Personne, si l'erreur est petite"
+   ],
+   "e": "Plus on annonce tôt, plus on limite les dégâts."
+  },
+  {
+   "id": "inc4",
+   "c": "inc",
+   "k": "b",
+   "q": "Comment retrouve-t-on des fichiers chiffrés par un rançongiciel ?",
+   "a": [
+    "Avec une sauvegarde",
+    "Avec un nouvel écran",
+    "Avec un mot de passe plus long",
+    "Avec le mode privé"
+   ],
+   "e": "C'est pourquoi on sauvegarde régulièrement et on vérifie que la restauration fonctionne."
+  },
+  {
+   "id": "inc5",
+   "c": "inc",
+   "k": "t",
+   "q": "Un collègue a cliqué sur un lien suspect et n'ose pas le dire. Que lui conseillez-vous ?",
+   "a": [
+    "De l'annoncer tout de suite",
+    "D'attendre de voir s'il se passe quelque chose",
+    "D'effacer l'historique et de se taire",
+    "De changer d'ordinateur sans rien dire"
+   ],
+   "e": "Signaler vite permet d'agir. Ce n'est pas un aveu de faiblesse."
+  },
+  {
+   "id": "inc6",
+   "c": "inc",
+   "k": "t",
+   "q": "Vous perdez votre téléphone dans le tram. Que faites-vous en premier ?",
+   "a": [
+    "Je le verrouille à distance",
+    "J'attends les objets trouvés",
+    "Je change mon fond d'écran",
+    "Je préviens mes amis le lendemain"
+   ],
+   "e": "On bloque ensuite la carte SIM, on change ses mots de passe et on prévient sa banque."
+  },
+  {
+   "id": "inc7",
+   "c": "inc",
+   "k": "t",
+   "type": "m",
+   "q": "À faire ou à éviter après un incident ? Classez chaque action.",
+   "opts": [
+    "À faire",
+    "À éviter"
+   ],
+   "items": [
+    [
+     "Débrancher le câble réseau",
+     0
+    ],
+    [
+     "Payer la rançon discrètement",
+     1
+    ],
+    [
+     "Noter l'heure et ce qui s'est passé",
+     0
+    ],
+    [
+     "Continuer à travailler comme avant",
+     1
+    ]
+   ],
+   "e": "On isole, on annonce, on répare et on garde une trace."
+  },
+  {
+   "id": "inc8",
+   "c": "inc",
+   "k": "t",
+   "q": "Après une attaque, on découvre que des adresses de clients ont été copiées. Que faut-il examiner ?",
+   "a": [
+    "S'il faut l'annoncer au Préposé fédéral",
+    "S'il faut augmenter les prix",
+    "S'il faut supprimer la comptabilité",
+    "S'il faut changer de nom"
+   ],
+   "e": "Quand des données personnelles sont touchées, une annonce au Préposé fédéral (PFPDT) peut être nécessaire."
+  }
+ ],
+ "cas_final": {
+  "texte": "Situation fictive. Lina travaille dans un magasin de vélos à Genève. Lundi matin, elle reçoit un courriel de son fournisseur habituel. Il annonce un nouvel IBAN et demande de payer une facture le jour même. L'adresse se termine par veloparts-billing.com au lieu de veloparts.de. Elle ouvre la pièce jointe, puis ses fichiers clients deviennent illisibles. Ce fichier contient les noms, les adresses et, pour certains clients, un problème de santé lié au réglage du vélo.",
+  "questions": [
+   {
+    "id": "fi1",
+    "c": "ha",
+    "k": "t",
+    "q": "Quel détail aurait dû alerter Lina en premier ?",
+    "a": [
+     "L'adresse de l'expéditeur",
+     "La présence d'une facture",
+     "Le jour de la semaine",
+     "La langue du message"
+    ],
+    "e": "Le domaine n'est pas celui du fournisseur. L'urgence et le changement d'IBAN confirment le doute."
+   },
+   {
+    "id": "fi2",
+    "c": "inc",
+    "k": "t",
+    "q": "Que doit-elle faire tout de suite ?",
+    "a": [
+     "Déconnecter son poste et prévenir",
+     "Payer pour éviter un retard",
+     "Redémarrer et reprendre son travail",
+     "Répondre au fournisseur"
+    ],
+    "e": "On isole l'appareil, puis on annonce l'incident."
+   },
+   {
+    "id": "fi3",
+    "c": "ob",
+    "k": "t",
+    "q": "Quel objectif de la sécurité est touché quand les fichiers deviennent illisibles ?",
+    "a": [
+     "La disponibilité",
+     "L'exactitude",
+     "La finalité",
+     "La transparence"
+    ],
+    "e": "Les fichiers ne sont plus accessibles."
+   },
+   {
+    "id": "fi4",
+    "c": "ni",
+    "k": "t",
+    "q": "Quelle information du fichier est une donnée sensible ?",
+    "a": [
+     "Le problème de santé",
+     "Le nom",
+     "L'adresse",
+     "Le modèle du vélo"
+    ],
+    "e": "Les données de santé sont sensibles."
+   },
+   {
+    "id": "fi5",
+    "c": "dr",
+    "k": "t",
+    "q": "Un client demande ensuite quelles données le magasin garde sur lui. Que répond le magasin ?",
+    "a": [
+     "Il lui répond sans lui demander de frais",
+     "Il refuse de répondre à cause de l'incident",
+     "Il lui demande de se justifier",
+     "Il lui facture la recherche"
+    ],
+    "e": "Le droit d'accès s'exerce à tout moment, sans justification."
+   }
+  ]
+ }
+}
