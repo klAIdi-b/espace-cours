@@ -23,16 +23,16 @@ La meilleure plateforme pour réviser les cours de Le K, organisée selon le pla
 
 « Un élève de 1re AFP trouve sa révision en moins de trois clics depuis son téléphone. »
 
-`/verify` mesure cet objectif pour toutes les classes, classe déjà choisie sur l'appareil. À la toute première visite, il faut un clic de plus pour choisir la classe. Mesure du 23.12.2026, en moins de trois clics :
+`/verify` mesure cet objectif pour toutes les classes, classe déjà choisie sur l'appareil. À la toute première visite, il faut un clic de plus pour choisir la classe. Mesure du 29.12.2026, en moins de trois clics :
 
 | Classe | Révisions atteintes |
 |---|---|
-| 1re AFP | 6 sur 9 |
-| 2e AFP | 2 sur 2 |
-| 1re CFC | 2 sur 2 |
-| 2e CFC | 5 sur 7 |
-| 3e CFC | 11 sur 32 |
-| Préqualifiant | 4 sur 6 |
+| 1re AFP | 8 sur 11 |
+| 2e AFP | 3 sur 3 |
+| 1re CFC | 12 sur 18 |
+| 2e CFC | 7 sur 7 |
+| 3e CFC | 36 sur 37 |
+| Préqualifiant | 8 sur 11 |
 
 Les révisions manquantes sont dans un chapitre replié ou dans « En complément ». La première activité proposée sur l'accueil est, elle, toujours à deux clics.
 

@@ -1104,15 +1104,6 @@
          "duree": "6 min par thème"
         },
         {
-         "id": "r6b022149",
-         "titre": "Révisions espacées, chapitre 16",
-         "type": "revision",
-         "url": "ressources/revisions-espacees.html",
-         "date": "21.11.2026",
-         "artefact": "https://claude.ai/artifact/XCU3PRqR66D4Sg1UXApviv",
-         "duree": "10 min par jour"
-        },
-        {
          "id": "r4cfda2c4",
          "titre": "Flashcards, Contexte économique",
          "type": "revision",
@@ -1146,15 +1137,6 @@
          "date": "17.11.2026",
          "artefact": "https://claude.ai/artifact/9SC78hAKDDgJtmKqL6kZsB",
          "duree": "6 min par thème"
-        },
-        {
-         "id": "r6b022229",
-         "titre": "Révisions espacées, chapitre 17",
-         "type": "revision",
-         "url": "ressources/revisions-espacees.html",
-         "date": "21.11.2026",
-         "artefact": "https://claude.ai/artifact/XCU3PRqR66D4Sg1UXApviv",
-         "duree": "10 min par jour"
         },
         {
          "id": "rab195517",
@@ -1192,15 +1174,6 @@
          "duree": "6 min par thème"
         },
         {
-         "id": "r6b02234b",
-         "titre": "Révisions espacées, chapitre 18",
-         "type": "revision",
-         "url": "ressources/revisions-espacees.html",
-         "date": "22.11.2026",
-         "artefact": "https://claude.ai/artifact/XCU3PRqR66D4Sg1UXApviv",
-         "duree": "10 min par jour"
-        },
-        {
          "id": "re16c9209",
          "titre": "Flashcards, Marché du travail et politique sociale",
          "type": "revision",
@@ -1234,15 +1207,6 @@
          "date": "17.11.2026",
          "artefact": "https://claude.ai/artifact/1xMr1uBJxJ2LSgMZ6BtpPW",
          "duree": "7 min par thème"
-        },
-        {
-         "id": "r6b022524",
-         "titre": "Révisions espacées, chapitre 19",
-         "type": "revision",
-         "url": "ressources/revisions-espacees.html",
-         "date": "22.11.2026",
-         "artefact": "https://claude.ai/artifact/XCU3PRqR66D4Sg1UXApviv",
-         "duree": "10 min par jour"
         },
         {
          "id": "r8d6a30f6",
@@ -1280,15 +1244,6 @@
          "duree": "6 min par thème"
         },
         {
-         "id": "r6b0295f5",
-         "titre": "Révisions espacées, chapitre 20",
-         "type": "revision",
-         "url": "ressources/revisions-espacees.html",
-         "date": "22.11.2026",
-         "artefact": "https://claude.ai/artifact/XCU3PRqR66D4Sg1UXApviv",
-         "duree": "10 min par jour"
-        },
-        {
          "id": "r42fda799",
          "titre": "Flashcards, Conjoncture",
          "type": "revision",
@@ -1322,15 +1277,6 @@
          "date": "17.11.2026",
          "artefact": "https://claude.ai/artifact/AWMVvw44oUBUbFymKU2uhP",
          "duree": "6 min par thème"
-        },
-        {
-         "id": "r6b0296cf",
-         "titre": "Révisions espacées, chapitre 21",
-         "type": "revision",
-         "url": "ressources/revisions-espacees.html",
-         "date": "22.11.2026",
-         "artefact": "https://claude.ai/artifact/XCU3PRqR66D4Sg1UXApviv",
-         "duree": "10 min par jour"
         },
         {
          "id": "rbeca82d4",
@@ -1825,14 +1771,6 @@
          "url": "ressources/maitrise-comptes-debit-credit.html",
          "date": "27.12.2026",
          "duree": "10 min par séance"
-        },
-        {
-         "id": "rb81c81f0",
-         "titre": "Révisions espacées, les comptes, débit et crédit",
-         "type": "revision",
-         "url": "ressources/revisions-espacees.html",
-         "date": "27.12.2026",
-         "duree": "10 min par jour"
         }
        ]
       },
@@ -1901,22 +1839,6 @@
          "url": "ressources/maitrise-journal-et-cloture.html",
          "date": "27.12.2026",
          "duree": "10 min par séance"
-        },
-        {
-         "id": "re3b0b95e",
-         "titre": "Révisions espacées, le journal et les écritures",
-         "type": "revision",
-         "url": "ressources/revisions-espacees.html",
-         "date": "27.12.2026",
-         "duree": "10 min par jour"
-        },
-        {
-         "id": "r2bc36ff9",
-         "titre": "Révisions espacées, compte de résultat, compte privé et bouclement",
-         "type": "revision",
-         "url": "ressources/revisions-espacees.html",
-         "date": "27.12.2026",
-         "duree": "10 min par jour"
         }
        ]
       },

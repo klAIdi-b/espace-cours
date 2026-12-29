@@ -94,12 +94,14 @@ if (!filtre) {
     const { ctx, page } = await telephone();
     await page.goto(BASE); await page.locator('button.g-classe').nth(i).click(); await page.waitForTimeout(300);
     const ids = await page.locator('main a[href^="#"]:visible').evaluateAll((a) => [...new Set(a.map((x) => x.getAttribute('href').slice(1)))]);
+    // 29.12.2026 : les numéros sous chaque cours ouvrent directement le chapitre, sa révision est alors à deux clics.
+    const directs = await page.locator('.g-chaps a').evaluateAll((a) => a.map((x) => x.getAttribute('href').slice(1) + '|' + x.title));
     const nb = [];
     for (const c of publies.filter((x) => ids.includes(x.id))) {
       await page.goto(BASE + '#' + c.id); await page.waitForTimeout(200);
-      for (const r of c.chapitres.filter((h) => h.visible !== false).flatMap((h) => h.ressources).filter((x) => x.type === 'revision' && /^ressources\//.test(x.url || ''))) {
+      for (const [h, r] of c.chapitres.filter((h) => h.visible !== false).flatMap((h) => h.ressources.map((x) => [h, x])).filter(([, x]) => x.type === 'revision' && /^ressources\//.test(x.url || ''))) {
         const visible = await page.locator(`main a[href^="${r.url}"]:visible`).count();
-        nb.push(visible ? 2 : 3);
+        nb.push(visible || directs.includes(c.id + '|' + h.titre) ? 2 : 3);
       }
     }
     if (nb.length) mesures.push(`${nom} : ${nb.filter((n) => n < 3).length} révision(s) sur ${nb.length} en moins de trois clics`);

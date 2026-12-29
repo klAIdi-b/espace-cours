@@ -116,6 +116,14 @@ L'icône de l'onglet et les icônes de l'application (192, 512, 512 masquable, 1
 
 Bloc court en bas de l'accueil et page complète à l'adresse `#pourquoi` (`pourquoiCaMarche` et `pagePourquoi` dans `src/portail.html`). N'y écrire que ce que le site fait vraiment et ce qu'une étude citée appuie. Les chiffres 61 % et 40 % viennent de Roediger et Karpicke (2006), l'expérience porte sur des étudiants. Si les rappels des flashcards changent (1, 3, 7, 14 jours), changer aussi ce texte.
 
+## Trouver plus vite (29.12.2026)
+
+- Page de classe : les numéros sous chaque cours ouvrent directement le chapitre (`accesChapitres`), pour les cours aux chapitres numérotés. La série ne s'affiche qu'une fois lancée.
+- Page de cours : les chapitres sous le titre, puis la prochaine étape, les autres cours en bas.
+- « Nouveau » sur un cours seulement si l'élève l'a commencé.
+- « Tous les cours » : filières repliées, celle de la classe ouverte et en premier.
+- Chaque activité a son nom et une phrase qui dit à quoi elle sert (`genre`). Un chapitre vise trois étapes, s'entraîner, mémoriser (flashcards), vérifier (mode maîtrise). « Révisions espacées » ne reste que dans les chapitres sans mode maîtrise. Sa page reste en ligne, ne pas la supprimer.
+
 ## Ressources
 
 Les pages de `src/ressources/` gardent leur contenu et leur logique. `outils/construire.py` et `outils/couche_ressources.py` leur ajoutent une couche commune, calme :

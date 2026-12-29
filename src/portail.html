@@ -1010,6 +1010,26 @@ h1,h2,h3{font-family:var(--f-titre);font-weight:700;letter-spacing:-.035em;line-
 @media (max-width:1000px){ .pq-jours{grid-template-columns:repeat(2,minmax(0,1fr))} }
 @media (max-width:860px){ .pq-corps{grid-template-columns:minmax(0,1fr)} }
 @media (max-width:620px){ .pq{padding:24px 18px;border-radius:24px} .pq-preuve{padding:18px} .pq-jours{grid-template-columns:minmax(0,1fr);gap:10px} .pq-court{font-size:17px} }
+/* Trouver plus vite (29.12.2026) */
+.g-carte-bloc{display:flex;flex-direction:column;gap:10px;min-width:0}
+.g-carte-bloc>.g-carte{flex:1}
+.g-chaps{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.g-chaps-lab{flex-basis:100%;font-weight:600;font-size:15px;color:var(--doux-fort)}
+.g-chaps a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 10px;border-radius:999px;background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--trait-champ);color:var(--encre);font-weight:700;font-size:16px;text-decoration:none}
+.g-chaps a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+@media (hover:hover){ .g-chaps a:hover{box-shadow:inset 0 0 0 2px var(--encre)} }
+.ress-sert{display:block;margin-top:3px;font-weight:400;font-size:15px;line-height:1.35;color:var(--doux)}
+.filieres-pliees{display:grid;gap:14px}
+.fil-pli{background:var(--surface);border:1.5px solid var(--trait);border-radius:24px;padding:0 24px}
+.fil-pli summary{display:flex;align-items:center;gap:14px;min-height:76px;cursor:pointer;list-style:none}
+.fil-pli summary::-webkit-details-marker{display:none}
+.fil-pli h2{margin:0;font-size:clamp(24px,3vw,32px);line-height:1.1;min-width:0}
+.fil-nb{color:var(--doux);white-space:nowrap}
+.fil-pli summary .ic{margin-left:auto;flex:none;transition:transform var(--d-moyen) var(--sortie)}
+.fil-pli[open] summary .ic{transform:rotate(90deg)}
+.fil-pli .g-grille{margin:4px 0 24px}
+.fil-pli summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:18px}
+@media (max-width:620px){ .fil-pli{padding:0 14px;border-radius:20px} .fil-pli summary{min-height:64px} .fil-pli .g-grille{margin-bottom:14px} }
 /* Contenu et pied de page */
 .contenu{max-width:1280px;padding:48px max(4%,env(safe-area-inset-right,0px)) 72px max(4%,env(safe-area-inset-left,0px));gap:56px}
 .pied-site{background:var(--surface-2);color:var(--doux-fort);font-size:14px}
@@ -1275,6 +1295,26 @@ kbd{font-family:var(--f-texte)}
   .g-progression .g-gros{font-size:48px;-webkit-text-stroke-width:1.5px}
   .g-pct{font-size:22px;padding-bottom:0}
   .g-bandeau{gap:18px}
+}
+/* Trouver plus vite, téléphone (29.12.2026) */
+@media (max-width:620px){
+  .g-accueil-gauche>.g-etiq{display:none}
+  .g-accueil h1{margin-top:4px;font-size:34px;max-width:none}
+  .g-serie{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:4px 16px;padding:12px 16px}
+  .g-serie .g-label,.g-serie-msg{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .g-serie .g-gros{font-size:38px;-webkit-text-stroke-width:1.5px}
+  .g-serie-n{align-items:center;gap:8px}
+  .g-serie-mot{font-size:15px;padding:0;max-width:9ch}
+  .g-section-tete h2,.g-section>h2{font-size:30px}
+  .g-bandeau{padding:16px 0 20px;gap:14px}
+  .g-bandeau-texte{gap:10px}
+  .g-bandeau-texte>.g-etiq{display:none}
+  .g-bandeau h1{font-size:36px;margin:0}
+  .g-etape{padding:16px;gap:12px}
+  .g-etape-titre{font-size:20px;margin-top:4px!important}
+  .contenu:has(>.g-bandeau){gap:20px}
+  .palette-res a:has(>.puce){flex-wrap:wrap;gap:6px}
+  .palette-res a:has(>.puce) .txt{flex:1 1 100%}
 }
 </style>
 
@@ -2352,12 +2392,21 @@ function barreEdition(){
   ])]);
 }
 
-function puce(type){ return h("span",{class:"puce "+(type||"document"),text:TYPES[type]||"Document"}); }
+function puce(type, nom){ return h("span",{class:"puce "+(type||"document"),text:nom||TYPES[type]||"Document"}); }
+/* 29.12.2026 : quatre activités portaient l'étiquette « Révision ». Chacune a son nom, et une phrase dit à quoi elle sert. */
+function genre(r){
+  var p = pageRess(r);
+  if (estFlash(r)) return {nom:"Flashcards", sert:"Des questions courtes, à revoir sur plusieurs jours"};
+  if (p === "revisions-espacees") return {nom:"Révisions espacées", sert:"Quelques questions à reprendre chaque jour"};
+  if (p.indexOf("maitrise-") === 0) return {nom:"Mode maîtrise", sert:"Vérifier chaque compétence du chapitre"};
+  return {nom:TYPES[r.type] || "Document", sert:r.type === "revision" ? "Revoir l'essentiel du chapitre avec des questions" : ""};
+}
 
 /* Ligne de ressource */
 function ligneRessource(it, avecContexte, outils, etape){
   var r = it.r, url = lienSur(r.url);
   var titre = h("span",{class:"ress-titre"},[r.titre, estNouveau(r) ? " " : null, estNouveau(r) ? h("span",{class:"etiquette nouveau",text:"Nouveau"}) : null]);
+  if (etape && genre(r).sert) titre.appendChild(h("span",{class:"ress-sert",text:genre(r).sert}));
   if (avecContexte) titre.appendChild(h("span",{class:"ress-ou",text:it.c.titre + " · " + it.f.nom}));
   var corps = [puce(r.type), titre, h("span",{class:"ress-date"},[r.duree ? h("span",{class:"ress-duree",text:r.duree}) : null, r.date || "", url ? (lienExterne(url) ? ic("externe") : null) : h("span",{text:"Lien à venir"})])];
   if (etape) corps = [
@@ -3027,6 +3076,8 @@ function lienRessource(it, cls, enfants){
   return h("a",{class:cls,href:u,target:lienExterne(u)?"_blank":null,rel:lienExterne(u)?"noopener":null,"data-depuis":depuisCours(it.c),onclick:function(){ noterRecent(it.r.url, it); }},enfants);
 }
 var JOURS_SEMAINE = [["L","Lundi"],["M","Mardi"],["M","Mercredi"],["J","Jeudi"],["V","Vendredi"],["S","Samedi"],["D","Dimanche"]];
+/* 29.12.2026 : la série ne s'affiche qu'une fois lancée (ou en cours aujourd'hui), un zéro n'encourage personne */
+function serieUtile(){ var s = serie(), tr = lire("espace-cours-travail-v1"); return s.n > 0 || s.aujourdhui || !!(tr && tr.j === jourDe(new Date()) && tr.s > 0); }
 function carteSerie(){
   var s = serie(), d = new Date(); d.setHours(12, 0, 0, 0);
   var lundi = new Date(d); lundi.setDate(d.getDate() - ((d.getDay() + 6) % 7));
@@ -3079,24 +3130,32 @@ function accueilClasse(w, cl){
       h("span",{class:"g-etiq menthe",text:nom}),
       h("h1",{id:"titre-accueil",text:jour.titre}),
       jour.carte]),
-    carteSerie()]));
+    serieUtile() ? carteSerie() : null]));
   var fil = []; cl.cours.forEach(function(x){ if (fil.indexOf(x.f.id) === -1) fil.push(x.f.id); });
   sectionAnnonces(w, fil);
   /* Vos cours */
   var g = h("div",{class:"g-grille"});
-  cl.cours.forEach(function(x){ g.appendChild(carteCoursG(x.f, x.c)); });
+  cl.cours.forEach(function(x){ var ac = accesChapitres(x.c), ca = carteCoursG(x.f, x.c); g.appendChild(ac ? h("div",{class:"g-carte-bloc"},[ca, ac]) : ca); });
   w.appendChild(h("section",{class:"g-section","aria-labelledby":"vos-cours"},[
     h("div",{class:"g-section-tete"},[h("h2",{id:"vos-cours",text:"Vos cours"}), h("a",{class:"g-lien-souligne",href:"#tous-les-cours",text:"Tous les cours →"})]), g]));
   /* 22.12.2026 : « Derniers ajouts » retiré (décision de Le K du 10.12.2026, réintroduit par erreur avec la refonte). L'étiquette « Nouveau » des cours et des chapitres reste. */
   var aide = aideEcranAccueil(); if (aide) w.appendChild(aide);
 }
 /* Carte de cours, couleur de la matière, étiquette noire du code et de la classe */
+/* 29.12.2026 : accès direct aux chapitres numérotés depuis la page de classe (« faites le chapitre 18 ») */
+var chapVise = null;
+function accesChapitres(c){
+  var l = chapitresPublics(c).filter(function(ch){ return /^chapitre\s+\d+/i.test(ch.titre || "") && ch.ressources.length; });
+  if (l.length < 2) return null;
+  return h("nav",{class:"g-chaps","aria-label":"Chapitres du cours " + sansParenthese(c.titre)}, [h("span",{class:"g-chaps-lab","aria-hidden":"true",text:"Aller au chapitre"})].concat(l.map(function(ch){
+    return h("a",{href:"#" + c.id,title:ch.titre,"aria-label":ch.titre,onclick:function(){ chapVise = {c:c.id, id:"chap-" + ch.id}; },text:/\d+/.exec(ch.titre)[0]}); })));
+}
 function carteCoursG(f, c, dansFiliere){
   var p = progression(c), t = sansParenthese(c.titre), lab = etiquetteCours(c);
   if (dansFiliere && lab === "Toutes les classes") lab = "";
   var bas = p.total ? (p.faits ? p.faits + " sur " + p.total + " ressources" : "Pas encore commencé") : "Contenu à venir";
   return h("a",{class:"g-carte",href:"#"+c.id,style:styleMatiere(c)},[
-    lab || (!c.archive && aDuNouveau(c)) ? h("span",{class:"g-etiquettes"},[lab ? h("span",{class:"g-etiq noire petite code",text:lab}) : null, !c.archive && aDuNouveau(c) ? h("span",{class:"g-etiq jaune petite",text:"Nouveau"}) : null]) : null,
+    lab || (!c.archive && p.faits && aDuNouveau(c)) ? h("span",{class:"g-etiquettes"},[lab ? h("span",{class:"g-etiq noire petite code",text:lab}) : null, !c.archive && p.faits && aDuNouveau(c) ? h("span",{class:"g-etiq jaune petite",text:"Nouveau"}) : null]) : null,
     h("span",{class:"g-carte-titre" + (t.length > 24 ? " long" : ""),text:t}),
     c.description ? h("span",{class:"g-carte-desc",text:c.description}) : null,
     p.total ? h("span",{class:"g-prog","aria-hidden":"true"},[h("span",{style:"width:" + Math.round(100 * p.faits / p.total) + "%"})]) : null,
@@ -3189,8 +3248,19 @@ function pageAccueilSuite(w, tout){
 /* ===== Identité Geist, étape 2 (10.12.2026) : « Tous les cours » (catalogue de toutes les filières) et « Jouer » (mini-jeux et Au bureau) ===== */
 function pageTousCours(w){
   w.appendChild(h("section",{class:"tete g-tete"},[h("h1",{text:"Tous les cours"}),
-    h("p",{class:"chapeau",text:"Tous les cours de toutes les classes, par filière."})]));
+    h("p",{class:"chapeau",text:"Touchez une filière pour voir ses cours."})]));
   sectionAnnonces(w, null);
+  if (!etat.edition){ /* 29.12.2026 : la filière de la classe d'abord et ouverte, les autres repliées */
+    var cr = classeRetenue(), mien = cr ? cr.cours[0].f.id : null, bloc = h("div",{class:"filieres-pliees"});
+    DATA.filieres.filter(function(f){ return coursPublics(f).length; })
+      .map(function(f, i){ return {f:f, k:f.id === mien ? -1 : i}; }).sort(function(a, b){ return a.k - b.k; })
+      .forEach(function(x){ var np = coursPublics(x.f).length, g = h("div",{class:"g-grille"});
+        var lc = coursAffiches(x.f), aMoi = function(c){ return !!cr && cr.cours.some(function(y){ return y.c === c; }); };
+        lc.filter(aMoi).concat(lc.filter(function(c){ return !aMoi(c); })).forEach(function(c){ g.appendChild(carteCoursG(x.f, c, true)); });
+        bloc.appendChild(h("details",{class:"fil-pli",id:"fil-" + x.f.id,open:x.f.id === mien ? "open" : null},[
+          h("summary",{},[h("h2",{text:x.f.nom}), h("span",{class:"fil-nb",text:pluriel(np,"cours","cours")}), ic("chevron")]), g])); });
+    w.appendChild(bloc); return;
+  }
   DATA.filieres.forEach(function(f, i){ if (!etat.edition && !coursPublics(f).length) return; var sec = sectionFiliere(f, i); w.appendChild(sec); });
 }
 function pageJouer(w){
@@ -3519,8 +3589,7 @@ function pageCours(w, f, c){
   if (!etat.edition && !c.archive){
     var suite = ouverteNonFaite(c) || (premiereNonFaite(c) || {}).r || null; /* la ressource ouverte et pas cochée d'abord (test élève, 10.12.2026) */
     w.appendChild(bandeauCours(c));
-    var et = carteEtape(c, chs, suite); if (et) w.appendChild(et);
-    if (voisins) w.appendChild(voisins);
+    var et = carteEtape(c, chs, suite); /* 29.12.2026 : les chapitres d'abord, puis la prochaine étape, les autres cours en bas */
   } else {
   if (c.archive && !etat.edition){
     if (voisins) tete.appendChild(voisins);
@@ -3547,9 +3616,10 @@ function pageCours(w, f, c){
   var lecture = !etat.edition, etroit = matchMedia("(max-width:620px)").matches; /* 23.12.2026 : sur téléphone, seul le chapitre en cours est ouvert */
   if (lecture && chs.length > 1){
     var bande = h("nav",{class:"bande-chap","aria-label":"Chapitres du cours"});
-    chs.forEach(function(ch, i){ var e = etatChapitre(c, ch); bande.appendChild(h("a",{href:"#"+c.id,"data-chap":"chap-" + ch.id,onclick:function(ev){ ev.preventDefault(); allerChapitre("chap-" + ch.id); }},[pointEtat(e, "som-pt"), numChap(ch, i, chs.length).court, h("span",{class:"lecteur-seul",text:" " + ch.titre + ", " + (e.cle === "fait" ? "fait" : e.faits + " fait sur " + e.total)})])); });
+    chs.forEach(function(ch, i){ var e = etatChapitre(c, ch); bande.appendChild(h("a",{href:"#"+c.id,"data-chap":"chap-" + ch.id,onclick:function(ev){ ev.preventDefault(); allerChapitre("chap-" + ch.id); }},[e.faits ? pointEtat(e, "som-pt") : null, numChap(ch, i, chs.length).court, h("span",{class:"lecteur-seul",text:" " + ch.titre + ", " + (e.cle === "fait" ? "fait" : e.faits + " fait sur " + e.total)})])); });
     w.appendChild(bande);
   }
+  if (et) w.appendChild(et);
   var grille = h("div",{class:"cours-grille"+(chs.length>1?"":" seul")});
   var col = h("div",{class:"chapitres"});
   var som = h("nav",{class:"sommaire","aria-label":"Dans ce cours"},[h("span",{class:"arbre-titre",text:"Dans ce cours"})]);
@@ -3610,7 +3680,9 @@ function pageCours(w, f, c){
   });
   grille.appendChild(col); if (chs.length > 1) grille.appendChild(som);
   w.appendChild(grille);
-  if (lecture) setTimeout(function(){ majMargeDefilement(); suivreChapitres(); }, 0);
+  if (lecture && voisins) w.appendChild(voisins);
+  var vise = lecture && chapVise && chapVise.c === c.id ? chapVise.id : null; chapVise = null;
+  if (lecture) setTimeout(function(){ majMargeDefilement(); suivreChapitres(); if (vise) allerChapitre(vise); }, 0);
 }
 
 /* Copier un lien */
@@ -3757,7 +3829,7 @@ function ouvrirPalette(){
     trouve.forEach(function(x){
       if (groupeDe(x) !== g){ g = groupeDe(x); var gp = g.split(" · "); res.appendChild(h("div",{class:"palette-groupe",role:"presentation"},[gp[0], gp[1] ? " · " : null, gp[1] ? h("span",{class:"palette-classe",text:gp[1]}) : null])); }
       var a = h("a",{id:"pal-opt-"+liens.length,href:x.href,role:"option",target:x.externe?"_blank":null,rel:x.externe?"noopener":null,"data-depuis":x.ress && x.c ? depuisCours(x.c) : null},[
-        x.type ? puce(x.type) : ic(x.ic),
+        x.type ? puce(x.type, x.r ? genre(x.r).nom : null) : ic(x.ic),
         h("span",{class:"txt"},[h("span",{class:"t",text:x.t}),h("span",{class:"s",text:x.s||""})]),
         x.externe ? ic("externe") : null
       ]);
