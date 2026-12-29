@@ -1,10 +1,10 @@
 {
  "site": {
-  "nom": "Espace cours",
-  "soustitre": "",
+  "nom": "T'as compris ?",
+  "soustitre": "ton espace de révision",
   "titreAccueil": "Vos cours, vos exercices, votre rythme",
   "message": "Choisissez votre classe et commencez. Chaque exercice se corrige tout de suite, sur ordinateur comme sur téléphone.",
-  "maj": "28.12.2026",
+  "maj": "29.12.2026",
   "rev": "fiscalab041226",
   "aliasClasses": {
    "classe-3e-annee-cfc": "3e CFC",

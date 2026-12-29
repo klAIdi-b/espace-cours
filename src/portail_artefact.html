@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Espace cours commerce</title>
+<title>T'as compris ? Ton espace de révision</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style id="app-style">
 /* Mise en page : en-tête avec marque, recherche Ctrl K et onglets de filière toujours visibles ; accueil listant tous les cours ; fil d'Ariane sur les pages de cours et de classe ; sommaire à droite sur grand écran. */
@@ -1744,7 +1744,7 @@ function aideEcranAccueil(){
   if (android || !ios){ if (!android) corps.appendChild(h("h3",{text:"Sur Android"})); corps.appendChild(etapesAndroid); }
   corps.appendChild(h("p",{class:"ecran-accueil-note",text:"L'icône ouvre toujours la dernière version du site. Une connexion Internet reste nécessaire. Vos coches « fait » restent sur l'appareil : ouvrez toujours le site de la même façon pour les retrouver."}));
   var boite = h("details",{class:"ecran-accueil"},[
-    h("summary",{text:"Ajouter Espace cours à l'écran d'accueil"}),
+    h("summary",{text:"Ajouter le site à l'écran d'accueil"}),
     corps
   ]);
   corps.appendChild(h("button",{type:"button",class:"btn petit",onclick:function(){ ecrire(CLE_INSTALLER, true); boite.remove(); toast("Cette aide ne s'affichera plus sur cet appareil."); },text:"Ne plus afficher"}));
@@ -2555,7 +2555,7 @@ function fenetreSauvegarde(){
     lecteur.onload = function(){
       resume.textContent = ""; resume.hidden = false;
       var lu = lireFichierSauvegarde(String(lecteur.result || ""));
-      if (!lu){ resume.appendChild(h("p",{class:"alerte",text:"Ce fichier n'est pas une sauvegarde d'Espace cours. Choisissez le fichier .json téléchargé depuis cette fenêtre."})); return; }
+      if (!lu){ resume.appendChild(h("p",{class:"alerte",text:"Ce fichier n'est pas une sauvegarde de ce site. Choisissez le fichier .json téléchargé depuis cette fenêtre."})); return; }
       var d = new Date(lu.quand);
       var quand = isNaN(d) ? "" : " du " + dateDuJour(d);
       resume.appendChild(h("h3",{text:"Sauvegarde" + quand}));
@@ -2732,7 +2732,7 @@ function construireDocument(){
   var code = document.getElementById("app-code").textContent;
   var json = JSON.stringify(DATA).replace(/</g,"\\u003c");
   return '<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>' + reset + '</style></head><body>' +
-    '<title>Espace cours commerce</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n' +
+    '<title>T\'as compris ? Ton espace de révision</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n' +
     '<style id="app-style">' + css + '</style>\n\n<div id="app"></div>\n\n' +
     '<script type="application/json" id="site-data">' + json + '<\/script>\n\n' +
     '<script id="app-code">' + code + '<\/script>\n</body></html>';

@@ -1,7 +1,7 @@
 {
  "id": "./",
- "name": "Espace cours",
- "short_name": "Espace cours",
+ "name": "T'as compris ?",
+ "short_name": "Compris ?",
  "lang": "fr",
  "dir": "ltr",
  "description": "Cours, exercices et révisions, sur votre appareil.",

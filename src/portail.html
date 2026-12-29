@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="preload" href="polices/geist-variable.woff2" as="font" type="font/woff2" crossorigin><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cg transform='rotate(-3 24 24)'%3E%3Crect x='5' y='5' width='38' height='38' rx='9' fill='%236B4EFF'/%3E%3Cpath fill='%23fff' transform='translate(24 24.5) scale(.05 -.05) translate(-310 -269)' d='M314 -12Q230 -12 167 23Q104 58 69 121Q34 184 34 269Q34 354 69 417Q104 479 166 515Q229 550 313 550Q397 550 458 514Q520 479 553 413Q586 347 586 256V224H212Q215 168 243 140Q272 113 317 113Q351 113 374 126Q397 140 407 171L579 161Q557 77 486 33Q415 -12 314 -12ZM212 322H412Q410 375 383 402Q356 428 313 428Q272 428 244 400Q217 372 212 322Z'/%3E%3C/g%3E%3C/svg%3E"><script id="theme-tot">/* Carnet vif (08.12.2026) : thème appliqué avant l'affichage. Reprise unique des anciens réglages des ressources (rev_theme, revisions-espacees:theme) si le site n'en a pas encore. */(function(){try{var k="espace-cours-theme-v1",t=JSON.parse(localStorage.getItem(k)||"null");if(t!=="dark"&&t!=="light"){var a=localStorage.getItem("rev_theme")||localStorage.getItem("revisions-espacees:theme");if(a==="dark"||a==="light"){t=a;localStorage.setItem(k,JSON.stringify(t));}}document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");}catch(e){}})();</script></head><body>
-<title>Espace cours commerce</title>
+<title>T'as compris ? Ton espace de révision</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style id="app-style">
 /* Mise en page : en-tête avec marque, recherche Ctrl K et onglets de filière toujours visibles ; accueil listant tous les cours ; fil d'Ariane sur les pages de cours et de classe ; sommaire à droite sur grand écran. */
@@ -922,14 +922,15 @@ body{font-family:var(--f-texte);font-size:17px;line-height:1.5;background:var(--
 h1,h2,h3{font-family:var(--f-titre);font-weight:700;letter-spacing:-.035em;line-height:1.02}
 :focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:8px}
 .lecteur-seul{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-/* Logo : « espace » à l'encre, « COURS » blanc sur étiquette violette penchée */
+/* Logo (29.12.2026, nouveau nom) : « t'as » à l'encre, « COMPRIS ? » blanc sur étiquette violette penchée, sous-titre dans l'en-tête seulement */
 .logo-g{display:inline-flex;align-items:center;gap:6px;font-family:var(--f-titre);font-weight:700;line-height:1}
 .logo-espace{font-size:19px;color:var(--encre);letter-spacing:-.01em}
-.logo-cours{display:inline-block;font-size:27px;letter-spacing:.03em;background:var(--accent);color:var(--sur-accent);padding:2px 10px 4px;border-radius:6px;transform:rotate(-3deg)}
+.logo-cours{display:inline-block;font-size:27px;letter-spacing:.03em;background:var(--accent);color:var(--sur-accent);padding:2px 10px 4px;border-radius:6px;transform:rotate(-3deg);white-space:nowrap}
+.logo-sous{font:600 13px/1 var(--f-texte);color:var(--doux);white-space:nowrap}
 /* En-tête */
 .entete{position:sticky;top:env(safe-area-inset-top,0px);z-index:8;background:var(--fond);border-bottom:1px solid var(--trait)}
 .entete-in{max-width:1280px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:14px max(4%,env(safe-area-inset-right,0px)) 14px max(4%,env(safe-area-inset-left,0px))}
-.logo-lien{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;text-decoration:none;color:var(--encre)}
+.logo-lien{display:inline-flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;min-height:44px;padding:0 4px;text-decoration:none;color:var(--encre)}
 .nav-g{display:flex;flex-wrap:wrap;gap:6px}
 .nav-g a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;font-weight:700;font-size:16px;color:var(--encre);text-decoration:none}
 .nav-g a[aria-current="page"]{background:var(--action);color:var(--sur-action)}
@@ -972,7 +973,8 @@ h1,h2,h3{font-family:var(--f-titre);font-weight:700;letter-spacing:-.035em;line-
   .nav-bas span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .toast{bottom:calc(env(safe-area-inset-bottom,0px) + 92px)}
 }
-@media (max-width:360px){ .btn-classe{padding:0 10px} .logo-cours{font-size:20px} }
+@media (max-width:420px){ .entete-in{gap:8px} .entete-outils{gap:6px} .logo-lien{padding:0} .logo-g{gap:4px} .logo-cours{font-size:19px;padding:1px 6px 3px} .logo-espace{font-size:15px} .logo-sous{font-size:12px} .btn-classe{padding:0 10px;gap:5px} }
+@media (max-width:374px){ .logo-cours{font-size:16px} .logo-espace{font-size:14px} .logo-sous{font-size:11.5px} .btn-classe{font-size:13px;padding:0 9px} }
 /* Contenu et pied de page */
 .contenu{max-width:1280px;padding:48px max(4%,env(safe-area-inset-right,0px)) 72px max(4%,env(safe-area-inset-left,0px));gap:56px}
 .pied-site{background:var(--surface-2);color:var(--doux-fort);font-size:14px}
@@ -1375,13 +1377,13 @@ function trExporter(){
 }
 function trLire(code){
   var s = String(code || "").replace(/\s+/g, "");
-  var i = s.indexOf("EC1."); if (i < 0) return {erreur:"Ce texte ne contient pas de code Espace cours. Un code commence par « EC1. »."};
+  var i = s.indexOf("EC1."); if (i < 0) return {erreur:"Ce texte ne contient pas de code de progression. Un code commence par « EC1. »."};
   var m = /^EC1\.([A-Za-z0-9_-]+)\.([0-9a-f]{8})/.exec(s.slice(i));
   if (!m) return {erreur:"Le code est incomplet. Copiez-le à nouveau en entier, de « EC1. » jusqu'au dernier caractère."};
   var corps; try { corps = trDeB64(m[1]); } catch(e){ return {erreur:"Le code est abîmé : des caractères manquent ou ont changé. Copiez-le à nouveau en entier."}; }
   if (trEmpreinte(corps) !== m[2]) return {erreur:"Le code est abîmé : des caractères manquent ou ont changé. Copiez-le à nouveau en entier."};
   var o = trJson(corps);
-  if (!o || o.site !== "espace-cours" || typeof o.k !== "object" || !o.k) return {erreur:"Ce code ne vient pas d'Espace cours."};
+  if (!o || o.site !== "espace-cours" || typeof o.k !== "object" || !o.k) return {erreur:"Ce code ne vient pas de ce site."};
   if (o.v !== 1) return {erreur:"Ce code vient d'une version plus récente du site. Actualisez cette page, puis réessayez."};
   var k = {}; Object.keys(o.k).forEach(function(c){ if (TRANSFERT_CLES[c] && typeof o.k[c] === "string" && o.k[c].length < 500000) k[c] = o.k[c]; });
   if (!Object.keys(k).length) return {erreur:"Ce code ne contient aucune progression à reprendre."};
@@ -1468,7 +1470,7 @@ var ETAPES_APPLI = {
   iphone:{titre:"Sur iPhone", etapes:["Ouvrez le site dans Safari.","Touchez Partager (le carré avec une flèche vers le haut). S'il n'est pas visible, touchez d'abord « … ».","Choisissez « Sur l'écran d'accueil », puis touchez « Ajouter »."]},
   ipad:{titre:"Sur iPad", etapes:["Ouvrez le site dans Safari.","Touchez Partager (le carré avec une flèche vers le haut), en haut de l'écran.","Choisissez « Sur l'écran d'accueil », puis touchez « Ajouter »."]},
   android:{titre:"Sur Android", etapes:["Ouvrez le site dans Chrome.","Touchez le menu ⋮, en haut à droite.","Choisissez « Installer l'application » ou « Ajouter à l'écran d'accueil », puis confirmez."]},
-  ordinateur:{titre:"Sur ordinateur, avec Chrome ou Edge", etapes:["Dans la barre d'adresse, à droite, cliquez sur l'icône d'installation (un écran avec une flèche).","Si elle n'apparaît pas, ouvrez le menu du navigateur et cherchez « Installer Espace cours » ou « Installer la page en tant qu'application ».","Confirmez. Espace cours s'ouvre alors dans sa propre fenêtre et se retrouve avec vos autres programmes."]},
+  ordinateur:{titre:"Sur ordinateur, avec Chrome ou Edge", etapes:["Dans la barre d'adresse, à droite, cliquez sur l'icône d'installation (un écran avec une flèche).","Si elle n'apparaît pas, ouvrez le menu du navigateur et cherchez « Installer T'as compris ? » ou « Installer la page en tant qu'application ».","Confirmez. Le site s'ouvre alors dans sa propre fenêtre et se retrouve avec vos autres programmes."]},
   "mac-safari":{titre:"Sur Mac, avec Safari", etapes:["Ouvrez le menu Fichier.","Choisissez « Ajouter au Dock », puis « Ajouter »."]},
   firefox:{titre:"Avec Firefox", etapes:["Firefox ne permet pas d'installer un site comme une application.","Ouvrez l'adresse du site dans Chrome ou Edge, puis suivez la marche à suivre pour ordinateur."]}
 };
@@ -1479,7 +1481,7 @@ function blocEtapes(cle){
 function pageApplication(w){
   var installee = dejaInstalle(), app0 = appareilActuel();
   w.appendChild(h("section",{class:"tete"},[h("span",{class:"surtitre",text:"Sur cet appareil"}), h("h1",{text:installee ? "Vous utilisez l'application" : "Installer l'application"}),
-    h("p",{class:"chapeau entier",text:installee ? "Espace cours est installé sur cet appareil. Il s'ouvre depuis son icône et se met à jour tout seul." : "Une icône Espace cours sur votre téléphone ou votre ordinateur, pour retrouver vos révisions en un geste, sans recherche ni lien. L'application se met à jour toute seule et ne demande aucun compte."})]));
+    h("p",{class:"chapeau entier",text:installee ? "Le site est installé sur cet appareil. Il s'ouvre depuis son icône et se met à jour tout seul." : "Une icône « Compris ? » sur votre téléphone ou votre ordinateur, pour retrouver vos révisions en un geste, sans recherche ni lien. L'application se met à jour toute seule et ne demande aucun compte."})]));
   var zone = h("div",{class:"appli"}); w.appendChild(zone);
   if (!installee){
     var sect = h("section",{"aria-labelledby":"appli-ici"},[h("h2",{id:"appli-ici",text:ETAPES_APPLI[app0].titre})]);
@@ -1487,9 +1489,9 @@ function pageApplication(w){
     function boutonInstaller(){
       act.textContent = "";
       if (!window.EC_INSTALL) return;
-      act.appendChild(h("button",{type:"button",class:"btn primaire",text:"Installer Espace cours",onclick:function(){
+      act.appendChild(h("button",{type:"button",class:"btn primaire",text:"Installer l'application",onclick:function(){
         var ev = window.EC_INSTALL; window.EC_INSTALL = null; if (!ev) return;
-        ev.prompt(); ev.userChoice.then(function(c){ if (c && c.outcome === "accepted"){ ecrire(CLE_INSTALLER, true); toast("Espace cours est installé sur cet appareil."); act.textContent = ""; } else boutonInstaller(); }).catch(function(){});
+        ev.prompt(); ev.userChoice.then(function(c){ if (c && c.outcome === "accepted"){ ecrire(CLE_INSTALLER, true); toast("L'application est installée sur cet appareil."); act.textContent = ""; } else boutonInstaller(); }).catch(function(){});
       }}));
       act.appendChild(h("p",{class:"appli-note",text:"Un seul clic suffit. Sinon, suivez la marche à suivre ci-dessous."}));
     }
@@ -1548,7 +1550,7 @@ function pageProgression(w){
       var e = trExporter(); if (!e) return;
       sortie.textContent = "";
       var ta = h("textarea",{id:"tr-code-sortie",readonly:"readonly",rows:"5","aria-describedby":"tr-sortie-aide"}); ta.value = e.code;
-      var aide = h("p",{id:"tr-sortie-aide",class:"tr-note",text:"Copiez ce code en entier, puis ouvrez Espace cours là où vous voulez reprendre (par exemple l'application) et collez-le sous « 2. Coller un code »."});
+      var aide = h("p",{id:"tr-sortie-aide",class:"tr-note",text:"Copiez ce code en entier, puis ouvrez le site là où vous voulez reprendre (par exemple l'application) et collez-le sous « 2. Coller un code »."});
       var etat = h("p",{class:"tr-note",role:"status"});
       var copier = h("button",{type:"button",class:"btn primaire",text:"Copier le code",onclick:function(){
         function fait(){ etat.textContent = "Code copié. Collez-le maintenant dans l'autre navigateur ou dans l'application."; }
@@ -1556,7 +1558,7 @@ function pageProgression(w){
         if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(e.code).then(fait, aLaMain); else aLaMain();
       }});
       var fichier = h("button",{type:"button",class:"btn",text:"Enregistrer dans un fichier",onclick:function(){
-        var b = new Blob(["Espace cours, progression du " + jourDe(new Date()) + "\n" + e.code + "\n"], {type:"text/plain"}), u = URL.createObjectURL(b);
+        var b = new Blob(["T'as compris ?, progression du " + jourDe(new Date()) + "\n" + e.code + "\n"], {type:"text/plain"}), u = URL.createObjectURL(b);
         var a = h("a",{href:u,download:"espace-cours-progression-" + jourDe(new Date()) + ".txt"}); document.body.appendChild(a); a.click(); a.remove();
         setTimeout(function(){ URL.revokeObjectURL(u); }, 4000);
         etat.textContent = "Fichier enregistré dans vos téléchargements. Ouvrez-le de l'autre côté avec « Choisir le fichier ».";
@@ -1660,7 +1662,7 @@ var IC = {
 /* Carnet vif (08.12.2026) : logo carnet à signet, dessiné dans la page */
 function logoCarnet(){ var s=document.createElementNS("http://www.w3.org/2000/svg","svg"); s.setAttribute("viewBox","0 0 48 48"); s.setAttribute("class","logo"); s.setAttribute("aria-hidden","true"); s.innerHTML='<rect x="8" y="4" width="32" height="40" rx="9" fill="var(--encre)"/><path d="M26 4h9v19l-4.5-4-4.5 4z" fill="var(--signal)"/><rect x="14" y="28" width="18" height="4" rx="2" fill="var(--fond)"/><rect x="14" y="35" width="11" height="4" rx="2" fill="var(--fond)"/>'; return s; }
 /* ===== Identité Geist, étape 2 (10.12.2026) : logo en texte, matières, étiquettes et classes ===== */
-function logoTexte(){ return h("span",{class:"logo-g","aria-hidden":"true"},[h("span",{class:"logo-espace",text:"espace"}), h("span",{class:"logo-cours",text:"COURS"})]); }
+function logoTexte(){ return h("span",{class:"logo-g","aria-hidden":"true"},[h("span",{class:"logo-espace",text:"t'as"}), h("span",{class:"logo-cours",text:"COMPRIS ?"})]); }
 var ICONE_APPLI = '<svg viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(-3 24 24)"><rect x="5" y="5" width="38" height="38" rx="9" fill="#6B4EFF"/><path fill="#fff" transform="translate(24 24.5) scale(.05 -.05) translate(-310 -269)" d="M314 -12Q230 -12 167 23Q104 58 69 121Q34 184 34 269Q34 354 69 417Q104 479 166 515Q229 550 313 550Q397 550 458 514Q520 479 553 413Q586 347 586 256V224H212Q215 168 243 140Q272 113 317 113Q351 113 374 126Q397 140 407 171L579 161Q557 77 486 33Q415 -12 314 -12ZM212 322H412Q410 375 383 402Q356 428 313 428Q272 428 244 400Q217 372 212 322Z"/></g></svg>';
 /* Couleur de la matière (champ « matiere » de site.json), couleur par défaut sinon */
 var MATIERES = {economie:1, marketing:1, finances:1, numerique:1, entreprise:1};
@@ -2175,7 +2177,7 @@ function rendre(){
   var nomVue = id === "tous-les-cours" ? "Tous les cours" : id === "jouer" ? "Jouer" : cl ? cl.nom : cible && cible.cours ? cible.cours.titre : cible && cible.jeux ? "Mini-jeux, " + cible.filiere.nom : cible && cible.bureau ? "Au bureau, " + cible.filiere.nom : cible && cible.bureauTout ? "Au bureau" : cible && cible.filiere ? cible.filiere.nom : "";
   if (!nomVue && id === "ma-progression") nomVue = "Transférer ma progression";
   if (!nomVue && id === "application" && window.EC_APPLI) nomVue = "Installer l'application";
-  document.title = nomVue ? nomVue + " · Espace cours" : TITRE_SITE;
+  document.title = nomVue ? nomVue + " · T'as compris ?" : TITRE_SITE;
   appliEtat(); appliPastilles();
   var niv = 0; Array.prototype.forEach.call(contenu.querySelectorAll("h1,h2,h3,h4,h5,h6"), function(x){ var n = +x.tagName.charAt(1), v = Math.min(n, niv + 1); if (v !== n) x.setAttribute("aria-level", String(v)); niv = v; });
   majMargeDefilement();
@@ -2224,7 +2226,7 @@ function barre(cible, cl){
     h("a",{href:"#tous-les-cours","aria-current":r==="tous"?"page":null,text:"Tous les cours"}),
     h("a",{href:"#jouer","aria-current":r==="jouer"?"page":null,text:"Jouer"})]);
   return h("header",{class:"entete"},[h("div",{class:"entete-in"},[
-    h("a",{class:"logo-lien",href:"#accueil","aria-label":"Espace cours, accueil"},[logoTexte()]),
+    h("a",{class:"logo-lien",href:"#accueil","aria-label":"T'as compris ? Ton espace de révision, accueil"},[logoTexte(), h("span",{class:"logo-sous","aria-hidden":"true",text:"ton espace de révision"})]),
     nav,
     h("div",{class:"entete-outils"},[
       h("button",{type:"button",class:"champ-recherche",onclick:ouvrirPalette,"aria-label":"Rechercher une notion, un chapitre ou un exercice (Ctrl K)"},[ic("recherche"), h("span",{class:"lib",text:"Une notion, un chapitre…"}), h("kbd",{"aria-hidden":"true",text:"Ctrl K"})]),
@@ -2750,7 +2752,7 @@ function inviteAppli(){
     if (dejaInstalle() || lire(CLE_INSTALLER)) return;
     if (!safari && !window.EC_INSTALL) return;
     var ico = h("span",{class:"ia-icone"}); ico.innerHTML = icone; place.appendChild(ico);
-    place.appendChild(h("h2",{id:"invite-appli-t",text:safari ? "Espace cours sur votre iPhone" : "Espace cours sur votre écran d'accueil"}));
+    place.appendChild(h("h2",{id:"invite-appli-t",text:safari ? "Vos révisions sur votre iPhone" : "Vos révisions sur votre écran d'accueil"}));
     place.appendChild(h("p",{text:safari ? "En trois gestes dans Safari. Les ressources déjà ouvertes restent disponibles sans réseau." : "S'ouvre comme une application. Les ressources déjà ouvertes restent disponibles sans réseau."}));
     if (safari){
       place.appendChild(h("ol",{},[h("li",{text:"Touchez Partager (le carré avec une flèche vers le haut), en bas de l'écran."}), h("li",{text:"Choisissez « Sur l'écran d'accueil »."}), h("li",{text:"Touchez « Ajouter »."})]));
@@ -2759,7 +2761,7 @@ function inviteAppli(){
     var act = h("div",{class:"ia-actions"});
     if (!safari) act.appendChild(h("button",{type:"button",class:"btn primaire",text:"Installer",onclick:function(){
       var ev = window.EC_INSTALL; window.EC_INSTALL = null; if (!ev) return;
-      ev.prompt(); ev.userChoice.then(function(c){ if (c && c.outcome === "accepted"){ ecrire(CLE_INSTALLER, true); place.remove(); toast("Espace cours est sur votre écran d'accueil."); } else remplir(); }).catch(function(){});
+      ev.prompt(); ev.userChoice.then(function(c){ if (c && c.outcome === "accepted"){ ecrire(CLE_INSTALLER, true); place.remove(); toast("L'application est sur votre écran d'accueil."); } else remplir(); }).catch(function(){});
     }}));
     act.appendChild(h("button",{type:"button",class:"btn",text:"Non merci",onclick:non}));
     place.appendChild(act);
@@ -2787,7 +2789,7 @@ function aideEcranAccueil(){
   if (android || !ios){ if (!android) corps.appendChild(h("h3",{text:"Sur Android"})); corps.appendChild(etapesAndroid); }
   corps.appendChild(h("p",{class:"ecran-accueil-note",text:"L'icône ouvre toujours la dernière version du site. Une connexion Internet reste nécessaire. Vos coches « fait » restent sur l'appareil : ouvrez toujours le site de la même façon pour les retrouver."}));
   var boite = h("details",{class:"ecran-accueil"},[
-    h("summary",{text:"Ajouter Espace cours à l'écran d'accueil"}),
+    h("summary",{text:"Ajouter le site à l'écran d'accueil"}),
     corps
   ]);
   corps.appendChild(h("button",{type:"button",class:"btn petit",onclick:function(){ ecrire(CLE_INSTALLER, true); boite.remove(); toast("Cette aide ne s'affichera plus sur cet appareil."); },text:"Ne plus afficher"}));
@@ -4040,7 +4042,7 @@ function fenetreSauvegarde(){
     lecteur.onload = function(){
       resume.textContent = ""; resume.hidden = false;
       var lu = lireFichierSauvegarde(String(lecteur.result || ""));
-      if (!lu){ resume.appendChild(h("p",{class:"alerte",text:"Ce fichier n'est pas une sauvegarde d'Espace cours. Choisissez le fichier .json téléchargé depuis cette fenêtre."})); return; }
+      if (!lu){ resume.appendChild(h("p",{class:"alerte",text:"Ce fichier n'est pas une sauvegarde de ce site. Choisissez le fichier .json téléchargé depuis cette fenêtre."})); return; }
       var d = new Date(lu.quand);
       var quand = isNaN(d) ? "" : " du " + dateDuJour(d);
       resume.appendChild(h("h3",{text:"Sauvegarde" + quand}));
@@ -4217,7 +4219,7 @@ function construireDocument(){
   var code = document.getElementById("app-code").textContent;
   var json = JSON.stringify(DATA).replace(/</g,"\\u003c");
   return '<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>' + reset + '</style></head><body>' +
-    '<title>Espace cours commerce</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n' +
+    '<title>T\'as compris ? Ton espace de révision</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n' +
     '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n' +
     '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Code+Pro:wght@400;500&display=swap">\n' +
     '<style id="app-style">' + css + '</style>\n\n<div id="app"></div>\n\n' +

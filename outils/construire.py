@@ -83,12 +83,12 @@ ICONE_ONGLET = """<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http:/
 COULEURS_MATIERES = {"economie": "#2FD39A", "marketing": "#FF8FB1", "finances": "#FFD84D", "numerique": "#7CCBFF",
                      "entreprise": "#C9BBFF", "autre": "#D9D2C5"}
 
-# Identité Geist, étape 2 (10.12.2026) : logo en texte, « espace » à l'encre et « COURS » sur étiquette violette penchée
-LOGO = '<span class="ec-logo" aria-hidden="true"><span class="ec-espace">espace</span><span class="ec-cours">COURS</span></span>'
+# Identité Geist, étape 2 (10.12.2026) : logo en texte, « t'as » à l'encre et « COMPRIS ? » (nom du 29.12.2026) sur étiquette violette penchée
+LOGO = '<span class="ec-logo" aria-hidden="true"><span class="ec-espace">t\'as</span><span class="ec-cours">COMPRIS ?</span></span>'
 
 
 # Identité Geist, étape 2 (10.12.2026) : barre claire, Geist, couleurs de la charte (DESIGN.md)
-BARRE_RETOUR = r"""<nav id="ec-retour" aria-label="Espace cours" style="--ec-m:__MATIERE__"><a href="../__CIBLE__"><span class="ec-fleche" aria-hidden="true">&larr;</span>__LOGO__<span class="ec-lib">Espace cours</span></a>__BOUTON_THEME__</nav>
+BARRE_RETOUR = r"""<nav id="ec-retour" aria-label="T'as compris ?" style="--ec-m:__MATIERE__"><a href="../__CIBLE__"><span class="ec-fleche" aria-hidden="true">&larr;</span>__LOGO__<span class="ec-lib">T'as compris ?, retour</span></a>__BOUTON_THEME__</nav>
 <style>
 #ec-retour{all:initial;box-shadow:inset 0 4px 0 var(--ec-m,#D9D2C5);padding-top:10px!important;--ec-fond:#F5F2EC;--ec-encre:#111014;--ec-trait:#DDD7CC;--ec-focus:#111014;--ec-violet:#6B4EFF;display:flex;align-items:center;justify-content:space-between;gap:12px;box-sizing:border-box;background:var(--ec-fond);color:var(--ec-encre);border-bottom:1px solid var(--ec-trait);padding:6px 12px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px));font:700 15px/1.3 "Geist","Segoe UI",Roboto,system-ui,sans-serif}
 :root[data-theme="dark"] #ec-retour{--ec-fond:#121016;--ec-encre:#F3F0EA;--ec-trait:#34303C;--ec-focus:#F3F0EA}
@@ -96,7 +96,7 @@ BARRE_RETOUR = r"""<nav id="ec-retour" aria-label="Espace cours" style="--ec-m:_
 #ec-retour svg{width:24px;height:24px;flex:none;display:block}
 #ec-retour .ec-fleche{font-size:20px;line-height:1}
 #ec-retour .ec-logo{display:inline-flex;align-items:center;gap:5px;font:700 16px/1 "Geist","Segoe UI",system-ui,sans-serif}
-#ec-retour .ec-cours{display:inline-block;font-size:20px;letter-spacing:.03em;background:var(--ec-violet);color:#FFFFFF;padding:1px 7px 3px;border-radius:5px;transform:rotate(-3deg)}
+#ec-retour .ec-cours{display:inline-block;font-size:20px;letter-spacing:.03em;background:var(--ec-violet);color:#FFFFFF;padding:1px 7px 3px;border-radius:5px;transform:rotate(-3deg);white-space:nowrap}
 #ec-retour .ec-lib{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 #ec-retour button{width:44px;justify-content:center;padding:0;box-shadow:inset 0 0 0 1.5px var(--ec-trait)}
 #ec-retour button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -235,11 +235,11 @@ def balises_partage(titre, description, adresse):
     e = lambda x: html.escape(x, quote=True)
     img = BASE + "partage/apercu.png"
     return (f'<meta name="description" content="{e(description)}">\n<meta property="og:type" content="website">\n'
-            f'<meta property="og:site_name" content="Espace cours">\n<meta property="og:locale" content="fr_CH">\n'
+            f'<meta property="og:site_name" content="T\'as compris ?">\n<meta property="og:locale" content="fr_CH">\n'
             f'<meta property="og:title" content="{e(titre)}">\n<meta property="og:description" content="{e(description)}">\n'
             f'<meta property="og:url" content="{e(adresse)}">\n<meta property="og:image" content="{img}">\n'
             f'<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
-            f'<meta property="og:image:alt" content="Espace cours">\n<meta name="twitter:card" content="summary_large_image">\n')
+            f'<meta property="og:image:alt" content="T\'as compris ? Ton espace de révision">\n<meta name="twitter:card" content="summary_large_image">\n')
 
 
 def descriptions_ressources(data):
@@ -258,7 +258,7 @@ def descriptions_ressources(data):
 # 22.12.2026 : page d'erreur du site (GitHub Pages sert docs/404.html à toute adresse inconnue, d'où les adresses complètes)
 PAGE_404 = """<!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Page introuvable · Espace cours</title><meta name="robots" content="noindex">
+<title>Page introuvable · T'as compris ?</title><meta name="robots" content="noindex">
 <script>try{var t=JSON.parse(localStorage.getItem("espace-cours-theme-v1"));if(t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
 <style>
 @font-face{font-family:"Geist";src:url("__BASE__polices/geist-variable.woff2") format("woff2");font-weight:100 900;font-display:swap}
@@ -273,7 +273,7 @@ nav{display:flex;flex-wrap:wrap;gap:12px}
 a{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;border:1.5px solid var(--encre);color:var(--encre);font-weight:700;text-decoration:none}
 a:first-child{background:var(--encre);color:var(--sur)}a:focus-visible{outline:3px solid var(--encre);outline-offset:3px}
 </style></head><body><main>
-<p class="logo" style="color:inherit">espace <b>COURS</b></p>
+<p class="logo" style="color:inherit">t'as <b>COMPRIS ?</b></p>
 <h1>Cette page n'existe pas</h1>
 <p>L'adresse est peut-être incomplète. Retrouvez l'exercice depuis l'accueil ou dans la liste des cours.</p>
 <nav aria-label="Continuer"><a href="__BASE__">Aller à l'accueil</a><a href="__BASE__#tous-les-cours">Voir tous les cours</a></nav>
@@ -363,7 +363,7 @@ def version_github(gabarit, data, noms):
     page = page.replace("__FLASHCARDS_DATA__", json_dans_html(cartes_flashcards()))
     page = page.replace("<html>", '<html lang="fr">', 1)
     k = page.find("</head>")
-    page = page[:k] + balises_partage("Espace cours", "Cours, exercices et révisions pour les classes de commerce, préqualifiant, AFP, CFC et maturité professionnelle. Correction immédiate, sans compte.", BASE) + page[k:]
+    page = page[:k] + balises_partage("T'as compris ? Ton espace de révision", "Cours, exercices et révisions pour les classes de commerce, préqualifiant, AFP, CFC et maturité professionnelle. Correction immédiate, sans compte.", BASE) + page[k:]
     appli = CONFIG.get("application", False) is True  # étape 10 (09.12.2026) : interrupteur de l'application installable
     if appli:
         k = page.find("</head>")
@@ -388,7 +388,7 @@ def version_github(gabarit, data, noms):
         bouton = BOUTON_THEME if ('data-theme="dark"' in t or "data-theme=dark" in t) and not re.search(r"rev_theme|revisions-espacees:theme", t) else ""
         t = couche_commune(t)
         mt, mh = re.search(r"<title>([^<]*)</title>", t, re.I), re.search(r"<head[^>]*>", t, re.I)
-        partage = balises_partage(html.unescape(mt.group(1)).strip() if mt else "Espace cours", descriptions.get(nom, "Ressource interactive, à ouvrir sans compte, sur téléphone ou ordinateur."), f"{BASE}ressources/{nom}.html")
+        partage = balises_partage(html.unescape(mt.group(1)).strip() if mt else "T'as compris ?", descriptions.get(nom, "Ressource interactive, à ouvrir sans compte, sur téléphone ou ordinateur."), f"{BASE}ressources/{nom}.html")
         if re.search(r"<meta[^>]+name=[\"']description", t, re.I): partage = partage.split("\n", 1)[1]  # la page a déjà sa description
         if mh: t = t[:mh.end()] + "\n" + partage + t[mh.end():]
         t, _, _ = couche_ressources.appliquer(t)

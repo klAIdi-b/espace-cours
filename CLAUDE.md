@@ -1,5 +1,7 @@
 # Espace cours, consignes pour Claude
 
+**Nom public depuis le 29.12.2026 : « T'as compris ? », sous-titre « ton espace de révision »** (« Compris ? » sous l'icône de l'application). Le reste du site garde le vouvoiement. « Espace cours » reste le nom technique (dépôt, adresse, clés `espace-cours-…`, codes « EC1. »), à ne jamais renommer.
+
 Site de cours de Le K (enseignant en école de commerce à Genève, branches commerciales). Il n'est pas informaticien. Il veut que créer et publier reste simple. Faire le travail technique à sa place, lui demander seulement les décisions et les validations.
 
 Répondre en français, vouvoiement sur le site, jamais de tiret cadratin, deux-points seulement quand ils sont indispensables, ton sobre.
@@ -28,7 +30,7 @@ artefact/index.html         GÉNÉRÉ, page à republier dans l'artefact « Espa
 ```
 
 Deux versions sortent du même contenu
-- **GitHub Pages** (https://klaidi-b.github.io/espace-cours/), version principale. Les ressources s'ouvrent dans le même onglet, avec une barre « ← Espace cours » en haut.
+- **GitHub Pages** (https://klaidi-b.github.io/espace-cours/), version principale. Les ressources s'ouvrent dans le même onglet, avec une barre de retour « ← t'as COMPRIS ? » en haut.
 - **Artefact claude.ai** (https://claude.ai/artifact/542eKy7LRPhmpUcr5BKpQd), gardé à jour. Avec `liens_dans_artefact` à `"claude"`, ses liens mènent aux artefacts d'origine. Avec `"github"`, ils mènent aux pages GitHub.
 
 ## Règles intouchables

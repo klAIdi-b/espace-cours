@@ -75,7 +75,7 @@ def icones(dossier):
 
 
 MANIFESTE = {
-    "id": "./", "name": "Espace cours", "short_name": "Espace cours", "lang": "fr", "dir": "ltr",
+    "id": "./", "name": "T'as compris ?", "short_name": "Compris ?", "lang": "fr", "dir": "ltr",
     "description": "Cours, exercices et révisions, sur votre appareil.",
     "start_url": "./", "scope": "./", "display": "standalone", "orientation": "any",
     "background_color": "#F5F2EC", "theme_color": "#F5F2EC",
@@ -89,7 +89,7 @@ MANIFESTE = {
 # Dans le <head> du portail
 TETE_PORTAIL = """<link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
-<meta name="apple-mobile-web-app-title" content="Espace cours">
+<meta name="apple-mobile-web-app-title" content="Compris ?">
 <meta name="mobile-web-app-capable" content="yes">
 <script id="ec-appli">
 /* Application installable (09.12.2026) : service worker de /espace-cours/, aucune donnée envoyée */
@@ -105,7 +105,7 @@ SCRIPT_RESSOURCE = """<script id="ec-appli">if ("serviceWorker" in navigator) ad
 
 HORS_CONNEXION = r"""<!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Pas encore sur cet appareil · Espace cours</title><meta name="robots" content="noindex">
+<title>Pas encore sur cet appareil · T'as compris ?</title><meta name="robots" content="noindex">
 <style>
 @font-face{font-family:"Geist";src:url("polices/geist-variable.woff2") format("woff2");font-weight:100 900;font-display:swap}
 :root{--fond:#F5F2EC;--surface:#FFFFFF;--surface-2:#EAE5DC;--encre:#111014;--doux:#5E5966;--trait:#DDD7CC;--ok:#0F7A57;--ok-pale:#DDF5E6;--action:#111014;--sur-action:#FFFFFF;--focus:#111014;color-scheme:light}
